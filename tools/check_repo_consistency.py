@@ -1554,7 +1554,7 @@ for _f in subprocess.run(['git', '-C', ROOT, 'ls-files'], capture_output=True, t
     try: _t = open(P(_f), encoding='utf-8', errors='replace').read()
     except OSError: continue
     for _m in re.finditer(r'CLAUDE-FIXME:?\s*(.*?)\s*(?:-->|$)', _t, re.M):
-        if 'keep this line as example' in _m.group(1) or _f.startswith('tools/check_repo_consistency'): continue
+        if 'keep this line as example' in _m.group(1) or _f.startswith('tools/check_repo_consistency') or '`' in _t[max(0, _m.start() - 6):_m.start()]: continue   # a note quoted in backticks is a description, not a note
         _fx += 1; warn('fixme', '%s:%d: %s' % (_f, _t.count('\n', 0, _m.start()) + 1, _m.group(1)[:160]))
 if not _fx: ok('fixme', 'no CLAUDE-FIXME note open (the README line 1 example excepted)')
 print('%d failed, %d warnings, %d skipped' % (len(FAIL), len(WARN), len(SKIP)))
