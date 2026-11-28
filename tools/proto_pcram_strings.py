@@ -43,12 +43,12 @@ with open(a.csv, 'w', newline='') as f:
 cnt = collections.Counter(c for c, _, _ in rows)
 def md(s): return '`' + s.replace('`', "'") + '`'
 L = ['<!-- pcram_strings:begin -->',
-     '*The development PC in the spare banks* (2026-11-23, `tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, %d labels), %d distinct strings: %d file names or paths, %d environment variables, %d symbol names, %d other (every address in [`assets/pcram_strings_proto.csv`](roms/prototype_debagame/assets/pcram_strings_proto.csv)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, `msime95.ini`, `NWLANGUAGE=NIHONGO`, `TZ=JST-9`) whose PATH names `C:\\DEBAGAME\\TOOL` and `C:\\DEBAGAME\\ISD`, Borland C++ (`D:\\BC5\\BIN`, C++Builder) and OrCAD. Symbol name: a name of the older builds' symbol tables (`disasm/leftover_symtab_proto.csv`); the strings are only listed, what each program is is not checked.' % (
+     '*The development PC in the spare banks* (2026-11-23, `tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, %d labels), %d distinct strings: %d file names or paths, %d environment variables, %d symbol names, %d other (the addresses are in [`assets/pcram_strings_proto.csv`](roms/prototype_debagame/assets/pcram_strings_proto.csv)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, `msime95.ini`, `NWLANGUAGE=NIHONGO`, `TZ=JST-9`) whose PATH names `C:\\DEBAGAME\\TOOL` and `C:\\DEBAGAME\\ISD`, Borland C++ (`D:\\BC5\\BIN`, C++Builder) and OrCAD. Symbol name: a name of the symbol tables of the older builds (`disasm/leftover_symtab_proto.csv`); the strings are only listed, what each program is is not checked.' % (
          sum(1 for r in csv.DictReader(open(a.names)) if r['name'].endswith('_PcRam')), len(rows), cnt['file name or path'], cnt['environment variable'], cnt['symbol name'], cnt['other']),
-     '', '| Category | String | Where (bank:address) |', '|---|---|---|']
-for c, s, wh in rows:
-    at = ', '.join('`%02X:%04X`' % (b, o) for b, o, _ in wh[:4]) + (' (+%d)' % (len(wh) - 4) if len(wh) > 4 else '')
-    L.append('| %s | %s | %s |' % (c, md(s), at))
+     '', '| Category | Strings (separated by ·) |', '|---|---|']
+for c in ('file name or path', 'environment variable', 'symbol name', 'other'):     # owner 2026-11-28: one line per category, a clear separator, no addresses
+    ss = [s for c2, s, _ in rows if c2 == c]
+    if ss: L.append('| %s (%d) | %s |' % (c, len(ss), ' · '.join(md(s).replace('|', '\\|') for s in ss)))
 L.append('<!-- pcram_strings:end -->')
 txt = open(a.readme, encoding='utf-8').read()
 i0, i1 = txt.find('<!-- pcram_strings:begin -->'), txt.find('<!-- pcram_strings:end -->')

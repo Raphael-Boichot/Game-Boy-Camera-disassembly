@@ -1,29 +1,55 @@
 #!/usr/bin/env python3
-"""The two unused full screens of the Japanese ROM side by side, large (README, under the sheet of the never-reached assets; docs 16.24).
+"""The unused full screens of the Japanese ROM beside the screen the game really shows (README, under the sheet of the never-reached
+assets; docs 16.24; owner 2026-11-28: "present side by side the two stand-by screens, used and unused, then the unused DEBA GAME screen").
 
-  tools/jp/unused_screens_pair.py [OUT.png]   (default roms/jp_rev_a/experiments/unidentified/unused_screens_pair.png)
+  tools/jp/unused_screens_pair.py JP_ROM [OUT.png]   (default roms/jp_rev_a/experiments/unidentified/unused_screens_pair.png)
 
-Left: the alternate stand-by screen of the image exchange (mode $0E), map 23:5CC0 drawn through the tile set 14:4000-502F
-(23_5CC0_map_screen.png, tools/jp/map_23_5CC0_screen.py: a direct draw of the ROM bytes). Right: the one-page main menu with the
-"DEBA GAME" logo, map 25:7820 with the tiles 17:5500 (25_7820_map_screen.png: BGB, patched-ROM capture). Both are 160 x 144 at 6x, grey
-palette; neither has a loader in either ROM. This script only lays the two existing pictures out with a caption each.
+1. The shipped stand-by screen of the image exchange (mode $0E), drawn from the ROM bytes as Mode0E_State06_ExchangeSetup copies them
+   (15:6C00 -> $9000, 15:7400 -> $8800, map 24:5180 -> $9800, LCDC.4 = 0 addressing; docs §14.4, checked against BGB's VRAM by
+   tools/jp/exchange_screens_check.py); the background layer only (no sprites), in the plain grey palette (the game shows it inverted).
+2. The unused alternate stand-by screen: map 23:5CC0 through the tile set 14:4000-502F (23_5CC0_map_screen.png,
+   tools/jp/map_23_5CC0_screen.py: a direct draw of the ROM bytes).
+3. The unused one-page main menu with the "DEBA GAME" logo, map 25:7820 with the tiles 17:5500 (25_7820_map_screen.png: BGB,
+   patched-ROM capture).
+All 160 x 144 at 6x, grey palette; neither unused screen has a loader in either ROM. A red frame marks the unused screens.
 """
 import os, sys
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'roms', 'jp_rev_a', 'experiments', 'unidentified')
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(A, 'unused_screens_pair.png')
-L = Image.open(os.path.join(A, '23_5CC0_map_screen.png')).convert('L'); R = Image.open(os.path.join(A, '25_7820_map_screen.png')).convert('L')
+ROM = np.frombuffer(open(sys.argv[1], 'rb').read(), np.uint8)
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(A, 'unused_screens_pair.png')
+def off(b, a): return b * 0x4000 + (a - 0x4000)
+PAL = np.array([255, 170, 85, 0], np.uint8)
+def shipped():
+    v = np.zeros(0x2000, np.uint8)
+    v[0x1000:0x1800] = ROM[off(0x15, 0x6C00):off(0x15, 0x6C00) + 0x800]; v[0x800:0xF00] = ROM[off(0x15, 0x7400):off(0x15, 0x7400) + 0x700]
+    m = ROM[off(0x24, 0x5180):off(0x24, 0x5180) + 0x240]
+    img = np.zeros((144, 160), np.uint8)
+    for r in range(18):
+        for c in range(20):
+            i = int(m[r * 32 + c]); a = 0x1000 + 16 * i if i < 128 else 0x800 + 16 * (i - 128)
+            for y in range(8):
+                b0, b1 = int(v[a + 2 * y]), int(v[a + 2 * y + 1])
+                for x in range(8): img[r * 8 + y, c * 8 + x] = PAL[((b1 >> (7 - x)) & 1) << 1 | ((b0 >> (7 - x)) & 1)]
+    return Image.fromarray(img).resize((960, 864), Image.NEAREST)
+P = [shipped(), Image.open(os.path.join(A, '23_5CC0_map_screen.png')).convert('L'), Image.open(os.path.join(A, '25_7820_map_screen.png')).convert('L')]
 def fnt(sz, bold=True):
     for q in ('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if bold else ''), '/usr/share/fonts/dejavu/DejaVuSans%s.ttf' % ('-Bold' if bold else '')):
         if os.path.exists(q): return ImageFont.truetype(q, sz)
     return ImageFont.load_default(size=sz)
-f1, f2 = fnt(30), fnt(21, False)
-M, GAP, TOP = 24, 32, 110
-im = Image.new('L', (2 * M + L.width + GAP + R.width, TOP + max(L.height, R.height) + M), 255); d = ImageDraw.Draw(im)
-for x, pic, t1, t2, t3 in ((M, L, 'Unused image-exchange stand-by screen', 'map 23:5CC0 + tiles 14:4000-502F (mode $0E); drawn from the ROM bytes',
-                            'no code loads the map or the tiles, in either ROM'),
-                           (M + L.width + GAP, R, 'Unused one-page main menu ("DEBA GAME")', 'map 25:7820 + tiles 17:5500-67FF; BGB, patched-ROM capture',
-                            'no code loads the map or the tiles, in either ROM')):
-    d.text((x, 14), t1, fill=0, font=f1); d.text((x, 54), t2, fill=70, font=f2); d.text((x, 80), t3, fill=70, font=f2)
-    im.paste(pic, (x, TOP)); d.rectangle([x - 1, TOP - 1, x + pic.width, TOP + pic.height], outline=0, width=2)
+f0, f1, f2 = fnt(34), fnt(28), fnt(20, False)
+M, GAP, BIG, TOP = 24, 28, 64, 170
+CAP = [('Used: the stand-by screen the game shows', 'map 24:5180 + tiles 15:6C00 / 15:7400 (mode $0E), from the ROM bytes', 'background layer only; the game shows it inverted', False),
+       ('Unused: the alternate stand-by screen', 'map 23:5CC0 + tiles 14:4000-502F, from the ROM bytes', 'no code loads the map or the tiles, in either ROM', True),
+       ('Unused: the one-page main menu ("DEBA GAME")', 'map 25:7820 + tiles 17:5500-67FF; BGB, patched-ROM capture', 'no code loads the map or the tiles, in either ROM', True)]
+xs = [M, M + 960 + GAP, M + 2 * 960 + GAP + BIG]
+im = Image.new('RGB', (xs[2] + 960 + M, TOP + 864 + M), (255, 255, 255)); d = ImageDraw.Draw(im)
+d.text((xs[0], 12), 'The image-exchange stand-by screen: used and unused', fill=(0, 0, 0), font=f0)
+d.text((xs[2], 12), 'An unused main menu', fill=(0, 0, 0), font=f0)
+d.line([(xs[2] - BIG // 2, 12), (xs[2] - BIG // 2, TOP + 864)], fill=(160, 160, 160), width=3)
+for x, pic, (t1, t2, t3, unused) in zip(xs, P, CAP):
+    d.text((x, 62), t1, fill=(200, 0, 0) if unused else (0, 0, 0), font=f1); d.text((x, 102), t2, fill=(70, 70, 70), font=f2); d.text((x, 130), t3, fill=(70, 70, 70), font=f2)
+    im.paste(pic.convert('RGB'), (x, TOP))
+    d.rectangle([x - 4, TOP - 4, x + pic.width + 3, TOP + pic.height + 3], outline=(220, 0, 0) if unused else (0, 0, 0), width=5 if unused else 2)
 im.save(OUT, optimize=True); print(OUT, im.size)

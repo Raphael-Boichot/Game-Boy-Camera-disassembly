@@ -1546,5 +1546,16 @@ if A.roundtrip:
         shutil.rmtree(tmp, ignore_errors=True)
 
 print()
+# The owner's notes (2026-11-28): an HTML comment "<!-- CLAUDE-FIXME: ... -->" in any tracked text file is a request to the assistant.
+# Each one is reported here as a warning until it is done and removed; the example of the README's first line is kept (owner) and skipped.
+_fx = 0
+for _f in subprocess.run(['git', '-C', ROOT, 'ls-files'], capture_output=True, text=True).stdout.split('\n'):
+    if not _f or not _f.endswith(('.md', '.txt', '.py', '.csv', '.asm', '.inc', '.html', '.c', '.h', '.sh', '.m')) or '/src/' in _f: continue
+    try: _t = open(P(_f), encoding='utf-8', errors='replace').read()
+    except OSError: continue
+    for _m in re.finditer(r'CLAUDE-FIXME:?\s*(.*?)\s*(?:-->|$)', _t, re.M):
+        if 'keep this line as example' in _m.group(1) or _f.startswith('tools/check_repo_consistency'): continue
+        _fx += 1; warn('fixme', '%s:%d: %s' % (_f, _t.count('\n', 0, _m.start()) + 1, _m.group(1)[:160]))
+if not _fx: ok('fixme', 'no CLAUDE-FIXME note open (the README line 1 example excepted)')
 print('%d failed, %d warnings, %d skipped' % (len(FAIL), len(WARN), len(SKIP)))
 sys.exit(1 if FAIL else 0)

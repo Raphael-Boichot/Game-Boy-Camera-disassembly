@@ -4,11 +4,14 @@
 
   tools/jp/secret_screens_pair.py [OUT.png]    (default roms/jp_rev_a/experiments/secret/secret_calibration_screens.png)
 
-Inputs: the four BGB screenshots of roms/jp_rev_a/experiments/secret/ made by tools/jp/calib_screens_capture.py (Japanese ROM, synthetic saves;
-its docstring has the runs):
-  factory_calibration_wait_bgb.bmp / factory_calibration_end_bgb.bmp   save of $AA: STORE / PLEASE WAIT, then STORE / END
-  calib_sanity_check_ok_bgb.bmp / calib_sanity_check_ng_bgb.bmp       every button except B held: OK with the blank record, NG with the
-                                                                      intense-light record of camera CE10245109 (§18.13)
+Inputs, in roms/jp_rev_a/experiments/secret/:
+  factory_calibration_wait_bgb.bmp / factory_calibration_end_bgb.bmp   BGB, save of $AA: STORE / PLEASE WAIT, then STORE / END
+                                                                      (tools/jp/calib_screens_capture.py)
+  calib_sanity_check_ok_core.png / calib_sanity_check_ng_core.png     the project's core with its sensor model, lens covered, every button
+                                                                      except B held (tools/jp/calib_screens_core.py; owner 2026-11-28: the
+                                                                      real CHECK values of a factory save): OK with a factory-fresh save as
+                                                                      it is, NG with its tolerance bytes and the intense-light vector of
+                                                                      camera CE10245109 (§18.13)
 The factory calibration is shown through the blank record; holding every button opens the same code (0A:6B73), but BGB reads a demo byte of
 $FF as no key (docs 8)."""
 import os, sys
@@ -17,6 +20,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(os.path.dirn
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(A, 'secret_calibration_screens.png')
 SC = 3
 def gray(fn):
+    if fn.endswith('.png'):                                    # the core's screens are already in the four greys
+        im = Image.open(os.path.join(A, fn)).convert('RGB'); return im.resize((im.width * SC, im.height * SC), Image.NEAREST)
     """BGB's green palette -> the four Game Boy greys (owner 2026-11-01): the screen colours, darkest to lightest, become 0 / 85 / 170 / 255"""
     im = Image.open(os.path.join(A, fn)).convert('RGB'); cols = sorted({c for c in im.getdata()}, key=lambda c: 299 * c[0] + 587 * c[1] + 114 * c[2])
     shade = {c: (0, 85, 170, 255)[round(3 * i / max(1, len(cols) - 1))] if len(cols) < 4 else (0, 85, 170, 255)[min(3, i)] for i, c in enumerate(cols)}
@@ -40,12 +45,12 @@ cols = [('Factory calibration', 'Hold every button (A + B + SELECT + START + the
          [('factory_calibration_wait_bgb.bmp', 'during: STORE / PLEASE WAIT'), ('factory_calibration_end_bgb.bmp', 'done: STORE / END')]),
         ('Fast calibration sanity check', 'Hold A + SELECT + START + Up + Down + Left + Right (every button except B) while switching on',
          'Measures again, writes nothing, and compares the new slot 10 and 11 (GAIN8, GAINA) with the stored ones, against the two tolerance bytes shown top right: OK (tune $16) or NG (tune $29), then loops until power-off (0A:6A7B, Cam_CalibSanityCheck).',
-         [('calib_sanity_check_ok_bgb.bmp', 'blank record: OK (9F within AA)'), ('calib_sanity_check_ng_bgb.bmp', 'intense-light record: NG (B2 > AA)')])]
+         [('calib_sanity_check_ok_core.png', 'factory save, dark: OK (04 within 1B)'), ('calib_sanity_check_ng_core.png', 'calibrated in strong light: NG (41 > 1B)')])]
 pics = [[gray(f) for f, _ in c[3]] for c in cols]; CW = pics[0][0].width
 blocks = [(wrap(a, f1, CW), wrap(b, f2, CW - 20), wrap(c, f3, CW)) for a, b, c, _ in cols]
 hdr = max(40 * len(a) + 20 + 30 * len(b) + 26 + 28 * len(c) for a, b, c in blocks) + 16
 ph = pics[0][0].height; body = 2 * (ph + 34) + PG
-foot = wrap('BGB screenshots of the Japanese ROM from synthetic saves (tools/jp/calib_screens_capture.py); the international ROM has the same code at the same addresses (bank $0A). BGB has no real sensor: its readings are always 0B, so the verdict here depends on the save alone. Columns per row of the check: stored value, new value, sign and difference; top right: the tolerance bytes $AFF0 / $AFF1 (1B 13 in retail saves, AA after a calibration from a blank save).', f3, 2 * CW + GAP)
+foot = wrap('Left: BGB screenshots of the Japanese ROM from a blank save (tools/jp/calib_screens_capture.py). Right: the check in the project\'s core, lens covered, from a factory-fresh save (the tolerance bytes 1B 13 and the stored GAIN8 / GAINA bytes as the camera left the factory; the save itself stays private), then from the same save with the vector of a calibration made in intense light (camera CE10245109, docs 18.13); the new readings come from the core\'s sensor model (I), the rule and the stored bytes from the ROM and the save (C; tools/jp/calib_screens_core.py). The international ROM has the same code at the same addresses (bank $0A). Columns per row of the check: stored value, new value, sign and difference, in hex; top right: the tolerance bytes $AFF0 / $AFF1.', f3, 2 * CW + GAP)
 im = Image.new('RGB', (2 * M + 2 * CW + GAP, 16 + hdr + body + 20 + 28 * len(foot) + 20), 'white'); d = ImageDraw.Draw(im)
 for k, ((_, _, _, sub), (a, b, c), pp) in enumerate(zip(cols, blocks, pics)):
     x = M + k * (CW + GAP); y = 16

@@ -14,7 +14,6 @@ Then, parallel to all this, LLMs arrived. By early 2026, they had become reliabl
 So, here is the project. Like all my previous work, it will be improved step by step—and as always, take it for what it is: free, passionate, and built for the love of reverse engineering stuff. Not satisfied by the project? Just move away.
 
 ### Project summary
-<!-- CLAUDE-FIXME: add the md5 checksums of all the roms disassembled here in this project-->
 **Levels** (`HOWTO_NEW_ROM.md` section 0; what is left for each level, and in which order: [`ROADMAP.md`](ROADMAP.md)):
 
 | ROM | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
@@ -24,6 +23,16 @@ So, here is the project. Like all my previous work, it will be improved step by 
 | Game Boy Camera Gold (USA) | done | done | done | done | done | done | partial |
 | Pocket Camera (Hello Kitty) | done | done | done | done | done | done | partial |
 | Pocket Camera Prototype (Japan) ("DEBAGAME") | done | done | done | done | done | done | partial |
+
+**The ROMs** (not in the repository; each rebuilt byte-exact from its source tree, `make check`):
+
+| ROM | md5 |
+|---|---|
+| Pocket Camera (Japan) (Rev A) | `fdcfe686cf4df461e870b6e53b2b5a8b` |
+| Game Boy Camera (USA, Europe) | `42d2f65e2549be9d1d126a6828b5d1c1` |
+| Game Boy Camera Gold (USA) | `b2999cfb6dacb439f501a71f30f91762` |
+| Pocket Camera (Hello Kitty) | `0a323bddc4f0159cea76cf44ed0c1a3c` |
+| Pocket Camera Prototype (Japan) ("DEBAGAME") | `19b50a5f67ef4f0d015e7d813370756e` |
 
 **The purpose of this project is not to make alternative Game Boy Camera roms as best open source alternatives yet exist, but to understand finely a piece of video game history and reveal definitively all the possible secrets buried into the code.**
 
@@ -54,13 +63,11 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 **Unused assets** (`tools/retail_unused_sheet.py`): the assets that no emulator replay put on screen in a run without state pokes (TCRF graphics, the unused screens drawn from their maps, blocks never shown or shown only in forced runs; docs §16.24). The scraps, the sounds never requested and the evidence of each block are in [`really_unused.md`](roms/jp_rev_a/experiments/unidentified/really_unused.md) and its evidence sheet [`really_unused.png`](tcrf_check/assets/unidentified/really_unused.png).
 
 ![The unused assets of the Japanese ROM](roms/jp_rev_a/assets/unused_sheet_jp.png)
-<!-- CLAUDE-FIXME: use a more compact arrangements so that empty area are minimized-->
 **Highlights**
 
-*The two unused full screens*: left, the alternate stand-by screen of the image exchange (map `23:5CC0` with the tiles `14:4000`); right, the one-page main menu with the "DEBA GAME" logo (map `25:7820` with the tiles `17:5500`). No code loads either of them, in either ROM (docs §16.24, §16.25).
+*The two unused full screens*, beside the screen the game really shows (framed in red: unused): the image exchange's stand-by screen as the game draws it (map `24:5180` with the tiles `15:6C00` / `15:7400`, the background layer; the game shows it inverted), its unused alternate version (map `23:5CC0` with the tiles `14:4000`), and the one-page main menu with the "DEBA GAME" logo (map `25:7820` with the tiles `17:5500`). No code loads either unused screen, in either ROM (docs §14.4, §16.24, §16.25; `tools/jp/unused_screens_pair.py`).
 
-![The unused image-exchange stand-by screen and the unused "DEBA GAME" one-page main menu, side by side](roms/jp_rev_a/experiments/unidentified/unused_screens_pair.png)
-<!-- CLAUDE-FIXME: maybe it would be clearer to present side by side the two stand-by screen (used and unused for japanese rom, then the unused DEBAGAME screen-->
+![The image-exchange stand-by screen the game shows, its unused alternate version, and the unused "DEBA GAME" one-page main menu, side by side](roms/jp_rev_a/experiments/unidentified/unused_screens_pair.png)
 *The unused ball head animation*: left, the head turn the main menu plays (frames F4 to F0 and back, on the front body); right, the twin set of frames F9 to F5 and back that no code plays (`MainMenu_SlideA_Tbl2` / `Tbl3` have no caller; same heads, another collar, on the back body it fits). A red line marks the unused tiles: the head frames F5 to F8, which nothing reads (F9 is the resting head of the menu's lower page, and the back body is used). Drawn from the ROM tiles at 4x on the game's timing (docs §16.24).
 
 ![The camera ball head turn of the main menu: the animation the game plays beside the unused twin set](roms/jp_rev_a/experiments/unidentified/main_menu_head_turn_used_vs_unused.gif)
@@ -69,16 +76,14 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 
 ![The unused hand flipping a newspaper, its nine frames animated from the ROM tiles](roms/jp_rev_a/experiments/unidentified/11_5800_hand_newspaper.gif)
 
-*An unused result message* (all three retail ROMs, not on TCRF): the result screen has 15 text strips; no code ever asks for strip `$07`, 「まだおしえたらん」 ("I won't tell you yet") in the Japanese ROM, which the international build replaced by a blank strip (docs §16.32, with the other 14 texts and the printer conditions behind *Print error #01-#04*):
+*An unused result message* (all three retail ROMs, not on TCRF): the result screen has 15 text strips; no code ever asks for strip `$07`, 「まだおしえたらん」 ("I won't tell you yet") in the Japanese ROM, which the international build replaced by a blank strip (docs §16.32, with the other 14 texts and the printer conditions behind *Print error #01-#04*; framed in red: the unused strip; `tools/jp/result_messages_sheet.py`):
 
 ![The 15 result messages, international and Japanese](roms/jp_rev_a/experiments/unused/result_messages_jp_vs_intl.png)
-<!-- CLAUDE-FIXME: focus use a red outline for unused set-->
 **Trivia**
 
-*The two hidden boot screens* (hold the buttons while switching the camera on): the **factory calibration** (every button, or a blank calibration record: STORE / PLEASE WAIT, then STORE / END; it measures the sensor and stores the calibration vector) and the **fast calibration sanity check** (every button except B: it measures again, writes nothing, and shows OK or NG for the two highest-gain references), BGB screenshots from synthetic saves (docs §8).
+*The two hidden boot screens* (hold the buttons while switching the camera on): the **factory calibration** (every button, or a blank calibration record: STORE / PLEASE WAIT, then STORE / END; it measures the sensor and stores the calibration vector) and the **fast calibration sanity check** (every button except B: it measures again, writes nothing, and shows OK or NG for the two highest-gain references). The calibration screens are BGB screenshots from a blank save; the check screens come from the project's core with its sensor model, lens covered, with the real values of a factory-fresh save (tolerance bytes `1B 13`, GAIN8 / GAINA `78` / `6A`): OK as it left the factory, NG once recalibrated in strong light (docs §8).
 
 ![The factory calibration and the fast calibration sanity check, with the button combinations that open them](roms/jp_rev_a/experiments/secret/secret_calibration_screens.png)
-<!-- CLAUDE-FIXME: use the real CHECK values taken from the factory saves-->
 *Inputs and codes* (each checked in the code, in the project's core and in BGB; docs §15, §16.18; the lines of the [GameFAQs cheats page](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/cheats) and of [TCRF](https://tcrf.net/Game_Boy_Camera) are credited where they come from):
 
 | What | How | Source, check |
@@ -155,7 +160,6 @@ Ported from the Japanese symbol file with the international tools: L0-L5 done (a
 **Unused assets** (2026-11-02, from three one-hour coverage runs of the Gold ROM in the project's core: a fresh start, the unlocking saves and a third seed; `tools/never_reached_gold.py`): of the 131 never-reached assets of the Japanese ROM, 86 are in the Gold ROM (81 at the same address, 5 moved) and no organic Gold run read them, the same leftovers as in the international ROM, with the same bytes ([`never_reached_gold.csv`](roms/gold/assets/never_reached_gold.csv); sheet below, `tools/retail_unused_sheet.py --tag gold`); 9 small blocks were read (the Space Fever II HUD bytes, as in the other builds, and the TCRF album hand gestures `13:5CA0`, which a larger tile copy of the album screen loads without showing them). The Gold edition's own content (18 blocks whose bytes differ from the international ROM: the Zelda stamps of banks $2B / $2C, the three Zelda pictures of album B with their thumbnails, the album B slot and gate tables, two icon sources) is a plain asset substitution: the same code loads it from the same places as the international stamps and album B pictures, so any player sees it. The automatic runs simply did not get there in normal play, in either build (the international run did not read the international stamps and album B pictures at these addresses either); they were read only by runs with forced states ([`gold_own_never_read.csv`](roms/gold/assets/gold_own_never_read.csv)). This is a limit of the runs, not unused content: targeted runs by key presses only (2026-11-22, `tools/gold_own_assets_run.py`, [`gold_own_organic.csv`](roms/gold/assets/gold_own_organic.csv); C, core and BGB) open album B pictures 6, 7 and 8 (every byte of the three pictures and thumbnails read, 1,504 to 1,875 bytes of each picture on screen) and place every stamp of the two Zelda categories (6 + 6, the palette's own limit: the bytes left unread in the four stamp blocks are all `$00`, so every byte that holds a Zelda stamp is read); the slot table is read whole and the gate table 28 of its 32 bytes. BGB shows the same screens ([`albumB_photos06_08_bgb.png`](roms/gold/screens/albumB_photos06_08_bgb.png), [`stamps_zelda_bgb.png`](roms/gold/screens/stamps_zelda_bgb.png)). Not read: `Unused_Photo_SaveReceived_Far_Stray46FD` (3 bytes), as its name says.
 
 ![The unused assets of the Gold ROM](roms/gold/assets/unused_sheet_gold.png)
-<!-- CLAUDE-FIXME: use a more compact arrangements so that empty area are minimized-->
 **Highlights**: the unused Super Mario World wild frame of the international section is here too; the Gold edition has no unused content of its own.
 
 **Trivia**
@@ -226,74 +230,14 @@ A hardware tester, デバガメテスター ("Debagame Tester") SECOND IMPACT Ve
 *The editor UI is a screen*: the picture TCRF shows is the unused tile map `BG_F_SCR` (`03:7481`) drawn with the editor tiles (`02:7581`, ids `$80-$FF`); and the settings font of bank `$3A` is an older one, with 反転 where bank `$03` has パレット (both in the sheet above).
 
 <!-- pcram_strings:begin -->
-*The development PC in the spare banks* (2026-11-23, `tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, 49 labels), 64 distinct strings: 5 file names or paths, 18 environment variables, 30 symbol names, 11 other (every address in [`assets/pcram_strings_proto.csv`](roms/prototype_debagame/assets/pcram_strings_proto.csv)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, MS-IME 95, `TZ=JST-9`), with an assembler toolchain on its PATH.
-<!-- CLAUDE-FIXME: next table in unreadable, too long. Use category and clear separator, change line only for new category, plus the adresses are not displayed correctly in any case, forget them-->
-| Category | String | Where (bank:address) |
-|---|---|---|
-| file name or path | `msime95.ini` | `04:4BF0` |
-| file name or path | `95.ini` | `04:4CBF` |
-| file name or path | `C:\WINDOWS\SYSTEM\KERNEL32.DLL` | `04:4F18`, `05:7C00` |
-| file name or path | `C:\Program Files\TAC95\TAC32.EXE` | `1A:7208`, `3D:61A8` |
-| file name or path | `PIFMGR.DLL` | `2B:4273`, `36:4273` |
-| environment variable | `winbootdir=C:\WINDOWS` | `1A:7280`, `3D:6220` |
-| environment variable | `COMSPEC=C:\WINDOWS\COMMAND.COM` | `1A:72A0`, `3D:5022`, `3D:6240` |
-| environment variable | `PROMPT=$p$g` | `1A:72C0`, `3D:5041`, `3D:6260` |
-| environment variable | `PATH=C:\Program Files\TAC95;C:\Program Files\Common Files\COM Corporation;D:\BC5\BIN;C:\META;C:\WINDOWS;C:\WINDOWS\COMMAND;C:\DOS;C:\NWCLIENT;C:\BAT;C:\BIN;C:\ORCADEXE;C:\P1W;C:\DEBAGAME\TOOL;C:\DEBAGAME\ISD;;C:\PROGRA~1\BORLAND\CBUILDER\BIN;C:\PROGRA~1\BORLAND\CBUILDER\BIN` | `1A:72D0`, `3D:504D`, `3D:6270` |
-| environment variable | `TEMP=C:\TEMP` | `1A:73F0`, `3D:5160`, `3D:6390` |
-| environment variable | `TMP=C:\TEMP` | `1A:7400`, `3D:516D`, `3D:63A0` |
-| environment variable | `TZ=JST-9` | `1A:7410`, `3D:5179`, `3D:63B0` |
-| environment variable | `NWLANGUAGE=NIHONGO` | `1A:7420`, `3D:5182`, `3D:63C0` |
-| environment variable | `ORCADEXE=C:\ORCADEXE\` | `1A:7440`, `3D:5195`, `3D:63E0` |
-| environment variable | `ORCADESP=C:\ORCADESP\` | `1A:7460`, `3D:51AB`, `3D:6400` |
-| environment variable | `ORCADPROJ=C:\ORCAD\` | `1A:7480`, `3D:51C1`, `3D:6420` |
-| environment variable | `ORCADUSER=C:\ORCADESP\` | `1A:74A0`, `3D:51D5`, `3D:6440` |
-| environment variable | `ISDP=340` | `1A:74C0`, `3D:51EC`, `3D:6460` |
-| environment variable | `META=c:\meta` | `1A:74D0`, `3D:51F5`, `3D:6470` |
-| environment variable | `METAUSER=c:\` | `1A:74E0`, `3D:5202`, `3D:6480` |
-| environment variable | `CMDLINE=WIN` | `1A:74F0`, `3D:520F`, `3D:6490` |
-| environment variable | `windir=C:\WINDOWS` | `1A:7500`, `3D:521B`, `3D:64A0` |
-| environment variable | `ir=C:\WINDOWS` | `3D:5014` |
-| symbol name | `LOOP_COUNT` | `11:4009` |
-| symbol name | `LOOP_COUNT2` | `11:4018` |
-| symbol name | `MABIKI2` | `11:403E` |
-| symbol name | `MABIKI_BYTE` | `11:404A` |
-| symbol name | `MABIKI_BYTE2` | `11:405E` |
-| symbol name | `MABIKI_MODE` | `11:406F` |
-| symbol name | `MABIKI_MODE2` | `11:407F` |
-| symbol name | `MAIN_AFURE` | `11:4099` |
-| symbol name | `MAIN_MENU` | `11:40A8` |
-| symbol name | `MAIN_SUB` | `11:40B6` |
-| symbol name | `MAKE_BANK` | `11:40C3` |
-| symbol name | `MAKE_CONFIG` | `11:40D1` |
-| symbol name | `MAKE_EMI` | `11:40F4` |
-| symbol name | `MAKE_MENU` | `11:4112` |
-| symbol name | `MAKE_MOVIE` | `11:4120` |
-| symbol name | `MEN_CHG_F` | `11:4139` |
-| symbol name | `MEN_CHG_M` | `11:4147` |
-| symbol name | `MEN_FADE` | `11:4155` |
-| symbol name | `MEN_FADE_C` | `11:4162` |
-| symbol name | `MEN_FADE_CLR` | `11:4171` |
-| symbol name | `MEN_FADE_DEC` | `11:4182` |
-| symbol name | `MEN_FADE_END` | `11:4193` |
-| symbol name | `MEN_FADE_F` | `11:41A4` |
-| symbol name | `MEN_FADE_SET` | `11:41B3` |
-| symbol name | `MEN_FADE_T` | `11:41C4` |
-| symbol name | `MIRROR_CHR` | `11:41D3` |
-| symbol name | `MIRROR_LINE` | `11:41E2` |
-| symbol name | `MIRROR_MODE` | `11:41F2` |
-| symbol name | `CLRCHR_SET` | `35:75DF` |
-| symbol name | `CNF_CUR` | `35:75EE` |
-| other | `7E,VK_F15,vf` | `04:5370` |
-| other | `MS-IME` | `04:5570` |
-| other | `MSIMEGUID` | `04:55F0` |
-| other | `DEFROMA` | `04:5670` |
-| other | `MSIMECOLOR` | `04:57F0` |
-| other | `MSIMEKEY` | `04:5870` |
-| other | `MAKE_EDIT_DITH` | `11:40E1` |
-| other | `E_GALLERY` | `11:4104` |
-| other | `WINDOWS VMM 4.0` | `2B:4205`, `36:4205` |
-| other | `Terminal` | `2B:4305`, `36:4305` |
-| other | `DOSIME` | `2B:4371`, `36:4371` |
+*The development PC in the spare banks* (2026-11-23, `tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, 49 labels), 64 distinct strings: 5 file names or paths, 18 environment variables, 30 symbol names, 11 other (the addresses are in [`assets/pcram_strings_proto.csv`](roms/prototype_debagame/assets/pcram_strings_proto.csv)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, `msime95.ini`, `NWLANGUAGE=NIHONGO`, `TZ=JST-9`) whose PATH names `C:\DEBAGAME\TOOL` and `C:\DEBAGAME\ISD`, Borland C++ (`D:\BC5\BIN`, C++Builder) and OrCAD. Symbol name: a name of the symbol tables of the older builds (`disasm/leftover_symtab_proto.csv`); the strings are only listed, what each program is is not checked.
+
+| Category | Strings (separated by ·) |
+|---|---|
+| file name or path (5) | `msime95.ini` · `95.ini` · `C:\WINDOWS\SYSTEM\KERNEL32.DLL` · `C:\Program Files\TAC95\TAC32.EXE` · `PIFMGR.DLL` |
+| environment variable (18) | `winbootdir=C:\WINDOWS` · `COMSPEC=C:\WINDOWS\COMMAND.COM` · `PROMPT=$p$g` · `PATH=C:\Program Files\TAC95;C:\Program Files\Common Files\COM Corporation;D:\BC5\BIN;C:\META;C:\WINDOWS;C:\WINDOWS\COMMAND;C:\DOS;C:\NWCLIENT;C:\BAT;C:\BIN;C:\ORCADEXE;C:\P1W;C:\DEBAGAME\TOOL;C:\DEBAGAME\ISD;;C:\PROGRA~1\BORLAND\CBUILDER\BIN;C:\PROGRA~1\BORLAND\CBUILDER\BIN` · `TEMP=C:\TEMP` · `TMP=C:\TEMP` · `TZ=JST-9` · `NWLANGUAGE=NIHONGO` · `ORCADEXE=C:\ORCADEXE\` · `ORCADESP=C:\ORCADESP\` · `ORCADPROJ=C:\ORCAD\` · `ORCADUSER=C:\ORCADESP\` · `ISDP=340` · `META=c:\meta` · `METAUSER=c:\` · `CMDLINE=WIN` · `windir=C:\WINDOWS` · `ir=C:\WINDOWS` |
+| symbol name (30) | `LOOP_COUNT` · `LOOP_COUNT2` · `MABIKI2` · `MABIKI_BYTE` · `MABIKI_BYTE2` · `MABIKI_MODE` · `MABIKI_MODE2` · `MAIN_AFURE` · `MAIN_MENU` · `MAIN_SUB` · `MAKE_BANK` · `MAKE_CONFIG` · `MAKE_EMI` · `MAKE_MENU` · `MAKE_MOVIE` · `MEN_CHG_F` · `MEN_CHG_M` · `MEN_FADE` · `MEN_FADE_C` · `MEN_FADE_CLR` · `MEN_FADE_DEC` · `MEN_FADE_END` · `MEN_FADE_F` · `MEN_FADE_SET` · `MEN_FADE_T` · `MIRROR_CHR` · `MIRROR_LINE` · `MIRROR_MODE` · `CLRCHR_SET` · `CNF_CUR` |
+| other (11) | `7E,VK_F15,vf` · `MS-IME` · `MSIMEGUID` · `DEFROMA` · `MSIMECOLOR` · `MSIMEKEY` · `MAKE_EDIT_DITH` · `E_GALLERY` · `WINDOWS VMM 4.0` · `Terminal` · `DOSIME` |
 <!-- pcram_strings:end -->
 
 **Trivia**
@@ -381,28 +325,42 @@ Details and counts: [`docs/01_toolchain_and_status.md`](docs/01_toolchain_and_st
 
 ## Sources
 
-Every public source the project used since the start, in one place.
-<!-- CLAUDE-FIXME: Use a concise description of what have been used -->
-- The Cutting Room Floor, page [Game Boy Camera](https://tcrf.net/Game_Boy_Camera), revision read: [1968673](https://tcrf.net/index.php?title=Game_Boy_Camera&oldid=1968673)
-- Jonathan Traynor's blog post "Secrets of the Pocket Camera" (jofamo.com): [original address](https://www.jofamo.com/blog/secrets-of-the-pocket-camera) (the site is dead), read from the [Wayback Machine copy of 2025-09-27](https://web.archive.org/web/20250927101352/https://www.jofamo.com/blog/secrets-of-the-pocket-camera), 48 pages
-- [GameFAQs, Game Boy Camera cheats](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/cheats) (the game's [FAQ list](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/faqs) was also given by the owner; the README cites no individual FAQ)
-- [Nintendo Wiki (Fandom), Totaka's Song](https://nintendo.fandom.com/wiki/Totaka%27s_Song)
-- [cristofercruz/gb-camera-frames](https://github.com/cristofercruz/gb-camera-frames) (`gbc-fr.py`)
-- [HerrZatacke/dither-pattern-gen](https://github.com/HerrZatacke/dither-pattern-gen) (MIT; read at `master` b153952, 2023-02-10)
-- MAME, `src/devices/bus/gameboy/camera.cpp` (BSD-3-Clause, header "Vas Crabb")
-- [Mitsubishi M64282FP datasheet](https://github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam/blob/main/Docs%20and%20research/Bibliography/Mitsubishi%20Integrated%20Circuit%20M64282FP%20Image%20Sensor.pdf), ver. 1.1E (the bibliography of the owner's Mitsubishi-M64282FP-dashcam repository)
-- The Funtography guide: the Internet Archive item [Nintendo Game Boy Camera Funtography Guide](https://archive.org/details/nintendofuntographyguide) (1998, described there as a Nintendo Power guide; this README calls it "the US manual")
-- [GameFAQs map "Game Boy Camera - Menu Guide"](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/map/63-menu-guide) by FunkyLizard (fan-made, same five sections; the picture itself is titled "Menu of Gamboy Camera")
-- [The Spriters Resource, Game Boy Camera](https://www.spriters-resource.com/game_boy_gbc/gameboycamera/): 16 sheets (17 files kept in `source/Spriter_ressources_check/`, one a byte-identical duplicate)
-- Pan Docs: [Game Boy Camera](https://gbdev.io/pandocs/Gameboy_Camera.html), [Game Boy Printer](https://gbdev.io/pandocs/Gameboy_Printer.html) and the SGB [Border Commands](https://gbdev.io/pandocs/SGB_Command_Border.html) page; checked against the whole of Pan Docs on 2026-11-22 (docs §21)
-- [mgbdis](https://github.com/mattcurrie/mgbdis) master (commit 95d951a, after the v3.0 tag) and rgbds v1.0.4 (`rgbasm`, `rgblink`, `rgbfix`; rgbds address not recorded)
-- [BGB](https://bgb.bircd.org/) 1.5.x (run under Wine, headless)
-- [Raphael-Boichot/Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor](https://github.com/Raphael-Boichot/Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor), folders `Research on real camera 2024` and `Research on real Camera`
-- [AntonioND/gbcam-rev-engineer](https://github.com/AntonioND/gbcam-rev-engineer)
-- [gbdev.io/pandocs/](https://gbdev.io/pandocs/)
-- [Raphael-Boichot/Game-Boy-Printer-disassembly](https://github.com/Raphael-Boichot/Game-Boy-Printer-disassembly)
-<!-- CLAUDE-FIXME: feel free to complete if I forgot a source, group by authors-->
-## Aknowledgements
+Every public source the project used since the start, in one place, grouped by author; what was taken from each, in a few words. Nothing here outranks the ROM: what a source says and the ROM cannot confirm is tagged **I** or **?**, never **C**.
+
+**Raphaël Boichot (the owner)**
+- [Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor](https://github.com/Raphael-Boichot/Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor): bus-analyser recordings of two real cameras and calibration saves (§18.4-18.6, §18.13).
+- [Mitsubishi-M64282FP-dashcam](https://github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam), its bibliography: the [M64282FP datasheet](https://github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam/blob/main/Docs%20and%20research/Bibliography/Mitsubishi%20Integrated%20Circuit%20M64282FP%20Image%20Sensor.pdf) (register names and bits, §18) and the Japanese M64283FP datasheet (the light-response curves of the sensor model, §19.12).
+- [Game-Boy-Printer-disassembly](https://github.com/Raphael-Boichot/Game-Boy-Printer-disassembly): the printer firmware's protocol, limits and timing (§17.10, §21.3).
+
+**The Cutting Room Floor** (community wiki)
+- [Game Boy Camera](https://tcrf.net/Game_Boy_Camera), revision [1968673](https://tcrf.net/index.php?title=Game_Boy_Camera&oldid=1968673): the list of unused and hidden content behind the TCRF checklist (§15, §16.24, §16.29).
+- [Game Boy Camera/Regional Differences](https://tcrf.net/Game_Boy_Camera/Regional_Differences), revision [1846909](https://tcrf.net/index.php?title=Game_Boy_Camera/Regional_Differences&oldid=1846909): the differences between the Japanese and international builds (§15).
+
+**gbdev community**
+- [Pan Docs](https://gbdev.io/pandocs/) ([Camera](https://gbdev.io/pandocs/Gameboy_Camera.html), [Printer](https://gbdev.io/pandocs/Gameboy_Printer.html), [SGB borders](https://gbdev.io/pandocs/SGB_Command_Border.html)): the `$A000` register and the SGB border layout; the whole of it cross-checked (§21).
+- rgbds 1.0.4 (`rgbasm`, `rgblink`, `rgbfix`): the assembler of every byte-exact rebuild (§1.1).
+
+**Other authors**
+- AntonioND, [gbcam-rev-engineer](https://github.com/AntonioND/gbcam-rev-engineer): measurements of the sensor registers, the P/M bits of `$A000` (§18.9).
+- Andreas Hahne (HerrZatacke), [dither-pattern-gen](https://github.com/HerrZatacke/dither-pattern-gen) (`master` b153952): the dither-matrix cell order (§18.12).
+- Cristofer Cruz, [gb-camera-frames](https://github.com/cristofercruz/gb-camera-frames): the frame and wild-frame layout constants (§16.23).
+- Jonathan Traynor, "Secrets of the Pocket Camera" (jofamo.com, [Wayback copy of 2025-09-27](https://web.archive.org/web/20250927101352/https://www.jofamo.com/blog/secrets-of-the-pocket-camera)): claims on the Album B pictures, BGM 04, the P.VOICE and the character table (§16.27).
+- FunkyLizard, [Game Boy Camera - Menu Guide](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/map/63-menu-guide) (GameFAQs): a second reading of the menu tree (§16.11).
+- Vas Crabb, MAME `src/devices/bus/gameboy/camera.cpp`: the MAC-GBD window and a simple sensor model (§9, §18.12).
+- Matt Currie, [mgbdis](https://github.com/mattcurrie/mgbdis) (commit 95d951a): the disassembler (§1.1).
+- beware, [BGB](https://bgb.bircd.org/) 1.5.x: the emulator behind every "BGB" check (§16.6, §17).
+- Untoxa, [gb-photo](https://github.com/untoxa/gb-photo): named only, to identify a third-party save (§3.8).
+
+**Nintendo and community references**
+- The Funtography guide ([Internet Archive](https://archive.org/details/nintendofuntographyguide), 1998, Nintendo Power): menu names and the five flowcharts (§16).
+- [GameFAQs cheats](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/cheats) and [FAQs](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/faqs): the cheat and secret list, each line tried in BGB (§16.18).
+- [The Spriters Resource, Game Boy Camera](https://www.spriters-resource.com/game_boy_gbc/gameboycamera/): 16 sheets matched tile by tile against the ROM (§1.1.1, §16.13).
+- [Nintendo Wiki (Fandom), Totaka's Song](https://nintendo.fandom.com/wiki/Totaka%27s_Song): the tune of the "no blank frames" screen (§16.20).
+- [みんなで決めるゲーム音楽ベスト100まとめwiki, ポケットカメラ](https://w.atwiki.jp/gamemusicbest100/pages/6150.html): composers and a track list, matched against the song table (§16.37).
+
+Not public, so not listed: the real saves are the owner's and Cristofer Cruz's (§3, §11; only the three calibration saves of camera `CE10245109` are kept, in `sensor/calibration_saves/`); the ROMs (md5 above).
+
+## Acknowledgements
 
 - [Cristopher Cruz](https://github.com/cristofercruz) for sharing saves from Japanese Camera from a seller's box (so totally new, out of factory). Saves are undisclosed (but heavily analyzed) following author's request.
-- All people from the Game Boy community that rendered this project possible, to name few: [Untoxa](https://github.com/untoxa) (gb-photo), [Andreas Hahne](https://github.com/HerrZatacke) (sensor sniffing and dither matrix explanation), Jeff Frohwein (the starting point), Rabidrodent (comprehensive assets for validation). List to be continued <!-- CLAUDE-FIXME: feel free to complete if I forgot somebody-->
+- All people from the Game Boy community that rendered this project possible, to name few: [Untoxa](https://github.com/untoxa) (gb-photo), [Andreas Hahne](https://github.com/HerrZatacke) (sensor sniffing and dither matrix explanation), Jeff Frohwein (the starting point), Rabidrodent (comprehensive assets for validation), AntonioND (sensor register measurements), Jonathan Traynor ("Secrets of the Pocket Camera"), Furrtek (scope measurements of the printer head, through the printer disassembly), Matt Currie (mgbdis), beware (BGB), Vas Crabb (MAME's camera device), FunkyLizard (the menu guide), the editors of The Cutting Room Floor and of Pan Docs. List to be continued.
