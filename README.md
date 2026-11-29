@@ -135,7 +135,9 @@ Ported from the Japanese tables: L0-L5 done, L6 partial ([`roms/us_eu/`](roms/us
 *An unused wild frame* (international and Gold ROMs, not on TCRF): the wild-frame table keeps 8 pages but the picker offers 7; the 8th is the Super Mario World frame without its TM mark (docs/20):
 
 ![The Super Mario World wild frame and its unused copy without TM](tcrf_check/assets/hidden/wild_frame_smw_unused.png)
-<!-- CLAUDE-FIXME: Any Game genie code to restore the 8th frame ?-->
+Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international and Gold ROMs): it raises the page count of `WildFramePicker_ReadKeys` from 7 to 8 (`ld c,$07` at `08:5331`, the byte `08:5332` `$07` -> `$08`; no other bank holds `$07` at `$5332`). In the project's core, keys only, the picker then goes 0-6, 7, 0 and reads the 4,480 bytes of page 7 (`tools/jp/wild_frame8_gg.py`, C in the core; not tried on a Game Genie):
+
+![Wild frame No. 08 with the Game Genie code](tcrf_check/assets/hidden/wild_frame8_gg.png)
 *The unused result message*: strip `$07` is blank here (the Japanese section shows both builds).
 
 **Trivia**
@@ -146,6 +148,7 @@ Ported from the Japanese tables: L0-L5 done, L6 partial ([`roms/us_eu/`](roms/us
 | The 14 album B unlock conditions (B17-B30) | the counters of the GameFAQs list, at the page's thresholds; B19 needs 15 transferred pictures, not 5 | GameFAQs; the unlock routine `02:4D01` called at and below each threshold, C (docs §16.18) |
 | Stamps go the other way | hold A with a stamp selected | GameFAQs; BGB on both ROMs, C |
 | Receive by browsing the partner's album | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section) | this project; BGB, C |
+| The unused 8th wild frame | Game Genie `083-32A-FA6` (above) | this project; the core, C |
 
 ### Game Boy Camera Gold (USA)
 
@@ -167,6 +170,7 @@ Ported from the Japanese symbol file with the international tools: L0-L5 done (a
 | What | How | Source, check |
 |---|---|---|
 | Receive by browsing the partner's album | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section) | this project; BGB, C |
+| The unused 8th wild frame | Game Genie `083-32A-FA6` (international section) | this project; the core, C |
 
 ### Pocket Camera (Hello Kitty) (prototype)
 
@@ -331,7 +335,7 @@ Every public source the project used since the start, in one place, grouped by a
 - [Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor](https://github.com/Raphael-Boichot/Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor): bus-analyser recordings of two real cameras and calibration saves (§18.4-18.6, §18.13).
 - [Mitsubishi-M64282FP-dashcam](https://github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam), its bibliography: the [M64282FP datasheet](https://github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam/blob/main/Docs%20and%20research/Bibliography/Mitsubishi%20Integrated%20Circuit%20M64282FP%20Image%20Sensor.pdf) (register names and bits, §18) and the Japanese M64283FP datasheet (the light-response curves of the sensor model, §19.12).
 - [Game-Boy-Printer-disassembly](https://github.com/Raphael-Boichot/Game-Boy-Printer-disassembly): the printer firmware's protocol, limits and timing (§17.10, §21.3).
-<!-- CLAUDE-FIXME: And the SRAM coverage ! https://github.com/Raphael-Boichot/Inject-pictures-in-your-Game-Boy-Camera-saves -->
+- [Inject-pictures-in-your-Game-Boy-Camera-saves](https://github.com/Raphael-Boichot/Inject-pictures-in-your-Game-Boy-Camera-saves): the SRAM map that was the starting point of docs §3 (its facts not traced in the code are the rows tagged **B**), the image-tag checksum scheme (§6), the structure of the Hello Kitty save ([`roms/hello_kitty/`](roms/hello_kitty/README.md)), and `Data_injector.m` / `checksum.m`, ported for the unlocking saves (`tools/make_unlocked_saves.py`).
 
 **The Cutting Room Floor** (community wiki)
 - [Game Boy Camera](https://tcrf.net/Game_Boy_Camera), revision [1968673](https://tcrf.net/index.php?title=Game_Boy_Camera&oldid=1968673): the list of unused and hidden content behind the TCRF checklist (§15, §16.24, §16.29).
@@ -343,17 +347,15 @@ Every public source the project used since the start, in one place, grouped by a
 
 **Other authors**
 - AntonioND, [gbcam-rev-engineer](https://github.com/AntonioND/gbcam-rev-engineer): measurements of the sensor registers, the P/M bits of `$A000` (§18.9).
-- Andreas Hahne (HerrZatacke), [dither-pattern-gen](https://github.com/HerrZatacke/dither-pattern-gen) (`master` b153952): the dither-matrix cell order (§18.12).
-- Cristofer Cruz, [gb-camera-frames](https://github.com/cristofercruz/gb-camera-frames): the frame and wild-frame layout constants (§16.23).
+- [Andreas Hahne](https://github.com/HerrZatacke) (HerrZatacke): the sensor sniffing and the explanation of the dither matrix; [dither-pattern-gen](https://github.com/HerrZatacke/dither-pattern-gen) (`master` b153952): the dither-matrix cell order (§18.12).
+- [Cristofer Cruz](https://github.com/cristofercruz): the saves of Japanese cameras from a seller's box, so new and out of the factory (undisclosed at his request, but heavily analysed: §3, §11); [gb-camera-frames](https://github.com/cristofercruz/gb-camera-frames): the frame and wild-frame layout constants (§16.23).
 - Jonathan Traynor, "Secrets of the Pocket Camera" (jofamo.com, [Wayback copy of 2025-09-27](https://web.archive.org/web/20250927101352/https://www.jofamo.com/blog/secrets-of-the-pocket-camera)): claims on the Album B pictures, BGM 04, the P.VOICE and the character table (§16.27).
 - FunkyLizard, [Game Boy Camera - Menu Guide](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/map/63-menu-guide) (GameFAQs): a second reading of the menu tree (§16.11).
 - Vas Crabb, MAME `src/devices/bus/gameboy/camera.cpp`: the MAC-GBD window and a simple sensor model (§9, §18.12).
 - Matt Currie, [mgbdis](https://github.com/mattcurrie/mgbdis) (commit 95d951a): the disassembler (§1.1).
 - beware, [BGB](https://bgb.bircd.org/) 1.5.x: the emulator behind every "BGB" check (§16.6, §17).
-- Untoxa, [gb-photo](https://github.com/untoxa/gb-photo): named only, to identify a third-party save (§3.8).
-- https://github.com/Raphael-Boichot/Inject-pictures-in-your-Game-Boy-Camera-saves
+- [Untoxa](https://github.com/untoxa), [gb-photo](https://github.com/untoxa/gb-photo): named only, to identify a third-party save (§3.8).
 - Yuko Sasaki for help in Japanese cryptic pun translations
-<!-- CLAUDE-FIXME: List cristofer cruz, beware, untoxa and andreas ahne only in this section, merge the facts, check other authors too -->
 
 **Nintendo and community references**
 - The Funtography guide ([Internet Archive](https://archive.org/details/nintendofuntographyguide), 1998, Nintendo Power): menu names and the five flowcharts (§16).
@@ -366,5 +368,4 @@ Not public, so not listed: the real saves are the owner's and Cristofer Cruz's (
 
 ## Acknowledgements
 
-- [Cristofer Cruz](https://github.com/cristofercruz) for sharing saves from Japanese Camera from a seller's box (so totally new, out of factory). Saves are undisclosed (but heavily analyzed) following author's request.
-- All people from the Game Boy community that rendered this project possible, to name few: [Untoxa](https://github.com/untoxa) (gb-photo), [Andreas Hahne](https://github.com/HerrZatacke) (sensor sniffing and dither matrix explanation), Jeff Frohwein (the starting point), Rabidrodent (comprehensive assets for validation), AntonioND (sensor register measurements), Jonathan Traynor ("Secrets of the Pocket Camera"), Furrtek (scope measurements of the printer head, through the printer disassembly), Matt Currie (mgbdis), beware (BGB), Vas Crabb (MAME's camera device), FunkyLizard (the menu guide), the editors of The Cutting Room Floor and of Pan Docs. List to be continued.
+- All people from the Game Boy community that rendered this project possible: every author of the Sources above (listed there once, with what the project owes them) and, to name a few more: Jeff Frohwein (the starting point), Rabidrodent (comprehensive assets for validation), Furrtek (scope measurements of the printer head, through the printer disassembly). List to be continued.
