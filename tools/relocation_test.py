@@ -22,9 +22,12 @@ ap.add_argument('--banks', default='03,04,06,07,08,09,27'); ap.add_argument('--s
 ap.add_argument('--corpus', default='/home/claude/gbcam_jp/unlock_runs/f1_organic/corpus.jsonl')
 ap.add_argument('--saves', default='/home/claude/gbcam_jp/saves_unl,/home/claude/gbcam_jp/saves')
 ap.add_argument('--limit', type=int, default=0); ap.add_argument('--entries', default='', help='only these corpus entries (comma separated)'); ap.add_argument('--no-md5', action='store_true', help='the tree is a modified one (an experiment): do not require the original md5'); ap.add_argument('--rgbds', default=os.environ.get('RGBDS'))
-ap.add_argument('--src', default=os.path.join(REPO, 'roms', 'jp_rev_a', 'src')); ap.add_argument('--out')
+ap.add_argument('--tree', default='jp_rev_a', help='the tree preset of tools/make_source.py (jp_rev_a, us_eu, gold, ...): its md5 and fix step (2026-11-29)')
+ap.add_argument('--src'); ap.add_argument('--out')
 ap.add_argument('--worker', nargs=3, metavar=('ROM', 'OUT', 'BANK'), help=argparse.SUPPRESS)   # one replay per process: the core keeps state between ROMs
 a = ap.parse_args()
+make_source.T = make_source.TREES[a.tree]; make_source.MD5 = make_source.T['md5']
+if a.src is None: a.src = os.path.join(make_source.T['dir'], 'src')
 
 SAVES = {'_zero': bytes(0x20000), '_ff': b'\xff' * 0x20000}
 for d in a.saves.split(','):
@@ -95,7 +98,7 @@ if a.worker:
 def replay_in_process(rom, bank):
     import subprocess
     out = rom + '.json'
-    p = subprocess.run([sys.executable, os.path.abspath(__file__), '--rom', a.rom, '--core', a.core, '--corpus', a.corpus, '--saves', a.saves, '--limit', str(a.limit), '--entries', a.entries,] + (['--no-md5'] if a.no_md5 else []) + [
+    p = subprocess.run([sys.executable, os.path.abspath(__file__), '--rom', a.rom, '--core', a.core, '--corpus', a.corpus, '--saves', a.saves, '--limit', str(a.limit), '--entries', a.entries, '--tree', a.tree] + (['--no-md5'] if a.no_md5 else []) + [
                         '--worker', rom, out, '%02x' % bank], capture_output=True, text=True)
     if p.returncode: sys.exit('relocation_test: replay failed: ' + p.stderr[-500:])
     d = json.load(open(out)); return {int(k): (v[0], tuple(v[1])) for k, v in d['fp'].items()}, d['seen']

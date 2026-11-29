@@ -183,7 +183,7 @@ Each TCRF item of that page is a row of group D of `tcrf_check/TCRF_CHECKLIST.md
 | MOVIE TEST | A held | take a picture: the save screen (`GAME_SEQ` `$0C`, slot 00-29) | yes |
 | MOVIE TEST | B | when the copy mode has bit 0 set, clears that bit (I: back to the moving picture); otherwise back to the menu | partly |
 | MOVIE TEST | Start | settings (`GAME_SEQ` `$09`) | yes |
-| settings | Left / Right, Up / Down held | repeat every 4 frames after a first delay (Left / Right only on three of the rows); B or Start leaves; Select is not tested | partly |
+| settings | Left / Right, Up / Down held | repeat every 4 frames after a first delay (Left / Right only on three of the rows); B or Start leaves; the code reads no Select key on this screen | partly |
 | GALLERY | Up / Down held | next / previous photo, 00-29, every frame while held | yes |
 | GALLERY | B held | back to the menu (the photo number moves on by one first) | no |
 | COM | A | start the exchange (this unit becomes the master) | yes |
