@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every page of every stamp category of the international (or Gold) ROM walked with the keys only, in the project's core (ROADMAP item 17,
+"""Every page of every stamp category of the international, Gold (or, since 2026-11-29, Japanese) ROM walked with the keys only, in the project's core (ROADMAP item 17,
 2026-11-29: "the other pages of the international stamp category 3 (Mario and Luigi), never walked", docs §16.6).
 
   tools/intl_stamp_walk.py ROM [--tag us|gold] [--sheet roms/us_eu/assets/stamp_pages_us.png] [--report roms/us_eu/assets/stamp_pages_us.csv]
@@ -17,9 +17,9 @@ stamps taken, the sheet bytes of Stamp_PageGfxTbl read, the ROM ranges of the st
 import argparse, csv, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE); sys.path.insert(0, os.path.join(HERE, 'jp'))
-ap = argparse.ArgumentParser(); ap.add_argument('rom'); ap.add_argument('--tag', default='us', choices=['us', 'gold'])
-ap.add_argument('--sheet'); ap.add_argument('--report'); ap.add_argument('--cats', default='all', help='comma-separated category numbers (default all)'); a = ap.parse_args()
-F = dict(us='us_eu', gold='gold')[a.tag]
+ap = argparse.ArgumentParser(); ap.add_argument('rom'); ap.add_argument('--tag', default='us', choices=['us', 'gold', 'jp'])
+ap.add_argument('--sheet'); ap.add_argument('--report'); ap.add_argument('--union', help='write the union of the ROM bytes read while walking (numpy .npy, flat offsets)'); ap.add_argument('--cats', default='all', help='comma-separated category numbers (default all)'); a = ap.parse_args()
+F = dict(us='us_eu', gold='gold', jp='jp_rev_a')[a.tag]
 SHEET = a.sheet or os.path.join(REPO, 'roms', F, 'assets', 'stamp_pages_%s.png' % a.tag); REP = a.report or os.path.join(REPO, 'roms', F, 'assets', 'stamp_pages_%s.csv' % a.tag)
 os.environ['GBCAM_ROM'] = os.path.abspath(a.rom)
 import lib; from lib import g
@@ -27,8 +27,9 @@ from PIL import Image, ImageDraw
 KEY = dict(Right=g.RIGHT, Left=g.LEFT, Up=g.UP, Down=g.DOWN, A=g.A, B=g.B, Select=g.SELECT, Start=g.START)
 ROM = open(a.rom, 'rb').read()
 def o(b, ad): return b * 0x4000 + ad - 0x4000
-NCAT = (0x5391 - 0x5337) // 6                     # Stamp_PageGfxTbl (04:5337) ends where Stamp_CatIconSrcTbl1 (04:5391) starts: 15 categories here
-assert NCAT == 15, NCAT
+END = 0x539D if a.tag == 'jp' else 0x5391        # Stamp_PageGfxTbl (04:5337) ends where Stamp_CatIconSrcTbl1 starts (04:5391 here, 04:539D in the Japanese ROM)
+NCAT = (END - 0x5337) // 6                         # 15 categories in the international and Gold ROMs, 17 in the Japanese one
+assert NCAT == (17 if a.tag == 'jp' else 15), NCAT
 def factory_sram(v=0x7C):
     s = bytearray(b'\xaa' * 0x20000); vec = bytes([v] * 12); x = 0
     for c in vec: x ^= c
@@ -52,7 +53,7 @@ for _ in range(8):
 assert lib.cur() == (0x11, 4), ('not the stamp placement', lib.cur())
 tap('Start', 200); assert lib.cur() == (0x11, 3), lib.cur()
 cats = list(range(NCAT)) if a.cats == 'all' else [int(x) for x in a.cats.split(',')]
-rows, shots = [], []
+rows, shots = [], []; UNION = np.zeros(len(ROM), bool)
 for c in cats:
     for _ in range(12):                               # to the column
         if V()['foc'] == 1: break
@@ -60,7 +61,8 @@ for c in cats:
     for _ in range(40):
         if V()['cat'] == c: break
         tap('Down' if V()['cat'] < c else 'Up', 40)
-    assert V()['cat'] == c, (c, V())
+    if V()['cat'] != c:                               # a category the column does not offer with this save (the Japanese ROM: locked ones)
+        rows.append([c, '', '', '', 'not offered', 0, 0, 0]); print('category %2d: not offered with this save' % c, flush=True); continue
     tap('Left', 40)                                   # into the grid
     for _ in range(4): tap('Left', 40)                # the left edge
     for _ in range(4): tap('Up', 40)                  # the top row (no scroll: the row byte is kept per category)
@@ -81,13 +83,14 @@ for c in cats:
         if (V()['row'], V()['item']) == before: break
         if V()['row'] == before[0]: continue          # moved down inside the visible rows
     rec = ROM[o(4, 0x5337) + 6 * c:o(4, 0x5337) + 6 * c + 6]; bank, ptr, blk = rec[2], rec[0] | rec[1] << 8, rec[3] | rec[4] << 8
-    dr = g.cov_dread(); s0 = o(bank, ptr) if ptr >= 0x4000 else ptr
+    dr = g.cov_dread(); s0 = o(bank, ptr) if ptr >= 0x4000 else ptr; UNION[:] |= (dr != 0)
     nread = int((dr[s0:s0 + blk * (max(seen_rows) + rec[5])] != 0).sum())
     rows.append([c, '%02X:%04X' % (bank, ptr), blk, rec[5], ' '.join(map(str, seen_rows)), max(seen_rows) + 1, len(taken), nread])
     print('category %2d: sheet %02X:%04X, rows %s, %d stamps taken, %d sheet bytes read' % (c, bank, ptr, rows[-1][4], len(taken), nread), flush=True)
     for _ in range(12):
         if V()['foc'] == 1: break
         tap('Right', 40)
+if a.union: np.save(a.union, UNION)
 os.makedirs(os.path.dirname(SHEET), exist_ok=True)
 W, H, PER = 160 * 2, 144 * 2 + 18, 6
 im = Image.new('L', (W * PER, H * ((len(shots) + PER - 1) // PER)), 255); d = ImageDraw.Draw(im)
