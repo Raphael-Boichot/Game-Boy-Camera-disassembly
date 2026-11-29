@@ -1,0 +1,42 @@
+{
+"jump01_control": {
+"jump": 1
+},
+"jump1D_slot30": {
+"jump": 29
+},
+"ghost_entry40": {
+"jump": 1,
+"vector": "00 40 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d"
+},
+"ghost_entryFF": {
+"jump": 1,
+"vector": "00 ff 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d"
+},
+"entry25_albumB8": {
+"jump": 1,
+"vector": "00 25 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d"
+},
+"entry3C_albumB_end": {
+"jump": 1,
+"vector": "00 3c 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d"
+},
+"wram1E_gameface": {
+"jump": 30
+},
+"wram1F_coro": {
+"jump": 31
+},
+"wram6B_mode": {
+"jump": 107
+},
+"wram6C_state": {
+"jump": 108
+},
+"raw80": {
+"jump": 128
+},
+"rawFE": {
+"jump": 254
+}
+}

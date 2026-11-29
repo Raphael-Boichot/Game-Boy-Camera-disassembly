@@ -14,14 +14,16 @@ BGB cannot run (said in the entry). Saves, BMPs and per-run files stay out of gi
 |---|---|---|---|---|
 | 01 | photo tag `F54` (+ echo `FB0`): border number, 0-18 legal | `$12` puts the Album B frame on an ordinary photo (No. 19); `$13-$FF` garbage frames No. 20-255 from ROM/RAM bytes read as tiles; garbled digits past 99; the picker then walks the garbage values by hand and saves them | none found (JP, international, Gold: 694 BGB runs; print in the core) | [`01_border_number.md`](01_border_number.md) |
 | 02 | photo state vector `$11B2` (+ echo `$11D7`): photo number per slot | duplicates and junk count as photos; every photo number with no entry shows **slot 1** (ghosts, up to 30 copies); junk fills the album ("film full"); deleting a real photo brings back a hidden duplicate; a shot saved as photo 30 becomes photo 1 after a reboot | none found (JP, 109 BGB runs) | [`02_photo_vector.md`](02_photo_vector.md) |
+| 03 | photo tag `F4F-F53` (hot-spot JUMP, raw slot index) and `F4A-F4E` (hot-spot EFFECT, 0-6 legal) | a jump to a junk entry, to WRAM past the vector (`wMode`, `wCoroFlag`…) or to a raw byte ≥ `$80` lands on Album B stock pictures or garbage "photos"; an effect byte `$10-$7E` (or `+$80`) is dispatched through the bytes after a 17-word jump table | **yes**: effect bytes give soft resets, CPU running RAM/VRAM, hangs and a corrupted game mode (`$3D`); jumps never crash (JP, 283 BGB runs) | [`03_hotspot_jump_and_effect.md`](03_hotspot_jump_and_effect.md) |
 
-Candidates spotted, not run yet: hotspot effect (tag `F4A-F4E`, 0-6), hotspot sound (`F45-F49`, 0-63), hotspot "jump to photo"
-(`F4F-F53`, 0-29; a ghost target is the natural next test), animation border (settings `$1060`). Wild frames: no SRAM path (C, code; `01_border_number.md`).
+Candidates spotted, not run yet: hotspot sound (`F45-F49`, 0-63), animation border (settings `$1060`). Wild frames: no SRAM path (C, code; `01_border_number.md`).
 
 ## Tools (`tools/`)
 
 * `glitch_save.py IN OUT border VALUE [--slots 1-30]`: writes a tag byte in both copies and re-signs them; `vector HEX30` writes the
   photo vector and its echo; `check` prints block validity.
+* `run_hotspot.py BASE OUTDIR --cases CASES.json [--after 50,300] [--again N]`: hot spot 0 of a slot with a given JUMP / EFFECT
+  (and optionally a vector), played in the PICTRIP viewer; `glitch_save.set_hotspot` writes the tag fields.
 * `numbered_save.py IN OUT`: stamps the physical slot number into every photo and thumbnail.
 * `run_vector.py BASE OUTDIR --cases CASES.json --paths "label=KEYS,..."`: one save per vector, BGB replay, end state and the SRAM read
   back from the savestate (vector after, changed slots, block validity); `grid_sheet.py` draws cases × paths.

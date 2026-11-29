@@ -30,6 +30,19 @@ def set_tag_byte(b, slot, field, value):
     resign_tag(b, base)
 
 
+def set_hotspot(b, slot, k=0, on=1, x=8, y=7, sound=0xFF, effect=0, jump=0xFF, clear_others=True):
+    """Hot spot k (0-4) of physical slot `slot`: tag F36+k on, F3B+k X, F40+k Y, F45+k sound, F4A+k effect, F4F+k jump (raw slot index,
+    translated to a photo number on load by Vec_GetPhotoVectorByte 00:15ED), both copies re-signed."""
+    base = S.slot_base(slot)
+    for off in (TAG, ECHO):
+        t = base + off
+        if clear_others:
+            b[t + 0x36:t + 0x3B] = bytes(5); b[t + 0x45:t + 0x54] = bytes([0xFF] * 15)
+        for f, v in ((0x36, on), (0x3B, x), (0x40, y), (0x45, sound), (0x4A, effect), (0x4F, jump)):
+            b[t + f + k] = v
+    resign_tag(b, base)
+
+
 VEC, VECHO, VECLEN = 0x11B2, 0x11D7, 0x23
 
 
