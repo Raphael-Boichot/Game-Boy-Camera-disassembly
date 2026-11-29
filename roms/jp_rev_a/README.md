@@ -12,7 +12,7 @@ MD5 `fdcfe686cf4df461e870b6e53b2b5a8b`, 1 MiB, MBC: MAC-GBD (camera cartridge). 
 | L3 | done | `disasm/sym_names_jp.csv`: 5,349 names, C 5,262 / I 87 (the I names all proven unused: `disasm/sym_settled_unused_jp.csv`), 0 doubts (`disasm/sym_unconclusive_jp.csv`) |
 | L4 | done | `disasm/ram_names_jp.csv`, the constant tables; `wram/` |
 | L5 | done | `src/`, `make check` |
-| L6 | partial | the name / comment character set (`disasm/charset_jp.csv`); docs §1.3 |
+| L6 | partial | the name / comment character set (`disasm/charset_jp.csv`); docs §1.3; left: the commenting pass (`ROADMAP.md` item 16), which also checks the texts and the names |
 
 | Path | What it is |
 |---|---|

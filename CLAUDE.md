@@ -96,14 +96,12 @@ This file holds the rules and the layout. Numbers and findings live in `docs/` (
   in `roms/jp_rev_a/disasm/sym_unconclusive_jp.md`. L4 is done as defined by the how-to (798 RAM names in §2.13; the `MODE_*`, key-mask, hardware-flag and sound-id constants in §2.14; the state constants `STATE_NN_*` of the 34 modes), L5 (committed buildable tree) is done (`roms/jp_rev_a/src/`, §1.4); L6 is partial (the name / comment charset and the ROM tables written in it: the keyboard pages and the voiced-mark maps, §16.27; the international / Gold set: `roms/us_eu/disasm/charset_us.csv`).
 * Coverage of the Japanese ROM: §13 (core), §16.14-§16.21 and §16.26 (later runs, forcing), `roms/jp_rev_a/assets/witness_jp.csv`, the map `jp_rom_reachability_map.png`. The international and Gold ROMs have a static trace (`roms/us_eu/trace/trace_us.json`, `roms/gold/trace/trace_gold.json`, 0 unresolved) and their own runs in the core
   (`coverage/tools/coverage_run.py` with `GBCAM_ROM` / `GBCAM_TRACE` / `GBCAM_ROOTS` / `GBCAM_SYM` set to the build: `roms/us_eu/trace/cov_us_runs.npz`, `roms/gold/trace/cov_gold_runs.npz`; SETUP.md); behavioural parity was checked in BGB (§16.11, §16.12).
-* Sensor (§18, `sensor/`, `tools/jp/sensor_*.py`): register traffic, calibration, exposure, the dither matrix (§7, §18.12), checked against the owner's recordings. Open points: §18.9.
+* Sensor (§18, `sensor/`, `tools/jp/sensor_*.py`): register traffic, calibration, exposure, the dither matrix (§7, §18.12), checked against the owner's recordings; the core's sensor model (§19.12) replaces real-camera tests (owner, 2026-11-29).
 * Link cable (§14, `link_protocol/`), printer (§16.16, §17), Album B and the unlock gates (§15, §16.18), stamps and CoroCoro (§16.8, §16.9, §16.12), credits and parlor (§16.22), really unused assets (§16.24, §16.25).
   The owner's answers are in `roms/jp_rev_a/disasm/owner_answers_jp.csv`.
 * Never-run code is closed as far as keys, saves and WRAM / SRAM pokes go (§16.21, §16.26); the proven-dead pieces stay evidence I; the 45 dead roots are assembled as code tagged unused, prefix `Unused_` (owner, 2026-10-26). Lessons for forcing: `HOWTO_NEW_ROM.md` §6.
-* Planned, in the owner's order (2026-11-02): the Hello Kitty disassembly, then the prototype (`DEBAGAME`), and only at the end an
-  **inline-comment layer**: a CSV per build (bank, address, comment, tag C / I / ?, source) that `tools/make_source.py` writes onto the instruction
-  lines, carried to the other builds through the byte map where the bytes are equal (like the names), with checker rules (rows on instruction
-  starts, no comment dropped when porting, quoted counts). The `.asm` files stay generated: never comment them by hand (a rebuild erases it).
-  First content then: bank `$0A` (offset search, gain probe, factory calibration, fast calibration sanity check, boot measurement, auto-exposure).
-* Still open: §18.9 and §19.10 (sensor tests on a real camera), §16.10 and §14.9 (link byte timing in BGB; the sweep paths agree since 2026-11-22), §16.11 "what this walk does not prove", the other pages of the
-  international stamp category 3, texts other than the name / comment fields (the ~130 new code roots are named: international L3 done).
+* Open work: the commenting pass only (`ROADMAP.md` item 16, a pilot on the Japanese camera and sensor routines first): a comment layer per build
+  (for example `disasm/comments_<rom>.csv`: label or address, place, text, tag) that `tools/make_source.py` merges into the generated source, carried to
+  the other builds through the byte map where the bytes are equal (like the names), with checker rules. The `.asm` files stay generated: never comment
+  them by hand (a rebuild erases it). The pass also checks the decoded texts and puts the names still tagged `?` or I to the owner.
+* Every open point of the docs was settled or closed by the owner on 2026-11-29; what the ROMs cannot tell is listed at the end of `ROADMAP.md`.

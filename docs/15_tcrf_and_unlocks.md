@@ -60,9 +60,8 @@ The effect dispatcher `03:6543-655A` reads the effect number of the triggered ho
 
 The lower page of the main menu has four items; the table at `07:7804 + item` sends them to modes `$04, $06, $03, $05` (items 3, 4, 5, 6). The labels shown next to the cursor in the atlas screenshots (`00:04-00:07`) are, in order, **らくがき, つうしん, とくしゅ, へんしゅう**, and the four target modes show screens that fit those labels: `$04` carries the caption スタンプ (tool pick of the doodle menu), `$06` is the "ACCESS" screen with プリント / こうかん (print / exchange) bubbles, `$03` offers ピクトリップ and ごうせい (hot-spot and compose), `$05` offers アルバム and アニメーション. Four-for-four consistency was good evidence for the mapping; the cursor-order assumption is now **confirmed (C)** by the international screens (DOODLE, LINK, SPECIAL, EDIT) and by the guide's *Studio Menu* (§16.2). Mode `$02` (two choices みる / どみーる, over an animated background) is the VIEW menu: ALBUM / SHOW (§16.2).
 
-### 15.8 Caveats and what is still open
+### 15.8 Caveats
 
 * **BGB.** When this section was written BGB was not available; it was used afterwards (§16.6) for the credits gate, the CoroCoro tag, the Pokémon pages, the hold-A flip (both ROMs), the hot-spot effects, the link exchange and the gender bits, all by demo replay and state comparison. **Not done:** BGB's debugger breakpoints (`BGB_TEST_SHEET.md` keeps the list) and its printer core.
 * My core renders two things wrongly although the ROM data are clean: the second stamp slot of category 2 (VRAM `$8510`) and the bottom band of the View screen (BGB draws both correctly: **use BGB for any screenshot or asset comparison**, as the owner asked). The VRAM census may therefore miss or invent a few candidates.
 * The two confirmation runs poke the hot-spot mirror in WRAM (the key press is real); the hold-A run is joypad only.
-* Open: none (2026-11-23; the ? items of §15.3 are settled, `tcrf_check/TCRF_CHECKLIST.md`).
