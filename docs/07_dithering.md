@@ -40,8 +40,7 @@ else:                                            table = $7C20   (default)
 
 So `$7C20` serves bands 0, 1, 3 and 4 and **`$7C60` only while the active gain is `$d589`, i.e. in
 band 2** (2-D edge mode, gain index 4 / 5, exposures 53-347 ms (datasheet: 55-364 ms), §18.6): `$d589` is 4 or 5 for
-every unit, and band 2 is the second band of the live view, not a bright-scene special case. What
-band 2 gains from a table of its own is not established (?). The row index is the CONTRAST key
+every unit, and band 2 is the second band of the live view, not a bright-scene special case. Band 2 is the band of room light (100-300 lux of daylight-like light in the core's sensor model, `sensor/dither_table_lux.csv`, §18); what it gains from a table of its own is the developers' choice, not stated by the code (closed 2026-11-29). The row index is the CONTRAST key
 (1-16, default 8): row 1 = `80 8F D0 E6` (thresholds spread over `$80-$E6`), row 8 = `89 92 A2 D2`,
 row 16 = `92 92 92 92` (a single flat threshold); all rows of the three tables are in
 `sensor/dither_tables.csv` and no sensor register is written by the key (§18.7).
