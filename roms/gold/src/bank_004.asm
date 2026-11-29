@@ -2627,9 +2627,9 @@ EraseAnim_DrawOne::
     ret                                           ; $5336
 
 
-; C: 17 records x 6 B, one per stamp category ([$D63D] x 6): {sheet pointer lo; hi; bank; block bytes lo; hi; blocks}.
-; Stamp_LoadPageGfx (04:589E) steps the pointer by [$D63E] blocks and copies `blocks` consecutive blocks to VRAM $8A00
-; (categories 2 and 3 have code of their own: $190 + $190 B to $8A00 / ...
+; C: 15 categories in this build (the Japanese one has 17; the next table starts after 15 records,
+; tools/intl_stamp_walk.py walks them all): 15 records x 6 B, one per stamp category ([$D63D] x 6): {sheet pointer lo;
+; hi; bank; block bytes lo; hi; blocks}. Stamp_LoadPageGfx (04:589E) steps the pointer by ...
 Stamp_PageGfxTbl::
     dwb StampCat00_SmallFace_Gfx
     db $80, $01, $02
@@ -2662,9 +2662,9 @@ Stamp_PageGfxTbl::
     dwb StampCat14_Symbols_Gfx
     db $40, $01, $02
 
-; C: 17 x {lo; hi; bank} by category ([$D63D] x 3): $60 B of icon tiles copied to VRAM $8F00 by
-; Stamp_LoadCategoryIcons; the pointers are the Src_*_Tbl539D_* rows; L3 same: the readers here
-; (Stamp_LoadCategoryIcons) are the readers of the same name in the Japanese listing; bytes equal to us_eu 04:5391
+; C: 15 categories in this build (the Japanese one has 17; the next table starts after 15 records,
+; tools/intl_stamp_walk.py walks them all): 15 x {lo; hi; bank} by category ([$D63D] x 3): $60 B of icon tiles copied
+; to VRAM $8F00 by Stamp_LoadCategoryIcons; the pointers are the Src_*_Tbl539D_* rows; L3 ...
 Stamp_CatIconSrcTbl1::
     dwb Src_1D_79A0_Tbl539D_0
     dwb Src_1D_79A0_Tbl539D_0
@@ -2682,9 +2682,9 @@ Stamp_CatIconSrcTbl1::
     dwb Src_1D_7C40_Stamp_CatIconSrcTbl1_12
     dwb Src_1D_7A00_Tbl539D_16
 
-; C: 17 x {lo; hi; bank} by category: $60 B of icon tiles copied to VRAM $8F60 by Stamp_LoadCategoryIcons; the
-; pointers are the Src_*_Tbl539D_* rows; L3 same: the readers here (Stamp_LoadCategoryIcons) are the readers of the
-; same name in the Japanese listing; bytes equal to us_eu 04:53BE
+; C: 15 categories in this build (the Japanese one has 17; the next table starts after 15 records,
+; tools/intl_stamp_walk.py walks them all): 15 x {lo; hi; bank} by category: $60 B of icon tiles copied to VRAM $8F60
+; by Stamp_LoadCategoryIcons; the pointers are the Src_*_Tbl539D_* rows; L3 same: the ...
 Stamp_CatIconSrcTbl2::
     dwb Src_1D_7A60_Tbl539D_17
     dwb Src_1D_7E80_Tbl539D_18
@@ -2704,9 +2704,9 @@ Stamp_CatIconSrcTbl2::
     db BANK(Src_1D_7B80_Tbl539D_29)
     dwb Src_1D_7D00_Tbl539D_33
 
-; C: 17 x {lo; hi; bank} by category: the $120 B BG map (9 rows) copied to VRAM $9C00 by Stamp_LoadCategoryIcons; read
-; again by Stamp_ReloadTilemapIfDifferent; the pointers are the Src_*_Tbl539D_* rows; L3 same: the readers here
-; (Stamp_LoadCategoryIcons, Stamp_ReloadTilemapIfDifferent) are the readers ...
+; C: 15 categories in this build (the Japanese one has 17; the next table starts after 15 records,
+; tools/intl_stamp_walk.py walks them all): 15 x {lo; hi; bank} by category: the $120 B BG map (9 rows) copied to VRAM
+; $9C00 by Stamp_LoadCategoryIcons; read again by Stamp_ReloadTilemapIfDifferent; the ...
 Stamp_CatMapSrcTbl::
     dwb Src_27_76F0_Tbl539D_34
     dw Map_26_7DC0_MainMenuAndUserMap + $120
@@ -2734,9 +2734,9 @@ Stamp_CatMapSrcTbl::
     dw Map_25_7DC0_OptionScreens + $120
     db BANK(Map_25_7DC0_OptionScreens)
 
-; C: 17 records x 5 B by category ([$D63D] x 5): {sheet pointer lo; hi; bank; bytes per stamp lo; hi};
-; Stamp_CopyStampTiles (04:5A73) steps the pointer by [$D63F] stamps and copies one stamp to wIconSrcGfx ($C3C0) in
-; Stamp_PrepareBuffers. Pointers = the StampCat*_Gfx rows. Decoded 2026-10-19; L3 same: ...
+; C: 15 categories in this build (the Japanese one has 17; the next table starts after 15 records,
+; tools/intl_stamp_walk.py walks them all): 15 records x 5 B by category ([$D63D] x 5): {sheet pointer lo; hi; bank;
+; bytes per stamp lo; hi}; Stamp_CopyStampTiles (04:5A73) steps the pointer by [$D63F] ...
 Stamp_IconSrcGfxTbl::
     dwb StampCat00_SmallFace_Gfx
     db $80, $00
@@ -2769,9 +2769,9 @@ Stamp_IconSrcGfxTbl::
     dwb StampCat14_Symbols_Gfx
     db $40, $00
 
-; C: 17 records x 5 B by category: {mask pointer lo; hi; bank; bytes per stamp lo; hi}: the 1bpp mask of the stamp,
-; copied to wIconSrcMask ($C5A0) in Stamp_PrepareBuffers. Not tile data: records 0-3 and 16 point to the
-; StampCat*_Mask rows, records 4-15 have bank $00 / $FF (no mask: Stamp_CopyStampTiles ...
+; C: 15 categories in this build (the Japanese one has 17; the next table starts after 15 records,
+; tools/intl_stamp_walk.py walks them all): 15 records x 5 B by category: {mask pointer lo; hi; bank; bytes per stamp
+; lo; hi}: the 1bpp mask of the stamp, copied to wIconSrcMask ($C5A0) in ...
 Stamp_IconSrcMaskTbl::
     dwb StampCat00_SmallFace_Mask
     db $40, $00

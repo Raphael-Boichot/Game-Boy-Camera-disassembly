@@ -1,0 +1,5 @@
+ram_bank,cpu_addr,nonzero_bytes,picture_by_the_formula
+00,A000,2310,
+01,A000,1984,0
+01,B000,2015,1
+02,A000,2054,2

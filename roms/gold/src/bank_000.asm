@@ -3302,7 +3302,8 @@ jr_000_0f90:
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_WipeTile::
     INCBIN "data/bank_00/Gfx_WipeTile.2bpp" ; $0F9B, 16 bytes
-; C: serial interrupt body of the printer driver
+; C: developers' name SIOINT (the prototype's older builds, printer library at 2C:6AD5, the code the same; alias, I
+; for this ROM, owner 2026-11-23); serial interrupt body of the printer driver
 Prn_SerialIrq::
     push af                                       ; $0FAB
     ldh a, [rSC]                                  ; $0FAC
@@ -3324,7 +3325,8 @@ jr_000_0fc0:
     reti                                          ; $0FC1
 
 
-; C: every 6th VBlank sends the status poll when the printer is idle
+; C: developers' name SIOWATCHDOG (the prototype's older builds, printer library at 2C:6AEC, the code 97 % the same;
+; alias, I for this ROM, owner 2026-11-23); every 6th VBlank sends the status poll when the printer is idle
 Prn_VBlankPoll::
     ld a, [wPrnState]                             ; $0FC2
     cp $01                                        ; $0FC5
@@ -4852,7 +4854,8 @@ jr_000_186a:
     ret                                           ; $1870
 
 
-; C: one serial IRQ step of the printer packet state machine
+; C: developers' name SIOPROC (the prototype's older builds, printer library at 2C:6B0B, the code the same; alias, I
+; for this ROM, owner 2026-11-23); one serial IRQ step of the printer packet state machine
 Prn_SerialStep::
     ld a, [wPrnAbort]                             ; $1871
     and a                                         ; $1874
@@ -4897,7 +4900,8 @@ jr_000_18ac:
     jp Prn_SerialStep_Exit                        ; $18AC
 
 
-; C: sends $88 $33
+; C: developers' name PREAMBLETRANS (the prototype's older builds, printer library at 2C:6B49, the code the same;
+; alias, I for this ROM, owner 2026-11-23); sends $88 $33
 Prn_SendSyncByte::
     ld hl, wPrnTxIdx                              ; $18AF
     ld c, [hl]                                    ; $18B2
@@ -4922,7 +4926,8 @@ Prn_SendSyncByte::
     ret                                           ; $18D3
 
 
-; C: sends one header/data byte and adds it to the checksum
+; C: developers' name TRANSMIT (the prototype's older builds, printer library at 2C:6B6E, the code 95 % the same;
+; alias, I for this ROM, owner 2026-11-23); sends one header/data byte and adds it to the checksum
 Prn_SendPacketByte::
     ld a, [wPrnTxIdx]                             ; $18D4
     ld c, a                                       ; $18D7
@@ -5024,7 +5029,8 @@ jr_000_1968:
     ld [wPrnTxPhase], a                           ; $196F
     call Prn_ResetPacketState                     ; $1972
 
-; C: restores length and pointer for the next section
+; C: developers' name FORRETRY_DATATRANS (the prototype's older builds, printer library at 2C:6C0F, the code the same;
+; alias, I for this ROM, owner 2026-11-23); restores length and pointer for the next section
 Prn_RestoreHeaderPtr::
     ld a, [wPrnHdrLen]                            ; $1975
     ld [wPrnTargetLen], a                         ; $1978
@@ -5037,7 +5043,8 @@ Prn_RestoreHeaderPtr::
     ret                                           ; $198D
 
 
-; C
+; C: developers' name TRANSCHECKSUM (the prototype's older builds, printer library at 2C:6C28, the code the same;
+; alias, I for this ROM, owner 2026-11-23)
 Prn_SendChecksumByte::
     ld c, a                                       ; $198E
     ld b, $00                                     ; $198F
@@ -5054,7 +5061,8 @@ Prn_SendChecksumByte::
     ret                                           ; $19A4
 
 
-; C: two dummy bytes after the checksum; reads device id
+; C: developers' name TRANSDUMMY (the prototype's older builds, printer library at 2C:6C3F, the code the same; alias,
+; I for this ROM, owner 2026-11-23); two dummy bytes after the checksum; reads device id
 Prn_SendTrailerByte::
     ldh a, [rSB]                                  ; $19A5
     ld [wPrnDevId], a                             ; $19A7
@@ -5073,7 +5081,8 @@ Prn_SendTrailerByte::
     ret                                           ; $19BE
 
 
-; C: end of packet: stores the status byte and sets the engine state
+; C: developers' name GETPRINTERSTATUS (the prototype's older builds, printer library at 2C:6C59, the code 90 % the
+; same; alias, I for this ROM, owner 2026-11-23); end of packet: stores the status byte and sets the engine state
 Prn_ReceiveStatus::
     ld a, [wPrnPktType]                           ; $19BF
     ld [wPrnLastType], a                          ; $19C2
@@ -5151,7 +5160,8 @@ Prn_StopSerial2_Dead::
     ldh [rSC], a                                  ; $1A12
     ldh [rSB], a                                  ; $1A14
 
-; C: clears serial and state; status = $FF
+; C: developers' name SIOINITIALIZE (the prototype's older builds, printer library at 2C:6CE5, the code 90 % the same;
+; alias, I for this ROM, owner 2026-11-23); clears serial and state; status = $FF
 Prn_EngineStop::
     xor a                                         ; $1A16
     ldh [rSB], a                                  ; $1A17
@@ -5164,14 +5174,16 @@ Prn_EngineStop::
     ret                                           ; $1A28
 
 
-; C
+; C: developers' name SIOFLAGINIT (the prototype's older builds, printer library at 2C:6CFD, the code the same; alias,
+; I for this ROM, owner 2026-11-23)
 Prn_ClearTxFlags::
     xor a                                         ; $1A29
     ld [wPrnTxPhase], a                           ; $1A2A
     ld [wPrnIrqSeen], a                           ; $1A2D
     ld [wPrnTxBusy], a                            ; $1A30
 
-; C
+; C: developers' name CLEARFLAGS (the prototype's older builds, printer library at 2C:6D07, the code 96 % the same;
+; alias, I for this ROM, owner 2026-11-23)
 Prn_ResetPacketState::
     xor a                                         ; $1A33
     ld [wPrnSyncDone], a                          ; $1A34
@@ -5188,7 +5200,8 @@ Prn_ResetPacketState::
     ret                                           ; $1A55
 
 
-; C: queues the INITIALIZE command (A=0 ready)
+; C: developers' name CONNECTPRN (the prototype's older builds, printer library at 2C:6D27, the code the same; alias,
+; I for this ROM, owner 2026-11-23); queues the INITIALIZE command (A=0 ready)
 Prn_SendInit::
     ld a, [wPrnTxBusy]                            ; $1A56
     and a                                         ; $1A59
@@ -5210,7 +5223,8 @@ jr_000_1a6b:
     jp Prn_StartTransmit                          ; $1A6E
 
 
-; C: completion routine: carry = packet must be re-sent
+; C: developers' name CHECKENDOFTRANS (the prototype's older builds, printer library at 2C:6D42, the code 81 % the
+; same; alias, I for this ROM, owner 2026-11-23); completion routine: carry = packet must be re-sent
 Prn_CheckTxDone::
     ld a, [wPrnTxPhase]                           ; $1A71
     cp $02                                        ; $1A74
@@ -5269,7 +5283,8 @@ jr_000_1ab0:
     ret                                           ; $1AB3
 
 
-; C: queues the PRINT command; returns $F0 while busy
+; C: developers' name INSTRUCTPRN (the prototype's older builds, printer library at 2C:6D85, the code 94 % the same;
+; alias, I for this ROM, owner 2026-11-23); queues the PRINT command; returns $F0 while busy
 Prn_SendPrint::
     ld a, [wPrnState]                             ; $1AB4
     cp $01                                        ; $1AB7
@@ -5546,7 +5561,8 @@ jr_000_1c14:
     jp Prn_StartTransmit                          ; $1C1D
 
 
-; C: queues the INQUIRY command (status poll)
+; C: developers' name NULTRANSPRN (the prototype's older builds, printer library at 2C:6EE9, the code the same; alias,
+; I for this ROM, owner 2026-11-23); queues the INQUIRY command (status poll)
 Prn_SendInquiry::
     ld a, [wPrnState]                             ; $1C20
     cp $01                                        ; $1C23
@@ -5580,7 +5596,8 @@ jr_000_1c3c:
     jp Prn_StartTransmit                          ; $1C45
 
 
-; C: A = type
+; C: developers' name INITDATATRANS (the prototype's older builds, printer library at 2C:6F11, the code the same;
+; alias, I for this ROM, owner 2026-11-23); A = type
 Prn_QueuePacket::
     ld [wPrnPktType], a                           ; $1C48
     ld a, d                                       ; $1C4B
@@ -5603,31 +5620,38 @@ Prn_QueuePacket::
     ret                                           ; $1C72
 
 
-; C: $88 $33
+; C: developers' name PREAMBLEDATA (the prototype's older builds, printer library at 2C:6F3C, the code the same;
+; alias, I for this ROM, owner 2026-11-23); $88 $33
 Prn_SyncBytes::
     dw $3388
 
-; C: INITIALIZE packet
+; C: developers' name PACKET1 (the prototype's older builds, printer library at 2C:6F3E, the code the same; alias, I
+; for this ROM, owner 2026-11-23); INITIALIZE packet
 Prn_PktInit::
     db $01, $00, $00, $00, $01, $00, $00, $00
 
-; C: PRINT header bytes
+; C: developers' name PACKET2 (the prototype's older builds, printer library at 2C:6F46, the code the same; alias, I
+; for this ROM, owner 2026-11-23); PRINT header bytes
 Prn_PktPrintHdr::
     db $02, $00, $04, $00
 
-; C: empty DATA packet (end of data)
+; C: developers' name PACKET6 (the prototype's older builds, printer library at 2C:6F4A, the code the same; alias, I
+; for this ROM, owner 2026-11-23); empty DATA packet (end of data)
 Prn_PktDataEnd::
     db $04, $00, $00, $00, $04, $00, $00, $00
 
-; C
+; C: developers' name PACKET4 (the prototype's older builds, printer library at 2C:6F52, the code the same; alias, I
+; for this ROM, owner 2026-11-23)
 Prn_PktBreak::
     db $08, $00, $00, $00, $08, $00, $00, $00
 
-; C
+; C: developers' name PACKET5 (the prototype's older builds, printer library at 2C:6F5A, the code the same; alias, I
+; for this ROM, owner 2026-11-23)
 Prn_PktInquiry::
     db $0f, $00, $00, $00, $0f, $00, $00, $00
 
-; C
+; C: developers' name PREPAREPACKET1 (the prototype's older builds, printer library at 2C:6F62, the code the same;
+; alias, I for this ROM, owner 2026-11-23)
 Prn_QueueInit::
     ld a, $01                                     ; $1C99
     ld d, $00                                     ; $1C9B
@@ -5636,7 +5660,8 @@ Prn_QueueInit::
     jp Prn_QueuePacket                            ; $1CA3
 
 
-; C: builds the PRINT body from sheets / margin / palette / intensity
+; C: developers' name PREPAREPACKET2 (the prototype's older builds, printer library at 2C:6F6F, the code 83 % the
+; same; alias, I for this ROM, owner 2026-11-23); builds the PRINT body from sheets / margin / palette / intensity
 Prn_QueuePrint::
     ld a, $02                                     ; $1CA6
     ld d, $00                                     ; $1CA8
@@ -5680,7 +5705,8 @@ Prn_AddToChecksumDE::
     ret                                           ; $1CFC
 
 
-; C
+; C: developers' name PREPAREPACKET3 (the prototype's older builds, printer library at 2C:6FC9, the code the same;
+; alias, I for this ROM, owner 2026-11-23)
 Prn_QueueData::
     ld a, l                                       ; $1CFD
     ld [wPrnDataPtr], a                           ; $1CFE
@@ -5719,7 +5745,8 @@ Unused_Prn_QueueBreak::
     jp Prn_QueuePacket                            ; $1D3B
 
 
-; C
+; C: developers' name PREPAREPACKET5 (the prototype's older builds, printer library at 2C:700A, the code the same;
+; alias, I for this ROM, owner 2026-11-23)
 Prn_QueueInquiry::
     ld a, $05                                     ; $1D3E
     ld d, $00                                     ; $1D40
@@ -5728,7 +5755,8 @@ Prn_QueueInquiry::
     jp Prn_QueuePacket                            ; $1D48
 
 
-; C
+; C: developers' name PREPAREPACKET6 (the prototype's older builds, printer library at 2C:7017, the code 91 % the
+; same; alias, I for this ROM, owner 2026-11-23)
 Prn_QueueDataEnd::
     ld a, $06                                     ; $1D4B
     ld d, $01                                     ; $1D4D
@@ -5744,7 +5772,8 @@ Unused_Prn_Ret::
     ret                                           ; $1D58
 
 
-; C: starts the queued packet and sends the first sync byte
+; C: developers' name STARTSTRINGTRANS (the prototype's older builds, printer library at 2C:7025, the code the same;
+; alias, I for this ROM, owner 2026-11-23); starts the queued packet and sends the first sync byte
 Prn_StartTransmit::
     ld a, [wPrnState]                             ; $1D59
     cp $01                                        ; $1D5C
