@@ -66,4 +66,4 @@ Tag claims C / I / ?; never guess, say what was not checked. Run the repository'
 
 ## Answering "how far are we from a full disassembly?"
 
-Never give one percentage. Give the level table (L0-L6), the measured counts behind each level (bytes by type, names by tag, raw RAM operand lines, auto labels left, doubtful rows with distinct bytes), and the next step with the best payoff (apply the RAM map).
+Never give one percentage. Give the level table (L0-L6), the measured counts behind each level (bytes by type, names by tag, raw RAM operand lines, auto labels left, doubtful rows with distinct bytes), and the next step with the best payoff (for a new ROM usually the RAM map; for the Pocket Camera now, the commenting pass).
