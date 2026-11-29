@@ -3911,6 +3911,7 @@
 1d:7a00 Src_1D_7A00_Tbl539D_16
 1d:7a60 Src_1D_7A60_Tbl539D_17
 1d:7ac0 Src_1D_7AC0_Tbl539D_23
+1d:7b20 Src_1D_7B20_Stamp_CatIconSrcTbl1_Row12
 1d:7b41 Gfx_1D_7B41_Stamp_LoadCategoryIcons_Aux
 1d:7b80 Src_1D_7B80_Tbl539D_29
 1d:7c3a Sheet_MiscellaneousStampsJpn_1D_7C3A
@@ -5655,7 +5656,8 @@
 04:53eb .data:2d:1
 04:5418 .data:4b:5
 04:5463 .data:4b:5
-04:54ae .data:22:1
+04:54ae .data:1e:1
+04:54cc .data:4:2
 04:54d0 .data:58:2
 04:5528 .data:9:1
 04:5531 .data:6:10

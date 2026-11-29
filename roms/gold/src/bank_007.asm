@@ -7780,8 +7780,12 @@ jr_007_7971:
 ; C: animation table of MainMenu_DrawUpperItem1 (VIEW), which reads it; swapped with the item-0 table like the
 ; routines
 MainMenu_UpperItem1_AnimTbl::
-    db $39, $3e, $24, $7a, $b4, $7a, $03, $08, $14, $64, $b9, $7a, $0d, $12, $5f, $7c
-    db $be, $7a
+    db $39, $3e, $24, $7a
+    dw MainMenu_IconCallback0
+    db $03, $08, $14, $64
+    dw MainMenu_IconCallback1
+    db $0d, $12, $5f, $7c
+    dw MainMenu_IconCallback2
 
 ; C: draws the upper icon of main-menu item 0 (SHOOT): called by Mode00_State01_Item0_Shoot; at the Japanese address
 ; of MainMenu_DrawUpperItem1, swapped (owner 2026-11-02: the name follows the item)

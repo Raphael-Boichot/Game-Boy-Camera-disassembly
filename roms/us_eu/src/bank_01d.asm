@@ -433,7 +433,12 @@ Src_1D_7A60_Tbl539D_17::
 ; $8800, C). L3 pass 2026-10-26: read in BGB in 90 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here (Stamp_CatIconSrcTbl2) are ...
 Src_1D_7AC0_Tbl539D_23::
-    INCBIN "data/bank_1d/Src_1D_7AC0_Tbl539D_23.bin" ; $7AC0, 129 bytes
+    INCBIN "data/bank_1d/Src_1D_7AC0_Tbl539D_23.bin" ; $7AC0, 96 bytes
+; C: target of record 12 of Stamp_CatIconSrcTbl1 (04:53B5, {lo, hi, bank} = $20 $7B $1D): a label here lets the source
+; tree write the record as a pointer (relocation test of 2026-11-29: the record was left as numbers and moved banks
+; broke it)
+Src_1D_7B20_Stamp_CatIconSrcTbl1_Row12::
+    INCBIN "data/bank_1d/Src_1D_7B20_Stamp_CatIconSrcTbl1_Row12.bin" ; $7B20, 33 bytes
 ; C: stamp category icon tiles: read by Stamp_LoadCategoryIcons (67 of 93 read bytes); the earlier name
 ; Gfx_1D_7B41_Tbl539D_Aux numbered it after a Japanese table
 Gfx_1D_7B41_Stamp_LoadCategoryIcons_Aux::

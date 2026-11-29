@@ -2269,7 +2269,7 @@ bank,start,end,type,width,note
 29,7d0b,7d64,data,1,D.J. preset tune 3 (89 bytes)
 29,7cb2,7d0b,data,1,D.J. preset tune 4 (89 bytes)
 04,51cd,522d,data,1,EraseAnim_Run_Tbl51CD at its Japanese length (96 B)
-04,54ae,54d0,data,1,Stamp_BuildGraphicsLayer_Tbl54AE at its Japanese length (34 B)
+04,54ae,54cc,data,1,"Stamp_BuildGraphicsLayer_Tbl54AE: 30 B here (2 bytes a category, 15 categories; the Japanese one has 34 B for 17), up to Stamp_DrawPaletteCursor_PtrTbl54CC (corrected 2026-11-29, relocation test)"
 0a,7b00,7ba0,data,1,Cam_ExposureShiftTable at its Japanese length (160 B)
 1a,7cb0,7d80,data,16,Gfx_1A_7600_Album_ShowPageScreenB_Cont at its Japanese length (208 B)
 1e,6590,6620,data,16,Gfx_1E_6590_Mode17_State00_Init_LowerHalves at its Japanese length (144 B)
@@ -2284,3 +2284,4 @@ bank,start,end,type,width,note
 00,005b,0060,data,1,zeros after the jp of Vec_Serial
 09,54de,54ed,data,1,"Kb_GlyphListB: 15 bytes of {n, slot} pairs ended by $00 (L6 2026-11-02); the 9 bytes after it are the dead Unused_Kb_LoadGlyphSetC"
 09,54f6,5503,data,1,"Kb_GlyphListC: 13 bytes of {n, slot} pairs ended by $00 (L6 2026-11-02)"
+04,54cc,54d0,data,2,"Stamp_DrawPaletteCursor_PtrTbl54CC: its first two words (the table starts at the label, as the Japanese one does; the port typed it from 54D0 and left them as bytes, which the relocation test of 2026-11-29 found)"

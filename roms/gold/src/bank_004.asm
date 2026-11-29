@@ -2678,7 +2678,7 @@ Stamp_CatIconSrcTbl1::
     dwb Src_1D_7940_Tbl539D_5
     dwb Gfx_1D_78E0_StampCategoryIcons
     dwb Src_1D_7940_Tbl539D_5
-    db $20, $7b, $1d
+    dwb Src_1D_7B20_Stamp_CatIconSrcTbl1_Row12
     dwb Src_1D_7C40_Stamp_CatIconSrcTbl1_12
     dwb Src_1D_7A00_Tbl539D_16
 
@@ -2826,10 +2826,8 @@ Stamp_BuildGraphicsLayer_Tbl54AE::
 ; of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader
 ; Stamp_DrawPaletteCursor, which reads it here; bytes equal to us_eu 04:54CC
 Stamp_DrawPaletteCursor_PtrTbl54CC::
-    db $ea
-    db $54
-    db $1e
-    db $55
+    dw Stamp_DrawPaletteCursor_PtrTbl54CC + $1E
+    dw Stamp_DrawPaletteCursor_PtrTbl54CC + $52
 
     dw Stamp_DrawPaletteCursor_PtrTbl54CC + $58
     dw Stamp_DrawPaletteCursor_PtrTbl54CC + $58
@@ -2844,37 +2842,37 @@ Stamp_DrawPaletteCursor_PtrTbl54CC::
     dw Stamp_DrawPaletteCursor_PtrTbl54CC + $2A
     dw Stamp_DrawPaletteCursor_PtrTbl54CC + $2A
     dw Stamp_DrawPaletteCursor_PtrTbl54CC + $2A
-    dw Mode11_State03_Palette + $1
-    dw Mode11_State03_Palette + $21
-    dw Mode11_State03_Palette_5958
-    dw Mode01_State07_MenuPageC_7118
-    dw Mode01_State08_ApplyPageC_7138
-    dw Mode01_State08_ApplyPageC_7158
-    dw Stamp_DrawPaletteCursor + $17
-    dw Stamp_DrawPaletteCursor_5B26
-    dw Stamp_DrawPaletteCursor + $47
-    dw Stamp_PaletteInput_5B56
-    dw Stamp_PaletteInput_5B6E
-    dw Parlor_PageAB_NavTbl + $13
-    dw Parlor_DrawCursor + $1
-    dw Parlor_AnimQueenTiles + $6
-    dw Parlor_AnimQueenTiles + $1E
-    dw Parlor_AnimQueenTiles + $36
-    dw Stamp_DrawPaletteCursor + $1B
-    dw Stamp_DrawPaletteCursor_5B2A
-    dw Stamp_DrawPaletteCursor + $4B
-    dw Stamp_PaletteInput + $F
-    dw Stamp_PaletteInput + $27
-    dw Parlor_PageAB_NavTbl + $17
-    dw Parlor_DrawCursor_722A
-    dw Parlor_AnimQueenTiles_7242
-    dw Parlor_AnimQueenTiles + $22
-    dw Parlor_AnimQueenTiles_7272
-    dw Pen_Update_6419
-    dw Pen_Update_6439
-    dw Pen_Update_6459
-    dw Mode10_State00_Init + $12
-    dw Mode10_State02_Setup_6051
+    dw $5918
+    dw $5938
+    dw $5958
+    dw $7118
+    dw $7138
+    dw $7158
+    dw $5b0e
+    dw $5b26
+    dw $5b3e
+    dw $5b56
+    dw $5b6e
+    dw $720e
+    dw $7226
+    dw $723e
+    dw $7256
+    dw $726e
+    dw $5b12
+    dw $5b2a
+    dw $5b42
+    dw $5b5a
+    dw $5b72
+    dw $7212
+    dw $722a
+    dw $7242
+    dw $725a
+    dw $7272
+    dw $6419
+    dw $6439
+    dw $6459
+    dw $6021
+    dw $6051
 
 ; C: one byte per stamp category (15 here: $33, $3B, $3D, $3F, then $37 x 11): the palette cursor sprite id, read by
 ; Stamp_DrawPaletteCursor with wCategoryIndex and +1 every 8 frames (blink); 04:5528-5536. The Japanese label
@@ -3453,7 +3451,6 @@ Mode11_State03_Palette::
 
     dec a                                         ; $5955
     cp $03                                        ; $5956
-Mode11_State03_Palette_5958:
     jr nz, jr_004_597b                            ; $5958
 
     ld c, a                                       ; $595A
@@ -3811,11 +3808,9 @@ jr_004_5b10:
     call Stamp_PageStrideCall                     ; $5B1F
     ld c, a                                       ; $5B22
     ld a, [wStampItem]                            ; $5B23
-Stamp_DrawPaletteCursor_5B26:
     sub c                                         ; $5B26
     sla a                                         ; $5B27
     ld c, a                                       ; $5B29
-Stamp_DrawPaletteCursor_5B2A:
     ld b, $00                                     ; $5B2A
     add hl, bc                                    ; $5B2C
     ld a, [hl+]                                   ; $5B2D
@@ -3849,7 +3844,6 @@ Stamp_PaletteInput::
     and PADF_B | PADF_LEFT                        ; $5B53
     ret z                                         ; $5B55
 
-Stamp_PaletteInput_5B56:
     play_sfx1 SFX1_KEY_A                          ; $5B56
     xor a                                         ; $5B5D
     ld [wStampPaletteFocus], a                    ; $5B5E
@@ -3863,7 +3857,6 @@ jr_004_5b62:
     ld b, $00                                     ; $5B68
     ld hl, Stamp_PaletteInput_Tbl5546             ; $5B6A
     add hl, bc                                    ; $5B6D
-Stamp_PaletteInput_5B6E:
     ld a, [hl+]                                   ; $5B6E
     ld h, [hl]                                    ; $5B6F
     ld l, a                                       ; $5B70
@@ -4747,7 +4740,6 @@ jr_004_6045:
     ld a, DMGPAL_0123_NORMAL                      ; $6049
     ld [wPaletteTarget], a                        ; $604B
     ld [wPaletteTarget + $1], a                   ; $604E
-Mode10_State02_Setup_6051:
     ld a, $d2                                     ; $6051
     ld [wPaletteTarget + $2], a                   ; $6053
     ld a, $10                                     ; $6056
@@ -5278,7 +5270,6 @@ jr_004_640c:
 jr_004_6415:
     xor a                                         ; $6415
     ld [wEdgeDir], a                              ; $6416
-Pen_Update_6419:
     ld a, [wPenRampIndex]                         ; $6419
     sla a                                         ; $641C
     ld c, a                                       ; $641E
@@ -5297,7 +5288,6 @@ Pen_Update_6419:
     ld e, $02                                     ; $6437
 
 jr_004_6439:
-Pen_Update_6439:
     bit 1, a                                      ; $6439
     jr z, jr_004_644e                             ; $643B
 
@@ -5326,7 +5316,6 @@ jr_004_644e:
     ld a, [hl]                                    ; $6455
     adc $00                                       ; $6456
     ld [hl], a                                    ; $6458
-Pen_Update_6459:
     cp $01                                        ; $6459
     jr nz, jr_004_648d                            ; $645B
 
@@ -6985,7 +6974,6 @@ Mode01_State07_MenuPageC::
 
     ld [wAbResult], a                             ; $7114
     push af                                       ; $7117
-Mode01_State07_MenuPageC_7118:
     bit 0, a                                      ; $7118
     ld a, SFX1_MENU_CHOOSE                        ; $711A
     call nz, Snd_Sfx1                             ; $711C
@@ -7009,7 +6997,6 @@ Parlor_PageC_CursorPosTbl::
 Mode01_State08_ApplyPageC::
     call Map_SpiralWipeOut                        ; $7132
     ld a, [wAbResult]                             ; $7135
-Mode01_State08_ApplyPageC_7138:
     bit 0, a                                      ; $7138
     jr nz, jr_004_7142                            ; $713A
 
@@ -7027,7 +7014,6 @@ jr_004_7142:
     add hl, bc                                    ; $7153
     ld a, [hl+]                                   ; $7154
     ld [wMode], a                                 ; $7155
-Mode01_State08_ApplyPageC_7158:
     ld a, [hl]                                    ; $7158
     ld [wState], a                                ; $7159
     ret                                           ; $715C
@@ -7171,7 +7157,6 @@ Parlor_DrawCursor::
     sla c                                         ; $7225
     ld b, $00                                     ; $7227
     add hl, bc                                    ; $7229
-Parlor_DrawCursor_722A:
     ld c, [hl]                                    ; $722A
     inc hl                                        ; $722B
     ld b, [hl]                                    ; $722C
@@ -7193,7 +7178,6 @@ Parlor_AnimQueenTiles::
     sla a                                         ; $723D
     ld c, a                                       ; $723F
     ld b, $00                                     ; $7240
-Parlor_AnimQueenTiles_7242:
     ld hl, Parlor_AnimQueenTiles_Tbl7276          ; $7242
     add hl, bc                                    ; $7245
     ld c, [hl]                                    ; $7246
@@ -7228,7 +7212,6 @@ jr_004_7269:
 
 jr_004_7271:
     inc a                                         ; $7271
-Parlor_AnimQueenTiles_7272:
     ld [wSpriteAnimTick], a                       ; $7272
     ret                                           ; $7275
 

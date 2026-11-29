@@ -115,7 +115,8 @@ def move(w, b, shift=None):
     if b == 0:                               # bank 0: the vectors and the header stay; everything from $0150 to the zero fill at $356C moves
         k0 = next(k for k, l in enumerate(L) if l.rstrip().endswith('; $0150'))
         while L[k0 - 1] and not L[k0 - 1][:1].isspace() and not L[k0 - 1].startswith(';'): k0 -= 1
-        kz = next(k for k, l in enumerate(L) if 'INCBIN "data/bank_00/Bank00_ZeroFill.bin"' in l)
+        kz = next((k for k, l in enumerate(L) if 'INCBIN "data/bank_00/Bank00_ZeroFill.bin"' in l), None)
+        if kz is None: return False          # a tree without that zero-fill block (the international and Gold trees): bank 0 is not moved
         n = int(re.search(r'(\d+) bytes', L[kz]).group(1)); sh = shift or a.shift
         L[kz] = '    ds %d, $00 ; relocation test: the zero fill gives %d bytes' % (n - sh, sh)
         L.insert(k0, '    ds %d, $00 ; relocation test: everything below moves up by %d bytes' % (sh, sh))

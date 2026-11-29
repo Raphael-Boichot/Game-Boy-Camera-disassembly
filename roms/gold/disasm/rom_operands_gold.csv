@@ -498,6 +498,8 @@ bank,site,kind,operand,value,target,expression,evidence,read
 04,Stamp_Commit_Tbl564B,ptr,dw,$567E,04:567E,Stamp_Commit_Tbl564B + $33,C: word of a byte-typed table loaded as a pointer at 04:5FB4 (dereferenced at 00:1FAC (bank 04 mapped)); the words end where the first target begins,yes
 04,Stamp_Commit_Tbl564B,ptr,dw,$5683,04:5683,Stamp_Commit_Tbl564B + $38,C: word of a byte-typed table loaded as a pointer at 04:5FB4 (dereferenced at 00:1FAC (bank 04 mapped)); the words end where the first target begins,yes
 04,Stamp_Commit_Tbl564B,ptr,dw,$5683,04:5683,Stamp_Commit_Tbl564B + $38,C: word of a byte-typed table loaded as a pointer at 04:5FB4 (dereferenced at 00:1FAC (bank 04 mapped)); the words end where the first target begins,yes
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$54EA,04:54EA,Stamp_DrawPaletteCursor_PtrTbl54CC + $1E,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$551E,04:551E,Stamp_DrawPaletteCursor_PtrTbl54CC + $52,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
 04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5524,04:5524,Stamp_DrawPaletteCursor_PtrTbl54CC + $58,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
 04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5524,04:5524,Stamp_DrawPaletteCursor_PtrTbl54CC + $58,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
 04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$550A,04:550A,Stamp_DrawPaletteCursor_PtrTbl54CC + $3E,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
@@ -511,37 +513,37 @@ bank,site,kind,operand,value,target,expression,evidence,read
 04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$54F6,04:54F6,Stamp_DrawPaletteCursor_PtrTbl54CC + $2A,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
 04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$54F6,04:54F6,Stamp_DrawPaletteCursor_PtrTbl54CC + $2A,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
 04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$54F6,04:54F6,Stamp_DrawPaletteCursor_PtrTbl54CC + $2A,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5918,04:5918,Mode11_State03_Palette + $1,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5938,04:5938,Mode11_State03_Palette + $21,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5958,04:5958,Mode11_State03_Palette_5958,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$7118,04:7118,Mode01_State07_MenuPageC_7118,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$7138,04:7138,Mode01_State08_ApplyPageC_7138,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$7158,04:7158,Mode01_State08_ApplyPageC_7158,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B0E,04:5B0E,Stamp_DrawPaletteCursor + $17,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B26,04:5B26,Stamp_DrawPaletteCursor_5B26,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B3E,04:5B3E,Stamp_DrawPaletteCursor + $47,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B56,04:5B56,Stamp_PaletteInput_5B56,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B6E,04:5B6E,Stamp_PaletteInput_5B6E,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$720E,04:720E,Parlor_PageAB_NavTbl + $13,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$7226,04:7226,Parlor_DrawCursor + $1,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$723E,04:723E,Parlor_AnimQueenTiles + $6,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$7256,04:7256,Parlor_AnimQueenTiles + $1E,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$726E,04:726E,Parlor_AnimQueenTiles + $36,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B12,04:5B12,Stamp_DrawPaletteCursor + $1B,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B2A,04:5B2A,Stamp_DrawPaletteCursor_5B2A,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B42,04:5B42,Stamp_DrawPaletteCursor + $4B,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B5A,04:5B5A,Stamp_PaletteInput + $F,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$5B72,04:5B72,Stamp_PaletteInput + $27,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$7212,04:7212,Parlor_PageAB_NavTbl + $17,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$722A,04:722A,Parlor_DrawCursor_722A,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$7242,04:7242,Parlor_AnimQueenTiles_7242,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$725A,04:725A,Parlor_AnimQueenTiles + $22,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$7272,04:7272,Parlor_AnimQueenTiles_7272,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$6419,04:6419,Pen_Update_6419,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$6439,04:6439,Pen_Update_6439,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$6459,04:6459,Pen_Update_6459,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$6021,04:6021,Mode10_State00_Init + $12,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
-04,Stamp_DrawPaletteCursor_PtrTbl54CC,ptr,dw,$6051,04:6051,Mode10_State02_Setup_6051,C: word of a table loaded as a pointer at 04:5B18 (dereferenced at 04:5B2D (bank 04 mapped)),yes
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5918,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5938,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5958,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$7118,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$7138,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$7158,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B0E,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B26,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B3E,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B56,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B6E,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$720E,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$7226,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$723E,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$7256,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$726E,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B12,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B2A,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B42,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B5A,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$5B72,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$7212,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$722A,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$7242,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$725A,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$7272,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$6419,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$6439,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$6459,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$6021,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
+04,Stamp_DrawPaletteCursor_PtrTbl54CC,num,dw,$6051,,,"C: data after the pointer words of the table (they end at +$1E, where the first target begins)",
 04,Stamp_IconSrcGfxTbl,ptr,record,$4000,2C:4000,StampCat00_SmallFace_Gfx,"C: record of the table described by its label note: {sheet pointer lo; hi; bank; bytes per stamp lo; hi}; the word was read by Stamp_IconSrcGfxTbl, the next byte is its bank",yes
 04,Stamp_IconSrcGfxTbl,ptr,record,$4000,2D:4000,StampCat01_BigStamps_Gfx,"C: record of the table described by its label note: {sheet pointer lo; hi; bank; bytes per stamp lo; hi}; the word was read by Stamp_IconSrcGfxTbl, the next byte is its bank",no
 04,Stamp_IconSrcGfxTbl,ptr,record,$6000,2C:6000,StampCat02_ZeldaSmall_Gfx,"C: record of the table described by its label note: {sheet pointer lo; hi; bank; bytes per stamp lo; hi}; the word was read by Stamp_IconSrcGfxTbl, the next byte is its bank",yes
@@ -1146,6 +1148,9 @@ bank,site,kind,operand,value,target,expression,evidence,read
 07,MainMenu_UpperItem0_AnimTbl,ptr,record,$7AB4,07:7AB4,MainMenu_IconCallback0,C: dereferenced at 07:7943 (bank 07 mapped); the word was read by 07:7940,yes
 07,MainMenu_UpperItem0_AnimTbl,ptr,record,$7AB9,07:7AB9,MainMenu_IconCallback1,C: dereferenced at 07:7943 (bank 07 mapped); the word was read by 07:7940,yes
 07,MainMenu_UpperItem0_AnimTbl,ptr,record,$7ABE,07:7ABE,MainMenu_IconCallback2,C: dereferenced at 07:7943 (bank 07 mapped); the word was read by 07:7940,yes
+07,MainMenu_UpperItem1_AnimTbl,ptr,record,$7AB4,07:7AB4,MainMenu_IconCallback0,"C: the callback word of a record of MainMenu_UpperItem1_AnimTbl (4 bytes, then the callback, as in the Japanese table whose records the runs read); no run of this build reads this table, so the word is given by hand (relocation test of 2026-11-29); the word was read by a hand reading",yes
+07,MainMenu_UpperItem1_AnimTbl,ptr,record,$7AB9,07:7AB9,MainMenu_IconCallback1,"C: the callback word of a record of MainMenu_UpperItem1_AnimTbl (4 bytes, then the callback, as in the Japanese table whose records the runs read); no run of this build reads this table, so the word is given by hand (relocation test of 2026-11-29); the word was read by a hand reading",yes
+07,MainMenu_UpperItem1_AnimTbl,ptr,record,$7ABE,07:7ABE,MainMenu_IconCallback2,"C: the callback word of a record of MainMenu_UpperItem1_AnimTbl (4 bytes, then the callback, as in the Japanese table whose records the runs read); no run of this build reads this table, so the word is given by hand (relocation test of 2026-11-29); the word was read by a hand reading",yes
 07,SlideHub_ActorLimitTbl,?,dw,$6010,,,no reader that loads it as a word found,
 07,ViewMenu_DrawCursor_PtrTbl5306,?,dw,$7577,,,no reader that loads it as a word found,
 07,ViewMenu_DrawCursor_PtrTbl5306,?,dw,$7578,,,no reader that loads it as a word found,

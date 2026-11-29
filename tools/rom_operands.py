@@ -38,6 +38,7 @@ DOC_TABLES = []      # filled by apply() from the label notes
 LISTS = (('Parlor_PageTbl', 3, 7, (0,), 0xFF, 'Parlor_LoadPage (04:73EF): records {src lo, hi, bank, dst lo, hi, len lo, hi} ended by $FF, then {lo, hi, bank} of the page map kept in wMenuMapPtr for Map_SpiralWipeIn'),)
 STRUCT_READERS = (((0x00, 0x1EAA), 'Blit_SpriteToBg', 8, (2, 5), 'source A / source B {lo, hi, bank} of a Blit_SpriteToBg descriptor (8 bytes, 5 when width bit 7 is set), copied by 00:1EAA'),)    # HL = source, C = its bank    # A = bank, BC = data pointer (a VRAM-queue stream)
 PORTED_FAR = {}       # flat offset here -> (JP offset, JP target, target here): the {lo, hi, bank} records of the Japanese listing (set by apply)
+HAND_RECORDS = []    # (site, far): pointer words of data records read by hand (rom_operands_manual_<tag>.csv rows with bank_site 'record' / 'far record'; set by apply)
 READER_SITES = {}     # (bank, JP pc) -> (bank, pc) of the STRUCT_READERS in another build (set by apply)
 COORD_CALLEES = ('Oam_AddMeta', 'Run_DrawMeta', 'HotSpotEd_DrawArrows')   # take a sprite position in BC (tools/sym_fix.py)
 
@@ -402,6 +403,13 @@ def record_pointers(banks, labels, addr, inbank, rom, rdr, dr, W, resolve, mappe
         bb, lab, n = pos[x]; w = found.get((bb, lab), {})
         if any(k % 3 == n % 3 and z[1] for k, z in w.items()):
             put_ported(found, bb, lab, n, x, jo, e, v, tb, 'the target read from the bytes here; other records of this table were kept at the same stride', st)
+    # pointer words of data records read by hand (rom_operands_manual_<tag>.csv, bank_site = record / far record; 2026-11-29: the tables that no run reads)
+    for site, far, why in HAND_RECORDS:
+        hb, ha = int(site[:2], 16), int(site[3:], 16); x = off(hb, ha)
+        if x not in pos: continue
+        v = rom[x] | rom[x + 1] << 8; tb = rom[x + 2] if far else (hb if v >= 0x4000 else 0)
+        e = expr(tb, v)
+        if e and (pos[x][0], pos[x][1]) in blocks: found.setdefault((pos[x][0], pos[x][1]), {})[pos[x][2]] = (e, far, v, tb, 'a hand reading', 'C: %s' % why); st.setdefault('rec_hand', 0); st['rec_hand'] += 1
     # a table of {lo, hi, bank} records: its other records at the same stride, when each lands exactly on a label of that bank (unread records)
     for (b, lab), words in list(found.items()):
         o, data, lines, leadtext = blocks[(b, lab)]
@@ -578,6 +586,7 @@ def apply(out, sym, rom, cov=None, report=None, names=None, manual_csv=None, rea
     mpath = manual_csv or os.path.join(os.path.dirname(os.path.abspath(sym)), 'disasm', 'rom_operands_manual_jp.csv')
     if os.path.exists(mpath):
         for r_ in csv.DictReader(open(mpath, encoding='utf-8')): manual[(r_['site'], r_['value'])] = r_
+    HAND_RECORDS[:] = [(r_['site'], r_['bank_site'] == 'far record', r_['evidence']) for r_ in manual.values() if r_['bank_site'] in ('record', 'far record')]
     rows = []; edits = {}       # (bank, line) -> new text
     stats = dict(ptr=0, ptr_table_words=0, num=0, undecided=0)
 
