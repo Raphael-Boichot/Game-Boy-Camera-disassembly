@@ -331,7 +331,7 @@ Every public source the project used since the start, in one place, grouped by a
 - [Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor](https://github.com/Raphael-Boichot/Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor): bus-analyser recordings of two real cameras and calibration saves (§18.4-18.6, §18.13).
 - [Mitsubishi-M64282FP-dashcam](https://github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam), its bibliography: the [M64282FP datasheet](https://github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam/blob/main/Docs%20and%20research/Bibliography/Mitsubishi%20Integrated%20Circuit%20M64282FP%20Image%20Sensor.pdf) (register names and bits, §18) and the Japanese M64283FP datasheet (the light-response curves of the sensor model, §19.12).
 - [Game-Boy-Printer-disassembly](https://github.com/Raphael-Boichot/Game-Boy-Printer-disassembly): the printer firmware's protocol, limits and timing (§17.10, §21.3).
-- <!-- CLAUDE-FIXME: And the SRAM coverage ! https://github.com/Raphael-Boichot/Inject-pictures-in-your-Game-Boy-Camera-saves -->
+<!-- CLAUDE-FIXME: And the SRAM coverage ! https://github.com/Raphael-Boichot/Inject-pictures-in-your-Game-Boy-Camera-saves -->
 
 **The Cutting Room Floor** (community wiki)
 - [Game Boy Camera](https://tcrf.net/Game_Boy_Camera), revision [1968673](https://tcrf.net/index.php?title=Game_Boy_Camera&oldid=1968673): the list of unused and hidden content behind the TCRF checklist (§15, §16.24, §16.29).
@@ -351,7 +351,8 @@ Every public source the project used since the start, in one place, grouped by a
 - Matt Currie, [mgbdis](https://github.com/mattcurrie/mgbdis) (commit 95d951a): the disassembler (§1.1).
 - beware, [BGB](https://bgb.bircd.org/) 1.5.x: the emulator behind every "BGB" check (§16.6, §17).
 - Untoxa, [gb-photo](https://github.com/untoxa/gb-photo): named only, to identify a third-party save (§3.8).
-
+- https://github.com/Raphael-Boichot/Inject-pictures-in-your-Game-Boy-Camera-saves
+<!-- CLAUDE-FIXME: List cristofer cruz and andreas ahne only in this section, merge the facts -->
 **Nintendo and community references**
 - The Funtography guide ([Internet Archive](https://archive.org/details/nintendofuntographyguide), 1998, Nintendo Power): menu names and the five flowcharts (§16).
 - [GameFAQs cheats](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/cheats) and [FAQs](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/faqs): the cheat and secret list, each line tried in BGB (§16.18).
