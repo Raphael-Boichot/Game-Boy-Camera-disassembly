@@ -52,7 +52,7 @@ halves are identical picture for picture:
 | **crash, CPU stuck in ROM** (frozen in `0C:04`, PC in the middle of a routine, I: a loop entered mid-way) | `$0012`: `$23 $3E`; `$031A`: `$19 $49`; `$1004`: `$25 $40`; `$11C8`: `$6C`; `$21EC`: `$21`; `$3812`: `$31 $58`; `$5F26`: `$7D` |
 | **hang**: `0C:04` with the CPU in its V-Blank wait, the effect never ends | `$13 $1B $29 $37 $4B $62 $77 $7A` |
 | back to the PICTRIP photo chooser `0C:01` | `$17 $47` |
-| **game mode corrupted** | mode `$14` state 9 (SHOOT), PC `$FF89`, screen garbled: `$2C $53`; mode `00:00`, PC `$FF9C`: `$2F $56`; `0C:00`, PC `$FFC7`, garbled: `$79 $7E`; **mode `$3D`** (no such mode), PC `$5693`: `$20` |
+| **game mode corrupted** (the game has 30 modes, `$00-$1D`) | **mode `$20`** (no such mode) state 9, PC `$FF89`, screen garbled: `$2C $53`; mode `00:00`, PC `$FF9C`: `$2F $56`; `0C:00`, PC `$FFC7`, garbled: `$79 $7E`; **mode `$3D`** (no such mode), PC `$5693`: `$20` |
 
 So one SRAM byte gives the whole range from a harmless no-op to a reset, a hard crash in RAM, and a corrupted game mode: **this is the
 first real crash of the festival**. All the saves are valid (every block re-signed); the camera reaches them by normal play

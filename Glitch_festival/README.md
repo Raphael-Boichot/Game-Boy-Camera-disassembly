@@ -8,6 +8,9 @@ Rules: a glitch save must pass the ROM's own checks (`Magic` + checksums), other
 every save is built from a synthetic camera (no real photo, no owner picture); BGB is the judge for screens, the core is used only where
 BGB cannot run (said in the entry). Saves, BMPs and per-run files stay out of git: every result is rebuilt by the commands below.
 
+**Start here: [`HOW_TO_TRIGGER.md`](HOW_TO_TRIGGER.md)** — every glitch with the bytes to change, the buttons to press and what you see,
+plus `tools/make_glitch_saves.py`, which builds one ready-to-play save per glitch from any save.
+
 ## Entries
 
 | # | SRAM field | What it does | Crash? | Entry |
@@ -28,6 +31,8 @@ Wild frames: no SRAM path (C, code; `01_border_number.md`).
   (and optionally a vector), played in the PICTRIP viewer; `glitch_save.set_hotspot` writes the tag fields.
 * `run_anim_border.py BASE OUTDIR --values ... --screens play,edit`: the animation border with a 4-photo animation list;
   `glitch_save.set_settings_byte` writes a settings byte in both copies.
+* `make_glitch_saves.py IN OUTDIR`: 17 ready-to-play glitch saves from any save (at least 2 photos); `verify_ready_saves.py READY OUT`
+  replays them in BGB with the key paths of the guide.
 * `numbered_save.py IN OUT`: stamps the physical slot number into every photo and thumbnail.
 * `run_vector.py BASE OUTDIR --cases CASES.json --paths "label=KEYS,..."`: one save per vector, BGB replay, end state and the SRAM read
   back from the savestate (vector after, changed slots, block validity); `grid_sheet.py` draws cases × paths.

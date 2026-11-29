@@ -1,0 +1,244 @@
+{
+ "01_border_12_albumB_frame__frame": {
+  "mode": 10,
+  "pc": "0040",
+  "state": 11,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "01_border_13_frame_no20__frame": {
+  "mode": 10,
+  "pc": "0040",
+  "state": 11,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "01_border_77_glyph_digits__frame": {
+  "mode": 10,
+  "pc": "0040",
+  "state": 11,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "01_border_80_wrap__frame": {
+  "mode": 10,
+  "pc": "0040",
+  "state": 11,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "02_vector_all_slot1__grid": {
+  "mode": 10,
+  "pc": "0040",
+  "state": 1,
+  "tags_bad": [],
+  "vector_after": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "02_vector_all_slot1__open": {
+  "mode": 10,
+  "pc": "0040",
+  "state": 3,
+  "tags_bad": [],
+  "vector_after": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "02_vector_ghost_fill__grid": {
+  "mode": 10,
+  "pc": "0040",
+  "state": 1,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "02_vector_ghost_fill__shutter": {
+  "mode": 20,
+  "pc": "0040",
+  "state": 11,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40 40",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "02_vector_resurrect__delete": {
+  "mode": 0,
+  "pc": "0040",
+  "state": 2,
+  "tags_bad": [],
+  "vector_after": "ff 01 02 03 04 05 06 07 08 09 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "02_vector_resurrect__reboot_grid": {
+  "mode": 10,
+  "pc": "0040",
+  "state": 1,
+  "tags_bad": [],
+  "vector_after": "ff 01 02 03 04 05 06 07 08 09 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "03_effect_10_reset__hotspot": {
+  "mode": 25,
+  "pc": "0040",
+  "state": 3,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "03_effect_11_crash__hotspot": {
+  "mode": 12,
+  "pc": "D405",
+  "state": 4,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "03_effect_13_hang__hotspot": {
+  "mode": 12,
+  "pc": "0040",
+  "state": 4,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "03_effect_20_mode3D__hotspot": {
+  "mode": 61,
+  "pc": "5693",
+  "state": 3,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "03_effect_2C_shoot_mode__hotspot": {
+  "mode": 32,
+  "pc": "FF89",
+  "state": 9,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "03_jump_albumB__hotspot": {
+  "mode": 12,
+  "pc": "0040",
+  "state": 3,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 25 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "03_jump_garbage__hotspot": {
+  "mode": 12,
+  "pc": "0040",
+  "state": 3,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "03_jump_wram_mode__hotspot": {
+  "mode": 12,
+  "pc": "0040",
+  "state": 3,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "05_anim_border_12__edit": {
+  "mode": 18,
+  "pc": "0040",
+  "state": 1,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "05_anim_border_12__play": {
+  "mode": 19,
+  "pc": "0040",
+  "state": 4,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "05_anim_border_63_glyph__edit": {
+  "mode": 18,
+  "pc": "0040",
+  "state": 1,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ },
+ "05_anim_border_63_glyph__play": {
+  "mode": 19,
+  "pc": "0040",
+  "state": 4,
+  "tags_bad": [],
+  "vector_after": "00 01 02 03 04 05 06 07 08 09 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+  "vector_ok": [
+   true,
+   true
+  ]
+ }
+}
