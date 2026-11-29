@@ -26,6 +26,8 @@ entries = [json.loads(l) for l in open(os.path.join(a.state, 'corpus.jsonl')) if
 SAVES = {os.path.basename(p)[:-4]: open(p, 'rb').read() for p in glob.glob(os.path.join(paths.SAVES, '*.sav'))}
 SAVES['_zero'] = bytes(0x20000); SAVES['_ff'] = b'\xff' * 0x20000
 def apply_action(x):
+    if x[0] == 'L':                          # (item 14) a change of light: a uniform scene, lux at the sensor face
+        g.cam_scene(float(x[1])); g.run(x[2]); return
     if x[0] == 'P':
         _, pf, wait, pairs = x
         for _ in range(pf):

@@ -119,38 +119,40 @@ Cam_ReduceTbl_Lo::
 ; at 0A:402F) reads [$4800 + level], level 0-$9F (ld bc, $4800, ...
 Cam_ExposureShiftTable::
     db $02, $03, $03, $03, $04, $03, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04
-    db $04, $04, $04, $05, $04, $05, $05, $05, $05, $05, $06, $05, $06, $06
-
-    db $06, $07, $07, $08, $09, $10, $10, $10, $09
-
-    db $08, $07, $07, $06, $06, $05, $06, $05, $05, $05, $05, $04, $05, $04, $04, $04
+    db $04, $04, $04, $05, $04, $05, $05, $05, $05, $05, $06, $05, $06, $06, $06, $07
+    db $07, $08, $09, $10, $10, $10, $09, $08, $07, $07, $06, $06, $05, $06, $05, $05
+    db $05, $05, $04, $05, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04
     db $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04
-    db $04, $04, $04, $04, $04, $04, $04, $04, $04, $03, $03, $03, $03, $03, $03, $03
+    db $03, $03, $03
+
     db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
     db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
     db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
     db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
-    db $03, $03, $03, $03, $03, $03, $03, $03, $03
+    db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
 
 ; C: the same 64 bytes as the Japanese Cam_ORegSAR_Table_Above (0A:7BA0); the camera code of this ROM is the Japanese
 ; one (owner, 2026-11-22): Cam_ORegister_SAR_Tail (04:564A, the Japanese 0A:4BEC, which reads it at 0A:4C0F) reads
 ; [$48A0 + (A005 & $3F)] when the picture has bright samples (ld hl, $48a0, ...
 Cam_ORegSAR_Table_Above::
-    db $b0, $81, $81, $83, $82, $85, $85, $87, $84, $89, $89, $8b, $8a, $8d, $8d, $8f
-    db $88, $91, $91, $93, $92, $95, $95, $97, $94, $99, $99, $9b, $9a, $9d, $9d, $9f
-    db $b0, $a1, $a3, $a3, $a6, $a5, $a7, $a7, $ac, $a9, $ab, $ab, $ae, $ad, $af, $af
-    db $b8, $b1, $b3, $b3, $b6, $b5, $b7, $b7, $bc, $b9, $bb, $bb, $be, $bd, $bf, $bf
+    db $b0
+
+; C: read in the runs by Cam_ORegister_SAR_Tail
+Cam_ORegister_SAR_Tail_Tbl48A1::
+    db $81, $81, $83, $82, $85, $85, $87, $84, $89, $89, $8b, $8a, $8d, $8d, $8f, $88
+    db $91, $91, $93, $92, $95, $95, $97, $94, $99, $99, $9b, $9a, $9d, $9d, $9f, $b0
+    db $a1, $a3, $a3, $a6, $a5, $a7, $a7, $ac, $a9, $ab, $ab, $ae, $ad, $af, $af, $b8
+    db $b1, $b3, $b3, $b6, $b5, $b7, $b7, $bc, $b9, $bb, $bb, $be, $bd, $bf, $bf
 
 ; C: the same 64 bytes as the Japanese Cam_ORegSAR_Table_Below (0A:7BE0); the camera code of this ROM is the Japanese
 ; one (owner, 2026-11-22): Cam_ORegister_SAR_Tail reads [$48E0 + (A005 & $3F)] when it has none (ld hl, $48e0,
 ; 04:5672)
 Cam_ORegSAR_Table_Below::
     db $90, $82, $83, $84, $86, $86, $87, $88, $8c, $8a, $8b, $8c, $8e, $8e, $8f, $90
-
     db $98, $92, $93, $94, $96, $96, $97, $98, $9c, $9a, $9b, $9c, $9e, $9e, $9f, $9f
-    db $90
+    db $90, $a0, $a1, $a2, $a2, $a4, $a5, $a6, $a4, $a8, $a9, $aa, $aa, $ac, $ad, $ae
+    db $a8
 
-    db $a0, $a1, $a2, $a2, $a4, $a5, $a6, $a4, $a8, $a9, $aa, $aa, $ac, $ad, $ae, $a8
     db $b0, $b1, $b2, $b2, $b4, $b5, $b6, $b4, $b8, $b9, $ba, $ba, $bc, $bd, $be
 
 ; C: the same 64 bytes as the Japanese Cam_DitherRamp_ParamsA (0A:7C20), 16 sets of 4 bytes; the camera code of this

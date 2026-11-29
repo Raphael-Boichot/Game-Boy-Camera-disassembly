@@ -112,10 +112,25 @@ Leftover_0C_7D80::
 ; C: read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode06_Printing_State24
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7E20_Mode06_Printing_State24::
-    INCBIN "data/bank_0c/Gfx_0C_7E20_Mode06_Printing_State24.bin" ; $7E20, 65 bytes
-; I: leftover: 287 bytes (0C:7E61-7F7F) that no run reads or executes and that no code names (owner rule 2026-11-11)
-Leftover_0C_7E61::
-    INCBIN "data/bank_0c/Leftover_0C_7E61.bin" ; $7E61, 287 bytes
+    INCBIN "data/bank_0c/Gfx_0C_7E20_Mode06_Printing_State24.2bpp" ; $7E20, 96 bytes
+; C: read in the runs by Vram_CopyHBlank, Prn_SendPacketByte, VramQueue_Run
+Src_0C_7E80_Prn_SendPacketByte::
+    INCBIN "data/bank_0c/Src_0C_7E80_Prn_SendPacketByte.bin" ; $7E80, 65 bytes
+; I: leftover: 191 bytes (0C:7EC1-7F7F) that no run reads or executes and that no code names (owner rule 2026-11-11)
+Leftover_0C_7EC1::
+    db $00, $24, $24, $24, $7e, $5a, $5a, $5a, $5a, $5a, $5a, $5a, $5a, $42, $42, $42
+    db $42, $3a, $7a, $3a, $3a, $0a, $0a, $0a, $0a, $04, $0e, $04, $04, $00, $00, $00
+    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5c, $5e, $5c, $5e, $42, $42, $42
+    db $42, $3a, $7a, $3a, $7a, $42, $42, $42, $42, $3c, $7e, $3c, $3c, $00, $00, $00
+    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5c, $5e, $5c, $5e, $42, $42, $42
+    db $42, $5a, $5a, $5a, $5a, $42, $42, $42, $42, $3c, $7e, $3c, $3c, $00, $00, $00
+    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5a, $5a, $5a, $5a, $2a, $7a, $2a
+    db $2a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $04, $0e, $04, $04, $00, $00, $00
+    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5a, $5a, $5a, $5a, $42, $42, $42
+    db $42, $5a, $5a, $5a, $5a, $42, $42, $42, $42, $3c, $7e, $3c, $3c, $00, $00, $00
+    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5a, $5a, $5a, $5a, $42, $42, $42
+    db $42, $3a, $7a, $3a, $7a, $42, $42, $42, $42, $3c, $7e, $3c, $3c, $00, $00
+
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7F80_Mode02_TakePhotos_State08::

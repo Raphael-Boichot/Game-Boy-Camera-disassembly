@@ -4,7 +4,7 @@ bank,start,end,kind,ev,label,basis
 01,4000,4200,TBL,I,Leftover_01_4000_SinTable,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 01,4200,4400,TBL,I,Leftover_01_4200_CosTable,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 01,4400,4700,TBL,I,Leftover_01_4400_Zero,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-01,5165,522A,TBL,I,Leftover_01_5165,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
+01,5198,522A,TBL,I,Leftover_01_5198,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,4000,4008,OAM,I,Leftover_02_4000_ObjScript,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,40C8,4110,OAM,I,Leftover_02_40C8,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,4334,4358,OAM,I,Leftover_02_4334,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
@@ -17,7 +17,6 @@ bank,start,end,kind,ev,label,basis
 02,49BC,4A14,OAM,I,Leftover_02_49BC,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,62AA,630C,OAM,I,Leftover_02_62AA,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,6E95,6EFF,OTHER,I,Leftover_02_6E95,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-02,7767,7793,OAM,I,Leftover_02_7767,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,7CB5,7DC7,OTHER,I,Leftover_02_7CB5,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,7F97,7FB9,OAM,I,Leftover_02_7F97,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,4000,4064,OAM,I,Leftover_03_4000_OamList,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
@@ -31,7 +30,6 @@ bank,start,end,kind,ev,label,basis
 03,52F0,5358,OAM,I,Leftover_03_52F0,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,5BF0,5D3C,OAM,I,Leftover_03_5BF0,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,633C,637C,OAM,I,Leftover_03_633C,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-03,639C,63DC,OAM,I,Leftover_03_639C,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,6524,67EC,OAM,I,Leftover_03_6524,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,6A94,6BBC,OAM,I,Leftover_03_6A94,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,6C24,6C5C,OAM,I,Leftover_03_6C24,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
@@ -52,7 +50,8 @@ bank,start,end,kind,ev,label,basis
 0C,7B05,7B40,T_UI,I,Leftover_0C_7B05,"owner, by eye (2026-11-12): the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0C,7B51,7C40,T_UI,I,Leftover_0C_7B51,"owner, by eye (2026-11-12): the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0C,7D80,7E20,T_UI,I,Leftover_0C_7D80,"owner, by eye (2026-11-12): the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-0C,7E61,7F80,T_UI,I,Leftover_0C_7E61,"owner, by eye (2026-11-12): the kind of this bank range in assets/layout_kind_owner_kitty.csv"
+0C,7E80,7EC1,T_UI,I,Src_0C_7E80_Prn_SendPacketByte,"owner, by eye (2026-11-12): the kind of this bank range in assets/layout_kind_owner_kitty.csv"
+0C,7EC1,7F80,T_UI,I,Leftover_0C_7EC1,"owner, by eye (2026-11-12): the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0D,54FF,5D00,T_UI,I,Leftover_0D_54FF,"owner, by eye (2026-11-12): the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0D,6C00,7E26,TBL,C,Src_0D_6C00_StampCat07_Mask,"loader table: a stamp category record of 05:5425 (graphics, masks, small tiles) or a camera-frame record of 05:69E7 (the record table, the 136-byte maps written with $A0 added)"
 0D,7E26,7E28,T_UI,C,Src_0D_6C00_StampCat07_Mask,seen in VRAM tile memory while the core corpora were replayed (tools/kitty_display_track.py)
@@ -101,7 +100,6 @@ bank,start,end,kind,ev,label,basis
 31,7CB0,7EF0,MAP,I,Leftover_31_7CB0,"owner, by eye (2026-11-12): the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 31,7EF0,8000,MAP,C,Src_31_7EF0_Mode02_TakePhotos_State01,"loader table: a stamp category record of 05:5425 (graphics, masks, small tiles) or a camera-frame record of 05:69E7 (the record table, the 136-byte maps written with $A0 added)"
 33,6C40,6E50,T_UI,I,Leftover_33_6C40_Tiles,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-33,71F0,7210,MAP,I,Leftover_33_71F0,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 35,7BB8,7DDD,MAP,C,Src_35_7BB8_Mode06_Printing_State0D,"loader table: a stamp category record of 05:5425 (graphics, masks, small tiles) or a camera-frame record of 05:69E7 (the record table, the 136-byte maps written with $A0 added)"
 35,7DDD,7E60,MAP,C,Leftover_35_7DDD,"loader table: a stamp category record of 05:5425 (graphics, masks, small tiles) or a camera-frame record of 05:69E7 (the record table, the 136-byte maps written with $A0 added)"
 35,7EED,7F70,MAP,C,Leftover_35_7EED,"loader table: a stamp category record of 05:5425 (graphics, masks, small tiles) or a camera-frame record of 05:69E7 (the record table, the 136-byte maps written with $A0 added)"

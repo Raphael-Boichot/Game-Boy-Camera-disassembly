@@ -8,7 +8,7 @@ MD5 `b2999cfb6dacb439f501a71f30f91762`. The international ROM with modified asse
 |---|---|---|
 | L0 | done | `intake/intake_roundtrip.txt`: mgbdis `95d951a` with no symbol file + rgbasm 1.0.4 rebuild md5 `b2999cfb6dacb439f501a71f30f91762` |
 | L1 | done | `gbcam_gold.sym` types every byte; 0 untyped bytes in the port queue (docs §1.5) |
-| L2 | done | `trace/trace_gold.json`, 0 unresolved; observed in the core runs `trace/cov_gold_runs.npz` and the witness runs (`port/never_run_gold.csv`; docs §1.5) |
+| L2 | done | `trace/trace_gold.json`, 0 unresolved; observed in the core runs `trace/cov_gold_runs.npz` (since 2026-11-29 the old runs `trace/cov_gold_runs_v1.npz` + the one recipe of every ROM with the sensor model, `trace/cov_gold_recipe.npz`: docs §13.9, `trace/coverage_compare_gold.csv`, `trace/sensor_model_gold.csv`, `trace/link_core_gold.csv`) and the witness runs (`port/never_run_gold.csv`; docs §1.5) |
 | L3 | done | `disasm/sym_names_gold.csv`: C 5,280 / I 130 (the I names all final, unused, dead or never loaded: `disasm/sym_settled_unused_gold.csv`), 0 doubts (`disasm/sym_unconclusive_gold.csv`) |
 | L4 | done | `disasm/ram_names_gold.csv` and the constant tables, applied by `tools/sym_fix.py --const` |
 | L5 | done | `src/`, `make TREE=gold check` |

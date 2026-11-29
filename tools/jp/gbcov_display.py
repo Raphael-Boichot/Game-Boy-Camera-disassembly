@@ -1,5 +1,5 @@
 """gbcov_display: ctypes wrapper of gbcov_display.c = the package coverage core (coverage/src/gbcov.c) plus DISPLAY TRACKING (docs §16.24).
-Build:  cc -O2 -shared -fPIC -o libgbcov_display.so gbcov_display.c   (next to this file, or point GBCOV_LIB at it).
+Build:  cc -O2 -shared -fPIC -o libgbcov_display.so gbcov_display.c -lm   (next to this file, or point GBCOV_LIB at it).
 What the instrumentation adds to the core (everything is global, not part of snapshots, except the taint arrays, which are):
   * source taint: every VRAM / WRAM / HRAM byte remembers the ROM offset it was copied from (a ring of the last 8 tainted reads is matched by value
     at each write, values 00 / FF carry no taint), so a tile in VRAM can be traced back to its ROM span even through WRAM staging buffers;

@@ -1,8 +1,8 @@
 table,dev_name,kind,size,addr,copy_1D,copy_20,called,why
-2A,RESET,skipped,119,2C:4150,,,,inside the PC memory or the source text that overwrote this part of the bank
-2A,MAIN,skipped,19,2C:41C7,,,,inside the PC memory or the source text that overwrote this part of the bank
-2A,VBWAIT,skipped,12,2C:41DA,,,,inside the PC memory or the source text that overwrote this part of the bank
-2A,VBLK,skipped,30,2C:41E6,,,,inside the PC memory or the source text that overwrote this part of the bank
+2A,RESET,code,119,2C:4150,,,no,
+2A,MAIN,data,19,2C:41C7,,,no,
+2A,VBWAIT,code,12,2C:41DA,,,no,
+2A,VBLK,data,30,2C:41E6,,,no,
 2A,MAIN_SUB,code,124,2C:4204,,,no,
 2A,VBLANK_SUB,code,63,2C:4280,,,no,
 2A,DATA_MOV,code,9,2C:42BF,,20:4226,yes,

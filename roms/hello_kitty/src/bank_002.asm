@@ -1112,13 +1112,14 @@ Puzzle15_ObjFrameByD97C::
     ret                                           ; $507D
 
 
-    db $c0, $18, $20, $28, $30, $38, $40, $48, $50, $58, $60, $68
+    db $c0, $18, $20, $28, $30, $38, $40, $48, $50
 
-; C: read in the runs by Object_CreateWithParam, Puzzle15_ObjFrameByD97C, Object_RunAll; first read on the screen
+; C: read in the runs by Puzzle15_ObjFrameByD97C, Object_CreateWithParam, Object_RunAll; first read on the screen
 ; Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
-ObjScript_02_508A_Mode0F_FifteenPuzzle_State0A::
-    db $70, $78, $80, $88, $90, $1e, $1f, $94, $40, $8f, $50, $70, $50, $b9, $7f
+ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A::
+    db $58, $60, $68, $70, $78, $80, $88, $90, $1e, $1f, $94, $40, $8f, $50, $70, $50
+    db $b9, $7f
 
 ; C: waits for $D975 bit 0, then 02:50AB; runs on its screen (0F:0A 0F:0B) in the core replays
 ; (port/entry_modes_kitty.csv); code read
@@ -4291,15 +4292,15 @@ Call_002_7066:
     ret                                           ; $70A6
 
 
-    db $04, $04
+    db $04
 
-; C: read in the runs by ObjCmd_JumpByByte, PrintGame_ObjCheckLanded, Object_RunAll; first read on the screen
+; C: read in the runs by ObjCmd_JumpByByte, PrintGame_ObjCheckLanded, Img_ExpandThumb; first read on the screen
 ; Mode06_Printing_State24 (trace/read_screens_kitty*.npz)
-ObjScript_02_70A9_Mode06_Printing_State24::
-    db $04, $03, $03, $03, $02, $02, $02, $01, $01, $01, $01, $7e, $70, $7f, $1f, $00
-    db $01, $09, $20, $d8, $ff, $94, $46, $94, $46, $94, $46, $88, $46, $88, $46, $88
-    db $46, $7c, $46, $7c, $46, $7c, $46, $70, $46, $70, $46, $70, $46, $70, $46, $b4
-    db $70, $6d, $70, $b9, $7f
+ObjScript_02_70A8_Mode06_Printing_State24::
+    db $04, $04, $03, $03, $03, $02, $02, $02, $01, $01, $01, $01, $7e, $70, $7f, $1f
+    db $00, $01, $09, $20, $d8, $ff, $94, $46, $94, $46, $94, $46, $88, $46, $88, $46
+    db $88, $46, $7c, $46, $7c, $46, $7c, $46, $70, $46, $70, $46, $70, $46, $70, $46
+    db $b4, $70, $6d, $70, $b9, $7f
 
 ; C: is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays of tools/kitty_core_paths.py
 ; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
@@ -4416,7 +4417,7 @@ jr_002_7156:
     ld [wSndSfx1], a                              ; $7161
     pop af                                        ; $7164
     call Obj_End                                  ; $7165
-    ld de, ObjScript_02_70A9_Mode06_Printing_State24 + $2F ; $7168
+    ld de, ObjScript_02_70A8_Mode06_Printing_State24 + $30 ; $7168
     ldh a, [hMode07_StateTable_FFD2]              ; $716B
     ld c, a                                       ; $716D
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $716E
@@ -4971,19 +4972,17 @@ Obj_SetD94D::
 ; Mode06_Printing_State24 (trace/read_screens_kitty*.npz)
 ObjScript_02_75F0_Mode06_Printing_State24::
     INCBIN "data/bank_02/ObjScript_02_75F0_Mode06_Printing_State24.bin" ; $75F0, 309 bytes
-; C: named by the code of PrintGame_ShowResult (02:77CF); read in the runs by Object_RunAll, ObjCmd_Jump; first read
-; on the screen Mode06_Printing_State2A (trace/read_screens_kitty*.npz)
+; C: named by the code of PrintGame_ShowResult (02:77CF); read in the runs by Object_RunAll, Img_ExpandThumb,
+; ObjCmd_Jump; first read on the screen Mode06_Printing_State2A (trace/read_screens_kitty*.npz)
 ObjScript_02_7725_PrintGame_ShowResult::
     db $08, $80, $1c, $63, $08, $80, $dc, $62, $08, $80, $1c, $63, $08, $80, $dc, $62
     db $08, $80, $1c, $63, $08, $80, $dc, $62, $08, $80, $1c, $63, $10, $80, $dc, $62
     db $28, $80, $fc, $63, $13, $77, $70, $80, $dc, $62, $1e, $1f, $25, $77, $08, $80
     db $1c, $63, $08, $80, $dc, $62, $08, $80, $1c, $63, $08, $80, $dc, $62, $1e, $1f
-    db $53, $77
+    db $53, $77, $04, $80, $3c, $63, $50, $80, $5c, $63, $b0, $80, $dc, $62, $1e, $1f
+    db $67, $77, $06, $80, $50, $62, $56, $80, $9c, $63, $06, $80, $bc, $63, $06, $80
+    db $9c, $63
 
-; I: leftover: 44 bytes (02:7767-7792) that no run reads or executes and that no code names (owner rule 2026-11-11)
-Leftover_02_7767::
-    db $04, $80, $3c, $63, $50, $80, $5c, $63, $b0, $80, $dc, $62, $1e, $1f, $67, $77
-    db $06, $80, $50, $62, $56, $80, $9c, $63, $06, $80, $bc, $63, $06, $80, $9c, $63
     db $06, $80, $bc, $63, $f0, $80, $9c, $63, $1e, $1f, $77, $77
 
 ; C: the apples caught [$D94F] against the record [$DAD8] (Counters_Load first): a new record, 50 or more, 30 or more,

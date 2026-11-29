@@ -41,7 +41,7 @@ TMP = tempfile.mkdtemp(prefix='kitty_link_')
 LIBS = []
 for n in ('a', 'b'):
     p = os.path.join(TMP, 'gbcov8_%s.so' % n)
-    subprocess.check_call(['cc', '-O2', '-shared', '-fPIC', '-o', p, os.path.join(REPO, 'coverage', 'src', 'gbcov8.c')]); LIBS.append(C.CDLL(p))
+    subprocess.check_call(['cc', '-O2', '-shared', '-fPIC', '-o', p, os.path.join(REPO, 'coverage', 'src', 'gbcov8.c'), '-lm']); LIBS.append(C.CDLL(p))
 for L in LIBS:
     L.gb_load_rom.argtypes = [C.c_char_p]; L.gb_reset.argtypes = [C.c_char_p, C.c_size_t]
     L.gb_set_keys.argtypes = [C.c_uint8]; L.gb_peek.argtypes = [C.c_uint16]; L.gb_peek.restype = C.c_uint8

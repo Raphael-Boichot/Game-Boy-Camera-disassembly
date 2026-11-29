@@ -232,15 +232,10 @@ Gfx_33_6E50_Mode0B_NameCardEdit_State0C::
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py; the rest of Data_33_6E50
 ; after a leftover stretch
 Map_33_7030_Mode11_StrawberryChannel_State02::
-    INCBIN "data/bank_33/Map_33_7030_Mode11_StrawberryChannel_State02.tilemap" ; $7030, 448 bytes
-; I: leftover: 32 bytes (33:71F0-720F) that no run reads or executes and that no code names (owner rule 2026-11-11)
-Leftover_33_71F0::
-    db $f8, $e2, $e0, $e0, $88, $89, $8a, $8b, $8c, $8d, $8e, $8f, $90, $ff, $ff, $f9
-    db $f8, $e2, $e0, $e0, $e0, $88, $89, $8a, $8b, $8c, $8d, $8e, $8f, $90, $ff, $f9
-
+    INCBIN "data/bank_33/Map_33_7030_Mode11_StrawberryChannel_State02.tilemap" ; $7030, 480 bytes
 ; C: read in the runs by Map_Write5PlusA0Safe, Vram_CopyHBlank, FrameRec_LoadMap; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
-; tools/kitty_layout_kinds.py
+; tools/kitty_layout_kinds.py; the rest of Data_33_6E50 after a leftover stretch
 Gfx_33_7210_Mode02_TakePhotos_State01::
     db $00, $ff, $7f, $87, $78, $88, $7d, $89, $6f, $9e, $7f, $92, $7f, $93, $7e, $9c
     db $00, $ff, $7f, $00, $ff, $e3, $dc, $3c, $f0, $90, $f0, $e0, $80, $00, $00, $00

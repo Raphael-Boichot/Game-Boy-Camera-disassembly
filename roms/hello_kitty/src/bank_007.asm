@@ -3337,7 +3337,7 @@ Mode0F_State08::
     ld hl, ScriptSlots_Add                        ; $5C6A
     call Far_Call                                 ; $5C6D
     ld bc, $0790                                  ; $5C70
-    ld de, ObjScript_02_508A_Mode0F_FifteenPuzzle_State0A + $9 ; $5C73
+    ld de, ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A + $C ; $5C73
     call Object_CreateWithParam                   ; $5C76
     ld bc, $1008                                  ; $5C79
     ld de, ObjScript_02_5032_Mode11_StrawberryChannel_State04 + $38 ; $5C7C

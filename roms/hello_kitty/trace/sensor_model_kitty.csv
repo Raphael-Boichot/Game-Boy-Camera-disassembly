@@ -1,0 +1,77 @@
+scenario,save,light,lux_at_sensor,captures,reg1,reg7,reg0,exposure_C
+boot,zero,lens covered,0.00,58,00,05,22,0010
+boot,blank_AA,lens covered,0.00,88,E8,03,AB,3200
+boot,calibrated,lens covered,0.00,58,00,05,22,0010
+boot,new_1B13,lens covered,0.00,58,00,05,22,0010
+boot,both_bad,lens covered,0.00,58,00,05,22,0010
+boot,primary_bad,lens covered,0.00,58,00,05,22,0010
+live,cond_calibrated,lens covered,0.00,97,0A,03,A4,FFFF
+factory,blank_AA,lens covered,0.00,163,0A,03,A5,0010
+sanity,cond_calibrated,lens covered,0.00,163,0A,03,A5,0010
+boot,zero,"dim room, 30 lx LED",0.31,58,00,05,22,0010
+boot,blank_AA,"dim room, 30 lx LED",0.31,88,E8,03,A7,3200
+boot,calibrated,"dim room, 30 lx LED",0.31,58,00,05,22,0010
+boot,new_1B13,"dim room, 30 lx LED",0.31,58,00,05,22,0010
+boot,both_bad,"dim room, 30 lx LED",0.31,58,00,05,22,0010
+boot,primary_bad,"dim room, 30 lx LED",0.31,58,00,05,22,0010
+live,cond_calibrated,"dim room, 30 lx LED",0.31,104,E8,03,A8,9109
+factory,blank_AA,"dim room, 30 lx LED",0.31,238,0A,03,90,0010
+sanity,cond_calibrated,"dim room, 30 lx LED",0.31,238,0A,03,90,0010
+boot,zero,"room, 300 lx LED",3.14,58,00,05,22,0010
+boot,blank_AA,"room, 300 lx LED",3.14,88,E8,01,9E,3200
+boot,calibrated,"room, 300 lx LED",3.14,58,00,05,22,0010
+boot,new_1B13,"room, 300 lx LED",3.14,58,00,05,22,0010
+boot,both_bad,"room, 300 lx LED",3.14,58,00,05,22,0010
+boot,primary_bad,"room, 300 lx LED",3.14,58,00,05,22,0010
+live,cond_calibrated,"room, 300 lx LED",3.14,168,E4,03,A4,1D52
+factory,blank_AA,"room, 300 lx LED",3.14,534,0A,01,9F,0010
+sanity,cond_calibrated,"room, 300 lx LED",3.14,534,0A,01,9F,0010
+boot,zero,"room, 300 lx incandescent",22.00,58,00,05,22,0010
+boot,blank_AA,"room, 300 lx incandescent",22.00,90,E8,01,98,3200
+boot,calibrated,"room, 300 lx incandescent",22.00,58,00,05,22,0010
+boot,new_1B13,"room, 300 lx incandescent",22.00,58,00,05,22,0010
+boot,both_bad,"room, 300 lx incandescent",22.00,58,00,05,22,0010
+boot,primary_bad,"room, 300 lx incandescent",22.00,58,00,05,22,0010
+live,cond_calibrated,"room, 300 lx incandescent",22.00,222,E0,03,A2,06E9
+factory,blank_AA,"room, 300 lx incandescent",22.00,948,0A,01,9F,0010
+sanity,cond_calibrated,"room, 300 lx incandescent",22.00,947,0A,01,9F,0010
+boot,zero,"window, 1,000 lx",26.19,58,00,05,22,0010
+boot,blank_AA,"window, 1,000 lx",26.19,91,E8,01,98,3200
+boot,calibrated,"window, 1,000 lx",26.19,58,00,05,22,0010
+boot,new_1B13,"window, 1,000 lx",26.19,58,00,05,22,0010
+boot,both_bad,"window, 1,000 lx",26.19,58,00,05,22,0010
+boot,primary_bad,"window, 1,000 lx",26.19,58,00,05,22,0010
+live,cond_calibrated,"window, 1,000 lx",26.19,222,E0,03,A2,05D1
+factory,blank_AA,"window, 1,000 lx",26.19,947,28,21,9F,0010
+sanity,cond_calibrated,"window, 1,000 lx",26.19,947,28,21,9F,0010
+boot,zero,"overcast, 10,000 lx",261.88,58,00,05,21,0010
+boot,blank_AA,"overcast, 10,000 lx",261.88,91,E8,01,98,3200
+boot,calibrated,"overcast, 10,000 lx",261.88,58,00,05,21,0010
+boot,new_1B13,"overcast, 10,000 lx",261.88,58,00,05,21,0010
+boot,both_bad,"overcast, 10,000 lx",261.88,58,00,05,21,0010
+boot,primary_bad,"overcast, 10,000 lx",261.88,58,00,05,21,0010
+live,cond_calibrated,"overcast, 10,000 lx",261.88,222,E0,03,A1,00A1
+factory,blank_AA,"overcast, 10,000 lx",261.88,947,28,21,9F,0010
+sanity,cond_calibrated,"overcast, 10,000 lx",261.88,947,28,21,9F,0010
+boot,zero,"direct sun, 100,000 lx",2618.78,61,00,05,15,0010
+boot,blank_AA,"direct sun, 100,000 lx",2618.78,94,E8,01,90,3200
+boot,calibrated,"direct sun, 100,000 lx",2618.78,61,00,05,15,0010
+boot,new_1B13,"direct sun, 100,000 lx",2618.78,61,00,05,15,0010
+boot,both_bad,"direct sun, 100,000 lx",2618.78,61,00,05,15,0010
+boot,primary_bad,"direct sun, 100,000 lx",2618.78,61,00,05,15,0010
+live,cond_calibrated,"direct sun, 100,000 lx",2618.78,213,E4,02,9A,0C2B
+factory,blank_AA,"direct sun, 100,000 lx",2618.78,751,0A,01,9F,0010
+sanity,cond_calibrated,"direct sun, 100,000 lx",2618.78,751,0A,01,9F,0010
+steps,cond_calibrated,"dim room, 30 lx LED",0.31,22,E8,03,A8,74BC
+steps,cond_calibrated,"room, 300 lx LED",3.14,33,E4,03,A4,1F00
+steps,cond_calibrated,"room, 300 lx incandescent",22.00,63,E0,03,A2,06E9
+steps,cond_calibrated,"window, 1,000 lx",26.19,64,E0,03,A2,05D1
+steps,cond_calibrated,"overcast, 10,000 lx",261.88,64,E0,03,A2,009C
+steps,cond_calibrated,"direct sun, 100,000 lx",2618.78,64,20,03,A2,0013
+steps,cond_calibrated,"direct sun, 100,000 lx",2618.78,65,20,03,A2,0013
+steps,cond_calibrated,"overcast, 10,000 lx",261.88,62,E0,03,A2,0073
+steps,cond_calibrated,"window, 1,000 lx",26.19,61,E0,03,A2,053F
+steps,cond_calibrated,"room, 300 lx incandescent",22.00,64,E0,03,A2,06A3
+steps,cond_calibrated,"room, 300 lx LED",3.14,48,E4,03,A4,1BAF
+steps,cond_calibrated,"dim room, 30 lx LED",0.31,21,E8,03,A8,74BC
+steps,cond_calibrated,lens covered,0.00,10,0A,03,A4,EFAA

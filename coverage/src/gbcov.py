@@ -36,6 +36,8 @@ RIGHT, LEFT, UP, DOWN, A, B, SELECT, START = 1, 2, 4, 8, 16, 32, 64, 128
 def _arr(ptr, n, dt): return np.ctypeslib.as_array(C.cast(ptr, C.POINTER(dt)), shape=(n,))
 def cov_exec():  return _arr(L.gb_cov_exec_ptr(), ROMSZ, C.c_uint8)
 def cov_dread(): return _arr(L.gb_cov_dread_ptr(), ROMSZ, C.c_uint8)
+L.gb_cam_acc_ptr.restype = C.POINTER(C.c_uint8)
+def cam_acc():   return _arr(L.gb_cam_acc_ptr(), ROMSZ, C.c_uint8)   # per instruction byte: 1 writes a camera register, 2 reads $A000, 4 reads the capture buffer (bank 0 $A000-$AEFF)
 def cov_reader(): return _arr(L.gb_cov_reader_ptr(), ROMSZ, C.c_uint32)
 def cov_ram():   return _arr(L.gb_cov_ram_ptr(), 0x10000, C.c_uint8)
 def wram():      return _arr(L.gb_wram_ptr(), 0x2000, C.c_uint8)
@@ -156,3 +158,20 @@ def face_lux(scene_lux, reflectance=None, transmission=None, light='daylight', a
     transmission = LENS['transmission'] if transmission is None else transmission
     n = (LENS['focal_mm'] if focal_mm is None else focal_mm) / (LENS['aperture_mm'] if aperture_mm is None else aperture_mm)
     return np.asarray(scene_lux, np.float32) * reflectance * transmission * IR_FACTOR[light] / (4 * n * n)
+# (item 14, 2026-11-29) the sensor model is the core's default: after every reset the scene is uniform, a room at 300 lx under LED light
+# (gbcov.face_lux: about 3.1 lx at the sensor face); cam_scene() / cam_light() change it, and a snapshot keeps a uniform scene's light.
+# GBCAM_SENSOR=old gives the old synthetic picture (the runs before 2026-11-29).
+L.gb_cam_default.argtypes = [C.c_float]; L.gb_cam_lux.restype = C.c_float
+DEFAULT_LUX = float(face_lux(300, light='led'))
+L.gb_cam_default(DEFAULT_LUX)
+if os.environ.get('GBCAM_SENSOR') == 'old': L.gb_cam_model(0)
+# $A000 bits 2-1 = 00 (P / M = 00 / 01): the model makes a negative image (AntonioND, MAME; docs §18.2), but only when reg 1 has N = 0: with
+# N = 1 the sensor ignores P and M. Only the prototype writes 00, with reg 1 = $E4 (N = 1, the 2-D mode; docs §18.13, §18.14: its source clears
+# $A000 bit 1 in exactly the N = 1 modes), so its picture stays positive and its exposure loop converges, as the owner's recording of the
+# prototype on a real camera shows (128 captures, never below C = $0022). The first version of the rule ignored N and sent the prototype's
+# loop to C = $FFFF (item 14, 2026-11-29, corrected the same day). GBCAM_PM_RULE=0 turns the rule off (checks).
+L.gb_cam_pm_rule.argtypes = [C.c_int]
+if os.environ.get('GBCAM_PM_RULE') == '0': L.gb_cam_pm_rule(0)
+def cam_light(scene_lux, light='led'): cam_scene(float(face_lux(scene_lux, light=light)))   # a uniform scene of that illuminance
+def cam_lux(): return L.gb_cam_lux()                       # the current uniform light at the sensor face (-1: a non-uniform scene)
+

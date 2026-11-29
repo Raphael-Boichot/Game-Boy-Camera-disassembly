@@ -3896,9 +3896,10 @@ Snd_0F_6DF1_Mode11_StrawberryChannel_State07::
 ; I: leftover: 448 bytes (0F:7BB1-7D70) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0F_7BB1::
     INCBIN "data/bank_0f/Leftover_0F_7BB1.bin" ; $7BB1, 448 bytes
-; C: read in the runs by Snd_Trk_FetchByte, Snd_Trk_LoadFirstPattern, Snd_Copy2; kind SOUND from the evidence of
+; C: read in the runs by Snd_Trk_FetchByte, Snd_Copy2, Snd_Trk_LoadFirstPattern; first read on the screen
+; Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of
 ; tools/kitty_layout_kinds.py
-Snd_0F_7D71_Snd_Trk_FetchByte::
+Snd_0F_7D71_Mode12_SlideShow_State01::
     db $00, $94, $41, $7c, $7d, $84, $7d, $8c, $7d, $00, $00, $94, $7d, $a2, $7d, $ff
     db $ff, $7e, $7d, $b4, $7d, $c2, $7d, $ff, $ff, $86, $7d, $d4, $7d, $e1, $7d, $ff
     db $ff, $8e, $7d, $9d, $93, $00, $80, $a2, $40, $a1, $40, $44, $5c, $60, $a4, $62
@@ -3910,25 +3911,18 @@ Snd_0F_7D71_Snd_Trk_FetchByte::
     db $00, $00, $0b, $7e, $1f, $7e, $ff, $ff, $f5, $7d, $43, $7e, $57, $7e, $ff, $ff
     db $fd, $7d, $6d, $7e, $7f, $7e, $ff, $ff, $05, $7e, $9d, $93, $00, $80, $a3, $3a
     db $a2, $3a, $3a, $3c, $a1, $40, $44, $a2, $48, $01, $48, $a8, $4a, $00, $9d, $53
-    db $00, $80, $a2, $3a, $3c, $a3, $40, $4a, $a2, $48, $44, $40, $3c
-
-    db $a7, $3a, $a2, $3c, $a3, $40, $a2, $4a, $4e, $a3, $52, $4a, $a2, $40, $a7, $4e
-    db $a4, $4a, $a3, $01, $00
-
-; C: read in the runs by Snd_Trk_FetchByte, Snd_Copy2, Snd_Trk_LoadFirstPattern; first read on the screen
-; Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of
-; tools/kitty_layout_kinds.py
-Snd_0F_7E43_Mode12_SlideShow_State01::
-    db $9d, $93, $00, $80, $a2, $32, $32, $32, $32, $36, $a1, $32, $3c, $a2, $40, $01
-    db $40, $a8, $40, $00, $9d, $53, $00, $80, $a5, $01, $01, $a2, $40, $44, $a3, $48
-    db $40, $a2, $32, $a7, $44, $a4, $40, $a3, $01, $00, $9d, $42, $41, $20, $a4, $01
-    db $a3, $01, $a2, $4e, $01, $4e, $a2, $52, $01, $a4, $01, $00, $9d, $42, $41, $20
-    db $a5, $01, $01, $01, $01, $00, $00, $94, $41, $00, $00, $94, $7e, $00, $00, $00
-    db $00, $9a, $7e, $ff, $ff, $94, $7e, $9d, $e1, $00, $80, $a2, $4a, $a1, $4a, $a2
-    db $48, $44, $40, $3c, $3a, $36, $a3, $32, $a2, $32, $a4, $32, $a3, $01, $00, $00
-    db $94, $41, $00, $00, $bd, $7e, $00, $00, $00, $00, $c3, $7e, $ff, $ff, $bd, $7e
-    db $9d, $94, $00, $80, $a3, $52, $4a, $a7, $4e, $a2, $58, $52, $4e, $4a, $a4, $4e
-    db $a2, $01, $a7, $48, $a2, $48, $48, $4a, $4e, $48, $a5, $4c, $00
+    db $00, $80, $a2, $3a, $3c, $a3, $40, $4a, $a2, $48, $44, $40, $3c, $a7, $3a, $a2
+    db $3c, $a3, $40, $a2, $4a, $4e, $a3, $52, $4a, $a2, $40, $a7, $4e, $a4, $4a, $a3
+    db $01, $00, $9d, $93, $00, $80, $a2, $32, $32, $32, $32, $36, $a1, $32, $3c, $a2
+    db $40, $01, $40, $a8, $40, $00, $9d, $53, $00, $80, $a5, $01, $01, $a2, $40, $44
+    db $a3, $48, $40, $a2, $32, $a7, $44, $a4, $40, $a3, $01, $00, $9d, $42, $41, $20
+    db $a4, $01, $a3, $01, $a2, $4e, $01, $4e, $a2, $52, $01, $a4, $01, $00, $9d, $42
+    db $41, $20, $a5, $01, $01, $01, $01, $00, $00, $94, $41, $00, $00, $94, $7e, $00
+    db $00, $00, $00, $9a, $7e, $ff, $ff, $94, $7e, $9d, $e1, $00, $80, $a2, $4a, $a1
+    db $4a, $a2, $48, $44, $40, $3c, $3a, $36, $a3, $32, $a2, $32, $a4, $32, $a3, $01
+    db $00, $00, $94, $41, $00, $00, $bd, $7e, $00, $00, $00, $00, $c3, $7e, $ff, $ff
+    db $bd, $7e, $9d, $94, $00, $80, $a3, $52, $4a, $a7, $4e, $a2, $58, $52, $4e, $4a
+    db $a4, $4e, $a2, $01, $a7, $48, $a2, $48, $48, $4a, $4e, $48, $a5, $4c, $00
 
     ; padding
     ds $110, $00

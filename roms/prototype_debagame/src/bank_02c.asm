@@ -8,11 +8,40 @@ SECTION "ROM Bank $02c", ROMX[$4000], BANK[$2c]
 BankNumber_2C_4000::
     db $2c
 
-; I: leftover PC memory: 515 bytes (2C:4001-4203), a leftover run that holds 3 x86 function prologues (55 8B EC: push
-; bp / mov bp,sp; $EC is no Game Boy opcode; 3 in the whole leftover run); nothing in this build reads, runs or
+; I: leftover PC memory: 335 bytes (2C:4001-414F), a leftover run that holds 2 x86 function prologues (55 8B EC: push
+; bp / mov bp,sp; $EC is no Game Boy opcode; 2 in the whole leftover run); nothing in this build reads, runs or
 ; explains it; only those proofs are proven, the rest of the run is taken as ...
 Leftover_2C_4001_PcRam::
-    INCBIN "data/bank_2c/Leftover_2C_4001_PcRam.bin" ; $4001, 515 bytes
+    INCBIN "data/bank_2c/Leftover_2C_4001_PcRam.bin" ; $4001, 335 bytes
+; C: leftover: 119 bytes of code RESET of the bank 0 of an older build (the build of table $2A); address and name from
+; symbol table $2A; code that this build never runs (typed data)
+Leftover_2C_4150_RESET::
+    db $5e, $5d, $c3, $8b, $42, $18, $8b, $72, $14, $8b, $51, $18, $8b, $49, $14, $3b
+    db $d0, $74, $18, $3b, $d0, $7d, $06, $03, $ca, $3b, $c1, $7c, $0e, $3b, $c2, $7d
+    db $06, $03, $f0, $3b, $d6, $7c, $04, $33, $c0, $eb, $05, $b8, $01, $00, $00, $00
+    db $5e, $5d, $c3, $90, $55, $8b, $ec, $53, $56, $57, $8b, $75, $0c, $8b, $46, $04
+    db $8a, $10, $80, $e2, $ff, $33, $c9, $8a, $ca, $8b, $d1, $03, $d2, $8d, $14, $92
+    db $8a, $0c, $d5, $46, $28, $5b, $00, $c1, $e9, $02, $83, $e1, $01, $85, $c9, $74
+    db $48, $8b, $78, $18, $8b, $5d, $08, $85, $db, $74, $3e, $57, $8b, $43, $08, $50
+    db $e8, $3f, $ff, $ff, $ff, $83, $c4
+
+; C: leftover: 19 bytes of data MAIN of the bank 0 of an older build (the build of table $2A); address and name from
+; symbol table $2A; nothing in this build reads it
+Leftover_2C_41C7_MAIN::
+    db $08, $85, $c0, $74, $28, $8b, $03, $33, $d2, $85, $c0, $74, $25, $3b, $30, $75
+    db $13, $85, $d2
+
+; C: leftover: 12 bytes of code VBWAIT of the bank 0 of an older build (the build of table $2A); address and name from
+; symbol table $2A; code that this build never runs (typed data)
+Leftover_2C_41DA_VBWAIT::
+    db $74, $06, $8b, $48, $08, $89, $4a, $08, $50, $e8, $0c, $1c
+
+; C: leftover: 30 bytes of data VBLK of the bank 0 of an older build (the build of table $2A); address and name from
+; symbol table $2A; nothing in this build reads it
+Leftover_2C_41E6_VBLK::
+    db $ff, $ff, $59, $eb, $0e, $8b, $d0, $8b, $40, $08, $eb, $de, $eb, $05, $8b, $5b
+    db $14, $eb, $be, $5f, $5e, $5b, $5d, $c3, $90, $90, $d1, $c1, $f1, $d9
+
 ; C: leftover: 124 bytes of code MAIN_SUB of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4204_MAIN_SUB::

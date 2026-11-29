@@ -128,14 +128,11 @@ Leftover_03_633C::
     db $00, $0c, $29, $10, $00, $04, $28, $10, $00, $fc, $27, $10, $f8, $08, $26, $10
     db $f8, $00, $25, $10, $08, $0c, $37, $30, $08, $04, $38, $10, $08, $fc, $37, $11
 
-; C: read in the runs by Obj_DrawSprite; first read on the screen Mode06_Printing_State19
+; C: read in the runs by VramQueue_Run, Obj_DrawSprite, Map_CopyRect; first read on the screen Mode06_Printing_State19
 ; (trace/read_screens_kitty*.npz)
 OamList_03_637C_Mode06_Printing_State19::
     db $0a, $0c, $2d, $30, $0a, $04, $2e, $10, $0a, $fc, $2d, $10, $fa, $08, $21, $10
     db $fa, $00, $20, $10, $02, $0c, $24, $10, $02, $04, $23, $10, $02, $fc, $22, $11
-
-; I: leftover: 64 bytes (03:639C-63DB) that no run reads or executes and that no code names (owner rule 2026-11-11)
-Leftover_03_639C::
     db $08, $04, $2f, $10, $00, $0c, $36, $10, $00, $04, $35, $10, $00, $fc, $34, $10
     db $f8, $08, $3d, $10, $f8, $00, $3c, $10, $08, $0c, $32, $30, $08, $fc, $32, $11
     db $08, $04, $30, $10, $00, $0c, $36, $10, $00, $04, $35, $10, $00, $fc, $34, $10

@@ -56,6 +56,7 @@ typedef struct {
   uint64_t cycles;
   uint8_t vram[0x2000], wram[0x2000], oam[0xA0], hram[0x80], io[0x80], ie;
   uint8_t sram[0x20000]; uint8_t cam[0x80];
+  float cam_lux; uint8_t cam_uni;        /* (item 14) the light of a uniform scene (cam_model.h) */
   uint8_t rombank, rambank, ramen;
   uint16_t div; int32_t tima_acc;
   int32_t line_cycle; uint8_t ly; uint8_t stat_line; uint8_t lcd_on;
@@ -122,7 +123,9 @@ static uint8_t printer_xfer(uint8_t tx){
 }
 
 /* ---- camera ---- */
+#include "cam_model.h"
 static void cam_fill(void){
+  if(cam_model){ cam_capture_model(); return; }
   /* synthetic 128x112 image: smooth gradient + noise, stored as 2bpp tiles at SRAM bank 0 $A100.. (offset 0x100) */
   uint32_t r=g.rng;
   for(int t=0;t<224;t++){
@@ -226,7 +229,7 @@ static void wr(uint16_t a, uint8_t v){
   if(a<0xC000){
     if(g.rambank>=0x10){
       uint8_t r=a&0x7F; g.cam[r]=v;
-      if(r==0){ if((v&1) && g.cam_cd==0){ uint32_t ex=((uint32_t)g.cam[2]<<8)|g.cam[3]; g.cam_cd=4*(32446+16*ex); g.cam[0]|=1; } else if(!(v&1)){ } }
+      if(r==0){ if((v&1) && g.cam_cd==0){ uint32_t ex=((uint32_t)g.cam[2]<<8)|g.cam[3]; g.cam_cd=4*(32446+16*ex); g.cam[0]|=1; cam_log_capture(); } else if(!(v&1)){ } }
       return;
     }
     if(g.ramen==0x0A) g.sram[((g.rambank&0xF)<<13)|(a-0xA000)]=v;
@@ -426,7 +429,7 @@ void gb_set_keys(uint8_t k){ uint8_t old=cur_lines(); g.keys=k; uint8_t nl=cur_l
 void gb_attach_printer(int on){ g.pr_attached=on; g.pr_state=0; }
 
 void gb_reset(const uint8_t*sram, size_t n){
-  memset(&g,0,sizeof(g));
+  memset(&g,0,sizeof(g)); g.cam_lux = cam_default_lux; g.cam_uni = 1;
   g.a=0x01; g.f=0xB0; g.b=0x00; g.c=0x13; g.d=0x00; g.e=0xD8; g.h=0x01; g.l=0x4D; g.sp=0xFFFE; g.pc=0x0100;
   g.io[0x40]=0x91; g.io[0x41]=0x00; g.io[0x47]=0xFC; g.io[0x0F]=0x01; g.lcd_on=1; g.ly=0x91-0x91; g.rombank=1; g.ramen=0; g.rng=0x12345678; g.p1sel=0x30; g.last_p1lines=0x0F;
   g.io[0x26]=0xF1;

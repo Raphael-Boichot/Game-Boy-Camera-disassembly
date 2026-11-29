@@ -31,7 +31,8 @@ SD = os.path.join(REPO, 'roms', 'hello_kitty', 'sram')
 ap = argparse.ArgumentParser(); ap.add_argument('rom'); ap.add_argument('--check', action='store_true')
 ap.add_argument('--out', default=os.path.join(SD, 'sram_saves_kitty.csv'))
 ap.add_argument('--bgb', action='store_true', help='also the erase screen in BGB: screens/extra_00_02.png and trace/erase_bgb_kitty.csv')
-ap.add_argument('--work', default='/tmp/kitty_sram_saves'); a = ap.parse_args()
+ap.add_argument('--work', default='/tmp/kitty_sram_saves')
+ap.add_argument('--save-dir', help='also write the six saves there as NAME.sav (the synthetic seed set of the coverage runs, coverage/save_conditions.md)'); a = ap.parse_args()
 import gbcov as G
 
 BIT = dict(A=1, B=2, Select=4, Start=8, Right=0x10, Left=0x20, Up=0x40, Down=0x80)
@@ -71,6 +72,9 @@ def ck(s, start, n):                                                         # S
     return bytes([(lo + 0x4E) & 0xFF, hi ^ 0x54])
 def slot(n): return 0x2000 + n * 0x1000                                     # photo slot n+1 (0-29), flat
 
+if a.save_dir:
+    os.makedirs(a.save_dir, exist_ok=True)
+    for k, v in saves.items(): open(os.path.join(a.save_dir, k + '.sav'), 'wb').write(bytes(v))
 rows = []
 def out(save, check, result, detail=''): rows.append([save, check, result, detail])
 order = ['formatted', 'factory', 'two_photos', 'puzzle_kitts', 'kept', 'erased']

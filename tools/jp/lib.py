@@ -18,6 +18,8 @@ def boot(sav, combo=0, printer=0, free=400, organic=True):
     g.set_organic(1 if organic else 0); g.reset(sav if isinstance(sav, bytes) else open(sav, 'rb').read()); g.L.gb_attach_printer(printer)
     g.keys(combo); g.run(250); g.keys(0); g.run(free)
 def act(a):
+    if a[0] == 'L':                          # (item 14) a change of light: a uniform scene, lux at the sensor face
+        g.cam_scene(float(a[1])); g.run(a[2]); return
     if a[0] == 'P':
         _, pf, wait, pairs = a
         for _ in range(pf):

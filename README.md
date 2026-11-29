@@ -170,7 +170,7 @@ Ported from the Japanese symbol file with the international tools: L0-L5 done (a
 
 ### Pocket Camera (Hello Kitty) (prototype)
 
-L0-L3 done (2026-11-12: every routine entry and every data block named, <!--f:kitty.names-->2,155 names of which <!--f:kitty.names.I-->93 are not C: <!--f:kitty.leftovers-->86 leftovers `Leftover_BB_AAAA` by the owner rule, <!--f:kitty.doubts-->0 in the doubts list; the data blocks by kind and consumer, as the Japanese ones), L4 done (2026-11-15: <!--f:kitty.ram-->478 names of RAM variables, the SRAM map checked on the game's own saves, the constants), L5 done (`roms/hello_kitty/src/`, `make TREE=hello_kitty check` byte-exact), L6 partial: the character set, 2026-11-22 ([`roms/hello_kitty/`](roms/hello_kitty/README.md); the reachability map is there).
+L0-L3 done (2026-11-12: every routine entry and every data block named, <!--f:kitty.names-->2,153 names of which <!--f:kitty.names.I-->90 are not C: <!--f:kitty.leftovers-->83 leftovers `Leftover_BB_AAAA` by the owner rule, <!--f:kitty.doubts-->0 in the doubts list; the data blocks by kind and consumer, as the Japanese ones), L4 done (2026-11-15: <!--f:kitty.ram-->478 names of RAM variables, the SRAM map checked on the game's own saves, the constants), L5 done (`roms/hello_kitty/src/`, `make TREE=hello_kitty check` byte-exact), L6 partial: the character set, 2026-11-22 ([`roms/hello_kitty/`](roms/hello_kitty/README.md); the reachability map is there).
 
 **ROM layout**
 
@@ -366,5 +366,5 @@ Not public, so not listed: the real saves are the owner's and Cristofer Cruz's (
 
 ## Acknowledgements
 
-- [Cristopher Cruz](https://github.com/cristofercruz) for sharing saves from Japanese Camera from a seller's box (so totally new, out of factory). Saves are undisclosed (but heavily analyzed) following author's request.
+- [Cristofer Cruz](https://github.com/cristofercruz) for sharing saves from Japanese Camera from a seller's box (so totally new, out of factory). Saves are undisclosed (but heavily analyzed) following author's request.
 - All people from the Game Boy community that rendered this project possible, to name few: [Untoxa](https://github.com/untoxa) (gb-photo), [Andreas Hahne](https://github.com/HerrZatacke) (sensor sniffing and dither matrix explanation), Jeff Frohwein (the starting point), Rabidrodent (comprehensive assets for validation), AntonioND (sensor register measurements), Jonathan Traynor ("Secrets of the Pocket Camera"), Furrtek (scope measurements of the printer head, through the printer disassembly), Matt Currie (mgbdis), beware (BGB), Vas Crabb (MAME's camera device), FunkyLizard (the menu guide), the editors of The Cutting Room Floor and of Pan Docs. List to be continued.

@@ -45,7 +45,9 @@ Witnesses (all outside the v8 merge):
   slideshow_markers  BGB, tools/jp/bgb_slideshow.py, and my core, tools/jp/slideshow_markers.py: used save unl_CE10238211 patched BEFORE the boot (list = photos 0..5, timing markers $82 $02 $42 $81 $41, repeat flag $FF), the slide-show
            player (mode $13) and the preview of the editor (state 12:12); heads in roms/jp_rev_a/experiments/easy_wins/slideshow_markers/bgb_slideshow.heads_hit.json, executed bytes in .../markers/ and .../loop/exec_ranges.csv (docs §16.19)
 A BGB head hit means the whole block ran (blocks.py: straight line up to the next head or terminator). Only bytes of class N are written; the printer runs of 17.1-17.6
-(roms/jp_rev_a/experiments/bgb_retrace/printer_heads) hit none."""
+(roms/jp_rev_a/experiments/bgb_retrace/printer_heads) hit none.
+  sensor_recipe  my core with the sensor model (ROADMAP item 14): roms/jp_rev_a/trace/cov_jp_recipe.npz, its organic part, credited last
+           (coverage/tools/rerun_rom.py, coverage/save_conditions.md; the forced part: docs §13.9)"""
 import sys, os, csv, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
@@ -143,6 +145,12 @@ W.append(('slideshow_markers', 'BGB (block heads 03:6155, 03:6264, 03:629A, 03:6
 OVERRUN = ('state_sweep', 'hotspot_sweep')          # table overruns: credited after the designed experiments, as witness state_overrun
 W.append(('force_open', 'my core, WRAM / SRAM bytes poked like a save or a game state could hold them (an armed hot spot, an out-of-range menu cursor or effect index, a state number, a place counter, the printer size tables, a patched save) and real key presses at the natural caller; one process per experiment in tools/jp/force_open.py, plus the D.J. page search with the two cursors in the state key (dj_pages.py --cursor) (docs §16.21)', 'C', sum((exec_masks('roms/jp_rev_a/experiments/easy_wins/force/%s/exec_ranges.csv' % d) for d in sorted(os.listdir(os.path.join(REPO, 'roms', 'jp_rev_a', 'experiments', 'easy_wins', 'force'))) if d not in OVERRUN), np.zeros(N, bool))))
 W.append(('state_overrun', 'my core, tools/jp/force_open.py state_sweep: for every game mode the state number $D5CF (and from the main menu the mode number $D5CE) poked to 0..255, 8 frames each, and hotspot_sweep: hot-spot effect numbers 16..255: the handler is fetched from a word table with an index past its end, so the code that runs is whatever the words after the table point to (a table overrun, not a designed path; docs §16.21)', 'C', sum((exec_masks('roms/jp_rev_a/experiments/easy_wins/force/%s/exec_ranges.csv' % d) for d in OVERRUN), np.zeros(N, bool))))
+# (ROADMAP item 14, 2026-11-29) the one recipe of coverage/tools/rerun_rom.py with the sensor model, credited last (only the bytes no earlier
+# witness has), its organic part only (joypad, SRAM image, light): its forced part (the fuzzer's state pokes, the forced sweeps) also ran
+# 97 B of class N, among them dead routines entered through a poked state (Unused_Vram_CopyFromBank_8, Unused_Irq_DisableVBlank) and the
+# D.J. envelope clamp 00:1137: not a designed path, listed in docs §13.9 and not credited here
+_rc = np.load(os.path.join(REPO, 'roms', 'jp_rev_a', 'trace', 'cov_jp_recipe.npz'))
+W.append(('sensor_recipe', 'my core with the sensor model, the one recipe of item 14 (coverage/tools/rerun_rom.py: synthetic saves, light changes, link exchange, sensor scenarios), joypad and SRAM only', 'C', _rc['ex'] != 0))
 rows = []; seen = np.zeros(N, bool)
 for name, desc, ev, m in W:
     m = m & isN & ~seen; seen |= m

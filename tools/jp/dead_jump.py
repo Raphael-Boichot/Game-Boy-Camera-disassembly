@@ -11,7 +11,7 @@ What is recorded per run: the bytes of the component that ran, whether the code 
 (the display core taints every VRAM byte with the ROM offset it was copied from), OAM / LCD register changes, the sound requests (mailboxes $DD60 / $DD68 / $DD70 / $DD78),
 WRAM bytes that changed, and (mode, state) before and after.  Nothing is learned about what the code was FOR: a fragment run in the wrong state does what the state makes it do.
 
-Build the core:   cc -O2 -shared -fPIC -o libgbcov_display.so gbcov_display.c      Environment: GBCOV_LIB (that .so), GBCAM_ROOT (default /home/claude/gbcam_jp: saves, corpus).
+Build the core:   cc -O2 -shared -fPIC -o libgbcov_display.so gbcov_display.c -lm      Environment: GBCOV_LIB (that .so), GBCAM_ROOT (default /home/claude/gbcam_jp: saves, corpus).
 usage: dead_jump.py CACHE_DIR OUT.json [COMPONENT ...]     (no component = every UNREFERENCED one; names as in roms/jp_rev_a/assets/reach_components_jp.csv, e.g. 04:7C9D)
 """
 import sys, os, csv, json, pickle, collections

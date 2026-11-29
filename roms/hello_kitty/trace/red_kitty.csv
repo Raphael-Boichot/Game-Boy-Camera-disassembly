@@ -2,7 +2,6 @@ bank,start,end,bytes,owner,class,gate,gate_insn,gate_owner,ways,verdict
 00,0018,0023,12,Rst18_JumpTable,HAND,,rst $18 body,,00:0018<-- rst $18 body,ARGS
 00,0060,0062,3,Vec_Joypad,VECTOR,,joypad,,00:0060<-- joypad,UNREACHABLE
 00,0153,015A,8,Call_DE,HAND,,helper,,00:0153<-- helper; 00:0155<-- helper,ARGS
-00,041A,041C,3,Rng_Init,GATE,00:0418,jr c (38 03) [after cc],Rng_Init,00:041A<-00:0418 after cc,ARGS
 00,0610,0627,24,Vram_FillSafe,GATE,00:060E,jr z (28 18) [after cc],Vram_FillSafe,00:0610<-00:060E after cc; 00:061A<-00:060B branch,ARGS
 00,0638,066D,54,Vram_FillSafe,BEHIND,00:0610,behind Vram_FillSafe,Vram_FillSafe,00:0638<-00:0611 branch; 00:0649<-00:0614 branch; 00:065B<-00:0617 branch,ARGS
 00,06B4,06C3,16,Vram_CopyHBlank,GATE,00:06A5,jr z (28 0d) [branch],Vram_CopyHBlank,00:06B4<-00:06A5 branch,ARGS
@@ -41,7 +40,6 @@ bank,start,end,bytes,owner,class,gate,gate_insn,gate_owner,ways,verdict
 01,7623,763A,24,Mode06_State27,GATE,01:7621,jr z (28 18) [after cc],Mode06_State27,01:7623<-01:7621 after cc,PRINTER
 02,4A98,4A9D,6,KeyPrompt_SoundCh1,TABLE,,table 02:4A8A (call $0194),,02:4A98<-- table 02:4A8A (call $0194); 02:4A98<-- table 02:4A8A,ARGS
 02,5344,5345,2,Puzzle15_ShuffleCheckDir,GATE,02:5342,jr nz (20 25) [after cc],Puzzle15_ShuffleCheckDir,02:5344<-02:5342 after cc,GAME
-02,5EE0,5EE5,6,TakePhotos_ObjMoveB,GATE,02:5EDE,jr nz (20 06) [after cc],TakePhotos_ObjMoveB,02:5EE0<-02:5EDE after cc,INPUT
 02,63A1,63B5,21,Album_ObjLoadSlot,GATE,02:6386,jr c (38 19) [branch],Album_ObjLoadSlot,02:63A1<-02:6386 branch,UNREACHABLE
 02,6487,648A,4,Album_ObjFollowDAA6,GATE,02:6485,jr z (28 04) [after cc],Album_ObjFollowDAA6,02:6487<-02:6485 after cc,INPUT
 02,6CDA,6CDA,1,Stamp_ObjStep0B,GATE,02:6CD2,jr nz (20 06) [branch],Stamp_ObjStep0B,02:6CDA<-02:6CD2 branch,INPUT
@@ -51,15 +49,8 @@ bank,start,end,bytes,owner,class,gate,gate_insn,gate_owner,ways,verdict
 02,73B9,73BC,4,Obj_SetSpriteBC,GATE,02:73B8,ret c (d8) [after cc],Obj_SetSpriteBC,02:73B9<-02:73B8 after cc,OPEN
 02,73C2,73C5,4,Obj_SetSpriteBC,GATE,02:73C1,ret nc (d0) [after cc],Obj_SetSpriteBC,02:73C2<-02:73C1 after cc,OPEN
 02,746A,746F,6,PrintGame_SaveKittyPos,GATE,02:745F,jr nc (30 09) [branch],PrintGame_SaveKittyPos,02:746A<-02:745F branch,PRINTER
-02,77A6,77B2,13,PrintGame_ShowResult,GATE,02:77A4,jr nc (30 0d) [after cc],PrintGame_ShowResult,02:77A6<-02:77A4 after cc,PRINTER
-02,77D4,77D8,5,PrintGame_ShowResult,BEHIND,02:77A6,behind PrintGame_ShowResult,PrintGame_ShowResult,02:77D4<-02:77A8 branch; 02:77D4<-02:77AC branch,PRINTER
-04,507D,5084,8,Cam_CalibVector_VerifyChecksum,FORCED,04:507B,jr nz (20 08) [after cc],Cam_CalibVector_VerifyChecksum,04:507D<-04:507B after cc,SENSOR
-04,50B5,50BD,9,Cam_CalibVector_VerifyChecksum,FORCED,04:50B3,jr nz (20 09) [after cc],Cam_CalibVector_VerifyChecksum,04:50B5<-04:50B3 after cc,SENSOR
-04,50C5,50E3,31,Cam_CalibVector_VerifyChecksum,BEHIND,04:50B5,behind Cam_CalibVector_VerifyChecksum,Cam_CalibVector_VerifyChecksum,04:50C5<-04:50BC jr,SENSOR
-04,5103,511E,28,Cam_CalibVector_VerifyChecksum,BEHIND,04:50B5,behind Cam_CalibVector_VerifyChecksum,Cam_CalibVector_VerifyChecksum,04:5103<-04:50BA branch,SENSOR
+02,77D4,77D8,5,PrintGame_ShowResult,GATE,02:77A8,jr nc (30 2a) [branch],PrintGame_ShowResult,02:77D4<-02:77A8 branch; 02:77D4<-02:77AC branch,PRINTER
 05,4357,4357,1,Mode00_State07,GATE,05:42C2,jp nz (c2 57 43) [branch],Mode00_State07,05:4357<-05:42C2 branch,INPUT
-05,4499,44A0,8,Mode0D_State02,GATE,05:4497,jr z (28 08) [after cc],Mode0D_State02,05:4499<-05:4497 after cc,INPUT
-05,4517,451E,8,Mode0D_State05,GATE,05:4515,jr z (28 08) [after cc],Mode0D_State05,05:4517<-05:4515 after cc,INPUT
 05,47E5,4801,29,Unused_TakePhotos_SetPlaneMasks,BEHIND,05:4D10,behind Unused_Mode02_State0C,Unused_Mode02_State0C,05:47E5<-05:4D13 call,UNREACHABLE
 05,4BB0,4BB7,8,Mode02_State06,GATE,05:4BAE,jr nz (20 08) [after cc],Mode02_State06,05:4BB0<-05:4BAE after cc,INPUT
 05,4D10,4D18,9,Unused_Mode02_State0C,TABLE,,table 05:52B6,,05:4D10<-- table 05:52B6; 05:4D10<-- record table 05:52B6,UNREACHABLE
@@ -80,9 +71,6 @@ bank,start,end,bytes,owner,class,gate,gate_insn,gate_owner,ways,verdict
 05,6474,6478,5,Text_CopyBigLineVram,GATE,05:6472,jr nz (20 05) [after cc],Text_CopyBigLineVram,05:6474<-05:6472 after cc,ARGS
 05,64E6,64E6,1,Digits_LowNibbleTileAddr,GATE,05:64E4,jr nz (20 01) [after cc],Digits_LowNibbleTileAddr,05:64E6<-05:64E4 after cc,ARGS
 05,6501,6501,1,Digits_HighNibbleTileAddr,GATE,05:64FF,jr nz (20 01) [after cc],Digits_HighNibbleTileAddr,05:6501<-05:64FF after cc,ARGS
-05,662F,6631,3,Mode03_State0A,GATE,05:662D,jr nz (20 16) [after cc],Mode03_State0A,05:662F<-05:662D after cc,INPUT
-05,6639,663B,3,Mode03_State0A,BEHIND,05:662F,behind Mode03_State0A,Mode03_State0A,05:6639<-05:662F after call,INPUT
-05,6643,6644,2,Mode03_State0A,BEHIND,05:662F,behind Mode03_State0A,Mode03_State0A,05:6643<-05:6639 after call,INPUT
 05,6C0A,6C13,10,Mode03_State06,GATE,05:6BF5,jr c (38 13) [branch],Mode03_State06,05:6C0A<-05:6BF5 branch,UNREACHABLE
 05,6E69,6E6A,2,Photo_DrawNumber,GATE,05:6E67,jr nz (20 02) [after cc],Photo_DrawNumber,05:6E69<-05:6E67 after cc,INPUT
 05,6EA3,6EA4,2,Photo_DrawNumber,GATE,05:6EA1,jr nz (20 02) [after cc],Photo_DrawNumber,05:6EA3<-05:6EA1 after cc,INPUT

@@ -18,6 +18,7 @@ ap.add_argument('--savdir', default=paths.SAVES)
 ap.add_argument('--state', default=_o.path.join(paths.COV, 'state'))
 ap.add_argument('--mirror', default=os.path.join(paths.COV, 'results', 'mirror'))
 ap.add_argument('--hours', type=float, default=0)
+ap.add_argument('--frames', type=int, default=0, help='stop when the state holds this many emulated frames in all (resumed runs included): the same work whatever the CPU share')
 ap.add_argument('--seed', type=int, default=1)
 ap.add_argument('--ckpt', type=int, default=120)
 ap.add_argument('--maxmem', type=int, default=1200)
@@ -58,6 +59,8 @@ def seed_snapshot(spec):
     return g.snapshot()
 
 def apply_action(a):
+    if a[0] == 'L':                          # (item 14) a change of light: a uniform scene, lux at the sensor face
+        g.cam_scene(float(a[1])); g.run(a[2]); return
     if a[0] == 'P':
         _, pf, wait, pairs = a
         for _ in range(pf):
@@ -75,7 +78,10 @@ snaps = {}             # id -> bytes (in memory subset)
 sigs = {}              # (D5CE,D5CF) -> first entry id
 def counters(): return (g.L.gb_cnt_exec(), g.L.gb_cnt_dread(), g.L.gb_cnt_ram(), g.L.gb_bsel_n(0))
 def csum(c): return sum(c)
-def cursig(): return (g.peek(0xD5CE), g.peek(0xD5CF))
+# the mode / state bytes the main loop dispatches on (item 14: one fuzzer for every ROM): $D5CE / $D5CF (Japanese, international, Gold),
+# GBCAM_SIG=FF8D,FF8E and GBCAM_MODES=1E for Hello Kitty (hMode), GBCAM_SIG=C0A0,C0A0 and GBCAM_MODES=0E for the prototype (GAME_SEQ)
+SIG = [int(x, 16) for x in os.environ.get('GBCAM_SIG', 'D5CE,D5CF').split(',')]; NMODES = int(os.environ.get('GBCAM_MODES', '22'), 16)
+def cursig(): return (g.peek(SIG[0]), g.peek(SIG[1]))
 
 def get_snap(i, depth=0):
     if i in snaps: return snaps[i]
@@ -163,7 +169,7 @@ def poke_action(c):
         cur = g.peek(src); v = (cur | val) & 255 if rng.random() < 0.5 else cur & ~val & 255
     return ['P', rng.choice([1, 2, 5, 20]), rng.choice([5, 20, 60, 200]), [[src, v]]]
 def mode_action():
-    return ['P', 1, rng.choice([30, 100, 300]), [[0xD5CE, rng.randrange(0, 0x22)], [0xD5CF, 0]]]
+    return ['P', 1, rng.choice([30, 100, 300]), [[SIG[0], rng.randrange(0, NMODES)]] + ([[SIG[1], 0]] if SIG[1] != SIG[0] else [])]
 POOL = {}      # (src,val,kind) -> uses ; persistent pool of exit conditions seen anywhere
 RDPOOL = {}    # addr -> last value seen
 def havoc_action(addr, val):
@@ -177,6 +183,12 @@ def havoc_action(addr, val):
     return ['P', rng.choice([1, 2, 5]), rng.choice([5, 20, 60, 200]), [[addr, v]]]
 P_HAVOC = float(os.environ.get('P_HAVOC', 0.10)); P_POOL = float(os.environ.get('P_POOL', 0.30))
 P_POKE = float(os.environ.get('P_POKE', 0.30)); P_MODE = float(os.environ.get('P_MODE', 0.02))
+# (item 14, 2026-11-29) the light of the scene changes too: the sensor model's uniform scene, lux at the sensor face (gbcov.face_lux): lens
+# covered, a dim room, a room under LED and under incandescent light, a window, overcast, direct sun; an organic input (no RAM is written)
+LIGHTS = [0.0, float(g.face_lux(30, light='led')), float(g.face_lux(300, light='led')), float(g.face_lux(300, light='incandescent')),
+          float(g.face_lux(1000)), float(g.face_lux(10000)), float(g.face_lux(100000))]
+P_LIGHT = float(os.environ.get('P_LIGHT', 0.04))
+def light_action(): return ['L', rng.choice(LIGHTS), rng.choice([20, 100, 300, 600])]
 
 stop = False
 def on_sig(sn, fr):
@@ -185,6 +197,7 @@ signal.signal(signal.SIGTERM, on_sig); signal.signal(signal.SIGINT, on_sig)
 t_last = time.time(); t_log = time.time(); deadline = time.time() + args.hours * 3600 if args.hours else None
 while not stop:
     if deadline and time.time() > deadline: break
+    if args.frames and stats['frames'] >= args.frames: break
     ids = list(snaps.keys())
     pid = rng.choice(ids) if rng.random() < 0.5 else rng.choice(ids[-60:])
     g.restore(snaps[pid])
@@ -201,9 +214,10 @@ while not stop:
         elif r < P_POKE + P_HAVOC and rdc:
             a = havoc_action(*rng.choice(rdc))
         elif r < P_POKE + P_HAVOC + P_MODE: a = mode_action()
+        elif r < P_POKE + P_HAVOC + P_MODE + P_LIGHT: a = light_action()
         if a is None: a = rand_action()
         if a[0] == 'P' and not tainted: tainted = True; g.set_organic(0)
-        seq.append(a); apply_action(a); stats['frames'] += (a[1] + a[2]) if a[0] == 'P' else (a[1] + a[2])
+        seq.append(a); apply_action(a); stats['frames'] += a[2] if a[0] == 'L' else (a[1] + a[2])
         if g.wild(): break          # forced state led outside known code: discard the rest of this iteration
         cands = [c_ for c_ in g.cmp_dump() if not 0xDE00 <= c_[0] < 0xE000]; rdc = [x for x in g.rd_dump() if not 0xDE00 <= x[0] < 0xE000]; g.cmp_clear()   # never poke the stack ($DE00-$DFFF): a poked return address lands inside unrelated code
         for c_ in cands:

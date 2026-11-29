@@ -68,6 +68,7 @@ The project notes (formerly one README) are split into one file per section; the
 | 13.6 | &nbsp;&nbsp;[Consequences for the disassembly (D1-D4)](13_coverage_run.md#136-consequences-for-the-disassembly-d1-d4) | `13_coverage_run.md` |
 | 13.7 | &nbsp;&nbsp;[Caveats and inconclusive points](13_coverage_run.md#137-caveats-and-inconclusive-points) | `13_coverage_run.md` |
 | 13.8 | &nbsp;&nbsp;[Files and how to reproduce](13_coverage_run.md#138-files-and-how-to-reproduce) | `13_coverage_run.md` |
+| 13.9 | &nbsp;&nbsp;[The rerun with the sensor model: one recipe for every ROM (2026-11-29, ROADMAP item 14)](13_coverage_run.md#139-the-rerun-with-the-sensor-model-one-recipe-for-every-rom-2026-11-29-roadmap-item-14) | `13_coverage_run.md` |
 | 14 | [Game Link Cable photo exchange: protocol and SRAM effects (sniffed with two cores)](14_link_cable_exchange.md#14-game-link-cable-photo-exchange-protocol-and-sram-effects-sniffed-with-two-cores) | `14_link_cable_exchange.md` |
 | 14.1 | &nbsp;&nbsp;[What the exchange does (summary)](14_link_cable_exchange.md#141-what-the-exchange-does-summary) | `14_link_cable_exchange.md` |
 | 14.2 | &nbsp;&nbsp;[Physical layer and timing (code, observed)](14_link_cable_exchange.md#142-physical-layer-and-timing-code-observed) | `14_link_cable_exchange.md` |

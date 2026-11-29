@@ -2,7 +2,6 @@ bank,start,end,bytes,owner,kitty_verdict,jp_addr,jp_routine,jp_fate,category
 00,0018,0023,12,Rst18_JumpTable,ARGS,,,,NO_JP
 00,0060,0062,3,Vec_Joypad,UNREACHABLE,,,,NO_JP
 00,0153,015A,8,Call_DE,ARGS,,,,NO_JP
-00,041A,041C,3,Rng_Init,ARGS,00:0929,Rng_Init (same code),executed 3 / 3 B,JP_RAN
 00,0610,0627,24,Vram_FillSafe,ARGS,,,,NO_JP
 00,0638,066D,54,Vram_FillSafe,ARGS,,,,NO_JP
 00,06B4,06C3,16,Vram_CopyHBlank,ARGS,,,,NO_JP
@@ -41,7 +40,6 @@ bank,start,end,bytes,owner,kitty_verdict,jp_addr,jp_routine,jp_fate,category
 01,7623,763A,24,Mode06_State27,PRINTER,,,,NO_JP
 02,4A98,4A9D,6,KeyPrompt_SoundCh1,ARGS,,,,NO_JP
 02,5344,5345,2,Puzzle15_ShuffleCheckDir,GAME,,,,NO_JP
-02,5EE0,5EE5,6,TakePhotos_ObjMoveB,INPUT,,,,NO_JP
 02,63A1,63B5,21,Album_ObjLoadSlot,UNREACHABLE,,,,NO_JP
 02,6487,648A,4,Album_ObjFollowDAA6,INPUT,,,,NO_JP
 02,6CDA,6CDA,1,Stamp_ObjStep0B,INPUT,,,,NO_JP
@@ -51,15 +49,8 @@ bank,start,end,bytes,owner,kitty_verdict,jp_addr,jp_routine,jp_fate,category
 02,73B9,73BC,4,Obj_SetSpriteBC,OPEN,,,,NO_JP
 02,73C2,73C5,4,Obj_SetSpriteBC,OPEN,,,,NO_JP
 02,746A,746F,6,PrintGame_SaveKittyPos,PRINTER,,,,NO_JP
-02,77A6,77B2,13,PrintGame_ShowResult,PRINTER,,,,NO_JP
 02,77D4,77D8,5,PrintGame_ShowResult,PRINTER,,,,NO_JP
-04,507D,5084,8,Cam_CalibVector_VerifyChecksum,SENSOR,,,,NO_JP
-04,50B5,50BD,9,Cam_CalibVector_VerifyChecksum,SENSOR,,,,NO_JP
-04,50C5,50E3,31,Cam_CalibVector_VerifyChecksum,SENSOR,,,,NO_JP
-04,5103,511E,28,Cam_CalibVector_VerifyChecksum,SENSOR,,,,NO_JP
 05,4357,4357,1,Mode00_State07,INPUT,,,,NO_JP
-05,4499,44A0,8,Mode0D_State02,INPUT,,,,NO_JP
-05,4517,451E,8,Mode0D_State05,INPUT,,,,NO_JP
 05,47E5,4801,29,Unused_TakePhotos_SetPlaneMasks,UNREACHABLE,,,,NO_JP
 05,4BB0,4BB7,8,Mode02_State06,INPUT,,,,NO_JP
 05,4D10,4D18,9,Unused_Mode02_State0C,UNREACHABLE,,,,NO_JP
@@ -80,9 +71,6 @@ bank,start,end,bytes,owner,kitty_verdict,jp_addr,jp_routine,jp_fate,category
 05,6474,6478,5,Text_CopyBigLineVram,ARGS,,,,NO_JP
 05,64E6,64E6,1,Digits_LowNibbleTileAddr,ARGS,,,,NO_JP
 05,6501,6501,1,Digits_HighNibbleTileAddr,ARGS,,,,NO_JP
-05,662F,6631,3,Mode03_State0A,INPUT,,,,NO_JP
-05,6639,663B,3,Mode03_State0A,INPUT,,,,NO_JP
-05,6643,6644,2,Mode03_State0A,INPUT,,,,NO_JP
 05,6C0A,6C13,10,Mode03_State06,UNREACHABLE,,,,NO_JP
 05,6E69,6E6A,2,Photo_DrawNumber,INPUT,,,,NO_JP
 05,6EA3,6EA4,2,Photo_DrawNumber,INPUT,,,,NO_JP

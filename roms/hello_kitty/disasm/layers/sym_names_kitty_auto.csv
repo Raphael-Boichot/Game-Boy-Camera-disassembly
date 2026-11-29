@@ -1,6 +1,6 @@
 bank,addr,name,conf,note,source
-00,0000,Data_00_0000,C,"read in the core runs by 02:4E73, 0F:536F, 00:0008, 00:0010 ...",kitty_types
-00,0024,Data_00_0024,C,"read in the core runs by 02:4E73, 0F:536F, 00:0008, 00:0010 ...",kitty_types
+00,0000,Data_00_0000,C,"read in the core runs by 00:22B6, 0F:536F, 00:0008, 00:0010",kitty_types
+00,0024,Data_00_0024,C,"read in the core runs by 00:22B6, 0F:536F, 00:0008, 00:0010",kitty_types
 00,0468,Data_00_0468,C,read in the core runs by 00:042A,kitty_types
 00,052D,Data_00_052D,C,read in the core runs by 00:0512,kitty_types
 00,0B1F,Data_00_0B1F,C,read in the core runs by 00:01D1,kitty_types
@@ -23,28 +23,28 @@ bank,addr,name,conf,note,source
 00,185E,Data_00_185E,C,"read in the core runs by 00:1AB7, 00:1680",kitty_types
 00,1864,Data_00_1864,C,"read in the core runs by 00:1AB7, 00:1680",kitty_types
 00,187E,Data_00_187E,C,read in the core runs by 00:1AB7,kitty_types
-00,1BF5,Data_00_1BF5,C,"read in the core runs by 00:2127, 00:1FCC, 00:2087, 00:1DB1 ...",kitty_types
-00,1CAB,Data_00_1CAB,C,"read in the core runs by 00:2127, 00:1FCC, 00:2087, 00:1DB1 ...",kitty_types
-00,1CBA,Data_00_1CBA,C,"read in the core runs by 00:2127, 00:1FCC, 00:2087, 00:1DB1 ...",kitty_types
-00,1D5C,Data_00_1D5C,C,"read in the core runs by 00:2127, 00:1FCC, 00:2087, 00:1DB1 ...",kitty_types
-00,1DAB,Data_00_1DAB,C,"read in the core runs by 00:2127, 00:1FCC, 00:2087, 00:1DB1 ...",kitty_types
-00,1DE8,Data_00_1DE8,C,"read in the core runs by 00:2127, 00:1FCC, 00:2087, 00:1DB1 ...",kitty_types
-00,1E04,Data_00_1E04,C,"read in the core runs by 00:2127, 00:1FCC, 00:2087, 00:1DB1 ...",kitty_types
-00,1E1B,Data_00_1E1B,C,"read in the core runs by 00:2127, 00:1FCC, 00:2087, 00:1DB1 ...",kitty_types
-00,1E44,Data_00_1E44,C,"read in the core runs by 00:2127, 00:1FCC, 00:2087, 00:1DB1 ...",kitty_types
+00,1BF5,Data_00_1BF5,C,"read in the core runs by 00:22B6, 00:2127, 00:1DB1, 00:1FCC ...",kitty_types
+00,1CAB,Data_00_1CAB,C,"read in the core runs by 00:22B6, 00:2127, 00:1DB1, 00:1FCC ...",kitty_types
+00,1CBA,Data_00_1CBA,C,"read in the core runs by 00:22B6, 00:2127, 00:1DB1, 00:1FCC ...",kitty_types
+00,1D5C,Data_00_1D5C,C,"read in the core runs by 00:22B6, 00:2127, 00:1DB1, 00:1FCC ...",kitty_types
+00,1DAB,Data_00_1DAB,C,"read in the core runs by 00:22B6, 00:2127, 00:1DB1, 00:1FCC ...",kitty_types
+00,1DE8,Data_00_1DE8,C,"read in the core runs by 00:22B6, 00:2127, 00:1DB1, 00:1FCC ...",kitty_types
+00,1E04,Data_00_1E04,C,"read in the core runs by 00:22B6, 00:2127, 00:1DB1, 00:1FCC ...",kitty_types
+00,1E1B,Data_00_1E1B,C,"read in the core runs by 00:22B6, 00:2127, 00:1DB1, 00:1FCC ...",kitty_types
+00,1E44,Data_00_1E44,C,"read in the core runs by 00:22B6, 00:2127, 00:1DB1, 00:1FCC ...",kitty_types
 00,1EB4,Data_00_1EB4,C,"read in the core runs by 00:2087, 00:0194",kitty_types
 00,1EC1,JumpTable_00_1EC1,C,inline jump table (4 words; tools/kitty_trace.py),kitty_types
 00,2243,JumpTable_00_2243,C,inline jump table (4 words; tools/kitty_trace.py),kitty_types
-00,2A7D,Data_00_2A7D,C,read in the core runs by 00:2A6A,kitty_types
+00,2A7D,Data_00_2A7D,C,read in the core runs by 00:22B6,kitty_types
 00,2AB6,Data_00_2AB6,C,read in the core runs by 00:25A1,kitty_types
 00,2E00,Data_00_2E00,C,read in the core runs by 00:021C,kitty_types
-00,3700,Data_00_3700,C,"read in the core runs by 00:2BE2, 00:2AEC, 00:264C, 00:2B6E",kitty_types
+00,3700,Data_00_3700,C,"read in the core runs by 00:2BE2, 00:264C, 00:22B6, 00:2AEC ...",kitty_types
 01,4700,Data_01_4700,C,read in the core runs by 01:47D1,kitty_types
 01,5000,Data_01_5000,C,"read in the core runs by 01:59F6, 01:5957, 01:5A05, 01:591E ...",kitty_types
 01,5046,Data_01_5046,C,"read in the core runs by 01:59F6, 01:5030, 01:5998, 01:591E ...",kitty_types
 01,5074,Data_01_5074,C,"read in the core runs by 01:59F6, 01:5030, 01:5998, 01:591E ...",kitty_types
 01,50B8,Data_01_50B8,C,"read in the core runs by 00:22B6, 01:59F6, 01:5998, 01:5911 ...",kitty_types
-01,510A,Data_01_510A,C,"read in the core runs by 01:59F6, 01:5957, 01:5A05, 01:58F7 ...",kitty_types
+01,510A,Data_01_510A,C,"read in the core runs by 01:59F6, 01:5A05, 01:58F7, 01:5957 ...",kitty_types
 01,5240,Data_01_5240,C,"read in the core runs by 01:59F6, 01:5A05, 01:5911, 01:5998 ...",kitty_types
 01,524A,Data_01_524A,C,"read in the core runs by 01:59F6, 01:5A05, 01:5911, 01:5998 ...",kitty_types
 01,5443,Data_01_5443,C,"read in the core runs by 01:59F6, 01:5A05, 01:5911, 01:5998 ...",kitty_types
@@ -59,7 +59,7 @@ bank,addr,name,conf,note,source
 01,576F,Data_01_576F,C,"read in the core runs by 01:59F6, 01:5998, 01:5911, 01:58F7",kitty_types
 01,57B7,Data_01_57B7,C,"read in the core runs by 01:59F6, 01:5998, 01:5911, 01:58F7",kitty_types
 01,57E4,Data_01_57E4,C,"read in the core runs by 00:22B6, 01:59F6, 01:5998, 01:5911 ...",kitty_types
-01,581E,Data_01_581E,C,"read in the core runs by 01:59F6, 01:5998, 01:591E, 01:5911 ...",kitty_types
+01,581E,Data_01_581E,C,"read in the core runs by 01:59F6, 00:172F, 01:5998, 01:591E ...",kitty_types
 01,58B9,JumpTable_01_58B9,C,inline jump table (4 words; tools/kitty_trace.py),kitty_types
 01,6050,Data_01_6050,C,"read in the core runs by 00:2397, 01:733C",kitty_types
 01,687D,Data_01_687D,C,read in the core runs by 01:688F,kitty_types
@@ -89,7 +89,7 @@ bank,addr,name,conf,note,source
 01,749D,Data_01_749D,C,read in the core runs by 00:032D,kitty_types
 01,769C,JumpTable_01_769C,C,jump table read through $0189 at 01:7696 (43 records; tools/kitty_trace.py),kitty_types
 02,4008,Data_02_4008,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
-02,4110,Data_02_4110,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
+02,4110,Data_02_4110,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E, 00:172F",kitty_types
 02,42F4,Data_02_42F4,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
 02,4310,Data_02_4310,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
 02,4358,Data_02_4358,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
@@ -101,7 +101,7 @@ bank,addr,name,conf,note,source
 02,4790,Data_02_4790,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
 02,47B8,Data_02_47B8,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
 02,47EC,Data_02_47EC,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
-02,484C,Data_02_484C,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
+02,484C,Data_02_484C,C,"read in the core runs by 00:2127, 00:2136, 00:172F, 00:1F1E",kitty_types
 02,48A8,Data_02_48A8,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
 02,494C,Data_02_494C,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
 02,49B4,Data_02_49B4,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
@@ -118,7 +118,7 @@ bank,addr,name,conf,note,source
 02,4FEB,Data_02_4FEB,C,read in the core runs by 02:4FD8,kitty_types
 02,5016,Data_02_5016,C,read in the core runs by 00:2087,kitty_types
 02,5032,Data_02_5032,C,"read in the core runs by 00:2087, 00:2127, 00:2009, 00:1F3A ...",kitty_types
-02,508A,Data_02_508A,C,"read in the core runs by 00:2087, 02:5070, 00:2127, 00:1F1E",kitty_types
+02,5087,Data_02_5087,C,"read in the core runs by 02:5070, 00:2087, 00:2127, 00:1F1E",kitty_types
 02,50C8,Data_02_50C8,C,read in the core runs by 00:2087,kitty_types
 02,51EC,Data_02_51EC,C,"read in the core runs by 00:2127, 00:1F16, 00:1F6D, 00:1F7F",kitty_types
 02,521E,Data_02_521E,C,"read in the core runs by 00:2127, 00:204A, 00:1F16, 00:1F1E ...",kitty_types
@@ -167,7 +167,7 @@ bank,addr,name,conf,note,source
 02,648E,Data_02_648E,C,"read in the core runs by 00:2127, 00:2087, 00:2136",kitty_types
 02,6518,Data_02_6518,C,"read in the core runs by 00:1FCC, 00:2127, 00:2087, 00:2136 ...",kitty_types
 02,659A,Data_02_659A,C,"read in the core runs by 00:1FCC, 00:2127, 00:2087, 00:1F10 ...",kitty_types
-02,6663,Data_02_6663,C,"read in the core runs by 00:1FCC, 00:2127, 02:6601, 00:1EBA ...",kitty_types
+02,6663,Data_02_6663,C,"read in the core runs by 00:1FCC, 00:2127, 02:6601, 00:22B6 ...",kitty_types
 02,6A59,Data_02_6A59,C,read in the core runs by 00:2087,kitty_types
 02,6AD4,Data_02_6AD4,C,read in the core runs by 00:2087,kitty_types
 02,6C3E,Data_02_6C3E,C,"read in the core runs by 00:2127, 00:1F16, 00:2136, 00:2087 ...",kitty_types
@@ -180,19 +180,19 @@ bank,addr,name,conf,note,source
 02,6F60,Data_02_6F60,C,"read in the core runs by 00:2127, 00:2087, 00:1F16, 00:2136 ...",kitty_types
 02,7023,Data_02_7023,C,read in the core runs by 00:2087,kitty_types
 02,7044,Data_02_7044,C,"read in the core runs by 00:2127, 00:2087, 00:1F3A, 00:1F1E ...",kitty_types
-02,70A9,Data_02_70A9,C,"read in the core runs by 00:2009, 02:707E, 00:2127, 00:2087 ...",kitty_types
+02,70A8,Data_02_70A8,C,"read in the core runs by 00:2009, 02:707E, 00:2524, 00:2127 ...",kitty_types
 02,7190,Data_02_7190,C,"read in the core runs by 00:2127, 00:1FCC, 00:2136, 00:1F1E ...",kitty_types
 02,71F2,Data_02_71F2,C,"read in the core runs by 00:2127, 00:1FCC, 00:2136, 00:1F1E ...",kitty_types
 02,7345,Data_02_7345,C,"read in the core runs by 00:2087, 00:2127, 00:1F3A, 00:1F1E",kitty_types
 02,734F,Data_02_734F,C,"read in the core runs by 00:2087, 00:2127, 00:1F3A, 00:1F1E",kitty_types
 02,75F0,Data_02_75F0,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E, 00:1F16 ...",kitty_types
-02,7725,Data_02_7725,C,"read in the core runs by 00:2127, 00:2136, 00:1F1E",kitty_types
-02,77DE,Data_02_77DE,C,"read in the core runs by 00:2127, 00:2087, 00:1F3A, 00:1F1E",kitty_types
-02,781D,Data_02_781D,C,"read in the core runs by 02:77FA, 00:2087",kitty_types
-02,7854,Data_02_7854,C,"read in the core runs by 02:77FA, 00:2087",kitty_types
-02,7901,Data_02_7901,C,"read in the core runs by 00:2127, 00:2087, 00:1EBA, 00:1F16 ...",kitty_types
-02,7953,Data_02_7953,C,"read in the core runs by 00:1FCC, 00:2127, 00:2087, 02:7999 ...",kitty_types
-02,7962,Data_02_7962,C,"read in the core runs by 00:1FCC, 00:2127, 00:2087, 02:7999 ...",kitty_types
+02,7725,Data_02_7725,C,"read in the core runs by 00:2127, 00:2136, 00:2524, 00:1F1E ...",kitty_types
+02,77DE,Data_02_77DE,C,"read in the core runs by 00:2087, 00:2127, 00:1F3A, 00:24ED ...",kitty_types
+02,781D,Data_02_781D,C,"read in the core runs by 02:77FA, 00:2524",kitty_types
+02,7854,Data_02_7854,C,"read in the core runs by 02:77FA, 00:2524",kitty_types
+02,7901,Data_02_7901,C,"read in the core runs by 00:2127, 00:2524, 00:1EBA, 00:1F16 ...",kitty_types
+02,7953,Data_02_7953,C,"read in the core runs by 00:1FCC, 00:2127, 00:2524, 02:7999 ...",kitty_types
+02,7962,Data_02_7962,C,"read in the core runs by 00:1FCC, 00:2127, 00:2524, 02:7999 ...",kitty_types
 02,79B4,Data_02_79B4,C,read in the core runs by 00:2087,kitty_types
 02,79CD,Data_02_79CD,C,"read in the core runs by 00:2127, 00:2087, 00:1F65, 00:1F16",kitty_types
 02,79EE,Data_02_79EE,C,read in the core runs by 00:2127,kitty_types
@@ -211,18 +211,17 @@ bank,addr,name,conf,note,source
 02,7EB2,Data_02_7EB2,C,"read in the core runs by 00:2127, 00:1F10, 00:2087",kitty_types
 02,7F75,Data_02_7F75,C,"read in the core runs by 00:2127, 00:1F10, 00:2087",kitty_types
 02,7FBA,Data_02_7FBA,C,"read in the core runs by 00:2127, 00:2136",kitty_types
-03,4118,Data_03_4118,C,read in the core runs by 00:21A7,kitty_types
-03,48E0,Data_03_48E0,C,read in the core runs by 00:21A7,kitty_types
+03,4118,Data_03_4118,C,"read in the core runs by 00:21A7, 00:172F",kitty_types
+03,48E0,Data_03_48E0,C,"read in the core runs by 00:21A7, 00:172F",kitty_types
 03,51C0,Data_03_51C0,C,read in the core runs by 00:21A7,kitty_types
 03,5250,Data_03_5250,C,read in the core runs by 00:21A7,kitty_types
-03,52E0,Data_03_52E0,C,read in the core runs by 00:21A7,kitty_types
-03,5358,Data_03_5358,C,read in the core runs by 00:21A7,kitty_types
+03,52E0,Data_03_52E0,C,"read in the core runs by 00:21A7, 00:22B6",kitty_types
+03,5358,Data_03_5358,C,"read in the core runs by 00:21A7, 00:22B6",kitty_types
 03,5D3C,Data_03_5D3C,C,read in the core runs by 00:21A7,kitty_types
-03,637C,Data_03_637C,C,read in the core runs by 00:21A7,kitty_types
-03,63DC,Data_03_63DC,C,read in the core runs by 00:21A7,kitty_types
+03,637C,Data_03_637C,C,"read in the core runs by 00:21A7, 00:172F, 00:22B6, 00:2524",kitty_types
 03,67EC,Data_03_67EC,C,read in the core runs by 00:21A7,kitty_types
 03,6BBC,Data_03_6BBC,C,read in the core runs by 00:21A7,kitty_types
-03,6C5C,Data_03_6C5C,C,read in the core runs by 00:21A7,kitty_types
+03,6C5C,Data_03_6C5C,C,"read in the core runs by 00:21A7, 00:172F",kitty_types
 03,6EE8,Data_03_6EE8,C,read in the core runs by 00:21A7,kitty_types
 03,7148,Data_03_7148,C,read in the core runs by 00:21A7,kitty_types
 03,72D0,Data_03_72D0,C,read in the core runs by 00:21A7,kitty_types
@@ -230,8 +229,8 @@ bank,addr,name,conf,note,source
 03,7418,Data_03_7418,C,read in the core runs by 00:21A7,kitty_types
 04,4000,Data_04_4000,C,"read in the core runs by 04:60D3, 04:5AFC, 04:5FB2",kitty_types
 04,4600,Data_04_4600,C,"read in the core runs by 04:61C0, 04:622A",kitty_types
-04,481E,Data_04_481E,C,read in the core runs by 04:4A73,kitty_types
-04,48F0,Data_04_48F0,C,read in the core runs by 04:567F,kitty_types
+04,4800,Data_04_4800,C,"read in the core runs by 04:4A73, 00:2524",kitty_types
+04,48A1,Data_04_48A1,C,read in the core runs by 04:567F,kitty_types
 04,4938,Data_04_4938,C,read in the core runs by 04:4D2B,kitty_types
 04,497C,Data_04_497C,C,read in the core runs by 04:4D2B,kitty_types
 04,4A0D,Data_04_4A0D,C,read in the core runs by 04:49F8,kitty_types
@@ -288,31 +287,31 @@ bank,addr,name,conf,note,source
 05,4BCE,Data_05_4BCE,C,"read in the core runs by 00:0206, 00:01F2",kitty_types
 05,4BD7,Data_05_4BD7,C,"read in the core runs by 00:0206, 00:01F2",kitty_types
 05,4C1B,Data_05_4C1B,C,read in the core runs by 00:1AB7,kitty_types
-05,4C56,Data_05_4C56,C,"read in the core runs by 05:510D, 05:4A61, 00:1AB7",kitty_types
-05,4C5F,Data_05_4C5F,C,"read in the core runs by 05:510D, 05:4A61, 00:1AB7",kitty_types
-05,4CBA,Data_05_4CBA,C,"read in the core runs by 05:510D, 05:4A61, 00:1AB7",kitty_types
+05,4C56,Data_05_4C56,C,"read in the core runs by 05:510D, 05:4A61, 00:1AB7, 00:22B6",kitty_types
+05,4C5F,Data_05_4C5F,C,"read in the core runs by 05:510D, 05:4A61, 00:1AB7, 00:22B6",kitty_types
+05,4CBA,Data_05_4CBA,C,"read in the core runs by 05:510D, 05:4A61, 00:1AB7, 00:22B6",kitty_types
 05,4CD9,Data_05_4CD9,C,"read in the core runs by 00:1AB7, 00:1680",kitty_types
 05,4CEB,Data_05_4CEB,C,"read in the core runs by 00:1AB7, 00:1680",kitty_types
 05,4D21,Data_05_4D21,C,read in the core runs by 05:4DC1,kitty_types
-05,4E10,Data_05_4E10,C,"read in the core runs by 05:4EB0, 05:4ED6, 05:4EE6, 05:4EF6",kitty_types
+05,4E10,Data_05_4E10,C,"read in the core runs by 00:22B6, 05:4EB0, 05:4ED6, 05:4EE6 ...",kitty_types
 05,4F31,Data_05_4F31,C,read in the core runs by 00:1AB7,kitty_types
 05,4F65,Data_05_4F65,C,read in the core runs by 00:1AB7,kitty_types
-05,500F,Data_05_500F,C,read in the core runs by 00:1AB7,kitty_types
-05,5031,Data_05_5031,C,"read in the core runs by 00:1AB7, 00:1680",kitty_types
-05,5036,Data_05_5036,C,"read in the core runs by 00:1AB7, 00:1680",kitty_types
+05,500F,Data_05_500F,C,read in the core runs by 00:22B6,kitty_types
+05,5031,Data_05_5031,C,read in the core runs by 00:22B6,kitty_types
+05,5036,Data_05_5036,C,read in the core runs by 00:22B6,kitty_types
 05,50E6,Data_05_50E6,C,read in the core runs by 00:1AB7,kitty_types
 05,514F,Data_05_514F,C,read in the core runs by 00:1AB7,kitty_types
 05,5169,Data_05_5169,C,read in the core runs by 00:1AB7,kitty_types
-05,5183,Data_05_5183,C,read in the core runs by 00:1AB7,kitty_types
+05,5183,Data_05_5183,C,read in the core runs by 00:22B6,kitty_types
 05,51B2,Data_05_51B2,C,read in the core runs by 00:1AB7,kitty_types
 05,51DC,Data_05_51DC,C,read in the core runs by 00:1AB7,kitty_types
-05,52B6,Data_05_52B6,C,"read in the core runs by 05:54B7, 05:5495, 05:5482, 00:0189",kitty_types
+05,52B6,Data_05_52B6,C,"read in the core runs by 00:22B6, 05:5495, 05:54B7, 05:5482 ...",kitty_types
 05,5559,Data_05_5559,C,read in the core runs by 00:01F2,kitty_types
 05,5560,Data_05_5560,C,read in the core runs by 00:01F2,kitty_types
 05,5567,Data_05_5567,C,read in the core runs by 00:01F2,kitty_types
 05,556E,Data_05_556E,C,read in the core runs by 00:01F2,kitty_types
-05,5A14,Data_05_5A14,C,"read in the core runs by 05:5EC1, 05:58A2",kitty_types
-05,5F86,Data_05_5F86,C,read in the core runs by 05:5F29,kitty_types
+05,5A14,Data_05_5A14,C,"read in the core runs by 05:5EC1, 05:58A2, 00:22B6",kitty_types
+05,5F86,Data_05_5F86,C,"read in the core runs by 05:5F29, 00:22B6",kitty_types
 05,5FE3,Data_05_5FE3,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
 05,5FED,Data_05_5FED,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
 05,5FF7,Data_05_5FF7,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
@@ -320,21 +319,23 @@ bank,addr,name,conf,note,source
 05,6014,Data_05_6014,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
 05,6022,Data_05_6022,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
 05,6171,Data_05_6171,C,"read in the core runs by 05:625D, 00:0189",kitty_types
-05,6617,Data_05_6617,C,read in the core runs by 00:0245,kitty_types
-05,6621,Data_05_6621,C,read in the core runs by 00:0245,kitty_types
-05,6648,Data_05_6648,C,read in the core runs by 00:0245,kitty_types
-05,6652,Data_05_6652,C,read in the core runs by 00:0245,kitty_types
-05,6682,Data_05_6682,C,"read in the core runs by 00:02F9, 00:1AB7, 00:1680",kitty_types
-05,6688,Data_05_6688,C,"read in the core runs by 00:02F9, 00:1AB7, 00:1680",kitty_types
-05,6696,Data_05_6696,C,"read in the core runs by 00:02F9, 00:1AB7, 00:1680",kitty_types
-05,68D7,Data_05_68D7,C,"read in the core runs by 00:0906, 00:07AE, 00:0A4E, 00:08F2 ...",kitty_types
+05,6617,Data_05_6617,C,"read in the core runs by 00:22B6, 00:0245",kitty_types
+05,6621,Data_05_6621,C,"read in the core runs by 00:22B6, 00:0245",kitty_types
+05,6632,Data_05_6632,C,"read in the core runs by 00:22B6, 00:0245",kitty_types
+05,663C,Data_05_663C,C,"read in the core runs by 00:22B6, 00:0245",kitty_types
+05,6648,Data_05_6648,C,"read in the core runs by 00:22B6, 00:0245",kitty_types
+05,6652,Data_05_6652,C,"read in the core runs by 00:22B6, 00:0245",kitty_types
+05,6682,Data_05_6682,C,read in the core runs by 00:22B6,kitty_types
+05,6688,Data_05_6688,C,read in the core runs by 00:22B6,kitty_types
+05,6696,Data_05_6696,C,read in the core runs by 00:22B6,kitty_types
+05,68D7,Data_05_68D7,C,"read in the core runs by 00:0906, 00:07AE, 00:08F2, 00:0A4E ...",kitty_types
 05,6AAD,Data_05_6AAD,C,"read in the core runs by 00:07AE, 00:07CE",kitty_types
 05,6AC5,Data_05_6AC5,C,"read in the core runs by 00:07CE, 00:07AE, 00:0973, 00:0993",kitty_types
-05,6BB1,Data_05_6BB1,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
-05,6BBB,Data_05_6BBB,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
-05,6BCC,Data_05_6BCC,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
-05,6BD2,Data_05_6BD2,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
-05,6BE0,Data_05_6BE0,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
+05,6BB1,Data_05_6BB1,C,read in the core runs by 00:22B6,kitty_types
+05,6BBB,Data_05_6BBB,C,read in the core runs by 00:22B6,kitty_types
+05,6BCC,Data_05_6BCC,C,read in the core runs by 00:22B6,kitty_types
+05,6BD2,Data_05_6BD2,C,read in the core runs by 00:22B6,kitty_types
+05,6BE0,Data_05_6BE0,C,read in the core runs by 00:22B6,kitty_types
 05,6F94,Data_05_6F94,C,read in the core runs by 00:0245,kitty_types
 05,6F9E,Data_05_6F9E,C,read in the core runs by 00:0245,kitty_types
 05,6FB1,Data_05_6FB1,C,read in the core runs by 00:0245,kitty_types
@@ -359,7 +360,7 @@ bank,addr,name,conf,note,source
 05,744C,Data_05_744C,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7",kitty_types
 05,7459,Data_05_7459,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7",kitty_types
 05,745F,Data_05_745F,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7",kitty_types
-05,74EE,Data_05_74EE,C,read in the core runs by 05:74CE,kitty_types
+05,74EE,Data_05_74EE,C,"read in the core runs by 00:22B6, 05:74CE",kitty_types
 05,751D,Data_05_751D,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7",kitty_types
 05,7527,Data_05_7527,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7",kitty_types
 05,7534,Data_05_7534,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7",kitty_types
@@ -370,7 +371,7 @@ bank,addr,name,conf,note,source
 06,4118,JumpTable_06_4118,C,jump table read through $0189 at 06:4112 (2 records; tools/kitty_trace.py),kitty_types
 06,4181,JumpTable_06_4181,C,jump table read through $0189 at 06:417B (2 records; tools/kitty_trace.py),kitty_types
 06,4209,JumpTable_06_4209,C,jump table read through $0189 at 06:4203 (2 records; tools/kitty_trace.py),kitty_types
-06,420D,Data_06_420D,C,"read in the core runs by 06:4561, 06:4478",kitty_types
+06,420D,Data_06_420D,C,"read in the core runs by 06:4561, 06:4478, 00:172F",kitty_types
 06,44E7,Data_06_44E7,C,read in the core runs by 00:0245,kitty_types
 06,4515,Data_06_4515,C,read in the core runs by 00:1AB7,kitty_types
 06,452B,Data_06_452B,C,read in the core runs by 00:02F9,kitty_types
@@ -409,7 +410,7 @@ bank,addr,name,conf,note,source
 06,5D18,Data_06_5D18,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
 06,5D26,Data_06_5D26,C,"read in the core runs by 00:0245, 00:02F9, 00:1AB7, 00:1680",kitty_types
 06,5D97,Data_06_5D97,C,"read in the core runs by 06:5FC0, 06:5FA8, 00:0189",kitty_types
-06,5DFA,Data_06_5DFA,C,"read in the core runs by 06:5FC0, 06:5FA8, 06:6023, 06:5F95 ...",kitty_types
+06,5DFA,Data_06_5DFA,C,"read in the core runs by 06:5FC0, 06:5FA8, 06:6023, 06:646A ...",kitty_types
 06,6129,Data_06_6129,C,read in the core runs by 06:6134,kitty_types
 06,61B2,Data_06_61B2,C,read in the core runs by 00:0245,kitty_types
 06,61BC,Data_06_61BC,C,read in the core runs by 00:0245,kitty_types
@@ -463,7 +464,7 @@ bank,addr,name,conf,note,source
 07,49F0,Data_07_49F0,C,read in the core runs by 00:1AB7,kitty_types
 07,4A89,JumpTable_07_4A89,C,jump table read through $0189 at 07:4A83 (5 records; tools/kitty_trace.py),kitty_types
 07,4A9F,Data_07_4A9F,C,"read in the core runs by 07:43EE, 07:4E59, 00:0189",kitty_types
-07,4E70,Data_07_4E70,C,"read in the core runs by 07:4F09, 07:4EF5",kitty_types
+07,4E70,Data_07_4E70,C,"read in the core runs by 07:4F09, 07:4EF5, 00:172F",kitty_types
 07,4F3A,Data_07_4F3A,C,read in the core runs by 07:4F48,kitty_types
 07,4F7C,Data_07_4F7C,C,read in the core runs by 00:1AB7,kitty_types
 07,4F9E,Data_07_4F9E,C,read in the core runs by 00:0245,kitty_types
@@ -481,7 +482,7 @@ bank,addr,name,conf,note,source
 07,52D4,Data_07_52D4,C,"read in the core runs by 00:0206, 00:01F2",kitty_types
 07,52DD,Data_07_52DD,C,"read in the core runs by 00:0206, 00:01F2",kitty_types
 07,541F,JumpTable_07_541F,C,jump table read through $0189 at 07:5419 (15 records; tools/kitty_trace.py),kitty_types
-07,546A,Data_07_546A,C,read in the core runs by 00:1AB7,kitty_types
+07,546A,Data_07_546A,C,"read in the core runs by 00:1AB7, 00:22B6",kitty_types
 07,54AF,Data_07_54AF,C,read in the core runs by 00:1AB7,kitty_types
 07,54F0,Data_07_54F0,C,read in the core runs by 00:1AB7,kitty_types
 07,550A,Data_07_550A,C,read in the core runs by 00:1AB7,kitty_types
@@ -514,7 +515,7 @@ bank,addr,name,conf,note,source
 07,5D09,Data_07_5D09,C,read in the core runs by 00:1AB7,kitty_types
 07,5D27,Data_07_5D27,C,read in the core runs by 00:1AB7,kitty_types
 07,5E4B,JumpTable_07_5E4B,C,jump table read through $0189 at 07:5E45 (16 records; tools/kitty_trace.py),kitty_types
-07,5F21,Data_07_5F21,C,"read in the core runs by 07:5EAD, 07:5E8F, 07:5F6D",kitty_types
+07,5F21,Data_07_5F21,C,"read in the core runs by 07:5EAD, 07:5F6D, 07:5E8F",kitty_types
 07,6076,Data_07_6076,C,read in the core runs by 00:1AB7,kitty_types
 07,60AE,Data_07_60AE,C,"read in the core runs by 00:0245, 00:02F9",kitty_types
 07,60B8,Data_07_60B8,C,"read in the core runs by 00:0245, 00:02F9",kitty_types
@@ -545,10 +546,10 @@ bank,addr,name,conf,note,source
 07,6C44,Data_07_6C44,C,"read in the core runs by 00:0189, 00:0245, 00:02F9, 00:1AB7",kitty_types
 07,6CD2,Data_07_6CD2,C,"read in the core runs by 07:4F09, 07:431F, 07:44EB, 07:45BB ...",kitty_types
 08,4000,Data_08_4000,C,"read in the core runs by 08:6AB6, 08:6A9B",kitty_types
-09,4000,Data_09_4000,C,"read in the core runs by 00:067E, 00:066E, 00:06F3",kitty_types
+09,4000,Data_09_4000,C,"read in the core runs by 00:067E, 00:066E, 00:22B6, 00:06F3",kitty_types
 09,7FC0,Data_09_7FC0,C,read in the core runs by 00:021C,kitty_types
-0A,4000,Data_0A_4000,C,"read in the core runs by 00:067E, 00:066E, 00:06F3",kitty_types
-0B,4000,Data_0B_4000,C,"read in the core runs by 00:067E, 00:066E, 00:021C",kitty_types
+0A,4000,Data_0A_4000,C,"read in the core runs by 00:067E, 00:066E, 00:172F, 00:2524 ...",kitty_types
+0B,4000,Data_0B_4000,C,"read in the core runs by 00:067E, 00:066E, 00:172F, 00:021C ...",kitty_types
 0B,7F00,Data_0B_7F00,C,"wram data copied to CA00 by 01:69AA ($0245, 256 bytes)",kitty_types
 0C,4000,Data_0C_4000,C,"read in the core runs by 00:067E, 00:066E, 00:021C, 00:06F3",kitty_types
 0C,7920,Data_0C_7920,C,"read in the core runs by 00:067E, 00:066E, 00:06F3, 00:021C",kitty_types
@@ -558,6 +559,7 @@ bank,addr,name,conf,note,source
 0C,7C40,Data_0C_7C40,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:06F3",kitty_types
 0C,7CE0,Data_0C_7CE0,C," data copied to  by 06:4BEF ($0726, 16 bytes)",kitty_types
 0C,7E20,Data_0C_7E20,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:06CA",kitty_types
+0C,7E80,Data_0C_7E80,C,"read in the core runs by 00:067E, 00:066E, 00:1191, 00:06CA ...",kitty_types
 0C,7F80,Data_0C_7F80,C,"read in the core runs by 00:067E, 00:066E",kitty_types
 0D,4000,Data_0D_4000,C,"read in the core runs by 00:067E, 00:066E",kitty_types
 0D,4100,Data_0D_4100,C,"read in the core runs by 00:067E, 00:066E",kitty_types
@@ -573,23 +575,23 @@ bank,addr,name,conf,note,source
 0D,4B00,Data_0D_4B00,C," data copied to  by 05:6F29 ($0726, 192 bytes)",kitty_types
 0D,4C00,Data_0D_4C00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
 0D,4D00,Data_0D_4D00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,4E00,Data_0D_4E00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,4F00,Data_0D_4F00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,5000,Data_0D_5000,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,5100,Data_0D_5100,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,5200,Data_0D_5200,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,5300,Data_0D_5300,C,"read in the core runs by 00:067E, 00:066E",kitty_types
+0D,4E00,Data_0D_4E00,C,"read in the core runs by 00:172F, 00:2524, 00:24ED",kitty_types
+0D,4F00,Data_0D_4F00,C,"read in the core runs by 00:067E, 00:066E, 00:24ED, 00:172F",kitty_types
+0D,5000,Data_0D_5000,C,"read in the core runs by 00:067E, 00:066E, 00:172F",kitty_types
+0D,5100,Data_0D_5100,C,"read in the core runs by 00:067E, 00:066E, 00:172F",kitty_types
+0D,5200,Data_0D_5200,C,"read in the core runs by 00:067E, 00:066E, 00:22B6",kitty_types
+0D,5300,Data_0D_5300,C,"read in the core runs by 00:067E, 00:066E, 00:22B6",kitty_types
 0D,5400,Data_0D_5400,C,"read in the core runs by 00:067E, 00:066E",kitty_types
 0D,5D00,Data_0D_5D00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,5E00,Data_0D_5E00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,5F00,Data_0D_5F00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,6000,Data_0D_6000,C,"wram data copied to C000 by 01:697A ($0245, 1024 bytes)",kitty_types
+0D,5E00,Data_0D_5E00,C,"read in the core runs by 00:067E, 00:066E, 00:22B6",kitty_types
+0D,5F00,Data_0D_5F00,C,"read in the core runs by 00:067E, 00:066E, 00:2524, 00:24ED ...",kitty_types
+0D,6000,Data_0D_6000,C,"read in the core runs by 00:021C, 00:2524, 00:22B6, 00:24ED",kitty_types
 0D,6400,Data_0D_6400,C,"wram data copied to C000 by 01:6986 ($0245, 1120 bytes)",kitty_types
-0D,6900,Data_0D_6900,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,6A00,Data_0D_6A00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,6B00,Data_0D_6B00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-0D,6C00,Data_0D_6C00,C,read in the core runs by 00:021C,kitty_types
-0E,4000,Data_0E_4000,C,"read in the core runs by 00:067E, 00:021C, 00:066E, 00:06F3",kitty_types
+0D,6900,Data_0D_6900,C,"read in the core runs by 00:067E, 00:066E, 00:2524",kitty_types
+0D,6A00,Data_0D_6A00,C,"read in the core runs by 00:067E, 00:066E, 00:22B6",kitty_types
+0D,6B00,Data_0D_6B00,C,"read in the core runs by 00:067E, 00:066E, 00:22B6",kitty_types
+0D,6C00,Data_0D_6C00,C,"read in the core runs by 00:021C, 00:22B6, 00:172F, 00:067E ...",kitty_types
+0E,4000,Data_0E_4000,C,"read in the core runs by 00:021C, 00:22B6, 00:067E, 00:066E ...",kitty_types
 0E,6800,Gfx_0E_6800,C,"Gfx: tiles copied to 8000 by 01:7226 ($0245, 6144 bytes)",kitty_types
 0F,4039,Data_0F_4039,C,"read in the core runs by 0F:559D, 0F:5259, 0F:55B7",kitty_types
 0F,416C,Data_0F_416C,C,"read in the core runs by 0F:523A, 0F:552C, 0F:55B7",kitty_types
@@ -600,7 +602,7 @@ bank,addr,name,conf,note,source
 0F,42E9,JumpTable_0F_42E9,C,inline jump table (18 words; tools/kitty_trace.py),kitty_types
 0F,430D,JumpTable_0F_430D,C,inline jump table (18 words; tools/kitty_trace.py),kitty_types
 0F,435C,Data_0F_435C,C,read in the core runs by 0F:522E,kitty_types
-0F,4383,Data_0F_4383,C,read in the core runs by 0F:522E,kitty_types
+0F,4383,Data_0F_4383,C,read in the core runs by 00:172F,kitty_types
 0F,43C2,Data_0F_43C2,C,read in the core runs by 0F:522E,kitty_types
 0F,442A,Data_0F_442A,C,read in the core runs by 0F:522E,kitty_types
 0F,445A,Data_0F_445A,C,read in the core runs by 0F:522E,kitty_types
@@ -626,7 +628,7 @@ bank,addr,name,conf,note,source
 0F,48B4,Data_0F_48B4,C,"read in the core runs by 0F:4883, 0F:522E",kitty_types
 0F,48D9,Data_0F_48D9,C,read in the core runs by 0F:48F0,kitty_types
 0F,4929,Data_0F_4929,C,read in the core runs by 0F:522E,kitty_types
-0F,49D7,Data_0F_49D7,C,"read in the core runs by 0F:522E, 0F:4A19",kitty_types
+0F,49D7,Data_0F_49D7,C,"read in the core runs by 0F:4A19, 00:172F, 0F:522E",kitty_types
 0F,4A3E,Data_0F_4A3E,C,read in the core runs by 0F:522E,kitty_types
 0F,4A65,Data_0F_4A65,C,read in the core runs by 0F:522E,kitty_types
 0F,4A8D,Data_0F_4A8D,C,"read in the core runs by 0F:4B4E, 0F:522E",kitty_types
@@ -652,28 +654,27 @@ bank,addr,name,conf,note,source
 0F,56D5,Data_0F_56D5,C,read in the core runs by 0F:5666,kitty_types
 0F,572F,Data_0F_572F,C,"read in the core runs by 0F:523A, 0F:543A, 0F:537A, 0F:536F ...",kitty_types
 0F,57D9,Data_0F_57D9,C,"read in the core runs by 0F:543A, 0F:536F, 0F:537A, 0F:5380",kitty_types
-0F,5AA0,Data_0F_5AA0,C,"read in the core runs by 0F:543A, 0F:536F, 0F:537A, 0F:5380",kitty_types
+0F,5AA0,Data_0F_5AA0,C,"read in the core runs by 0F:543A, 0F:536F, 0F:537A, 00:2524 ...",kitty_types
 0F,6DF1,Data_0F_6DF1,C,"read in the core runs by 0F:543A, 0F:536F, 0F:537A, 0F:5259 ...",kitty_types
-0F,7D71,Data_0F_7D71,C,"read in the core runs by 0F:543A, 0F:536F, 0F:537A, 0F:5380",kitty_types
-0F,7E43,Data_0F_7E43,C,"read in the core runs by 0F:543A, 0F:537A, 0F:536F, 0F:5380",kitty_types
+0F,7D71,Data_0F_7D71,C,"read in the core runs by 0F:543A, 0F:537A, 0F:536F, 00:2524 ...",kitty_types
 10,4000,Data_10_4000,C,"read in the core runs by 00:067E, 00:066E, 00:06F3",kitty_types
 10,5500,Data_10_5500,C,"read in the core runs by 00:067E, 00:066E, 00:06F3",kitty_types
 10,5600,Data_10_5600,C,"read in the core runs by 00:067E, 00:066E, 00:06F3",kitty_types
 10,5700,Data_10_5700,C,"read in the core runs by 00:067E, 00:066E, 00:06F3",kitty_types
 10,5800,Data_10_5800,C,read in the core runs by 00:021C,kitty_types
 10,5900,Data_10_5900,C,"read in the core runs by 00:067E, 00:066E, 00:06F3",kitty_types
-10,5B00,Data_10_5B00,C,"read in the core runs by 00:067E, 00:066E, 00:06F3",kitty_types
+10,5B00,Data_10_5B00,C,"read in the core runs by 00:067E, 00:066E, 00:06F3, 00:24ED",kitty_types
 10,5C00,Data_10_5C00,C,"read in the core runs by 00:067E, 00:066E, 00:06F3, 00:06CA",kitty_types
-10,5EE0,Data_10_5EE0,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:06F3",kitty_types
-11,4000,Data_11_4000,C,"read in the core runs by 00:067E, 00:066E, 00:0282, 00:06CA",kitty_types
+10,5EE0,Data_10_5EE0,C,"read in the core runs by 00:172F, 00:067E, 00:021C, 00:066E ...",kitty_types
+11,4000,Data_11_4000,C,"read in the core runs by 00:067E, 00:0282, 00:066E, 00:172F ...",kitty_types
 11,5FE0,Data_11_5FE0,C,read in the core runs by 00:021C,kitty_types
 12,40E0,Data_12_40E0,C,"read in the core runs by 00:067E, 00:066E, 00:06CA",kitty_types
 12,4120,Data_12_4120,C,"read in the core runs by 00:067E, 00:066E, 00:06CA",kitty_types
 12,41C0,Data_12_41C0,C,"read in the core runs by 00:067E, 00:066E, 00:06CA",kitty_types
 12,4240,Data_12_4240,C,"read in the core runs by 00:067E, 00:066E, 00:06CA",kitty_types
-12,5FE0,Data_12_5FE0,C,"read in the core runs by 00:067E, 00:066E, 00:0282, 00:06CA",kitty_types
+12,5FE0,Data_12_5FE0,C,"read in the core runs by 00:067E, 00:066E, 00:0282, 00:06CA ...",kitty_types
 12,7FE0,Data_12_7FE0,C,"read in the core runs by 00:067E, 00:066E, 00:06CA",kitty_types
-13,4000,Data_13_4000,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:06F3",kitty_types
+13,4000,Data_13_4000,C,"read in the core runs by 00:021C, 00:172F, 00:2524, 00:067E ...",kitty_types
 13,5F80,Gfx_13_5F80,C,"Gfx: tiles copied to 8000 by 07:675B ($0245, 6144 bytes)",kitty_types
 13,7780,Gfx_13_7780,C,"Gfx: tiles copied to 8800 by 07:67C1 ($0245, 896 bytes)",kitty_types
 13,7B00,Map_13_7B00,C,"Map: tile map copied to 9800 by 07:60B5 ($0245, 576 bytes)",kitty_types
@@ -731,12 +732,12 @@ bank,addr,name,conf,note,source
 1B,7600,Map_1B_7600,C,"Map: tile map copied to 9800 by 07:67CB ($0245, 576 bytes)",kitty_types
 1B,7A00,Data_1B_7A00,C,"read in the core runs by 00:067E, 00:066E, 00:06CA",kitty_types
 1B,7EF0,Gfx_1B_7EF0,C,"Gfx: tiles copied to 8EF0 by 01:6E85 ($0726, 240 bytes)",kitty_types
-1C,4000,Data_1C_4000,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:06F3",kitty_types
+1C,4000,Data_1C_4000,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:172F ...",kitty_types
 1C,7240,Data_1C_7240,C,"read in the core runs by 00:067E, 00:066E",kitty_types
 1C,7640,Data_1C_7640,C,"read in the core runs by 00:067E, 00:066E",kitty_types
 1C,7A40,Data_1C_7A40,C,"read in the core runs by 00:067E, 00:066E",kitty_types
 1C,7E40,Data_1C_7E40,C,"read in the core runs by 00:0BDE, 00:067E, 00:066E, 00:2469 ...",kitty_types
-1D,4000,Data_1D_4000,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:06CA",kitty_types
+1D,4000,Data_1D_4000,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:22B6 ...",kitty_types
 1D,5600,Gfx_1D_5600,C,"Gfx: tiles copied to 8000 by 06:6850 ($0245, 5376 bytes)",kitty_types
 1D,6B00,Gfx_1D_6B00,C,"Gfx: tiles copied to 8000 by 06:61AF ($0245, 5184 bytes)",kitty_types
 1D,7F40,Gfx_1D_7F40,C,"Gfx: tiles copied to 8000 by 06:4F79 ($0726, 160 bytes)",kitty_types
@@ -751,7 +752,7 @@ bank,addr,name,conf,note,source
 20,7C00,Data_20_7C00,C,"read in the core runs by 00:067E, 00:066E, 00:06F3, 00:06CA",kitty_types
 21,4000,Data_21_4000,C,"read in the core runs by 00:0B6B, 00:067E, 00:066E",kitty_types
 21,7C00,Data_21_7C00,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-22,4000,Data_22_4000,C,"read in the core runs by 00:067E, 00:021C, 00:0B6B, 00:066E ...",kitty_types
+22,4000,Data_22_4000,C,"read in the core runs by 00:021C, 00:0B6B, 00:067E, 00:22B6 ...",kitty_types
 22,5A40,Map_22_5A40,C,"Map: tile map copied to 9800 by 05:6FAE ($0245, 1024 bytes)",kitty_types
 22,5E40,Map_22_5E40,C,"Map: tile map copied to 9800 by 05:6FBA ($0245, 1024 bytes)",kitty_types
 22,6240,Map_22_6240,C,"Map: tile map copied to 9C00 by 05:6F9B ($0245, 1024 bytes)",kitty_types
@@ -762,7 +763,7 @@ bank,addr,name,conf,note,source
 22,7B40,Map_22_7B40,C,"Map: tile map copied to 9C00 by 06:5411 ($0726, 256 bytes)",kitty_types
 22,7C40,Map_22_7C40,C,"Map: tile map copied to 9C00 by 06:54BC ($0726, 256 bytes)",kitty_types
 22,7D40,Map_22_7D40,C,"Map: tile map copied to 9C00 by 06:5469 ($0726, 256 bytes)",kitty_types
-23,4000,Data_23_4000,C,"read in the core runs by 00:0B6B, 00:021C",kitty_types
+23,4000,Data_23_4000,C,"read in the core runs by 00:021C, 00:0B6B, 00:2524, 00:22B6",kitty_types
 23,4E00,Gfx_23_4E00,C,"Gfx: tiles copied to 8000 by 07:60AB ($0245, 3408 bytes)",kitty_types
 23,5B50,Map_23_5B50,C,"Map: tile map copied to 9800 by 05:6639 ($0245, 576 bytes)",kitty_types
 23,5F50,Map_23_5F50,C,"Map: tile map copied to 9800 by 05:664F ($0245, 576 bytes)",kitty_types
@@ -789,7 +790,7 @@ bank,addr,name,conf,note,source
 25,6800,Gfx_25_6800,C,"Gfx: tiles copied to 8800 by 05:6155 ($0726, 512 bytes)",kitty_types
 25,7000,Gfx_25_7000,C,"Gfx: tiles copied to 8F00 by 06:5CF3 ($0245, 2304 bytes)",kitty_types
 25,7900,Map_25_7900,C,"Map: tile map copied to 9800 by 07:48DE ($0245, 576 bytes)",kitty_types
-25,7D00,Data_25_7D00,C,"read in the core runs by 00:067E, 00:066E, 00:06F3",kitty_types
+25,7D00,Data_25_7D00,C,"read in the core runs by 00:067E, 00:066E, 00:06F3, 00:2524",kitty_types
 26,4000,Data_26_4000,C,"read in the core runs by 00:0B6B, 00:021C, 00:067E, 00:066E ...",kitty_types
 26,5C00,Data_26_5C00,C,"wram data copied to C400 by 01:6969 ($0245, 2304 bytes)",kitty_types
 26,6A00,Map_26_6A00,C,"Map: tile map copied to 9860 by 05:46EA ($0260, 384 bytes)",kitty_types
@@ -798,18 +799,18 @@ bank,addr,name,conf,note,source
 26,7820,Map_26_7820,C,"Map: tile map copied to 9800 by 07:5AF2 ($0245, 576 bytes)",kitty_types
 26,7840,Map_26_7840,C,"Map: tile map copied to 9820 by 07:5DE1 ($0726, 544 bytes)",kitty_types
 26,7C20,Data_26_7C20,C,"read in the core runs by 00:0BDE, 00:22B6, 00:067E, 00:066E ...",kitty_types
-27,4000,Data_27_4000,C,"read in the core runs by 00:0B6B, 00:021C",kitty_types
+27,4000,Data_27_4000,C,"read in the core runs by 00:0B6B, 00:172F, 00:22B6, 00:24ED",kitty_types
 27,75E0,Data_27_75E0,C,"read in the core runs by 00:067E, 00:066E",kitty_types
 28,4000,Data_28_4000,C,"read in the core runs by 00:0B6B, 00:067E, 00:066E, 00:2469 ...",kitty_types
 29,4000,Data_29_4000,C,"read in the core runs by 00:0B6B, 00:067E, 00:066E, 00:0BDE ...",kitty_types
 2A,4000,Data_2A_4000,C,"read in the core runs by 00:0B6B, 00:067E, 00:066E, 00:0BDE ...",kitty_types
-2B,4000,Data_2B_4000,C,"read in the core runs by 00:0B6B, 00:067E, 00:066E, 00:0BDE ...",kitty_types
+2B,4000,Data_2B_4000,C,"read in the core runs by 00:0B6B, 00:067E, 00:066E, 00:172F ...",kitty_types
 2C,4000,Data_2C_4000,C,"read in the core runs by 00:067E, 00:066E, 00:0B6B, 00:021C ...",kitty_types
 2C,78D0,Map_2C_78D0,C,"Map: tile map copied to 9800 by 06:6B13 ($0245, 1024 bytes)",kitty_types
 2D,4000,Data_2D_4000,C,"read in the core runs by 00:0B6B, 00:067E, 00:066E, 00:06F3",kitty_types
 2D,7820,Map_2D_7820,C,"Map: tile map copied to 9800 by 06:40D7 ($0245, 1024 bytes)",kitty_types
 2D,7C20,Data_2D_7C20,C,"read in the core runs by 00:067E, 00:066E",kitty_types
-2E,4000,Data_2E_4000,C,read in the core runs by 00:0B6B,kitty_types
+2E,4000,Data_2E_4000,C,"read in the core runs by 00:0B6B, 00:172F, 00:22B6",kitty_types
 2E,7800,Map_2E_7800,C,"Map: tile map copied to 9800 by 06:413D ($0245, 1024 bytes)",kitty_types
 2E,7C00,Data_2E_7C00,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:06F3",kitty_types
 2E,7C80,Map_2E_7C80,C,"Map: tile map copied to 9880 by 05:42E9 ($0726, 448 bytes)",kitty_types
@@ -829,7 +830,7 @@ bank,addr,name,conf,note,source
 31,6770,Map_31_6770,C,"Map: tile map copied to 9800 by 05:4214 ($0245, 576 bytes)",kitty_types
 31,69F0,Map_31_69F0,C,"Map: tile map copied to 9800 by 05:43A6 ($0245, 576 bytes)",kitty_types
 31,6C30,Map_31_6C30,C,"Map: tile map copied to 98A0 by 05:4459 ($0726, 32 bytes)",kitty_types
-31,6C50,Data_31_6C50,C,"read in the core runs by 00:021C, 00:067E, 00:066E, 00:06CA ...",kitty_types
+31,6C50,Map_31_6C50,C,"Map: tile map copied to 98A0 by 05:4473 ($0726, 32 bytes)",kitty_types
 31,6EE0,Map_31_6EE0,C,"Map: tile map copied to 9800 by 06:5CFD ($0245, 608 bytes)",kitty_types
 31,7140,Map_31_7140,C,"Map: tile map copied to 9800 by 05:44C0 ($0245, 576 bytes)",kitty_types
 31,7380,Map_31_7380,C,"Map: tile map copied to 9900 by 05:4501 ($0726, 32 bytes)",kitty_types
@@ -843,8 +844,7 @@ bank,addr,name,conf,note,source
 32,7C80,Map_32_7C80,C,"Map: tile map copied to 9800 by 06:685A ($0245, 576 bytes)",kitty_types
 33,4000,Data_33_4000,C,"read in the core runs by 00:0B6B, 00:021C",kitty_types
 33,6A00,Map_33_6A00,C,"Map: tile map copied to 9800 by 06:44E4 ($0245, 576 bytes)",kitty_types
-33,6E50,Data_33_6E50,C,"read in the core runs by 00:22B6, 00:067E, 00:066E, 00:06CA",kitty_types
-33,7210,Data_33_7210,C,"read in the core runs by 00:0906, 00:067E, 00:08F2, 00:0843 ...",kitty_types
+33,6E50,Data_33_6E50,C,"read in the core runs by 00:067E, 00:0906, 00:08F2, 00:066E ...",kitty_types
 34,4000,Data_34_4000,C,"read in the core runs by 00:0B6B, 00:0906, 00:0829, 00:08F2 ...",kitty_types
 35,4000,Data_35_4000,C,"read in the core runs by 00:0B6B, 00:0AD7, 00:0829, 00:0A9B ...",kitty_types
 35,7BB8,Data_35_7BB8,C,"read in the core runs by 00:0906, 00:0829, 00:08F2, 00:0A0D ...",kitty_types

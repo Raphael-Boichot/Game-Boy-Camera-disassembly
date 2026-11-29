@@ -302,7 +302,8 @@ Map_31_67F0_Mode00_BootAndTitle_State00::
 ; Mode0D_State00 (05:43A6); read in the runs by Copy_DEtoHL
 Map_31_69F0_Cam_CalibSanityCheck::
     INCBIN "data/bank_31/Map_31_69F0_Cam_CalibSanityCheck.tilemap" ; $69F0, 576 bytes
-; C: the same 32 bytes as the Japanese Map_25_5A80_Cam_CalibSanityCheck_OkRow (25:5A80)
+; C: the same 32 bytes as the Japanese Map_25_5A80_Cam_CalibSanityCheck_OkRow (25:5A80); read in the runs by
+; Vram_CopyHBlank
 Map_31_6C30_Cam_CalibSanityCheck_OkRow::
     INCBIN "data/bank_31/Map_31_6C30_Cam_CalibSanityCheck_OkRow.tilemap" ; $6C30, 32 bytes
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01
@@ -310,8 +311,8 @@ Map_31_6C30_Cam_CalibSanityCheck_OkRow::
 Gfx_31_6C50_Mode02_TakePhotos_State01::
     INCBIN "data/bank_31/Gfx_31_6C50_Mode02_TakePhotos_State01.bin" ; $6C50, 41 bytes
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01
-; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of
-; Data_31_6C50 after a leftover stretch
+; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of Map_31_6C50
+; after a leftover stretch
 Gfx_31_6C79_Mode02_TakePhotos_State01::
     INCBIN "data/bank_31/Gfx_31_6C79_Mode02_TakePhotos_State01.bin" ; $6C79, 615 bytes
 ; C: named by the code of Mode0C_State00 (06:5CFD); read in the runs by Vram_CopyHBlank; first read on the screen

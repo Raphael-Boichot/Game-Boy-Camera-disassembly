@@ -312,7 +312,7 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 01,508A,Puzzle15_ScriptSetMapPtrPrev,C,hand 2026-11-08,none,,,
 01,50B8,Map_01_50B8_Mode0F_FifteenPuzzle_State0A,C,data,none,,,
 01,510A,Script_01_510A_Mode0F_FifteenPuzzle_State0A,C,data,none,,,
-01,5165,Leftover_01_5165,I,data_left,none,,,
+01,5198,Leftover_01_5198,I,data_left,none,,,
 01,522A,Script_LoadCounterD97B,C,hand 2026-11-08,none,,,
 01,5231,Script_SaveCounterD97B,C,hand 2026-11-08,none,,,
 01,5238,Script_SetD97C,C,hand 2026-11-08,none,,,
@@ -525,7 +525,7 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 02,501C,StrawberryCh_HintTick,C,hand 2026-11-08,none,,,
 02,5032,ObjScript_02_5032_Mode11_StrawberryChannel_State04,C,data,none,,,
 02,5070,Puzzle15_ObjFrameByD97C,C,hand 2026-11-08,none,,,
-02,508A,ObjScript_02_508A_Mode0F_FifteenPuzzle_State0A,C,data,none,,,
+02,5087,ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A,C,data,none,,,
 02,5099,Puzzle15_ObjWaitMove,C,hand 2026-11-08,none,,,
 02,50AB,Puzzle15_ObjMoving,C,hand 2026-11-08,none,,,
 02,50C8,ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A,C,data,none,,,
@@ -712,7 +712,7 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 02,7023,ObjScript_02_7023_Mode06_Printing_State1F,C,data,none,,,
 02,7029,PrintGame_ObjCheckLanded,C,hand 2026-11-08,none,,,
 02,7044,ObjScript_02_7044_Mode06_Printing_State1F,C,data,none,,,
-02,70A9,ObjScript_02_70A9_Mode06_Printing_State24,C,data,none,,,
+02,70A8,ObjScript_02_70A8_Mode06_Printing_State24,C,data,none,,,
 02,70DE,PrintGame_ObjCheckCatch,C,hand 2026-11-08,none,,,
 02,7104,PrintGame_AddGravity,C,hand 2026-11-08,none,,,
 02,710B,PrintGame_ClampSpeed,C,hand 2026-11-08,none,,,
@@ -736,7 +736,6 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 02,75E5,Obj_SetD94D,C,hand 2026-11-08,none,,,
 02,75F0,ObjScript_02_75F0_Mode06_Printing_State24,C,data,none,,,
 02,7725,ObjScript_02_7725_PrintGame_ShowResult,C,data,none,,,
-02,7767,Leftover_02_7767,I,data_left,none,,,
 02,7793,PrintGame_ShowResult,C,hand 2026-11-08,none,,,
 02,77DE,ObjScript_02_77DE_Mode06_Printing_State2A,C,data,none,,,
 02,77EE,AlbumText_ObjCursor,C,hand 2026-11-08,none,,,
@@ -815,7 +814,6 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 03,5D3C,OamList_03_5D3C_Mode06_Printing_State1F,C,data,none,,,
 03,633C,Leftover_03_633C,I,data_left,none,,,
 03,637C,OamList_03_637C_Mode06_Printing_State19,C,data,none,,,
-03,639C,Leftover_03_639C,I,data_left,none,,,
 03,63DC,OamList_03_63DC_PrintGame_Kitty,C,hand 2026-11-22,none,,,
 03,63FC,OamList_03_63FC_Mode06_Printing_State2A,C,hand 2026-11-22,none,,,
 03,6524,Leftover_03_6524,I,hand 2026-11-22,none,,,
@@ -837,7 +835,8 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 04,4000,Cam_PopcountTable256,C,data,same,Cam_PopcountTable256,0A:7300,"data, the same 1536 bytes"
 04,4600,Cam_ReduceTbl_Lo,C,data,same,Cam_ReduceTbl_Lo,0A:7900,"data, the same 512 bytes"
 04,4800,Cam_ExposureShiftTable,C,hand 2026-11-22,same,Cam_ExposureShiftTable,0A:7B00,"data, the same 160 bytes"
-04,48A0,Cam_ORegSAR_Table_Above,C,hand 2026-11-22,same,Cam_ORegSAR_Table_Above,0A:7BA0,"data, the same 64 bytes"
+04,48A0,Cam_ORegSAR_Table_Above,C,hand 2026-11-22,none,,,
+04,48A1,Cam_ORegister_SAR_Tail_Tbl48A1,C,data,differs,Cam_ORegSAR_Table_Above,0A:7BA0+1,"data, the same 63 bytes"
 04,48E0,Cam_ORegSAR_Table_Below,C,hand 2026-11-22,same,Cam_ORegSAR_Table_Below,0A:7BE0,"data, the same 64 bytes"
 04,4920,Cam_DitherRamp_ParamsA,C,hand 2026-11-22,same,Cam_DitherRamp_ParamsA,0A:7C20,"data, the same 64 bytes"
 04,4960,Cam_DitherRamp_ParamsB,C,hand 2026-11-22,same,Cam_DitherRamp_ParamsB,0A:7C60,"data, the same 64 bytes"
@@ -1583,7 +1582,8 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 0C,7CE0,Gfx_0C_7CE0_Mode0C_RecordBook_State01,C,data,none,,,
 0C,7D80,Leftover_0C_7D80,I,data_left,none,,,
 0C,7E20,Gfx_0C_7E20_Mode06_Printing_State24,C,data,none,,,
-0C,7E61,Leftover_0C_7E61,I,data_left,none,,,
+0C,7E80,Src_0C_7E80_Prn_SendPacketByte,C,data,none,,,
+0C,7EC1,Leftover_0C_7EC1,I,data_left,none,,,
 0C,7F80,Gfx_0C_7F80_Mode02_TakePhotos_State08,C,data,none,,,
 0D,4000,Gfx_0D_4000_Mode05_StampWindow_State06,C,data,none,,,
 0D,4100,Gfx_0D_4100_Mode05_StampWindow_State06,C,data,none,,,
@@ -1878,8 +1878,7 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 0F,6CC2,Leftover_0F_6CC2,I,data_left,none,,,
 0F,6DF1,Snd_0F_6DF1_Mode11_StrawberryChannel_State07,C,data,none,,,
 0F,7BB1,Leftover_0F_7BB1,I,data_left,none,,,
-0F,7D71,Snd_0F_7D71_Snd_Trk_FetchByte,C,data,none,,,
-0F,7E43,Snd_0F_7E43_Mode12_SlideShow_State01,C,data,none,,,
+0F,7D71,Snd_0F_7D71_Mode12_SlideShow_State01,C,data,none,,,
 10,4000,Gfx_10_4000_Mode0B_NameCardEdit_State04,C,data,none,,,
 10,5500,Gfx_10_5500_Mode02_TakePhotos_State06,C,data,none,,,
 10,5600,Gfx_10_5600_Mode03_ViewAlbum_State11,C,data,none,,,
@@ -2131,7 +2130,6 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 33,6C40,Leftover_33_6C40_Tiles,I,hand 2026-11-22,none,,,
 33,6E50,Gfx_33_6E50_Mode0B_NameCardEdit_State0C,C,data,none,,,
 33,7030,Map_33_7030_Mode11_StrawberryChannel_State02,C,data,none,,,
-33,71F0,Leftover_33_71F0,I,data_left,none,,,
 33,7210,Gfx_33_7210_Mode02_TakePhotos_State01,C,data,none,,,
 34,4000,Frame_34_4000_Mode02_TakePhotos_State01,C,data,none,,,
 35,4000,Frame_35_4000_Mode02_TakePhotos_State01,C,data,none,,,

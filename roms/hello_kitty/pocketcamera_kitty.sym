@@ -311,7 +311,7 @@
 01:508a Puzzle15_ScriptSetMapPtrPrev
 01:50b8 Map_01_50B8_Mode0F_FifteenPuzzle_State0A
 01:510a Script_01_510A_Mode0F_FifteenPuzzle_State0A
-01:5165 Leftover_01_5165
+01:5198 Leftover_01_5198
 01:522a Script_LoadCounterD97B
 01:5231 Script_SaveCounterD97B
 01:5238 Script_SetD97C
@@ -524,7 +524,7 @@
 02:501c StrawberryCh_HintTick
 02:5032 ObjScript_02_5032_Mode11_StrawberryChannel_State04
 02:5070 Puzzle15_ObjFrameByD97C
-02:508a ObjScript_02_508A_Mode0F_FifteenPuzzle_State0A
+02:5087 ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A
 02:5099 Puzzle15_ObjWaitMove
 02:50ab Puzzle15_ObjMoving
 02:50c8 ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A
@@ -711,7 +711,7 @@
 02:7023 ObjScript_02_7023_Mode06_Printing_State1F
 02:7029 PrintGame_ObjCheckLanded
 02:7044 ObjScript_02_7044_Mode06_Printing_State1F
-02:70a9 ObjScript_02_70A9_Mode06_Printing_State24
+02:70a8 ObjScript_02_70A8_Mode06_Printing_State24
 02:70de PrintGame_ObjCheckCatch
 02:7104 PrintGame_AddGravity
 02:710b PrintGame_ClampSpeed
@@ -735,7 +735,6 @@
 02:75e5 Obj_SetD94D
 02:75f0 ObjScript_02_75F0_Mode06_Printing_State24
 02:7725 ObjScript_02_7725_PrintGame_ShowResult
-02:7767 Leftover_02_7767
 02:7793 PrintGame_ShowResult
 02:77de ObjScript_02_77DE_Mode06_Printing_State2A
 02:77ee AlbumText_ObjCursor
@@ -814,7 +813,6 @@
 03:5d3c OamList_03_5D3C_Mode06_Printing_State1F
 03:633c Leftover_03_633C
 03:637c OamList_03_637C_Mode06_Printing_State19
-03:639c Leftover_03_639C
 03:63dc OamList_03_63DC_PrintGame_Kitty
 03:63fc OamList_03_63FC_Mode06_Printing_State2A
 03:6524 Leftover_03_6524
@@ -837,6 +835,7 @@
 04:4600 Cam_ReduceTbl_Lo
 04:4800 Cam_ExposureShiftTable
 04:48a0 Cam_ORegSAR_Table_Above
+04:48a1 Cam_ORegister_SAR_Tail_Tbl48A1
 04:48e0 Cam_ORegSAR_Table_Below
 04:4920 Cam_DitherRamp_ParamsA
 04:4960 Cam_DitherRamp_ParamsB
@@ -1582,7 +1581,8 @@
 0c:7ce0 Gfx_0C_7CE0_Mode0C_RecordBook_State01
 0c:7d80 Leftover_0C_7D80
 0c:7e20 Gfx_0C_7E20_Mode06_Printing_State24
-0c:7e61 Leftover_0C_7E61
+0c:7e80 Src_0C_7E80_Prn_SendPacketByte
+0c:7ec1 Leftover_0C_7EC1
 0c:7f80 Gfx_0C_7F80_Mode02_TakePhotos_State08
 0d:4000 Gfx_0D_4000_Mode05_StampWindow_State06
 0d:4100 Gfx_0D_4100_Mode05_StampWindow_State06
@@ -1877,8 +1877,7 @@
 0f:6cc2 Leftover_0F_6CC2
 0f:6df1 Snd_0F_6DF1_Mode11_StrawberryChannel_State07
 0f:7bb1 Leftover_0F_7BB1
-0f:7d71 Snd_0F_7D71_Snd_Trk_FetchByte
-0f:7e43 Snd_0F_7E43_Mode12_SlideShow_State01
+0f:7d71 Snd_0F_7D71_Mode12_SlideShow_State01
 10:4000 Gfx_10_4000_Mode0B_NameCardEdit_State04
 10:5500 Gfx_10_5500_Mode02_TakePhotos_State06
 10:5600 Gfx_10_5600_Mode03_ViewAlbum_State11
@@ -2130,7 +2129,6 @@
 33:6c40 Leftover_33_6C40_Tiles
 33:6e50 Gfx_33_6E50_Mode0B_NameCardEdit_State0C
 33:7030 Map_33_7030_Mode11_StrawberryChannel_State02
-33:71f0 Leftover_33_71F0
 33:7210 Gfx_33_7210_Mode02_TakePhotos_State01
 34:4000 Frame_34_4000_Mode02_TakePhotos_State01
 35:4000 Frame_35_4000_Mode02_TakePhotos_State01
@@ -2320,8 +2318,8 @@
 01:508a .code:2e
 01:50b8 .data:3a
 01:50f2 .data:18
-01:510a .data:5b
-01:5165 .data:c5
+01:510a .data:8e
+01:5198 .data:92
 01:522a .code:16
 01:5240 .data:4
 01:5244 .code:6
@@ -2489,8 +2487,8 @@
 02:501c .code:16
 02:5032 .data:3e
 02:5070 .code:e
-02:507e .data:c
-02:508a .data:f
+02:507e .data:9
+02:5087 .data:12
 02:5099 .code:2f
 02:50c8 .data:6
 02:50ce .code:11e
@@ -2619,8 +2617,8 @@
 02:7029 .code:1b
 02:7044 .data:22
 02:7066 .code:41
-02:70a7 .data:2
-02:70a9 .data:35
+02:70a7 .data:1
+02:70a8 .data:36
 02:70de .code:b2
 02:7190 .data:5a
 02:71ea .code:8
@@ -2635,8 +2633,8 @@
 02:7430 .code:1c0
 02:75f0 .data:11f
 02:770f .data:16
-02:7725 .data:42
-02:7767 .data:2c
+02:7725 .data:62
+02:7787 .data:c
 02:7793 .code:46
 02:77d9 .data:5
 02:77de .data:10
@@ -2707,9 +2705,7 @@
 03:5bf0 .data:14c
 03:5d3c .data:600
 03:633c .data:40
-03:637c .data:20
-03:639c .data:40
-03:63dc .data:148
+03:637c .data:1a8
 03:6524 .data:2c8
 03:67ec .data:2a8
 03:6a94 .data:128
@@ -2731,11 +2727,11 @@
 04:4400 .padding:10
 04:4410 .data:1f0
 04:4600 .data:100
-04:4700 .data:11e
-04:481e .data:9
-04:4827 .data:c9
-04:48f0 .data:11
-04:4901 .data:37
+04:4700 .data:100
+04:4800 .data:53
+04:4853 .data:4e
+04:48a1 .data:70
+04:4911 .data:27
 04:4938 .data:c
 04:4944 .data:38
 04:497c .data:4
@@ -3653,7 +3649,9 @@
 0c:7cf0 .data:90
 0c:7d80 .data:a0
 0c:7e20 .data:40
-0c:7e60 .data:120
+0c:7e60 .data:20
+0c:7e80 .data:40
+0c:7ec0 .data:c0
 0c:7f80 .data:80
 0d:4000 .data:c0
 0d:40c0 .padding:40
@@ -3938,9 +3936,7 @@
 0f:6cba .data:137
 0f:6df1 .data:dc0
 0f:7bb1 .data:1c0
-0f:7d71 .data:bd
-0f:7e2e .data:15
-0f:7e43 .data:9d
+0f:7d71 .data:16f
 0f:7ee0 .padding:110
 0f:7ff0 .data:9
 0f:7ff9 .padding:7
@@ -4394,9 +4390,7 @@
 33:6920 .padding:e0
 33:6a00 .data:240:20
 33:6c40 .data:210:10
-33:6e50 .data:3a0
-33:71f0 .data:20
-33:7210 .data:dd8
+33:6e50 .data:1198
 33:7fe8 .padding:18
 34:4000 .data:3ff8
 34:7ff8 .padding:8

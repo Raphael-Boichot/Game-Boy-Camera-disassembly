@@ -166,7 +166,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 02,02:710F,?,hl,$0180,,,the walk ends without a use,
 02,02:711D,?,bc,$0180,,,the walk ends without a use,
 02,02:714B,?,de,$71D2,,,stored to hObject_RunAll_FFC5 for later use: not followed,
-02,02:7168,ptr,de,$70D8,02:70D8,ObjScript_02_70A9_Mode06_Printing_State24 + $2F,C: dereferenced at 00:2091 (bank 02 mapped),no
+02,02:7168,ptr,de,$70D8,02:70D8,ObjScript_02_70A8_Mode06_Printing_State24 + $30,C: dereferenced at 00:2091 (bank 02 mapped),no
 02,02:73B4,?,hl,$0180,,,the walk ends without a use,
 02,02:73C2,?,bc,$0180,,,the walk ends without a use,
 02,02:748A,?,de,$766E,,,stored to hObject_RunAll_FFC5 for later use: not followed,

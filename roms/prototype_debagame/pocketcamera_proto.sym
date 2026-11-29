@@ -1159,6 +1159,10 @@
 2b:7fff BankNumber_2B_7FFF
 2c:4000 BankNumber_2C_4000
 2c:4001 Leftover_2C_4001_PcRam
+2c:4150 Leftover_2C_4150_RESET
+2c:41c7 Leftover_2C_41C7_MAIN
+2c:41da Leftover_2C_41DA_VBWAIT
+2c:41e6 Leftover_2C_41E6_VBLK
 2c:4204 Leftover_2C_4204_MAIN_SUB
 2c:4280 Leftover_2C_4280_VBLANK_SUB
 2c:42bf Leftover_2C_42BF_DATA_MOV
@@ -3002,7 +3006,11 @@
 2b:43e9 .data:3c16
 2b:7fff .data:1
 2c:4000 .data:1
-2c:4001 .data:203
+2c:4001 .data:14f
+2c:4150 .data:77
+2c:41c7 .data:13
+2c:41da .data:c
+2c:41e6 .data:1e
 2c:4204 .data:7c
 2c:4280 .data:3f
 2c:42bf .data:9

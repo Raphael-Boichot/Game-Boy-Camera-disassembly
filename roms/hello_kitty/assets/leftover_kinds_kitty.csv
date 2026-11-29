@@ -11,7 +11,7 @@ Leftover_0F_6CC2,SOUND,I,"sound data in the sound bank, between Snd_ blocks: tra
 Leftover_02_4728,OAM,I,"object scripts: the command records of the ObjScript blocks on both sides (n, $80, pointer; $1E $1F jumps; $CC $1F calls)"
 Leftover_23_6C70,MAP,I,"a tile map: rows of tile ids ($82 $83, $A0-$A4, $B9-$BD) with the blank id $7E, between two Map_ blocks of the stamp window"
 Leftover_03_72E4,OAM,I,"sprite layouts: 4-byte records (y, x, tile, attribute; the attribute byte in $00-$71 at every fourth byte, bit 0 set on the last record), as the OamList blocks on both sides"
-Leftover_01_5165,TBL,I,script records: the 17-byte records of Script_01_510A continued (38 52 nn 00 FC 58 0F 3C 80 Cn 50 31 52 01 59 + pointer)
+Leftover_01_5198,TBL,I,script records: the 17-byte records of Script_01_510A continued (38 52 nn 00 FC 58 0F 3C 80 Cn 50 31 52 01 59 + pointer)
 Leftover_20_7B80,MAP,I,"a tile map: one tile id ($9F) repeated, between two Map_ blocks"
 Leftover_07_4829,OTHER,I,"code never referenced: fills $D909-$D926 with $FF and jumps to 00:0173 (ld hl,$D909 ; ld a,$FF ; ld c,$1E ; ld [hl+],a ; dec c ; jr nz ; jp $0173 ...)"
 Leftover_02_6E95,OTHER,I,"code never referenced: an object callback (ld a,[$D8D8] ; bit 3,a ; jr nz ; jp $2212 ; ret ; call $6E95 ...)"
@@ -27,11 +27,9 @@ Leftover_02_4578,OAM,I,"object scripts: the command records of the ObjScript blo
 Leftover_03_4898,OAM,I,"sprite layouts: 4-byte records (y, x, tile, attribute; the attribute byte in $00-$71 at every fourth byte, bit 0 set on the last record), as the OamList blocks on both sides"
 Leftover_03_5208,OAM,I,"sprite layouts: 4-byte records (y, x, tile, attribute; the attribute byte in $00-$71 at every fourth byte, bit 0 set on the last record), as the OamList blocks on both sides"
 Leftover_03_633C,OAM,I,"sprite layouts: 4-byte records (y, x, tile, attribute; the attribute byte in $00-$71 at every fourth byte, bit 0 set on the last record), as the OamList blocks on both sides"
-Leftover_03_639C,OAM,I,"sprite layouts: 4-byte records (y, x, tile, attribute; the attribute byte in $00-$71 at every fourth byte, bit 0 set on the last record), as the OamList blocks on both sides"
 Leftover_07_59BE,TBL,I,key bits ($10 / $20 / $40 / $80) continuing Puzzle15_ScriptedKey_Tbl59AF
 Leftover_03_6EB8,OAM,I,"sprite layouts: 4-byte records (y, x, tile, attribute; the attribute byte in $00-$71 at every fourth byte, bit 0 set on the last record), as the OamList blocks on both sides"
 Leftover_02_4628,OAM,I,"object scripts: the command records of the ObjScript blocks on both sides (n, $80, pointer; $1E $1F jumps; $CC $1F calls)"
-Leftover_02_7767,OAM,I,"object scripts: the command records of the ObjScript blocks on both sides (n, $80, pointer; $1E $1F jumps; $CC $1F calls)"
 Src_00_0BF9_NameCard_LoadBackgroundTiles,TBL,I,"seven 6-byte loader records (tiles pointer + bank, map pointer + bank) read by NameCard_LoadBackgroundTiles"
 Leftover_0F_46D3,SOUND,I,"sound data in the sound bank, between Snd_ blocks: track headers and note streams (opcodes $9D, $A1-$A6), or a copy of the Japanese Sfx1_10_DigitRegs"
 Leftover_02_4334,OAM,I,"object scripts: the command records of the ObjScript blocks on both sides (n, $80, pointer; $1E $1F jumps; $CC $1F calls)"
@@ -39,7 +37,6 @@ Leftover_02_7F97,OAM,I,"object scripts: the command records of the ObjScript blo
 Leftover_07_57DB,TBL,I,address pairs continuing Puzzle15_DrawCell_Tbl55FB (the same $Cx / $Dx layout)
 Src_11_5FE0_Mode0B_NameCardEdit_State10,T_UI,I,"two blank tiles (32 x $00) copied by Vram_CopyHBlank on the name-card editor screen, before Unused_Photo_EmptyPicture0_Gfx"
 Leftover_22_7FE0,MAP,I,"a tile map row: one tile id ($A8) repeated, after Map_22_7D40"
-Leftover_33_71F0,MAP,I,"a tile map row: consecutive tile ids ($88-$90) with $E0 / $E2 / $F8 borders, after Map_33_7030"
 Leftover_01_4000_SinTable,TBL,C,"a sine table: 256 words in two byte pages, equal to round(256 sin) (hand 2026-11-15)"
 Leftover_01_4200_CosTable,TBL,C,"a cosine table: 256 words in two byte pages, equal to round(256 cos) (hand 2026-11-15)"
 Leftover_01_4400_Zero,TBL,I,three 256-byte pages of $00 after the two tables (hand 2026-11-15)

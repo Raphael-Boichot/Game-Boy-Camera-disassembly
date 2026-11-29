@@ -16,19 +16,21 @@ for d in dirs:
         e = json.loads(line); e['id'] += off
         if e.get('parent', -1) >= 0: e['parent'] += off
         entries.append(e)
-    z = np.load(os.path.join(d, 'cov.npz'))
-    zex = z['ex']; zdr = z['dr']; zoex = z['oex'] if 'oex' in z.files else zex; zodr = z['odr'] if 'odr' in z.files else zdr
+    z = dict(np.load(os.path.join(d, 'cov.npz')))      # a coverage file of another tool (link, sensor scenarios: ex / dr only) counts as organic
+    z.setdefault('rdr', np.zeros(len(z['ex']), np.uint32)); z.setdefault('ram', np.zeros(0x10000, np.uint8)); z.setdefault('bsel', np.zeros((0, 4), np.uint32))
+    z['files'] = list(z)
+    zex = z['ex']; zdr = z['dr']; zoex = z['oex'] if 'oex' in z['files'] else zex; zodr = z['odr'] if 'odr' in z['files'] else zdr
     def mrg(a, b): return np.where((a == 1) | (b == 1), 1, np.where((a | b) != 0, 2, 0)).astype(np.uint8) if a is not None else b.copy()
     ex = mrg(ex, zex); oex = mrg(oex, zoex)
     dr = zdr.copy() if dr is None else dr | zdr; odr = zodr.copy() if odr is None else odr | zodr
     rdr = z['rdr'].copy() if rdr is None else np.where(rdr != 0, rdr, z['rdr'])
     ram = z['ram'].copy() if ram is None else ram | z['ram']
-    zoram = z['oram'] if 'oram' in z.files else z['ram']; oram = zoram.copy() if oram is None else oram | zoram
+    zoram = z['oram'] if 'oram' in z['files'] else z['ram']; oram = zoram.copy() if oram is None else oram | zoram
     for wb, pc, nb, c in z['bsel']: bsel[(int(wb), int(pc), int(nb))] += int(c)
-    for wb, pc, nb, c in (z['bsel_org'] if 'bsel_org' in z.files else z['bsel']): bsel_o[(int(wb), int(pc), int(nb))] += int(c)
-    if 'site' in z.files:
+    for wb, pc, nb, c in (z['bsel_org'] if 'bsel_org' in z['files'] else z['bsel']): bsel_o[(int(wb), int(pc), int(nb))] += int(c)
+    if 'site' in z['files']:
         site = z['site'].copy() if site is None else np.where(site != 0, site, z['site']); site2 = z['site2'].copy() if site2 is None else np.where(site2 != 0, site2, z['site2']); rmode = z['rmode'].copy() if rmode is None else np.where(rmode != 0, rmode, z['rmode'])
-    if 'csite' in z.files:
+    if 'csite' in z['files']:
         for k, c in z['csite']: cs[int(k)] += int(c)
         for k, c in z['csite_org']: cs_o[int(k)] += int(c)
     try:

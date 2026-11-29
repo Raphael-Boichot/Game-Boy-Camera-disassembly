@@ -1,0 +1,35 @@
+scenario,save,light,lux_at_sensor,captures,reg1,reg7,reg0,exposure_C
+boot,zero,lens covered,0.00,0,,,,
+boot,blank_AA,lens covered,0.00,0,,,,
+live,proto_six,lens covered,0.00,66,E4,03,8A,FFFF
+boot,zero,"dim room, 30 lx LED",0.31,0,,,,
+boot,blank_AA,"dim room, 30 lx LED",0.31,0,,,,
+live,proto_six,"dim room, 30 lx LED",0.31,67,E4,03,8A,E68F
+boot,zero,"room, 300 lx LED",3.14,0,,,,
+boot,blank_AA,"room, 300 lx LED",3.14,0,,,,
+live,proto_six,"room, 300 lx LED",3.14,157,E4,03,8A,1A48
+boot,zero,"room, 300 lx incandescent",22.00,0,,,,
+boot,blank_AA,"room, 300 lx incandescent",22.00,0,,,,
+live,proto_six,"room, 300 lx incandescent",22.00,165,E4,03,8A,03B0
+boot,zero,"window, 1,000 lx",26.19,0,,,,
+boot,blank_AA,"window, 1,000 lx",26.19,0,,,,
+live,proto_six,"window, 1,000 lx",26.19,165,E4,03,8A,0312
+boot,zero,"overcast, 10,000 lx",261.88,0,,,,
+boot,blank_AA,"overcast, 10,000 lx",261.88,0,,,,
+live,proto_six,"overcast, 10,000 lx",261.88,169,E4,03,8E,0061
+boot,zero,"direct sun, 100,000 lx",2618.78,0,,,,
+boot,blank_AA,"direct sun, 100,000 lx",2618.78,0,,,,
+live,proto_six,"direct sun, 100,000 lx",2618.78,182,E4,03,9F,0021
+steps,proto_six,"dim room, 30 lx LED",0.31,10,E4,03,8A,E8CF
+steps,proto_six,"room, 300 lx LED",3.14,40,E4,03,8A,1A76
+steps,proto_six,"room, 300 lx incandescent",22.00,50,E4,03,8A,03B8
+steps,proto_six,"window, 1,000 lx",26.19,50,E4,03,8A,0320
+steps,proto_six,"overcast, 10,000 lx",261.88,50,E4,03,8A,0054
+steps,proto_six,"direct sun, 100,000 lx",2618.78,50,E4,03,8A,0021
+steps,proto_six,"direct sun, 100,000 lx",2618.78,50,E4,03,8A,0021
+steps,proto_six,"overcast, 10,000 lx",261.88,50,E4,03,8A,0054
+steps,proto_six,"window, 1,000 lx",26.19,50,E4,03,8A,031F
+steps,proto_six,"room, 300 lx incandescent",22.00,50,E4,03,8A,03B0
+steps,proto_six,"room, 300 lx LED",3.14,46,E4,03,8A,1A7C
+steps,proto_six,"dim room, 30 lx LED",0.31,10,E4,03,8A,E89B
+steps,proto_six,lens covered,0.00,7,E4,03,8A,FFFF

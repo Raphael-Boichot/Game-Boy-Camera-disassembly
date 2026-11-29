@@ -139,10 +139,10 @@ state,mode06_state13,"album_print_start, 150 frames into mode $06: $FF8E = $13",
 state,mode06_state18,"album_print_start, 150 frames into mode $06: $FF8E = $18",06:1F
 state,mode06_state19,"album_print_start, 150 frames into mode $06: $FF8E = $19",06:1A
 state,mode06_state27,"album_print_start, 150 frames into mode $06: $FF8E = $27",06:0A
-state,mode00_state07,"main menu, $FF8D = $00, $FF8E = $00, 150 frames into mode $00: $FF8E = $07",02:06
-state,mode0D_state01,"main menu, $FF8D = $0D, $FF8E = $00, 150 frames into mode $0D: $FF8E = $01",0D:01
-state,mode0D_state02,"main menu, $FF8D = $0D, $FF8E = $00, 150 frames into mode $0D: $FF8E = $02",0D:02
-state,mode0D_state05,"main menu, $FF8D = $0D, $FF8E = $00, 150 frames into mode $0D: $FF8E = $05",0D:05
+state,mode00_state07,"mode $00: not entered, even poked",
+state,mode0D_state01,"main menu, $FF8D = $0D, $FF8E = $00, 150 frames into mode $0D: $FF8E = $01",00:08
+state,mode0D_state02,"main menu, $FF8D = $0D, $FF8E = $00, 150 frames into mode $0D: $FF8E = $02",00:08
+state,mode0D_state05,"main menu, $FF8D = $0D, $FF8E = $00, 150 frames into mode $0D: $FF8E = $05",00:08
 state,mode02_state02,"album_print_start, 150 frames into mode $02: $FF8E = $02",02:02
 state,mode02_state04,"album_print_start, 150 frames into mode $02: $FF8E = $04",0B:04
 state,mode02_state06,"album_print_start, 150 frames into mode $02: $FF8E = $06",0B:04
@@ -251,7 +251,7 @@ gain,band0A_plane00,"live view: $DA08 = $0A, SRAM $A000-$AEFF = $00 every frame"
 gain,band0A_planeFF,"live view: $DA08 = $0A, SRAM $A000-$AEFF = $FF every frame",02:01
 gain,band0B_plane00,"live view: $DA08 = $0B, SRAM $A000-$AEFF = $00 every frame",02:01
 gain,band0B_planeFF,"live view: $DA08 = $0B, SRAM $A000-$AEFF = $FF every frame",02:01
-calib,factory_calibration_plane_FF,boot from 128 KiB of $AA: SRAM $A000-$A0FF = $FF every frame,0D:04
+calib,factory_calibration_plane_FF,boot from 128 KiB of $AA: SRAM $A000-$A0FF = $FF every frame,0D:05
 calib,factory_calibration_plane_FF_then_00,boot from 128 KiB of $AA: SRAM $A000-$A0FF = $FF then $00 from frame 1100 every frame,0D:05
 calib,quick_check_plane_FF,boot with every key but B held ($FD): SRAM $A000-$A0FF = $FF every frame,0D:02
 calib,quick_check_plane_FF_then_00,boot with every key but B held ($FD): SRAM $A000-$A0FF = $FF then $00 from frame 1100 every frame,0D:02

@@ -98,6 +98,16 @@ def core_campaign():
                 rest = puzzle15.keys([G.peek(0xD960 + j) for j in range(16)])
                 for k in rest: press(k, SLIDE_WAIT)
                 ks += rest
+        elif dealt == '0F:0C':                                   # the live camera: the main loop waits for each capture (several frames with the sensor
+            ks = []                                              # model), so a tap can fall between two key reads: hold each key until the board moves,
+            for _ in range(400):                                 # release long enough for a read, and plan again from the board as it is
+                bd0 = [G.peek(0xD960 + j) for j in range(16)]
+                if bd0 == list(range(16)): break
+                k = puzzle15.keys(bd0)[0]; G.keys(cm(BIT[k]))
+                for _ in range(240):
+                    G.run(1)
+                    if [G.peek(0xD960 + j) for j in range(16)] != bd0: break
+                G.keys(0); G.run(120); log.append(k); ks.append(k)
         else:
             for k in ks: press(k, SLIDE_WAIT)
         sol = ' '.join(ks); solved = [G.peek(0xD960 + j) for j in range(16)] == list(range(16))
