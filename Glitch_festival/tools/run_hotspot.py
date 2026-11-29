@@ -3,7 +3,7 @@
 
   run_hotspot.py BASE.sav OUTDIR --cases CASES.json [--after 50,300] [--rom jp] [--workers 2]
 
-CASES.json: {"name": {"jump": J, "effect": 0, "vector": "30 hex bytes" (optional), "slot": 1}, ...}. Hot spot 0 of the slot (default slot 1
+CASES.json: {"name": {"jump": J, "effect": 0, "sound": $FF, "vector": "30 hex bytes" (optional), "slot": 1}, ...}. Hot spot 0 of the slot (default slot 1
 = photo 1 with the identity vector) at (8, 7), the hot-spot viewer of photo 1 (V A R A D D A A -> 0C:03, the pointer starts on (8, 7)),
 then A, and a screenshot N frames after the press for every N of --after. End mode:state, PC and the SRAM read back as in run_vector.py.
 """
@@ -23,7 +23,7 @@ if __name__ == '__main__':
     for cname, c in cases.items():
         b = bytearray(base)
         if 'vector' in c: GS.set_vector(b, bytes.fromhex(c['vector'].replace(' ', '')))
-        GS.set_hotspot(b, c.get('slot', 1), effect=c.get('effect', 0), jump=c['jump'])
+        GS.set_hotspot(b, c.get('slot', 1), effect=c.get('effect', 0), jump=c['jump'], sound=c.get('sound', 0xFF))
         sav = os.path.join(out, 'hs_%s.sav' % cname); open(sav, 'wb').write(bytes(b))
         vec = list(b[0x11B2:0x11D0]); rn, cnt = RV.renumber(vec)
         j = c['jump']; tgt = (rn[j] if j < 30 else 'WRAM $%04X' % (0xD563 + j)) if j < 0x80 else j

@@ -27,6 +27,12 @@ def job(arg):
     import bgb_run
     r = bgb_run.run(rom, sav, os.path.join(outdir, name), seq, timeout=600)
     res = dict(mode=r['mode'], state=r['state'], pc=r['pc'] and '%04X' % r['pc'], rc=r['rc'])
+    if os.environ.get('BGB_WP'):      # watchpoint hits of this run (bgb_run writes them to $BGB_DIR/debugmsg.txt)
+        import collections
+        lf = os.path.join(bgb_run.BGB, 'debugmsg.txt')
+        res['wp'] = dict(collections.Counter(l.strip() for l in open(lf, errors='replace') if l.strip())) if os.path.exists(lf) else {}
+    w = r['st'].get('WRAM')
+    if w: res.update(snd_req='%02X %02X %02X %02X %02X %02X' % (w[0x1D60], w[0x1D61], w[0x1D78], w[0x1D79], w[0x1D68], w[0x1D69]))   # wSndSfx1 req/running, wSndSfx4 req/running, wSndMusicReq, next byte
     after = r['st'].get('SRAM')
     if after:                        # SRAM at the end of the run (savestate): vector, block validity, which 4 KB slots changed
         import sram_analyze as S

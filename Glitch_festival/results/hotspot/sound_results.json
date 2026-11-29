@@ -1,0 +1,1011 @@
+{
+ "jp_snd00_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 14 00 00",
+  "state": 3
+ },
+ "jp_snd00_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd05_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd05_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd15_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd15_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd18_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd18_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd20_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd20_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd3F_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd3F_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd40_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd40_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd41_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd41_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd42_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd42_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd43_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd43_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd44_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd44_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd45_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd45_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd46_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd46_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd47_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd47_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd48_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd48_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd49_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd49_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4A_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4A_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4B_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4B_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4C_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4C_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4D_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4D_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4E_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4E_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4F_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd4F_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd50_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd50_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd51_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd51_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd52_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd52_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd53_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd53_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd54_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd54_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd55_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd55_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd56_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd56_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd57_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd57_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd58_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd58_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd59_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd59_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5A_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5A_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5B_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5B_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5C_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5C_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5D_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5D_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5E_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5E_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5F_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd5F_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd60_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd60_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd61_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd61_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd62_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd62_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd63_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd63_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd64_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd64_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd65_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd65_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd66_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd66_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd67_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd67_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd68_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd68_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd69_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd69_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6A_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6A_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6B_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6B_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6C_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6C_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6D_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6D_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6E_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6E_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6F_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd6F_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd70_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd70_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd71_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd71_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd72_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd72_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd73_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd73_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd74_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd74_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd75_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd75_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd76_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd76_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd77_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd77_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd78_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd78_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd79_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd79_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7A_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7A_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7B_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7B_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7C_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7C_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7D_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7D_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7E_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7E_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7F_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_snd7F_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_sndDB_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_sndDB_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_sndF7_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_sndF7_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_sndFE_f20": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "jp_sndFE_f300": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00",
+  "state": 3
+ },
+ "wp_jp_snd00_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX1_2A59_14": 1
+  }
+ },
+ "wp_jp_snd05_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX1_2A59_19": 1
+  }
+ },
+ "wp_jp_snd15_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX3_2A6D_02": 1
+  }
+ },
+ "wp_jp_snd18_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX4_2A77_09": 1
+  }
+ },
+ "wp_jp_snd20_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 10",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-MUSIC_2A63_10": 1
+  }
+ },
+ "wp_jp_snd3F_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-MUSIC_2A63_2B": 1
+  }
+ },
+ "wp_jp_snd40_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {}
+ },
+ "wp_jp_snd5B_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX1_2A59_90": 1
+  }
+ },
+ "wp_jp_snd62_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX1_2A59_88": 1
+  }
+ },
+ "wp_jp_snd69_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX1_2A59_80": 1
+  }
+ },
+ "wp_jp_snd70_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX1_2A59_98": 1
+  }
+ },
+ "wp_jp_snd71_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX4_2A77_00": 1
+  }
+ },
+ "wp_jp_snd77_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX1_2A59_9C": 1
+  }
+ },
+ "wp_jp_snd78_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX4_2A77_00": 1
+  }
+ },
+ "wp_jp_sndDB_f120": {
+  "mode": 12,
+  "pc": "0040",
+  "snd_req": "00 00 00 00 00 00",
+  "state": 3,
+  "writes_from_Snd_PlayFromList": {
+   "W-SFX1_2A59_90": 1
+  }
+ }
+}
