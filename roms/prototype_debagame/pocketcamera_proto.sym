@@ -260,7 +260,7 @@
 06:4e01 Unused_TCRF_FaceDrawing2_FACE6_Gfx
 06:5c01 Unused_TCRF_FaceDrawing3_FACE7_Gfx
 06:6a01 Unused_TCRF_FaceDrawing4_FACE8_Gfx
-06:7a00 Leftover_06_7A00
+06:7a00 Leftover_06_7A00_RepeatingPattern
 06:7fff BankNumber_06_7FFF
 07:4000 BankNumber_07_4000
 07:4101 Leftover_07_4101_PcRam

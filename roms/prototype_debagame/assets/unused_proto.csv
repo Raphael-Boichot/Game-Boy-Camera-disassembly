@@ -26,7 +26,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 06,4E01,5C01,3584,Unused_TCRF_FaceDrawing2_FACE6_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 06,5C01,6A01,3584,Unused_TCRF_FaceDrawing3_FACE7_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 06,6A01,7A00,4095,Unused_TCRF_FaceDrawing4_FACE8_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-06,7A00,7FFF,1535,Leftover_06_7A00,data,not_tcrf,,,
+06,7A00,7FFF,1535,Leftover_06_7A00_RepeatingPattern,data,not_tcrf,,,
 07,4101,7FFF,16126,Leftover_07_4101_PcRam,data,not_tcrf,,,
 08,4001,4200,511,Leftover_08_4001_PcRam,data,not_tcrf,,,
 08,4200,7FFF,15871,Leftover_08_4200_Grid381Binary,data,not_tcrf,,,
