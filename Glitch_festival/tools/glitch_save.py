@@ -2,6 +2,7 @@
 """Write out-of-range values into a camera save while keeping it valid (Magic + checksums), so that the ROM trusts them.
 
   glitch_save.py IN.sav OUT.sav border VALUE [--slots 1-30]   # photo tag byte F54 (+ echo FB0) = VALUE in each listed slot
+  glitch_save.py IN.sav OUT.sav vector HEX30                 # state vector $11B2 (+ echo $11D7) = 30 bytes, re-signed
   glitch_save.py IN.sav OUT.sav check                          # print the validity of every protected block
 
 Only the photo tags are touched here (primary F00-F5B and echo F5C-FB7 of a 4 KB slot, both re-checksummed with the
@@ -29,6 +30,18 @@ def set_tag_byte(b, slot, field, value):
     resign_tag(b, base)
 
 
+VEC, VECHO, VECLEN = 0x11B2, 0x11D7, 0x23
+
+
+def set_vector(b, vec, echo=None):
+    """30 bytes (photo number - 1 per slot, $FF = free) into the vector and its echo, both re-signed (Magic kept)."""
+    for o, v in ((VEC, vec), (VECHO, vec if echo is None else echo)):
+        assert len(v) == 30
+        b[o:o + 30] = bytes(v)
+        b[o + VECLEN:o + VECLEN + 2] = S.ck(b, o, VECLEN)
+        assert S.blk_ok(b, o, VECLEN), hex(o)
+
+
 def slots(spec):
     out = []
     for part in spec.split(','):
@@ -39,13 +52,16 @@ def slots(spec):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('inp'); ap.add_argument('out'); ap.add_argument('what', choices=['border', 'check'])
-    ap.add_argument('value', nargs='?', type=lambda s: int(s, 0)); ap.add_argument('--slots', default='1-30')
+    ap.add_argument('inp'); ap.add_argument('out'); ap.add_argument('what', choices=['border', 'vector', 'check'])
+    ap.add_argument('value', nargs='?'); ap.add_argument('--slots', default='1-30')
     a = ap.parse_args()
     b = bytearray(open(a.inp, 'rb').read())
     if a.what == 'border':
         for n in slots(a.slots):
-            set_tag_byte(b, n, 0x54, a.value)
+            set_tag_byte(b, n, 0x54, int(a.value, 0))
+        open(a.out, 'wb').write(bytes(b))
+    if a.what == 'vector':                                   # VALUE = 30 hex bytes, e.g. 00010203...  or "1D1C1B...", spaces allowed
+        set_vector(b, bytes.fromhex(a.value.replace(' ', '')))
         open(a.out, 'wb').write(bytes(b))
     st = S.status(b)
     bad = [i + 1 for i, t in enumerate(st['tags']) if t != (True, True)]
