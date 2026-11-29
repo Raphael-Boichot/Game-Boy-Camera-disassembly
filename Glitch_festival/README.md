@@ -16,8 +16,9 @@ BGB cannot run (said in the entry). Saves, BMPs and per-run files stay out of gi
 | 02 | photo state vector `$11B2` (+ echo `$11D7`): photo number per slot | duplicates and junk count as photos; every photo number with no entry shows **slot 1** (ghosts, up to 30 copies); junk fills the album ("film full"); deleting a real photo brings back a hidden duplicate; a shot saved as photo 30 becomes photo 1 after a reboot | none found (JP, 109 BGB runs) | [`02_photo_vector.md`](02_photo_vector.md) |
 | 03 | photo tag `F4F-F53` (hot-spot JUMP, raw slot index) and `F4A-F4E` (hot-spot EFFECT, 0-6 legal) | a jump to a junk entry, to WRAM past the vector (`wMode`, `wCoroFlag`…) or to a raw byte ≥ `$80` lands on Album B stock pictures or garbage "photos"; an effect byte `$10-$7E` (or `+$80`) is dispatched through the bytes after a 17-word jump table | **yes**: effect bytes give soft resets, CPU running RAM/VRAM, hangs and a corrupted game mode (`$3D`); jumps never crash (JP, 283 BGB runs) | [`03_hotspot_jump_and_effect.md`](03_hotspot_jump_and_effect.md) |
 | 04 | photo tag `F45-F49` (hot-spot SOUND, 0-63 legal) | the list lookup is unchecked (`$40-$7F` read code as {id, channel}), but the sound engine drops every stray id: silence | no (JP, 161 BGB runs, watchpoints) | [`04_hotspot_sound.md`](04_hotspot_sound.md) |
+| 05 | settings `$1060` (+ echo `$1139`): animation border, 0-18 legal | same unchecked loader as 01 on the animation player: Album B frame (`$12`), garbage frames; the editor's FRAME No. wraps to 7 bits and draws stray glyphs as tens digits from 100 | none found (JP, 240 BGB runs) | [`05_animation_border.md`](05_animation_border.md) |
 
-Candidates spotted, not run yet: animation border (settings `$1060`). Wild frames: no SRAM path (C, code; `01_border_number.md`).
+Wild frames: no SRAM path (C, code; `01_border_number.md`).
 
 ## Tools (`tools/`)
 
@@ -25,6 +26,8 @@ Candidates spotted, not run yet: animation border (settings `$1060`). Wild frame
   photo vector and its echo; `check` prints block validity.
 * `run_hotspot.py BASE OUTDIR --cases CASES.json [--after 50,300] [--again N]`: hot spot 0 of a slot with a given JUMP / EFFECT
   (and optionally a vector), played in the PICTRIP viewer; `glitch_save.set_hotspot` writes the tag fields.
+* `run_anim_border.py BASE OUTDIR --values ... --screens play,edit`: the animation border with a 4-photo animation list;
+  `glitch_save.set_settings_byte` writes a settings byte in both copies.
 * `numbered_save.py IN OUT`: stamps the physical slot number into every photo and thumbnail.
 * `run_vector.py BASE OUTDIR --cases CASES.json --paths "label=KEYS,..."`: one save per vector, BGB replay, end state and the SRAM read
   back from the savestate (vector after, changed slots, block validity); `grid_sheet.py` draws cases × paths.

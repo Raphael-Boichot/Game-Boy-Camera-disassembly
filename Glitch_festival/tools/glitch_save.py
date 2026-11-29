@@ -43,6 +43,17 @@ def set_hotspot(b, slot, k=0, on=1, x=8, y=7, sound=0xFF, effect=0, jump=0xFF, c
     resign_tag(b, base)
 
 
+SET, SECHO, SETLEN = 0x1000, 0x10D9, 0xD7
+
+
+def set_settings_byte(b, off, value):
+    """Settings block byte (flat address $1000-$10D4, e.g. $1060 = animation border) in both copies, both re-signed."""
+    for base in (SET, SECHO):
+        b[base + off - SET] = value
+        b[base + SETLEN:base + SETLEN + 2] = S.ck(b, base, SETLEN)
+        assert S.blk_ok(b, base, SETLEN), hex(base)
+
+
 VEC, VECHO, VECLEN = 0x11B2, 0x11D7, 0x23
 
 
