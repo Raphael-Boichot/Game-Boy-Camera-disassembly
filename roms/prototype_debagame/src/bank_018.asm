@@ -33,9 +33,10 @@ Leftover_18_405D_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part705D::
     db $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00
     db $ff, $00, $ff, $00
 
-; I: leftover: 3 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_18_4101::
+; I: leftover PC memory: 3 bytes; 3 of the 4 bytes of the 32-bit value $C21A2000 at 18:4100; every bank from $07 to
+; $3F holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an
+; address of the PC's system memory, not Game Boy data: the owner's PC-memory ...
+Leftover_18_4101_PcRam::
     db $20, $1a, $c2
 
 ; I: leftover: an exact copy of 252 bytes of Unused_TCRF_FaceDrawing4_FACE8_Gfx (from 06:7104, a part of the block)
@@ -58,10 +59,11 @@ Leftover_18_4104_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part7104::
     db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
     db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
 
-; I: leftover: 1459 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_18_4200::
-    INCBIN "data/bank_18/Leftover_18_4200.bin" ; $4200, 1459 bytes
+; I: leftover array: 1459 bytes; structured array of unknown kind (owner, 2026-11-23): the second 381-column array
+; (banks $11-$19, tools/proto_grids.py) runs on here, the digits $31, $33, $37, as the array that follows at 18:47B3,
+; and four $07 and one $17; the grid tool takes only runs of bytes $30-$3F, ...
+Leftover_18_4200_Grid381Digits::
+    INCBIN "data/bank_18/Leftover_18_4200_Grid381Digits.bin" ; $4200, 1459 bytes
 ; I: 14412 bytes: structured array of unknown kind (owner, 2026-11-23: set aside as typed data of unknown kind): part
 ; of the second of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code
 ; $30-$3F a byte, the value 0-15; tools/proto_grids.py, README, the two ...

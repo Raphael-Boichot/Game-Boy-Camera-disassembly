@@ -8,9 +8,10 @@ SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
 BankNumber_10_4000::
     db $10
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_10_4001::
+; I: leftover (download stream): 1 byte; of the head of bank $10 (PC memory), the data of the A0 record whose checksum
+; is 10:40BC (its header lay before the bank): the next record loads old $081E, so 10:40BB holds old $081D and this
+; byte old $0763, of an older build's bank 0; the copies around it are ...
+Leftover_10_4001_StreamA0::
     db $84
 
 ; I: leftover: an exact copy of 18 bytes of CAMECO_INIT (from 37:4700, under the label Leftover_37_4677_CAMECO_INIT),
@@ -44,9 +45,10 @@ Leftover_10_4022_BGP_DEF_SET::
 Leftover_10_4024_BGP_SET::
     db $e0, $47, $e0, $ae, $c9
 
-; I: leftover: 7 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_10_4029::
+; I: leftover (older build): 7 bytes; code, BGP_CHG of the older build in the head of bank $10 (ldh a,[$AE]; rrca;
+; call BGP_SET; ret, at old $078B: 10:40BB holds old $081D, the record after it loading $081E; the call goes to $0786,
+; 5 bytes before, where the copy of BGP_SET stands, ...
+Leftover_10_4029_BGP_CHG::
     db $f0, $ae, $0f, $cd, $86, $07, $c9
 
 ; I: leftover: an exact copy of 15 bytes of SCYX_SET0 (from 37:472E, under the label Leftover_37_472E_SCYX_SET0); step
@@ -102,9 +104,10 @@ Leftover_10_40A2_MEN_FADE_DEC::
     db $4f, $1e, $04, $06, $00, $79, $e6, $03, $28, $01, $3d, $b0, $47, $cb, $08, $cb
     db $08, $cb, $09, $cb, $09, $1d, $20, $ed, $78, $c9
 
-; I: leftover: 72 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_10_40BC::
+; I: leftover (download stream): 72 bytes; the checksum of the record before (1 byte); A0 header (record not verified:
+; load 05:081E, 490 data bytes) 7; A0 data 64 (05:081E-085D)); the record is not verified: the 381-column array
+; written over the head from 10:4200 replaced its end ...
+Leftover_10_40BC_StreamA0::
     db $78, $a0, $ef, $01, $d0, $05, $1e, $08, $21, $01, $40, $11, $00, $80, $01, $00
     db $18, $cd, $03, $03, $21, $01, $58, $11, $00, $98, $01, $40, $02, $cd, $03, $03
     db $21, $43, $08, $11, $00, $c0, $01, $10, $00, $cd, $03, $03, $c9, $60, $4c, $10
@@ -119,9 +122,10 @@ Leftover_10_4104_GAME_TITL_Part04FA::
     db $ea, $02, $c0, $3e, $1a, $ea, $06, $c0, $3e, $1c, $ea, $0a, $c0, $3e, $1e, $ea
     db $0e, $c0, $f0, $81, $e6, $0f, $c4
 
-; I: leftover: 62 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_10_413B::
+; I: leftover (download stream): 62 bytes; A0 data 62 (05:0895-08D2)); the record is not verified: the 381-column
+; array written over the head from 10:4200 replaced its end (tools/proto_leftover_streams.py,
+; assets/download_streams_proto.csv)
+Leftover_10_413B_StreamA0::
     db $be, $07, $cd, $c4, $07, $fa, $a4, $c0, $a7, $28, $07, $af, $ea, $bd, $c0, $cd
     db $a8, $08, $c9, $cd, $1e, $06, $cd, $8c, $06, $cd, $13, $06, $f0, $fd, $f5, $3e
     db $01, $e0, $fd, $ea, $00, $21, $21, $01, $40, $11, $00, $80, $01, $00, $18, $cd
@@ -134,9 +138,10 @@ Leftover_10_4179_WANKO_Part056F::
     db $c6, $10, $18, $f2, $21, $00, $c0, $f0, $88, $22, $3e, $1e, $22, $3e, $04, $22
     db $af, $22, $f0, $88, $22, $3e, $26, $22, $3e, $06, $22, $af, $22, $cd
 
-; I: leftover: 89 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_10_41A7::
+; I: leftover (download stream): 89 bytes; A0 data 89 (05:0901-0959)); the record is not verified: the 381-column
+; array written over the head from 10:4200 replaced its end (tools/proto_leftover_streams.py,
+; assets/download_streams_proto.csv)
+Leftover_10_41A7_StreamA0::
     db $92, $07, $cd, $77, $07, $cd, $84, $07, $3e, $c7, $e0, $40, $3e, $02, $ea, $a0
     db $c0, $f1, $e0, $fd, $ea, $00, $21, $c9, $f0, $81, $cb, $27, $da, $8e, $09, $cb
     db $27, $da, $9d, $09, $cb, $27, $cb, $27, $cb, $27, $cb, $27, $cb, $27, $cb, $27

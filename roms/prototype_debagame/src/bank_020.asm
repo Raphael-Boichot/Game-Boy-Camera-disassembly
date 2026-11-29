@@ -13,9 +13,10 @@ BankNumber_20_4000::
 Leftover_20_4001_AsmSource::
     db ",$00,$00", $09, ";0155", $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00,$00,$00,$00,$00", $0d, $0a, $09, "DEFB", $09, "$1F,$10,$1F,$10,$1F,$10,$1F,$1F", $09, ";0156", $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00,$00,$00,$00,$00", $0d, $0a, $09, "DEFB", $09, "$FF,$78,$FF,$00,$FF,$00,$FF,$FF", $09, ";0157", $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00,$00,$00,$00,$00", $0d, $0a, $09, "DEFB", $09, "$C0,$40,$C0,$40,$C0,$40,$C"
 
-; I: leftover: 3 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_4100::
+; I: leftover PC memory: 3 bytes; the first 3 of the 4 bytes of the 32-bit value $C1FAF000 at 20:4100; every bank from
+; $07 to $3F holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an
+; address of the PC's system memory, not Game Boy data: the owner's ...
+Leftover_20_4100_PcRam::
     db $00, $f0, $fa
 
 ; I: leftover text: 253 bytes of the developers' assembler source in clear (0 listing lines, 6 assembler lines) that
@@ -103,9 +104,10 @@ Leftover_20_431E_CAMECO_INIT::
     db $cd, $19, $04, $cd, $26, $04, $3e, $04, $e0, $4b, $3e, $60, $e0, $4a, $3e, $01
     db $ea, $a0, $c0, $3e, $c7, $e0, $40
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_4385::
+; I: leftover (download stream): 1 byte; type-1 data 1 (00:0418-0418)): records 01 BB LL LH NL NH + data, each loading
+; the next address of the same bank (the bank-$20 chain: the older build of table $2A (its BGP_DEF_SET at old $0426,
+; LINE_CHECK, SCREEN_CHECK at the addresses of that table), its bank 0 ...
+Leftover_20_4385_Stream1::
     db $c9
 
 ; I: leftover: 13 bytes of code OBJP_DEF_SET of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -113,9 +115,10 @@ Leftover_20_4385::
 Leftover_20_4386_OBJP_DEF_SET::
     db $3e, $e4, $e0, $48, $e0, $ac, $3e, $e4, $e0, $49, $e0, $ad, $c9
 
-; I: leftover: 7 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_4393::
+; I: leftover (older build): 7 bytes; the bank-$20 type-1 stream (data loaded at old $0426-$042C): BGP_DEF_SET (ld
+; a,$E4, old $0426) and BGP_SET (old $0428) of the older build of table $2A (its BGP_DEF_SET at old $0426, LINE_CHECK,
+; SCREEN_CHECK at the addresses of that table), the same bytes as this ...
+Leftover_20_4393_BGP_DEF_SET::
     db $3e, $e4, $e0, $47, $e0, $ae, $c9
 
 ; I: leftover: 7 bytes of code BGP_CHG of the bank 0 of an older build (bank $20); found by its bytes (16-bit operands
@@ -196,9 +199,10 @@ Leftover_20_4468_GAME_TITL::
     db $0f, $c4, $60, $04, $cd, $66, $04, $fa, $a4, $c0, $a7, $28, $07, $af, $ea, $bd
     db $c0, $cd, $4a, $05
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_44BC::
+; I: leftover (download stream): 1 byte; type-1 data 1 (00:0549-0549)): records 01 BB LL LH NL NH + data, each loading
+; the next address of the same bank (the bank-$20 chain: the older build of table $2A (its BGP_DEF_SET at old $0426,
+; LINE_CHECK, SCREEN_CHECK at the addresses of that table), its bank 0 ...
+Leftover_20_44BC_Stream1::
     db $c9
 
 ; I: leftover: 43 bytes of code MAKE_MENU of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -245,9 +249,10 @@ Leftover_20_45D4_DOG_ANIME::
     db $ea, $06, $c0, $c9, $3d, $e0, $a5, $b7, $28, $01, $c9, $3e, $04, $ea, $02, $c0
     db $3e, $06, $ea, $06, $c0, $c9
 
-; I: leftover: 9 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_461A::
+; I: leftover (download stream): 9 bytes; type-1 data 3 (00:06A7-06A9); type-1 header (load 00:06AA, 220 data bytes)
+; 6): records 01 BB LL LH NL NH + data, each loading the next address of the same bank (the bank-$20 chain: the older
+; build of table $2A (its BGP_DEF_SET at old $0426, LINE_CHECK, ...
+Leftover_20_461A_Stream1::
     db $c9, $c9, $c9, $01, $00, $aa, $06, $dc, $00
 
 ; I: leftover: 9 bytes of code MAKE_BANK of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -282,9 +287,10 @@ Leftover_20_46B6_TEST4M::
     db $40, $18, $11, $cd, $d3, $02, $3e, $cf, $ea, $0c, $99, $3e, $cb, $ea, $0d, $99
     db $3e, $c1, $e0, $40, $3e, $ff, $e0, $88
 
-; I: leftover: 7 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_46FE::
+; I: leftover (download stream): 7 bytes; type-1 data 1 (00:0785-0785); type-1 header (load 00:0786, 1017 data bytes)
+; 6): records 01 BB LL LH NL NH + data, each loading the next address of the same bank (the bank-$20 chain: the older
+; build of table $2A (its BGP_DEF_SET at old $0426, LINE_CHECK, ...
+Leftover_20_46FE_Stream1::
     db $c9, $01, $00, $86, $07, $f9, $03
 
 ; I: leftover: 105 bytes of code MK_SRAM_MENU of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -319,9 +325,10 @@ Leftover_20_47E8_VB_SRAM_MENU::
     db $ce, $98, $3e, $c7, $ea, $cf, $98, $18, $15, $fe, $03, $20, $11, $3e, $38, $ea
     db $0d, $99, $3e, $39, $ea, $0e, $99, $3e, $3a, $ea, $0f, $99, $18, $00
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_4836::
+; I: leftover (download stream): 1 byte; type-1 data 1 (00:08B7-08B7)): records 01 BB LL LH NL NH + data, each loading
+; the next address of the same bank (the bank-$20 chain: the older build of table $2A (its BGP_DEF_SET at old $0426,
+; LINE_CHECK, SCREEN_CHECK at the addresses of that table), its bank 0 ...
+Leftover_20_4836_Stream1::
     db $c9
 
 ; I: leftover: 72 bytes of code SRAM_VERIFY of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -655,9 +662,10 @@ Leftover_20_51E1_HBLK::
 Leftover_20_51EF_WAIT_DONE_VBLNK::
     db $f0, $44, $fe, $00, $c2, $64, $12, $c9
 
-; I: leftover: 5 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_51F7::
+; I: leftover (download stream): 5 bytes; type-1 data 5 (00:126C-1270)): records 01 BB LL LH NL NH + data, each
+; loading the next address of the same bank (the bank-$20 chain: the older build of table $2A (its BGP_DEF_SET at old
+; $0426, LINE_CHECK, SCREEN_CHECK at the addresses of that table), its bank 0 ...
+Leftover_20_51F7_Stream1::
     db $21, $cf, $c0, $34, $d9
 
 ; I: leftover: 10 bytes of code VB_MOVIE of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -714,9 +722,10 @@ Leftover_20_54FA_CONF_SET_OBJ::
     db $22, $23, $23, $23, $fa, $fd, $c0, $cb, $37, $e6, $0f, $c6, $e0, $22, $23, $23
     db $23, $fa, $fd, $c0, $e6, $0f, $c6, $e0, $22, $23, $23, $23, $c9
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_55A7::
+; I: leftover (download stream): 1 byte; type-1 data 1 (00:1616-1616)): records 01 BB LL LH NL NH + data, each loading
+; the next address of the same bank (the bank-$20 chain: the older build of table $2A (its BGP_DEF_SET at old $0426,
+; LINE_CHECK, SCREEN_CHECK at the addresses of that table), its bank 0 ...
+Leftover_20_55A7_Stream1::
     db $c9
 
 ; I: leftover: 37 bytes of code PUT_MODE of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -1037,9 +1046,10 @@ Leftover_20_5D58_GALLERY_MODE::
 Leftover_20_5DDB_PUT_PICTURE::
     db $fa, $c5, $c0, $d6, $96, $30, $04, $cd, $42, $1e, $c9, $af, $ea, $cd, $c0
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_5DEA::
+; I: leftover (download stream): 1 byte; type-1 data 1 (00:1E41-1E41)): records 01 BB LL LH NL NH + data, each loading
+; the next address of the same bank (the bank-$20 chain: the older build of table $2A (its BGP_DEF_SET at old $0426,
+; LINE_CHECK, SCREEN_CHECK at the addresses of that table), its bank 0 ...
+Leftover_20_5DEA_Stream1::
     db $c9
 
 ; I: leftover: 84 bytes of code H_BLANK_TX2 of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -1095,9 +1105,10 @@ Leftover_20_5F76_PRINT_GO_GO::
     db $ea, $3b, $c3, $cd, $85, $2d, $fe, $ff, $28, $09, $fe, $f0, $28, $05, $cd, $64
     db $12, $18, $f0
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_5FB9::
+; I: leftover (download stream): 1 byte; type-1 data 1 (00:200A-200A)): records 01 BB LL LH NL NH + data, each loading
+; the next address of the same bank (the bank-$20 chain: the older build of table $2A (its BGP_DEF_SET at old $0426,
+; LINE_CHECK, SCREEN_CHECK at the addresses of that table), its bank 0 ...
+Leftover_20_5FB9_Stream1::
     db $c9
 
 ; I: leftover: 19 bytes of code SIOWATCHDOG2 of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -1187,9 +1198,10 @@ Leftover_20_6321_MABIKI_BYTE::
     db $80, $00, $09, $77, $01, $80, $f8, $09, $54, $5d, $e1, $c9, $01, $80, $07, $09
     db $77, $01, $80, $00, $09, $77, $01, $80, $f7, $09, $54, $5d, $e1, $c9
 
-; I: leftover: 7 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_637F::
+; I: leftover (download stream): 7 bytes; type-1 data 7 (00:23CA-23D0)): records 01 BB LL LH NL NH + data, each
+; loading the next address of the same bank (the bank-$20 chain: the older build of table $2A (its BGP_DEF_SET at old
+; $0426, LINE_CHECK, SCREEN_CHECK at the addresses of that table), its bank 0 ...
+Leftover_20_637F_Stream1::
     db $fa, $c3, $c0, $f5, $3e, $00, $ea
 
 ; I: leftover: a variant (72 % of the bytes equal) of 252 bytes of MABIKI_MODE2 (from 2C:63CB, under the label
@@ -1330,9 +1342,10 @@ Leftover_20_6792_ImageCopy_Mode13_Part2968::
     db $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12
     db $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c
 
-; I: leftover: 17 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_67C2::
+; I: leftover (download stream): 17 bytes; type-1 data 11 (00:2807-2811); type-1 header (load 00:2812, 475 data bytes)
+; 6): records 01 BB LL LH NL NH + data, each loading the next address of the same bank (the bank-$20 chain: the older
+; build of table $2A (its BGP_DEF_SET at old $0426, LINE_CHECK, ...
+Leftover_20_67C2_Stream1::
     db $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $01, $00, $12, $28, $db
     db $01
 
@@ -1406,9 +1419,10 @@ Leftover_20_6981_ImageCopy_Mode13_Part2968::
     db $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12
     db $1c, $2a, $12, $1c, $2a, $12, $1c
 
-; I: leftover: 12 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_69A8::
+; I: leftover (download stream): 12 bytes; type-1 data 6 (00:29E7-29EC); type-1 header (load 00:29ED, 232 data bytes)
+; 6): records 01 BB LL LH NL NH + data, each loading the next address of the same bank (the bank-$20 chain: the older
+; build of table $2A (its BGP_DEF_SET at old $0426, LINE_CHECK, ...
+Leftover_20_69A8_Stream1::
     db $14, $05, $c2, $e7, $26, $c9, $01, $00, $ed, $29, $e8, $00
 
 ; I: leftover: 115 bytes of code MAKE_EMI of the bank 0 of an older build (bank $20); found by its bytes (16-bit
@@ -1840,9 +1854,10 @@ Leftover_20_73F6_Sensor_FillDitherFlat_Part3751::
     db $ea, $00, $a0, $fa, $00, $a0, $cb, $47, $20, $f9, $3e, $10, $ea, $00, $40, $fa
     db $f8, $c0, $cb, $c7, $ea, $00, $a0, $fa, $00, $a0
 
-; I: leftover: 35 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_7440::
+; I: leftover (download stream): 35 bytes; type-1 header (load 00:345B, 1018 data bytes) 6; type-1 data 29
+; (00:345B-3477)): records 01 BB LL LH NL NH + data, each loading the next address of the same bank (the bank-$20
+; chain: the older build of table $2A (its BGP_DEF_SET at old $0426, LINE_CHECK, ...
+Leftover_20_7440_Stream1::
     db $01, $00, $5b, $34, $fa, $03, $cb, $47, $20, $f9, $cd, $78, $34, $b7, $20, $06
     db $cd, $98, $34, $b7, $28, $e0, $fa, $fa, $c0, $ea, $02, $a0, $fa, $fb, $c0, $ea
     db $03, $a0, $c9
@@ -1919,9 +1934,10 @@ Leftover_20_7821_SCREW2_PAT::
 Leftover_20_7831_TYUUKAN_PAT_Variant::
     db $0c, $04, $08, $0e, $0b, $00, $02, $06, $07, $03, $01, $0a, $0f, $09, $05, $01
 
-; I: leftover: 206 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_20_7841::
+; I: leftover (download stream): 206 bytes; type-1 header (load 00:3855, 435 data bytes) 5; type-1 data 201
+; (00:3855-391D)): records 01 BB LL LH NL NH + data, each loading the next address of the same bank (the bank-$20
+; chain: the older build of table $2A (its BGP_DEF_SET at old $0426, LINE_CHECK, ...
+Leftover_20_7841_Stream1::
     db $00, $55, $38, $b3, $01, $0d, $0d, $04, $08, $0e, $0a, $00, $01, $07, $06, $03
     db $02, $0b, $0f, $09, $05, $0c, $0f, $00, $0f, $00, $0f, $0f, $0f, $00, $0f, $00
     db $0f, $00, $00, $00, $00, $00, $08, $00, $08, $0f, $00, $08, $0f, $08, $08, $0f

@@ -11,9 +11,10 @@ BankNumber_39_4000::
     ; padding
     ds $79, $00
 
-; I: leftover: 8 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_39_407A::
+; I: leftover (download stream): 8 bytes; the checksum of the record before (1 byte); A0 header (record not verified:
+; load 00:4FE8, 1018 data bytes) 7); the record is not verified: bytes after it were written over
+; (tools/proto_leftover_streams.py, assets/download_streams_proto.csv)
+Leftover_39_407A_StreamA0::
     db $55, $a0, $ff, $03, $d0, $00, $e8, $4f
 
     ; padding

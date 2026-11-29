@@ -1,20 +1,6 @@
 bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
-00,0043,0048,5,Leftover_00_0043,data,not_tcrf,,,
-00,004B,0050,5,Leftover_00_004B,data,not_tcrf,,,
-00,0053,0058,5,Leftover_00_0053,data,not_tcrf,,,
-00,005B,0100,165,Leftover_00_005B,data,not_tcrf,,,
-00,0427,042E,7,Leftover_00_0427,data,not_tcrf,,,
-00,06A1,06A4,3,Leftover_00_06A1,data,not_tcrf,,,
-00,0CC0,0CC1,1,Leftover_00_0CC0,data,not_tcrf,,,
 00,0FF2,101F,45,Leftover_00_0FF2_MOVIE_MODE_VariantPart4F83,data,not_tcrf,,,
-00,1207,1208,1,Leftover_00_1207,data,not_tcrf,,,
-00,1533,1535,2,Leftover_00_1533,data,not_tcrf,,,
 00,1EFA,1FF2,248,Leftover_00_1EFA_VB_GALLERY_Part4996,data,not_tcrf,,,
-00,21BF,21C0,1,Leftover_00_21BF,data,not_tcrf,,,
-00,2C4A,2C4B,1,Leftover_00_2C4A,data,not_tcrf,,,
-00,33A6,33DA,52,Leftover_00_33A6,data,not_tcrf,,,
-00,35DE,35DF,1,Leftover_00_35DE,data,not_tcrf,,,
-00,3FFF,4000,1,Leftover_00_3FFF,data,not_tcrf,,,
 01,5C81,7FFF,9086,Unused_TCRF_FacePhoto5_SIMO_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 02,42E1,4301,32,Unused_TCRF_ArrowCursor_TopRow_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,an arrow hanging from a string (an earlier menu cursor)
 02,43E1,4401,32,Unused_TCRF_ArrowCursor_BottomRow_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,an arrow hanging from a string (an earlier menu cursor)
@@ -41,7 +27,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 06,5C01,6A01,3584,Unused_TCRF_FaceDrawing3_FACE7_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 06,6A01,7A00,4095,Unused_TCRF_FaceDrawing4_FACE8_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 06,7A00,7FFF,1535,Leftover_06_7A00,data,not_tcrf,,,
-07,4101,7FFF,16126,Leftover_07_4101,data,not_tcrf,,,
+07,4101,7FFF,16126,Leftover_07_4101_PcRam,data,not_tcrf,,,
 08,4001,4200,511,Leftover_08_4001_PcRam,data,not_tcrf,,,
 08,4200,7FFF,15871,Leftover_08_4200_Grid381Binary,data,not_tcrf,,,
 09,4001,4200,511,Leftover_09_4001_PcRam,data,not_tcrf,,,
@@ -62,15 +48,15 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 0E,4101,4158,87,Leftover_0E_4101_Gfx_01_4001_FNTOOE1_VariantPart4BA0,data,not_tcrf,,,
 0E,4158,4200,168,Leftover_0E_4158_Gfx_01_4001_FNTOOE1_Part4BEF,data,not_tcrf,,,
 0E,4200,7FFF,15871,Leftover_0E_4200_Grid381Binary,data,not_tcrf,,,
-0F,4001,4200,511,Leftover_0F_4001,data,not_tcrf,,,
+0F,4001,4200,511,Leftover_0F_4001_StreamA0,data,not_tcrf,,,
 0F,4200,7FFF,15871,Leftover_0F_4200_Grid381Binary,data,not_tcrf,,,
-10,4001,4002,1,Leftover_10_4001,data,not_tcrf,,,
+10,4001,4002,1,Leftover_10_4001_StreamA0,data,not_tcrf,,,
 10,4002,4014,18,Leftover_10_4002_CAMECO_INIT_Part4700,data,not_tcrf,,,
 10,4014,4015,1,Leftover_10_4014_INIT_END,data,not_tcrf,,,
 10,4015,4022,13,Leftover_10_4015_OBJP_DEF_SET,data,not_tcrf,,,
 10,4022,4024,2,Leftover_10_4022_BGP_DEF_SET,data,not_tcrf,,,
 10,4024,4029,5,Leftover_10_4024_BGP_SET,data,not_tcrf,,,
-10,4029,4030,7,Leftover_10_4029,data,not_tcrf,,,
+10,4029,4030,7,Leftover_10_4029_BGP_CHG,data,not_tcrf,,,
 10,4030,403F,15,Leftover_10_4030_SCYX_SET0,data,not_tcrf,,,
 10,403F,4045,6,Leftover_10_403F_SOUND_P,data,not_tcrf,,,
 10,4045,404B,6,Leftover_10_4045_SOUND_PE,data,not_tcrf,,,
@@ -79,21 +65,21 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 10,4062,4098,54,Leftover_10_4062_MEN_FADE_Variant,data,not_tcrf,,,
 10,4098,40A2,10,Leftover_10_4098_MEN_FADE_END,data,not_tcrf,,,
 10,40A2,40BC,26,Leftover_10_40A2_MEN_FADE_DEC,data,not_tcrf,,,
-10,40BC,4104,72,Leftover_10_40BC,data,not_tcrf,,,
+10,40BC,4104,72,Leftover_10_40BC_StreamA0,data,not_tcrf,,,
 10,4104,413B,55,Leftover_10_4104_GAME_TITL_Part04FA,data,not_tcrf,,,
-10,413B,4179,62,Leftover_10_413B,data,not_tcrf,,,
+10,413B,4179,62,Leftover_10_413B_StreamA0,data,not_tcrf,,,
 10,4179,41A7,46,Leftover_10_4179_WANKO_Part056F,data,not_tcrf,,,
-10,41A7,4200,89,Leftover_10_41A7,data,not_tcrf,,,
+10,41A7,4200,89,Leftover_10_41A7_StreamA0,data,not_tcrf,,,
 10,4200,7FFF,15871,Leftover_10_4200_Grid381Binary,data,not_tcrf,,,
 11,4001,493D,2364,Leftover_11_4001_PcRam,data,not_tcrf,,,
 11,493D,6701,7620,Leftover_11_493D_Grid381Digits,data,not_tcrf,,,
-11,6701,7FFF,6398,Leftover_11_6701,data,not_tcrf,,,
+11,6701,7FFF,6398,Leftover_11_6701_Grid381Digits,data,not_tcrf,,,
 12,4001,4100,255,Leftover_12_4001_AsmSource,data,not_tcrf,,,
 12,4100,4104,4,Leftover_12_4100_PcRam,data,not_tcrf,,,
 12,4104,4200,252,Leftover_12_4104_AsmSource,data,not_tcrf,,,
-12,4200,47B8,1464,Leftover_12_4200,data,not_tcrf,,,
+12,4200,47B8,1464,Leftover_12_4200_Grid381Digits,data,not_tcrf,,,
 12,47B8,5F33,6011,Leftover_12_47B8_Grid381Digits,data,not_tcrf,,,
-12,5F33,5F87,84,Leftover_12_5F33,data,not_tcrf,,,
+12,5F33,5F87,84,Leftover_12_5F33_Grid381Digits,data,not_tcrf,,,
 12,5F87,7FFF,8312,Leftover_12_5F87_Grid381Digits,data,not_tcrf,,,
 13,4001,4100,255,Leftover_13_4001_SrcListing,data,not_tcrf,,,
 13,4100,4104,4,Leftover_13_4100_PcRam,data,not_tcrf,,,
@@ -117,11 +103,12 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 17,4200,7FFF,15871,Leftover_17_4200_Grid381Digits,data,not_tcrf,,,
 18,4001,405D,92,Leftover_18_4001_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part44DB,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 18,405D,4101,164,Leftover_18_405D_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part705D,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-18,4101,4104,3,Leftover_18_4101,data,not_tcrf,,,
+18,4101,4104,3,Leftover_18_4101_PcRam,data,not_tcrf,,,
 18,4104,4200,252,Leftover_18_4104_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part7104,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-18,4200,47B3,1459,Leftover_18_4200,data,not_tcrf,,,
+18,4200,47B3,1459,Leftover_18_4200_Grid381Digits,data,not_tcrf,,,
 18,47B3,7FFF,14412,Leftover_18_47B3_Grid381Digits,data,not_tcrf,,,
-19,4001,4104,259,Leftover_19_4001,data,not_tcrf,,,
+19,4001,4101,256,Leftover_19_4001_Unused_TCRF_FaceDrawing2_FACE6_Gfx_Part5001,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
+19,4101,4104,3,Leftover_19_4101_PcRam,data,not_tcrf,,,
 19,4104,4200,252,Leftover_19_4104_Unused_TCRF_FaceDrawing2_FACE6_Gfx_Part5104,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 19,4200,7FFF,15871,Leftover_19_4200_Grid381Digits,data,not_tcrf,,,
 1A,4001,4100,255,Leftover_1A_4001_AsmSource,data,not_tcrf,,,
@@ -131,9 +118,9 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1B,4001,4100,255,Leftover_1B_4001_AsmSource,data,not_tcrf,,,
 1B,4100,4104,4,Leftover_1B_4100_PcRam,data,not_tcrf,,,
 1B,4104,5000,3836,Leftover_1B_4104_AsmSource,data,not_tcrf,,,
-1B,5000,7FFF,12287,Leftover_1B_5000,data,not_tcrf,,,
+1B,5000,7FFF,12287,Leftover_1B_5000_PcRam,data,not_tcrf,,,
 1C,4001,5000,4095,Leftover_1C_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_VariantPart7001,data,not_tcrf,,,
-1C,5000,7FFF,12287,Leftover_1C_5000,data,not_tcrf,,,
+1C,5000,7FFF,12287,Leftover_1C_5000_PcRam,data,not_tcrf,,,
 1D,4001,4201,512,Leftover_1D_4001_Unused_TCRF_FacePhoto8_HOI_D_Gfx_VariantPart5001,data,not_tcrf,,,
 1D,4201,4216,21,Leftover_1D_4201_PUT_DITH_PAT_Part575E,data,not_tcrf,,,
 1D,4216,425E,72,Leftover_1D_4216_DITH_P0,data,not_tcrf,,,
@@ -143,14 +130,14 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1D,4386,43DA,84,Leftover_1D_4386_ZERO0,data,not_tcrf,,,
 1D,43DA,43F2,24,Leftover_1D_43DA_REV0,data,not_tcrf,,,
 1D,43F2,4422,48,Leftover_1D_43F2_CONF_OBJ_PAT,data,not_tcrf,,,
-1D,4422,442A,8,Leftover_1D_4422,data,not_tcrf,,,
+1D,4422,442A,8,Leftover_1D_4422_StreamA0,data,not_tcrf,,,
 1D,442A,448A,96,Leftover_1D_442A_MK_PROTECT,data,not_tcrf,,,
 1D,448A,44FA,112,Leftover_1D_448A_PROTECT_TEST,data,not_tcrf,,,
 1D,44FA,4534,58,Leftover_1D_44FA_PROT_TEST,data,not_tcrf,,,
 1D,4534,4573,63,Leftover_1D_4534_OFF_TEST,data,not_tcrf,,,
 1D,4573,45B2,63,Leftover_1D_4573_ON_TEST,data,not_tcrf,,,
 1D,45B2,462F,125,Leftover_1D_45B2_VB_PROTECT,data,not_tcrf,,,
-1D,462F,4643,20,Leftover_1D_462F,data,not_tcrf,,,
+1D,462F,4643,20,Leftover_1D_462F_StreamA0,data,not_tcrf,,,
 1D,4643,465B,24,Leftover_1D_4643_MK_PIC_SAVE,data,not_tcrf,,,
 1D,465B,469E,67,Leftover_1D_465B_PIC_SAVE,data,not_tcrf,,,
 1D,469E,46A4,6,Leftover_1D_469E_MEN_FADE_SET,data,not_tcrf,,,
@@ -162,21 +149,21 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1D,47B6,47C6,16,Leftover_1D_47B6_SAVE_NO,data,not_tcrf,,,
 1D,47C6,47DA,20,Leftover_1D_47C6_NANBANNI,data,not_tcrf,,,
 1D,47DA,47F2,24,Leftover_1D_47DA_SAVESIMASITA,data,not_tcrf,,,
-1D,47F2,47FA,8,Leftover_1D_47F2,data,not_tcrf,,,
+1D,47F2,47FA,8,Leftover_1D_47F2_StreamA0,data,not_tcrf,,,
 1D,47FA,4852,88,Leftover_1D_47FA_MAKE_GALLERY,data,not_tcrf,,,
 1D,4852,485B,9,Leftover_1D_4852_MAKE_BANK,data,not_tcrf,,,
 1D,485B,4876,27,Leftover_1D_485B_MAKE_GALLERY_Part1DC2,data,not_tcrf,,,
 1D,4876,48F9,131,Leftover_1D_4876_GALLERY_MODE,data,not_tcrf,,,
 1D,48F9,4908,15,Leftover_1D_48F9_PUT_PICTURE,data,not_tcrf,,,
-1D,4908,4909,1,Leftover_1D_4908,data,not_tcrf,,,
+1D,4908,4909,1,Leftover_1D_4908_StreamA0,data,not_tcrf,,,
 1D,4909,495D,84,Leftover_1D_4909_H_BLANK_TX2,data,not_tcrf,,,
 1D,495D,4992,53,Leftover_1D_495D_GALLERY_OBJ_SET,data,not_tcrf,,,
 1D,4992,4A8E,252,Leftover_1D_4992_VB_GALLERY,data,not_tcrf,,,
-1D,4A8E,4AA2,20,Leftover_1D_4A8E,data,not_tcrf,,,
+1D,4A8E,4AA2,20,Leftover_1D_4A8E_StreamA0,data,not_tcrf,,,
 1D,4AA2,4AE5,67,Leftover_1D_4AA2_PRINT_GO_GO,data,not_tcrf,,,
-1D,4AE5,4AE6,1,Leftover_1D_4AE5,data,not_tcrf,,,
+1D,4AE5,4AE6,1,Leftover_1D_4AE5_StreamA0,data,not_tcrf,,,
 1D,4AE6,4AF9,19,Leftover_1D_4AE6_SIOWATCHDOG2,data,not_tcrf,,,
-1D,4AF9,4B01,8,Leftover_1D_4AF9,data,not_tcrf,,,
+1D,4AF9,4B01,8,Leftover_1D_4AF9_StreamA0,data,not_tcrf,,,
 1D,4B01,4B21,32,Leftover_1D_4B01_TENSOU_YOKO,data,not_tcrf,,,
 1D,4B21,4BDD,188,Leftover_1D_4B21_TENSOU_TATE,data,not_tcrf,,,
 1D,4BDD,4CFF,290,Leftover_1D_4BDD_MIRROR_MODE,data,not_tcrf,,,
@@ -202,7 +189,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1D,5262,5292,48,Leftover_1D_5262_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 1D,5292,52C2,48,Leftover_1D_5292_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 1D,52C2,52F2,48,Leftover_1D_52C2_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
-1D,52F2,5305,19,Leftover_1D_52F2,data,not_tcrf,,,
+1D,52F2,5305,19,Leftover_1D_52F2_StreamA0,data,not_tcrf,,,
 1D,5305,5333,46,Leftover_1D_5305_ImageCopy_Mode13_Part296A,data,not_tcrf,,,
 1D,5333,5363,48,Leftover_1D_5333_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 1D,5363,5393,48,Leftover_1D_5363_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
@@ -213,14 +200,14 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1D,5453,5483,48,Leftover_1D_5453_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 1D,5483,54B3,48,Leftover_1D_5483_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 1D,54B3,54DA,39,Leftover_1D_54B3_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
-1D,54DA,54E8,14,Leftover_1D_54DA,data,not_tcrf,,,
+1D,54DA,54E8,14,Leftover_1D_54DA_StreamA0,data,not_tcrf,,,
 1D,54E8,555B,115,Leftover_1D_54E8_MAKE_EMI,data,not_tcrf,,,
 1D,555B,5582,39,Leftover_1D_555B_EMI_MAIN,data,not_tcrf,,,
 1D,5582,5595,19,Leftover_1D_5582_N_TU_SIN,data,not_tcrf,,,
 1D,5595,55A5,16,Leftover_1D_5595_N_KEY_INPUT,data,not_tcrf,,,
 1D,55A5,55B3,14,Leftover_1D_55A5_N_OBJ_HYOUJI,data,not_tcrf,,,
 1D,55B3,55D0,29,Leftover_1D_55B3_N_OBJ_HYOUJI2,data,not_tcrf,,,
-1D,55D0,55E4,20,Leftover_1D_55D0,data,not_tcrf,,,
+1D,55D0,55E4,20,Leftover_1D_55D0_StreamA0,data,not_tcrf,,,
 1D,55E4,55FB,23,Leftover_1D_55E4_SIOINT,data,not_tcrf,,,
 1D,55FB,5622,39,Leftover_1D_55FB_SIOWATCHDOG,data,not_tcrf,,,
 1D,5622,5660,62,Leftover_1D_5622_SIOPROC,data,not_tcrf,,,
@@ -268,7 +255,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1D,5E5D,5F24,199,Leftover_1D_5E5D_REGISTER_SETTING,data,not_tcrf,,,
 1D,5F24,5F40,28,Leftover_1D_5F24_GET_OFFSET,data,not_tcrf,,,
 1D,5F40,5F8A,74,Leftover_1D_5F40_Sensor_FillDitherFlat_Part3751,data,not_tcrf,,,
-1D,5F8A,5F92,8,Leftover_1D_5F8A,data,not_tcrf,,,
+1D,5F8A,5F92,8,Leftover_1D_5F8A_StreamA0,data,not_tcrf,,,
 1D,5F92,5FAF,29,Leftover_1D_5F92_GET_OFFSET_Part745B,data,not_tcrf,,,
 1D,5FAF,5FCF,32,Leftover_1D_5FAF_CHECK_BLACK,data,not_tcrf,,,
 1D,5FCF,6003,52,Leftover_1D_5FCF_OFFSET_DOWN,data,not_tcrf,,,
@@ -281,7 +268,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1D,635D,636D,16,Leftover_1D_635D_SCREW_PAT,data,not_tcrf,,,
 1D,636D,637D,16,Leftover_1D_636D_SCREW2_PAT,data,not_tcrf,,,
 1D,637D,638D,16,Leftover_1D_637D_TYUUKAN_PAT_Variant,data,not_tcrf,,,
-1D,638D,6771,996,Leftover_1D_638D,data,not_tcrf,,,
+1D,638D,6771,996,Leftover_1D_638D_StreamA0,data,not_tcrf,,,
 1D,6771,6B6B,1018,Leftover_1D_6771_Gfx_01_4001_FNTOOE1_Part4001,data,not_tcrf,,,
 1D,6B6B,6B73,8,Leftover_1D_6B6B_Gfx_01_4001_FNTOOE1_VariantPart43FB,data,not_tcrf,,,
 1D,6B73,6F6D,1018,Leftover_1D_6B73_Gfx_01_4001_FNTOOE1_Part43FB,data,not_tcrf,,,
@@ -293,13 +280,13 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1D,7779,7B73,1018,Leftover_1D_7779_Gfx_01_4001_FNTOOE1_Part4FE9,data,not_tcrf,,,
 1D,7B73,7B7B,8,Leftover_1D_7B73_Gfx_01_4001_FNTOOE1_VariantPart53E3,data,not_tcrf,,,
 1D,7B7B,7F75,1018,Leftover_1D_7B7B_Gfx_01_4001_FNTOOE1_Part53E3,data,not_tcrf,,,
-1D,7F75,7FA9,52,Leftover_1D_7F75,data,not_tcrf,,,
+1D,7F75,7FA9,52,Leftover_1D_7F75_StreamA0,data,not_tcrf,,,
 1D,7FA9,7FFF,86,Leftover_1D_7FA9_Map_01_5801_TITLE1_Part5801,data,not_tcrf,,,
 1E,4001,4101,256,Leftover_1E_4001_Unused_TCRF_FacePhoto3_KAO_3_Gfx_Part7001,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-1E,4101,4104,3,Leftover_1E_4101,data,not_tcrf,,,
+1E,4101,4104,3,Leftover_1E_4101_PcRam,data,not_tcrf,,,
 1E,4104,4200,252,Leftover_1E_4104_Unused_TCRF_FacePhoto3_KAO_3_Gfx_Part7104,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 1E,4200,4431,561,Leftover_1E_4200_Map_01_5A41_MENU1_Part5A50,data,not_tcrf,,,
-1E,4431,4439,8,Leftover_1E_4431,data,not_tcrf,,,
+1E,4431,4439,8,Leftover_1E_4431_StreamA0,data,not_tcrf,,,
 1E,4439,4833,1018,Leftover_1E_4439_Unused_TCRF_FacePhoto5_SIMO_Gfx_Part5C81,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 1E,4833,483B,8,Leftover_1E_4833_Unused_TCRF_FacePhoto5_SIMO_Gfx_VariantPart607B,data,not_tcrf,,,
 1E,483B,4C35,1018,Leftover_1E_483B_Unused_TCRF_FacePhoto5_SIMO_Gfx_Part607B,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
@@ -310,11 +297,11 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1E,5251,53FB,426,Leftover_1E_5251_OldSymbolTable_2A_4B7F_VariantPart4DEC,data,not_tcrf,,,
 1E,53FB,7FFF,11268,Leftover_1E_53FB_AsmSource,data,not_tcrf,,,
 1F,4001,4101,256,Leftover_1F_4001_Unused_TCRF_FacePhoto1_KAO_1_Gfx_Part5001,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-1F,4101,4104,3,Leftover_1F_4101,data,not_tcrf,,,
+1F,4101,4104,3,Leftover_1F_4101_PcRam,data,not_tcrf,,,
 1F,4104,4200,252,Leftover_1F_4104_Unused_TCRF_FacePhoto1_KAO_1_Gfx_Part5104,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 1F,4200,7FFF,15871,Leftover_1F_4200_AsmSource,data,not_tcrf,,,
 20,4001,4100,255,Leftover_20_4001_AsmSource,data,not_tcrf,,,
-20,4100,4103,3,Leftover_20_4100,data,not_tcrf,,,
+20,4100,4103,3,Leftover_20_4100_PcRam,data,not_tcrf,,,
 20,4103,4200,253,Leftover_20_4103_AsmSource,data,not_tcrf,,,
 20,4200,4226,38,Leftover_20_4200_VBLANK_SUB_Part4299,data,not_tcrf,,,
 20,4226,422F,9,Leftover_20_4226_DATA_MOV,data,not_tcrf,,,
@@ -328,9 +315,9 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 20,42F9,42FF,6,Leftover_20_42F9_LoadRecord,data,not_tcrf,,,
 20,42FF,431E,31,Leftover_20_42FF_GAME_INIT,data,not_tcrf,,,
 20,431E,4385,103,Leftover_20_431E_CAMECO_INIT,data,not_tcrf,,,
-20,4385,4386,1,Leftover_20_4385,data,not_tcrf,,,
+20,4385,4386,1,Leftover_20_4385_Stream1,data,not_tcrf,,,
 20,4386,4393,13,Leftover_20_4386_OBJP_DEF_SET,data,not_tcrf,,,
-20,4393,439A,7,Leftover_20_4393,data,not_tcrf,,,
+20,4393,439A,7,Leftover_20_4393_BGP_DEF_SET,data,not_tcrf,,,
 20,439A,43A1,7,Leftover_20_439A_BGP_CHG,data,not_tcrf,,,
 20,43A1,43B0,15,Leftover_20_43A1_SCYX_SET0,data,not_tcrf,,,
 20,43B0,43B6,6,Leftover_20_43B0_SOUND_P,data,not_tcrf,,,
@@ -344,22 +331,22 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 20,4433,4458,37,Leftover_20_4433_TITL_GAMEN,data,not_tcrf,,,
 20,4458,4468,16,Leftover_20_4458_TITLE_OBJ,data,not_tcrf,,,
 20,4468,44BC,84,Leftover_20_4468_GAME_TITL,data,not_tcrf,,,
-20,44BC,44BD,1,Leftover_20_44BC,data,not_tcrf,,,
+20,44BC,44BD,1,Leftover_20_44BC_Stream1,data,not_tcrf,,,
 20,44BD,44E8,43,Leftover_20_44BD_MAKE_MENU,data,not_tcrf,,,
 20,44E8,4522,58,Leftover_20_44E8_WANKO,data,not_tcrf,,,
 20,4522,452E,12,Leftover_20_4522_MKMENU_END,data,not_tcrf,,,
 20,452E,45D4,166,Leftover_20_452E_MAIN_MENU,data,not_tcrf,,,
 20,45D4,461A,70,Leftover_20_45D4_DOG_ANIME,data,not_tcrf,,,
-20,461A,4623,9,Leftover_20_461A,data,not_tcrf,,,
+20,461A,4623,9,Leftover_20_461A_Stream1,data,not_tcrf,,,
 20,4623,462C,9,Leftover_20_4623_MAKE_BANK,data,not_tcrf,,,
 20,462C,4661,53,Leftover_20_462C_CB2,data,not_tcrf,,,
 20,4661,46B6,85,Leftover_20_4661_BANK_TEST,data,not_tcrf,,,
 20,46B6,46FE,72,Leftover_20_46B6_TEST4M,data,not_tcrf,,,
-20,46FE,4705,7,Leftover_20_46FE,data,not_tcrf,,,
+20,46FE,4705,7,Leftover_20_46FE_Stream1,data,not_tcrf,,,
 20,4705,476E,105,Leftover_20_4705_MK_SRAM_MENU,data,not_tcrf,,,
 20,476E,47E8,122,Leftover_20_476E_SRAM_MENU,data,not_tcrf,,,
 20,47E8,4836,78,Leftover_20_47E8_VB_SRAM_MENU,data,not_tcrf,,,
-20,4836,4837,1,Leftover_20_4836,data,not_tcrf,,,
+20,4836,4837,1,Leftover_20_4836_Stream1,data,not_tcrf,,,
 20,4837,487F,72,Leftover_20_4837_SRAM_VERIFY,data,not_tcrf,,,
 20,487F,48B7,56,Leftover_20_487F_SRAM_WRITE,data,not_tcrf,,,
 20,48B7,4914,93,Leftover_20_48B7_MK_SRAM_DATA,data,not_tcrf,,,
@@ -401,14 +388,14 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 20,5199,51E1,72,Leftover_20_5199_H_BLANK_TX,data,not_tcrf,,,
 20,51E1,51EF,14,Leftover_20_51E1_HBLK,data,not_tcrf,,,
 20,51EF,51F7,8,Leftover_20_51EF_WAIT_DONE_VBLNK,data,not_tcrf,,,
-20,51F7,51FC,5,Leftover_20_51F7,data,not_tcrf,,,
+20,51F7,51FC,5,Leftover_20_51F7_Stream1,data,not_tcrf,,,
 20,51FC,5206,10,Leftover_20_51FC_VB_MOVIE,data,not_tcrf,,,
 20,5206,520C,6,Leftover_20_5206_LoadRecord,data,not_tcrf,,,
 20,520C,5293,135,Leftover_20_520C_MAKE_CONFIG,data,not_tcrf,,,
 20,5293,5495,514,Leftover_20_5293_CONFIG,data,not_tcrf,,,
 20,5495,54FA,101,Leftover_20_5495_VB_CONFIG,data,not_tcrf,,,
 20,54FA,55A7,173,Leftover_20_54FA_CONF_SET_OBJ,data,not_tcrf,,,
-20,55A7,55A8,1,Leftover_20_55A7,data,not_tcrf,,,
+20,55A7,55A8,1,Leftover_20_55A7_Stream1,data,not_tcrf,,,
 20,55A8,55CD,37,Leftover_20_55A8_PUT_MODE,data,not_tcrf,,,
 20,55CD,55F4,39,Leftover_20_55CD_PUT_EDGE,data,not_tcrf,,,
 20,55F4,5606,18,Leftover_20_55F4_PUT_VREF,data,not_tcrf,,,
@@ -448,13 +435,13 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 20,5CDC,5D58,124,Leftover_20_5CDC_MAKE_GALLERY,data,not_tcrf,,,
 20,5D58,5DDB,131,Leftover_20_5D58_GALLERY_MODE,data,not_tcrf,,,
 20,5DDB,5DEA,15,Leftover_20_5DDB_PUT_PICTURE,data,not_tcrf,,,
-20,5DEA,5DEB,1,Leftover_20_5DEA,data,not_tcrf,,,
+20,5DEA,5DEB,1,Leftover_20_5DEA_Stream1,data,not_tcrf,,,
 20,5DEB,5E3F,84,Leftover_20_5DEB_H_BLANK_TX2,data,not_tcrf,,,
 20,5E3F,5E74,53,Leftover_20_5E3F_GALLERY_OBJ_SET,data,not_tcrf,,,
 20,5E74,5F70,252,Leftover_20_5E74_VB_GALLERY,data,not_tcrf,,,
 20,5F70,5F76,6,Leftover_20_5F70_LoadRecord,data,not_tcrf,,,
 20,5F76,5FB9,67,Leftover_20_5F76_PRINT_GO_GO,data,not_tcrf,,,
-20,5FB9,5FBA,1,Leftover_20_5FB9,data,not_tcrf,,,
+20,5FB9,5FBA,1,Leftover_20_5FB9_Stream1,data,not_tcrf,,,
 20,5FBA,5FCD,19,Leftover_20_5FBA_SIOWATCHDOG2,data,not_tcrf,,,
 20,5FCD,5FD3,6,Leftover_20_5FCD_LoadRecord,data,not_tcrf,,,
 20,5FD3,5FF3,32,Leftover_20_5FD3_TENSOU_YOKO,data,not_tcrf,,,
@@ -465,7 +452,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 20,6246,624C,6,Leftover_20_6246_NARABEKAE,data,not_tcrf,,,
 20,624C,6321,213,Leftover_20_624C_MABIKI_MODE,data,not_tcrf,,,
 20,6321,637F,94,Leftover_20_6321_MABIKI_BYTE,data,not_tcrf,,,
-20,637F,6386,7,Leftover_20_637F,data,not_tcrf,,,
+20,637F,6386,7,Leftover_20_637F_Stream1,data,not_tcrf,,,
 20,6386,6482,252,Leftover_20_6386_MABIKI_MODE2_VariantPart63CB,data,not_tcrf,,,
 20,6482,64B5,51,Leftover_20_6482_MABIKI_BYTE2,data,not_tcrf,,,
 20,64B5,64F0,59,Leftover_20_64B5_TATE_NOBASI_MODE,data,not_tcrf,,,
@@ -482,7 +469,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 20,6732,6762,48,Leftover_20_6732_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 20,6762,6792,48,Leftover_20_6762_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 20,6792,67C2,48,Leftover_20_6792_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
-20,67C2,67D3,17,Leftover_20_67C2,data,not_tcrf,,,
+20,67C2,67D3,17,Leftover_20_67C2_Stream1,data,not_tcrf,,,
 20,67D3,6801,46,Leftover_20_67D3_ImageCopy_Mode13_Part296A,data,not_tcrf,,,
 20,6801,6831,48,Leftover_20_6801_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 20,6831,6861,48,Leftover_20_6831_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
@@ -493,7 +480,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 20,6921,6951,48,Leftover_20_6921_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 20,6951,6981,48,Leftover_20_6951_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
 20,6981,69A8,39,Leftover_20_6981_ImageCopy_Mode13_Part2968,data,not_tcrf,,,
-20,69A8,69B4,12,Leftover_20_69A8,data,not_tcrf,,,
+20,69A8,69B4,12,Leftover_20_69A8_Stream1,data,not_tcrf,,,
 20,69B4,6A27,115,Leftover_20_69B4_MAKE_EMI,data,not_tcrf,,,
 20,6A27,6A4E,39,Leftover_20_6A27_EMI_MAIN,data,not_tcrf,,,
 20,6A4E,6A61,19,Leftover_20_6A4E_N_TU_SIN,data,not_tcrf,,,
@@ -548,7 +535,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 20,7313,73DA,199,Leftover_20_7313_REGISTER_SETTING,data,not_tcrf,,,
 20,73DA,73F6,28,Leftover_20_73DA_GET_OFFSET,data,not_tcrf,,,
 20,73F6,7440,74,Leftover_20_73F6_Sensor_FillDitherFlat_Part3751,data,not_tcrf,,,
-20,7440,7463,35,Leftover_20_7440,data,not_tcrf,,,
+20,7440,7463,35,Leftover_20_7440_Stream1,data,not_tcrf,,,
 20,7463,7483,32,Leftover_20_7463_CHECK_BLACK,data,not_tcrf,,,
 20,7483,74B7,52,Leftover_20_7483_OFFSET_DOWN,data,not_tcrf,,,
 20,74B7,751B,100,Leftover_20_74B7_TRANSFER_TO_BUF,data,not_tcrf,,,
@@ -560,7 +547,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 20,7811,7821,16,Leftover_20_7811_SCREW_PAT,data,not_tcrf,,,
 20,7821,7831,16,Leftover_20_7821_SCREW2_PAT,data,not_tcrf,,,
 20,7831,7841,16,Leftover_20_7831_TYUUKAN_PAT_Variant,data,not_tcrf,,,
-20,7841,7C05,964,Leftover_20_7841,data,not_tcrf,,,
+20,7841,7C05,964,Leftover_20_7841_Stream1,data,not_tcrf,,,
 20,7C05,7C0C,7,Leftover_20_7C05_LoadRecord,data,not_tcrf,,,
 20,7C0C,7C19,13,Leftover_20_7C0C_LoadRecord,data,not_tcrf,,,
 20,7C19,7FFF,998,Leftover_20_7C19_Gfx_01_4001_FNTOOE1_Part4001,data,not_tcrf,,,
@@ -580,7 +567,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 21,5419,543D,36,Leftover_21_5419_Gfx_01_4001_FNTOOE1_Part57DD,data,not_tcrf,,,
 21,543D,5443,6,Leftover_21_543D_LoadRecord,data,not_tcrf,,,
 21,5443,5532,239,Leftover_21_5443_Unused_TCRF_TitleLogoNEO_Map_Part5801,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,the 'Debagame Tester NEO' title logo
-21,5532,5533,1,Leftover_21_5532,data,not_tcrf,,,
+21,5532,5533,1,Leftover_21_5532_Unused_TCRF_TitleLogoNEO_Map_Variant,data,not_tcrf,,,
 21,5533,5683,336,Leftover_21_5533_Unused_TCRF_TitleLogoNEO_Map_Part58F1,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,the 'Debagame Tester NEO' title logo
 21,5683,5689,6,Leftover_21_5683_LoadRecord,data,not_tcrf,,,
 21,5689,58C9,576,Leftover_21_5689_Map_01_5A41_MENU1,data,not_tcrf,,,
@@ -670,7 +657,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 23,4104,4315,529,Leftover_23_4104_AsmSource,data,not_tcrf,,,
 23,4315,4365,80,Leftover_23_4315_Unused_TCRF_FacePhoto9_HOI_L_Gfx_Part60E1,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 23,4365,4367,2,Leftover_23_4365_LoadRecord,data,not_tcrf,,,
-23,4367,436B,4,Leftover_23_4367,data,not_tcrf,,,
+23,4367,436B,4,Leftover_23_4367_Stream1,data,not_tcrf,,,
 23,436B,4765,1018,Leftover_23_436B_Gfx_03_5A41_CONF2_Part5E3B,data,not_tcrf,,,
 23,4765,476B,6,Leftover_23_4765_LoadRecord,data,not_tcrf,,,
 23,476B,4B65,1018,Leftover_23_476B_Gfx_03_5A41_CONF2_Part6235,data,not_tcrf,,,
@@ -1088,13 +1075,13 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 2D,4001,4200,511,Leftover_2D_4001_PcRam,data,not_tcrf,,,
 2D,4200,5801,5633,Leftover_2D_4200_Gfx_01_4001_FNTOOE1_Part4200,data,not_tcrf,,,
 2D,5801,58F0,239,Leftover_2D_5801_Unused_TCRF_TitleLogoNEO_Map_Part5801,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,the 'Debagame Tester NEO' title logo
-2D,58F0,58F1,1,Leftover_2D_58F0,data,not_tcrf,,,
+2D,58F0,58F1,1,Leftover_2D_58F0_Unused_TCRF_TitleLogoNEO_Map_Variant,data,not_tcrf,,,
 2D,58F1,5A41,336,Leftover_2D_58F1_Unused_TCRF_TitleLogoNEO_Map_Part58F1,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,the 'Debagame Tester NEO' title logo
 2D,5A41,5C81,576,Leftover_2D_5A41_Map_01_5A41_MENU1,data,not_tcrf,,,
 2D,5C81,7FFF,9086,Leftover_2D_5C81_Unused_TCRF_FacePhoto5_SIMO_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 2E,4001,405D,92,Leftover_2E_4001_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part44DB,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 2E,405D,4101,164,Leftover_2E_405D_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part705D,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-2E,4101,4104,3,Leftover_2E_4101,data,not_tcrf,,,
+2E,4101,4104,3,Leftover_2E_4101_PcRam,data,not_tcrf,,,
 2E,4104,4201,253,Leftover_2E_4104_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part7104,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 2E,4201,42E1,224,Leftover_2E_4201_Gfx_02_4001_FNTOOE2_Part4201,data,not_tcrf,,,
 2E,42E1,4301,32,Leftover_2E_42E1_Unused_TCRF_ArrowCursor_TopRow_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,an arrow hanging from a string (an earlier menu cursor)
@@ -1146,7 +1133,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 31,7A00,7AC1,193,Leftover_31_7A00_Map_03_76C1_BG_EDIT_Part7A00,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map, owner 2026-11-12)"
 31,7AC1,7FFF,1342,Leftover_31_7AC1_Map_03_7AC1_BG_EDITW,data,not_tcrf,,,
 32,4001,4100,255,Leftover_32_4001_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part6F12,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-32,4100,4104,4,Leftover_32_4100,data,not_tcrf,,,
+32,4100,4104,4,Leftover_32_4100_PcRam,data,not_tcrf,,,
 32,4104,414C,72,Leftover_32_4104_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part44EF,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 32,414C,4200,180,Leftover_32_414C_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part705D,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 32,4200,4E01,3073,Leftover_32_4200_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part4200,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
@@ -1154,30 +1141,30 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 32,5C01,6A01,3584,Leftover_32_5C01_Unused_TCRF_FaceDrawing3_FACE7_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 32,6A01,7801,3584,Leftover_32_6A01_Unused_TCRF_FaceDrawing4_FACE8_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 32,7801,78F4,243,Leftover_32_7801_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part7102,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-32,78F4,78FA,6,Leftover_32_78F4,data,not_tcrf,,,
+32,78F4,78FA,6,Leftover_32_78F4_LoadRecord,data,not_tcrf,,,
 32,78FA,7A00,262,Leftover_32_78FA_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part71F5,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-32,7A00,7A0B,11,Leftover_32_7A00,data,not_tcrf,,,
+32,7A00,7A0B,11,Leftover_32_7A00_Stream1,data,not_tcrf,,,
 32,7A0B,7C1D,530,Leftover_32_7A0B_Unused_TCRF_FacePhoto1_KAO_1_Gfx_Part59EF,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 32,7C1D,7C23,6,Leftover_32_7C1D_LoadRecord,data,not_tcrf,,,
 32,7C23,7FFF,988,Leftover_32_7C23_Unused_TCRF_FacePhoto2_KAO_2_Gfx_Part5C01,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-33,4001,4200,511,Leftover_33_4001,data,not_tcrf,,,
+33,4001,4200,511,Leftover_33_4001_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Head,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 33,4200,4E01,3073,Leftover_33_4200_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part4200,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 33,4E01,5C01,3584,Leftover_33_4E01_Unused_TCRF_FaceDrawing2_FACE6_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 33,5C01,6A01,3584,Leftover_33_5C01_Unused_TCRF_FaceDrawing3_FACE7_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 33,6A01,789F,3742,Leftover_33_6A01_Unused_TCRF_FaceDrawing4_FACE8_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-33,789F,78A5,6,Leftover_33_789F,data,not_tcrf,,,
+33,789F,78A5,6,Leftover_33_789F_LoadRecord,data,not_tcrf,,,
 33,78A5,7A00,347,Leftover_33_78A5_Gfx_01_4001_FNTOOE1_Part4BEF,data,not_tcrf,,,
 33,7A00,7C8B,651,Leftover_33_7A00_Unused_TCRF_FacePhoto9_HOI_L_Gfx_Part616A,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 33,7C8B,7C91,6,Leftover_33_7C8B_LoadRecord,data,not_tcrf,,,
 33,7C91,7FFF,878,Leftover_33_7C91_Unused_TCRF_FacePhoto9_HOI_L_Gfx_Part63F5,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 34,4001,4101,256,Leftover_34_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part6F11,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-34,4101,4104,3,Leftover_34_4101,data,not_tcrf,,,
+34,4101,4104,3,Leftover_34_4101_PcRam,data,not_tcrf,,,
 34,4104,4201,253,Leftover_34_4104_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part7014,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 34,4201,4E01,3072,Leftover_34_4201_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part4201,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 34,4E01,5C01,3584,Leftover_34_4E01_Unused_TCRF_FaceDrawing2_FACE6_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 34,5C01,6A01,3584,Leftover_34_5C01_Unused_TCRF_FaceDrawing3_FACE7_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 34,6A01,7A01,4096,Leftover_34_6A01_Unused_TCRF_FaceDrawing4_FACE8_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-34,7A01,7B11,272,Leftover_34_7A01,data,not_tcrf,,,
+34,7A01,7B11,272,Leftover_34_7A01_Unused_TCRF_FaceDrawing3_FACE7_Gfx_Part68F1,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 34,7B11,7B17,6,Leftover_34_7B11_LoadRecord,data,not_tcrf,,,
 34,7B17,7F11,1018,Leftover_34_7B17_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part6A01,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 34,7F11,7F17,6,Leftover_34_7F11_LoadRecord,data,not_tcrf,,,
@@ -1532,7 +1519,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 37,7AD6,7AE4,14,Leftover_37_7AD6_PREPAREPACKET6,data,not_tcrf,,,
 37,7AE4,7FFF,1307,Leftover_37_7AE4_STARTSTRINGTRANS,data,not_tcrf,,,
 38,4001,4101,256,Leftover_38_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part6F11,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-38,4101,4104,3,Leftover_38_4101,data,not_tcrf,,,
+38,4101,4104,3,Leftover_38_4101_PcRam,data,not_tcrf,,,
 38,4104,4231,301,Leftover_38_4104_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part7014,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 38,4231,5001,3536,Leftover_38_4231_Gfx_01_4001_FNTOOE1_Part4231,data,not_tcrf,,,
 38,5001,5601,1536,Unused_TCRF_TitleLogoNEO_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,the 'Debagame Tester NEO' title logo
@@ -1541,9 +1528,9 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 38,5A41,5C26,485,Leftover_38_5A41_Map_01_5A41_MENU1_Part5A41,data,not_tcrf,,,
 38,5C26,5C2F,9,Leftover_38_5C26_Map_01_5A41_MENU1_VariantPart5C26,data,not_tcrf,,,
 38,5C2F,5C62,51,Leftover_38_5C2F_Map_01_5A41_MENU1_Part5AEF,data,not_tcrf,,,
-38,5C62,5C81,31,Leftover_38_5C62,data,not_tcrf,,,
+38,5C62,5C81,31,Leftover_38_5C62_Map_01_5A41_MENU1_Part5C62,data,not_tcrf,,,
 38,5C81,7FFF,9086,Leftover_38_5C81_Unused_TCRF_FacePhoto5_SIMO_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
-39,407A,417D,259,Leftover_39_407A,data,not_tcrf,,,
+39,407A,417D,259,Leftover_39_407A_StreamA0,data,not_tcrf,,,
 39,417D,42E1,356,Leftover_39_417D_Gfx_02_4001_FNTOOE2_Part417D,data,not_tcrf,,,
 39,42E1,4301,32,Leftover_39_42E1_Unused_TCRF_ArrowCursor_TopRow_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,an arrow hanging from a string (an earlier menu cursor)
 39,4301,43E1,224,Leftover_39_4301_Gfx_02_4301_FNTOOE2_Tiles30to3D,data,not_tcrf,,,

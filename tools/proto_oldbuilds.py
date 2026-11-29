@@ -69,7 +69,11 @@ def overwritten(o):
 CODE0 = set()
 for r in csv.DictReader(open(os.path.join(PD, 'trace', 'rom_map_proto.csv'))):
     if r['class'] == 'C': o_ = int(r['bank'], 16) * 0x4000 + int(r['start'], 16) - (0x4000 if r['bank'] != '00' else 0); CODE0.update(range(o_, o_ + int(r['length'])))
-PKIND = {n: ('code' if o in CODE0 else 'data') for o, n in NM if o < 0x4000}
+# this build's own routines that nothing calls (disasm/layers/sym_names_proto_leftovers.csv, tag C, 2026-11-29: BGP_CHG, LINE_CHECK) are code
+# though the trace never reaches them: they keep the old builds' copies as code
+_LO = os.path.join(PD, 'disasm', 'layers', 'sym_names_proto_leftovers.csv')
+UNCALLED = {r['name'] for r in csv.DictReader(open(_LO)) if r['conf'] == 'C' and 'nothing in this build calls it' in r['note']} if os.path.exists(_LO) else set()
+PKIND = {n: ('code' if o in CODE0 or n in UNCALLED else 'data') for o, n in NM if o < 0x4000}
 DATARE = re.compile(r'(TBL|TABLE|_PAT|PAT_|PAT$|DATA$|_DATA|_OBJ$|SURU|NANBANNI|SIMASITA|^DITH_P|^EDGE\d|^VREF\d|^ZERO\d|^REV\d|^BAYER|^HALF|^SCREW|^DEFAULT_|^CHG_TIME)')
 rows = []
 for t, bank in (('2A', 0x2C), ('35', 0x37)):

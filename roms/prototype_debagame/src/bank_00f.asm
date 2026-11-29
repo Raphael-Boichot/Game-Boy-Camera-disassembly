@@ -8,10 +8,11 @@ SECTION "ROM Bank $00f", ROMX[$4000], BANK[$f]
 BankNumber_0F_4000::
     db $0f
 
-; I: leftover: 511 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_0F_4001::
-    INCBIN "data/bank_0f/Leftover_0F_4001.bin" ; $4001, 511 bytes
+; I: leftover (download stream): 511 bytes; the head of bank $0F (PC memory, written over the 381-column array) holds
+; a piece of an A0 download stream: 491 bytes of the data of a record whose header lay before the bank (an unrolled
+; copy loop, inc c / ld a,[hl+] / ld [bc],a, of an older build), its ...
+Leftover_0F_4001_StreamA0::
+    INCBIN "data/bank_0f/Leftover_0F_4001_StreamA0.bin" ; $4001, 511 bytes
 ; I: 15871 bytes: structured array of unknown kind (owner, 2026-11-23: set aside as typed data of unknown kind): part
 ; of the first of the two arrays of 381 columns laid through the image before the bank heads (banks $08-$10, one value
 ; a byte, mostly $00 / $01 / $03 / $80 / $81; tools/proto_grids.py, ...

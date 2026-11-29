@@ -48,9 +48,10 @@ Leftover_1C_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_VariantPart7001::
     ; padding
     ds $dff, $00
 
-; I: leftover: 5 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1C_5000::
+; I: leftover PC memory: 5 bytes; the 32-bit value $008E6008 and $F0 at 1C:5000; bank $1B holds $008E2008 and bank $1C
+; $008E6008 at the same offset $1000, $4000 apart as the two banks are: probably two addresses of the PC tool's 16 KB
+; bank buffers (the owner's PC-memory principle)
+Leftover_1C_5000_PcRam::
     db $08, $60, $8e, $00, $f0
 
     ; padding

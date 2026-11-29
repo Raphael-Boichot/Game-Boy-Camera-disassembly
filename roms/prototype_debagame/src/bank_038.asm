@@ -12,9 +12,10 @@ BankNumber_38_4000::
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_38_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part6F11::
     INCBIN "data/bank_38/Leftover_38_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part6F11.bin" ; $4001, 256 bytes
-; I: leftover: 3 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_38_4101::
+; I: leftover PC memory: 3 bytes; 3 of the 4 bytes of the 32-bit value $C2608000 at 38:4100; every bank from $07 to
+; $3F holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an
+; address of the PC's system memory, not Game Boy data: the owner's PC-memory ...
+Leftover_38_4101_PcRam::
     db $80, $60, $c2
 
 ; I: leftover: an exact copy of 301 bytes of Unused_TCRF_FacePhoto10_HOI_R_Gfx (from 05:7014, a part of the block)
@@ -55,9 +56,9 @@ Leftover_38_5C2F_Map_01_5A41_MENU1_Part5AEF::
     db $a0, $a0, $a0, $a0, $a6, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $a5, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0
     db $a0, $a0, $a0, $a0, $a6, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa
 
-; I: leftover: 31 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_38_5C62::
+; I: leftover copy: 31 bytes; an exact copy of these bytes of Map_01_5A41_MENU1 (from 01:5C62, the same address in
+; bank $01), below the 32-byte length of the copy step; nothing in this build reads it
+Leftover_38_5C62_Map_01_5A41_MENU1_Part5C62::
     db $a7, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8
     db $a8, $a9, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa
 

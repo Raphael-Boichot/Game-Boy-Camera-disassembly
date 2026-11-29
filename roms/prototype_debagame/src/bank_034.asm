@@ -12,9 +12,10 @@ BankNumber_34_4000::
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_34_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part6F11::
     INCBIN "data/bank_34/Leftover_34_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part6F11.bin" ; $4001, 256 bytes
-; I: leftover: 3 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_34_4101::
+; I: leftover PC memory: 3 bytes; 3 of the 4 bytes of the 32-bit value $C219F000 at 34:4100; every bank from $07 to
+; $3F holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an
+; address of the PC's system memory, not Game Boy data: the owner's PC-memory ...
+Leftover_34_4101_PcRam::
     db $f0, $19, $c2
 
 ; I: leftover: an exact copy of 253 bytes of Unused_TCRF_FacePhoto10_HOI_R_Gfx (from 05:7014, a part of the block)
@@ -280,10 +281,11 @@ Leftover_34_6A01_Unused_TCRF_FaceDrawing4_FACE8_Gfx::
     ; padding
     ds $200, $00
 
-; I: leftover: 272 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_34_7A01::
-    INCBIN "data/bank_34/Leftover_34_7A01.bin" ; $7A01, 272 bytes
+; I: leftover copy: 272 bytes; equal to the end of Unused_TCRF_FaceDrawing3_FACE7_Gfx (06:68F1-6A00, its background FF
+; 00), in front of the type-1 header at 34:7B11 that loads 06:6A01 (face drawing 4): the stream's data before it;
+; nothing in this build reads it
+Leftover_34_7A01_Unused_TCRF_FaceDrawing3_FACE7_Gfx_Part68F1::
+    INCBIN "data/bank_34/Leftover_34_7A01_Unused_TCRF_FaceDrawing3_FACE7_Gfx_Part68F1.bin" ; $7A01, 272 bytes
 ; I: leftover load-record header, 6 bytes: 01 06 01 6A FA 03 = type 1, bank $06, load address $6A01, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
 ; 2 records (owner 2026-11-22: part of the surrounding assets)

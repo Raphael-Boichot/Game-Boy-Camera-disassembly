@@ -8,10 +8,16 @@ SECTION "ROM Bank $019", ROMX[$4000], BANK[$19]
 BankNumber_19_4000::
     db $19
 
-; I: leftover: 259 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_19_4001::
-    INCBIN "data/bank_19/Leftover_19_4001.bin" ; $4001, 259 bytes
+; I: leftover copy: 256 bytes; an exact copy of these bytes of Unused_TCRF_FaceDrawing2_FACE6_Gfx (from 06:5001, its
+; light background: FF 00 repeated), continued by the copy at 19:4104; bytes 19:4101-4103 are the PC value of the bank
+; head (Leftover_19_4101_PcRam); nothing in this build reads it
+Leftover_19_4001_Unused_TCRF_FaceDrawing2_FACE6_Gfx_Part5001::
+    INCBIN "data/bank_19/Leftover_19_4001_Unused_TCRF_FaceDrawing2_FACE6_Gfx_Part5001.bin" ; $4001, 256 bytes
+; I: leftover PC memory: 3 bytes; 3 of the 4 bytes of the 32-bit value $C25EC000 at 19:4100 (see
+; Leftover_07_4101_PcRam: every bank from $07 holds one at offset $100), written over the copy of face drawing 2
+Leftover_19_4101_PcRam::
+    db $c0, $5e, $c2
+
 ; I: leftover: an exact copy of 252 bytes of Unused_TCRF_FaceDrawing2_FACE6_Gfx (from 06:5104, a part of the block)
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_19_4104_Unused_TCRF_FaceDrawing2_FACE6_Gfx_Part5104::

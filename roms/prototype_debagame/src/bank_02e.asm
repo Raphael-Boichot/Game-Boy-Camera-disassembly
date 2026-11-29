@@ -33,9 +33,10 @@ Leftover_2E_405D_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part705D::
     db $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00
     db $ff, $00, $ff, $00
 
-; I: leftover: 3 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_2E_4101::
+; I: leftover PC memory: 3 bytes; 3 of the 4 bytes of the 32-bit value $C2611000 at 2E:4100; every bank from $07 to
+; $3F holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an
+; address of the PC's system memory, not Game Boy data: the owner's PC-memory ...
+Leftover_2E_4101_PcRam::
     db $10, $61, $c2
 
 ; I: leftover: an exact copy of 253 bytes of Unused_TCRF_FaceDrawing4_FACE8_Gfx (from 06:7104, a part of the block)

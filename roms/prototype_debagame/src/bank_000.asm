@@ -83,9 +83,8 @@ Vec_VBlank::
     jp Jump_000_01e3                              ; $0040
 
 
-; I: leftover: 5 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_0043::
+; C: 5 bytes $FF after the jump of the VBlank vector (00:0040), to the next vector at $0048: the vector slot's fill
+VecFill_00_0043::
     db $ff, $ff, $ff, $ff, $ff
 
 ; C: interrupt vector $48: jp HBLK 00:1250
@@ -93,9 +92,9 @@ Vec_LcdStat::
     jp HBLK                                       ; $0048
 
 
-; I: leftover: 5 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_004B::
+; C: reti and 4 bytes $FF after the jump of the vector at $0048: the reti is never reached (the jump goes first), the
+; $FF fill the slot
+VecFill_00_004B::
     db $d9, $ff, $ff, $ff, $ff
 
 ; C: interrupt vector $50: jp TIMER_INT 00:1266 (never enabled by a constant write to IE: observed_proto.md)
@@ -103,9 +102,9 @@ Vec_Timer::
     jp TIMER_INT                                  ; $0050
 
 
-; I: leftover: 5 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_0053::
+; C: reti and 4 bytes $FF after the jump of the vector at $0050: the reti is never reached (the jump goes first), the
+; $FF fill the slot
+VecFill_00_0053::
     db $d9, $ff, $ff, $ff, $ff
 
 ; C: interrupt vector $58: jp SIO_INT 00:034B
@@ -113,12 +112,13 @@ Vec_Serial::
     jp SIO_INT                                    ; $0058
 
 
-; I: leftover: 6 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_005B::
+; C: reti and 4 bytes $FF after the jump of the vector at $0058: the reti is never reached (the jump goes first), the
+; $FF fill the slot
+VecFill_00_005B::
     db $d9, $ff, $ff, $ff, $ff
 
-JoypadTransitionInterrupt::
+; C: interrupt vector $60 (joypad): reti
+Vec_Joypad::
     reti                                          ; $0060
 
 
@@ -873,7 +873,7 @@ jr_000_0398:
     call TITL_GAMEN                               ; $03F5
     call SCYX_SET0                                ; $03F8
     call OBJP_DEF_SET                             ; $03FB
-    call Bgp_SetDefault                           ; $03FE
+    call BGP_DEF_SET                              ; $03FE
     ld a, $04                                     ; $0401
     ldh [rWX], a                                  ; $0403
     ld a, $60                                     ; $0405
@@ -898,8 +898,10 @@ OBJP_DEF_SET::
     ret                                           ; $041F
 
 
-; C: ld a,$E4; ldh [rBGP],a; ldh [BGPW $FFAE],a: the default palette and its shadow
-Bgp_SetDefault::
+; C: developers' name: in table $2A BGP_DEF_SET stands at old $0426, 2 bytes before BGP_SET (old $0428), as here
+; (00:0420 / 00:0422); ld a,$E4; then BGP_SET writes it to BGP and to its shadow (the hand name was Bgp_SetDefault
+; until 2026-11-29)
+BGP_DEF_SET::
     ld a, $e4                                     ; $0420
 
 ; C: developers' name: same code as BGP_SET in the old build of table 2A at old 0428 and 35 at old 0722 (5 bytes,
@@ -910,9 +912,9 @@ BGP_SET::
     ret                                           ; $0426
 
 
-; I: leftover: 7 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_0427::
+; C: developers' name: BGP_CHG of table $2A (old $042D, 5 bytes after BGP_SET at old $0428, as here); ldh a,[$FFAE]
+; (BGPW); rrca; call BGP_SET; ret: the same 7 bytes, the call to this build's BGP_SET; nothing in this build calls it
+BGP_CHG::
     db $f0, $ae, $0f, $cd, $22, $04, $c9
 
 ; C: developers' name: same code as SCYX_SET0 in the old build of table 2A at old 0434 and 35 at old 072E (15 bytes,
@@ -1169,7 +1171,7 @@ jr_000_0583:
     ld [hl+], a                                   ; $059B
     call SCYX_SET0                                ; $059C
     call OBJP_DEF_SET                             ; $059F
-    call Bgp_SetDefault                           ; $05A2
+    call BGP_DEF_SET                              ; $05A2
     ld a, $c7                                     ; $05A5
     ldh [rLCDC], a                                ; $05A7
 
@@ -1357,9 +1359,9 @@ jr_000_0696:
     ret                                           ; $06A0
 
 
-; I: leftover: 3 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_06A1::
+; C: three ret after the ret of DOG_ANIME: an instruction no path reaches (the trace and the L2 runs never reach it);
+; the bank-$20 stream of the older build carries the same three ret (20:461A, old $06A7-$06A9)
+Unreached_00_06A1::
     db $c9, $c9, $c9
 
 ; C: code read (roadmap step 12, 2026-11-15): calls LCDCOFF, VRAM_CLR and DMACLR, then goes on into the BANK screen
@@ -1563,7 +1565,7 @@ jr_000_07ba:
     ld [wOK_FLAG], a                              ; $07D3
     call SCYX_SET0                                ; $07D6
     call OBJP_DEF_SET                             ; $07D9
-    call Bgp_SetDefault                           ; $07DC
+    call BGP_DEF_SET                              ; $07DC
     ld a, $c7                                     ; $07DF
     ldh [rLCDC], a                                ; $07E1
     ld a, SEQ_SRAM_MENU                           ; $07E3
@@ -1871,7 +1873,7 @@ MK_SRAM_DATA::
     ldh [hOBJ_CT2], a                             ; $0974
     call SCYX_SET0                                ; $0976
     call OBJP_DEF_SET                             ; $0979
-    call Bgp_SetDefault                           ; $097C
+    call BGP_DEF_SET                              ; $097C
     ld a, $c7                                     ; $097F
     ldh [rLCDC], a                                ; $0981
     ld a, SEQ_SRAM_DATA_SEL                       ; $0983
@@ -2132,7 +2134,7 @@ jr_000_0aca:
 PAT_END::
     call SCYX_SET0                                ; $0AD2
     call OBJP_DEF_SET                             ; $0AD5
-    call Bgp_SetDefault                           ; $0AD8
+    call BGP_DEF_SET                              ; $0AD8
     ld c, $00                                     ; $0ADB
     ld b, $aa                                     ; $0ADD
     ld hl, $9c00                                  ; $0ADF
@@ -2518,9 +2520,8 @@ jr_000_0cb0:
     jp AGING_ERROR                                ; $0CBD
 
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_0CC0::
+; C: a ret after jp $0CC1 (Aging_FillSram): an instruction no path reaches (the trace and the L2 runs never reach it)
+Unreached_00_0CC0::
     db $c9
 
 ; C: developers' name: same code as AGING_ERROR in the old build of table 2A at old 0CC7 and 35 at old 0FC1 (55 bytes,
@@ -2621,7 +2622,7 @@ MK_SRAM_DUMP::
     call DATA_MOV                                 ; $0D63
     call SCYX_SET0                                ; $0D66
     call OBJP_DEF_SET                             ; $0D69
-    call Bgp_SetDefault                           ; $0D6C
+    call BGP_DEF_SET                              ; $0D6C
     ld a, $c7                                     ; $0D6F
     ldh [rLCDC], a                                ; $0D71
     ld a, SEQ_SRAM_DUMP                           ; $0D73
@@ -2888,7 +2889,7 @@ MAKE_MOVIE::
     ld [$2100], a                                 ; $0EE9
     call SCYX_SET0                                ; $0EEC
     call OBJP_DEF_SET                             ; $0EEF
-    call Bgp_SetDefault                           ; $0EF2
+    call BGP_DEF_SET                              ; $0EF2
     ld hl, wVRAM_ADD_L                            ; $0EF5
     xor a                                         ; $0EF8
     ld [hl+], a                                   ; $0EF9
@@ -3424,9 +3425,9 @@ Obj_PutHexDigits::
     ret                                           ; $1206
 
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_1207::
+; C: a second ret after the ret of Obj_PutHexDigits: an instruction no path reaches (the trace and the L2 runs never
+; reach it)
+Unreached_00_1207::
     db $c9
 
 ; C: developers' name: same code as H_BLANK_TX in the old build of table 2A at old 120E and 35 at old 1857 (72 bytes,
@@ -3581,7 +3582,7 @@ MAKE_CONFIG::
     ld [$2100], a                                 ; $12DC
     call SCYX_SET0                                ; $12DF
     call OBJP_DEF_SET                             ; $12E2
-    call Bgp_SetDefault                           ; $12E5
+    call BGP_DEF_SET                              ; $12E5
     ld a, $01                                     ; $12E8
     ldh [rIE], a                                  ; $12EA
     ld a, SEQ_CONFIG                              ; $12EC
@@ -4019,9 +4020,8 @@ Config_PutItem::
     call PUT_DITH_PAT                             ; $152E
     jr jr_000_1589                                ; $1531
 
-; I: leftover: 2 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_1533::
+; C: jr +$54 after jr +$56 (Config_PutItem): an instruction no path reaches (the trace and the L2 runs never reach it)
+Unreached_00_1533::
     db $18, $54
 
 ; C: continuation of Config_PutItem after a data label or a never-traced byte
@@ -4534,7 +4534,7 @@ MK_PROTECT::
     ld [wOK_FLAG], a                              ; $19F1
     call SCYX_SET0                                ; $19F4
     call OBJP_DEF_SET                             ; $19F7
-    call Bgp_SetDefault                           ; $19FA
+    call BGP_DEF_SET                              ; $19FA
     ld a, $c7                                     ; $19FD
     ldh [rLCDC], a                                ; $19FF
     ld a, SEQ_PROTECT_TEST                        ; $1A01
@@ -5185,7 +5185,7 @@ jr_000_1da2:
     ld [$2100], a                                 ; $1DB6
     call SCYX_SET0                                ; $1DB9
     call OBJP_DEF_SET                             ; $1DBC
-    call Bgp_SetDefault                           ; $1DBF
+    call BGP_DEF_SET                              ; $1DBF
     ld a, $01                                     ; $1DC2
     ld [wDRAWING_F], a                            ; $1DC4
     ld a, $01                                     ; $1DC7
@@ -5870,9 +5870,9 @@ jr_000_21b0:
     jp Jump_000_20ea                              ; $21BC
 
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_21BF::
+; C: a ret after jp $20EA (ImageCopy_Mode02): an instruction no path reaches (the trace and the L2 runs never reach
+; it)
+Unreached_00_21BF::
     db $c9
 
 ; C: entry 3 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
@@ -8045,9 +8045,9 @@ jr_000_2c39:
     jp Jump_000_2ac9                              ; $2C47
 
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_2C4A::
+; C: a ret after jp $2AC9 (ImageCopy_Common2AC0): an instruction no path reaches (the trace and the L2 runs never
+; reach it)
+Unreached_00_2C4A::
     db $c9
 
 ; C: shared tail of the image-copy modes 17 and 18 (each sets DE and jumps here: jp $2C4B)
@@ -8884,9 +8884,10 @@ jr_000_3394:
     ret                                           ; $33A5
 
 
-; I: leftover: 52 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_33A6::
+; C: developers' name: LINE_CHECK of table $2A (old $3117), 52 bytes before SCREEN_CHECK (old $314B -> 00:33DA) as
+; here, and its eight calls go to BIT_COUNT (00:342E), 84 bytes after SCREEN_CHECK as old $319F is after old $314B;
+; nothing in this build calls it
+LINE_CHECK::
     db $3e, $04, $e0, $88, $cd, $2e, $34, $13, $13, $cd, $2e, $34, $13, $13, $cd, $2e
     db $34, $13, $13, $cd, $2e, $34, $13, $13, $13, $13, $cd, $2e, $34, $13, $13, $cd
     db $2e, $34, $13, $13, $cd, $2e, $34, $13, $13, $cd, $2e, $34, $f0, $88, $3d, $c8
@@ -9237,9 +9238,8 @@ ParaSet_ByMode::
     jp Jump_000_370c                              ; $35DB
 
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_35DE::
+; C: a ret after jp $370C (ParaSet_ByMode): an instruction no path reaches (the trace and the L2 runs never reach it)
+Unreached_00_35DE::
     db $c9
 
 ; C: continuation of ParaSet_ByMode after a data label or a never-traced byte
@@ -9721,7 +9721,7 @@ CHG_TIME_TBL_U::
 ; bytes, data match)
 CHG_TIME_TBL_D::
     INCBIN "data/bank_00/CHG_TIME_TBL_D.bin" ; $3E03, 508 bytes
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_00_3FFF::
+; C: the bank number of bank 0 ($00) in its last byte, as every bank holds its own at $7FFF (BankNumber_BB_7FFF); no
+; code reads it
+BankNumber_00_3FFF::
     db $00

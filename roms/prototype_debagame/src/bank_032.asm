@@ -28,9 +28,10 @@ Leftover_32_4001_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part6F12::
     db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
     db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00
 
-; I: leftover: 4 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_32_4100::
+; I: leftover PC memory: 4 bytes; all 4 bytes of the 32-bit value $C1DC1000 at 32:4100; every bank from $07 to $3F
+; holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an address of
+; the PC's system memory, not Game Boy data: the owner's PC-memory ...
+Leftover_32_4100_PcRam::
     db $00, $10, $dc, $c1
 
 ; I: leftover: an exact copy of 72 bytes of Unused_TCRF_FaceDrawing1_FACE5_Gfx (from 06:44EF, a part of the block)
@@ -94,18 +95,20 @@ Leftover_32_7801_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part7102::
     db $00, $00, $00, $00, $00, $00, $00, $80, $00, $10, $00, $a0, $00, $00, $00, $00
     db $00, $00, $00
 
-; I: leftover: 6 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_32_78F4::
+; I: leftover (download stream): 6 bytes; 01 05 F5 71 FA 03: load 05:71F5, 1018 data bytes; the block after it is
+; Unused_TCRF_FacePhoto10_HOI_R_Gfx from 05:71F5 (the header names exactly the copy that follows it; its successor is
+; not kept, so tools/proto_names.py step 5c does not take it); a record of a ...
+Leftover_32_78F4_LoadRecord::
     db $01, $05, $f5, $71, $fa, $03
 
 ; I: leftover: an exact copy of 262 bytes of Unused_TCRF_FacePhoto10_HOI_R_Gfx (from 05:71F5, a part of the block)
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_78FA_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part71F5::
     INCBIN "data/bank_32/Leftover_32_78FA_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part71F5.bin" ; $78FA, 262 bytes
-; I: leftover: 11 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_32_7A00::
+; I: leftover (download stream): 11 bytes; before the header that no record covers; type-1 header (load 04:59EF, 530
+; data bytes) 6): records 01 BB LL LH NL NH + data, each loading the next address of the same bank; nothing in this
+; build reads it (tools/proto_leftover_streams.py, ...
+Leftover_32_7A00_Stream1::
     db $a0, $34, $c0, $98, $e0, $01, $04, $ef, $59, $12, $02
 
 ; I: leftover: an exact copy of 530 bytes of Unused_TCRF_FacePhoto1_KAO_1_Gfx (from 30:59EF, a part of the block) that

@@ -23,6 +23,7 @@ Layers, lowest first (a later layer replaces the name at the same address; a nam
             longest pattern, and is tagged ? when two names tie. Tag C at --min-port bytes or more, I below. The note gives the table,
             the old address, the length and the match kind.
   4. hand   disasm/layers/sym_names_proto_hand.csv (every row with its reason)
+  5d. leftovers  disasm/layers/sym_names_proto_leftovers.csv: the plain leftover runs read one by one (2026-11-29), applied where a gap label stands
   4b. copies  an exact copy (in bytes nothing identifies) of an identified block of 32+ bytes: Leftover_BB_AAAA_<block name>, tag I,
             with the block's type row (a copy of a routine is typed data). Padding-like runs inside a copy do not stop it.
   4c. text   every text type row: Leftover_BB_AAAA_AsmSource (assembler source in clear) or _SrcListing (file.dmg(line) : text lines), tag I.
@@ -678,6 +679,16 @@ for (b, ad) in sorted(names):
     names[(b, ad)] = ['Leftover_%02X_%04X_LoadRecord' % (b, ad), 'I', 'leftover load-record header, 6 bytes: 01 %02X %02X %02X %02X %02X = type 1, bank $%02X, load address $%04X, $%04X (%d) data bytes after it (%s); a record of an older build\'s image as a download stream in the PC\'s memory, that nothing in this build reads' % (
         h[1], h[2], h[3], h[4], h[5], h[1], h[2] | h[3] << 8, ln, ln, 'the next header follows them' if nx < _flat(b, 0x8000) else 'they run past the end of the bank'), 'record']
     nrec += 1
+# 5d. the plain leftover runs read one by one (2026-11-29, owner: "go for the 76 leftovers runs"): disasm/layers/sym_names_proto_leftovers.csv
+#     names a leftover gap label at its own address (each row with its evidence: the two download streams of tools/proto_leftover_streams.py,
+#     the PC values at the bank heads, the 381-column array, short copies and variants, and bank 0's own unreached bytes); a row applies only
+#     where a plain gap label still stands, so it never claims bytes another step has identified.
+nlo = 0
+for r in csv.DictReader(open(D + 'disasm/layers/sym_names_proto_leftovers.csv')):
+    k = (0 if int(r['addr'], 16) < 0x4000 else int(r['bank'], 16), int(r['addr'], 16))
+    if k in names and names[k][3] == 'gap': names[k] = [r['name'], r['conf'], r['note'], r['source']]; nlo += 1
+    elif k not in names: put(k[0], k[1], r['name'], r['conf'], r['note'], r['source']); nlo += 1
+print('proto_names: step 5d: %d plain leftover runs named from disasm/layers/sym_names_proto_leftovers.csv' % nlo)
 # 6. code after a data label: a <routine>_Part<AAAA> label (the Japanese convention for a piece of a parent block) at the first traced
 #    instruction that a non-code label would own, so that the code keeps the name and the colour of its routine
 codeat = set()
@@ -718,11 +729,11 @@ with open(os.path.join(os.path.dirname(a.doubts), 'sym_settled_unused_proto.csv'
     w = csv.writer(f, lineterminator='\n'); w.writerow(['bank', 'addr', 'name', 'conf', 'group', 'size', 'evidence', 'proof'])
     for (b, ad), (nm, c, note, src) in settled:
         grp = {'gap': 'leftover', 'copy': 'leftover copy', 'variant': 'leftover variant', 'oldlib': 'leftover older build', 'text': 'leftover text', 'ram': 'leftover PC memory', 'tiles': 'leftover tiles', 'record': 'leftover load record', 'array': 'leftover array (kind unknown)'}[src]
-        w.writerow(['%02X' % b, '%04X' % ad, nm, c, grp, int(re.search(r'(\d+) bytes', note).group(1)), note,
+        w.writerow(['%02X' % b, '%04X' % ad, nm, c, grp, int(re.search(r'(\d+) bytes?', note).group(1)), note,
                     'tools/proto_names.py: %s, and trace/cov_proto_runs.npz neither reads nor runs them' % {'gap': 'no type row, traced instruction or reader', 'copy': 'an exact copy of the named block (or of a part of it), in bytes no type row, traced instruction or reader covers', 'variant': 'equal to the named block at one shift for most of its bytes, in bytes no type row, traced instruction or reader covers', 'oldlib': 'a routine or block of an older build\'s bank 0 (disasm/printer_lib_proto.csv, disasm/oldbuilds_proto.csv), in bytes no type row, traced instruction or reader covers',
-                     'text': 'a text type row (printable ASCII / Shift-JIS) that no traced instruction reads', 'ram': 'strings of the PC memory in bytes no type row, traced instruction or reader covers',
+                     'text': 'a text type row (printable ASCII / Shift-JIS) that no traced instruction reads', 'ram': 'strings or a 32-bit address of the PC memory, in bytes no type row, traced instruction or reader covers',
                      'tiles': 'a hand type row (2bpp tiles, disasm/layers/sym_types_proto_hand.csv) that no traced instruction or copy site reads',
-                     'record': 'a 6-byte header 01 bank address length whose length leads to the next header (or past the bank end), in bytes no type row, traced instruction or reader covers',
+                     'record': 'a download-stream record (type 1: 01 bank address length, whose length leads to the next header; type A0: A0 length D0 bank address ... checksum, the sum of the record $00; tools/proto_leftover_streams.py), in bytes no type row, traced instruction or reader covers',
                      'array': 'a run of one of the two 381-column arrays (assets/grids_proto.csv, tools/proto_grids.py: its rows run through the bank boundaries) typed as data by a hand type row; what the array holds is not known (owner 2026-11-23: set aside as typed data of unknown kind)'}[src]])
 with open(a.texts, 'w', newline='') as f:   # every text in clear of the image
     w = csv.writer(f, lineterminator='\n'); w.writerow(['bank', 'start', 'end', 'bytes', 'kind', 'label', 'lines', 'sample'])

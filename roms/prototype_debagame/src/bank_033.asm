@@ -8,10 +8,11 @@ SECTION "ROM Bank $033", ROMX[$4000], BANK[$33]
 BankNumber_33_4000::
     db $33
 
-; I: leftover: 511 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_33_4001::
-    INCBIN "data/bank_33/Leftover_33_4001.bin" ; $4001, 511 bytes
+; I: leftover copy: 511 bytes; the head of bank $33 before the copy of face drawing 1 at 33:4200: 511 bytes of 00 FF
+; stripes (the drawing's background one byte out of step), with the PC value $C21D2000 at 33:4100 (see
+; Leftover_07_4101_PcRam) and 28 bytes of a type-1 record's data (old 04:5FDF-5FFA, ...
+Leftover_33_4001_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Head::
+    INCBIN "data/bank_33/Leftover_33_4001_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Head.bin" ; $4001, 511 bytes
 ; I: leftover: an exact copy of 3073 bytes of Unused_TCRF_FaceDrawing1_FACE5_Gfx (from 06:4200, a part of the block)
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_33_4200_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part4200::
@@ -255,9 +256,10 @@ Leftover_33_6A01_Unused_TCRF_FaceDrawing4_FACE8_Gfx::
     ; padding
     ds $9e, $00
 
-; I: leftover: 6 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_33_789F::
+; I: leftover (download stream): 6 bytes; 01 01 EF 4B FA 03: load 01:4BEF, 1018 data bytes; the block after it is
+; Gfx_01_4001_FNTOOE1 from 01:4BEF (the header names exactly the copy that follows it; its successor is not kept, so
+; tools/proto_names.py step 5c does not take it); a record of a download ...
+Leftover_33_789F_LoadRecord::
     db $01, $01, $ef, $4b, $fa, $03
 
 ; I: leftover: an exact copy of 347 bytes of Gfx_01_4001_FNTOOE1 (from 01:4BEF, a part of the block) that nothing in

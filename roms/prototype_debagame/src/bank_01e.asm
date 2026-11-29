@@ -12,9 +12,10 @@ BankNumber_1E_4000::
 ; nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_1E_4001_Unused_TCRF_FacePhoto3_KAO_3_Gfx_Part7001::
     INCBIN "data/bank_1e/Leftover_1E_4001_Unused_TCRF_FacePhoto3_KAO_3_Gfx_Part7001.bin" ; $4001, 256 bytes
-; I: leftover: 3 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1E_4101::
+; I: leftover PC memory: 3 bytes; 3 of the 4 bytes of the 32-bit value $C264C000 at 1E:4100; every bank from $07 to
+; $3F holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an
+; address of the PC's system memory, not Game Boy data: the owner's PC-memory ...
+Leftover_1E_4101_PcRam::
     db $c0, $64, $c2
 
 ; I: leftover: an exact copy of 252 bytes of Unused_TCRF_FacePhoto3_KAO_3_Gfx (from 30:7104, a part of the block) that
@@ -41,9 +42,10 @@ Leftover_1E_4104_Unused_TCRF_FacePhoto3_KAO_3_Gfx_Part7104::
 ; this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_1E_4200_Map_01_5A41_MENU1_Part5A50::
     INCBIN "data/bank_1e/Leftover_1E_4200_Map_01_5A41_MENU1_Part5A50.bin" ; $4200, 561 bytes
-; I: leftover: 8 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1E_4431::
+; I: leftover (download stream): 8 bytes; 1 byte before the first header (the checksum of a record whose header was
+; not kept); A0 header (checksum verified: load 06:5C81, 1018 data bytes) 7): records A0 NL NH D0 BB LL LH + data +
+; checksum (the sum of the record is $00), loading an older build's bank 0 ...
+Leftover_1E_4431_StreamA0::
     db $28, $a0, $ff, $03, $d0, $06, $81, $5c
 
 ; I: leftover: an exact copy of 1018 bytes of Unused_TCRF_FacePhoto5_SIMO_Gfx (from 01:5C81, a part of the block) that

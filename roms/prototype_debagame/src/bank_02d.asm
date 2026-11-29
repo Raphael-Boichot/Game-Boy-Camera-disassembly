@@ -29,9 +29,10 @@ Leftover_2D_5801_Unused_TCRF_TitleLogoNEO_Map_Part5801::
     db $a0, $a0, $a0, $a0, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $5a, $5b, $5c, $5d, $5e, $5f, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0
     db $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $a0, $90, $91
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_2D_58F0::
+; I: leftover variant: 1 byte; inside the copy of Unused_TCRF_TitleLogoNEO_Map (38:5801): tile $82 where the map has
+; $81 (38:58F0); the same byte in the other copy, 21:5532 (loaded at 01:58F0 by its type-1 record): a version of the
+; map one tile apart; nothing in this build reads it
+Leftover_2D_58F0_Unused_TCRF_TitleLogoNEO_Map_Variant::
     db $82
 
 ; I: leftover: an exact copy of 336 bytes of Unused_TCRF_TitleLogoNEO_Map (from 38:58F1, a part of the block) that

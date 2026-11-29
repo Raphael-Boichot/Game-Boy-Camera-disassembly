@@ -142,10 +142,11 @@ Leftover_11_4001_PcRam::
 ; $30-$3F a byte, the value 0-15; tools/proto_grids.py, README, the two ...
 Leftover_11_493D_Grid381Digits::
     INCBIN "data/bank_11/Leftover_11_493D_Grid381Digits.bin" ; $493D, 7620 bytes
-; I: leftover: 6398 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs), after a run of the second 381-column array
-Leftover_11_6701::
-    INCBIN "data/bank_11/Leftover_11_6701.bin" ; $6701, 6398 bytes
+; I: leftover array: 6398 bytes; structured array of unknown kind (owner, 2026-11-23): the second 381-column array
+; (banks $11-$19, tools/proto_grids.py) runs on here, mostly the digit $30, single bytes $00 / $10 / $40 380-381 bytes
+; apart (one a row), and two runs of $20 and of $50 of nearly the same ...
+Leftover_11_6701_Grid381Digits::
+    INCBIN "data/bank_11/Leftover_11_6701_Grid381Digits.bin" ; $6701, 6398 bytes
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_11_7FFF::
     db $11

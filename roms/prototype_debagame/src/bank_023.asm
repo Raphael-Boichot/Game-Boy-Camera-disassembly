@@ -42,9 +42,10 @@ Leftover_23_4315_Unused_TCRF_FacePhoto9_HOI_L_Gfx_Part60E1::
 Leftover_23_4365_LoadRecord::
     db $01, $03
 
-; I: leftover: 4 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_23_4367::
+; I: leftover (download stream): 4 bytes; the last 4 bytes of a type-1 header (01 03 3B 5E FA 03: load 03:5E3B, 1018
+; data bytes)): records 01 BB LL LH NL NH + data, each loading the next address of the same bank; nothing in this
+; build reads it (tools/proto_leftover_streams.py, ...
+Leftover_23_4367_Stream1::
     db $3b, $5e, $fa, $03
 
 ; I: leftover: an exact copy of 1018 bytes of Gfx_03_5A41_CONF2 (from 03:5E3B, a part of the block), placed by the

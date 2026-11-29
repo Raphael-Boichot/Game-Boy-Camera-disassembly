@@ -89,9 +89,10 @@ Leftover_1D_43F2_CONF_OBJ_PAT::
     db $80, $80, $80, $00, $80, $88, $80, $00, $88, $80, $80, $00, $88, $88, $80, $00
     db $90, $80, $80, $00, $90, $88, $80, $00, $98, $80, $80, $00, $98, $88, $80, $00
 
-; I: leftover: 8 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_4422::
+; I: leftover (download stream): 8 bytes; 1 byte before the first header (the checksum of a record whose header was
+; not kept); A0 header (checksum verified: load 05:197F, 517 data bytes) 7): records A0 NL NH D0 BB LL LH + data +
+; checksum (the sum of the record is $00), loading an older build's bank 0 ...
+Leftover_1D_4422_StreamA0::
     db $ce, $a0, $0a, $02, $d0, $05, $7f, $19
 
 ; I: leftover: 96 bytes of code MK_PROTECT of the bank 0 of an older build (bank $1D); found by its bytes (16-bit
@@ -151,9 +152,10 @@ Leftover_1D_45B2_VB_PROTECT::
     db $3e, $cf, $ea, $4e, $99, $3e, $cb, $ea, $4f, $99, $18, $10, $fe, $06, $20, $0c
     db $3e, $ce, $ea, $4e, $99, $3e, $c7, $ea, $4f, $99, $18, $00, $c9
 
-; I: leftover: 20 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_462F::
+; I: leftover (download stream): 20 bytes; A0 checksum 1; 9C command record 12; A0 header (checksum verified: load
+; 05:1B84, 431 data bytes) 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00), loading
+; an older build's bank 0 ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); ...
+Leftover_1D_462F_StreamA0::
     db $fd, $9c, $09, $00, $88, $14, $05, $00, $88, $20, $05, $06, $07, $a0, $b4, $01
     db $d0, $05, $84, $1b
 
@@ -234,9 +236,10 @@ Leftover_1D_47DA_SAVESIMASITA::
     db $96, $40, $45, $00, $96, $48, $46, $00, $96, $50, $47, $00, $96, $58, $48, $00
     db $96, $60, $49, $00, $96, $68, $4a, $00
 
-; I: leftover: 8 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_47F2::
+; I: leftover (download stream): 8 bytes; A0 checksum 1; A0 header (checksum verified: load 05:1D33, 660 data bytes)
+; 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00), loading an older build's bank 0
+; ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); the same image as the ...
+Leftover_1D_47F2_StreamA0::
     db $17, $a0, $99, $02, $d0, $05, $33, $1d
 
 ; I: leftover: 88 bytes of code MAKE_GALLERY of the bank 0 of an older build (bank $1D); found by its bytes (16-bit
@@ -279,9 +282,10 @@ Leftover_1D_4876_GALLERY_MODE::
 Leftover_1D_48F9_PUT_PICTURE::
     db $fa, $c5, $c0, $d6, $96, $30, $04, $cd, $42, $1e, $c9, $af, $ea, $cd, $c0
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_4908::
+; I: leftover (download stream): 1 byte; A0 data 1 (05:1E41-1E41)): records A0 NL NH D0 BB LL LH + data + checksum
+; (the sum of the record is $00), loading an older build's bank 0 ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); the
+; same image as the type-1 stream of bank $20, byte for byte where both ...
+Leftover_1D_4908_StreamA0::
     db $c9
 
 ; I: leftover: 84 bytes of code H_BLANK_TX2 of the bank 0 of an older build (bank $1D); found by its bytes (16-bit
@@ -322,9 +326,10 @@ Leftover_1D_4992_VB_GALLERY::
     db $2a, $02, $0c, $2a, $02, $0c, $79, $82, $20, $01, $04, $78, $ea, $c5, $c0, $79
     db $ea, $c4, $c0, $7c, $ea, $c7, $c0, $7d, $ea, $c6, $c0, $c9
 
-; I: leftover: 20 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_4A8E::
+; I: leftover (download stream): 20 bytes; A0 checksum 1; 9C command record 12; A0 header (checksum verified: load
+; 05:1FC7, 87 data bytes) 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00), loading
+; an older build's bank 0 ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); ...
+Leftover_1D_4A8E_StreamA0::
     db $89, $9c, $09, $00, $88, $14, $05, $08, $88, $20, $05, $09, $fc, $a0, $5c, $00
     db $d0, $05, $c7, $1f
 
@@ -337,9 +342,10 @@ Leftover_1D_4AA2_PRINT_GO_GO::
     db $ea, $3b, $c3, $cd, $85, $2d, $fe, $ff, $28, $09, $fe, $f0, $28, $05, $cd, $64
     db $12, $18, $f0
 
-; I: leftover: 1 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_4AE5::
+; I: leftover (download stream): 1 byte; A0 data 1 (05:200A-200A)): records A0 NL NH D0 BB LL LH + data + checksum
+; (the sum of the record is $00), loading an older build's bank 0 ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); the
+; same image as the type-1 stream of bank $20, byte for byte where both ...
+Leftover_1D_4AE5_StreamA0::
     db $c9
 
 ; I: leftover: 19 bytes of code SIOWATCHDOG2 of the bank 0 of an older build (bank $1D); found by its bytes (16-bit
@@ -348,9 +354,10 @@ Leftover_1D_4AE6_SIOWATCHDOG2::
     db $fa, $6c, $c3, $a7, $c0, $21, $6f, $c3, $34, $7e, $fe, $06, $d8, $af, $77, $cd
     db $e9, $2e, $c9
 
-; I: leftover: 8 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_4AF9::
+; I: leftover (download stream): 8 bytes; A0 checksum 1; A0 header (checksum verified: load 05:201E, 1018 data bytes)
+; 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00), loading an older build's bank 0
+; ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); the same image as the ...
+Leftover_1D_4AF9_StreamA0::
     db $1e, $a0, $ff, $03, $d0, $05, $1e, $20
 
 ; I: leftover: 32 bytes of code TENSOU_YOKO of the bank 0 of an older build (bank $1D); found by its bytes (16-bit
@@ -572,9 +579,10 @@ Leftover_1D_52C2_ImageCopy_Mode13_Part2968::
     db $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12
     db $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c
 
-; I: leftover: 19 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_52F2::
+; I: leftover (download stream): 19 bytes; A0 data 11 (05:2807-2811); A0 checksum 1; A0 header (checksum verified:
+; load 05:2812, 475 data bytes) 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00),
+; loading an older build's bank 0 ($05:$197F-$3FFF) then bank 1 ...
+Leftover_1D_52F2_StreamA0::
     db $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $3f, $a0, $e0, $01, $d0
     db $05, $12, $28
 
@@ -648,9 +656,10 @@ Leftover_1D_54B3_ImageCopy_Mode13_Part2968::
     db $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12, $1c, $2a, $12
     db $1c, $2a, $12, $1c, $2a, $12, $1c
 
-; I: leftover: 14 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_54DA::
+; I: leftover (download stream): 14 bytes; A0 data 6 (05:29E7-29EC); A0 checksum 1; A0 header (checksum verified: load
+; 05:29ED, 232 data bytes) 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00), loading
+; an older build's bank 0 ($05:$197F-$3FFF) then bank 1 ...
+Leftover_1D_54DA_StreamA0::
     db $14, $05, $c2, $e7, $26, $c9, $03, $a0, $ed, $00, $d0, $05, $ed, $29
 
 ; I: leftover: 115 bytes of code MAKE_EMI of the bank 0 of an older build (bank $1D); found by its bytes (16-bit
@@ -694,9 +703,10 @@ Leftover_1D_55B3_N_OBJ_HYOUJI2::
     db $21, $02, $c0, $fa, $dd, $c0, $cb, $3f, $cb, $3f, $cb, $3f, $cb, $3f, $22, $23
     db $3e, $54, $22, $3e, $58, $22, $fa, $dd, $c0, $e6, $0f, $22, $c9
 
-; I: leftover: 20 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_55D0::
+; I: leftover (download stream): 20 bytes; A0 checksum 1; 9C command record 12; A0 header (checksum verified: load
+; 05:2AD5, 54 data bytes) 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00), loading
+; an older build's bank 0 ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); ...
+Leftover_1D_55D0_StreamA0::
     db $8d, $9c, $09, $00, $88, $14, $05, $08, $88, $20, $05, $09, $fc, $a0, $3b, $00
     db $d0, $05, $d5, $2a
 
@@ -1082,9 +1092,10 @@ Leftover_1D_5F40_Sensor_FillDitherFlat_Part3751::
     db $ea, $00, $a0, $fa, $00, $a0, $cb, $47, $20, $f9, $3e, $10, $ea, $00, $40, $fa
     db $f8, $c0, $cb, $c7, $ea, $00, $a0, $fa, $00, $a0
 
-; I: leftover: 8 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_5F8A::
+; I: leftover (download stream): 8 bytes; A0 checksum 1; A0 header (checksum verified: load 05:345B, 1018 data bytes)
+; 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00), loading an older build's bank 0
+; ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); the same image as the ...
+Leftover_1D_5F8A_StreamA0::
     db $1a, $a0, $ff, $03, $d0, $05, $5b, $34
 
 ; I: leftover: an exact copy of 29 bytes of GET_OFFSET (from 2C:745B, under the label Leftover_2C_73F5_GET_OFFSET), a
@@ -1166,9 +1177,10 @@ Leftover_1D_636D_SCREW2_PAT::
 Leftover_1D_637D_TYUUKAN_PAT_Variant::
     db $0c, $04, $08, $0e, $0b, $00, $02, $06, $07, $03, $01, $0a, $0f, $09, $05, $95
 
-; I: leftover: 208 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_638D::
+; I: leftover (download stream): 208 bytes; A0 header (checksum verified: load 05:3855, 435 data bytes) 7; A0 data 201
+; (05:3855-391D)): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00), loading an older
+; build's bank 0 ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); the same ...
+Leftover_1D_638D_StreamA0::
     db $a0, $b8, $01, $d0, $05, $55, $38, $0d, $0d, $04, $08, $0e, $0a, $00, $01, $07
     db $06, $03, $02, $0b, $0f, $09, $05, $0c, $0f, $00, $0f, $00, $0f, $0f, $0f, $00
     db $0f, $00, $0f, $00, $00, $00, $00, $00, $08, $00, $08, $0f, $00, $08, $0f, $08
@@ -1287,9 +1299,10 @@ Leftover_1D_7B73_Gfx_01_4001_FNTOOE1_VariantPart53E3::
 ; this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_1D_7B7B_Gfx_01_4001_FNTOOE1_Part53E3::
     INCBIN "data/bank_1d/Leftover_1D_7B7B_Gfx_01_4001_FNTOOE1_Part53E3.bin" ; $7B7B, 1018 bytes
-; I: leftover: 8 bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no
-; reader; never read nor run in the L2 runs)
-Leftover_1D_7F75::
+; I: leftover (download stream): 8 bytes; A0 checksum 1; A0 header (checksum verified: load 06:57DD, 36 data bytes)
+; 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00), loading an older build's bank 0
+; ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); the same image as the ...
+Leftover_1D_7F75_StreamA0::
     db $3e, $a0, $29, $00, $d0, $06, $dd, $57
 
     ; padding

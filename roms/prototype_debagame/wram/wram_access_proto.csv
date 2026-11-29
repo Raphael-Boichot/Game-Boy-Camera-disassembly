@@ -89,8 +89,8 @@ ff48,W,00,0415,OBJP_DEF_SET,e4
 ffac,W,00,0417,OBJP_DEF_SET,
 ff49,W,00,041b,OBJP_DEF_SET,e4
 ffad,W,00,041d,OBJP_DEF_SET,
-ff47,W,00,0422,Bgp_SetDefault,e4
-ffae,W,00,0424,Bgp_SetDefault,
+ff47,W,00,0422,BGP_DEF_SET,e4
+ffae,W,00,0424,BGP_DEF_SET,
 ff42,W,00,0430,.code:f,00
 ffa1,W,00,0432,.code:f,
 ffa2,W,00,0434,.code:f,
