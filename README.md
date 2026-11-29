@@ -135,7 +135,7 @@ Ported from the Japanese tables: L0-L5 done, L6 partial ([`roms/us_eu/`](roms/us
 *An unused wild frame* (international and Gold ROMs, not on TCRF): the wild-frame table keeps 8 pages but the picker offers 7; the 8th is the Super Mario World frame without its TM mark (docs/20):
 
 ![The Super Mario World wild frame and its unused copy without TM](tcrf_check/assets/hidden/wild_frame_smw_unused.png)
-
+<!-- CLAUDE-FIXME: Any Game genie code to restore the 8th frame ?-->
 *The unused result message*: strip `$07` is blank here (the Japanese section shows both builds).
 
 **Trivia**
