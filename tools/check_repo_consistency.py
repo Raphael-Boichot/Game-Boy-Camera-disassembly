@@ -1217,7 +1217,8 @@ SS = 'roms/jp_rev_a/experiments/unidentified/stat_split_census.csv'
 try:
     ss_rows = list(csv.DictReader(io.StringIO(rd(SS))))
     ss_on = [r for r in ss_rows if r['stat_irq'] == 'on']; ss_h1 = [r for r in ss_on if r['handler'] == '1']
-    ss_test = [r for r in ss_h1 if r['px_split'] != '']; ss_ok = [r for r in ss_test if r['px_split'] == '0']
+    ss_test = [r for r in ss_h1 if r['px_split'] != '' and r['window'] != 'yes']; ss_ok = [r for r in ss_test if r['px_split'] == '0']
+    ss_win = [r for r in ss_h1 if r['window'] == 'yes']; ss_win_ok = [r for r in ss_win if r['px_split'] == '0']      # the window screens, tested since 2026-11-29
     ss_off1 = [r for r in ss_rows if r['stat_irq'] == 'off' and r['handler'] == '1']
     ss_px = [int(r['px_unsplit']) for r in ss_ok if int(r['px_unsplit']) > 0]
     ss_bad = sorted(r['screen'] for r in ss_test if r['px_split'] != '0')
@@ -1235,7 +1236,8 @@ try:
            lambda m: ((len(ss_rows), len(ss_on), len(ss_h1), len(ss_off1)), tuple(int(m.group(i)) for i in range(1, 5))), docs=('README.md',), need=('README.md',))
     quoted('stat split', r'renders each of the (\d+) handler-1 screens without a window layer with and without the flip: (\d+) equal the BGB picture.*?and without the flip they differ by ([\d,]+)-([\d,]+) pixels',
            lambda m: ((len(ss_test), len(ss_ok), min(ss_px), max(ss_px)), (int(m.group(1)), int(m.group(2)), int(m.group(3).replace(',', '')), int(m.group(4).replace(',', '')))), docs=('README.md',), need=('README.md',))
-    quoted('stat split', r'The (\d+) handler-1 screens with the window layer on', lambda m: ((len(ss_h1) - len(ss_test),), (int(m.group(1)),)), docs=('README.md',), need=('README.md',))
+    quoted('stat split', r'The (\d+) handler-1 screens with the window layer on', lambda m: ((len(ss_win),), (int(m.group(1)),)), docs=('README.md',), need=('README.md',))
+    quoted('stat split', r'\*\*all (\d+) equal the BGB picture to the pixel with the flip\*\*', lambda m: ((len(ss_win_ok),), (int(m.group(1)),)), docs=('README.md',), need=('README.md',))
     if ss_rom:
         quoted('stat split', r'34 places of the ROM turn it on \(25 with `FFC5 := 1`, 4 with 2, one each with 3, 4, 5, 6 and 7\) and 59 turn it off',
                lambda m: ((ss_rom[0], ss_rom[1], tuple(ss_rom[2])), (34, 59, (25, 4, 1, 1, 1, 1, 1))), docs=('README.md',), need=('README.md',))

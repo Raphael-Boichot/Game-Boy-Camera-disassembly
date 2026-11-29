@@ -18,7 +18,7 @@ import argparse, csv, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE); sys.path.insert(0, os.path.join(HERE, 'jp'))
 ap = argparse.ArgumentParser(); ap.add_argument('rom'); ap.add_argument('--tag', default='us', choices=['us', 'gold', 'jp'])
-ap.add_argument('--sheet'); ap.add_argument('--report'); ap.add_argument('--union', help='write the union of the ROM bytes read while walking (numpy .npy, flat offsets)'); ap.add_argument('--cats', default='all', help='comma-separated category numbers (default all)'); a = ap.parse_args()
+ap.add_argument('--sheet'); ap.add_argument('--report'); ap.add_argument('--ball', type=lambda x: int(x, 16), help='high byte of the BALL best score (SRAM $10CA, BCD) written into the save made by keys, both copies of the settings block with their checksums (a save edit, like the synthetic saves); the Japanese category 2 has 4 + min(it, 5) pages (04:5827)'); ap.add_argument('--union', help='write the union of the ROM bytes read while walking (numpy .npy, flat offsets)'); ap.add_argument('--cats', default='all', help='comma-separated category numbers (default all)'); a = ap.parse_args()
 F = dict(us='us_eu', gold='gold', jp='jp_rev_a')[a.tag]
 SHEET = a.sheet or os.path.join(REPO, 'roms', F, 'assets', 'stamp_pages_%s.png' % a.tag); REP = a.report or os.path.join(REPO, 'roms', F, 'assets', 'stamp_pages_%s.csv' % a.tag)
 os.environ['GBCAM_ROM'] = os.path.abspath(a.rom)
@@ -45,7 +45,13 @@ def make_photos5():
         tap('B', 200)
     return bytes(g.sram())
 def V(): return dict(foc=g.peek(0xD614), cat=g.peek(0xD63D), row=g.peek(0xD63E), item=g.peek(0xD63F))
-sav = make_photos5(); g.set_organic(1); g.reset(sav); g.L.gb_cov_clear(); g.run(500)
+sav = make_photos5()
+if a.ball is not None:
+    sys.path.insert(0, HERE); import sram_analyze as S
+    b = bytearray(sav)
+    for base in (0x1000, 0x10D9): b[base + 0xCA] = a.ball; b[base + 0xD7:base + 0xD9] = S.ck(b, base, 0xD7)
+    sav = bytes(b)
+g.set_organic(1); g.reset(sav); g.L.gb_cov_clear(); g.run(500)
 tap('A', 200); tap('Select', 60); tap('A', 250)
 for _ in range(8):
     if lib.cur() == (0x11, 4): break

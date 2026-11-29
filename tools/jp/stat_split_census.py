@@ -3,7 +3,7 @@
 `capture` replays, in BGB, the cheapest entry of the organic corpus for every (mode, state) signature it holds, and saves the state, the LCD picture and the interrupt registers at the end of the replay
 (HRAM FFC5 = handler index, FFAF / FFB5 = split line, FFAB = LCDC shadow, FFAC bit 6 = STAT interrupt wanted, IE bit 1 = STAT interrupt enabled).
 `report` classifies the end screens: the split runs only where FFAC bit 6 and IE bit 1 are set, whatever FFC5 says; for the screens with handler 1 it renders the state with gb_screen.py without and with the flip at every
-scanline and prints the range of lines that reproduces the BGB picture to the pixel.  Window screens (LCDC bit 5) are listed but not tested (gb_screen has no window layer).
+scanline and prints the range of lines that reproduces the BGB picture to the pixel.  Window screens (LCDC bit 5) are rendered with the window layer of gb_screen (WX / WY from the saved state; since 2026-11-29).
 usage: stat_split_census.py capture ROM CORPUS OUTDIR [--worker I --workers N]    (saves: saves_unl / saves / saves_pseudo of /home/claude/gbcam_jp)
        stat_split_census.py report ROM OUTDIR OUT.csv"""
 import sys, os, json, csv
@@ -11,7 +11,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 CORE = [(1, 'Right'), (2, 'Left'), (4, 'Up'), (8, 'Down'), (16, 'A'), (32, 'B'), (64, 'Select'), (128, 'Start')]
 names = lambda k: '+'.join(n for m, n in CORE if k & m) or '-'
-SAVES = '/home/claude/gbcam_jp/saves_unl:/home/claude/gbcam_jp/saves:/home/claude/gbcam_jp/saves_pseudo'.split(':')
+SAVES = os.environ.get('GBCAM_SAVE_DIRS', '/home/claude/gbcam_jp/saves_unl:/home/claude/gbcam_jp/saves:/home/claude/gbcam_jp/saves_pseudo').split(':')
 
 def cheapest(corpus):
     C = {}
@@ -27,12 +27,13 @@ def cheapest(corpus):
         if s not in best or c < best[s][0]: best[s] = (c, i)
     return C, best
 
-def capture(rom, corpus, out, worker=0, workers=1):
+def capture(rom, corpus, out, worker=0, workers=1, only=None):
     import bgb_run
     os.makedirs(out, exist_ok=True); C, best = cheapest(corpus)
     res = open(os.path.join(out, 'res%d.jsonl' % worker), 'a')
     for n, k in enumerate(sorted(best, key=lambda k: best[k][0])):
         if n % workers != worker: continue
+        if only and '%02X:%02X' % tuple(int(x) for x in k.split(':')) not in only: continue
         pre = os.path.join(out, 's' + k.replace(':', '_'))
         if os.path.exists(pre + '.sna'): continue
         p = []; i = best[k][1]
@@ -63,10 +64,11 @@ def report(rom_path, out, csv_path):
         pre = os.path.join(out, 's' + r['sig'].replace(':', '_'))
         irq = bool(r['ie'] & 2) and bool(r['ffac'] & 0x40)
         row = dict(screen='%02X:%02X' % (m, s), mode=mode_names.get(m, ''), handler=r['ffc5'], line=r['ffaf'], stat_irq='on' if irq else 'off', lcdc='%02X' % r['ffab'], window='yes' if r['ffab'] & 0x20 else '', exact_lines='', px_unsplit='', px_split='')
-        if irq and r['ffc5'] == 1 and not r['ffab'] & 0x20:
+        if irq and r['ffc5'] == 1:
             st = bgb_run.read_state(pre + '.sna'); ref = M.shot(pre + '.bmp'); a = (st['SCX'][0], st['SCY'][0], st['BGP'][0], st['OBP'][0], st['OBP'][1])
-            top = gb_screen.render(st['VRAM'], st['OAM'], r['ffab'], *a)
-            d = [int((gb_screen.render_split(st['VRAM'], st['OAM'], r['ffab'], l, *a) != ref).sum()) for l in range(145)]
+            win = dict(wx=st['WINX'][0], wy=st['WINY'][0]) if r['ffab'] & 0x20 else {}       # the window layer (gb_screen, 2026-11-29)
+            top = gb_screen.render(st['VRAM'], st['OAM'], r['ffab'], *a, **win)
+            d = [int((gb_screen.render_split(st['VRAM'], st['OAM'], r['ffab'], l, *a, **win) != ref).sum()) for l in range(145)]
             ok = [l for l in range(145) if d[l] == 0]
             row['px_unsplit'] = int((top != ref).sum()); row['px_split'] = min(d[60:130])
             if ok: row['exact_lines'] = '%d-%d' % (ok[0], ok[-1])
@@ -76,13 +78,13 @@ def report(rom_path, out, csv_path):
         w = csv.DictWriter(f, cols, lineterminator='\n'); w.writeheader(); w.writerows(outrows)
     on = [r for r in outrows if r['stat_irq'] == 'on']; h1 = [r for r in on if r['handler'] == 1]
     tested = [r for r in h1 if r['px_split'] != '']; exact = [r for r in tested if r['px_split'] == 0]
-    print('%d end screens: STAT interrupt on in %d, handler 1 in %d of those (%d tested without a window layer, %d reproduced to the pixel by the flip); FFC5 = 1 and the interrupt off in %d screens'
+    print('%d end screens: STAT interrupt on in %d, handler 1 in %d of those (%d tested, %d reproduced to the pixel by the flip); FFC5 = 1 and the interrupt off in %d screens'
           % (len(outrows), len(on), len(h1), len(tested), len(exact), sum(1 for r in outrows if r['stat_irq'] == 'off' and r['handler'] == 1)))
     return outrows
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     opt = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
-    if a and a[0] == 'capture': capture(a[1], a[2], a[3], opt('--worker', 0), opt('--workers', 1))
+    if a and a[0] == 'capture': capture(a[1], a[2], a[3], opt('--worker', 0), opt('--workers', 1), opt('--only', '').split(',') if '--only' in a else None)
     elif a and a[0] == 'report': report(a[1], a[2], a[3])
     else: print(__doc__)

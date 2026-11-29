@@ -43,7 +43,12 @@ def capture(rom_path, capdir, worker=0, workers=1, rest=48):
 
 def shot(path):
     a = np.array(Image.open(path).convert('RGB')); out = np.zeros(a.shape[:2], np.uint8)
-    for rgb, s in BGB_SHADE.items(): out[(a == rgb).all(axis=2)] = s
+    hit = np.zeros(a.shape[:2], bool)
+    for rgb, s in BGB_SHADE.items(): m = (a == rgb).all(axis=2); out[m] = s; hit |= m
+    if not hit.any():                                 # a BGB folder with another palette (2026-11-29): its four colours, lightest = shade 0
+        cols = np.unique(a.reshape(-1, 3), axis=0); order = sorted(range(len(cols)), key=lambda i: -int(cols[i].astype(int) @ np.array([299, 587, 114])))
+        if len(cols) <= 4:
+            for s, i in enumerate(order): out[(a == cols[i]).all(axis=2)] = s
     return out
 
 def upscale(sh, scale):
