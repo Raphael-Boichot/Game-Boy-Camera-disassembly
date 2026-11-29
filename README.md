@@ -353,7 +353,7 @@ Every public source the project used since the start, in one place, grouped by a
 - Untoxa, [gb-photo](https://github.com/untoxa/gb-photo): named only, to identify a third-party save (§3.8).
 - https://github.com/Raphael-Boichot/Inject-pictures-in-your-Game-Boy-Camera-saves
 - Yuko Sasaki for help in Japanese cryptic pun translations
-<!-- CLAUDE-FIXME: List cristofer cruz, untoxa and andreas ahne only in this section, merge the facts -->
+<!-- CLAUDE-FIXME: List cristofer cruz, beware, untoxa and andreas ahne only in this section, merge the facts, check other authors too -->
 
 **Nintendo and community references**
 - The Funtography guide ([Internet Archive](https://archive.org/details/nintendofuntographyguide), 1998, Nintendo Power): menu names and the five flowcharts (§16).
