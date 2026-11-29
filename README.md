@@ -99,9 +99,9 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 | RUN! RUN! RUN! itself | 2,000 points or more in Space Fever II | GameFAQs; core, C |
 | The title music in full | Game Genie `453-B48-E6E` + `454-388-E6E` | TCRF; the patched byte is the song request at `08:73B4` / `08:7438`, C |
 | The eight extra hot-spot effects | Game Genie `0FD-199-F76` | TCRF; raises `ld d,$07` at `03:6D18` to `$0F`, C |
-| Receive by browsing the partner's album | Game Genie `00A-CEB-3AE` on both Game Boys (below) | this project; BGB, C |
+| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-CEB-3AE` on both Game Boys (below) | this project; BGB, C; the real exchange: owner |
 
-*Receiving by browsing the partner's album cannot work, and a Game Genie code that makes it work* (Japanese, international and Gold ROMs). When the player who starts the exchange chooses to receive, the game asks the partner for a page of 8 thumbnails and waits for it at most 180 frames, 3 seconds (`LinkPick_RequestRemotePage`, `07:5126`; the counter is `Link_TimeoutTick`). A page is 2,055 byte exchanges, and each exchange costs about 5,980 CPU cycles (8 bits at the fixed serial clock of 8,192 Hz, a 275 µs timer pause that the code inserts between bytes, and the interrupt handlers of both units): about 175 frames on the wire alone, before the partner has even loaded its 8 thumbnails. In BGB, two linked units, the first page arrives after 201 frames and the next one, asked for with the receiver's D-pad, after 207: both too late, so the receiver always lands on the link error screen (message `$0C`). Since the delay comes from the clock rates and the code, a real Game Boy cannot do better. Exchanges started by the sender do not browse and are not affected. The Game Genie code below removes the deadline (`dec [hl]` -> `nop`, the only bank whose byte matches is bank 7); with it on both Game Boys, the receiver browses the partner's album page by page with the D-pad, picks a photo, the partner confirms with A and the photo is transferred (BGB, docs §1.5). Side effect: every link time-out is gone, so a cable pulled during a transfer leaves both units waiting instead of showing the error screen.
+*Receiving by browsing the partner's album: in time by a hair on real Game Boys, too late in BGB, and a Game Genie code that removes the deadline* (Japanese, international and Gold ROMs). When the player who starts the exchange chooses to receive, the game asks the partner for a page of 8 thumbnails and waits for it at most 180 frames, 3 seconds (`LinkPick_RequestRemotePage`, `07:5126`; the counter is `Link_TimeoutTick`). A page is 2,055 byte exchanges, and each exchange costs about 5,980 CPU cycles (8 bits at the fixed serial clock of 8,192 Hz, a 275 µs timer pause that the code inserts between bytes, and the interrupt handlers of both units): about 175 frames on the wire alone, before the partner has even loaded its 8 thumbnails. On two real Game Boys the page arrives just in time (owner, 2026-11-29: "the deadline is missed in BGB and met by a hair in real exchange"), and so it does in the project's core, two units joined cycle by cycle: 1 tick of the 180 left, 0.4 frame before the deadline, and the photo is received (docs §13.9). In BGB, two linked units, the first page arrives after 201 frames and the next one, asked for with the receiver's D-pad, after 207: both too late, so the receiver always lands on the link error screen (message `$0C`); the core lands there too when its two units are run in coarser turns of 96 cycles. Exchanges started by the sender do not browse and are not affected. The Game Genie code below removes the deadline (`dec [hl]` -> `nop`, the only bank whose byte matches is bank 7): with it on both Game Boys, browsing works in BGB as well, the receiver browsing the partner's album page by page with the D-pad, picking a photo, the partner confirming with A and the photo transferred (BGB, docs §1.5), and the real exchange no longer depends on a fraction of a frame. Side effect: every link time-out is gone, so a cable pulled during a transfer leaves both units waiting instead of showing the error screen.
 
 | ROM | Game Genie | patch |
 |---|---|---|
@@ -147,7 +147,7 @@ Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international a
 | The real credits (with the two Sheriff scenes) | a RUN! RUN! RUN! record of 22:00 or lower, then USER > CREDITS | GameFAQs; BGB with the unlocking saves, C (docs §1.5) |
 | The 14 album B unlock conditions (B17-B30) | the counters of the GameFAQs list, at the page's thresholds; B19 needs 15 transferred pictures, not 5 | GameFAQs; the unlock routine `02:4D01` called at and below each threshold, C (docs §16.18) |
 | Stamps go the other way | hold A with a stamp selected | GameFAQs; BGB on both ROMs, C |
-| Receive by browsing the partner's album | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section) | this project; BGB, C |
+| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section) | this project; BGB, C; the real exchange: owner |
 | The unused 8th wild frame | Game Genie `083-32A-FA6` (above) | this project; the core, C |
 
 ### Game Boy Camera Gold (USA)
@@ -169,7 +169,7 @@ Ported from the Japanese symbol file with the international tools: L0-L5 done (a
 
 | What | How | Source, check |
 |---|---|---|
-| Receive by browsing the partner's album | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section) | this project; BGB, C |
+| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section) | this project; BGB, C; the real exchange: owner |
 | The unused 8th wild frame | Game Genie `083-32A-FA6` (international section) | this project; the core, C |
 
 ### Pocket Camera (Hello Kitty) (prototype)
