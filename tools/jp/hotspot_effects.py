@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Exercise every hot-spot effect (0..15) with joypad input only after a WRAM-side hotspot is armed under the pointer.
 Replays corpus entry (mode $0C, state 3: waiting for A/B) of the unlocking save, then arms hotspot 0 of the displayed photo at the pointer cell (D667,D668)
-by writing the WRAM mirror D643-D660 (flag, X, Y, sound FF, effect k, jump FF) and presses A (04-frame tap). Reports which dispatch target ran.
+by writing the WRAM mirror D643-D660 (flag, X, Y, sound FF, effect k, jump FF) and presses A (04-frame tap). Reports which dispatch target ran (no screenshots: with no jump target every effect ends on the same viewer screen, §16.8).
 usage: hotspot_effects.py OUTDIR [CORPUS]"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lib; from lib import g, R
-from PIL import Image
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 corpus = sys.argv[2] if len(sys.argv) > 2 else 'unlock_runs/f1_organic/corpus.jsonl'
 C = lib.Corpus(corpus); i = C.best((0x0C, 3)); g.set_organic(1); C.replay(i); g.run(30)
@@ -30,7 +29,6 @@ for k in range(16):
     new = [hex(a) for a, b0, b1 in zip(H + [0x6450], before, after) if b1 and not b0]
     print('effect', k, 'state after', lib.cur(), 'frames', frames, 'newly executed:', new, flush=True)
     res[k] = dict(mode_state=list(lib.cur()), newly=new)
-    Image.fromarray(R.screen(g)).save('%s/effect_%02d.png' % (out, k))
 json.dump(res, open(out + '/results.json', 'w'))
 # bytes this test executed beyond the replay, as ranges (the core marks every byte of an executed instruction): witness_map.py reads them
 new = np.flatnonzero((np.array(EX, copy=True) != 0) & ~EX0); rows = []
