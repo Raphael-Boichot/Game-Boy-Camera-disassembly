@@ -1,5 +1,4 @@
 <!-- CLAUDE-FIXME: If you see this, keep this line as example and consider this way of communication as one communication channel to review the project in your consistency check -->
-<!-- CLAUDE-FIXME: overall, try to remove redunding informations. First appearance in reading order has the priority. Move tables up if necessary -->
 # Status: under human review
 
 # Game Boy Camera disassembly - the definitive (?) version
@@ -15,43 +14,33 @@ Then, parallel to all this, LLMs arrived. By early 2026, they had become reliabl
 So, here is the project. Like all my previous work, it will be improved step by step—and as always, take it for what it is: free, passionate, and built for the love of documenting cryptic things. Not satisfied by the project? Just move away.
 
 ### Project summary
-**Levels** (`HOWTO_NEW_ROM.md` section 0; what is left for each level, and in which order: [`ROADMAP.md`](ROADMAP.md)):
+**The ROMs and their levels** (levels: `HOWTO_NEW_ROM.md` section 0; what is left for each level, and in which order: [`ROADMAP.md`](ROADMAP.md)). The ROMs are not in the repository (the owner supplies them outside it); each is rebuilt byte-exact from its source tree (Building, below).
 
-| ROM | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
-|---|---|---|---|---|---|---|---|
-| Pocket Camera (Japan) (Rev A) | done | done | done | done | done | done | partial |
-| Game Boy Camera (USA, Europe) | done | done | done | done | done | done | partial |
-| Game Boy Camera Gold (USA) | done | done | done | done | done | done | partial |
-| Pocket Camera (Hello Kitty) | done | done | done | done | done | done | partial |
-| Pocket Camera Prototype (Japan) ("DEBAGAME") | done | done | done | done | done | done | partial |
-
-**The ROMs** (not in the repository; each rebuilt byte-exact from its source tree, `make check`):
-
-| ROM | md5 |
-|---|---|
-| Pocket Camera (Japan) (Rev A) | `fdcfe686cf4df461e870b6e53b2b5a8b` |
-| Game Boy Camera (USA, Europe) | `42d2f65e2549be9d1d126a6828b5d1c1` |
-| Game Boy Camera Gold (USA) | `b2999cfb6dacb439f501a71f30f91762` |
-| Pocket Camera (Hello Kitty) | `0a323bddc4f0159cea76cf44ed0c1a3c` |
-| Pocket Camera Prototype (Japan) ("DEBAGAME") | `19b50a5f67ef4f0d015e7d813370756e` |
+| ROM | md5 | Folder | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
+|---|---|---|---|---|---|---|---|---|---|
+| Pocket Camera (Japan) (Rev A) (SGB Enhanced) | `fdcfe686cf4df461e870b6e53b2b5a8b` | [`roms/jp_rev_a/`](roms/jp_rev_a/) | done | done | done | done | done | done | partial |
+| Game Boy Camera (USA, Europe) (SGB Enhanced) | `42d2f65e2549be9d1d126a6828b5d1c1` | [`roms/us_eu/`](roms/us_eu/) | done | done | done | done | done | done | partial |
+| Game Boy Camera Gold (USA) (SGB Enhanced) | `b2999cfb6dacb439f501a71f30f91762` | [`roms/gold/`](roms/gold/) | done | done | done | done | done | done | partial |
+| Pocket Camera (Hello Kitty) (prototype) | `0a323bddc4f0159cea76cf44ed0c1a3c` | [`roms/hello_kitty/`](roms/hello_kitty/) | done | done | done | done | done | done | partial |
+| Pocket Camera Prototype (Japan) ("DEBAGAME") | `19b50a5f67ef4f0d015e7d813370756e` as dumped (`1d8097de3497db8b182bcd2a984b6063`: the header-patched copy for BGB) | [`roms/prototype_debagame/`](roms/prototype_debagame/) | done | done | done | done | done | done | partial |
 
 **The purpose of this project is not to make alternative Game Boy Camera roms as best open source alternatives yet exist, but to understand finely a piece of video game history and reveal definitively all the possible secrets buried into the code.**
 
 This project so proposes a disassembly of the Game Boy Camera / Pocket Camera ROMs. The Japanese Rev A ROM is disassembled first; the international, Gold, Hello Kitty and prototype ROMs follow with the same tools. Work in progress, stay tuned.
 
-The work is produced by AI (Claude), from reading the code and running it in emulators (BGB and the project's own core), with the owner's checks and answers; findings tagged **C** were confirmed in code, in BGB or by the owner on real hardware, **I** are inferred, **?** are open; since 2026-11-22 a C names its source (code, core, BGB or hardware, and "forced" when a run was forced), and the rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The work is produced by AI (Claude), from reading the code and running it in emulators (BGB and the project's own core), with the owner's checks and answers; an address written `BB:AAAA` (as `07:4A8B`) is the ROM bank `BB` and the CPU address `AAAA` at which that bank is seen (`$4000-$7FFF` for banks 1 and up, `$0000-$3FFF` for bank 0; file offset `BB × $4000 + AAAA − $4000`, bank 0: `AAAA`); findings tagged **C** were confirmed in code, in BGB or by the owner on real hardware, **I** are inferred, **?** are open; since 2026-11-22 a C names its source (code, core, BGB or hardware, and "forced" when a run was forced), and the rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Two maps per ROM, each in one legend for every ROM: the layout map, what each byte is (code by function, data by kind; grey-blue is what is not analysed yet: it gives way to the colours as the work on a ROM lands), and the reachability map, what the runs reached (the colours of the Japanese map, `tools/reach_draw.py`). The layout maps are shown below, the reachability maps in each ROM's folder.
+Two maps per ROM, each in one legend for every ROM: the layout map, what each byte is (code by function, data by kind; grey-blue is what is not analysed yet: it gives way to the colours as the work on a ROM lands), and the reachability map, what the runs reached (the colours of the Japanese map, `tools/reach_draw.py`). The layout maps are shown below, the reachability maps in each ROM's folder (linked at the top of each section).
 
 Every ROM below has the same five parts: **ROM layout** (what each byte is), **Screens reached in BGB**, **Unused assets** (the sheet of what the build never shows), **Highlights** (the most interesting of them) and **Trivia** (hidden screens, button combinations and codes, each checked in the code or in BGB; empty when there is nothing).
 
 *The outline of every layout map* (owner, 2026-11-12): only the unused bytes, in three categories, the same for every ROM: **unused code** (black: routines the build never runs, copies of routines left in the ROM, and for the Japanese ROM its proven-dead code), **unused assets documented by TCRF** (orange) and **unused assets not documented by TCRF** (cyan), from `roms/<folder>/assets/unused_<tag>.csv` (`tools/unused_table.py`); an asset and its tile map share a category. Nothing else is outlined (the differences from the Japanese ROM and what no run reached stay in the csv files and the reachability maps). TCRF is credited only for what its pages show; the repository keeps no TCRF content, only links ([`tcrf_check/TCRF_SOURCES.md`](tcrf_check/TCRF_SOURCES.md)).
 
-*The screen trees* (all ROMs): power-on at the left, each column one step further; one panel per mode (or part of one) with its BGB screenshots at 1x, each arrow labelled with its keys, a two-headed arrow when B leads back (measured in BGB, `tools/screen_cancel.py`), grey notes under a screenshot for the keys inside the panel and for B elsewhere. Drawn by `tools/make_screen_trees.py`; the checker redraws them.
+*The screen trees* (all ROMs): power-on at the left, each column one step further; one panel per mode (or part of one) with its BGB screenshots at 1x, each arrow labelled with its keys and drawn in the colour of the panel it leaves (panels whose arrows cross or run close get different colours; dashed orange: evidence I), a two-headed arrow when B leads back (measured in BGB, `tools/screen_cancel.py`), grey notes under a screenshot for the keys inside the panel and for B elsewhere. Drawn by `tools/make_screen_trees.py`; the checker redraws them.
 
 ### Pocket Camera (Japan) (Rev A)
 
-The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/README.md); the reachability map, what the emulator runs reached, is there).
+The reference build ([`roms/jp_rev_a/`](roms/jp_rev_a/README.md)).
 
 **ROM layout**
 
@@ -60,7 +49,6 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 **Screens reached in BGB** (2026-11-08; the boot row holds the boot screen, the calibration check and the factory calibration)
 
 ![Screens (mode, state) reached in BGB](roms/jp_rev_a/jp_screen_tree.png)
-<!-- CLAUDE-FIXME: use different colors for arrows (same color for a bunch of arrows originating from the same menu source, but different groups of colors to distinguish between them when they cross), it's barely readable as it, same for all trees-->
 **Unused assets** (`tools/retail_unused_sheet.py`): the assets that no emulator replay put on screen in a run without state pokes (TCRF graphics, the unused screens drawn from their maps, blocks never shown or shown only in forced runs; docs §16.24). The scraps, the sounds never requested and the evidence of each block are in [`really_unused.md`](roms/jp_rev_a/experiments/unidentified/really_unused.md) and its evidence sheet [`really_unused.png`](tcrf_check/assets/unidentified/really_unused.png).
 
 ![The unused assets of the Japanese ROM](roms/jp_rev_a/assets/unused_sheet_jp.png)
@@ -87,7 +75,7 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 ![The factory calibration and the fast calibration sanity check, with the button combinations that open them](roms/jp_rev_a/experiments/secret/secret_calibration_screens.png)
 *Inputs and codes* (each checked in the code, in the project's core and in BGB; docs §15, §16.18; the lines of the [GameFAQs cheats page](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/cheats) and of [TCRF](https://tcrf.net/Game_Boy_Camera) are credited where they come from):
 
-**About the Game Genie codes of this README:** a Game Boy Camera cannot physically be plugged into a Game Genie, so these codes can only be tested in an emulator (BGB, or the project's core with the byte patched); none was tried on hardware. Each code is therefore also given as a **hex-editor patch** (file offset in the `.gb` dump, old byte -> new byte), for a flashable camera cartridge: open a copy of the dump, check the old byte at the offset, write the new one, flash the copy. The offset of a banked address `BB:AAAA` is `BB × $4000 + AAAA − $4000` (bank 0: `AAAA`). No checksum needs fixing: none of these bytes is in the header (`$0134-$014C`, the only part the Game Boy checks), and the global checksum is not checked. A hex patch changes only the intended byte, where an emulator's Game Genie changes every bank that holds the old value at that address while it is mapped (in the Japanese dump the first title-music code also matches banks `$11` and `$1F`, the second bank `$11`, and the hot-spot code banks `$10` and `$2E`); the offsets and old values are checked against the dumps by `tools/gg_hex_patches.py`.
+**About the Game Genie codes of this README:** a Game Boy Camera cannot physically be plugged into a Game Genie, so these codes can only be tested in an emulator (BGB, or the project's core with the byte patched); none was tried on hardware. Each code is therefore also given as a **hex-editor patch** (file offset in the `.gb` dump, old byte -> new byte), for a flashable camera cartridge: open a copy of the dump, check the old byte at the offset, write the new one, flash the copy. No checksum needs fixing: none of these bytes is in the header (`$0134-$014C`, the only part the Game Boy checks), and the global checksum is not checked. A hex patch changes only the intended byte, where an emulator's Game Genie changes every bank that holds the old value at that address while it is mapped (in the Japanese dump the first title-music code also matches banks `$11` and `$1F`, the second bank `$11`, and the hot-spot code banks `$10` and `$2E`); the offsets and old values are checked against the dumps by `tools/gg_hex_patches.py`.
 
 
 | What | How | Source, check |
@@ -97,13 +85,13 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 | Title screen: Mario dances faster / slower | hold Up / Down on the title screen | GameFAQs; BGB, C |
 | VIEW menu: the face-in-face animation faster / slower | hold Up / Down | GameFAQs; core and BGB, C |
 | D.J.: the hidden song "London Bridge" | SE 9 on the performance screen, then A pressed repeatedly | GameFAQs; code, C |
-| Stamps go the other way | hold A with a stamp selected (3 s by the code, not 2) | GameFAQs; BGB, C |
+| Stamps go the other way | hold A with a stamp selected (3 s by the code, not 2) | GameFAQs; BGB on the Japanese and international ROMs, C |
 | Print the music | on the SOUND I page hold Start, then A | GameFAQs; BGB with the printer, C |
 | RUN! RUN! RUN!: raise the flag | after winning, tap A as fast as possible | GameFAQs; BGB, C |
 | RUN! RUN! RUN! itself | 2,000 points or more in Space Fever II | GameFAQs; core, C |
 | The title music in full | Game Genie `453-B48-E6E` + `454-388-E6E`; hex editor: `0x233B4` and `0x23438`, `$01` -> `$45` each | TCRF; the patched byte is the song request at `08:73B4` / `08:7438`, C |
 | The eight extra hot-spot effects | Game Genie `0FD-199-F76`; hex editor: `0x0ED19`, `$07` -> `$0F` | TCRF; raises `ld d,$07` at `03:6D18` to `$0F`, C |
-| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-CEB-3AE` on both Game Boys (below); hex editor: `0x1CACE`, `$35` -> `$00` | this project; BGB, C; the real exchange: owner |
+| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | a Game Genie code or a hex patch on both Game Boys (below, per ROM) | this project; BGB, C; the real exchange: owner |
 
 *Receiving by browsing the partner's album: in time by a hair on real Game Boys, too late in BGB, and a Game Genie code that removes the deadline* (Japanese, international and Gold ROMs). When the player who starts the exchange chooses to receive, the game asks the partner for a page of 8 thumbnails and waits for it at most 180 frames, 3 seconds (`LinkPick_RequestRemotePage`, `07:5126`; the counter is `Link_TimeoutTick`). A page is 2,055 byte exchanges, and each exchange costs about 5,980 CPU cycles (8 bits at the fixed serial clock of 8,192 Hz, a 275 µs timer pause that the code inserts between bytes, and the interrupt handlers of both units): about 175 frames on the wire alone, before the partner has even loaded its 8 thumbnails. On two real Game Boys the page arrives just in time (owner, 2026-11-29: "the deadline is missed in BGB and met by a hair in real exchange"), and so it does in the project's core, two units joined cycle by cycle: 1 tick of the 180 left, 0.4 frame before the deadline, and the photo is received (docs §13.9). In BGB, two linked units, the first page arrives after 201 frames and the next one, asked for with the receiver's D-pad, after 207: both too late, so the receiver always lands on the link error screen (message `$0C`); the core lands there too when its two units are run in coarser turns of 96 cycles. Exchanges started by the sender do not browse and are not affected. The Game Genie code below removes the deadline (`dec [hl]` -> `nop`, the only bank whose byte matches is bank 7): with it on both Game Boys, browsing works in BGB as well, the receiver browsing the partner's album page by page with the D-pad, picking a photo, the partner confirming with A and the photo transferred (BGB, docs §1.5), and the real exchange no longer depends on a fraction of a frame. Side effect: every link time-out is gone, so a cable pulled during a transfer leaves both units waiting instead of showing the error screen.
 
@@ -111,12 +99,11 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 |---|---|---|---|
 | Game Boy Camera (USA, Europe), Game Boy Camera Gold | `00A-8BB-3AE` | `07:4A8B` `$35` -> `$00` | `0x1CA8B`: `$35` -> `$00` |
 | Pocket Camera (Japan) | `00A-CEB-3AE` | `07:4ACE` `$35` -> `$00` | `0x1CACE`: `$35` -> `$00` |
-<!-- CLAUDE-FIXME: precise that XX:XXXX is bank:offset -->
 The codes are derived from the byte changes that were tested in BGB, not tried on a Game Genie: digits 1-2 = new value, 3-6 = address, 7 and 9 = the expected old value `$35` (the 8th digit is not part of either). The Hello Kitty and prototype ROMs have no such routine.
 
 ### Game Boy Camera (USA, Europe)
 
-Ported from the Japanese tables: L0-L5 done, L6 partial ([`roms/us_eu/`](roms/us_eu/README.md); the reachability map is there).
+Ported from the Japanese tables (docs §1.5: L2 static and observed 97.1 %; L3 C 5,281 / I 130, I = unused, by evidence; L5 `make TREE=us_eu check`; L6: the character set and keyboard tables as text) ([`roms/us_eu/`](roms/us_eu/README.md)).
 
 **ROM layout**
 
@@ -142,21 +129,16 @@ Ported from the Japanese tables: L0-L5 done, L6 partial ([`roms/us_eu/`](roms/us
 Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international and Gold ROMs): it raises the page count of `WildFramePicker_ReadKeys` from 7 to 8 (`ld c,$07` at `08:5331`, the byte `08:5332` `$07` -> `$08`; no other bank holds `$07` at `$5332`; with a hex editor: file offset `0x21332`, `$07` -> `$08`). In the project's core, keys only, the picker then goes 0-6, 7, 0 and reads the 4,480 bytes of page 7 (`tools/jp/wild_frame8_gg.py`, C in the core; the picture below is BGB's, with the patched byte; not tried on a Game Genie):
 
 ![Wild frame No. 08 with the Game Genie code](tcrf_check/assets/hidden/wild_frame8_gg.png)
-*The unused result message*: strip `$07` is blank here (the Japanese section shows both builds).
-
 **Trivia**
 
 | What | How | Source, check |
 |---|---|---|
 | The real credits (with the two Sheriff scenes) | a RUN! RUN! RUN! record of 22:00 or lower, then USER > CREDITS | GameFAQs; BGB with the unlocking saves, C (docs §1.5) |
 | The 14 album B unlock conditions (B17-B30) | the counters of the GameFAQs list, at the page's thresholds; B19 needs 15 transferred pictures, not 5 | GameFAQs; the unlock routine `02:4D01` called at and below each threshold, C (docs §16.18) |
-| Stamps go the other way | hold A with a stamp selected | GameFAQs; BGB on both ROMs, C |
-| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section); hex editor: `0x1CA8B`, `$35` -> `$00` | this project; BGB, C; the real exchange: owner |
-| The unused 8th wild frame | Game Genie `083-32A-FA6` (above); hex editor: `0x21332`, `$07` -> `$08` | this project; the core, C |
 
 ### Game Boy Camera Gold (USA)
 
-Ported from the Japanese symbol file with the international tools: L0-L5 done (an editable source tree `roms/gold/src/` built by `make TREE=gold check`, byte-exact), L6 partial (its character set and keyboard tables as text, shared with the international ROM). Besides its new assets (Zelda stamps instead of Pokémon, the three Zelda pictures of album B), one routine changed: `Photo_RenumberVector` (02:4466) repairs a damaged photo order table instead of counting bad entries as photos ([`roms/gold/`](roms/gold/README.md); the reachability map is there).
+Ported from the Japanese symbol file with the international tools (L3 C 5,280 / I 130; L5: an editable source tree `roms/gold/src/` built by `make TREE=gold check`, byte-exact; L6: its character set and keyboard tables as text, shared with the international ROM). Besides its new assets (Zelda stamps instead of Pokémon, the three Zelda pictures of album B), one routine changed: `Photo_RenumberVector` (02:4466) repairs a damaged photo order table instead of counting bad entries as photos ([`roms/gold/`](roms/gold/README.md)).
 
 **ROM layout**
 
@@ -167,18 +149,11 @@ Ported from the Japanese symbol file with the international tools: L0-L5 done (a
 **Unused assets** (2026-11-02, from three one-hour coverage runs of the Gold ROM in the project's core: a fresh start, the unlocking saves and a third seed; `tools/never_reached_gold.py`): of the 131 never-reached assets of the Japanese ROM, 86 are in the Gold ROM (81 at the same address, 5 moved) and no organic Gold run read them, the same leftovers as in the international ROM, with the same bytes ([`never_reached_gold.csv`](roms/gold/assets/never_reached_gold.csv); sheet below, `tools/retail_unused_sheet.py --tag gold`); 9 small blocks were read (the Space Fever II HUD bytes, as in the other builds, and the TCRF album hand gestures `13:5CA0`, which a larger tile copy of the album screen loads without showing them). The Gold edition's own content (18 blocks whose bytes differ from the international ROM: the Zelda stamps of banks $2B / $2C, the three Zelda pictures of album B with their thumbnails, the album B slot and gate tables, two icon sources) is a plain asset substitution: the same code loads it from the same places as the international stamps and album B pictures, so any player sees it. The automatic runs simply did not get there in normal play, in either build (the international run did not read the international stamps and album B pictures at these addresses either); they were read only by runs with forced states ([`gold_own_never_read.csv`](roms/gold/assets/gold_own_never_read.csv)). This is a limit of the runs, not unused content: targeted runs by key presses only (2026-11-22, `tools/gold_own_assets_run.py`, [`gold_own_organic.csv`](roms/gold/assets/gold_own_organic.csv); C, core and BGB) open album B pictures 6, 7 and 8 (every byte of the three pictures and thumbnails read, 1,504 to 1,875 bytes of each picture on screen) and place every stamp of the two Zelda categories (6 + 6, the palette's own limit: the bytes left unread in the four stamp blocks are all `$00`, so every byte that holds a Zelda stamp is read); the slot table is read whole and the gate table 28 of its 32 bytes. BGB shows the same screens ([`albumB_photos06_08_bgb.png`](roms/gold/screens/albumB_photos06_08_bgb.png), [`stamps_zelda_bgb.png`](roms/gold/screens/stamps_zelda_bgb.png)). Not read: `Unused_Photo_SaveReceived_Far_Stray46FD` (3 bytes), as its name says.
 
 ![The unused assets of the Gold ROM](roms/gold/assets/unused_sheet_gold.png)
-**Highlights**: the unused Super Mario World wild frame of the international section is here too; the Gold edition has no unused content of its own.
-
-**Trivia**
-
-| What | How | Source, check |
-|---|---|---|
-| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section); hex editor: `0x1CA8B`, `$35` -> `$00` | this project; BGB, C; the real exchange: owner |
-| The unused 8th wild frame | Game Genie `083-32A-FA6` (international section); hex editor: `0x21332`, `$07` -> `$08` | this project; the core, C |
+**Highlights** and **Trivia**: those of the international section (the unused wild frame and its code, the album-browsing code); the Gold edition has no unused content of its own.
 
 ### Pocket Camera (Hello Kitty) (prototype)
 
-L0-L3 done (2026-11-12: every routine entry and every data block named, <!--f:kitty.names-->2,153 names of which <!--f:kitty.names.I-->90 are not C: <!--f:kitty.leftovers-->83 leftovers `Leftover_BB_AAAA` by the owner rule, <!--f:kitty.doubts-->0 in the doubts list; the data blocks by kind and consumer, as the Japanese ones), L4 done (2026-11-15: <!--f:kitty.ram-->478 names of RAM variables, the SRAM map checked on the game's own saves, the constants), L5 done (`roms/hello_kitty/src/`, `make TREE=hello_kitty check` byte-exact), L6 partial: the character set, 2026-11-22 ([`roms/hello_kitty/`](roms/hello_kitty/README.md); the reachability map is there).
+L0-L2 (own trace, 0 unresolved, observed in the core and BGB; symbol file, round trip byte-exact), L3 (2026-11-12: every routine entry and every data block named, <!--f:kitty.names-->2,153 names of which <!--f:kitty.names.I-->90 are not C: <!--f:kitty.leftovers-->83 leftovers `Leftover_BB_AAAA` by the owner rule, <!--f:kitty.doubts-->0 in the doubts list; the data blocks by kind and consumer, as the Japanese ones), L4 (2026-11-15: <!--f:kitty.ram-->478 names of RAM variables, the SRAM map checked on the game's own saves, the constants), L5 (`roms/hello_kitty/src/`, `make TREE=hello_kitty check` byte-exact), L6: the character set, 2026-11-22 ([`roms/hello_kitty/`](roms/hello_kitty/README.md)).
 
 **ROM layout**
 
@@ -207,20 +182,19 @@ L0-L3 done (2026-11-12: every routine entry and every data block named, <!--f:ki
 
 ### Pocket Camera Prototype (Japan) ("DEBAGAME")
 
-A hardware tester, デバガメテスター ("Debagame Tester") SECOND IMPACT Ver10.24: L0-L3 done (every routine named; the 1,346 leftovers are `Leftover_BB_AAAA`, with the block they copy (whole, a part or a variant), `_AsmSource` / `_SrcListing` or `_PcRam` as suffix when known), L4-L5 done (2026-11-12: RAM names, mostly the developers' from the older builds' symbol tables, the `SEQ_*` constants, and an editable source tree `roms/prototype_debagame/src/` built by `make TREE=prototype_debagame check`, byte-exact without rgbfix), L6 partial: the character set and the screen texts, 2026-11-22 ([`roms/prototype_debagame/`](roms/prototype_debagame/README.md); the reachability map is there). Its running code is bank `$00` alone, traced with 0 unresolved sites and 97 % of it run in the core, the tester's BGB runs credited and every never-run byte given a verdict (L2, 2026-11-13: 6 bytes left red), and its 13 screens reached in BGB (SRAM, bank, protect and sensor tests).
+A hardware tester, デバガメテスター ("Debagame Tester") SECOND IMPACT Ver10.24: L0-L3 (every routine named; the 1,346 leftovers are `Leftover_BB_AAAA`, with the block they copy (whole, a part or a variant), `_AsmSource` / `_SrcListing` or `_PcRam` as suffix when known), L4-L5 (2026-11-12: RAM names, mostly the developers' from the older builds' symbol tables, the `SEQ_*` constants, and an editable source tree `roms/prototype_debagame/src/` built by `make TREE=prototype_debagame check`, byte-exact without rgbfix), L6: the character set and the screen texts, 2026-11-22 ([`roms/prototype_debagame/`](roms/prototype_debagame/README.md)). Its running code is bank `$00` alone, traced with 0 unresolved sites and 97 % of it run in the core, the tester's BGB runs credited and every never-run byte given a verdict (L2, 2026-11-13: 6 bytes left red), and its 13 screens reached in BGB (SRAM, bank, protect and sensor tests).
 
 **ROM layout**
 
 ![What each byte of the early prototype ROM is](roms/prototype_debagame/proto_rom_layout_map.png)
 
-**Screens reached in BGB** (2026-11-09; the BGB copy of the ROM, blank SRAM): the prototype has no (mode, state) pair, so each panel is one value of its screen variable `GAME_SEQ` (`$C0A0`) and `$00` is the screen as reached; `$01` marks two screens that need a condition (Trivia below). A two-headed arrow means B leads back (B held: the AGING screen reads the keys once per cycle). Captured by `tools/proto_bgb_screens.py`.
+**Screens reached in BGB** (2026-11-09; the BGB copy of the ROM, blank SRAM): the prototype has no (mode, state) pair, so each panel is one value of its screen variable `GAME_SEQ` (`$C0A0`) and `$00` is the screen as reached; `$01` marks two screens that need a condition (Trivia below). B is held for the AGING screen, which reads the keys once per cycle. Captured by `tools/proto_bgb_screens.py`.
 
 ![Screens (GAME_SEQ) reached in BGB](roms/prototype_debagame/proto_screen_tree.png)
 
 **Unused assets** (`tools/proto_unused_sheet.py`; every unused block in [`assets/unused_proto.csv`](roms/prototype_debagame/assets/unused_proto.csv); every text in clear, source, listings and PC memory strings, in [`assets/text_sections_proto.csv`](roms/prototype_debagame/assets/text_sections_proto.csv)): the graphics documented by [TCRF](https://tcrf.net/Proto:Game_Boy_Camera) (fourteen pictures, the NEO logo, the editor UI, the arrow cursor), located byte-exact and named `Unused_TCRF_*`, and what this project found besides them.
 
 ![The unused assets of the prototype](roms/prototype_debagame/assets/unused_sheet_proto.png)
-<!-- CLAUDE-FIXME: drawing X FACEX are 4 frames used in the Japanese / international / Zelda rom, find the tiles (probably scrambled) and mention it. IF they are a variant, mention it too-->
 **Highlights**
 
 *The older builds' title screens* (2026-11-22, `tools/proto_build_history.py`; C for the bytes, I for the order): the spare banks keep the title map of three older builds next to their code. From left to right: this build, SECOND IMPACT Ver10.24 (bank `$01`); SECOND IMPACT Ver2.00 (bank `$2D`, beside the code of symbol table `$2A`); a different title, デバガメテスター NEO Ver1.00, with a new logo (bank `$38`, beside the code of symbol table `$35`); SECOND IMPACT Ver2.00 again (bank `$21`, beside the code of bank `$20`; its logo tiles come out shifted, the tile set being found by one glyph only). Each is drawn with the tile set of its own bank. They give two lines of the tester from Ver2.00: SECOND IMPACT, ending in this build, and NEO ([`roms/prototype_debagame/`](roms/prototype_debagame/README.md), "The bank 0 of the older builds").
@@ -234,6 +208,10 @@ A hardware tester, デバガメテスター ("Debagame Tester") SECOND IMPACT Ve
 *An edited photo 10 in bank `$1C`*: tile rows 6-7 (the eye and the glasses), set 3 tiles to the left, every tile retouched (82 % of the pixels equal), a hand-drawn mark at the end (left; the original at the right).
 
 ![Photo 10 with the bank $1C rows, and the original](roms/prototype_debagame/assets/reconstructed/FacePhoto10_variant_1C.png)
+
+*The four face drawings are the retail View menu animation* (2026-11-30, `tools/proto_face_frames.py`; C, bytes and BGB): the pictures `Unused_TCRF_FaceDrawing1-4_FACE5-8_Gfx` (bank `$06`) are frames 4 to 7 of the eight-frame animation of the retail VIEW menu (JP みる / どみーる, international and Gold ALBUM / SHOW, the face opens its mouth wide, the mouth becomes a black hole with a small face inside, and that face grows back into the first; Up / Down change its speed, Trivia of the Japanese section). The retail ROMs keep them in pieces: the menu's tile set `13:4000-57FF` holds the tiles of all eight frames, each kept once and shared between frames, and one tile map per frame (`19:7E60`, `27:66F0`, `27:6270`, `27:60F0` in the Japanese ROM) puts them back in place; the Japanese, international and Gold ROMs show the same eight pictures. They are retouched versions, not the same bytes: FACE5 to FACE7 sit on the same tile grid as the retail frames, 2 tiles right and 1 down, with 1.5 %, 2.6 % and 7.0 % of their drawn pixels changed (40 of 55, 27 of 52 and 19 of 42 drawn tiles byte-equal; FACE5 and FACE6 differ mostly in the small face, FACE7 in the outline of its black ring); FACE8 is a variant: its face sits 5 pixels left and 1 up of where the retail frame 7 has it, off the tile grid, with the nose, the outline of the cheeks and the mouth retouched (3.6 % of the pixels; no tile equal). Rows: the prototype drawing, the retail frame in BGB, the changed pixels.
+
+![The prototype's four face drawings, the retail View menu frames 4-7, and the pixels that changed](roms/prototype_debagame/assets/face_frames_vs_retail.png)
 
 *The editor UI is a screen*: the picture TCRF shows is the unused tile map `BG_F_SCR` (`03:7481`) drawn with the editor tiles (`02:7581`, ids `$80-$FF`); and the settings font of bank `$3A` is an older one, with 反転 where bank `$03` has パレット (both in the sheet above).
 
@@ -258,18 +236,6 @@ A hardware tester, デバガメテスター ("Debagame Tester") SECOND IMPACT Ve
 | MOVIE TEST: brightness target | Up / Down move AKARUSA (`$C164`), the target of the exposure loop, `$00-$A8` (not on TCRF) | code and core, C |
 
 The layout maps of the Gold, Hello Kitty and prototype ROMs are drawn by `python3 tools/status_maps.py --gold GOLD.gb --kitty KITTY.gb --proto PROTO.gb`, which reads whatever names, types and trace each folder holds, and every reachability map but the Japanese one by `python3 tools/reach_map.py --tag TAG ROM`: rerun them after any work on these ROMs.
-
-## ROMs
-
-| ROM | MD5 | Folder | Status |
-|---|---|---|---|
-| Pocket Camera (Japan) (Rev A) (SGB Enhanced) | `fdcfe686cf4df461e870b6e53b2b5a8b` | [`roms/jp_rev_a/`](roms/jp_rev_a/) | L0-L5 done, L6 partial |
-| Game Boy Camera (USA, Europe) (SGB Enhanced) | `42d2f65e2549be9d1d126a6828b5d1c1` | [`roms/us_eu/`](roms/us_eu/) | L0-L5 done (ported from the Japanese tables, docs §1.5: L2 static and observed 97.1 %; L3 C 5,281 / I 130, I = unused, by evidence; L5 `make TREE=us_eu check`), L6 partial (character set and keyboard tables as text) |
-| Game Boy Camera Gold (USA) (SGB Enhanced) | `b2999cfb6dacb439f501a71f30f91762` | [`roms/gold/`](roms/gold/) | L0-L5 done (ported as the international ROM: L3 C 5,280 / I 130; L5 `make TREE=gold check`), L6 partial (character set) |
-| Pocket Camera (Hello Kitty) (prototype) | `0a323bddc4f0159cea76cf44ed0c1a3c` | [`roms/hello_kitty/`](roms/hello_kitty/) | L0-L2 done (own trace, 0 unresolved, observed in the core and BGB; symbol file, round trip byte-exact), L3 done (every routine and data block named; 0 placeholder), L4 done (RAM names, SRAM map, constants), L5 done (`src/`, `make TREE=hello_kitty check` byte-exact), L6 partial (the character set, 2026-11-22) |
-| Pocket Camera Prototype (Japan) ("DEBAGAME") | `19b50a5f67ef4f0d015e7d813370756e` as dumped (`1d8097de3497db8b182bcd2a984b6063`: the header-patched copy for BGB) | [`roms/prototype_debagame/`](roms/prototype_debagame/) | L0-L2 done (own trace, 0 unresolved, all code in bank $00; symbol file, round trip byte-exact without rgbfix; 97 % of the code run, 13 screens confirmed in BGB), L3 done (every routine named, mostly with the developers' names from two older builds; 109 leftover runs named `Leftover_BB_AAAA`, I), L4-L5 done (RAM names and `SEQ_*` constants; `make TREE=prototype_debagame check`, no rgbfix), L6 partial (the character set and the screen texts, 2026-11-22) |
-
-The ROMs are not in the repository (md5 values in §1.1; the owner supplies them outside it).
 
 ## Contents
 
@@ -317,17 +283,7 @@ md5sum game.gb                   # fdcfe686cf4df461e870b6e53b2b5a8b
 
 `sym_fix.py --const` writes the RAM names, the hardware, mode, state and sound constants and the character map into the listing (docs §1.1, §2.13, §2.14). After editing a table of `roms/jp_rev_a/disasm/`, rebuild the symbol file with `python3 tools/sym_build.py ROM` and run `python3 tools/check_repo_consistency.py --rom ROM --roundtrip` (0 failures, four byte-exact rebuilds plus the source tree), then `make source ROM=ROM`.
 
-## Disassembly status (Japanese Rev A)
-
-| Level | State |
-|---|---|
-| L0 ROM identified, header, banks | done |
-| L1 every byte typed (code, data, padding, text) | done |
-| L2 code proven by a static trace and observed in emulators | done |
-| L3 every routine and asset named | done: no `?` name, no doubtful row; the `I` names are all proven unused |
-| L4 RAM names and constants in the source | done |
-| L5 buildable, editable source tree (committed `.asm`, split assets) | done: `roms/jp_rev_a/src/`, `make check` |
-| L6 understanding | partial |
+## Details
 
 Details and counts: [`docs/01_toolchain_and_status.md`](docs/01_toolchain_and_status.md) and [`roms/jp_rev_a/`](roms/jp_rev_a/). The overview of the findings (the ROM maps, what was settled): [`docs/00_overview.md`](docs/00_overview.md).
 

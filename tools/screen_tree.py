@@ -12,6 +12,8 @@
                 and its caption from `name`
                 a forced row with a `parent` (the screen the code says leads there) is drawn in the tree instead, panel and
                 arrow dashed in orange (evidence I); a `note` column adds a line under its screenshot
+Arrows: one colour per source panel (all the arrows leaving a panel), different colours for panels whose arrows cross or run close;
+                dashed orange = evidence I
 --cancel CSV    tools/screen_cancel.py: B back to the panel it came from = a two-headed arrow; B elsewhere = a note under the screenshot
 --lr            left to right (power-on at the left), columns = steps from power-on, packed top-down; else graphviz top-down
 --names CSV     mode, state, name: the caption of each screenshot; the text before ':' of the first name titles the panel
@@ -152,7 +154,7 @@ for pid, p in P.items():
     p['fromh'] = max([len(came_from(k)) for k in p['cells']] + [0]) * LH + 4
     p['grid'] = (c, r); p['w'] = max(c * IW + (c + 1) * PADC, _M.textlength(p['title'], font=FP) + 24); p['h'] = TITH + r * (CAPH + IH + p['fromh']) + (r + 1) * 3
 M = 20; TOP = int(48 * Z) + int(26 * Z); INK = (40, 40, 40); EDGE = (70, 90, 130); LW = max(3, int(3 * Z)); AH = int(16 * Z)
-boxes = {}; draw_edges = []; dashes = []      # boxes: pid -> (x0, y0, w, h) in picture pixels; draw_edges: (points, label, two_heads, label_pos)
+boxes = {}; draw_edges = []; dashes = []; srcs = []      # boxes: pid -> (x0, y0, w, h) in picture pixels; draw_edges: (points, label, two_heads, label_pos)
 def bez(p0, p1, p2, p3, n=20):
     return [((1 - t) ** 3 * p0[0] + 3 * (1 - t) ** 2 * t * p1[0] + 3 * (1 - t) * t ** 2 * p2[0] + t ** 3 * p3[0],
              (1 - t) ** 3 * p0[1] + 3 * (1 - t) ** 2 * t * p1[1] + 3 * (1 - t) * t ** 2 * p2[1] + t ** 3 * p3[1]) for t in [i / n for i in range(n + 1)]]
@@ -221,7 +223,7 @@ if a.lr:
         if s_ == 'power': lab = P[d_]['how']
         elif (s_, d_) in E: lab = lab_of(s_, d_)
         else: lab = next(k for x_, y_, k in cancel_x if (x_, y_) == (s_, d_))
-        draw_edges.append((pts, lab, (s_, d_) in back, None)); dashes.append(P.get(d_, {}).get('hyp', False))
+        draw_edges.append((pts, lab, (s_, d_) in back, None)); dashes.append(P.get(d_, {}).get('hyp', False)); srcs.append(s_)
 else:
     DPI = 72.0
     dot = ['digraph G {', 'rankdir=TB; nodesep=0.15; ranksep=%s; splines=true; newrank=true;' % (a.ranksep or 0.35), 'node [shape=box, fixedsize=true, label=""];',
@@ -250,7 +252,7 @@ else:
         for i in range(0, len(pts) - 3, 3): poly += bez(*pts[i:i + 4])
         has = len(rest) >= 5
         draw_edges.append(([(gx(x), gy(y)) for x, y in poly], rest[0] if has else '', (s_, d_) in back,
-                           (gx(float(rest[1]) * DPI), gy(float(rest[2]) * DPI)) if has else None)); dashes.append(P.get(d_, {}).get('hyp', False))
+                           (gx(float(rest[1]) * DPI), gy(float(rest[2]) * DPI)) if has else None)); dashes.append(P.get(d_, {}).get('hyp', False)); srcs.append(s_)
 def label_at(pts, lab, lp):
     tw = _M.textlength(lab, font=FK)
     return (lp if lp else (pts[-1][0] - AH - tw / 2 - 8, pts[-1][1] - 13 * Z)), tw
@@ -299,14 +301,39 @@ def dashed(pts, col, on=14, off=9):
             if draw_: d.line([(x1 + (x2 - x1) * t / L, y1 + (y2 - y1) * t / L), (x1 + (x2 - x1) * (t + step) / L, y1 + (y2 - y1) * (t + step) / L)], fill=col, width=LW)
             t += step; run += step
             if run >= (on if draw_ else off): run = 0.0; draw_ = not draw_
-for (pts, lab, two, lp), dsh in zip(draw_edges, dashes):
+# one colour per source panel: all the arrows leaving a panel share it; two panels whose arrows come close to each other (within
+# 40 px, so they cross or run side by side) get different colours (greedy colouring, the panel with most neighbours first)
+PALETTE = [(31, 100, 180), (200, 30, 40), (30, 140, 50), (130, 70, 180), (0, 140, 150), (190, 60, 150), (120, 85, 40), (20, 30, 110),
+           (110, 140, 0), (90, 90, 90)]     # ten hues far apart (no second green or blue); orange is kept for evidence I
+src_pts = collections.defaultdict(list)
+for (pts, *_), s_ in zip(draw_edges, srcs):
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        n_ = max(1, int(math.hypot(x2 - x1, y2 - y1) // 6)); src_pts[s_] += [(x1 + (x2 - x1) * i / n_, y1 + (y2 - y1) * i / n_) for i in range(n_)]
+NEAR = 40 * Z
+src_np = {k: np.array(v) for k, v in src_pts.items()}; keys_ = sorted(src_np, key=str); near = collections.defaultdict(set)
+for i, k1 in enumerate(keys_):
+    for k2 in keys_[i + 1:]:
+        A, B_ = src_np[k1], src_np[k2]
+        if A[:, 0].max() + NEAR < B_[:, 0].min() or B_[:, 0].max() + NEAR < A[:, 0].min(): continue
+        if A[:, 1].max() + NEAR < B_[:, 1].min() or B_[:, 1].max() + NEAR < A[:, 1].min(): continue
+        dmin = min(np.sqrt(((A[j:j + 400, None, :] - B_[None, :, :]) ** 2).sum(-1)).min() for j in range(0, len(A), 400))
+        if dmin < NEAR: near[k1].add(k2); near[k2].add(k1)
+src_col = {}
+for k in sorted(keys_, key=lambda k: (-len(near[k]), str(k))):
+    used = {src_col[n] for n in near[k] if n in src_col}
+    free_ = [c for c in range(len(PALETTE)) if c not in used]     # of the free colours, the least used so far: the groups spread over the palette
+    cnt = collections.Counter(src_col.values())
+    src_col[k] = min(free_, key=lambda c: (cnt[c], c)) if free_ else min(range(len(PALETTE)), key=lambda c: sum(src_col.get(n) == c for n in near[k]))
+ecol = [PALETTE[src_col[s_]] for s_ in srcs]
+for (pts, lab, two, lp), dsh, col_ in zip(draw_edges, dashes, ecol):
+    EDGE = HYP if dsh else col_
     if dsh: dashed(pts, HYP)
     else: d.line(pts, fill=EDGE, width=LW, joint='curve')
-    EDGE_ = EDGE; head(pts[-3], pts[-1])
+    head(pts[-3], pts[-1])
     if two: head(pts[2], pts[0])
-for (pts, lab, two, lp), dsh in zip(draw_edges, dashes):
+for (pts, lab, two, lp), dsh, col_ in zip(draw_edges, dashes, ecol):
     if not lab: continue
-    (lx, ly), tw = label_at(pts, lab, lp); c_ = HYP if dsh else EDGE
+    (lx, ly), tw = label_at(pts, lab, lp); c_ = HYP if dsh else col_
     d.rounded_rectangle([lx - tw / 2 - 5, ly - 9 * Z, lx + tw / 2 + 5, ly + 9 * Z], radius=4, fill='white', outline=c_, width=2)
     d.text((lx - tw / 2, ly - 8 * Z), lab, fill=c_, font=FK)
 def draw_cell(k, path, x, y, dashed=False):

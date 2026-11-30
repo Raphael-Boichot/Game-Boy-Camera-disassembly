@@ -882,8 +882,8 @@ for _f, _title in (('jp_rev_a', 'Pocket Camera (Japan) (Rev A)'), ('us_eu', 'Gam
     _own = _levels(rd('roms/%s/README.md' % _f))
     _sec = _RM.split('\n## ')
     _road = next((_levels(x) for x in _sec if x.startswith(_title)), {})
-    _m = re.search(r'^\| %s \| ([^\n]+)\|$' % re.escape(_title), _RD, re.M)
-    _sum = dict(zip(_LV, [c.strip() for c in _m.group(1).split('|')])) if _m else {}
+    _m = re.search(r'^\| %s(?: \([^|]*\))? \| ([^\n]+)\|$' % re.escape(_title), _RD, re.M)   # the ROM table: md5, folder, L0-L6 (the last seven cells)
+    _sum = dict(zip(_LV, [c.strip() for c in _m.group(1).split('|')][-7:])) if _m else {}
     for _l in _LV:
         _v = {_own.get(_l), _road.get(_l), _sum.get(_l)}
         if len(_v) != 1 or None in _v: bad('levels', '%s %s: README of the ROM says %s, ROADMAP.md %s, README.md summary %s' % (_f, _l, _own.get(_l), _road.get(_l), _sum.get(_l)))
