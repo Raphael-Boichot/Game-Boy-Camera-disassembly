@@ -59,7 +59,7 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 **Screens reached in BGB** (2026-11-08; the boot row holds the boot screen, the calibration check and the factory calibration)
 
 ![Screens (mode, state) reached in BGB](roms/jp_rev_a/jp_screen_tree.png)
-
+<!-- CLAUDE-FIXME: use different colors for arrows (same color for a bunch of arrows originating from the same menu source, but different groups of colors to distinguish between them when they cross), it's barely readable as it, same for all trees-->
 **Unused assets** (`tools/retail_unused_sheet.py`): the assets that no emulator replay put on screen in a run without state pokes (TCRF graphics, the unused screens drawn from their maps, blocks never shown or shown only in forced runs; docs §16.24). The scraps, the sounds never requested and the evidence of each block are in [`really_unused.md`](roms/jp_rev_a/experiments/unidentified/really_unused.md) and its evidence sheet [`really_unused.png`](tcrf_check/assets/unidentified/really_unused.png).
 
 ![The unused assets of the Japanese ROM](roms/jp_rev_a/assets/unused_sheet_jp.png)
