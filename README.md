@@ -110,7 +110,7 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 |---|---|---|---|
 | Game Boy Camera (USA, Europe), Game Boy Camera Gold | `00A-8BB-3AE` | `07:4A8B` `$35` -> `$00` | `0x1CA8B`: `$35` -> `$00` |
 | Pocket Camera (Japan) | `00A-CEB-3AE` | `07:4ACE` `$35` -> `$00` | `0x1CACE`: `$35` -> `$00` |
-
+<!-- CLAUDE-FIXME: precise that XX:XXXX is bank:offset -->
 The codes are derived from the byte changes that were tested in BGB, not tried on a Game Genie: digits 1-2 = new value, 3-6 = address, 7 and 9 = the expected old value `$35` (the 8th digit is not part of either). The Hello Kitty and prototype ROMs have no such routine.
 
 ### Game Boy Camera (USA, Europe)
