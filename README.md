@@ -219,7 +219,7 @@ A hardware tester, デバガメテスター ("Debagame Tester") SECOND IMPACT Ve
 **Unused assets** (`tools/proto_unused_sheet.py`; every unused block in [`assets/unused_proto.csv`](roms/prototype_debagame/assets/unused_proto.csv); every text in clear, source, listings and PC memory strings, in [`assets/text_sections_proto.csv`](roms/prototype_debagame/assets/text_sections_proto.csv)): the graphics documented by [TCRF](https://tcrf.net/Proto:Game_Boy_Camera) (fourteen pictures, the NEO logo, the editor UI, the arrow cursor), located byte-exact and named `Unused_TCRF_*`, and what this project found besides them.
 
 ![The unused assets of the prototype](roms/prototype_debagame/assets/unused_sheet_proto.png)
-
+<!-- CLAUDE-FIXME: drawing X FACEX are 4 frames used in the Japanese / international / Zelda rom, find the tiles (probably scrambled) and mention it. IF they are a variant, mention it too-->
 **Highlights**
 
 *The older builds' title screens* (2026-11-22, `tools/proto_build_history.py`; C for the bytes, I for the order): the spare banks keep the title map of three older builds next to their code. From left to right: this build, SECOND IMPACT Ver10.24 (bank `$01`); SECOND IMPACT Ver2.00 (bank `$2D`, beside the code of symbol table `$2A`); a different title, デバガメテスター NEO Ver1.00, with a new logo (bank `$38`, beside the code of symbol table `$35`); SECOND IMPACT Ver2.00 again (bank `$21`, beside the code of bank `$20`; its logo tiles come out shifted, the tile set being found by one glyph only). Each is drawn with the tile set of its own bank. They give two lines of the tester from Ver2.00: SECOND IMPACT, ending in this build, and NEO ([`roms/prototype_debagame/`](roms/prototype_debagame/README.md), "The bank 0 of the older builds").
