@@ -197,7 +197,7 @@ The names now stand at **C 5,274 / I 137 (international)** and **C 5,249 / I 161
   * `17:7940` holds tick-rule tiles instead of the Japanese animation-title letters, renamed after its tick tiles;
   * the wild frame page 5 tiles are a new picture (TCRF: Wario Land) and its lateral strips are real tiles, all `$FF` in Japan.
 * **Left I (9):**
-  * the eight `TileGap_*` blocks, byte-equal to Japan. Their Japanese note says no copy reads them, but this build's coverage records reads (through the VBlank copy queue and the parlor page loader), so the claim is not checked;
+  * the eight `TileGap_*` blocks, byte-equal to Japan. Their Japanese note says no copy reads them, and this build's coverage recorded reads (through the VBlank copy queue and the parlor page loader); **checked 2026-11-29 (C):** in the recipe runs with the sensor model, which keep the organic and the forced reads apart (`trace/cov_us_recipe.npz`), the five blocks that keep the name (`1A:5160`, `1C:5620`, `1C:5BC0`, `1C:5CC0`, `1C:5D20`) are read only by the forced part (6 to 32 bytes each) and by no organic run, so the Japanese note holds for play: the reads are those of forced states;
   * the 6-byte `1D:7C3A`.
 
 The Gold ROM takes the same 31 names (same bytes at the same addresses).
