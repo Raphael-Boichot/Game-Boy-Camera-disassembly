@@ -12,11 +12,12 @@ only acts where bank 8 is mapped: no other bank holds $07 at $5332 in either ROM
 of the README). Not tried on a Game Genie.
 Check in the core, keys only: a five-photo save made by keys (as tools/jp/bgb_print_options.py makes it), the album, photo 1, its
 menu, the print screen 1C:03, Select, Down, Right, A = the wild-frame picker (1C:0D), then Right eight times; the page byte $D5FF
-is read after each press, and the bytes of page 7 (33:6800) read by the CPU are counted; unpatched, then patched.
+is read after each press, and the bytes of page 7 (33:6800) read by the CPU are counted; unpatched, then patched. --shot: the same
+key path in BGB on the patched ROM and the five-photo save, its end screen (page 7) saved as the picture.
 """
 import argparse, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ap = argparse.ArgumentParser(); ap.add_argument('rom'); ap.add_argument('--shot'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('rom'); ap.add_argument('--shot', help='a picture of page 7 in the patched ROM, taken in BGB (the core does not draw the mid-frame tile-data switch of the picker)'); a = ap.parse_args()
 os.environ['GBCAM_ROM'] = os.path.abspath(a.rom)
 import lib; from lib import g
 KEY = dict(Right=g.RIGHT, Left=g.LEFT, Up=g.UP, Down=g.DOWN, A=g.A, B=g.B, Select=g.SELECT, Start=g.START)
@@ -45,7 +46,8 @@ def run(patched):
     if patched:
         p = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'wild8_patched.gb'); r = bytearray(ROM); r[OFF] = 0x08; open(p, 'wb').write(r); g.load_rom(p)
     else: g.load_rom(a.rom)
-    sav = make_photos5(); g.set_organic(1); g.reset(sav); g.L.gb_attach_printer(1); g.run(500)
+    global SAV5
+    sav = SAV5 = make_photos5(); g.set_organic(1); g.reset(sav); g.L.gb_attach_printer(1); g.run(500)
     def tap(k, hold, w): g.keys(KEY[k]); g.run(hold); g.keys(0); g.run(w)
     for k, h, w in ALBUM + [('Select', 4, 60), ('Down', 4, 60), ('Right', 4, 30), ('A', 4, 200)]: tap(k, h, w)
     assert lib.cur() == (0x1C, 0x0D), ('not the wild-frame picker', lib.cur())
@@ -58,6 +60,15 @@ def run(patched):
 for patched in (False, True):
     pages, read7, shot = run(patched)
     print('%-9s pages after each Right: %s; bytes of page 7 (33:6800) read: %d' % ('patched' if patched else 'unpatched', ' '.join(map(str, pages)), read7))
-    if patched and a.shot and shot is not None:
+    if patched and a.shot:                    # the picture from BGB (2026-11-30: the core's picture lacked the STAT split of the picker, docs §2)
+        import bgb_run, menu_screen_gif as M
         from PIL import Image
-        Image.fromarray(shot.astype('uint8')).resize((480, 432), Image.NEAREST).save(a.shot); print('screen of page 7 ->', a.shot)
+        d = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'wild8_bgb'); os.makedirs(d, exist_ok=True)
+        sv = os.path.join(d, 'photos5.sav'); open(sv, 'wb').write(SAV5)
+        p = os.path.join(d, 'wild8_patched.gb'); r = bytearray(ROM); r[OFF] = 0x08; open(p, 'wb').write(r)
+        seq = [('-', 1, 250)] + ALBUM + [('Select', 4, 60), ('Down', 4, 60), ('Right', 4, 30), ('A', 4, 200)] + [('Right', 4, 60)] * pages.index(7) + [('-', 1, 120)]
+        res = bgb_run.run(p, sv, os.path.join(d, 'page7'), seq, free=60)
+        page = res['st']['WRAM'][0x15FF] if res.get('st') else None
+        img = (255 - M.shot(res['shot']).astype('uint8') * 85).astype('uint8')
+        Image.fromarray(img).resize((480, 432), Image.NEAREST).save(a.shot)
+        print('BGB: end %s:%s, page byte %s; screen of page 7 -> %s' % (res['mode'], res['state'], page, a.shot))
