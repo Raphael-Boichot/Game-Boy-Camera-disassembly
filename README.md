@@ -86,7 +86,7 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 ![The factory calibration and the fast calibration sanity check, with the button combinations that open them](roms/jp_rev_a/experiments/secret/secret_calibration_screens.png)
 *Inputs and codes* (each checked in the code, in the project's core and in BGB; docs §15, §16.18; the lines of the [GameFAQs cheats page](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/cheats) and of [TCRF](https://tcrf.net/Game_Boy_Camera) are credited where they come from):
 
-**About the Game Genie codes of this README:** a Game Boy Camera cannot physically be plugged into a Game Genie, so these codes can only be tested in an emulator (BGB, or the project's core with the byte patched); none was tried on hardware.
+**About the Game Genie codes of this README:** a Game Boy Camera cannot physically be plugged into a Game Genie, so these codes can only be tested in an emulator (BGB, or the project's core with the byte patched); none was tried on hardware. Each code is therefore also given as a **hex-editor patch** (file offset in the `.gb` dump, old byte -> new byte), for a flashable camera cartridge: open a copy of the dump, check the old byte at the offset, write the new one, flash the copy. The offset of a banked address `BB:AAAA` is `BB × $4000 + AAAA − $4000` (bank 0: `AAAA`). No checksum needs fixing: none of these bytes is in the header (`$0134-$014C`, the only part the Game Boy checks), and the global checksum is not checked. A hex patch changes only the intended byte, where an emulator's Game Genie changes every bank that holds the old value at that address while it is mapped (in the Japanese dump the first title-music code also matches banks `$11` and `$1F`, the second bank `$11`, and the hot-spot code banks `$10` and `$2E`); the offsets and old values are checked against the dumps by `tools/gg_hex_patches.py`.
 
 
 | What | How | Source, check |
@@ -100,16 +100,16 @@ The reference build: L0-L5 done, L6 partial ([`roms/jp_rev_a/`](roms/jp_rev_a/RE
 | Print the music | on the SOUND I page hold Start, then A | GameFAQs; BGB with the printer, C |
 | RUN! RUN! RUN!: raise the flag | after winning, tap A as fast as possible | GameFAQs; BGB, C |
 | RUN! RUN! RUN! itself | 2,000 points or more in Space Fever II | GameFAQs; core, C |
-| The title music in full | Game Genie `453-B48-E6E` + `454-388-E6E` | TCRF; the patched byte is the song request at `08:73B4` / `08:7438`, C |
-| The eight extra hot-spot effects | Game Genie `0FD-199-F76` | TCRF; raises `ld d,$07` at `03:6D18` to `$0F`, C |
-| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-CEB-3AE` on both Game Boys (below) | this project; BGB, C; the real exchange: owner |
+| The title music in full | Game Genie `453-B48-E6E` + `454-388-E6E`; hex editor: `0x233B4` and `0x23438`, `$01` -> `$45` each | TCRF; the patched byte is the song request at `08:73B4` / `08:7438`, C |
+| The eight extra hot-spot effects | Game Genie `0FD-199-F76`; hex editor: `0x0ED19`, `$07` -> `$0F` | TCRF; raises `ld d,$07` at `03:6D18` to `$0F`, C |
+| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-CEB-3AE` on both Game Boys (below); hex editor: `0x1CACE`, `$35` -> `$00` | this project; BGB, C; the real exchange: owner |
 
 *Receiving by browsing the partner's album: in time by a hair on real Game Boys, too late in BGB, and a Game Genie code that removes the deadline* (Japanese, international and Gold ROMs). When the player who starts the exchange chooses to receive, the game asks the partner for a page of 8 thumbnails and waits for it at most 180 frames, 3 seconds (`LinkPick_RequestRemotePage`, `07:5126`; the counter is `Link_TimeoutTick`). A page is 2,055 byte exchanges, and each exchange costs about 5,980 CPU cycles (8 bits at the fixed serial clock of 8,192 Hz, a 275 µs timer pause that the code inserts between bytes, and the interrupt handlers of both units): about 175 frames on the wire alone, before the partner has even loaded its 8 thumbnails. On two real Game Boys the page arrives just in time (owner, 2026-11-29: "the deadline is missed in BGB and met by a hair in real exchange"), and so it does in the project's core, two units joined cycle by cycle: 1 tick of the 180 left, 0.4 frame before the deadline, and the photo is received (docs §13.9). In BGB, two linked units, the first page arrives after 201 frames and the next one, asked for with the receiver's D-pad, after 207: both too late, so the receiver always lands on the link error screen (message `$0C`); the core lands there too when its two units are run in coarser turns of 96 cycles. Exchanges started by the sender do not browse and are not affected. The Game Genie code below removes the deadline (`dec [hl]` -> `nop`, the only bank whose byte matches is bank 7): with it on both Game Boys, browsing works in BGB as well, the receiver browsing the partner's album page by page with the D-pad, picking a photo, the partner confirming with A and the photo transferred (BGB, docs §1.5), and the real exchange no longer depends on a fraction of a frame. Side effect: every link time-out is gone, so a cable pulled during a transfer leaves both units waiting instead of showing the error screen.
 
-| ROM | Game Genie | patch |
-|---|---|---|
-| Game Boy Camera (USA, Europe), Game Boy Camera Gold | `00A-8BB-3AE` | `07:4A8B` `$35` -> `$00` |
-| Pocket Camera (Japan) | `00A-CEB-3AE` | `07:4ACE` `$35` -> `$00` |
+| ROM | Game Genie | patch | hex editor (file offset) |
+|---|---|---|---|
+| Game Boy Camera (USA, Europe), Game Boy Camera Gold | `00A-8BB-3AE` | `07:4A8B` `$35` -> `$00` | `0x1CA8B`: `$35` -> `$00` |
+| Pocket Camera (Japan) | `00A-CEB-3AE` | `07:4ACE` `$35` -> `$00` | `0x1CACE`: `$35` -> `$00` |
 
 The codes are derived from the byte changes that were tested in BGB, not tried on a Game Genie: digits 1-2 = new value, 3-6 = address, 7 and 9 = the expected old value `$35` (the 8th digit is not part of either). The Hello Kitty and prototype ROMs have no such routine.
 
@@ -138,7 +138,7 @@ Ported from the Japanese tables: L0-L5 done, L6 partial ([`roms/us_eu/`](roms/us
 *An unused wild frame* (international and Gold ROMs, not on TCRF): the wild-frame table keeps 8 pages but the picker offers 7; the 8th is the Super Mario World frame without its TM mark (docs/20):
 
 ![The Super Mario World wild frame and its unused copy without TM](tcrf_check/assets/hidden/wild_frame_smw_unused.png)
-Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international and Gold ROMs): it raises the page count of `WildFramePicker_ReadKeys` from 7 to 8 (`ld c,$07` at `08:5331`, the byte `08:5332` `$07` -> `$08`; no other bank holds `$07` at `$5332`). In the project's core, keys only, the picker then goes 0-6, 7, 0 and reads the 4,480 bytes of page 7 (`tools/jp/wild_frame8_gg.py`, C in the core; the picture below is BGB's, with the patched byte; not tried on a Game Genie):
+Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international and Gold ROMs): it raises the page count of `WildFramePicker_ReadKeys` from 7 to 8 (`ld c,$07` at `08:5331`, the byte `08:5332` `$07` -> `$08`; no other bank holds `$07` at `$5332`; with a hex editor: file offset `0x21332`, `$07` -> `$08`). In the project's core, keys only, the picker then goes 0-6, 7, 0 and reads the 4,480 bytes of page 7 (`tools/jp/wild_frame8_gg.py`, C in the core; the picture below is BGB's, with the patched byte; not tried on a Game Genie):
 
 ![Wild frame No. 08 with the Game Genie code](tcrf_check/assets/hidden/wild_frame8_gg.png)
 *The unused result message*: strip `$07` is blank here (the Japanese section shows both builds).
@@ -150,8 +150,8 @@ Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international a
 | The real credits (with the two Sheriff scenes) | a RUN! RUN! RUN! record of 22:00 or lower, then USER > CREDITS | GameFAQs; BGB with the unlocking saves, C (docs §1.5) |
 | The 14 album B unlock conditions (B17-B30) | the counters of the GameFAQs list, at the page's thresholds; B19 needs 15 transferred pictures, not 5 | GameFAQs; the unlock routine `02:4D01` called at and below each threshold, C (docs §16.18) |
 | Stamps go the other way | hold A with a stamp selected | GameFAQs; BGB on both ROMs, C |
-| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section) | this project; BGB, C; the real exchange: owner |
-| The unused 8th wild frame | Game Genie `083-32A-FA6` (above) | this project; the core, C |
+| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section); hex editor: `0x1CA8B`, `$35` -> `$00` | this project; BGB, C; the real exchange: owner |
+| The unused 8th wild frame | Game Genie `083-32A-FA6` (above); hex editor: `0x21332`, `$07` -> `$08` | this project; the core, C |
 
 ### Game Boy Camera Gold (USA)
 
@@ -172,8 +172,8 @@ Ported from the Japanese symbol file with the international tools: L0-L5 done (a
 
 | What | How | Source, check |
 |---|---|---|
-| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section) | this project; BGB, C; the real exchange: owner |
-| The unused 8th wild frame | Game Genie `083-32A-FA6` (international section) | this project; the core, C |
+| Receive by browsing the partner's album in BGB (in time by a hair on real Game Boys) | Game Genie `00A-8BB-3AE` on both Game Boys (Japanese section); hex editor: `0x1CA8B`, `$35` -> `$00` | this project; BGB, C; the real exchange: owner |
+| The unused 8th wild frame | Game Genie `083-32A-FA6` (international section); hex editor: `0x21332`, `$07` -> `$08` | this project; the core, C |
 
 ### Pocket Camera (Hello Kitty) (prototype)
 
@@ -199,7 +199,7 @@ L0-L3 done (2026-11-12: every routine entry and every data block named, <!--f:ki
 
 | What | How | Source, check |
 |---|---|---|
-| The Pompompurin picture | Game Genie `183-63B-E6E` | TCRF (not tested here); BGB shows the screen with the mode byte forced to `$18`, I |
+| The Pompompurin picture | Game Genie `183-63B-E6E`; hex editor: `0x14363`, `$01` -> `$18` | TCRF (not tested here); BGB shows the screen with the mode byte forced to `$18`, I |
 | Print intensity | album print, on the print frame: hold START, then Up / Down move the squirrel between うすい (light) and こい (dark) | owner; BGB, C |
 | The ? lens slide show | camera live view, Down, Down (おもしろレンズ Ⓐ), A on the "?" lens, then wait: Hello Kitty pictures one after another in the camera frame | owner; BGB, C |
 | Four print error pictures | print with no printer connected: error #02 with one of four pictures drawn at random (`Rng_Next & 3`, table `06:4464`), the message sliding under it | owner; BGB (12 runs), C |
