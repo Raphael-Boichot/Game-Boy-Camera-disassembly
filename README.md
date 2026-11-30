@@ -308,7 +308,7 @@ Every public source the project used since the start, in one place, grouped by a
 **Other authors**
 - AntonioND, [gbcam-rev-engineer](https://github.com/AntonioND/gbcam-rev-engineer): measurements of the sensor registers, the P/M bits of `$A000` (§18.9).
 - [Andreas Hahne](https://github.com/HerrZatacke) (HerrZatacke): the sensor sniffing and the explanation of the dither matrix; [dither-pattern-gen](https://github.com/HerrZatacke/dither-pattern-gen) (`master` b153952): the dither-matrix cell order (§18.12).
-- [Cristofer Cruz](https://github.com/cristofercruz): the saves of Japanese cameras from a seller's box, so new and out of the factory (undisclosed at his request, but heavily analysed: §3, §11); [gb-camera-frames](https://github.com/cristofercruz/gb-camera-frames): the frame and wild-frame layout constants (§16.23).
+- [Cristofer Cruz](https://github.com/cristofercruz): the saves of Japanese cameras from a seller's box (undisclosed according to owner's request), so new and out of the factory (undisclosed at his request, but heavily analysed: §3, §11); [gb-camera-frames](https://github.com/cristofercruz/gb-camera-frames): the frame and wild-frame layout constants (§16.23).
 - Jonathan Traynor, "Secrets of the Pocket Camera" (jofamo.com, [Wayback copy of 2025-09-27](https://web.archive.org/web/20250927101352/https://www.jofamo.com/blog/secrets-of-the-pocket-camera)): claims on the Album B pictures, BGM 04, the P.VOICE and the character table (§16.27).
 - FunkyLizard, [Game Boy Camera - Menu Guide](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/map/63-menu-guide) (GameFAQs): a second reading of the menu tree (§16.11).
 - Vas Crabb, MAME `src/devices/bus/gameboy/camera.cpp`: the MAC-GBD window and a simple sensor model (§9, §18.12).
@@ -323,8 +323,6 @@ Every public source the project used since the start, in one place, grouped by a
 - [The Spriters Resource, Game Boy Camera](https://www.spriters-resource.com/game_boy_gbc/gameboycamera/): 16 sheets matched tile by tile against the ROM (§1.1.1, §16.13).
 - [Nintendo Wiki (Fandom), Totaka's Song](https://nintendo.fandom.com/wiki/Totaka%27s_Song): the tune of the "no blank frames" screen (§16.20).
 - [みんなで決めるゲーム音楽ベスト100まとめwiki, ポケットカメラ](https://w.atwiki.jp/gamemusicbest100/pages/6150.html): composers and a track list, matched against the song table (§16.37).
-
-Not public, so not listed: the real saves are the owner's and Cristofer Cruz's (§3, §11; only the three calibration saves of camera `CE10245109` are kept, in `sensor/calibration_saves/`); the ROMs (md5 above).
 
 ## Acknowledgements
 
