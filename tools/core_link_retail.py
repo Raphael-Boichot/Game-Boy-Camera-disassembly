@@ -20,6 +20,8 @@ Scenarios (each from power-on, both units):
   send_to_full    the initiator sends to a full album (CE10238211, 30 photos)
   cable_pulled    as send, the cable is taken out once the data transfer has started (no byte from then on)
   no_partner      the initiator presses A with nobody at the other end (every byte reads $FF: re-armed as responder, docs §14.2)
+--sniff DIR also writes one byte log per scenario, DIR/<scenario>.csv (link_protocol/sniff_logs/, columns in link_protocol/README.md):
+one row per serial byte, with the states of both units read when the clock unit starts the byte; unit A = the initiator.
 Writes the coverage of all scenarios (ex / dr / rdr, organic, no poke) and a report: scenario, unit, the end mode:state, the
 mode:state changes in order, bytes moved, the photo count $D561 at the end.
 """
@@ -28,7 +30,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 FOLDER = dict(jp='jp_rev_a', us='us_eu', gold='gold')
 ap = argparse.ArgumentParser(); ap.add_argument('tag', choices=list(FOLDER)); ap.add_argument('rom'); ap.add_argument('savedir')
-ap.add_argument('--out'); ap.add_argument('--report'); ap.add_argument('--only', help='comma-separated scenario names (a test)'); a = ap.parse_args()
+ap.add_argument('--out'); ap.add_argument('--report'); ap.add_argument('--only', help='comma-separated scenario names (a test)')
+ap.add_argument('--sniff', help='directory for the per-scenario byte logs'); a = ap.parse_args()
 TD = os.path.join(REPO, 'roms', FOLDER[a.tag], 'trace')
 OUT = a.out or os.path.join(TD, 'cov_%s_link.npz' % a.tag); REP = a.report or os.path.join(TD, 'link_core_%s.csv' % a.tag)
 FRAME, SL, N = 70224, 16, 1 << 20          # 16 cycles a slice: the first thumbnail page of the receive flow arrives with 1 tick of its 180 left; with 96 the latency added to each byte makes it miss (docs §13.9)
@@ -76,7 +79,21 @@ for name, ini, resp, after, cut in SCEN:
         if spec is None: continue
         sv = S(spec[0]); L.gb_cov_clear(); L.gb_reset(sv, len(sv)); L.gb_set_organic(1); L.gb_link_enable(1)
         U.append(dict(L=L, role=role, save=spec[0], t=0, keys=demo(spec[1]), modes=[], pend=None))
-    end = (max(len(u['keys']) for u in U) + after) * FRAME; moved = 0; pulled = False
+    end = (max(len(u['keys']) for u in U) + after) * FRAME; moved = 0; pulled = False; log = []
+    for k, u in enumerate(U): u['name'] = 'AB'[k]
+    def pk(x, ad): return x['L'].gb_peek(ad)
+    def phase(m):   # from the clock unit's link state: $DC44 connected, $DC51 stage (docs §14.3)
+        c, st = pk(m, 0xDC44), pk(m, 0xDC51)
+        if st == 0: return 'DATA' if c else 'HELLO'
+        return {1: 'PRELUDE' if c else 'INFO', 2: 'COMMAND', 3: 'SYNC'}.get(st, 'STAGE%d' % st)
+    def note(m, b):  # a row for the byte that unit m starts to clock (b = the byte it sends)
+        A = U[0]; B_ = U[1] if len(U) == 2 else None; ix = pk(m, 0xDC4C) << 8 | pk(m, 0xDC4D); ph = phase(m)
+        st = lambda x, ad: '%02X' % pk(x, ad) if x else ''
+        log.append(dict(n=len(log), frame=m['t'] // FRAME, master=m['name'], master_tx='%02X' % b, master_rx='FF', phase=ph,
+                        data_index=('first(not stored)' if ix == 0xFFFF else ix) if ph == 'DATA' else '',
+                        A_stage=pk(A, 0xDC51), B_stage=pk(B_, 0xDC51) if B_ else '', A_cmd=st(A, 0xDC56), B_cmd_rx=st(B_, 0xDC59),
+                        A_ready=st(A, 0xDC5B), B_ready=st(B_, 0xDC5B), delivered=0))
+        return log[-1]
     while min(u['t'] for u in U) < end:
         i = 0 if len(U) == 1 or U[0]['t'] <= U[1]['t'] else 1; u = U[i]; p = U[1 - i] if len(U) == 2 else None; L = u['L']
         f = u['t'] // FRAME; L.gb_set_keys(u['keys'][f] if f < len(u['keys']) else 0)
@@ -85,17 +102,25 @@ for name, ini, resp, after, cut in SCEN:
         if not u['modes'] or u['modes'][-1][:2] != m: u['modes'].append(m + (u['t'] // FRAME,))
         if cut == 'data' and moved > 64: pulled = True
         if p is None or pulled:                              # nobody at the other end, or the cable out: a clock unit reads $FF
-            if ev & 1: L.gb_link_set_rx(0xFF)
+            if ev & 1: note(u, L.gb_link_out()); L.gb_link_set_rx(0xFF)
             continue
         PL = p['L']
         if ev & 1:                                           # u clocks a byte
-            b = L.gb_link_out(); psc = PL.gb_link_sc()
-            if psc & 0x81 == 0x80: L.gb_link_set_rx(PL.gb_link_sb()); PL.gb_link_deliver(b, L.gb_link_cd()); moved += 1
-            elif psc & 0x81 == 0x81 and PL.gb_link_cd() > 0: L.gb_link_set_rx(PL.gb_link_out()); PL.gb_link_set_rx(b); moved += 1
-            else: L.gb_link_set_rx(0xFF); u['pend'] = b              # nobody armed yet: $FF unless the partner arms during the transfer
+            b = L.gb_link_out(); psc = PL.gb_link_sc(); row = note(u, b)
+            if psc & 0x81 == 0x80: rx = PL.gb_link_sb(); L.gb_link_set_rx(rx); PL.gb_link_deliver(b, L.gb_link_cd()); moved += 1; row.update(master_rx='%02X' % rx, delivered=1)
+            elif psc & 0x81 == 0x81 and PL.gb_link_cd() > 0: rx = PL.gb_link_out(); L.gb_link_set_rx(rx); PL.gb_link_set_rx(b); moved += 1; row.update(master_rx='%02X' % rx, delivered=1)
+            else: L.gb_link_set_rx(0xFF); u['pend'] = b; u['prow'] = row   # nobody armed yet: $FF unless the partner arms during the transfer
         if ev & 2 and p['pend'] is not None and PL.gb_link_cd() > 0:    # u arms during p's transfer
-            PL.gb_link_set_rx(L.gb_link_sb()); L.gb_link_deliver(p['pend'], PL.gb_link_cd()); p['pend'] = None; moved += 1
+            rx = L.gb_link_sb(); PL.gb_link_set_rx(rx); L.gb_link_deliver(p['pend'], PL.gb_link_cd()); p['pend'] = None; moved += 1; p['prow'].update(master_rx='%02X' % rx, delivered=1)
         if u['pend'] is not None and L.gb_link_cd() <= 0: u['pend'] = None
+    if a.sniff:
+        os.makedirs(a.sniff, exist_ok=True)
+        cols = ['n', 'frame', 'master', 'master_tx', 'master_rx', 'phase', 'initiator_tx', 'responder_tx', 'data_index', 'A_stage', 'B_stage', 'A_cmd', 'B_cmd_rx', 'A_ready', 'B_ready', 'delivered']
+        with open(os.path.join(a.sniff, name + '.csv'), 'w', newline='') as f:
+            w = csv.DictWriter(f, cols, lineterminator='\n'); w.writeheader()
+            for r in log:
+                r['initiator_tx'], r['responder_tx'] = (r['master_tx'], r['master_rx']) if r['master'] == 'A' else (r['master_rx'], r['master_tx'])
+                w.writerow(r)
     for u in U:
         L = u['L']; ex, dr, rd = arr(L, 'gb_cov_exec_ptr', N), arr(L, 'gb_cov_dread_ptr', N), arr(L, 'gb_cov_reader_ptr', N, C.c_uint32)
         mk = (RDR == 0) & (rd > 0); RDR[mk] = rd[mk]; EX[:] = np.where((EX == 1) | (ex == 1), 1, np.where((EX != 0) | (ex != 0), 2, 0)); DR[:] = np.maximum(DR, dr)   # ex: 1 = opcode byte (wins), 2 = operand

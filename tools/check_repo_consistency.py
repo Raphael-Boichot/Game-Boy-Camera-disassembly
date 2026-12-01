@@ -9,6 +9,7 @@ What it checks (each line of the report is one check)
   names      sym_names_jp.csv: tags C / I / ?, duplicate names, a name that carries another address than its own (only `_Part<addr>` / `_Cont` may),
              a `Map_*` label on a `Gfx` type row (and `Gfx_*` on a `Map` row; the type rows are applied in order, the last row wins, as in sym_build.py)
   maps       the layout maps of the Gold, Hello Kitty and prototype ROMs exist and the README shows them; with --rom-gold / --rom-kitty / --rom-proto they are redrawn and compared
+  romhash    with each --rom*, the ROM's SHA-256 and md5 are those of the ROM table of README.md
   trees      the screen trees of the Japanese, international, Hello Kitty and prototype ROMs (tools/make_screen_trees.py) are redrawn and compared, and README.md shows them; the reachability maps are shown in the README of their ROM folder, not in README.md
   proto      roms/prototype_debagame (--rom-proto, the image as dumped): the symbol-table CSV, trace, types, copy sites, byte classes, names and
              pocketcamera_proto.sym equal a fresh run of tools/proto_{symtab,trace,types}.py + sym_build.py, the counts its README quotes match,
@@ -888,6 +889,11 @@ for _f, _title in (('jp_rev_a', 'Pocket Camera (Japan) (Rev A)'), ('us_eu', 'Gam
         _v = {_own.get(_l), _road.get(_l), _sum.get(_l)}
         if len(_v) != 1 or None in _v: bad('levels', '%s %s: README of the ROM says %s, ROADMAP.md %s, README.md summary %s' % (_f, _l, _own.get(_l), _road.get(_l), _sum.get(_l)))
 if len(FAIL) == _nf2: ok('levels', 'the levels of the five ROMs agree in their READMEs, ROADMAP.md and the README.md summary')
+# ------------------------------------------------------------------ the ROM table of README.md: SHA-256 and md5 of every ROM given (2026-12-01)
+for _opt, _rp in (('--rom', A.rom), ('--rom-us', A.rom_us), ('--rom-gold', A.rom_gold), ('--rom-kitty', A.rom_kitty), ('--rom-proto', A.rom_proto)):
+    if not _rp or not os.path.exists(_rp): continue
+    _b = open(_rp, 'rb').read(); _h, _m5 = hashlib.sha256(_b).hexdigest(), hashlib.md5(_b).hexdigest()
+    (ok if re.search(r'`%s`<br>md5 `%s`' % (_h, _m5), _RD) else bad)('romhash', '%s: SHA-256 %s... and md5 %s in the ROM table of README.md' % (_opt, _h[:12], _m5))
 # ------------------------------------------------------------------ files and section references
 miss = []
 for _f, _t in RDOCS:                       # a link is relative to the file that holds it
