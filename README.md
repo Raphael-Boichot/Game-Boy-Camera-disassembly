@@ -1,5 +1,5 @@
 <!-- CLAUDE-FIXME: If you see this, keep this line as example and consider this way of communication as one communication channel to review the project in your consistency check -->
-# Status: ongoing human review
+## Status: under review
 
 # Game Boy Camera disassembly - the definitive (?) version
 
