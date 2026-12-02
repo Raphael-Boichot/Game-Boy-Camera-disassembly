@@ -326,4 +326,4 @@ Every public source the project used since the start, in one place, grouped by a
 
 ## Acknowledgements
 
-- All people from the Game Boy community that rendered this project possible: every author of the Sources above (listed there once, with what the project owes them) and, to name a few more: Jeff Frohwein (the starting point), Rabidrodent (comprehensive assets for validation), Furrtek (scope measurements of the printer head, through the printer disassembly). List to be continued.
+- All people from the Game Boy community that rendered this project possible: every author of the Sources above (listed there once, with what the project owes them) and, to name a few more: Jeff Frohwein (the starting point), Rabidrodent (comprehensive assets for validation). List to be continued.

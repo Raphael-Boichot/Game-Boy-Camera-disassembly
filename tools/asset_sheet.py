@@ -89,6 +89,14 @@ def _flow(items, y, d, img):
             for j, t in enumerate(al): d.text((X, Y + 16 * (len(cl) + j)), t, fill=(90, 90, 90), font=F)
             img.paste(im2, (X, Y + th))
     return y + max(sky) - G + 12
+def _rows(groups, y, d, img):
+    """Compact but aligned by category (owner 2026-12-02): one block per category, its small heading, then its items packed as in
+    _flow (tallest first, same-size items kept in the given order) within the block only; the next category starts below."""
+    for sub, items in groups:
+        if not items: continue
+        if img is not None: d.text((PAD, y), sub, fill=(40, 40, 40), font=FB)
+        y = _flow(items, y + 24, d, img) + 4
+    return y
 def _draw(img, title, subtitle, sections):
     d = ImageDraw.Draw(img if img is not None else Image.new('RGB', (8, 8))); y = PAD
     if img is not None:
@@ -97,7 +105,7 @@ def _draw(img, title, subtitle, sections):
     for head, col, items in sections:
         if not items: continue
         if img is not None: d.line([(PAD, y), (W - PAD, y)], fill=col, width=3); d.text((PAD, y + 6), head, fill=col, font=FB)
-        y = _flow(items, y + 30, d, img)
+        y = (_rows if isinstance(items[0][1], list) else _flow)(items, y + 30, d, img)   # (heading, [items]) groups: aligned rows
     return y
 def sheet(title, subtitle, sections, out, check=False, tag='sheet'):
     H = _draw(None, title, subtitle, sections) + PAD

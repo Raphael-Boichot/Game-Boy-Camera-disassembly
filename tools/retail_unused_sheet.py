@@ -46,7 +46,7 @@ def glyphs(codes):
         im.paste(A_.tile(R[o:o + 16]), (i % 16 * 9, i // 16 * 17)); im.paste(A_.tile(R[o + 16:o + 32]), (i % 16 * 9, i // 16 * 17 + 8))
     return im
 short = lambda n: n.replace('Unused_TCRF_', '').replace('_Gfx', '').replace('Gfx_', '')
-tcrf, own = [], []
+tcrf, own = [], []; cat = {}      # cat: the category (a row group of the sheet) of each item, by caption
 SCREENS = {('23', '5CC0'): ('14', '4000', 'the alternate stand-by screen of the image exchange'), ('25', '7820'): ('17', '5500', 'the one-page main menu with the "DEBA GAME" logo')}
 SKIP = {('14', '4000'), ('14', '4554'), ('17', '5500')}          # tile sets drawn through their screens
 for r in JPR:
@@ -58,16 +58,25 @@ for r in JPR:
     if k in SCREENS:
         tb, ta, cap = SCREENS[k]; T = loc(tb, ta)
         if not T: continue
-        own.append(('no loader: %s' % cap, adr + ', tiles %02X:%04X' % T, screen(b, ad, T[0], T[1]))); continue
+        own.append(('no loader: %s' % cap, adr + ', tiles %02X:%04X' % T, screen(b, ad, T[0], T[1]))); cat[own[-1][0]] = 'screens'; continue
     if r['kind'] == 'Map':
-        own.append(('%s: map, its tile set not drawn (bytes as grey)' % r['tier'], adr + ', ' + short(r['name']), greymap(g(b, ad, n)))); continue
+        own.append(('%s: map, its tile set not drawn (bytes as grey)' % r['tier'], adr + ', ' + short(r['name']), greymap(g(b, ad, n)))); cat[own[-1][0] + own[-1][1]] = 'maps'; continue
     pic = tiles(g(b, ad, n // 16 * 16))
     (tcrf if r['tier'] == 'TCRF' else own).append((short(r['name']) if r['tier'] == 'TCRF' else '%s: %s' % (r['tier'], short(r['name'])), adr, pic))
+    it = (tcrf if r['tier'] == 'TCRF' else own)[-1]
+    cat[it[0] + adr] = ('tpics' if n >= 800 else 'tsmall') if r['tier'] == 'TCRF' else {'forced only': 'forced'}.get(r['tier'], 'tiles')
 if a.tag != 'jp':
     own.append(('name font: Japanese codes $01-$55 that the keyboard cannot type', '2A:4000 + (c - 1) x 32', glyphs(list(range(0x01, 0x56)))))
     own.append(('name font: the Japanese Latin block, codes $C9-$F5', '2A:4000 + (c - 1) x 32', glyphs(list(range(0xC9, 0xF6)))))
+    for it in own[-2:]: cat[it[0]] = 'font'
+def groups(items, heads):   # compact but aligned by category (owner 2026-12-02): one block per category, in this order
+    key = lambda it: cat.get(it[0], cat.get(it[0] + it[1]))
+    G = [(h, [it for it in items if key(it) == k]) for k, h in heads]; assert sum(len(x) for _, x in G) == len(items), [it[:2] for it in items if key(it) not in dict(heads)]
+    return G
 OUT = os.path.join(REPO, 'roms', D, 'assets', 'unused_sheet_%s.png' % a.tag)
 sys.exit(A_.sheet('Unused assets, %s' % TITLE,
                   'Drawn from the ROM bytes x2 (16 tiles per row as stored): the REALLY unused assets of docs 16.24%s; scraps and sounds in roms/jp_rev_a/experiments/unidentified/really_unused.md.' % ('' if a.tag == 'jp' else ', found again in this ROM'),
-                  [('Documented by TCRF (https://tcrf.net/Game_Boy_Camera)', A_.TCRF_COL, tcrf), ('Not documented by TCRF (found by this project)', A_.OWN_COL, own)],
+                  [('Documented by TCRF (https://tcrf.net/Game_Boy_Camera)', A_.TCRF_COL, groups(tcrf, [('tpics', 'Pictures'), ('tsmall', 'Icons, tiles and text')])),
+                   ('Not documented by TCRF (found by this project)', A_.OWN_COL, groups(own, [('screens', 'Screens with no loader'), ('forced', 'Shown only when forced: the ball-head animation frames 5-8'),
+                     ('maps', 'Maps never shown (tile set unknown)'), ('tiles', 'Tiles never shown'), ('font', 'Name font: blocks the keyboard cannot type')]))],
                   OUT, a.check, 'retail_unused_sheet %s' % a.tag))
