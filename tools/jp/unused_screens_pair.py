@@ -13,7 +13,7 @@ assets; docs 16.24; owner 2026-11-28: "present side by side the two stand-by scr
    patched-ROM capture).
 All 160 x 144 at 6x, grey palette; neither unused screen has a loader in either ROM. A red frame marks the unused screens.
 Below the DEBA GAME menu (owner 2026-12-02): the translation of its Japanese boxes, with the name of the same item in the shipped
-Japanese menu and in the international ROM (docs §16.2, §16.25.4); the English plates (BASIC MODE, VIEW MODE, EDIT MODE, STATUS) as drawn.
+Japanese menu and in the international ROM (docs §16.2, §16.25.4); the English plates (BASIC MODE, VIEW MODE, EDIT MODE, STATUS) as drawn. Below the two stand-by screens: the translation of their text.
 """
 import os, sys
 import numpy as np
@@ -56,6 +56,12 @@ COLS = [0, 130, 280, 600, 790]; RH = 40; TT = TOP + 864 + 34
 im = Image.new('RGB', (xs[2] + 960 + M, TT + 44 + RH * (len(TR) + 1) + M), (255, 255, 255)); d = ImageDraw.Draw(im)
 d.text((xs[2], TT), 'The boxes of the DEBA GAME menu, translated', fill=(0, 0, 0), font=f1)
 for k, h in enumerate(('box', 'reading', 'meaning', 'shipped JP', 'international')): d.text((xs[2] + COLS[k], TT + 44), h, fill=(70, 70, 70), font=fh)
+d.text((xs[0], TT), 'The text of the two stand-by screens, translated', fill=(0, 0, 0), font=f1)
+ST = [('アイデアがいっぱい', 'aidea ga ippai', '"full of ideas" (both screens)'), ('任天堂', 'Nintendō', 'Nintendo (the unused screen only)')]
+SC = [0, 300, 560]
+for k, h in enumerate(('text', 'reading', 'meaning')): d.text((xs[0] + SC[k], TT + 44), h, fill=(70, 70, 70), font=fh)
+for j, row in enumerate(ST):
+    for k, t in enumerate(row): d.text((xs[0] + SC[k], TT + 44 + RH * (j + 1) - (4 if k == 0 else 0)), t, fill=(0, 0, 0), font=fj if k == 0 else fr)
 for j, row in enumerate(TR):
     y = TT + 44 + RH * (j + 1)
     for k, t in enumerate(row): d.text((xs[2] + COLS[k], y - (4 if k in (0, 3) else 0)), t, fill=(0, 0, 0), font=fj if k in (0, 3) else fr)
