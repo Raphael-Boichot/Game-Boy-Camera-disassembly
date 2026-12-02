@@ -12,6 +12,8 @@ assets; docs 16.24; owner 2026-11-28: "present side by side the two stand-by scr
 3. The unused one-page main menu with the "DEBA GAME" logo, map 25:7820 with the tiles 17:5500 (25_7820_map_screen.png: BGB,
    patched-ROM capture).
 All 160 x 144 at 6x, grey palette; neither unused screen has a loader in either ROM. A red frame marks the unused screens.
+Below the DEBA GAME menu (owner 2026-12-02): the translation of its Japanese boxes, with the name of the same item in the shipped
+Japanese menu and in the international ROM (docs §16.2, §16.25.4); the English plates (BASIC MODE, VIEW MODE, EDIT MODE, STATUS) as drawn.
 """
 import os, sys
 import numpy as np
@@ -44,7 +46,19 @@ CAP = [('Used: the stand-by screen the game shows', 'map 24:5180 + tiles 15:6C00
        ('Unused: the alternate stand-by screen', 'map 23:5CC0 + tiles 14:4000-502F, from the ROM bytes', 'no code loads the map or the tiles, in either ROM', True),
        ('Unused: the one-page main menu ("DEBA GAME")', 'map 25:7820 + tiles 17:5500-67FF; BGB, patched-ROM capture', 'no code loads the map or the tiles, in either ROM', True)]
 xs = [M, M + 960 + GAP, M + 2 * 960 + GAP + BIG]
-im = Image.new('RGB', (xs[2] + 960 + M, TOP + 864 + M), (255, 255, 255)); d = ImageDraw.Draw(im)
+TR = [('通信', 'tsūshin', 'communication', 'つうしん', 'LINK'), ('どみる', 'domiru', 'a coined word (docs §16.2)', 'どみーる', 'SHOW'),
+      ('撮る', 'toru', 'to shoot (a photo)', 'とる', 'SHOOT'), ('見る', 'miru', 'to look, to view', 'みる', 'VIEW'),
+      ('遊ぶ', 'asobu', 'to play', 'あそぶ', 'PLAY'), ('らくがき', 'rakugaki', 'doodle, scribble', 'らくがき', 'DOODLE'),
+      ('編集', 'henshū', 'editing', 'へんしゅう', 'EDIT')]
+_JP = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
+fj = ImageFont.truetype(_JP, 26) if os.path.exists(_JP) else f2; fh = fnt(22); fr = fnt(22, False)
+COLS = [0, 130, 280, 600, 790]; RH = 40; TT = TOP + 864 + 34
+im = Image.new('RGB', (xs[2] + 960 + M, TT + 44 + RH * (len(TR) + 1) + M), (255, 255, 255)); d = ImageDraw.Draw(im)
+d.text((xs[2], TT), 'The boxes of the DEBA GAME menu, translated', fill=(0, 0, 0), font=f1)
+for k, h in enumerate(('box', 'reading', 'meaning', 'shipped JP', 'international')): d.text((xs[2] + COLS[k], TT + 44), h, fill=(70, 70, 70), font=fh)
+for j, row in enumerate(TR):
+    y = TT + 44 + RH * (j + 1)
+    for k, t in enumerate(row): d.text((xs[2] + COLS[k], y - (4 if k in (0, 3) else 0)), t, fill=(0, 0, 0), font=fj if k in (0, 3) else fr)
 d.text((xs[0], 12), 'The image-exchange stand-by screen: used and unused', fill=(0, 0, 0), font=f0)
 d.text((xs[2], 12), 'An unused main menu', fill=(0, 0, 0), font=f0)
 d.line([(xs[2] - BIG // 2, 12), (xs[2] - BIG // 2, TOP + 864)], fill=(160, 160, 160), width=3)
