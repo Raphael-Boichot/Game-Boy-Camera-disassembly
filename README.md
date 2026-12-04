@@ -1,7 +1,6 @@
 <!-- CLAUDE-FIXME: If you see this, keep this line as example and consider this way of communication as one communication channel to review the project in your consistency check -->
+<!-- CLAUDE-FIXME: now you have datalogs in real time to confront to your findings, please correct the repository with these new data. As you can see, it is perfectly possible to a player to pick a picture from the othert player if he chooses receive before the other player choose sent (the sender has to confirm though). Fix the repository with these new findigs -->
 ## Status: under review
-
-To do: feed the machine with photo exchange sniffed protocol, carefully check the timing.
 
 # Game Boy Camera disassembly - the definitive (?) version
 
