@@ -69,7 +69,7 @@ The project notes (formerly one README) are split into one file per section; the
 | 13.7 | &nbsp;&nbsp;[Caveats and inconclusive points](13_coverage_run.md#137-caveats-and-inconclusive-points) | `13_coverage_run.md` |
 | 13.8 | &nbsp;&nbsp;[Files and how to reproduce](13_coverage_run.md#138-files-and-how-to-reproduce) | `13_coverage_run.md` |
 | 13.9 | &nbsp;&nbsp;[The rerun with the sensor model: one recipe for every ROM (2026-11-29, ROADMAP item 14)](13_coverage_run.md#139-the-rerun-with-the-sensor-model-one-recipe-for-every-rom-2026-11-29-roadmap-item-14) | `13_coverage_run.md` |
-| 14 | [Game Link Cable photo exchange: protocol and SRAM effects (sniffed with two cores)](14_link_cable_exchange.md#14-game-link-cable-photo-exchange-protocol-and-sram-effects-sniffed-with-two-cores) | `14_link_cable_exchange.md` |
+| 14 | [Game Link Cable photo exchange: protocol and SRAM effects (two emulated cameras, and a capture of real ones)](14_link_cable_exchange.md#14-game-link-cable-photo-exchange-protocol-and-sram-effects-two-emulated-cameras-and-a-capture-of-real-ones) | `14_link_cable_exchange.md` |
 | 14.1 | &nbsp;&nbsp;[What the exchange does (summary)](14_link_cable_exchange.md#141-what-the-exchange-does-summary) | `14_link_cable_exchange.md` |
 | 14.2 | &nbsp;&nbsp;[Physical layer and timing (code, observed)](14_link_cable_exchange.md#142-physical-layer-and-timing-code-observed) | `14_link_cable_exchange.md` |
 | 14.3 | &nbsp;&nbsp;[Handshake and roles (code, observed)](14_link_cable_exchange.md#143-handshake-and-roles-code-observed) | `14_link_cable_exchange.md` |
@@ -79,6 +79,7 @@ The project notes (formerly one README) are split into one file per section; the
 | 14.7 | &nbsp;&nbsp;[Cancel, refusal, time-outs, unplugging (observed)](14_link_cable_exchange.md#147-cancel-refusal-time-outs-unplugging-observed) | `14_link_cable_exchange.md` |
 | 14.8 | &nbsp;&nbsp;[SRAM of the two cameras after the first example (reproduce)](14_link_cable_exchange.md#148-sram-of-the-two-cameras-after-the-first-example-reproduce) | `14_link_cable_exchange.md` |
 | 14.9 | &nbsp;&nbsp;[The former open points (all settled, 2026-11-29)](14_link_cable_exchange.md#149-the-former-open-points-all-settled-2026-11-29) | `14_link_cable_exchange.md` |
+| 14.10 | &nbsp;&nbsp;[The exchange on real Game Boys: the owner's logic-analyser capture (real, 2026-12-04)](14_link_cable_exchange.md#1410-the-exchange-on-real-game-boys-the-owners-logic-analyser-capture-real-2026-12-04) | `14_link_cable_exchange.md` |
 | 15 | [TCRF and unlock cross-check: what the unlocking saves reach, the documented-content checklist, code that "neve](15_tcrf_and_unlocks.md#15-tcrf-and-unlock-cross-check-what-the-unlocking-saves-reach-the-documented-content-checklist-code-that-never-ran) | `15_tcrf_and_unlocks.md` |
 | 15.1 | &nbsp;&nbsp;[Method](15_tcrf_and_unlocks.md#151-method) | `15_tcrf_and_unlocks.md` |
 | 15.2 | &nbsp;&nbsp;[Unlock-gated content: what the gates are (C)](15_tcrf_and_unlocks.md#152-unlock-gated-content-what-the-gates-are-c) | `15_tcrf_and_unlocks.md` |
@@ -143,6 +144,7 @@ The project notes (formerly one README) are split into one file per section; the
 | 17.8 | &nbsp;&nbsp;[The page layouts of the print job: the scripts at `08:552E-723D` and the progress packets at `08:54DE` (C)](17_printing.md#178-the-page-layouts-of-the-print-job-the-scripts-at-08552e-723d-and-the-progress-packets-at-0854de-c) | `17_printing.md` |
 | 17.9 | &nbsp;&nbsp;[Tools of this section](17_printing.md#179-tools-of-this-section) | `17_printing.md` |
 | 17.10 | &nbsp;&nbsp;[What the printer's own firmware says (cross-check with the Game Boy Printer disassembly)](17_printing.md#1710-what-the-printers-own-firmware-says-cross-check-with-the-game-boy-printer-disassembly) | `17_printing.md` |
+| 17.11 | &nbsp;&nbsp;[A real camera and a real printer: the owner's logic-analyser capture (2026-12-04)](17_printing.md#1711-a-real-camera-and-a-real-printer-the-owners-logic-analyser-capture-2026-12-04) | `17_printing.md` |
 | 18 | [The sensor registers: what the ROM sends, and what the camera does at boot, in calibration and in normal use](18_sensor_registers.md#18-the-sensor-registers-what-the-rom-sends-and-what-the-camera-does-at-boot-in-calibration-and-in-normal-use) | `18_sensor_registers.md` |
 | 18.1 | &nbsp;&nbsp;[The three phases in a few lines](18_sensor_registers.md#181-the-three-phases-in-a-few-lines) | `18_sensor_registers.md` |
 | 18.2 | &nbsp;&nbsp;[What the ROM writes, and the datasheet names](18_sensor_registers.md#182-what-the-rom-writes-and-the-datasheet-names) | `18_sensor_registers.md` |
@@ -159,6 +161,7 @@ The project notes (formerly one README) are split into one file per section; the
 | 18.13 | &nbsp;&nbsp;[More recordings: a second camera, the Hello Kitty and prototype ROMs, a zeroed vector, a calibration under strong light (2026-10-26)](18_sensor_registers.md#1813-more-recordings-a-second-camera-the-hello-kitty-and-prototype-roms-a-zeroed-vector-a-calibration-under-strong-light-2026-10-26) | `18_sensor_registers.md` |
 | 18.14 | &nbsp;&nbsp;[The prototype's sensor source, left as plain text in its ROM (2026-10-26)](18_sensor_registers.md#1814-the-prototypes-sensor-source-left-as-plain-text-in-its-rom-2026-10-26) | `18_sensor_registers.md` |
 | 18.15 | &nbsp;&nbsp;[Why the vector has 12 bytes for 5 bands, and which gain each band uses (2026-11-02)](18_sensor_registers.md#1815-why-the-vector-has-12-bytes-for-5-bands-and-which-gain-each-band-uses-2026-11-02) | `18_sensor_registers.md` |
+| 18.16 | &nbsp;&nbsp;[The raw sensor-bus captures: timing, and the cores' model (2026-12-04, C, real)](18_sensor_registers.md#1816-the-raw-sensor-bus-captures-timing-and-the-cores-model-2026-12-04-c-real) | `18_sensor_registers.md` |
 | 19 | [How the camera drives its sensor: a guide to the registers, the offset search, the calibration vector and the auto-exposure](19_sensor_guide.md#19-how-the-camera-drives-its-sensor-a-guide-to-the-registers-the-offset-search-the-calibration-vector-and-the-auto-exposure) | `19_sensor_guide.md` |
 | 19.1 | &nbsp;&nbsp;[The chain: CPU, MAC-GBD, sensor](19_sensor_guide.md#191-the-chain-cpu-mac-gbd-sensor) | `19_sensor_guide.md` |
 | 19.2 | &nbsp;&nbsp;[The registers that matter](19_sensor_guide.md#192-the-registers-that-matter) | `19_sensor_guide.md` |

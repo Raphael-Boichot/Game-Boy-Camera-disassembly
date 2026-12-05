@@ -20,6 +20,12 @@
 static int cam_pm_rule = 1;             /* the negative image of $A000 bits 2-1 = 00 when N = 0 (gb_cam_pm_rule(0): off, for checks) */
 static uint8_t cam_a000_seen;           /* every value of $A000 bits 2-1 seen at a capture start (bit k = value k) */
 static int cam_model = 1;               /* (item 14, 2026-11-29) the sensor model is the default; gb_cam_model(0) gives the old synthetic picture */
+/* (2026-12-05) the capture time with its N term: on the sensor bus of a real camera (the owner's logic-analyser captures,
+   real_sensor_datalogs/, tools/sensor_sal_check.py, sensor/real_datalogs_check.txt) the time from the MAC-GBD's RESET pulse to the end of
+   READ is 32,441 + 16 C M-cycles when N = 1 and 512 more when N = 0 (the sensor then sends 16,384 pixel clocks instead of 16,128): Pan
+   Docs' 32,446 + (N = 1 ? 0 : 512) + 16 C, counted from the CPU's write. Before 2026-12-05 the cores used 32,446 + 16 C for every N;
+   gb_cam_n_time(0) (GBCAM_CAPTURE_TIME=old) gives that again, for replays of older key logs. */
+static int cam_n_time = 1;
 static float cam_default_lux = 3.1f;    /* lux at the sensor face after a reset (gbcov.py sets it: a room at 300 lx, LED) */
 static float cam_scene[128 * 128], cam_volts[128 * 128];
 static float cam_w_scale = 1.0f, cam_kd = 0.011f, cam_noise = 0.002f;
@@ -86,6 +92,7 @@ static void cam_capture_model(void){
   }
 }
 void gb_cam_model(int on){ cam_model = on; }
+void gb_cam_n_time(int on){ cam_n_time = on; }
 void gb_cam_pm_rule(int on){ cam_pm_rule = on; }
 int gb_cam_a000_seen(void){ int r = cam_a000_seen; cam_a000_seen = 0; return r; }
 static uint8_t cam_log[8192][6]; static int cam_log_n;           /* every capture started: reg 1, reg 7, reg 0, C1, C0, first matrix byte */

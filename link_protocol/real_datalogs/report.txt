@@ -1,0 +1,63 @@
+Logic-analyser captures of the link port, real Game Boys (the owner, 2026-12-04), decoded by tools/real_link_logs.py.
+
+Camera to camera (Game_Boy_Camera_picture_exchange.sal, 308 s, 95240 bytes, 42 bursts):
+    30.223 s  hello + info      initiator SOUT; info initiator $03 (send, 3 photos), responder $03 (3 photos)
+    41.290 s  request           command $41 (photo 1) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges
+    56.759 s  hello, no answer  SOUT sends $29, the other unit answers $00 (not on the link screen)
+    57.513 s  hello, no answer  SOUT sends $29, the other unit answers $00 (not on the link screen)
+    61.699 s  hello + info      initiator SOUT; info initiator $02 (send, 2 photos), responder $04 (4 photos)
+    67.392 s  request           command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges
+    79.557 s  hello + info      initiator SOUT; info initiator $01 (send, 1 photos), responder $05 (5 photos)
+    83.105 s  request           command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges
+    98.600 s  hello + info      initiator SIN; info initiator $06 (send, 6 photos), responder $00 (0 photos)
+   103.472 s  request           command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges
+   113.601 s  hello, no answer  SIN sends $29, the other unit answers $00 (not on the link screen)
+   118.072 s  hello + info      initiator SIN; info initiator $05 (send, 5 photos), responder $01 (1 photos)
+   122.442 s  request           command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges
+   131.610 s  hello + info      initiator SIN; info initiator $04 (send, 4 photos), responder $02 (2 photos)
+   134.707 s  request           command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges
+   148.441 s  hello + info      initiator SIN; info initiator $03 (send, 3 photos), responder $03 (3 photos)
+   152.174 s  request           command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges
+   162.135 s  hello + info      initiator SIN; info initiator $02 (send, 2 photos), responder $04 (4 photos)
+   165.349 s  request           command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges
+   175.688 s  hello, no answer  SIN sends $29, the other unit answers $00 (not on the link screen)
+   177.664 s  hello + info      initiator SIN; info initiator $01 (send, 1 photos), responder $05 (5 photos)
+   180.777 s  request           command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges
+   198.780 s  hello + info      initiator SIN; info initiator $80 (receive, 0 photos), responder $06 (6 photos)
+   199.811 s  request           command $80 (thumbnail page) from the initiator; 18 SYNC exchanges, then 01/00; 2049 DATA exchanges; 177.3 frames from the prelude to the last byte
+   211.070 s  request           command $42 (photo 2) from the initiator; 5525 SYNC exchanges, then 01/00; 4097 DATA exchanges
+   228.414 s  hello + info      initiator SIN; info initiator $81 (receive, 1 photos), responder $05 (5 photos)
+   229.444 s  request           command $80 (thumbnail page) from the initiator; 20 SYNC exchanges, then 01/00; 2049 DATA exchanges; 174.2 frames from the prelude to the last byte
+   235.061 s  request           command $44 (photo 4) from the initiator; 7550 SYNC exchanges, then EF/00; 0 DATA exchanges (refused: $EF)
+   246.278 s  request           command $80 (thumbnail page) from the initiator; 18 SYNC exchanges, then 01/00; 2049 DATA exchanges; 177.3 frames from the prelude to the last byte
+   251.308 s  request           command $43 (photo 3) from the initiator; 2352 SYNC exchanges, then EF/00; 0 DATA exchanges (refused: $EF)
+   255.291 s  request           command $80 (thumbnail page) from the initiator; 27 SYNC exchanges, then 01/00; 2049 DATA exchanges; 174.5 frames from the prelude to the last byte
+   259.853 s  request           command $43 (photo 3) from the initiator; 1802 SYNC exchanges, then 01/00; 4097 DATA exchanges
+   271.335 s  hello + info      initiator SIN; info initiator $82 (receive, 2 photos), responder $04 (4 photos)
+   272.366 s  request           command $80 (thumbnail page) from the initiator; 24 SYNC exchanges, then 01/00; 2049 DATA exchanges; 177.8 frames from the prelude to the last byte
+   277.496 s  request           command $40 (photo 0) from the initiator; 2015 SYNC exchanges, then 01/00; 4097 DATA exchanges
+   291.549 s  hello + info      initiator SOUT; info initiator $03 (send, 3 photos), responder $03 (3 photos)
+   296.739 s  request           command $41 (photo 1) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges
+   308.893 s  hello + info      initiator SOUT; info initiator $02 (send, 2 photos), responder $04 (4 photos)
+   312.408 s  request           command $41 (photo 1) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges
+   322.092 s  hello + info      initiator SIN; info initiator $85 (receive, 5 photos), responder $01 (1 photos)
+   323.122 s  request           command $80 (thumbnail page) from the initiator; 24 SYNC exchanges, then 01/00; 2049 DATA exchanges; 174.3 frames from the prelude to the last byte
+   329.760 s  request           command $40 (photo 0) from the initiator; 2014 SYNC exchanges, then 01/00; 4097 DATA exchanges
+  thumbnail pages (receiver-led, the 180-frame deadline of LinkPick_RequestRemotePage counts from the request, just before the prelude):
+    6 pages, 174.2 to 177.8 frames from the prelude to the last byte: in time by 2.2 to 5.8 frames
+  photos transferred (4,097 DATA exchanges): 15; byte period in DATA 1.404 to 1.442 ms (8 bits = 0.977 ms at 8,192 Hz)
+
+Camera to printer (Game_Boy_Camera_print_sessions.sal, 181 s, 48482 bytes, 1005 packets, every checksum good):
+  packets: INIT 6, DATA 68, PRINT 8, INQUIRY 923
+  every reply starts with $81; byte period inside a packet 1.10 to 1.34 ms (median 1.16)
+  replies to DATA: $00 after an INQUIRY or INIT, $08 after another DATA; to the empty DATA and to PRINT: $08 (the last job: PRINT -> $04)
+  INQUIRY while the printer works: every 100.5 ms (100.4 to 147.3)
+  jobs (PRINT arguments: sheets, margins, palette, exposure):
+       8.923 s  PRINT 01 13 E4 40 after 9 bands: busy ($06) from the first INQUIRY, 0.114 s after PRINT, for 14.59 s; then $04 x 1
+      31.381 s  PRINT 01 03 E4 40 after 9 bands: busy ($06) from the first INQUIRY, 0.114 s after PRINT, for 13.48 s; then $04 x 1
+      52.735 s  PRINT 01 03 E4 40 after 9 bands: busy ($06) from the first INQUIRY, 0.113 s after PRINT, for 13.38 s; then $04 x 1
+      90.758 s  PRINT 01 13 E4 40 after 9 bands: busy ($06) from the first INQUIRY, 0.114 s after PRINT, for 14.49 s; then $04 x 1
+     131.325 s  PRINT 01 10 E4 40 after 3 bands: busy ($06) from the first INQUIRY, 0.113 s after PRINT, for 4.44 s; then $04 x 2, $00 x 2
+     141.907 s  PRINT 01 00 E4 40 after 7 bands: busy ($06) from the first INQUIRY, 0.114 s after PRINT, for 7.76 s; then $04 x 2, $00 x 2
+     154.264 s  PRINT 01 00 E4 40 after 5 bands: busy ($06) from the first INQUIRY, 0.114 s after PRINT, for 5.55 s; then $04 x 1
+     167.814 s  PRINT 01 13 E4 40 after 9 bands: busy ($06) from the first INQUIRY, 0.113 s after PRINT, for 14.49 s; then $04 x 1

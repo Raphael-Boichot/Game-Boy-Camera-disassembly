@@ -1,0 +1,43 @@
+burst,t_s,bytes,kind,detail,duration_s,frames_from_prelude,byte_period_ms
+0,30.223,2,hello + info,"initiator SOUT; info initiator $03 (send, 3 photos), responder $03 (3 photos)",,,
+1,41.290,4101,request,"command $41 (photo 1) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges",5.790,,1.410
+2,56.759,1,"hello, no answer","SOUT sends $29, the other unit answers $00 (not on the link screen)",,,
+3,57.513,1,"hello, no answer","SOUT sends $29, the other unit answers $00 (not on the link screen)",,,
+4,61.699,2,hello + info,"initiator SOUT; info initiator $02 (send, 2 photos), responder $04 (4 photos)",,,
+5,67.392,4101,request,"command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges",5.886,,1.435
+6,79.557,2,hello + info,"initiator SOUT; info initiator $01 (send, 1 photos), responder $05 (5 photos)",,,
+7,83.105,4101,request,"command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges",5.769,,1.404
+8,98.600,2,hello + info,"initiator SIN; info initiator $06 (send, 6 photos), responder $00 (0 photos)",,,
+9,103.472,4101,request,"command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges",5.886,,1.435
+10,113.601,1,"hello, no answer","SIN sends $29, the other unit answers $00 (not on the link screen)",,,
+11,118.072,2,hello + info,"initiator SIN; info initiator $05 (send, 5 photos), responder $01 (1 photos)",,,
+12,122.442,4101,request,"command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges",5.769,,1.406
+13,131.610,2,hello + info,"initiator SIN; info initiator $04 (send, 4 photos), responder $02 (2 photos)",,,
+14,134.707,4101,request,"command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges",5.886,,1.435
+15,148.441,2,hello + info,"initiator SIN; info initiator $03 (send, 3 photos), responder $03 (3 photos)",,,
+16,152.174,4101,request,"command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges",5.770,,1.404
+17,162.135,2,hello + info,"initiator SIN; info initiator $02 (send, 2 photos), responder $04 (4 photos)",,,
+18,165.349,4101,request,"command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges",5.886,,1.439
+19,175.688,1,"hello, no answer","SIN sends $29, the other unit answers $00 (not on the link screen)",,,
+20,177.664,2,hello + info,"initiator SIN; info initiator $01 (send, 1 photos), responder $05 (5 photos)",,,
+21,180.777,4101,request,"command $40 (photo 0) from the initiator; 2 SYNC exchanges, then 00/01; 4097 DATA exchanges",5.829,,1.417
+22,198.780,2,hello + info,"initiator SIN; info initiator $80 (receive, 0 photos), responder $06 (6 photos)",,,
+23,199.811,2069,request,"command $80 (thumbnail page) from the initiator; 18 SYNC exchanges, then 01/00; 2049 DATA exchanges",2.969,177.3,1.425
+24,211.070,9624,request,"command $42 (photo 2) from the initiator; 5525 SYNC exchanges, then 01/00; 4097 DATA exchanges",13.530,,1.405
+25,228.414,2,hello + info,"initiator SIN; info initiator $81 (receive, 1 photos), responder $05 (5 photos)",,,
+26,229.444,2071,request,"command $80 (thumbnail page) from the initiator; 20 SYNC exchanges, then 01/00; 2049 DATA exchanges",2.917,174.2,1.412
+27,235.061,7552,request,"command $44 (photo 4) from the initiator; 7550 SYNC exchanges, then EF/00; 0 DATA exchanges (refused: $EF)",10.548,,
+28,246.278,2069,request,"command $80 (thumbnail page) from the initiator; 18 SYNC exchanges, then 01/00; 2049 DATA exchanges",2.969,177.3,1.442
+29,251.308,2354,request,"command $43 (photo 3) from the initiator; 2352 SYNC exchanges, then EF/00; 0 DATA exchanges (refused: $EF)",3.309,,
+30,255.291,2078,request,"command $80 (thumbnail page) from the initiator; 27 SYNC exchanges, then 01/00; 2049 DATA exchanges",2.922,174.5,1.405
+31,259.853,5901,request,"command $43 (photo 3) from the initiator; 1802 SYNC exchanges, then 01/00; 4097 DATA exchanges",8.350,,1.415
+32,271.335,2,hello + info,"initiator SIN; info initiator $82 (receive, 2 photos), responder $04 (4 photos)",,,
+33,272.366,2075,request,"command $80 (thumbnail page) from the initiator; 24 SYNC exchanges, then 01/00; 2049 DATA exchanges",2.977,177.8,1.434
+34,277.496,6114,request,"command $40 (photo 0) from the initiator; 2015 SYNC exchanges, then 01/00; 4097 DATA exchanges",8.694,,1.424
+35,291.549,2,hello + info,"initiator SOUT; info initiator $03 (send, 3 photos), responder $03 (3 photos)",,,
+36,296.739,4101,request,"command $41 (photo 1) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges",5.839,,1.419
+37,308.893,2,hello + info,"initiator SOUT; info initiator $02 (send, 2 photos), responder $04 (4 photos)",,,
+38,312.408,4101,request,"command $41 (photo 1) from the initiator; 2 SYNC exchanges, then 01/00; 4097 DATA exchanges",5.883,,1.427
+39,322.092,2,hello + info,"initiator SIN; info initiator $85 (receive, 5 photos), responder $01 (1 photos)",,,
+40,323.122,2075,request,"command $80 (thumbnail page) from the initiator; 24 SYNC exchanges, then 01/00; 2049 DATA exchanges",2.919,174.3,1.404
+41,329.760,6113,request,"command $40 (photo 0) from the initiator; 2014 SYNC exchanges, then 01/00; 4097 DATA exchanges",8.714,,1.440

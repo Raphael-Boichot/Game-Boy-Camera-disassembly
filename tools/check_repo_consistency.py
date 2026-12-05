@@ -10,6 +10,7 @@ What it checks (each line of the report is one check)
              a `Map_*` label on a `Gfx` type row (and `Gfx_*` on a `Map` row; the type rows are applied in order, the last row wins, as in sym_build.py)
   maps       the layout maps of the Gold, Hello Kitty and prototype ROMs exist and the README shows them; with --rom-gold / --rom-kitty / --rom-proto they are redrawn and compared
   romhash    with each --rom*, the ROM's SHA-256 and md5 are those of the ROM table of README.md
+  realcap    the decoded captures of real hardware (link_protocol/real_datalogs/, sensor/real_datalogs_*) come out of the .sal files again
   trees      the screen trees of the Japanese, international, Hello Kitty and prototype ROMs (tools/make_screen_trees.py) are redrawn and compared, and README.md shows them; the reachability maps are shown in the README of their ROM folder, not in README.md
   proto      roms/prototype_debagame (--rom-proto, the image as dumped): the symbol-table CSV, trace, types, copy sites, byte classes, names and
              pocketcamera_proto.sym equal a fresh run of tools/proto_{symtab,trace,types}.py + sym_build.py, the counts its README quotes match,
@@ -326,7 +327,8 @@ if getattr(A, 'rom_proto', None):
 if getattr(A, 'rom_kitty', None):
     import numpy as np
     _t = tempfile.mkdtemp()                       # the forced runs of step 9 (tools/kitty_forced_runs.py) are deterministic: rerun and compare
-    _m = subprocess.run([sys.executable, 'tools/kitty_forced_runs.py', A.rom_kitty, '--out', os.path.join(_t, 'f.npz'), '--report', os.path.join(_t, 'f.csv')], capture_output=True, text=True, cwd=ROOT)
+    _OLDT = dict(os.environ, GBCAM_CAPTURE_TIME='old')   # (2026-12-05) these traces were made before the cores took the capture time's N term (docs §18.16)
+    _m = subprocess.run([sys.executable, 'tools/kitty_forced_runs.py', A.rom_kitty, '--out', os.path.join(_t, 'f.npz'), '--report', os.path.join(_t, 'f.csv')], capture_output=True, text=True, cwd=ROOT, env=_OLDT)
     _kd = os.path.join(ROOT, 'roms', 'hello_kitty', 'trace')
     if _m.returncode: bad('kitty', 'tools/kitty_forced_runs.py failed: %s' % (_m.stderr or _m.stdout)[-300:])
     elif open(os.path.join(_t, 'f.csv'), 'rb').read() != open(os.path.join(_kd, 'forced_runs_kitty.csv'), 'rb').read() or \
@@ -337,7 +339,7 @@ if getattr(A, 'rom_kitty', None):
     (ok if not _m.returncode else bad)('kitty', (_m.stdout or _m.stderr).strip()[-300:])
     _m = subprocess.run([sys.executable, 'tools/kitty_jp_crosscheck.py', '--check'], capture_output=True, text=True, cwd=ROOT)   # each never-run piece against the Japanese ROM
     (ok if not _m.returncode else bad)('kitty', (_m.stdout or _m.stderr).strip()[-300:])
-    _m = subprocess.run([sys.executable, 'tools/kitty_puzzle.py', A.rom_kitty, '--core', '--check'], capture_output=True, text=True, cwd=ROOT)   # the 15 puzzle campaign (deterministic)
+    _m = subprocess.run([sys.executable, 'tools/kitty_puzzle.py', A.rom_kitty, '--core', '--check'], capture_output=True, text=True, cwd=ROOT, env=_OLDT)   # the 15 puzzle campaign (deterministic)
     (ok if not _m.returncode else bad)('kitty', (_m.stdout or _m.stderr).strip()[-300:])
     if A.rom:                                                      # L4: RAM / SRAM tables, RAM names, constants, the SRAM map on the game's own saves
         _m = subprocess.run([sys.executable, 'tools/kitty_l4.py', A.rom_kitty, A.rom, '--check'], capture_output=True, text=True, cwd=ROOT)
@@ -889,6 +891,14 @@ for _f, _title in (('jp_rev_a', 'Pocket Camera (Japan) (Rev A)'), ('us_eu', 'Gam
         _v = {_own.get(_l), _road.get(_l), _sum.get(_l)}
         if len(_v) != 1 or None in _v: bad('levels', '%s %s: README of the ROM says %s, ROADMAP.md %s, README.md summary %s' % (_f, _l, _own.get(_l), _road.get(_l), _sum.get(_l)))
 if len(FAIL) == _nf2: ok('levels', 'the levels of the five ROMs agree in their READMEs, ROADMAP.md and the README.md summary')
+# ------------------------------------------------------------------ the owner's logic-analyser captures (2026-12-05): decoded again, the same files
+_rc = tempfile.mkdtemp(prefix='realcap_')
+_p1 = subprocess.run([sys.executable, 'tools/real_link_logs.py', '--out', _rc], capture_output=True, text=True, cwd=ROOT)
+_p2 = subprocess.run([sys.executable, 'tools/sensor_sal_check.py', '--out', os.path.join(_rc, 'cap.csv'), '--report', os.path.join(_rc, 'chk.txt')], capture_output=True, text=True, cwd=ROOT)
+for _new, _old in [(os.path.join(_rc, f), 'link_protocol/real_datalogs/' + f) for f in ('picture_exchange_bytes.csv', 'picture_exchange_bursts.csv', 'print_sessions_packets.csv', 'report.txt')] + \
+                  [(os.path.join(_rc, 'cap.csv'), 'sensor/real_datalogs_captures.csv'), (os.path.join(_rc, 'chk.txt'), 'sensor/real_datalogs_check.txt')]:
+    (ok if os.path.exists(_new) and open(_new, 'rb').read() == open(os.path.join(ROOT, _old), 'rb').read() else bad)('realcap', '%s: decoded again from the .sal captures, %s' % (_old, 'identical' if os.path.exists(_new) else 'failed: ' + (_p1.stderr + _p2.stderr)[-300:]))
+shutil.rmtree(_rc, ignore_errors=True)
 # ------------------------------------------------------------------ the ROM table of README.md: SHA-256 and md5 of every ROM given (2026-12-01)
 for _opt, _rp in (('--rom', A.rom), ('--rom-us', A.rom_us), ('--rom-gold', A.rom_gold), ('--rom-kitty', A.rom_kitty), ('--rom-proto', A.rom_proto)):
     if not _rp or not os.path.exists(_rp): continue

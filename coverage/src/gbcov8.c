@@ -229,7 +229,7 @@ static void wr(uint16_t a, uint8_t v){
   if(a<0xC000){
     if(g.rambank>=0x10){
       uint8_t r=a&0x7F; g.cam[r]=v;
-      if(r==0){ if((v&1) && g.cam_cd==0){ uint32_t ex=((uint32_t)g.cam[2]<<8)|g.cam[3]; g.cam_cd=4*(32446+16*ex); g.cam[0]|=1; cam_log_capture(); } else if(!(v&1)){ } }
+      if(r==0){ if((v&1) && g.cam_cd==0){ uint32_t ex=((uint32_t)g.cam[2]<<8)|g.cam[3]; g.cam_cd=4*(32446+16*ex+((cam_n_time && !(g.cam[1]&0x80))?512:0)); g.cam[0]|=1; cam_log_capture(); } else if(!(v&1)){ } }
       return;
     }
     if(g.ramen==0x0A) g.sram[((g.rambank&0xF)<<13)|(a-0xA000)]=v;

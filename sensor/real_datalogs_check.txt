@@ -1,0 +1,25 @@
+Raw sensor-bus captures of camera 1 (real_sensor_datalogs/*.sal, the owner, 2024) against sensor/*_rows.csv and the cores' sensor model
+(tools/sensor_sal_check.py; written by it).
+
+Calibration_procedure                    172 captures, 172 workbook rows (calibration_rows.csv): 172 equal, register for register, in order
+Exposure_strategy_Debagame               127 captures, 128 workbook rows (more_recordings/cam1_Exposure_strategy_Debagame.csv): 127 equal, register for register, in order
+Exposure_strategy_Hello_Kitty            152 captures, 153 workbook rows (more_recordings/cam1_Exposure_strategy_Hello_Kitty.csv): 152 equal, register for register, in order
+Exposure_strategy_regular_camera         207 captures, 208 workbook rows (live_rows.csv): 207 equal, register for register, in order
+Search_for_sensor_at_boot                 58 captures,  58 workbook rows (boot_rows.csv): 58 equal, register for register, in order
+Search_for_sensor_at_boot_Hello_Kitty     58 captures,  58 workbook rows (more_recordings/cam1_Search_for_sensor_at_boot_Hello_Kitty.csv): 58 equal, register for register, in order
+
+Exposure (START rising to READ rising), all 553 captures with C > 16: 15.2612 us x C + 4.78 us (largest residual 0.61 us).
+  16 M-cycles of 1,048,576 Hz are 15.2588 us: the step is 16 camera M-cycles; the camera clock reads 157 ppm slow on this analyser
+  (XCK during READ: 1.90765 us, nominal 2 M-cycles = 1.90735 us).
+
+READ length, by N (reg 1 bit 7) and VH:
+  N = 0 (VH 0/1, 347 captures): READ = 16384 XCK periods; RESET to end of READ = 32952.4 to 32954.0 + 16 C camera M-cycles
+  N = 1 (VH 3, 427 captures): READ = 16128 XCK periods; RESET to end of READ = 32440.5 to 32441.9 + 16 C camera M-cycles
+  RESET to START: 171.67 to 171.71 us (the 8 register loads, 11 XCK periods each)
+
+Against the cores (coverage/src/cam_model.h): the busy time after $A000 bit 0 was 32,446 + 16 C M-cycles for every N. From RESET
+(the first MAC-GBD action on these wires; the busy bit and the CPU write are not on them) to the end of READ the captures give
+32,441 + 16 C for N = 1 and 512 more for N = 0: Pan Docs' 32,446 + (N = 1 ? 0 : 512) + 16 C counts from the write, a few
+M-cycles earlier, and its N term is the 256 XCK periods (512 M-cycles) more that the sensor sends when N = 0. The cores use
+the N term since 2026-12-05 (GBCAM_CAPTURE_TIME=old: without it).
+All eight registers go to the sensor in every capture, N = 1 included (MAME sends registers 4-5 only when N = 0).

@@ -1,6 +1,8 @@
-# link_protocol — Game Link photo exchange logged between two emulated cameras (Pocket Camera Japan, Rev A)
+# link_protocol — the Game Link photo exchange: emulator logs and real captures
 
-**What these logs are.** Byte logs of the photo exchange between **two emulated cameras**: two instances of the project's link-capable emulator core (`coverage/src/gbcov8.c`, API `gb_run_link` / `gb_link_*`) joined by a modelled cable. They are **not captures of a physical Game Link Cable**. The protocol write-up is docs §14 of the findings README.
+Two kinds of logs: `real_datalogs/`, the owner's **logic-analyser captures of real Game Boys** (2026-12-04: a camera-to-camera session and a camera-to-printer session, section below), and `sniff_logs/`, byte logs between **two emulated cameras** (this section).
+
+**What the emulator logs are.** Byte logs of the photo exchange between **two emulated cameras**: two instances of the project's link-capable emulator core (`coverage/src/gbcov8.c`, API `gb_run_link` / `gb_link_*`) joined by a modelled cable. They are **not captures of a physical Game Link Cable**. The protocol write-up is docs §14 of the findings README.
 
 **How to reproduce them** (2026-12-01; they replace the logs of 2026-10, which a host script that was not kept had made):
 
@@ -38,5 +40,26 @@
 **Evidence and limits.**
 * The byte values and their order follow from the ROM code (docs §14, labelled **code**); these logs show them **in the emulator** (**observed**). The *timing* (frames, the length of the SYNC loops) is the emulator's.
 * A BGB-to-BGB exchange (two BGB instances joined with `-listen` / `-connect`; docs §16.6, `roms/jp_rev_a/experiments/bgb/results/link_run1.txt`, `link_intl_run1.txt`, `link_counters.txt`) gives the same SRAM result; BGB was not made to log the bytes.
-* On real hardware the owner's exchange between two Game Boys completes (docs §13.9, §14.9), but it was not recorded: no byte log of a physical cable exists.
+* On real hardware the exchange is now recorded byte by byte (`real_datalogs/`, below): every byte value and every phase of the emulator logs appear there, in the same order (docs §14.10).
 * On screen the exchange is LINK > TRANSFER > SEND / RECEIVE (Japanese つうしん > こうかん > あげる / もらう), the end screens read sent / received + GOOD (あげました / もらいました + よろしい).
+
+## real_datalogs — logic-analyser captures of real Game Boys (the owner, 2026-12-04)
+
+The owner probed the link port of a camera (`SOUT`: its serial out, `SIN`: its serial in, `CLOCK`) with a Saleae logic analyser at 24 MHz and kept the raw captures, `Game_Boy_Camera_picture_exchange.sal` (two real cameras, 308 s of exchanges) and `Game_Boy_Camera_print_sessions.sal` (a camera and a Pocket Printer, 181 s, eight print jobs). `tools/sal_read.py` reads `.sal` files without the Saleae software (the format is not documented: reverse-engineered here and self-checked on every chunk), and `tools/real_link_logs.py` turns the two captures into byte logs and a report:
+
+    python3 tools/real_link_logs.py        # -> real_datalogs/{picture_exchange_bytes,picture_exchange_bursts,print_sessions_packets}.csv, report.txt
+
+| file | what |
+|---|---|
+| `picture_exchange_bytes.csv` | every byte of the camera-to-camera capture: time, burst, the byte on `SOUT`, the byte on `SIN` (95,240 bytes) |
+| `picture_exchange_bursts.csv` | one row per burst (bytes less than 0.3 s apart), read with docs §14.3: hello and info bytes, or a request (prelude, command, SYNC until the first non-zero byte, DATA), its duration and byte period |
+| `print_sessions_packets.csv` | one row per printer packet (1,005): command, length, checksum, the printer's `$81` and status, time, gap since the previous packet, the PRINT arguments |
+| `report.txt` | the summary below |
+
+**What the camera-to-camera capture shows** (`report.txt`; docs §14.10):
+* 15 photos given, 11 of them in exchanges led by the sender and 4 led by the receiver; the cameras' hello `$29` / `$12`, the info byte with the receive bit, the prelude, the command (`$4n` photo *n*, `$80` thumbnail page), the SYNC loop and the 4,097 or 2,049 DATA exchanges are those of the code (§14.3), byte for byte.
+* **Receiving works on real Game Boys.** A player who chooses RECEIVE and presses A first leads the exchange; the other camera becomes the sender whatever its player had chosen, its album is browsed page by page, and its player confirms each photo with A or refuses with B (`$EF` in the SYNC loop, seen twice: the receiver went back to the thumbnails and asked again). The six thumbnail pages arrived 174.2 to 177.8 frames after their request, 2.2 to 5.8 frames before the 180-frame deadline; in BGB they arrive late (README, the Game Genie code is for emulators).
+* While the sender's player decides, the SYNC loop runs 1,802 to 7,550 exchanges (about 2.5 to 10.6 s); a hello with no camera answering reads `$00` (the partner was not on the link screen).
+* A byte exchange takes 1.404 to 1.442 ms in the DATA phase (8 bits at 8,192 Hz = 0.977 ms, then the code's pause).
+
+**What the camera-to-printer capture shows** (docs §17.11): 6 INIT, 68 DATA (640 bytes each, uncompressed), 8 PRINT and 923 INQUIRY packets, every checksum good, every reply `$81` + status; PRINT arguments `01 13 E4 40`, `01 03 E4 40` and a long job in three PRINTs `01 10`, `01 00`, `01 00` (3 + 7 + 5 bands); the printer reports busy (`$06`) at the first INQUIRY after PRINT and for 13.4 to 14.6 s for a 9-band photo with its feeds, the camera asking every 100.5 ms; bytes inside a packet 1.10 to 1.34 ms apart.

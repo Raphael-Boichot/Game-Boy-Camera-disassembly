@@ -165,6 +165,8 @@ L.gb_cam_default.argtypes = [C.c_float]; L.gb_cam_lux.restype = C.c_float
 DEFAULT_LUX = float(face_lux(300, light='led'))
 L.gb_cam_default(DEFAULT_LUX)
 if os.environ.get('GBCAM_SENSOR') == 'old': L.gb_cam_model(0)
+# (2026-12-05) the capture time with the N = 0 term measured on a real camera (cam_model.h); GBCAM_CAPTURE_TIME=old: 32,446 + 16 C for every N
+if os.environ.get('GBCAM_CAPTURE_TIME') == 'old': L.gb_cam_n_time(0)
 # $A000 bits 2-1 = 00 (P / M = 00 / 01): the model makes a negative image (AntonioND, MAME; docs §18.2), but only when reg 1 has N = 0: with
 # N = 1 the sensor ignores P and M. Only the prototype writes 00, with reg 1 = $E4 (N = 1, the 2-D mode; docs §18.13, §18.14: its source clears
 # $A000 bit 1 in exactly the N = 1 modes), so its picture stays positive and its exposure loop converges, as the owner's recording of the
