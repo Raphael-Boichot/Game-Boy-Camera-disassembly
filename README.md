@@ -1,6 +1,7 @@
 <!-- CLAUDE-FIXME: If you see this, keep this line as example and consider this way of communication as one communication channel to review the project in your consistency check -->
 <!-- CLAUDE-FIXME: keep this as open question to check when commenting the code: is there a way to reactivate the old debagame menu in regular roms?. I don't think, by why do devs let it within the rom ? same for the alternative waiting screen. the idea is to find a jump condition easy to reactivate. Do not use lot of effort doing this -->
 <!-- CLAUDE-FIXME: now you have datalogs in real time to confront to your findings, please correct the repository with these new data. As you can see, it is perfectly possible for a player to pick a picture from the other player (by scrolling small vignettes) if he chooses receive before the other player choose sent (the sender has to allows the transfer though). Fix the repository and your emulator and BGB automation with these new findings, it may execute other parts of code in basically all roms except prototype. Also, check your sensor model against the sensor sniffs, it may slighly change the behavior by adding dead exposure time-->
+<!-- CLAUDE-FIXME: carefully review any claim saying that picking images from the other camera is impossible "by a thin hair" because it's possible. Review the dedicated game genie code too.-->
 ## Status: under review
 
 # Game Boy Camera disassembly - the ultimate version
