@@ -20,6 +20,9 @@ Scenarios (each from power-on, both units):
   send_to_full    the initiator sends to a full album (CE10238211, 30 photos)
   cable_pulled    as send, the cable is taken out once the data transfer has started (no byte from then on)
   no_partner      the initiator presses A with nobody at the other end (every byte reads $FF: re-armed as responder, docs §14.2)
+  receive_scroll  (2026-12-05) as receive, from a full album (CE10238211, 30 photos): the receiver presses Right 30 times, page after
+                  page to the last one (positions 30-31 blank), then A on a photo; the responder confirms with A
+  receive_cable_pulled  (2026-12-05) as receive, the cable taken out during the first thumbnail page (the 180-frame deadline runs out)
 --sniff DIR also writes one byte log per scenario, DIR/<scenario>.csv (link_protocol/sniff_logs/, columns in link_protocol/README.md):
 one row per serial byte, with the states of both units read when the clock unit starts the byte; unit A = the initiator.
 Writes the coverage of all scenarios (ex / dr / rdr, organic, no poke) and a report: scenario, unit, the end mode:state, the
@@ -70,6 +73,10 @@ SCEN = [  # name, initiator (save, keys), responder (save, keys), free frames, c
     ('send_to_full', ('CE10785322', SEND), ('CE10238211', WAIT), 2500, None),
     ('cable_pulled', ('CE10785322', SEND), ('CE10063189', WAIT), 2500, 'data'),
     ('no_partner', ('CE10785322', SEND), None, 1500, None),
+    # (2026-12-05, after the owner's capture of real Game Boys, docs §14.10) the receiver browses page after page with the D-pad
+    ('receive_scroll', ('CE10063189', COMMON + [('Right', 8, 40), ('A', 8, 600)] + taps('Right', 30, 260) + [('A', 8, 600), ('A', 8, 600)]),
+                       ('CE10238211', WAIT + taps('-', 1, 900) + taps('A', 40, 300)), 3000, None),
+    ('receive_cable_pulled', ('CE10063189', RECV), ('CE10785322', RESP_A), 2500, 'data'),
 ]
 if a.only: SCEN = [x for x in SCEN if x[0] in a.only.split(',')]
 EX = np.zeros(N, np.uint8); DR = np.zeros(N, np.uint8); RDR = np.zeros(N, np.uint32); rows = []

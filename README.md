@@ -1,7 +1,5 @@
 <!-- CLAUDE-FIXME: If you see this, keep this line as example and consider this way of communication as one communication channel to review the project in your consistency check -->
 <!-- CLAUDE-FIXME: keep this as open question to check when commenting the code: is there a way to reactivate the old debagame menu or the alternative waiting screen in regular roms?. I don't think, but why do devs let it within the rom ?. the idea is to find a jump condition easy to reactivate with a game genie code for example. Do not use lot of effort doing this, just check -->
-<!-- CLAUDE-FIXME: now you have datalogs in real time to confront to your findings, please correct the repository with these new data. As you can see, it is perfectly possible for a player to pick a picture from the other player (by scrolling small vignettes) if he chooses receive before the other player choose sent (the sender has to allows the transfer though). Fix the repository and your emulator and BGB automation with these new findings, it may execute other parts of code in basically all roms except prototype. Also, check your sensor model against the sensor sniffs, it may slighly change the behavior by adding dead exposure time-->
-<!-- CLAUDE-FIXME: carefully review any claim saying that picking images from the other camera is impossible "by a thin hair" because it's possible. Review the dedicated game genie code too.-->
 ## Status: under review
 
 # Game Boy Camera disassembly - the ultimate version
@@ -249,8 +247,7 @@ The layout maps of the Gold, Hello Kitty and prototype ROMs are drawn by `python
 | [`tools/`](tools/) | the pipeline: static tracer, symbol-file builder, listing post-processor (`sym_fix.py`: tables, RAM names, constants, charmap), RAM / constant / state / charmap generators, doubts list, consistency checker |
 | [`tcrf_check/`](tcrf_check/) | TCRF only: the checklist of what the TCRF pages document, the pictures that answer its rows, the picture-matching tools |
 | [`roms/jp_rev_a/experiments/`](roms/jp_rev_a/experiments/), [`tools/jp/`](tools/jp/) | the Japanese-ROM experiments (BGB harness and probes, printer and link runs, forced runs, display tracking) and their scripts |
-| [`sensor/`](sensor/) | the sensor: real calibration saves, BGB sensor recordings, checks (with the decoded real captures) |
-| [`real_sensor_datalogs/`](real_sensor_datalogs/) | the owner's raw logic-analyser captures of a real camera's sensor bus (Saleae `.sal`; read by `tools/sal_read.py`, checked by `tools/sensor_sal_check.py`, docs §18.16) |
+| [`sensor/`](sensor/) | the sensor: real calibration saves, BGB sensor recordings, the owner's bus recordings of two real cameras with their raw logic-analyser captures (`recordings/`, Saleae `.sal`, read by `tools/sal_read.py`, checked by `tools/sensor_sal_check.py`, docs §18.16), checks |
 | [`coverage/`](coverage/) | the project's own emulator core, fuzzer and coverage results |
 | [`link_protocol/`](link_protocol/) | the Game Link Cable: the owner's logic-analyser captures of real Game Boys (`real_datalogs/`: two cameras, a camera and a printer; docs §14.10, §17.11) and byte logs between two emulated cameras (`sniff_logs/`) |
 | [`source/`](source/) | the owner's material: source pack, Spriters Resource sheets, TCRF pages and pictures, the cameras' SRAM summary |

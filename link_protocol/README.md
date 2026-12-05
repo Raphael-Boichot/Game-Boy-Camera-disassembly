@@ -36,6 +36,8 @@ Two kinds of logs: `real_datalogs/`, the owner's **logic-analyser captures of re
 | `send_to_full` | A sends to a full album: the info byte `$5E` (30 photos + the album-full bit 6) ends the exchange after 2 bytes | 2 |
 | `cable_pulled` | as `send`, the cable taken out once 64 bytes have moved: from then on the clock unit reads `$FF`; both units end in state `$13` of mode `$0E` | 66 |
 | `no_partner` | A presses A with no other unit: each hello reads `$FF` and A re-arms as responder (docs §14.7) | 3 |
+| `receive_scroll` | (2026-12-05, after the real capture) A (empty album) browses B's full album (30 photos) with the D-pad: pages `$80`, `$99`, `$9A`, `$9B` (page change forward, pages 1-3; the last page's positions 30-31 drawn blank), asks for photo 25 (`$59`), B confirms; the last 13 rows are later hellos | 14,454 |
+| `receive_cable_pulled` | (2026-12-05) as `receive`, the cable taken out during the first thumbnail page: A's 180-frame deadline runs out (link error, message `$0C`), B's own wait runs out too | 76 |
 
 **Evidence and limits.**
 * The byte values and their order follow from the ROM code (docs §14, labelled **code**); these logs show them **in the emulator** (**observed**). The *timing* (frames, the length of the SYNC loops) is the emulator's.

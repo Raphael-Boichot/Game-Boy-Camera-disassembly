@@ -1,21 +1,32 @@
-Raw sensor-bus captures of camera 1 (real_sensor_datalogs/*.sal, the owner, 2024) against sensor/*_rows.csv and the cores' sensor model
+Raw sensor-bus captures of cameras 1 and 2 (sensor/recordings/*/*.sal, the owner) against sensor/*_rows.csv and the cores' sensor model
 (tools/sensor_sal_check.py; written by it).
 
-Calibration_procedure                    172 captures, 172 workbook rows (calibration_rows.csv): 172 equal, register for register, in order
-Exposure_strategy_Debagame               127 captures, 128 workbook rows (more_recordings/cam1_Exposure_strategy_Debagame.csv): 127 equal, register for register, in order
-Exposure_strategy_Hello_Kitty            152 captures, 153 workbook rows (more_recordings/cam1_Exposure_strategy_Hello_Kitty.csv): 152 equal, register for register, in order
-Exposure_strategy_regular_camera         207 captures, 208 workbook rows (live_rows.csv): 207 equal, register for register, in order
-Search_for_sensor_at_boot                 58 captures,  58 workbook rows (boot_rows.csv): 58 equal, register for register, in order
-Search_for_sensor_at_boot_Hello_Kitty     58 captures,  58 workbook rows (more_recordings/cam1_Search_for_sensor_at_boot_Hello_Kitty.csv): 58 equal, register for register, in order
+camera1_2024/00_forced                               209 captures, 210 workbook rows (more_recordings/cam1_00_save.csv): 209 equal, register for register, in order
+camera1_2024/Calibration_procedure                   172 captures, 172 workbook rows (calibration_rows.csv): 172 equal, register for register, in order
+camera1_2024/Exposure_strategy_Debagame              127 captures, 128 workbook rows (more_recordings/cam1_Exposure_strategy_Debagame.csv): 127 equal, register for register, in order
+camera1_2024/Exposure_strategy_Hello_Kitty           152 captures, 153 workbook rows (more_recordings/cam1_Exposure_strategy_Hello_Kitty.csv): 152 equal, register for register, in order
+camera1_2024/Exposure_strategy_regular_camera        207 captures, 208 workbook rows (live_rows.csv): 207 equal, register for register, in order
+camera1_2024/Search_for_sensor_at_boot                58 captures,  58 workbook rows (boot_rows.csv): 58 equal, register for register, in order
+camera1_2024/Search_for_sensor_at_boot_Hello_Kitty    58 captures,  58 workbook rows (more_recordings/cam1_Search_for_sensor_at_boot_Hello_Kitty.csv): 58 equal, register for register, in order
+camera2/Boot                                          58 captures,  58 workbook rows (more_recordings/cam2_Boot.csv): 58 equal, register for register, in order
+camera2/Factory_reset                                164 captures, 164 workbook rows (more_recordings/cam2_Factory_reset.csv): 164 equal, register for register, in order
+camera2/Factory_reset_with_strong_light_source       540 captures, 540 workbook rows (more_recordings/cam2_Factory_reset_with_strong_light_source.csv): 540 equal, register for register, in order
+camera2/Normal_use                                   859 captures, 860 workbook rows (more_recordings/cam2_Normal_use.csv): 859 equal, register for register, in order
+camera2/Violent_exposure_change                      728 captures, 675 workbook rows (more_recordings/cam2_Violent_exposure_change.csv): 675 equal, register for register, in order, from capture 53 (the workbook starts 16.7 s into the recording)
 
-Exposure (START rising to READ rising), all 553 captures with C > 16: 15.2612 us x C + 4.78 us (largest residual 0.61 us).
-  16 M-cycles of 1,048,576 Hz are 15.2588 us: the step is 16 camera M-cycles; the camera clock reads 157 ppm slow on this analyser
-  (XCK during READ: 1.90765 us, nominal 2 M-cycles = 1.90735 us).
+camera1_2024: exposure (START rising to READ rising), 762 captures with C > 16: 15.2612 us x C + 4.78 us (largest residual 0.66 us);
+  16 M-cycles of 1,048,576 Hz are 15.2588 us: the step is 16 camera M-cycles, the camera clock reading 158 ppm slow on this analyser
+  (XCK during READ: 1.90765 us, nominal 2 M-cycles = 1.90735 us). READ length, by N (reg 1 bit 7) and VH:
+  N = 0 (VH 0/1, 416 captures): READ = 16384 XCK periods; RESET to end of READ = 32952.1 to 32954.0 + 16 C camera M-cycles
+  N = 1 (VH 3, 567 captures): READ = 16128 XCK periods; RESET to end of READ = 32440.5 to 32441.9 + 16 C camera M-cycles
 
-READ length, by N (reg 1 bit 7) and VH:
-  N = 0 (VH 0/1, 347 captures): READ = 16384 XCK periods; RESET to end of READ = 32952.4 to 32954.0 + 16 C camera M-cycles
-  N = 1 (VH 3, 427 captures): READ = 16128 XCK periods; RESET to end of READ = 32440.5 to 32441.9 + 16 C camera M-cycles
-  RESET to START: 171.67 to 171.71 us (the 8 register loads, 11 XCK periods each)
+camera2: exposure (START rising to READ rising), 1393 captures with C > 16: 15.2612 us x C + 4.77 us (largest residual 0.33 us);
+  16 M-cycles of 1,048,576 Hz are 15.2588 us: the step is 16 camera M-cycles, the camera clock reading 156 ppm slow on this analyser
+  (XCK during READ: 1.90765 us, nominal 2 M-cycles = 1.90735 us). READ length, by N (reg 1 bit 7) and VH:
+  N = 0 (VH 0/1, 1245 captures): READ = 16384 XCK periods; RESET to end of READ = 32952.6 to 32954.3 + 16 C camera M-cycles
+  N = 1 (VH 3, 1104 captures): READ = 16128 XCK periods; RESET to end of READ = 32440.4 to 32441.6 + 16 C camera M-cycles
+
+RESET to START, every capture: 171.67 to 171.71 us (the 8 register loads, 11 XCK periods each)
 
 Against the cores (coverage/src/cam_model.h): the busy time after $A000 bit 0 was 32,446 + 16 C M-cycles for every N. From RESET
 (the first MAC-GBD action on these wires; the busy bit and the CPU write are not on them) to the end of READ the captures give

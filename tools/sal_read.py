@@ -5,7 +5,7 @@
   tools/sal_read.py CAPTURE.sal --csv OUT.csv   every transition: time_s, then the level of each channel after it
 
 A .sal file is a zip: meta.json (channel names, sample rate, capture start) and one digital-N.bin per channel. The layout of
-digital-N.bin is not documented by Saleae; this reader is reverse-engineered from the eight captures of the repository and checks
+digital-N.bin is not documented by Saleae; this reader is reverse-engineered from the captures of the repository (link port and sensor bus) and checks
 itself on every chunk (the decoded intervals of a chunk must add up to the chunk's length exactly):
 
   header   '<SALEAE>', int32 version (1), int32 type (100 = digital), u8 (1), f64 sample rate, u64 capture start (unix ms),
