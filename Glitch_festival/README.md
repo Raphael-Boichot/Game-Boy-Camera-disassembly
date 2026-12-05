@@ -1,5 +1,11 @@
 # Glitch festival — glitches and crashes triggered by a save
 
+The goal: find conditions to make the Game Boy Camera crash from inputs or particular SRAM files or both.
+
+Result: only crash conditions not able to perform ACE has been found to date. Next in machine generated content
+
+-----------------------------------------------------------------
+
 Work in progress (started 2026-11-29). Glitches of the Game Boy Camera / Pocket Camera ROMs that a save file alone can trigger: a value
 that the ROM writes or accepts in SRAM but that it never range-checks when it reads it back. Crashes count as well as visual glitches.
 Nothing here is linked from the top-level `README.md` yet.
