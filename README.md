@@ -4,7 +4,7 @@
 
 # Game Boy Camera disassembly - the ultimate version
 
-### Forewords from the author, why me, why now
+### Forewords from the author, why me, why now, why Claude.
 
 I’ve spent nearly five years reverse-engineering almost anything I could get my hands on regarding the Game Boy Camera and the Game Boy Printer—particularly some tricky parts: the real sensor behavior, undocumented printer protocol details and the whole SRAM coverage for all ROM versions, including all the checksum system. Of course, this was also a community effort; I was simply standing on the shoulders of giants and passionate people who have been working more or less "blindly" on this hardware since 1998.
 
