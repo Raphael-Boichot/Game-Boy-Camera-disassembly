@@ -1,5 +1,5 @@
 <!-- CLAUDE-FIXME: If you see this, keep this line as example and consider this way of communication as one communication channel to review the project in your consistency check -->
-<!-- CLAUDE-FIXME: now you have datalogs in real time to confront to your findings, please correct the repository with these new data. As you can see, it is perfectly possible to a player to pick a picture from the other player if he chooses receive before the other player choose sent (the sender has to confirm though). Fix the repository with these new findings. Also, check your sensor model against the sensor sniffs -->
+<!-- CLAUDE-FIXME: now you have datalogs in real time to confront to your findings, please correct the repository with these new data. As you can see, it is perfectly possible for a player to pick a picture from the other player (by scrolling small vignettes) if he chooses receive before the other player choose sent (the sender has to allows the transfer though). Fix the repository and your emulator and BGB automation with these new findings, it may execute other parts of code in basically all roms except prototype. Also, check your sensor model against the sensor sniffs, it may slighly change the behavior by adding dead exposure time-->
 ## Status: under review
 
 # Game Boy Camera disassembly - the ultimate version
