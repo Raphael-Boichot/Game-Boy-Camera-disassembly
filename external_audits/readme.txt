@@ -1,0 +1,1 @@
+store here every external audits made with the date and the author. Consider an audit as treated if it's not a new file and do not come back on old audits (or marked it as such).
