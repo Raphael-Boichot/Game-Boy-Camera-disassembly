@@ -1,5 +1,9 @@
 # MX23C8004 die: cell organisation and the prototype ROM drawn on it
 
+The goal: to see if the unknown data of the prototype ROM, by chance, forms a secret image when written on silicon. Sadly, the metal lines cover the bits so that chip decapping does not reveal the data organization that would ease drawing bits on top of chip images. Decapped maskrom shown here is from a regular Pocket Camera, but the chip is the same on the prototype camera (MX23C8004). 
+
+Result: inconclusive for the moment, but not that much effort was put on it, it's just a side quest.
+
 Work of 2026-11-28 on the die photos of this folder (`../MX23C8004_Pocket_Camera_*.jpg`) and on the prototype image `GBD-IMPACT8M.gb` (md5 `19b50a5f67ef4f0d015e7d813370756e`, not in the repository: project files). Question: could the arrays of banks `$08`-`$19` of the prototype be a picture that shows when the bits are engraved on the die? Answer so far: the cell grid is measured, and no layout tried draws a picture (I).
 
 Evidence tags as in `CONTRIBUTING.md`: **C** measured on the photos or the ROM by the scripts below, **I** inferred, **?** open. Every number below is printed again by the two scripts.
