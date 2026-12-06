@@ -95,16 +95,16 @@ Gfx_20_64C0_OwnerCard_LoadGenderTiles::
     INCBIN "data/bank_20/Gfx_20_64C0_OwnerCard_LoadGenderTiles.2bpp" ; $64C0, 96 bytes
 
 ; ================================================================================================================
-; Src_20_6520_OwnerCard_DrawBloodLow
+; Src_20_6520_OwnerCard_LoadDigitTiles
 ; -- cross-references, generated from the code --
 ; Data: binary (4 bytes, INCBIN)
-; Address taken by: OwnerCard_DrawBloodLow
+; Address taken by: OwnerCard_LoadDigitTiles
 ; ================================================================================================================
-; C: far pointer loaded by OwnerCard_DrawBloodLow (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 32 from
+; C: far pointer loaded by OwnerCard_LoadDigitTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 32 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
-Src_20_6520_OwnerCard_DrawBloodLow::
-    INCBIN "data/bank_20/Src_20_6520_OwnerCard_DrawBloodLow.bin" ; $6520, 4 bytes
+Src_20_6520_OwnerCard_LoadDigitTiles::
+    INCBIN "data/bank_20/Src_20_6520_OwnerCard_LoadDigitTiles.bin" ; $6520, 4 bytes
 
 ; ================================================================================================================
 ; Sheet_MiscellaneousStampsJpn_20_6524

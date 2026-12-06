@@ -3059,12 +3059,12 @@
 09:55cd OwnerCard_DrawBloodType_Map55CD
 09:55d7 OwnerCard_LoadBloodTiles
 09:55fd OwnerCard_LoadBirthNumberTiles_NonZero
-09:5605 OwnerCard_DrawBloodHigh
-09:5618 OwnerCard_DrawBloodLow
+09:5605 OwnerCard_LoadDigitPairTiles
+09:5618 OwnerCard_LoadDigitTiles
 09:5632 OwnerCard_DrawNumber_NonZero
-09:563a OwnerCard_DrawBloodHighB
-09:564d OwnerCard_DrawBloodLowB
-09:566a OwnerCard_DrawBloodLowB_Tbl566A
+09:563a OwnerCard_DrawDigitPair
+09:564d OwnerCard_DrawDigit
+09:566a OwnerCard_DrawDigit_Tbl566A
 09:5675 Kb_Page0_Draw
 09:5685 Kb_Page0_Draw_Tbl5685
 09:5725 Kb_Page1_Draw
@@ -4821,7 +4821,7 @@
 20:5b00 Gfx_20_5B00_Mode08_State06_EditorInit
 20:6080 Gfx_20_6080_Mode08_State06_EditorInit
 20:64c0 Gfx_20_64C0_OwnerCard_LoadGenderTiles
-20:6520 Src_20_6520_OwnerCard_DrawBloodLow
+20:6520 Src_20_6520_OwnerCard_LoadDigitTiles
 20:6524 Sheet_MiscellaneousStampsJpn_20_6524
 20:6660 Src_20_6660_OwnerCard_LoadBirthNumberTiles
 20:6680 Gfx_20_6680_OwnerCard_LoadBloodTiles

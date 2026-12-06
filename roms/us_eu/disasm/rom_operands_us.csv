@@ -1311,7 +1311,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 09,09:55F7,ptr,hl,$64C0,20:64C0,Gfx_20_64C0_OwnerCard_LoadGenderTiles,"C: handed with its bank in A to a banked copy, a far call or the far return",yes
 09,09:567D,ptr,hl,$6660,20:6660,Src_20_6660_OwnerCard_LoadBirthNumberTiles,"C: handed with its bank in A to a banked copy, a far call or the far return",yes
 09,09:56CC,ptr,hl,$6680,20:6680,Gfx_20_6680_OwnerCard_LoadBloodTiles,"C: handed with its bank in A to a banked copy, a far call or the far return",yes
-09,09:5704,ptr,hl,$6520,20:6520,Src_20_6520_OwnerCard_DrawBloodLow,"C: handed with its bank in A to a banked copy, a far call or the far return",yes
+09,09:5704,ptr,hl,$6520,20:6520,Src_20_6520_OwnerCard_LoadDigitTiles,"C: handed with its bank in A to a banked copy, a far call or the far return",yes
 09,09:58AF,num,bc,$1D1B,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 09,09:592F,num,bc,$6884,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 09,09:593D,num,bc,$6884,,,"C: read as bytes (arithmetic, comparison) before any dereference",

@@ -4564,16 +4564,16 @@ OwnerCard_LoadBloodTiles::
 
 ; ================================================================================================================
 ; OwnerCard_LoadBirthNumberTiles_NonZero
-; Loads the digit tiles of the B bytes at HL to DE, two digits a byte (`OwnerCard_DrawBloodHigh`).
+; Loads the digit tiles of the B bytes at HL to DE, two digits a byte (`OwnerCard_LoadDigitPairTiles`).
 ; -- cross-references, generated from the code --
 ; Jumped to from: OwnerCard_LoadBirthNumberTiles
-; Calls: OwnerCard_DrawBloodHigh
+; Calls: OwnerCard_LoadDigitPairTiles
 ; ================================================================================================================
-; C: non-zero number: loops B bytes at HL through OwnerCard_DrawBloodHigh (the all-zero case draws the placeholder)
-; (branch target; code read 2026-10-19)
+; C: non-zero number: loops B bytes at HL through OwnerCard_LoadDigitPairTiles (the all-zero case draws the
+; placeholder) (branch target; code read 2026-10-19)
 OwnerCard_LoadBirthNumberTiles_NonZero::
     ld a, [hl+]                                   ; $55FD
-    call OwnerCard_DrawBloodHigh                  ; $55FE
+    call OwnerCard_LoadDigitPairTiles             ; $55FE
     dec b                                         ; $5601
     jr nz, OwnerCard_LoadBirthNumberTiles_NonZero ; $5602
 
@@ -4582,25 +4582,26 @@ OwnerCard_LoadBirthNumberTiles_NonZero::
 
 
 ; ================================================================================================================
-; OwnerCard_DrawBloodHigh
-; Despite the name, nothing of the blood type: loads the tiles of the two digit nibbles of A (high, then low) to
-; DE through `OwnerCard_DrawBloodLow`. Called for the birth date's digit tiles.
+; OwnerCard_LoadDigitPairTiles
+; Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called
+; for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, owner 2026-12-06: nothing of the blood
+; type).
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_LoadBirthNumberTiles_NonZero
-; Calls: OwnerCard_DrawBloodLow
+; Calls: OwnerCard_LoadDigitTiles
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
-OwnerCard_DrawBloodHigh::
+OwnerCard_LoadDigitPairTiles::
     push bc                                       ; $5605
     push hl                                       ; $5606
     push af                                       ; $5607
     swap a                                        ; $5608
     and $0f                                       ; $560A
-    call OwnerCard_DrawBloodLow                   ; $560C
+    call OwnerCard_LoadDigitTiles                 ; $560C
     pop af                                        ; $560F
     and $0f                                       ; $5610
-    call OwnerCard_DrawBloodLow                   ; $5612
+    call OwnerCard_LoadDigitTiles                 ; $5612
     pop hl                                        ; $5615
     pop bc                                        ; $5616
     ret                                           ; $5617
@@ -4608,16 +4609,16 @@ OwnerCard_DrawBloodHigh::
 
 
 ; ================================================================================================================
-; OwnerCard_DrawBloodLow
-; Despite the name, a digit: copies the 32 bytes (two tiles) of digit nibble A (stored as digit + 1; 0 and 1 both
-; give the first glyph) from `Src_20_6520_OwnerCard_DrawBloodLow` to DE.
+; OwnerCard_LoadDigitTiles
+; Copies the 32 bytes (two tiles) of digit nibble A (stored as digit + 1; 0 and 1 both give the first glyph) from
+; `Src_20_6520_OwnerCard_LoadDigitTiles` to DE.
 ; -- cross-references, generated from the code --
-; Called by: OwnerCard_DrawBloodHigh
+; Called by: OwnerCard_LoadDigitPairTiles
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
-OwnerCard_DrawBloodLow::
+OwnerCard_LoadDigitTiles::
     and a                                         ; $5618
     jr z, jr_009_561c                             ; $5619
 
@@ -4629,9 +4630,9 @@ jr_009_561c:
     ld b, $00                                     ; $561F
     sla c                                         ; $5621
     rl b                                          ; $5623
-    ld hl, Src_20_6520_OwnerCard_DrawBloodLow     ; $5625
+    ld hl, Src_20_6520_OwnerCard_LoadDigitTiles   ; $5625
     add hl, bc                                    ; $5628
-    ld a, BANK(Src_20_6520_OwnerCard_DrawBloodLow) ; $5629
+    ld a, BANK(Src_20_6520_OwnerCard_LoadDigitTiles) ; $5629
     ld bc, $0020                                  ; $562B
     call Vram_CopyFromBank                        ; $562E
     ret                                           ; $5631
@@ -4640,17 +4641,17 @@ jr_009_561c:
 
 ; ================================================================================================================
 ; OwnerCard_DrawNumber_NonZero
-; Draws the B bytes at HL as tall digits at DE, two a byte (`OwnerCard_DrawBloodHighB`); shared by
+; Draws the B bytes at HL as tall digits at DE, two a byte (`OwnerCard_DrawDigitPair`); shared by
 ; `OwnerCard_DrawDigits` and `OwnerCard_DrawBirthNumber`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: OwnerCard_DrawBirthNumber, OwnerCard_DrawDigits
-; Calls: OwnerCard_DrawBloodHighB
+; Calls: OwnerCard_DrawDigitPair
 ; ================================================================================================================
 ; C: non-zero number, shared by OwnerCard_DrawDigits (54A0) and OwnerCard_DrawBirthNumber (5555): loops B bytes at HL
-; through OwnerCard_DrawBloodHighB (branch target; code read 2026-10-19)
+; through OwnerCard_DrawDigitPair (branch target; code read 2026-10-19)
 OwnerCard_DrawNumber_NonZero::
     ld a, [hl+]                                   ; $5632
-    call OwnerCard_DrawBloodHighB                 ; $5633
+    call OwnerCard_DrawDigitPair                  ; $5633
     dec b                                         ; $5636
     jr nz, OwnerCard_DrawNumber_NonZero           ; $5637
 
@@ -4659,25 +4660,24 @@ OwnerCard_DrawNumber_NonZero::
 
 
 ; ================================================================================================================
-; OwnerCard_DrawBloodHighB
-; Despite the name, nothing of the blood type: draws the two digit nibbles of A (high, then low) on the map at DE
-; through `OwnerCard_DrawBloodLowB`.
+; OwnerCard_DrawDigitPair
+; Draws the two digit nibbles of A (high, then low) on the map at DE through `OwnerCard_DrawDigit`.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawNumber_NonZero
-; Calls: OwnerCard_DrawBloodLowB
+; Calls: OwnerCard_DrawDigit
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
-OwnerCard_DrawBloodHighB::
+OwnerCard_DrawDigitPair::
     push bc                                       ; $563A
     push hl                                       ; $563B
     push af                                       ; $563C
     swap a                                        ; $563D
     and $0f                                       ; $563F
-    call OwnerCard_DrawBloodLowB                  ; $5641
+    call OwnerCard_DrawDigit                      ; $5641
     pop af                                        ; $5644
     and $0f                                       ; $5645
-    call OwnerCard_DrawBloodLowB                  ; $5647
+    call OwnerCard_DrawDigit                      ; $5647
     pop hl                                        ; $564A
     pop bc                                        ; $564B
     ret                                           ; $564C
@@ -4685,16 +4685,16 @@ OwnerCard_DrawBloodHighB::
 
 
 ; ================================================================================================================
-; OwnerCard_DrawBloodLowB
-; Despite the name, a digit: writes the tall digit of nibble A (digit + 1; 0 and 1 give the first) at DE and DE +
-; 32, tile n and n + 1 with n from `OwnerCard_DrawBloodLowB_Tbl566A` ($92-$A4, then $AA the placeholder); DE + 1.
+; OwnerCard_DrawDigit
+; Writes the tall digit of nibble A (digit + 1; 0 and 1 give the first) at DE and DE + 32, tile n and n + 1 with n
+; from `OwnerCard_DrawDigit_Tbl566A` ($92-$A4, then $AA the placeholder); DE + 1.
 ; -- cross-references, generated from the code --
-; Called by: OwnerCard_DrawBloodHighB
+; Called by: OwnerCard_DrawDigitPair
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
-OwnerCard_DrawBloodLowB::
+OwnerCard_DrawDigit::
     ld h, d                                       ; $564D
     ld l, e                                       ; $564E
     and a                                         ; $564F
@@ -4706,7 +4706,7 @@ jr_009_5653:
     push hl                                       ; $5653
     ld c, a                                       ; $5654
     ld b, $00                                     ; $5655
-    ld hl, OwnerCard_DrawBloodLowB_Tbl566A        ; $5657
+    ld hl, OwnerCard_DrawDigit_Tbl566A            ; $5657
     add hl, bc                                    ; $565A
     ld a, [hl]                                    ; $565B
     pop hl                                        ; $565C
@@ -4721,14 +4721,14 @@ jr_009_5653:
 
 
 ; ================================================================================================================
-; OwnerCard_DrawBloodLowB_Tbl566A
+; OwnerCard_DrawDigit_Tbl566A
 ; -- cross-references, generated from the code --
 ; Data: 11 bytes
-; Address taken by: OwnerCard_DrawBloodLowB
+; Address taken by: OwnerCard_DrawDigit
 ; ================================================================================================================
-; C: auto: 11 bytes, bytes; referenced by OwnerCard_DrawBloodLowB. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
-; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
-OwnerCard_DrawBloodLowB_Tbl566A::
+; C: auto: 11 bytes, bytes; referenced by OwnerCard_DrawDigit. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the
+; organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+OwnerCard_DrawDigit_Tbl566A::
     db $92, $94, $96, $98, $9a, $9c, $9e, $a0, $a2, $a4, $aa
 
 

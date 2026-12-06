@@ -2005,12 +2005,12 @@ bank,addr,place,label,tag,text
 09,566C,header,OwnerCard_LoadBirthNumberTiles,C,"Loads the tiles of B bytes at HL (two digits a byte, 32 bytes a digit) to DE; all 0: 2 B copies of the placeholder `Src_20_6660_OwnerCard_LoadBirthNumberTiles`."
 09,568D,header,Unused_OwnerCard_DrawBloodType,C,"The blood-type field: cells `$9972` / `$9992` get the pair of OwnerCard_DrawBloodType_Map55CD (Japanese ROM) [bits 2-4 of `wOwnerGenderBlood`] (one letter tile under a blank, or two letters for the last type)."
 09,56B6,header,OwnerCard_LoadBloodTiles,C,The 4 tiles (64 bytes) of the blood type (bits 2-4 of `wOwnerGenderBlood`) from `Gfx_20_6680_OwnerCard_LoadBloodTiles` to `$97C0`.
-09,56DC,header,OwnerCard_LoadBirthNumberTiles_NonZero,C,"Loads the digit tiles of the B bytes at HL to DE, two digits a byte (`OwnerCard_DrawBloodHigh`)."
-09,56E4,header,OwnerCard_DrawBloodHigh,C,"Despite the name, nothing of the blood type: loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_DrawBloodLow`. Called for the birth date's digit tiles."
-09,56F7,header,OwnerCard_DrawBloodLow,C,"Despite the name, a digit: copies the 32 bytes (two tiles) of digit nibble A (stored as digit + 1; 0 and 1 both give the first glyph) from `Src_20_6520_OwnerCard_DrawBloodLow` to DE."
-09,5711,header,OwnerCard_DrawNumber_NonZero,C,"Draws the B bytes at HL as tall digits at DE, two a byte (`OwnerCard_DrawBloodHighB`); shared by `OwnerCard_DrawDigits` and `OwnerCard_DrawBirthNumber`."
-09,5719,header,OwnerCard_DrawBloodHighB,C,"Despite the name, nothing of the blood type: draws the two digit nibbles of A (high, then low) on the map at DE through `OwnerCard_DrawBloodLowB`."
-09,572C,header,OwnerCard_DrawBloodLowB,C,"Despite the name, a digit: writes the tall digit of nibble A (digit + 1; 0 and 1 give the first) at DE and DE + 32, tile n and n + 1 with n from OwnerCard_DrawBloodLowB_Tbl566A (Japanese ROM) ($92-$A4, then $AA the placeholder); DE + 1."
+09,56DC,header,OwnerCard_LoadBirthNumberTiles_NonZero,C,"Loads the digit tiles of the B bytes at HL to DE, two digits a byte (`OwnerCard_LoadDigitPairTiles`)."
+09,56E4,header,OwnerCard_LoadDigitPairTiles,C,"Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, owner 2026-12-06: nothing of the blood type)."
+09,56F7,header,OwnerCard_LoadDigitTiles,C,Copies the 32 bytes (two tiles) of digit nibble A (stored as digit + 1; 0 and 1 both give the first glyph) from `Src_20_6520_OwnerCard_LoadDigitTiles` to DE.
+09,5711,header,OwnerCard_DrawNumber_NonZero,C,"Draws the B bytes at HL as tall digits at DE, two a byte (`OwnerCard_DrawDigitPair`); shared by `OwnerCard_DrawDigits` and `OwnerCard_DrawBirthNumber`."
+09,5719,header,OwnerCard_DrawDigitPair,C,"Draws the two digit nibbles of A (high, then low) on the map at DE through `OwnerCard_DrawDigit`."
+09,572C,header,OwnerCard_DrawDigit,C,"Writes the tall digit of nibble A (digit + 1; 0 and 1 give the first) at DE and DE + 32, tile n and n + 1 with n from OwnerCard_DrawDigit_Tbl566A (Japanese ROM) ($92-$A4, then $AA the placeholder); DE + 1."
 09,5754,header,Kb_Page0_Draw,C,On-screen keyboard of the owner card editor (mode $08): Name keyboard; tab page 0.
 09,5804,header,Kb_Page1_Draw,C,"Owner card keyboard, page 1 (sex): draws it."
 09,5825,header,Kb_Page2_Draw,C,"Owner card keyboard, page 2 (birth date): draws it."

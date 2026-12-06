@@ -3060,12 +3060,12 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 09,55cd,OwnerCard_DrawBloodType_Map55CD,09:56ac,OwnerCard_DrawBloodType_Map56AC,data,
 09,55d7,OwnerCard_LoadBloodTiles,09:56b6,OwnerCard_LoadBloodTiles,code,
 09,55fd,OwnerCard_LoadBirthNumberTiles_NonZero,09:56dc,OwnerCard_LoadBirthNumberTiles_NonZero,code,
-09,5605,OwnerCard_DrawBloodHigh,09:56e4,OwnerCard_DrawBloodHigh,code,
-09,5618,OwnerCard_DrawBloodLow,09:56f7,OwnerCard_DrawBloodLow,code,
+09,5605,OwnerCard_LoadDigitPairTiles,09:56e4,OwnerCard_LoadDigitPairTiles,code,
+09,5618,OwnerCard_LoadDigitTiles,09:56f7,OwnerCard_LoadDigitTiles,code,
 09,5632,OwnerCard_DrawNumber_NonZero,09:5711,OwnerCard_DrawNumber_NonZero,code,
-09,563a,OwnerCard_DrawBloodHighB,09:5719,OwnerCard_DrawBloodHighB,code,
-09,564d,OwnerCard_DrawBloodLowB,09:572c,OwnerCard_DrawBloodLowB,code,
-09,566a,OwnerCard_DrawBloodLowB_Tbl566A,09:5749,OwnerCard_DrawBloodLowB_Tbl5749,data,
+09,563a,OwnerCard_DrawDigitPair,09:5719,OwnerCard_DrawDigitPair,code,
+09,564d,OwnerCard_DrawDigit,09:572c,OwnerCard_DrawDigit,code,
+09,566a,OwnerCard_DrawDigit_Tbl566A,09:5749,OwnerCard_DrawDigit_Tbl5749,data,
 09,5675,Kb_Page0_Draw,09:5754,Kb_Page0_Draw,code,
 09,5685,Kb_Page0_Draw_Tbl5685,09:5764,Kb_Page0_Draw_Tbl5764,data-differs,content differs: 6 of 160 bytes
 09,5725,Kb_Page1_Draw,09:5804,Kb_Page1_Draw,code,
@@ -4822,7 +4822,7 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 20,5b00,Gfx_20_5B00_Mode08_State06_EditorInit,20:5b00,Gfx_20_5B00_Mode08_State06_EditorInit,data-differs,content differs: 203 of 1408 bytes
 20,6080,Gfx_20_6080_Mode08_State06_EditorInit,20:6080,Gfx_20_6080_Mode08_State06_EditorInit,data-differs,content differs: 680 of 1088 bytes
 20,64c0,Gfx_20_64C0_OwnerCard_LoadGenderTiles,20:64c0,Gfx_20_64C0_OwnerCard_LoadGenderTiles,data,
-20,6520,Src_20_6520_OwnerCard_DrawBloodLow,20:6520,Src_20_6520_OwnerCard_DrawBloodLow,data,
+20,6520,Src_20_6520_OwnerCard_LoadDigitTiles,20:6520,Src_20_6520_OwnerCard_LoadDigitTiles,data,
 20,6524,Sheet_MiscellaneousStampsJpn_20_6524,20:6524,Sheet_MiscellaneousStampsJpn_20_6524,data,
 20,6660,Src_20_6660_OwnerCard_LoadBirthNumberTiles,20:6660,Src_20_6660_OwnerCard_LoadBirthNumberTiles,data,
 20,6680,Gfx_20_6680_OwnerCard_LoadBloodTiles,20:6680,Gfx_20_6680_OwnerCard_LoadBloodTiles,data-differs,content differs: 41 of 64 bytes

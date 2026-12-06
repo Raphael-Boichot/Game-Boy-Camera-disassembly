@@ -3059,13 +3059,13 @@ bank,addr,name,conf,note,source
 09,55AE,OwnerCard_DrawBloodType,C,table 09:55CD,hand+auto
 09,55CD,OwnerCard_DrawBloodType_Map55CD,C,"auto: 10 bytes, tile map; referenced by OwnerCard_DrawBloodType. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",auto
 09,55D7,OwnerCard_LoadBloodTiles,C,,hand+auto
-09,55FD,OwnerCard_LoadBirthNumberTiles_NonZero,C,non-zero number: loops B bytes at HL through OwnerCard_DrawBloodHigh (the all-zero case draws the placeholder) (branch target; code read 2026-10-19),hand
-09,5605,OwnerCard_DrawBloodHigh,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-09,5618,OwnerCard_DrawBloodLow,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-09,5632,OwnerCard_DrawNumber_NonZero,C,"non-zero number, shared by OwnerCard_DrawDigits (54A0) and OwnerCard_DrawBirthNumber (5555): loops B bytes at HL through OwnerCard_DrawBloodHighB (branch target; code read 2026-10-19)",hand
-09,563A,OwnerCard_DrawBloodHighB,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-09,564D,OwnerCard_DrawBloodLowB,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-09,566A,OwnerCard_DrawBloodLowB_Tbl566A,C,"auto: 11 bytes, bytes; referenced by OwnerCard_DrawBloodLowB. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",auto
+09,55FD,OwnerCard_LoadBirthNumberTiles_NonZero,C,non-zero number: loops B bytes at HL through OwnerCard_LoadDigitPairTiles (the all-zero case draws the placeholder) (branch target; code read 2026-10-19),hand
+09,5605,OwnerCard_LoadDigitPairTiles,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
+09,5618,OwnerCard_LoadDigitTiles,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
+09,5632,OwnerCard_DrawNumber_NonZero,C,"non-zero number, shared by OwnerCard_DrawDigits (54A0) and OwnerCard_DrawBirthNumber (5555): loops B bytes at HL through OwnerCard_DrawDigitPair (branch target; code read 2026-10-19)",hand
+09,563A,OwnerCard_DrawDigitPair,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
+09,564D,OwnerCard_DrawDigit,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
+09,566A,OwnerCard_DrawDigit_Tbl566A,C,"auto: 11 bytes, bytes; referenced by OwnerCard_DrawDigit. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",auto
 09,5675,Kb_Page0_Draw,C,name keyboard; tab page 0,hand+auto
 09,5685,Kb_Page0_Draw_Tbl5685,C,"80 key highlight positions {y, x} (y = 3C, 4C, 5C, 6C, 7C; x from 08 to 90, then 70 / 88 repeated for the wide keys), entry n for the key index $DA3C = n; Kb_DrawKeyHighlight (09:58C2) loads C = y, B = x and draws the blinking marker $A3 with Oam_AddMeta_B02_5272 when $FFC8 & $0F >= 4 (C). Run_DrawPickCharacterSprite's `ld bc,$5685` is a sprite position, not a reference",auto
 09,5725,Kb_Page1_Draw,C,,hand+auto
@@ -4822,7 +4822,7 @@ bank,addr,name,conf,note,source
 20,5B00,Gfx_20_5B00_Mode08_State06_EditorInit,C,"copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
 20,6080,Gfx_20_6080_Mode08_State06_EditorInit,C,"copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
 20,64C0,Gfx_20_64C0_OwnerCard_LoadGenderTiles,C,"far pointer loaded by Kb_Page0_Press, OwnerCard_LoadGenderTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 32 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
-20,6520,Src_20_6520_OwnerCard_DrawBloodLow,C,"far pointer loaded by OwnerCard_DrawBloodLow (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 32 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
+20,6520,Src_20_6520_OwnerCard_LoadDigitTiles,C,"far pointer loaded by OwnerCard_LoadDigitTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 32 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
 20,6524,Sheet_MiscellaneousStampsJpn_20_6524,C,"Spriter's Resource sheet ""Miscellaneous - Stamps (JPN)"", 58 tiles. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
 20,6660,Src_20_6660_OwnerCard_LoadBirthNumberTiles,C,"far pointer loaded by OwnerCard_LoadBirthNumberTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
 20,6680,Gfx_20_6680_OwnerCard_LoadBloodTiles,C,"far pointer loaded by OwnerCard_LoadBloodTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets

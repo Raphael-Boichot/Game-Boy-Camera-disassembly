@@ -602,11 +602,11 @@ bank,addr,size,kind,name
 09,5308,1,x,Record_Delay8
 09,5509,3,r,OwnerCard_DrawGender_Map5509
 09,55CD,10,r,OwnerCard_DrawBloodType_Map55CD
-09,5605,1,x,OwnerCard_DrawBloodHigh
-09,5618,1,x,OwnerCard_DrawBloodLow
-09,563A,1,x,OwnerCard_DrawBloodHighB
-09,564D,1,x,OwnerCard_DrawBloodLowB
-09,566A,11,r,OwnerCard_DrawBloodLowB_Tbl566A
+09,5605,1,x,OwnerCard_LoadDigitPairTiles
+09,5618,1,x,OwnerCard_LoadDigitTiles
+09,563A,1,x,OwnerCard_DrawDigitPair
+09,564D,1,x,OwnerCard_DrawDigit
+09,566A,11,r,OwnerCard_DrawDigit_Tbl566A
 09,603C,1,x,Mode21_PickCharacterTbl
 09,62C1,1,x,Mode21_State05_ReadySteadyGo
 09,733E,8,r,ResultScreen_Substate0_Init_Tbl733E
@@ -980,7 +980,7 @@ bank,addr,size,kind,name
 20,5B00,1408,r,Gfx_20_5B00_Mode08_State06_EditorInit
 20,6080,1088,r,Gfx_20_6080_Mode08_State06_EditorInit
 20,64C0,32,r,Gfx_20_64C0_OwnerCard_LoadGenderTiles
-20,6520,4,r,Src_20_6520_OwnerCard_DrawBloodLow
+20,6520,4,r,Src_20_6520_OwnerCard_LoadDigitTiles
 20,6524,316,r,Sheet_MiscellaneousStampsJpn_20_6524
 20,6660,32,r,Src_20_6660_OwnerCard_LoadBirthNumberTiles
 20,6680,42,r,Gfx_20_6680_OwnerCard_LoadBloodTiles

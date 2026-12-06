@@ -21,7 +21,7 @@ bank,start,end,kind,ev,label,basis
 1D,7E80,7EE0,T_UI,C,Src_1D_7E80_Tbl539D_18,target 18 of the icon tables 04:539D / 04:53D0: tile data (6 tiles) to $8F00 / $8F60 by Stamp_LoadCategoryIcons (04:5922)
 1D,7EE0,7F40,T_UI,C,Src_1D_7EE0_Tbl539D_25,target 25 of the icon tables 04:539D / 04:53D0: tile data (6 tiles) to $8F00 / $8F60 by Stamp_LoadCategoryIcons (04:5922)
 1D,7F40,7FC0,T_UI,C,Src_1D_7F40_Tbl539D_20,target 20 of the icon tables 04:539D / 04:53D0: tile data (6 tiles) to $8F00 / $8F60 by Stamp_LoadCategoryIcons (04:5922)
-20,6520,6524,T_UI,I,Src_20_6520_OwnerCard_DrawBloodLow,"far pointer of OwnerCard_DrawBloodLow, 4 bytes in front of the sheet at 20:6524: same tile data"
+20,6520,6524,T_UI,I,Src_20_6520_OwnerCard_LoadDigitTiles,"far pointer of OwnerCard_LoadDigitTiles, 4 bytes in front of the sheet at 20:6524: same tile data"
 20,6660,6680,T_UI,I,Src_20_6660_OwnerCard_LoadBirthNumberTiles,far pointer of OwnerCard_LoadBirthNumberTiles: renders as digit / symbol tiles
 21,5620,56C0,T_UI,I,Src_21_5620_CommentCard_DrawNibble,far pointer of CommentCard_DrawNibble: renders as the 10 digit tiles 0-9
 21,7BB0,7BC0,T_UI,C,Src_21_7BB0_BorderPicker_AnimateIcon,"frame 0 of the 5-frame icon animation (BorderPicker_AnimateIcon 08:4EBB): one 16-byte tile, the same kind as frames 1-4 at 21:7BC0"

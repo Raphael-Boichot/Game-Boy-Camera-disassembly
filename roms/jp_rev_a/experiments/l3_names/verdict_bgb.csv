@@ -602,11 +602,11 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 09,5308,Record_Delay8,x,seen,26,297052,08,08:00,,
 09,5509,OwnerCard_DrawGender_Map5509,r,seen,1,1,08,08:03,54FA,
 09,55CD,OwnerCard_DrawBloodType_Map55CD,r,seen,1,2,08,08:03,55BC 55C5,
-09,5605,OwnerCard_DrawBloodHigh,x,seen,1,8,08,08:09,,
-09,5618,OwnerCard_DrawBloodLow,x,seen,1,16,08,08:09,,
-09,563A,OwnerCard_DrawBloodHighB,x,seen,1,16,08,08:03,,
-09,564D,OwnerCard_DrawBloodLowB,x,seen,1,32,08,08:03,,
-09,566A,OwnerCard_DrawBloodLowB_Tbl566A,r,seen,1,16,08,08:03,565B,
+09,5605,OwnerCard_LoadDigitPairTiles,x,seen,1,8,08,08:09,,
+09,5618,OwnerCard_LoadDigitTiles,x,seen,1,16,08,08:09,,
+09,563A,OwnerCard_DrawDigitPair,x,seen,1,16,08,08:03,,
+09,564D,OwnerCard_DrawDigit,x,seen,1,32,08,08:03,,
+09,566A,OwnerCard_DrawDigit_Tbl566A,r,seen,1,16,08,08:03,565B,
 09,603C,Mode21_PickCharacterTbl,x,never,0,0,,,,21
 09,62C1,Mode21_State05_ReadySteadyGo,x,never,0,0,,,,21
 09,733E,ResultScreen_Substate0_Init_Tbl733E,r,seen,31,74,01 14 17 1D,01:0A 1D:0A 14:0B 17:12,2A53 2A62,
@@ -980,7 +980,7 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 20,5B00,Gfx_20_5B00_Mode08_State06_EditorInit,r,seen,4,5632,08,08:06,0468,08
 20,6080,Gfx_20_6080_Mode08_State06_EditorInit,r,seen,4,4352,08,08:06,0468,08
 20,64C0,Gfx_20_64C0_OwnerCard_LoadGenderTiles,r,seen,4,224,08,08:06 08:07,061D 0620 0630 0633 0636 0639,
-20,6520,Src_20_6520_OwnerCard_DrawBloodLow,r,seen,3,32,08,08:09 08:07,061D 0620 0630 0633,
+20,6520,Src_20_6520_OwnerCard_LoadDigitTiles,r,seen,3,32,08,08:09 08:07,061D 0620 0630 0633,
 20,6524,Sheet_MiscellaneousStampsJpn_20_6524,r,seen,3,1184,08,08:07 08:09,0636 0639 061D 0620 0630 0633,
 20,6660,Src_20_6660_OwnerCard_LoadBirthNumberTiles,r,seen,4,1376,08,08:06 08:09 08:07,0630 0633 061D 0620 0636 0639,
 20,6680,Gfx_20_6680_OwnerCard_LoadBloodTiles,r,seen,4,294,08,08:06 08:07,061D 0620 0630 0633 0636 0639,
