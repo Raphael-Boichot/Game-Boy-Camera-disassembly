@@ -7601,10 +7601,10 @@ SpaceFever_ClearVramBlock::
 ; ================================================================================================================
 ; SaveDialog_Far
 ; The save dialog (bank 7), a far call from the editors (PAINT, STAMP, hot spots): the target in
-; `wSaveTargetPhoto`, what to store in `wSaveDialogWhat` (bit 0 the picture, bit 1 the hot spots). The first
-; window asks to save (A stores, B does not), then a second window, whose answer goes to `wSaveDialogResult` (A:
-; 0, the caller leaves; B: $FF, back to editing). A target of $1E or more skips the first window. Substates in
-; `wSubstate`.
+; `wSaveTargetPhoto`, what to store in `wSaveDialogWhat` (bit 0 the picture, bit 1 the hot spots). Two windows
+; (BGB, 2026-12-06): SAVE, 「セーブしますか？」 (save? A yes, B no: A stores), then EXIT, 「おわりますか？」 (quit?), whose answer
+; goes to `wSaveDialogResult` (A: 0, the caller leaves; B: $FF, back to editing). A target of $1E or more skips
+; the SAVE window. Substates in `wSubstate`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State09_SaveDialog, Mode11_State07_SaveDialog, Mode1A_State0E_FarSaveRoutine
 ; Reads: wSubstate
@@ -7634,8 +7634,9 @@ SaveDialog_SubstateTbl::
 
 ; ================================================================================================================
 ; SaveDialog_Substate0_Init
-; Save dialog substate 0: a target of $1E or more goes straight to the second window (substate 3); otherwise the
-; first window slides in (substate 1).
+; Save dialog substate 0: a target of $1E or more goes straight to the EXIT window (substate 3); otherwise the
+; SAVE window (`Gfx_21_65C0_SaveDialog_Substate0_Init`, Map_27_7090_SaveDialog_Substate0_Init (Japanese ROM):
+; 「セーブしますか？」, A yes / B no) slides in (substate 1).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Reads: wSaveTargetPhoto
@@ -7643,7 +7644,7 @@ SaveDialog_SubstateTbl::
 ; Takes the address of: wSubstate
 ; Listed in: SaveDialog_SubstateTbl
 ; ================================================================================================================
-; C: album full (>= $1E) goes to substate 3
+; C: a target of $1E or more skips the SAVE window and goes to substate 3
 SaveDialog_Substate0_Init::
     ld a, [wSaveTargetPhoto]                      ; $696E
     cp $1e                                        ; $6971
@@ -7702,8 +7703,8 @@ SaveDialog_Substate1_WaitKey::
 
 ; ================================================================================================================
 ; SaveDialog_Substate2_Answer
-; Save dialog substate 2: the window slides out; A stores (`SaveDialog_StoreEditedPhoto`); either way on to the
-; second window (substate 3).
+; Save dialog substate 2: the SAVE window slides out; A stores (`SaveDialog_StoreEditedPhoto`); either way on to
+; the EXIT window (substate 3).
 ; -- cross-references, generated from the code --
 ; Calls: SaveDialog_SlideOut, SaveDialog_StoreEditedPhoto
 ; Reads: wAbResult, wSaveTargetPhoto
@@ -7789,8 +7790,9 @@ jr_007_6a36:
 
 ; ================================================================================================================
 ; SaveDialog_Substate3_FullInit
-; Save dialog substate 3: the second window slides in (its own tiles; the name says album full, from the target
-; test of substate 0). (I)
+; Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_FullInit`,
+; `Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB, 2026-12-06). The old
+; name said album full: the window is the quit question, shown after every SAVE window too.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Writes: wSaveDialogScratch
@@ -7814,7 +7816,7 @@ SaveDialog_Substate3_FullInit::
 
 ; ================================================================================================================
 ; SaveDialog_Substate4_WaitKey
-; The save dialog: waits for A or B (second question).
+; Save dialog substate 4: waits for A or B on the EXIT window.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx3
 ; Reads: hKeysNew
@@ -7848,8 +7850,8 @@ SaveDialog_Substate4_WaitKey::
 
 ; ================================================================================================================
 ; SaveDialog_Substate5_Finish
-; Save dialog substate 5: the window slides out; `wSaveDialogResult` = 0 for A, $FF for B; the caller's next
-; state.
+; Save dialog substate 5: the EXIT window slides out; `wSaveDialogResult` = 0 for A (quit), $FF for B (go on
+; editing); the caller's next state.
 ; -- cross-references, generated from the code --
 ; Calls: SaveDialog_SlideOut
 ; Reads: wAbResult

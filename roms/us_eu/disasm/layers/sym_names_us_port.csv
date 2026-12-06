@@ -2677,7 +2677,7 @@ bank,addr,name,conf,note,source
 07,6951,SpaceFever_ClearVramBlock,C,"L3 pass 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",port JP 07:698F
 07,695e,SaveDialog_Far,C,save-photo dialog (far call from banks 3/4; 6 substates),port JP 07:699C
 07,6962,SaveDialog_SubstateTbl,I,,port JP 07:69A0; content differs: 6 of 12 bytes
-07,696e,SaveDialog_Substate0_Init,C,album full (>= $1E) goes to substate 3,port JP 07:69AC
+07,696e,SaveDialog_Substate0_Init,C,a target of $1E or more skips the SAVE window and goes to substate 3, the EXIT window (BGB 2026-12-06),port JP 07:69AC
 07,69aa,SaveDialog_Substate1_WaitKey,C,,port JP 07:69E8
 07,69cd,SaveDialog_Substate2_Answer,C,A saves the photo,port JP 07:69F9
 07,69e6,SaveDialog_StoreEditedPhoto,C,VRAM to $C000 buffer; far calls 02:47C4 / 02:4C37 / 02:488F,port JP 07:6A12

@@ -9048,10 +9048,11 @@ jr_003_6deb:
 
 ; ================================================================================================================
 ; Mode1A_State09_ExitDialog
-; Hot-spot editor state 9: the EDIT / DELETE dialog of the selected spot (opened by A in state 3; the old name
-; said exit, but leaving goes through the save dialog of state $0D). Left / Right choose; A on EDIT: the picker
-; window slides up on SOUND (state 5) and the spots count as changed; A on DELETE: the window is reloaded with the
-; delete-confirm dialog (choice 1) and slides up (state $0A); B: back to state 3.
+; Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」
+; (delete) under a signpost and a bin (BGB, 2026-12-06; the old name said exit, but leaving goes through the save
+; dialog of state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the
+; spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no)
+; and slides up (state $0A); B: back to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DialogChoiceA, HotSpotEd_DialogSlideIn, HotSpotEd_DialogSlideOut, HotSpotEd_PickerSlideIn,
 ;     Vram_CopyFromBank
@@ -9098,7 +9099,7 @@ jr_003_6e59:
 
 ; ================================================================================================================
 ; Mode1A_State09_ExitDialog_Cancel
-; B in the EDIT / DELETE dialog: slides it out and returns to state 3.
+; B in the change / delete dialog: slides it out and returns to state 3.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode1A_State09_ExitDialog
 ; Calls: HotSpotEd_DialogSlideOut
@@ -9116,8 +9117,8 @@ Mode1A_State09_ExitDialog_Cancel::
 
 ; ================================================================================================================
 ; HotSpotEd_DialogChoiceA
-; Left / Right in the EDIT / DELETE dialog: choice 0 or 1 in `wDialogChoice`; on a change, a sound and the
-; dialog's highlight row redrawn (`$9C80`, 64 bytes).
+; Left / Right in the change / delete dialog: choice 0 or 1 in `wDialogChoice`; on a change, a sound and the
+; dialog's bottom row redrawn with the hand on the choice (`$9C80`, 64 bytes).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State09_ExitDialog
 ; Calls: Vram_CopyFromBank
@@ -9163,9 +9164,9 @@ jr_003_6ece:
 
 ; ================================================================================================================
 ; Mode1A_State0A_DeleteDialog
-; Hot-spot editor state $0A, the delete-confirm dialog: Left / Right choose; A on choice 0 deletes the spot (slot
-; free, changed flag set), on choice 1 keeps it, each with its sound and 10 frames; B cancels. All three go back
-; to state 3.
+; Hot-spot editor state $0A, 「さくじょしますか？」 (delete?): Left / Right choose; A on はい (yes, choice 0) deletes the spot
+; (slot free, changed flag set), on いいえ (no) keeps it, each with its sound and 10 frames; B cancels. All three go
+; back to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DialogChoiceB, HotSpotEd_DialogSlideOut, Wait_Frames
 ; Reads: hKeysNew, wDialogChoice, wHsSelected
