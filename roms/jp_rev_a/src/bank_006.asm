@@ -7,8 +7,9 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 ; ================================================================================================================
 ; Mode15_SelfTimerInterval
-; Mode $15, the SELF-TIMER and INTERVAL settings of the SHOOT mode: the delay in seconds, or the interval and
-; number of shots, then back to the shooting (mode $14) with the variant set. Dispatches on `wState`.
+; Mode $15, the SELF-TIMER and INTERVAL settings (ITEMS of the SHOOT parlor, page C): the timer's delay (1-25 s),
+; or the interval (30 choices) and the number of shots; A on the blinking OK goes to the shooting (mode $14) with
+; `wShootVariant` 1 (timer) or 2 (interval); B goes back to the parlor's page C. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -99,7 +100,9 @@ Mode15_State01_TimerInit::
 
 ; ================================================================================================================
 ; Mode15_State02_TimerChoose
-; Self-timer state 2: Up / Down change the delay in seconds.
+; Self-timer state 2: Left / Right (with repeat) step `wSelftimerDelay` between 1 and 25 seconds (starts at 5),
+; drawn as two digits with the seconds sprite moving along; A or Down: on to the OK (state 3); B: back to the
+; parlor (state 4 with B kept).
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawArrows, Mode15_DrawSecondsSprite, Mode15_DrawTwoDigits, Mode15_StepValue
 ; Reads: hKeysNew, wSelftimerDelay
@@ -152,7 +155,8 @@ jr_006_4105:
 
 ; ================================================================================================================
 ; Mode15_State03_TimerConfirm
-; Self-timer state 3: the blinking OK / cancel.
+; Self-timer state 3, the blinking OK: Up goes back to the delay (state 2); A or B (kept in `wAbResult`, with
+; their sounds): state 4.
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawBlinkSprite, Mode15_DrawOkSprite, Snd_Sfx1
 ; Reads: hKeysNew, wSelftimerDelay
@@ -200,7 +204,8 @@ jr_006_412b:
 
 ; ================================================================================================================
 ; Mode15_State04_TimerApply
-; Self-timer state 4: A, variant 1 (self-timer) and back to mode $14.
+; Self-timer state 4: screen off; A: the shooting (mode $14) with variant 1, the self-timer; B: the parlor's page
+; C (mode $01).
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Writes: wMode, wShootVariant
@@ -231,7 +236,8 @@ jr_006_415a:
 
 ; ================================================================================================================
 ; Mode15_State05_IntervalInit
-; Interval state 5: the interval screen.
+; Interval state 5: the interval screen, the interval index 0 drawn with its caption, the number of shots preset
+; to the free slots (30 - `wPhotoCount`), the music; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mode15_DrawIntervalText, Mode15_DrawTwoDigits, Mode15_DrawTwoDigitsInterval, Pal_FadeIn
 ; Reads: wIntervalIndex
@@ -284,7 +290,9 @@ Mode15_State05_IntervalInit::
 
 ; ================================================================================================================
 ; Mode15_State06_IntervalChoose
-; Interval state 6: the interval index, 0-$18.
+; Interval state 6: Left / Right step `wIntervalIndex` 0-29 (with repeat below index 24, then one press a step),
+; shown from `Mode15_IntervalValueTbl` with its caption; A or Down: on to the shots (state 7); B: back to the
+; parlor (state 9 with B kept).
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawArrows, Mode15_DrawIntervalText, Mode15_DrawSecondsSprite, Mode15_DrawTwoDigits,
 ;     Mode15_StepValue
@@ -360,6 +368,8 @@ jr_006_4284:
 
 ; ================================================================================================================
 ; Mode15_IntervalValueTbl
+; The number shown for each interval index: 0-15 (index 0 has its own caption), then 20, 25, ... 60 seconds
+; (indices 16-24), then 5, 10, 15, 30, 60 (indices 25-29, a minutes caption).
 ; -- cross-references, generated from the code --
 ; Data: 30 bytes
 ; Shown on: mode $15 state $06 (Self-timer - interval choose)
@@ -375,7 +385,8 @@ Mode15_IntervalValueTbl::
 
 ; ================================================================================================================
 ; Mode15_State07_ShotsChoose
-; Interval state 7: the number of shots, up to the free photo slots.
+; Interval state 7: Left / Right step `wIntervalShots` from 0 up to the free slots (30 - `wPhotoCount`); Up back
+; to the interval, A or Down on to the OK (state 8), B back to the parlor.
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawArrows, Mode15_DrawOkSprite, Mode15_DrawTwoDigits, Mode15_StepValue
 ; Reads: hKeysNew, wIntervalIndex, wIntervalShots
@@ -450,7 +461,7 @@ jr_006_4303:
 
 ; ================================================================================================================
 ; Mode15_State08_IntervalConfirm
-; Interval state 8: the confirmation.
+; Interval state 8, the blinking OK: Up goes back to the shots (state 7); A or B (with their sounds): state 9.
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawBlinkSprite, Mode15_DrawOkSprite, Snd_Sfx1
 ; Reads: hKeysNew, wIntervalIndex
@@ -509,7 +520,8 @@ jr_006_4338:
 
 ; ================================================================================================================
 ; Mode15_State09_IntervalApply
-; Interval state 9: A, variant 2 (interval) and back to mode $14.
+; Interval state 9: screen off; A: the shooting (mode $14) with variant 2, the interval shots; B: the parlor's
+; page C (mode $01).
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Writes: wMode, wShootVariant
@@ -540,7 +552,8 @@ jr_006_4367:
 
 ; ================================================================================================================
 ; Mode15_DrawArrows
-; Self-timer / interval: the Left / Right arrow sprites.
+; The Left / Right arrows at (B, C): the arrow of the held key shows its pressed frame; drawn on alternate halves
+; of 8 frames (bit 2 of `hFrameCounter`). (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose, Mode15_State07_ShotsChoose
 ; Calls: Oam_AddMeta_B01_5D47
@@ -586,7 +599,7 @@ jr_006_4393:
 
 ; ================================================================================================================
 ; Mode15_DrawSecondsSprite
-; Self-timer / interval: the seconds sprite.
+; The little figure at (B, C) under the value, its frame from A (meta-sprite $45 + (-A & 7)).
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose
 ; Calls: Oam_AddMeta_B01_5D47
@@ -644,7 +657,8 @@ Mode15_DrawBlinkSprite::
 
 ; ================================================================================================================
 ; Mode15_DrawTwoDigits
-; Self-timer / interval: A as two numeral tiles.
+; A (0-99) as two big digits: the tens' and the units' 32-byte tiles from `Gfx_20_7180_Mode15_DrawTwoDigits` to
+; DE.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State01_TimerInit, Mode15_State02_TimerChoose, Mode15_State05_IntervalInit,
 ;     Mode15_State06_IntervalChoose, Mode15_State07_ShotsChoose
@@ -690,7 +704,8 @@ jr_006_43c7:
 
 ; ================================================================================================================
 ; Mode15_DrawTwoDigitsInterval
-; Interval: the two digits of the interval.
+; A (0-99) as two small digits: the 16-byte tiles from `Gfx_20_70E0_Mode15_DrawTwoDigitsInterval` to DE (the
+; number of shots).
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State05_IntervalInit
 ; Calls: Vram_CopyFromBank
@@ -732,7 +747,8 @@ jr_006_43fe:
 
 ; ================================================================================================================
 ; Mode15_DrawIntervalText
-; Interval: the interval text, written as tiles.
+; The caption of interval index A on the map (`$986C` and on): index 0 its own four tiles ($76-$79) and no unit;
+; 1-24 the seconds unit ($72, $73); 25-29 the minutes unit ($74, $75).
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State05_IntervalInit, Mode15_State06_IntervalChoose
 ; Calls: Vram_WriteByteSafe
@@ -814,7 +830,7 @@ jr_006_448b:
 
 ; ================================================================================================================
 ; Mode15_StepValue
-; Left / Right step A between B and C.
+; Left (bit 5 of the keys at HL) lowers A down to B, Right raises it up to C, each step with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose, Mode15_State07_ShotsChoose
 ; ================================================================================================================
@@ -846,8 +862,11 @@ jr_006_44cb:
 
 ; ================================================================================================================
 ; Mode16_ShutterbugMagic
-; Mode $16, the SHUTTERBUG (magic) menu of the SHOOT mode: TRICK LENSES, MONTAGE, PANORAMA, GAME FACE, each with
-; its options, then the shooting (mode $14) with the variant set. Dispatches on `wState`.
+; Mode $16, the MAGIC menu of the SHOOT parlor (SHUTTERBUG in the international ROMs): TRICK LENSES (9 lenses),
+; MONTAGE (7 layouts), PANORAMA (shoot, with its direction, or print the panoramas), GAME FACE (shoot it, try it
+; in BALL, or, Select held, edit it in DOODLE); A on the shoot row goes to the shooting (mode $14) with
+; `wShootVariant`: 3-$0B a lens, $0C-$12 a montage, $13 / $14 a panorama, $15 the Game Face. B leaves to the
+; parlor. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -923,7 +942,9 @@ Mode16_State00_Init::
 
 ; ================================================================================================================
 ; Mode16_State01_Redraw
-; Shutterbug menu state 1: redraws the menu and the option list.
+; MAGIC state 1, the screen built again (from state 0, or back from the Game Face confirmation): the page tiles of
+; the current item, the lens and montage icons of the kept choices, the option list; then the state of the item
+; under `wOptMenuCursor` (`Mode16_RedrawStateTbl`: back into that sub-menu, not the item list); fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mode16_BuildOptionList, Mode16_LoadIconTiles, Mode16_LoadPageTiles, Pal_FadeIn
 ; Reads: wOpt1Value, wOpt2Value, wOptMenuCursor
@@ -986,7 +1007,8 @@ Mode16_RedrawStateTbl::
 
 ; ================================================================================================================
 ; Mode16_State02_MainMenu
-; Shutterbug menu state 2: the four items.
+; MAGIC state 2, the four items: Up / Down (`Mode16_StepRow`, 0-3; the page tiles follow); A: the item's sub-menu
+; from `Mode16_ItemStateTbl` with its option list; B: back to the parlor (state 7).
 ; -- cross-references, generated from the code --
 ; Calls: Mode16_BuildOptionList, Mode16_DrawCursorFromTable, Mode16_LoadPageTiles, Mode16_StepRow, Oam_ClearShadow
 ; Reads: hKeysNew, wOptMenuCursor
@@ -1015,7 +1037,7 @@ Mode16_State02_MainMenu::
     ld hl, Mode16_ItemStateTbl                    ; $4631
     add hl, bc                                    ; $4634
     ld a, [hl]                                    ; $4635
-    cp $22                                        ; $4636
+    cp $22                                        ; $4636  Every entry of `Mode16_ItemStateTbl` is below $22, so the refusal beep after this test is never reached.
     jr c, jr_006_4642                             ; $4638
 
     play_sfx1 SFX1_BEEP_REFUSED                   ; $463A
@@ -1040,6 +1062,7 @@ jr_006_4649:
 
 ; ================================================================================================================
 ; Mode16_ItemStateTbl
+; The sub-menu state of each MAGIC item: 3, 4, 5, 6 (the same bytes as `Mode16_RedrawStateTbl`).
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
 ; Shown on: mode $16 state $02 (SHUTTERBUG menu - main menu)
@@ -1066,7 +1089,8 @@ Mode16_MenuCursorPosTbl::
 
 ; ================================================================================================================
 ; Mode16_State03_TrickLensesMenu
-; Shutterbug menu state 3: TRICK LENSES, the nine lenses.
+; MAGIC state 3, TRICK LENSES: on row 0, Left / Right choose the lens `wOpt1Value` 0-8 (its icon reloaded); A on
+; row 0: the shooting (state 8); B: back to the items (state 2) with their page.
 ; -- cross-references, generated from the code --
 ; Calls: Mode16_DrawCaptionBlink, Mode16_DrawCursorFromTable, Mode16_DrawIcon, Mode16_LoadIconTiles,
 ;     Mode16_StepRow, Mode16_StepValue, Oam_ClearShadow, Vram_CopyFromBank
@@ -1179,7 +1203,8 @@ Mode16_TrickLensIconSrcTbl::
 
 ; ================================================================================================================
 ; Mode16_State04_MontageMenu
-; Shutterbug menu state 4: MONTAGE, the seven layouts.
+; MAGIC state 4, MONTAGE: on row 0, Left / Right choose the layout `wOpt2Value` 0-6 (its icon reloaded); A on row
+; 0: the shooting (state 8); B: back to the items.
 ; -- cross-references, generated from the code --
 ; Calls: Mode16_DrawCaptionBlink, Mode16_DrawCursorFromTable, Mode16_DrawIcon, Mode16_LoadIconTiles,
 ;     Mode16_StepRow, Mode16_StepValue, Oam_ClearShadow, Vram_CopyFromBank
@@ -1286,7 +1311,10 @@ Mode16_MontageIconSrcTbl::
 
 ; ================================================================================================================
 ; Mode16_State05_PanoramaMenu
-; Shutterbug menu state 5: PANORAMA, its two toggles.
+; MAGIC state 5, PANORAMA: Up / Down pick row 0 (shoot) or 1 (print); Left / Right flip the row's toggle
+; (`wOpt3ToggleA` for the shoot, `wOpt3ToggleB` for the print: which way the panorama goes, used by mode $18); A:
+; row 0 the shooting (state 8, variant $13 or $14 from toggle A), row 1 the panorama print (state 9); B: back to
+; the items.
 ; -- cross-references, generated from the code --
 ; Calls: Mode16_DrawCursorFromTable, Mode16_DrawPanoramaHint, Mode16_DrawPanoramaToggles, Mode16_StepRow,
 ;     Mode16_StepValue, Oam_ClearShadow, Vram_CopyFromBank
@@ -1345,7 +1373,8 @@ jr_006_47e9:
 
 ; ================================================================================================================
 ; Mode16_DrawPanoramaHint
-; PANORAMA option: the hint sprite.
+; The two blinking hint sprites of the PANORAMA page at (x $68, y $60 / $68): meta-sprites $47 or $48 by bit 3 of
+; `hFrameCounter`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State05_PanoramaMenu
 ; Calls: Oam_AddMeta_B02_5272
@@ -1380,7 +1409,8 @@ jr_006_4822:
 
 ; ================================================================================================================
 ; Mode16_DrawPanoramaToggles
-; PANORAMA option: the two toggles.
+; The two toggles of the PANORAMA page (meta-sprite $35 or $36 each), and every other 8 frames the arrow of the
+; current row's toggle, at the right ($44, x $80) when it is set, at the left ($43, x $38) when clear.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State05_PanoramaMenu
 ; Calls: Oam_AddMeta_B02_5272
@@ -1443,7 +1473,10 @@ Mode16_PanoramaRowPosTbl::
 
 ; ================================================================================================================
 ; Mode16_State06_GameFaceMenu
-; Shutterbug menu state 6: GAME FACE, the game or the Game Face editor.
+; MAGIC state 6, GAME FACE: Up / Down over rows 0-1, or 0-2 while Select is held (the hidden third row, docs
+; §16.11); A: row 0 the shooting (state 8, variant $15); row 1 BALL (mode $20, `wPickCharacter` 2, the Game Face
+; as the juggler, back to this mode); row 2, when a Game Face is stored, DOODLE (mode $04) to edit it
+; (`wDoodleFromShutterbug` = 1), else a refusal beep; B: back to the items.
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_Load_Far, Mode16_DrawCursorFromTable, Mode16_StepRow, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysHeld, hKeysNew, wGamefacePresent, wOpt4Cursor
@@ -1564,8 +1597,9 @@ Mode16_State07_LeaveToMode01::
 
 ; ================================================================================================================
 ; Mode16_State08_StartShoot
-; Shutterbug menu state 8: applies the options (the variant in `wShootVariant`) and goes to the shooting (mode
-; $14).
+; MAGIC state 8: the shooting (mode $14) with `wShootVariant` from the item and its option (lens + 3, montage +
+; $0C, panorama $13 / $14, Game Face $15). For the Game Face, when one is already stored, it is shown first with a
+; jittering sprite over it: A goes on to the shooting, B comes back to the menu (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_Load_Far, Mem_CopyFromBank, Oam_AddMeta_B02_5272, Oam_HideUnused, Pal_FadeIn, Rng_Next
 ; Reads: hFrameCounter, hKeysNew, wGamefacePresent, wJitterX, wJitterY, wOpt1Value, wOpt2Value, wOpt3ToggleA (+ 1
@@ -1620,6 +1654,7 @@ jr_006_496c:
     and a                                         ; $497F
     ret z                                         ; $4980
 
+    ; A stored Game Face: shown (its 3,584 bytes to VRAM, the STAT split at line $54), until A or B.
     ld a, $c6                                     ; $4981
     ld [wPaletteTarget + $2], a                   ; $4983
     farcopy Mem_CopyFromBank, Gfx_23_50C0_Mode16_State08_StartShoot, $8900, $0290 ; $4986
@@ -1722,7 +1757,9 @@ Mode16_State09_ToPanoramaPrint::
 
 ; ================================================================================================================
 ; Mode16_DrawCursorFromTable
-; The menu cursor, its position from a table.
+; The menu hand at entry A of the table at HL (two bytes: y, then x), its meta-sprite from `Mode16_CursorAnimTbl`
+; (pairs {meta-sprite, frames to hold}) by `wCursorAnimFrame` 0-3, advanced when `wCursorAnimTick` reaches the
+; hold.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State02_MainMenu, Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu,
 ;     Mode16_State05_PanoramaMenu, Mode16_State06_GameFaceMenu
@@ -1807,7 +1844,7 @@ Mode16_DrawIcon::
 
 ; ================================================================================================================
 ; Mode16_StepRow
-; Up / Down step the row cursor at HL, up to C.
+; Up / Down (with repeat) step the row at HL between 0 and C, with a sound; returns NZ when it moved.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State02_MainMenu, Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu,
 ;     Mode16_State05_PanoramaMenu, Mode16_State06_GameFaceMenu
@@ -1848,7 +1885,7 @@ jr_006_4acf:
 
 ; ================================================================================================================
 ; Mode16_StepValue
-; Left / Right step a value.
+; Left / Right (with repeat) step the value at HL between 0 and C, with a sound; returns NZ when it changed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu, Mode16_State05_PanoramaMenu
 ; Reads: hKeysNewRepeat
@@ -2308,8 +2345,11 @@ jr_006_4c96:
 
 ; ================================================================================================================
 ; Mode17_SplitFusion
-; Mode $17, COMPOSE (SPECIAL): SPLIT, four photos reduced into a 2 x 2 picture, or FUSION, two photos combined;
-; the result can be saved. Dispatches on `wState`.
+; Mode $17, COMPOSE (SPECIAL): SPLIT (4ぶんかつ) puts together the same quarter of four pictures (top-left of the
+; first, bottom-left of the second, top-right of the third, bottom-right of the fourth: each quarter stays where
+; it was, nothing is reduced); FUSION (フュージョン) averages two whole pictures pixel by pixel, a double exposure. The
+; pictures are the 30 photo slots then the stock pictures. The result can be saved as a new photo. Dispatches on
+; `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -2479,7 +2519,8 @@ jr_006_4dc4:
 
 ; ================================================================================================================
 ; Mode17_State01_LayoutChoose
-; Compose state 1: Left SPLIT (4 pictures), Right FUSION (2).
+; Compose state 1: Left SPLIT, Right FUSION (`wComposeLayout`, the choice blinking); A or Down: the layout's
+; preview, then its cursor state (2 or $0A); B: back to the SPECIAL menu (state $10).
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutBlink, Compose_DrawLayoutPreview, Compose_ReadLayoutKeys
 ; Reads: hKeysNew, wComposeLayout
@@ -2615,7 +2656,9 @@ Compose_DrawLayoutCursor_Tbl4E5C::
 
 ; ================================================================================================================
 ; Mode17_State02_Split_Cursor
-; Compose state 2: SPLIT, pick a quadrant.
+; Compose state 2, SPLIT: the D-pad moves over the 2 x 2 quarters (`wCompose4Cursor`: bit 0 bottom, bit 1 right);
+; Down from a bottom quarter goes to the MAKE button (state 7), Up from a top one back to the layout choice; A:
+; the picker of that quarter (states 3-6, `Mode17_State02_Split_Cursor_Tbl4ED9`); B: leave.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoNumber, Compose_Split_DrawCursor, Compose_Split_ReadKeys
 ; Reads: hKeysNew, wCompose4Cursor
@@ -2703,7 +2746,8 @@ Mode17_State02_Split_Cursor_Tbl4ED9::
 
 ; ================================================================================================================
 ; Compose_Split_ReadKeys
-; COMPOSE, SPLIT: the quadrant keys.
+; Left / Right clear or set bit 1 (right) of `wCompose4Cursor`, Up / Down bit 0 (bottom), each with a sound; no
+; wrap.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State02_Split_Cursor
 ; Reads: hKeysNew, wCompose4Cursor
@@ -2807,7 +2851,9 @@ Compose_Split_DrawCursor_Tbl4F4B::
 
 ; ================================================================================================================
 ; Mode17_State03_Split_Pick1
-; Compose state 3: SPLIT, the photo of quadrant 1.
+; Compose state 3, SPLIT picker of quarter 0: while A is held, Up / Down step the picture (`Compose_StepPhoto`),
+; its number and thumbnail redrawn on a change; when A is released, the quarter's preview is rebuilt and the
+; cursor comes back (state 2). States 4-6 do the same for quarters 1-3.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadPhotoThumb,
 ;     Compose_LoadQuad0, Compose_StepPhoto
@@ -3019,7 +3065,8 @@ Mode17_State06_Split_Pick4_PtrTbl503B::
 
 ; ================================================================================================================
 ; Mode17_State07_Split_Confirm
-; Compose state 7: SPLIT, Up makes the picture.
+; Compose state 7, the blinking MAKE: Up back to the quarters; A: the picture is built (state 8), unless the album
+; is full (30 photos): the result message 9 (state $11); B: leave.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_Split_DrawMakeBlink
 ; Reads: hKeysNew, wPhotoCount
@@ -3090,7 +3137,8 @@ Compose_Split_DrawMakeBlink::
 
 ; ================================================================================================================
 ; Mode17_State08_Split_Build
-; Compose state 8: reduces the four photos into the 2 x 2 picture.
+; Compose state 8: screen off, VRAM cleared, the photo screen with the STAT split at line $54; the four quarters
+; copied into `wPhotoImage` and to VRAM (`Compose_BuildSplit`), the new photo's number shown; state 9.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_BuildSplit, Compose_DrawFreeCount, Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow,
 ;     Pal_FadeIn
@@ -3136,7 +3184,9 @@ Mode17_State08_Split_Build::
 
 ; ================================================================================================================
 ; Mode17_State09_Split_Result
-; Compose state 9: A saves the picture (with the tag digits sound), B cancels.
+; Compose state 9: the picture with a jittering sprite; A reads it back from VRAM, stores it as a new photo
+; (`Photo_SaveShot_Far`), plays its checksum jingle (`Snd_PlayTagDigits`) and waits 60 frames; B drops it. Both go
+; back to state 0.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawJitter, Photo_SaveShot_Far, Snd_PlayTagDigits, Vram_CopyFromBank_4, Wait_Frames
 ; Reads: hKeysNew
@@ -3186,7 +3236,8 @@ jr_006_5155:
 
 ; ================================================================================================================
 ; Mode17_State0A_Fusion_Cursor
-; Compose state $0A: FUSION, the two-photo layout.
+; Compose state $0A, FUSION: Left / Right pick picture 1 or 2 (`wCompose2Cursor`); A: its picker (state $0B / $0C,
+; held A, docs §16.29); Down: the MAKE button (state $0D); Up: back to the layout choice; B: leave.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoNumber, Compose_Fusion_DrawCursor, Compose_Fusion_ReadKeys
 ; Reads: hKeysNew, wCompose2Cursor
@@ -4226,7 +4277,8 @@ jr_006_5744:
 
 ; ================================================================================================================
 ; Compose_StepPhoto
-; COMPOSE (mode $17): Left / Right steps the picture index (own pictures then stock).
+; While the picker is open: Up (+1) / Down (-1) step the picture over $1E + `wStockPictureCount` positions (the 30
+; photo slots, then the stock pictures), wrapping both ways, with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2, Mode17_State05_Split_Pick3,
 ;     Mode17_State06_Split_Pick4, Mode17_State0B_Fusion_Pick1, Mode17_State0C_Fusion_Pick2
@@ -4295,7 +4347,8 @@ Compose_DrawPhotoCursor::
 
 ; ================================================================================================================
 ; Compose_BuildFusion
-; COMPOSE, FUSION: builds the fused picture from the two photos.
+; FUSION: for each of the 14 tile rows, the row of both pictures (`Compose_FusionReduceLeft`) averaged pixel by
+; pixel (`Compose_FusionMerge`) and copied to its VRAM row (`Compose_BuildFusion_Tbl57B5`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State0E_Fusion_Build
 ; Calls: Compose_FusionMerge, Compose_FusionReduceLeft, Vram_CopyFromBank
@@ -4346,7 +4399,8 @@ Compose_BuildFusion_Tbl57B5::
 
 ; ================================================================================================================
 ; Compose_FusionReduceLeft
-; COMPOSE (mode $17): Executed in the organic runs of the core emulator.
+; Copies tile row H (256 bytes) of picture 1 to `wBlendRows` and of picture 2 to `wBlendRows` + $100 (SRAM
+; addresses from `Photo_GetSramAddress_Far`). Nothing is reduced, despite the name.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_BuildFusion
 ; Calls: Mem_CopyFromBank, Photo_GetSramAddress_Far
@@ -4381,8 +4435,9 @@ Compose_FusionReduceLeft::
 
 ; ================================================================================================================
 ; Compose_FusionMerge
-; COMPOSE (mode $17): 2:1 reduction of the rows (mask $55 / $80).; executed in the organic runs of the core
-; emulator.
+; Averages the 128 eight-pixel lines (two bytes each: 16 tiles of 8 lines) of `wBlendRows` with those of
+; `wBlendRows` + $100, pixel by pixel: (a + b + r) / 2 for each 2-bit shade, the rounding bit r from the pattern
+; $55 rotated every line (an ordered dither); the result stays in `wBlendRows`. (I)
 ; -- cross-references, generated from the code --
 ; Called by: Compose_BuildFusion
 ; Reads: hScratchA, hScratchB
@@ -4486,7 +4541,8 @@ jr_006_5802:
 
 ; ================================================================================================================
 ; Compose_BuildSplit
-; COMPOSE (mode $17): Four quadrants into the composite buffer.
+; SPLIT: the four quarters (`Compose_SplitQuadrant`: picture 0 at offset $0000, picture 2 at $0080, picture 1 at
+; $0700, picture 3 at $0780 of `wPhotoImage`), then the whole picture to VRAM (`$9000`, `$8800`, `$8000`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State08_Split_Build
 ; Calls: Compose_SplitQuadrant, Vram_CopyFromBank
@@ -4528,7 +4584,8 @@ Compose_BuildSplit::
 
 ; ================================================================================================================
 ; Compose_SplitQuadrant
-; COMPOSE (mode $17): Executed in the organic runs of the core emulator.
+; Copies one quarter (7 tile rows of 8 tiles) of picture A from its SRAM slot to the same place in `wPhotoImage`:
+; HL is both the source and the destination offset.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_BuildSplit
 ; Calls: Mem_CopyFromBank, Photo_GetSramAddress_Far
@@ -4581,7 +4638,7 @@ jr_006_58eb:
 
 ; ================================================================================================================
 ; Compose_DrawFreeCount
-; COMPOSE (mode $17): Photo_count + 1 as digits.; executed in the organic runs of the core emulator.
+; The number of the new photo (`wPhotoCount` + 1) as two digits.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State08_Split_Build, Mode17_State0E_Fusion_Build
 ; Calls: Vram_CopyFromBank
@@ -5894,8 +5951,14 @@ Cam_SetGainContrast::
 
 ; ================================================================================================================
 ; Mode14_State01_LiveView
-; Shooting state 1: the live-view loop: the auto-exposure step after each capture (`Cam_FarStub_MainDispatch`),
-; the BRIGHTNESS and CONTRAST keys, the shutter, the options, the timer.
+; Shooting state 1, one frame of the live view: start a capture, run the variant's per-frame code on the last
+; picture (`Shoot_CallVariantHandler`; the Game Face mask for $15), the picture to VRAM, wait for the sensor;
+; BRIGHTNESS (Up / Down) and CONTRAST (Left / Right) keys, the marks and icons; the auto-exposure step
+; (`Cam_FarStub_MainDispatch`), skipped during a panorama ($13 / $14) once its first shot is taken. B: leave
+; (state 9). With the timer running, the countdown and, at zero, the shot. A: with a full album (30 photos; the
+; Game Face excepted) the result message (state $0A); plain or effect variants: the shutter sound and the save
+; question (state 2); self-timer: A starts or stops the countdown; interval: with shots left, the first shot at
+; once and the countdown (state 3). Select: the options page (state 4).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_FarStub_MainDispatch, Img_AndMaskTiles_Bank27, Shoot_BrightnessKeys, Shoot_CallVariantHandler,
 ;     Shoot_ContrastKeys, Shoot_DrawBrightnessMark, Shoot_DrawBurstIcon, Shoot_DrawShotsLeft (+ 7 more)
@@ -5972,6 +6035,8 @@ jr_006_601c:
     ret                                           ; $6031
 
 
+    ; The timer: at zero, the shutter; the interval goes to its automatic shot (state 3), the self-timer to the save
+    ; question (state 2).
 jr_006_6032:
     call Shoot_TimerTick                          ; $6032
     ld a, [wTimerRunning]                         ; $6035
@@ -6001,6 +6066,7 @@ jr_006_605a:
     ret                                           ; $605E
 
 
+    ; A: the shutter, by variant.
 jr_006_605f:
     ldh a, [hKeysNewSticky]                       ; $605F
     bit PADB_A, a                                 ; $6061
@@ -6455,7 +6521,11 @@ jr_006_632c:
 
 ; ================================================================================================================
 ; Mode14_State02_Shutter
-; Shooting state 2: the shutter, or the self-timer countdown.
+; Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawTimerJitter`): A saves
+; it through `Mode14_State02_Shutter_JumpTbl6388` by variant (up to $12 `Shoot_ShutterVariant0`, a photo; $13 /
+; $14 `Shoot_ShutterVariant1` / `2`, a panorama shot; $15 `Shoot_ShutterVariant3`, the Game Face); B drops it (the
+; self-timer is reset) and returns to the live view. The name says shutter: the shutter is in state 1, this is the
+; keep / drop question.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_DrawTimerJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
 ; Reads: hKeysNew, hVblankCounter, wShootVariant
@@ -6533,7 +6603,9 @@ Mode14_State02_Shutter_JumpTbl6388::
 
 ; ================================================================================================================
 ; Shoot_ShutterVariant0
-; Shutter, variant 0 (a single shot): saves the photo (far call), counts it and loads the variant's screen.
+; A in the save question, variants 0-$12 (plain, self-timer, interval, lenses, montages): stores the photo
+; (`Photo_SaveShot_Far`), plays its checksum jingle, Taken + 1; the self-timer is reset; back to the live view.
+; (The name says variant 0: it serves every variant up to $12.)
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadVariantScreen, Shoot_ResetTimer, Snd_PlayTagDigits
 ; Reads: hVblankCounter, wShootVariant
@@ -6566,7 +6638,10 @@ jr_006_63b3:
 
 ; ================================================================================================================
 ; Shoot_ShutterVariant1
-; Shutter, variant 1 (self-timer): saves the photo, counts it and updates the burst count.
+; A in the save question, panorama variant $13: stores the photo, its jingle, Taken + 1, its number into
+; `wBurstPhotos` [`wBurstCount`]; after the fourth shot (the count wraps to 0) back to the MAGIC menu (state 9),
+; else the live view with the panorama icons. (Not the self-timer, despite the name: the table index is variant -
+; $12.)
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadBurstIcons, Shoot_LoadVariantScreen, Snd_PlayTagDigits
 ; Reads: wBurstCount, wPhotoCount
@@ -6611,7 +6686,8 @@ jr_006_63f4:
 
 ; ================================================================================================================
 ; Shoot_ShutterVariant2
-; Shutter, variant 2 (interval): saves the photo, counts it and updates the burst count.
+; A in the save question, panorama variant $14: the same code as `Shoot_ShutterVariant1`. (Not the interval,
+; despite the name.)
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadBurstIcons, Shoot_LoadVariantScreen, Snd_PlayTagDigits
 ; Reads: wBurstCount, wPhotoCount
@@ -6656,7 +6732,8 @@ jr_006_6432:
 
 ; ================================================================================================================
 ; Shoot_ShutterVariant3
-; Shutter, variant 3 (Game Face): stores the face (far call).
+; A in the save question, variant $15: stores the picture as the Game Face (`GameFace_Store_Far`, not a photo) and
+; leaves to the MAGIC menu (state 9).
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_Store_Far
 ; Writes: hFarcallAArg
@@ -6674,7 +6751,9 @@ Shoot_ShutterVariant3::
 
 ; ================================================================================================================
 ; Shoot_DrawTimerJitter
-; The countdown sprite of the self-timer, shaking.
+; The jittering sprites of the save question (state 2, not a timer): meta-sprites $38 and $39 at x $79 (x $35 for
+; lens 8, the four-quadrant one, the montages and the Game Face: variants $0B-$12 and $15), y $7D / $8D, and $37
+; at ($34, $33) except for the Game Face; each moves by one pixel at random every other frame.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State02_Shutter
 ; Calls: Oam_AddMeta_B01_5D47, Rng_Next
@@ -6749,7 +6828,10 @@ jr_006_6479:
 
 ; ================================================================================================================
 ; Mode14_State03_Shot
-; Shooting state 3: a shot was taken: saves it and counts it (owner statistics).
+; Shooting state 3, an interval shot (only the interval, variant 2, comes here): the shot sprite, 10 frames, the
+; photo stored without a question (`Photo_SaveShot_Far`), Taken + 1; one shot fewer, and after the last the
+; countdown stops and the count is set again (the smaller of the free slots and `wIntervalShots`); the timer
+; restarts; back to the live view.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Oam_ClearShadow, Oam_HideUnused, Photo_SaveShot_Far, Shoot_DrawShotJitter,
 ;     Shoot_LoadVariantScreen, Shoot_ResetTimer, Wait_Frames
@@ -6798,7 +6880,7 @@ jr_006_64f1:
     jr jr_006_6507                                ; $64F9
 
 jr_006_64fb:
-    call Shoot_ResetTimer                         ; $64FB
+    call Shoot_ResetTimer                         ; $64FB  Only for a variant other than 2, which never comes here: never taken.
     ldh a, [hVblankCounter]                       ; $64FE
     ld [wTimerLastVbl], a                         ; $6500
     xor a                                         ; $6503
@@ -7991,7 +8073,9 @@ Shoot_Options_DrawCursorD_Tbl6B1F::
 
 ; ================================================================================================================
 ; Mode14_State09_LeaveByVariant
-; Shooting state 9: leaves to the mode of the shot variant.
+; Shooting state 9: leaves by `Mode14_State09_LeaveByVariant_Tbl6B4A` [variant]: plain to the parlor (mode $01),
+; self-timer and interval back to their settings (mode $15 states 1 / 5), every MAGIC variant to the MAGIC menu
+; (mode $16 state 1).
 ; -- cross-references, generated from the code --
 ; Reads: wShootVariant
 ; Writes: wMode, wState

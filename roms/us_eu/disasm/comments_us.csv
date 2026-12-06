@@ -1338,42 +1338,44 @@ bank,addr,place,label,tag,text
 05,7F04,header,Unused_Ball_LoadGfx9100,C,"Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`."
 05,7F1B,header,Unused_Ball_LoadGfx9480,C,"Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`."
 05,7F32,header,Ball_PickGfxBank,C,BALL: the bank of the character's graphics.
-06,4000,header,Mode15_SelfTimerInterval,C,"Mode $15, the SELF-TIMER and INTERVAL settings of the SHOOT mode: the delay in seconds, or the interval and number of shots, then back to the shooting (mode $14) with the variant set. Dispatches on `wState`."
+06,4000,header,Mode15_SelfTimerInterval,C,"Mode $15, the SELF-TIMER and INTERVAL settings (ITEMS of the SHOOT parlor, page C): the timer's delay (1-25 s), or the interval (30 choices) and the number of shots; A on the blinking OK goes to the shooting (mode $14) with `wShootVariant` 1 (timer) or 2 (interval); B goes back to the parlor's page C. Dispatches on `wState`."
 06,4018,header,Mode15_State00_ReturnToShoot,C,Self-timer state 0: variant 0 (plain shot) and back to mode $14.
 06,4027,header,Mode15_State01_TimerInit,C,Self-timer state 1: the self-timer screen.
-06,40C2,header,Mode15_State02_TimerChoose,C,Self-timer state 2: Up / Down change the delay in seconds.
-06,410A,header,Mode15_State03_TimerConfirm,C,Self-timer state 3: the blinking OK / cancel.
-06,4142,header,Mode15_State04_TimerApply,C,"Self-timer state 4: A, variant 1 (self-timer) and back to mode $14."
-06,416A,header,Mode15_State05_IntervalInit,C,Interval state 5: the interval screen.
-06,4222,header,Mode15_State06_IntervalChoose,C,"Interval state 6: the interval index, 0-$18."
-06,42A7,header,Mode15_State07_ShotsChoose,C,"Interval state 7: the number of shots, up to the free photo slots."
-06,4308,header,Mode15_State08_IntervalConfirm,C,Interval state 8: the confirmation.
-06,434F,header,Mode15_State09_IntervalApply,C,"Interval state 9: A, variant 2 (interval) and back to mode $14."
-06,4377,header,Mode15_DrawArrows,C,Self-timer / interval: the Left / Right arrow sprites.
-06,439C,header,Mode15_DrawSecondsSprite,C,Self-timer / interval: the seconds sprite.
+06,40C2,header,Mode15_State02_TimerChoose,C,"Self-timer state 2: Left / Right (with repeat) step `wSelftimerDelay` between 1 and 25 seconds (starts at 5), drawn as two digits with the seconds sprite moving along; A or Down: on to the OK (state 3); B: back to the parlor (state 4 with B kept)."
+06,410A,header,Mode15_State03_TimerConfirm,C,"Self-timer state 3, the blinking OK: Up goes back to the delay (state 2); A or B (kept in `wAbResult`, with their sounds): state 4."
+06,4142,header,Mode15_State04_TimerApply,C,"Self-timer state 4: screen off; A: the shooting (mode $14) with variant 1, the self-timer; B: the parlor's page C (mode $01)."
+06,416A,header,Mode15_State05_IntervalInit,C,"Interval state 5: the interval screen, the interval index 0 drawn with its caption, the number of shots preset to the free slots (30 - `wPhotoCount`), the music; fade in."
+06,4222,header,Mode15_State06_IntervalChoose,C,"Interval state 6: Left / Right step `wIntervalIndex` 0-29 (with repeat below index 24, then one press a step), shown from `Mode15_IntervalValueTbl` with its caption; A or Down: on to the shots (state 7); B: back to the parlor (state 9 with B kept)."
+06,42A7,header,Mode15_State07_ShotsChoose,C,"Interval state 7: Left / Right step `wIntervalShots` from 0 up to the free slots (30 - `wPhotoCount`); Up back to the interval, A or Down on to the OK (state 8), B back to the parlor."
+06,4308,header,Mode15_State08_IntervalConfirm,C,"Interval state 8, the blinking OK: Up goes back to the shots (state 7); A or B (with their sounds): state 9."
+06,434F,header,Mode15_State09_IntervalApply,C,"Interval state 9: screen off; A: the shooting (mode $14) with variant 2, the interval shots; B: the parlor's page C (mode $01)."
+06,4377,header,Mode15_DrawArrows,I,"The Left / Right arrows at (B, C): the arrow of the held key shows its pressed frame; drawn on alternate halves of 8 frames (bit 2 of `hFrameCounter`)."
+06,439C,header,Mode15_DrawSecondsSprite,C,"The little figure at (B, C) under the value, its frame from A (meta-sprite $45 + (-A & 7))."
 06,43A6,header,Mode15_DrawOkSprite,C,Self-timer / interval: the OK sprite.
 06,43AC,header,Mode15_DrawBlinkSprite,C,Self-timer / interval: the blinking sprite of the confirmation.
-06,43BC,header,Mode15_DrawTwoDigits,C,Self-timer / interval: A as two numeral tiles.
-06,43F3,header,Mode15_DrawTwoDigitsInterval,C,Interval: the two digits of the interval.
-06,4422,header,Mode15_DrawIntervalText,C,"Interval: the interval text, written as tiles."
-06,44BC,header,Mode15_StepValue,C,Left / Right step A between B and C.
-06,44D9,header,Mode16_ShutterbugMagic,C,"Mode $16, the SHUTTERBUG (magic) menu of the SHOOT mode: TRICK LENSES, MONTAGE, PANORAMA, GAME FACE, each with its options, then the shooting (mode $14) with the variant set. Dispatches on `wState`."
+06,43BC,header,Mode15_DrawTwoDigits,C,A (0-99) as two big digits: the tens' and the units' 32-byte tiles from `Gfx_20_7180_Mode15_DrawTwoDigits` to DE.
+06,43F3,header,Mode15_DrawTwoDigitsInterval,C,A (0-99) as two small digits: the 16-byte tiles from `Gfx_20_70E0_Mode15_DrawTwoDigitsInterval` to DE (the number of shots).
+06,4422,header,Mode15_DrawIntervalText,C,"The caption of interval index A on the map (`$986C` and on): index 0 its own four tiles ($76-$79) and no unit; 1-24 the seconds unit ($72, $73); 25-29 the minutes unit ($74, $75)."
+06,44BC,header,Mode15_StepValue,C,"Left (bit 5 of the keys at HL) lowers A down to B, Right raises it up to C, each step with a sound."
+06,44D9,header,Mode16_ShutterbugMagic,C,"Mode $16, the MAGIC menu of the SHOOT parlor (SHUTTERBUG in the international ROMs): TRICK LENSES (9 lenses), MONTAGE (7 layouts), PANORAMA (shoot, with its direction, or print the panoramas), GAME FACE (shoot it, try it in BALL, or, Select held, edit it in DOODLE); A on the shoot row goes to the shooting (mode $14) with `wShootVariant`: 3-$0B a lens, $0C-$12 a montage, $13 / $14 a panorama, $15 the Game Face. B leaves to the parlor. Dispatches on `wState`."
 06,44F1,header,Mode16_State00_Init,C,"Shutterbug menu state 0: loads the menu, its pages and icons."
-06,4571,header,Mode16_State01_Redraw,C,Shutterbug menu state 1: redraws the menu and the option list.
-06,4601,header,Mode16_State02_MainMenu,C,Shutterbug menu state 2: the four items.
-06,465C,header,Mode16_State03_TrickLensesMenu,C,"Shutterbug menu state 3: TRICK LENSES, the nine lenses."
-06,4701,header,Mode16_State04_MontageMenu,C,"Shutterbug menu state 4: MONTAGE, the seven layouts."
-06,479B,header,Mode16_State05_PanoramaMenu,C,"Shutterbug menu state 5: PANORAMA, its two toggles."
-06,4802,header,Mode16_DrawPanoramaHint,C,PANORAMA option: the hint sprite.
-06,482A,header,Mode16_DrawPanoramaToggles,C,PANORAMA option: the two toggles.
-06,4871,header,Mode16_State06_GameFaceMenu,C,"Shutterbug menu state 6: GAME FACE, the game or the Game Face editor."
+06,4571,header,Mode16_State01_Redraw,C,"MAGIC state 1, the screen built again (from state 0, or back from the Game Face confirmation): the page tiles of the current item, the lens and montage icons of the kept choices, the option list; then the state of the item under `wOptMenuCursor` (`Mode16_RedrawStateTbl`: back into that sub-menu, not the item list); fade in."
+06,4601,header,Mode16_State02_MainMenu,C,"MAGIC state 2, the four items: Up / Down (`Mode16_StepRow`, 0-3; the page tiles follow); A: the item's sub-menu from `Mode16_ItemStateTbl` with its option list; B: back to the parlor (state 7)."
+06,462D,trailing,Mode16_State02_MainMenu,C,"Every entry of `Mode16_ItemStateTbl` is below $22, so the refusal beep after this test is never reached."
+06,465C,header,Mode16_State03_TrickLensesMenu,C,"MAGIC state 3, TRICK LENSES: on row 0, Left / Right choose the lens `wOpt1Value` 0-8 (its icon reloaded); A on row 0: the shooting (state 8); B: back to the items (state 2) with their page."
+06,4701,header,Mode16_State04_MontageMenu,C,"MAGIC state 4, MONTAGE: on row 0, Left / Right choose the layout `wOpt2Value` 0-6 (its icon reloaded); A on row 0: the shooting (state 8); B: back to the items."
+06,479B,header,Mode16_State05_PanoramaMenu,C,"MAGIC state 5, PANORAMA: Up / Down pick row 0 (shoot) or 1 (print); Left / Right flip the row's toggle (`wOpt3ToggleA` for the shoot, `wOpt3ToggleB` for the print: which way the panorama goes, used by mode $18); A: row 0 the shooting (state 8, variant $13 or $14 from toggle A), row 1 the panorama print (state 9); B: back to the items."
+06,4802,header,Mode16_DrawPanoramaHint,C,"The two blinking hint sprites of the PANORAMA page at (x $68, y $60 / $68): meta-sprites $47 or $48 by bit 3 of `hFrameCounter`."
+06,482A,header,Mode16_DrawPanoramaToggles,C,"The two toggles of the PANORAMA page (meta-sprite $35 or $36 each), and every other 8 frames the arrow of the current row's toggle, at the right ($44, x $80) when it is set, at the left ($43, x $38) when clear."
+06,4871,header,Mode16_State06_GameFaceMenu,C,"MAGIC state 6, GAME FACE: Up / Down over rows 0-1, or 0-2 while Select is held (the hidden third row, docs §16.11); A: row 0 the shooting (state 8, variant $15); row 1 BALL (mode $20, `wPickCharacter` 2, the Game Face as the juggler, back to this mode); row 2, when a Game Face is stored, DOODLE (mode $04) to edit it (`wDoodleFromShutterbug` = 1), else a refusal beep; B: back to the items."
 06,4913,header,Mode16_State07_LeaveToMode01,C,Shutterbug menu state 7: back to the SHOOT parlor (mode $01).
-06,4924,header,Mode16_State08_StartShoot,C,Shutterbug menu state 8: applies the options (the variant in `wShootVariant`) and goes to the shooting (mode $14).
+06,4924,header,Mode16_State08_StartShoot,C,"MAGIC state 8: the shooting (mode $14) with `wShootVariant` from the item and its option (lens + 3, montage + $0C, panorama $13 / $14, Game Face $15). For the Game Face, when one is already stored, it is shown first with a jittering sprite over it: A goes on to the shooting, B comes back to the menu (state 1)."
+06,4970,step,Mode16_State08_StartShoot,C,"A stored Game Face: shown (its 3,584 bytes to VRAM, the STAT split at line $54), until A or B."
 06,4A4E,header,Mode16_State09_ToPanoramaPrint,C,Shutterbug menu state 9: to the panorama print (mode $18).
-06,4A5F,header,Mode16_DrawCursorFromTable,C,"The menu cursor, its position from a table."
+06,4A5F,header,Mode16_DrawCursorFromTable,C,"The menu hand at entry A of the table at HL (two bytes: y, then x), its meta-sprite from `Mode16_CursorAnimTbl` (pairs {meta-sprite, frames to hold}) by `wCursorAnimFrame` 0-3, advanced when `wCursorAnimTick` reaches the hold."
 06,4A92,header,Mode16_DrawIcon,C,The icon of the current item.
-06,4AAB,header,Mode16_StepRow,C,"Up / Down step the row cursor at HL, up to C."
-06,4AC9,header,Mode16_StepValue,C,Left / Right step a value.
+06,4AAB,header,Mode16_StepRow,C,"Up / Down (with repeat) step the row at HL between 0 and C, with a sound; returns NZ when it moved."
+06,4AC9,header,Mode16_StepValue,C,"Left / Right (with repeat) step the value at HL between 0 and C, with a sound; returns NZ when it changed."
 06,4AE7,header,Unused_Mode16_LoadPageTiles,C,Loads the tiles of the menu page.
 06,4B12,header,Mode16_LoadIconTiles,C,Loads the icon tiles.
 06,4B28,header,Mode16_BuildOptionList,C,Builds the option list of the item: jumps through the list builders by the number of rows.
@@ -1382,25 +1384,25 @@ bank,addr,place,label,tag,text
 06,4BBF,header,Mode16_BuildList4,C,Option list builder: four rows.
 06,4C13,header,Mode16_BuildList6,C,Option list builder: six rows.
 06,4C76,header,Mode16_DrawCaptionBlink,C,The blinking caption sprite.
-06,4C8E,header,Mode17_SplitFusion,C,"Mode $17, COMPOSE (SPECIAL): SPLIT, four photos reduced into a 2 x 2 picture, or FUSION, two photos combined; the result can be saved. Dispatches on `wState`."
+06,4C8E,header,Mode17_SplitFusion,C,"Mode $17, COMPOSE (SPECIAL): SPLIT (4ぶんかつ) puts together the same quarter of four pictures (top-left of the first, bottom-left of the second, top-right of the third, bottom-right of the fourth: each quarter stays where it was, nothing is reduced); FUSION (フュージョン) averages two whole pictures pixel by pixel, a double exposure. The pictures are the 30 photo slots then the stock pictures. The result can be saved as a new photo. Dispatches on `wState`."
 06,4CBA,header,Mode17_State00_Init,C,Compose state 0: loads the screen and the layout preview.
 06,4D6E,header,Compose_DrawLayoutPreview,C,COMPOSE: the layout preview with the photo thumbnails.
-06,4DDA,header,Mode17_State01_LayoutChoose,C,"Compose state 1: Left SPLIT (4 pictures), Right FUSION (2)."
+06,4DDA,header,Mode17_State01_LayoutChoose,C,"Compose state 1: Left SPLIT, Right FUSION (`wComposeLayout`, the choice blinking); A or Down: the layout's preview, then its cursor state (2 or $0A); B: back to the SPECIAL menu (state $10)."
 06,4E13,header,Compose_ReadLayoutKeys,C,COMPOSE: the layout keys.
 06,4E2F,header,Compose_DrawLayoutBlink,C,COMPOSE: the blinking layout.
 06,4E34,header,Compose_DrawLayoutCursor,C,COMPOSE: the layout cursor.
-06,4E51,header,Mode17_State02_Split_Cursor,C,"Compose state 2: SPLIT, pick a quadrant."
-06,4ECC,header,Compose_Split_ReadKeys,C,"COMPOSE, SPLIT: the quadrant keys."
+06,4E51,header,Mode17_State02_Split_Cursor,C,"Compose state 2, SPLIT: the D-pad moves over the 2 x 2 quarters (`wCompose4Cursor`: bit 0 bottom, bit 1 right); Down from a bottom quarter goes to the MAKE button (state 7), Up from a top one back to the layout choice; A: the picker of that quarter (states 3-6, Mode17_State02_Split_Cursor_Tbl4ED9 (Japanese ROM)); B: leave."
+06,4ECC,header,Compose_Split_ReadKeys,C,"Left / Right clear or set bit 1 (right) of `wCompose4Cursor`, Up / Down bit 0 (bottom), each with a sound; no wrap."
 06,4F1B,header,Compose_Split_DrawCursor,C,"COMPOSE, SPLIT: the quadrant cursor."
-06,4F42,header,Mode17_State03_Split_Pick1,C,"Compose state 3: SPLIT, the photo of quadrant 1."
+06,4F42,header,Mode17_State03_Split_Pick1,C,"Compose state 3, SPLIT picker of quarter 0: while A is held, Up / Down step the picture (`Compose_StepPhoto`), its number and thumbnail redrawn on a change; when A is released, the quarter's preview is rebuilt and the cursor comes back (state 2). States 4-6 do the same for quarters 1-3."
 06,4F7D,header,Mode17_State04_Split_Pick2,C,"Compose state 4: SPLIT, the photo of quadrant 2."
 06,4FB8,header,Mode17_State05_Split_Pick3,C,"Compose state 5: SPLIT, the photo of quadrant 3."
 06,4FF3,header,Mode17_State06_Split_Pick4,C,"Compose state 6: SPLIT, the photo of quadrant 4."
-06,502E,header,Mode17_State07_Split_Confirm,C,"Compose state 7: SPLIT, Up makes the picture."
+06,502E,header,Mode17_State07_Split_Confirm,C,"Compose state 7, the blinking MAKE: Up back to the quarters; A: the picture is built (state 8), unless the album is full (30 photos): the result message 9 (state $11); B: leave."
 06,5075,header,Compose_Split_DrawMakeBlink,C,"COMPOSE, SPLIT: the blinking MAKE."
-06,5083,header,Mode17_State08_Split_Build,C,Compose state 8: reduces the four photos into the 2 x 2 picture.
-06,50FB,header,Mode17_State09_Split_Result,C,"Compose state 9: A saves the picture (with the tag digits sound), B cancels."
-06,5161,header,Mode17_State0A_Fusion_Cursor,C,"Compose state $0A: FUSION, the two-photo layout."
+06,5083,header,Mode17_State08_Split_Build,C,"Compose state 8: screen off, VRAM cleared, the photo screen with the STAT split at line $54; the four quarters copied into `wPhotoImage` and to VRAM (`Compose_BuildSplit`), the new photo's number shown; state 9."
+06,50FB,header,Mode17_State09_Split_Result,C,"Compose state 9: the picture with a jittering sprite; A reads it back from VRAM, stores it as a new photo (`Photo_SaveShot_Far`), plays its checksum jingle (`Snd_PlayTagDigits`) and waits 60 frames; B drops it. Both go back to state 0."
+06,5161,header,Mode17_State0A_Fusion_Cursor,C,"Compose state $0A, FUSION: Left / Right pick picture 1 or 2 (`wCompose2Cursor`); A: its picker (state $0B / $0C, held A, docs §16.29); Down: the MAKE button (state $0D); Up: back to the layout choice; B: leave."
 06,51CC,header,Compose_Fusion_ReadKeys,C,"COMPOSE, FUSION: the keys."
 06,51F7,header,Compose_Fusion_DrawCursor,C,"COMPOSE, FUSION: the cursor."
 06,521A,header,Mode17_State0B_Fusion_Pick1,C,"Compose state $0B: FUSION, the first photo."
@@ -1423,14 +1425,14 @@ bank,addr,place,label,tag,text
 06,567E,header,Compose_WriteTilePairB,C,COMPOSE: writes a tile pair of the map (second half).
 06,568D,header,Compose_DrawPhotoNumber,C,COMPOSE: the photo number.
 06,56E3,header,Compose_LoadPhotoThumb,C,COMPOSE (mode $17): Far 02:517B photo to buffer then tiles.
-06,573F,header,Compose_StepPhoto,C,COMPOSE (mode $17): Left / Right steps the picture index (own pictures then stock).
+06,573F,header,Compose_StepPhoto,C,"While the picker is open: Up (+1) / Down (-1) step the picture over $1E + `wStockPictureCount` positions (the 30 photo slots, then the stock pictures), wrapping both ways, with a sound."
 06,576B,header,Compose_DrawPhotoCursor,C,COMPOSE: the photo cursor.
-06,577C,header,Compose_BuildFusion,C,"COMPOSE, FUSION: builds the fused picture from the two photos."
-06,57B2,header,Compose_FusionReduceLeft,C,COMPOSE (mode $17): Executed in the organic runs of the core emulator.
-06,57E5,header,Compose_FusionMerge,C,COMPOSE (mode $17): 2:1 reduction of the rows (mask $55 / $80).; executed in the organic runs of the core emulator.
-06,5860,header,Compose_BuildSplit,C,COMPOSE (mode $17): Four quadrants into the composite buffer.
-06,58AF,header,Compose_SplitQuadrant,C,COMPOSE (mode $17): Executed in the organic runs of the core emulator.
-06,58E0,header,Compose_DrawFreeCount,C,COMPOSE (mode $17): Photo_count + 1 as digits.; executed in the organic runs of the core emulator.
+06,577C,header,Compose_BuildFusion,C,"FUSION: for each of the 14 tile rows, the row of both pictures (`Compose_FusionReduceLeft`) averaged pixel by pixel (`Compose_FusionMerge`) and copied to its VRAM row (Compose_BuildFusion_Tbl57B5 (Japanese ROM))."
+06,57B2,header,Compose_FusionReduceLeft,C,"Copies tile row H (256 bytes) of picture 1 to `wBlendRows` and of picture 2 to `wBlendRows` + $100 (SRAM addresses from `Photo_GetSramAddress_Far`). Nothing is reduced, despite the name."
+06,57E5,header,Compose_FusionMerge,I,"Averages the 128 eight-pixel lines (two bytes each: 16 tiles of 8 lines) of `wBlendRows` with those of `wBlendRows` + $100, pixel by pixel: (a + b + r) / 2 for each 2-bit shade, the rounding bit r from the pattern $55 rotated every line (an ordered dither); the result stays in `wBlendRows`."
+06,5860,header,Compose_BuildSplit,C,"SPLIT: the four quarters (`Compose_SplitQuadrant`: picture 0 at offset $0000, picture 2 at $0080, picture 1 at $0700, picture 3 at $0780 of `wPhotoImage`), then the whole picture to VRAM (`$9000`, `$8800`, `$8000`)."
+06,58AF,header,Compose_SplitQuadrant,C,Copies one quarter (7 tile rows of 8 tiles) of picture A from its SRAM slot to the same place in `wPhotoImage`: HL is both the source and the destination offset.
+06,58E0,header,Compose_DrawFreeCount,C,The number of the new photo (`wPhotoCount` + 1) as two digits.
 06,5921,header,Compose_DrawJitter,C,COMPOSE (mode $17): Executed in the organic runs of the core emulator.
 06,597D,header,Mode18_PanoramaPrint,C,"Mode $18, PANORAMA print (A PRINT / B CANCEL, docs §16): the four photos of a panorama (`wBurstPhotos`, filled by the SHUTTERBUG panorama capture) shown as thumbnails in a row (horizontal panorama, `wOpt3ToggleB` = 0, state 1) or a column (vertical, 1, state 2); each slot's photo can be changed; A prints the four as four pages. Dispatches on `wState`."
 06,5989,header,Mode18_State00_Init,C,"Panorama print state 0: tiles of bank $11, map of bank $16 (its top rows replaced for the vertical panorama), the SHUTTERBUG music, the four thumbnails, the number of slot 0's photo, the arrows; state 1 (horizontal) or 2 (vertical)."
@@ -1456,7 +1458,9 @@ bank,addr,place,label,tag,text
 06,5DD5,header,Mode14_ShootLiveView,C,"Mode $14, the shooting: the live view with BRIGHTNESS and CONTRAST, the shutter and its variants (self-timer, interval, lenses, montage, panorama, Game Face), the options page (dither, shutter sound, flip, palette), the save of the shot (docs §18.6, §18.7). Dispatches on `wState`."
 06,5DF3,header,Mode14_State00_Init,C,"Shooting state 0: sets up the live view, the sensor (`Cam_SetGainContrast`), the counters and the options."
 06,5F7A,header,Cam_SetGainContrast,C,"Builds the dither matrix for the current band and CONTRAST row through the far stub of bank $0A (`Cam_FarStub_BuildDitherMatrix`). In: A, the band id and the row. Called by `Mode14_State00_Init`."
-06,5F8D,header,Mode14_State01_LiveView,C,"Shooting state 1: the live-view loop: the auto-exposure step after each capture (`Cam_FarStub_MainDispatch`), the BRIGHTNESS and CONTRAST keys, the shutter, the options, the timer."
+06,5F8D,header,Mode14_State01_LiveView,C,"Shooting state 1, one frame of the live view: start a capture, run the variant's per-frame code on the last picture (`Shoot_CallVariantHandler`; the Game Face mask for $15), the picture to VRAM, wait for the sensor; BRIGHTNESS (Up / Down) and CONTRAST (Left / Right) keys, the marks and icons; the auto-exposure step (`Cam_FarStub_MainDispatch`), skipped during a panorama ($13 / $14) once its first shot is taken. B: leave (state 9). With the timer running, the countdown and, at zero, the shot. A: with a full album (30 photos; the Game Face excepted) the result message (state $0A); plain or effect variants: the shutter sound and the save question (state 2); self-timer: A starts or stops the countdown; interval: with shots left, the first shot at once and the countdown (state 3). Select: the options page (state 4)."
+06,6035,step,Mode14_State01_LiveView,C,"The timer: at zero, the shutter; the interval goes to its automatic shot (state 3), the self-timer to the save question (state 2)."
+06,6062,step,Mode14_State01_LiveView,C,"A: the shutter, by variant."
 06,60CB,header,Mode14_State01_LiveView_OptionKey,C,Select in the live view: the option panel and state 4 (the options page).
 06,6136,header,Shoot_BrightnessKeys,C,"Live view: Up / Down change the BRIGHTNESS setpoint `wCamBrightnessSetpoint`, the divisor of the metering sum (docs §10, §18.7)."
 06,6161,header,Shoot_ContrastKeys,C,"Live view: Left / Right change the CONTRAST row `wCamContrastRow` (1-16) and rebuild the dither matrix; no sensor register is written (docs §7, §18.7)."
@@ -1467,13 +1471,14 @@ bank,addr,place,label,tag,text
 06,629A,header,Shoot_DrawVariantIcon,C,"Live view: the icon of the effect, for the variants >= 11."
 06,62C6,header,Shoot_DrawIconBits,C,Draws the icon pieces of the variant.
 06,631B,header,Shoot_DrawBurstIcon,C,Live view: the burst icon.
-06,6339,header,Mode14_State02_Shutter,C,"Shooting state 2: the shutter, or the self-timer countdown."
-06,6394,header,Shoot_ShutterVariant0,C,"Shutter, variant 0 (a single shot): saves the photo (far call), counts it and loads the variant's screen."
-06,63C0,header,Shoot_ShutterVariant1,C,"Shutter, variant 1 (self-timer): saves the photo, counts it and updates the burst count."
-06,63FE,header,Shoot_ShutterVariant2,C,"Shutter, variant 2 (interval): saves the photo, counts it and updates the burst count."
-06,643C,header,Shoot_ShutterVariant3,C,"Shutter, variant 3 (Game Face): stores the face (far call)."
-06,644C,header,Shoot_DrawTimerJitter,C,"The countdown sprite of the self-timer, shaking."
-06,64B7,header,Mode14_State03_Shot,C,Shooting state 3: a shot was taken: saves it and counts it (owner statistics).
+06,6339,header,Mode14_State02_Shutter,C,"Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawTimerJitter`): A saves it through Mode14_State02_Shutter_JumpTbl6388 (Japanese ROM) by variant (up to $12 `Shoot_ShutterVariant0`, a photo; $13 / $14 `Shoot_ShutterVariant1` / `2`, a panorama shot; $15 `Shoot_ShutterVariant3`, the Game Face); B drops it (the self-timer is reset) and returns to the live view. The name says shutter: the shutter is in state 1, this is the keep / drop question."
+06,6394,header,Shoot_ShutterVariant0,C,"A in the save question, variants 0-$12 (plain, self-timer, interval, lenses, montages): stores the photo (`Photo_SaveShot_Far`), plays its checksum jingle, Taken + 1; the self-timer is reset; back to the live view. (The name says variant 0: it serves every variant up to $12.)"
+06,63C0,header,Shoot_ShutterVariant1,C,"A in the save question, panorama variant $13: stores the photo, its jingle, Taken + 1, its number into `wBurstPhotos` [`wBurstCount`]; after the fourth shot (the count wraps to 0) back to the MAGIC menu (state 9), else the live view with the panorama icons. (Not the self-timer, despite the name: the table index is variant - $12.)"
+06,63FE,header,Shoot_ShutterVariant2,C,"A in the save question, panorama variant $14: the same code as `Shoot_ShutterVariant1`. (Not the interval, despite the name.)"
+06,643C,header,Shoot_ShutterVariant3,C,"A in the save question, variant $15: stores the picture as the Game Face (`GameFace_Store_Far`, not a photo) and leaves to the MAGIC menu (state 9)."
+06,644C,header,Shoot_DrawTimerJitter,C,"The jittering sprites of the save question (state 2, not a timer): meta-sprites $38 and $39 at x $79 (x $35 for lens 8, the four-quadrant one, the montages and the Game Face: variants $0B-$12 and $15), y $7D / $8D, and $37 at ($34, $33) except for the Game Face; each moves by one pixel at random every other frame."
+06,64B7,header,Mode14_State03_Shot,C,"Shooting state 3, an interval shot (only the interval, variant 2, comes here): the shot sprite, 10 frames, the photo stored without a question (`Photo_SaveShot_Far`), Taken + 1; one shot fewer, and after the last the countdown stops and the count is set again (the smaller of the free slots and `wIntervalShots`); the timer restarts; back to the live view."
+06,64FF,trailing,Mode14_State03_Shot,C,"Only for a variant other than 2, which never comes here: never taken."
 06,6514,header,Shoot_DrawShotJitter,C,"The sprite shown after a shot, shaking."
 06,6546,header,Mode14_State04_OptionsPage,C,"Shooting state 4: the options page (flip, palette, dither, shutter sound)."
 06,66FA,header,Mode14_State05_OptionDither,C,Shooting state 5: the dither option (ベタぬり).
@@ -1492,7 +1497,7 @@ bank,addr,place,label,tag,text
 06,6A39,header,Shoot_Options_RedrawArrowD,C,"Options, the palette panel: redraws it."
 06,6A59,header,Shoot_Options_ReadKeysD,C,"Options, the palette panel: the keys; reloads the effect graphics for the chosen XOR vector."
 06,6AB1,header,Shoot_Options_DrawCursorD,C,"Options, the palette panel: the cursor."
-06,6B29,header,Mode14_State09_LeaveByVariant,C,Shooting state 9: leaves to the mode of the shot variant.
+06,6B29,header,Mode14_State09_LeaveByVariant,C,"Shooting state 9: leaves by Mode14_State09_LeaveByVariant_Tbl6B4A (Japanese ROM) [variant]: plain to the parlor (mode $01), self-timer and interval back to their settings (mode $15 states 1 / 5), every MAGIC variant to the MAGIC menu (mode $16 state 1)."
 06,6B7A,header,Shoot_LoadBurstIcons,C,Loads the burst icon tiles.
 06,6C55,header,Shoot_LoadEffectGfx,C,Loads the effect graphics for the current palette option.
 06,6C58,header,Shoot_LoadEffectGfxA,C,Loads the effect graphics (entry with A set).
