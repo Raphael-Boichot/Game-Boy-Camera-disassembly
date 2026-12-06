@@ -7297,8 +7297,9 @@ PenMenu_BuildSpeed_PtrTbl67E5::
 
 ; ================================================================================================================
 ; Mode09_AlbumEdit
-; Mode $09, the album viewer with the edit pages: a slider of photo numbers, then the photo with four arrows, each
-; opening a page (Paint / Stamp, Frame / Comment, Print, Delete). Dispatches on `wState`.
+; Mode $09, the album of the SHOOT parlor: one photo at a time, chosen with a slider of photo numbers; A opens the
+; photo with four arrows, each a page: left PAINT / STAMP, right FRAME / COMMENT, up PRINT, down DELETE. B returns
+; to the parlor (mode $01). Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -7336,7 +7337,8 @@ Mode09_StateTable::
 
 ; ================================================================================================================
 ; Mode09_State00_Init
-; Album edit state 0: loads the viewer and the photo number.
+; Album edit state 0 (also after a frame or comment save): the viewer's tiles and map, the photo
+; `wPhotoNumberSel`, the tile-data split at line $54, the album music, the photo number; state 1.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode09_State0A_FrameSave, Mode09_State0D_CommentSave
 ; Calls: Album_DrawPhotoNumber, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn, Photo_LoadToVram_Far
@@ -7395,7 +7397,8 @@ Mode09_State00_Init::
 
 ; ================================================================================================================
 ; Mode09_State01_SliderBrowse
-; Album edit state 1: the slider of photo numbers; Left / Right move it.
+; Album edit state 1: the slider (`Slider_Input`, `Slider_Update`); when the knob arrives, the new photo and its
+; number. A or Select on a photo: the four-arrow page (state 2); B: back to the parlor (state 7).
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawPhotoNumber, Album_ShowPageScreenB, Oam_HideUnused, Photo_LoadToVram_Far, Slider_DrawBar,
 ;     Slider_Input, Slider_Update
@@ -7457,7 +7460,9 @@ jr_004_690c:
 
 ; ================================================================================================================
 ; Mode09_State02_PhotoArrows
-; Album edit state 2: the photo with four blinking arrows; each direction opens a page.
+; Album edit state 2: the photo with four arrows blinking every 16 frames; B or Select back to the slider. A
+; direction slides the screen 16 frames (`Slide_ScyDeltaTbl`, the split line following a vertical slide) to its
+; page: Left state 3, Right 4, Up 5, Down 6.
 ; -- cross-references, generated from the code --
 ; Calls: Album_ShowPageScreen, Oam_AddMeta_B01_4000, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, hKeysNewRepeat, hScxShadow, hScyShadow, wBlinkCounter
@@ -7624,7 +7629,8 @@ jr_004_6a53:
 
 ; ================================================================================================================
 ; Mode09_State03_PageLeft
-; Album edit state 3: the left page, Paint or Stamp.
+; Album edit state 3, the left page: Up / Down choose PAINT or STAMP; A marks the choice and opens it, B or Right
+; slide back to the arrows.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawChoiceA, AlbumPage_ReadChoiceA, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, wArrowAnimFrame, wChoiceCursorA
@@ -7683,7 +7689,8 @@ jr_004_6aaf:
 
 ; ================================================================================================================
 ; Mode09_State03_PageLeft_SlideOut
-; The tail of the left page: slides the page out with the 16-step table at 00:2FB5, then state 2 or the fade-out.
+; The slide back of the left page (16 frames); after A: screen off, the photo as `wPhotoIndex`, caller 1, and
+; PAINT (mode $10) or STAMP (mode $11) at its set-up state; else the arrows (state 2).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode09_State03_PageLeft
 ; Calls: Oam_ClearShadow
@@ -7749,7 +7756,8 @@ jr_004_6b13:
 
 ; ================================================================================================================
 ; Mode09_State04_PageRight
-; Album edit state 4: the right page, Frame or Comment.
+; Album edit state 4, the right page: Up / Down choose FRAME or COMMENT; A marks it and goes to the frame edit
+; (state 8) or the comment edit (state $0B); B or Left slide back.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawChoiceB, AlbumPage_ReadChoiceB, Oam_ClearShadow, Oam_HideUnused,
 ;     Snd_Sfx1
@@ -7850,7 +7858,8 @@ jr_004_6b9b:
 
 ; ================================================================================================================
 ; Mode09_State05_PageUp
-; Album edit state 5: the up page, Print (mode $1C).
+; Album edit state 5, the up page: A marks PRINT and opens the print screen of mode $1C for this photo (caller 1,
+; no wild frame, no comment card); B or Down slide back.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawUp, Oam_ClearShadow, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wPhotoNumberSel
@@ -7951,7 +7960,8 @@ jr_004_6c0b:
 
 ; ================================================================================================================
 ; Mode09_State06_PageDown
-; Album edit state 6: the down page, Delete (mode $0F).
+; Album edit state 6, the down page: A marks DELETE and opens the YES / NO screen of mode $0F for this photo
+; (caller 1); B or Up slide back.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawDown, Oam_ClearShadow, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wPhotoNumberSel
@@ -8051,7 +8061,7 @@ jr_004_6caa:
 
 ; ================================================================================================================
 ; Mode09_State07_LeaveToShoot
-; Album edit state 7: B, back to mode $01.
+; Album edit state 7: screen off, back to the SHOOT parlor (mode $01).
 ; -- cross-references, generated from the code --
 ; Writes: wMode
 ; Listed in: Mode09_StateTable
@@ -8186,7 +8196,7 @@ Mode09_State0D_CommentSave::
 
 ; ================================================================================================================
 ; Album_ShowPageScreen
-; The album (modes $09, $0A): Tilemap 27:4470 and the number tiles.
+; Back from the arrows to the slider screen: palettes, the map rows of the slider, the photo number.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State02_PhotoArrows
 ; Calls: Album_DrawPhotoNumber, Oam_ClearShadow, Vram_CopyFromBank
@@ -8214,7 +8224,7 @@ Album_ShowPageScreen::
 
 ; ================================================================================================================
 ; Album_ShowPageScreenB
-; The album (modes $09, $0A): Same with other palettes.
+; To the four-arrow screen: palettes and the map rows of the pages around the photo.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01_SliderBrowse
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
@@ -8239,7 +8249,10 @@ Album_ShowPageScreenB::
 
 ; ================================================================================================================
 ; Slider_Update
-; Album slider: slides the knob towards the target photo.
+; Moves the knob `wSliderPos` one step a frame towards `wSliderTarget` (two steps per photo; `Slider_Input`
+; already puts it on the target, so this glide does not run in practice); on arrival, the photo `wPhotoNumberSel`,
+; a redraw, the 64-frame timer. Draws the knob: while the timer runs, a still knob on the bar (lists $04-$07 at Y
+; $80, list $08 for photo 30), then an animated pointer (lists $09-$0C, every 8 frames) at Y $86, X = 4 n + $17.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01_SliderBrowse
 ; Calls: Oam_AddMeta_B01_4000
@@ -8330,7 +8343,7 @@ jr_004_6e97:
 
 ; ================================================================================================================
 ; Slider_DrawBar
-; Album slider: the bar sprite.
+; The slider bar: sprite list $0D at Y 0, X 8.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01_SliderBrowse
 ; Calls: Oam_AddMeta_B01_4000
@@ -8347,7 +8360,11 @@ Slider_DrawBar::
 
 ; ================================================================================================================
 ; Slider_Input
-; Album slider: Left / Right (held too) change the target photo, with wrap.
+; When the knob is at rest: Left / Right held (the sticky held keys, so every frame while held) set the target one
+; photo back or on, wrapping over 0-29, and the knob is put on it at once, so `Slider_Update`'s step-by-step glide
+; never runs from here. Two tests of A are left without effect: `jr nz` to the next instruction ($6F09) and a
+; `bit` with no branch after it ($6F44); an A-held variant (jump at once, or glide) seems to have been removed
+; (I).
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01_SliderBrowse
 ; Reads: hKeysHeld, hKeysHeldSticky, wPhotoNumberSel, wSliderTarget
@@ -8361,6 +8378,7 @@ Slider_Input::
     cp [hl]                                       ; $6EAF
     ret nz                                        ; $6EB0
 
+    ; A test with no effect: the jump lands on the next instruction.
     ldh a, [hKeysHeldSticky]                      ; $6EB1
     bit PADB_A, a                                 ; $6EB3
     jr nz, jr_004_6eb7                            ; $6EB5
@@ -8398,6 +8416,8 @@ jr_004_6ee3:
     ld a, [wPhotoNumberSel]                       ; $6EE6
     sla a                                         ; $6EE9
     ld [wSliderPos], a                            ; $6EEB
+
+    ; A second A test with no branch: the knob always jumps to the target.
     ldh a, [hKeysHeld]                            ; $6EEE
     bit PADB_A, a                                 ; $6EF0
     ld a, [wSliderTarget]                         ; $6EF2
@@ -8414,7 +8434,7 @@ jr_004_6ee3:
 
 ; ================================================================================================================
 ; Album_DrawPhotoNumber
-; The album (modes $09, $0A): Photo number +1 as two decimal digits (stock pictures count from 1 again).
+; The photo number + 1 as two numeral tiles at $8FA0 (Album B pictures count from 1 again).
 ; -- cross-references, generated from the code --
 ; Called by: Album_ShowPageScreen, Mode09_State00_Init, Mode09_State01_SliderBrowse
 ; Calls: Album_LoadNumeralTile
@@ -8453,7 +8473,7 @@ jr_004_6f1f:
 
 ; ================================================================================================================
 ; Album_LoadNumeralTile
-; The album (modes $09, $0A): Loads one numeral tile (32 bytes) from bank 0C:7E00.
+; Copies numeral tile A (32 bytes) of `Gfx_0C_7E00_Album_LoadNumeralTile` to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Album_DrawPhotoNumber
 ; Calls: Vram_CopyFromBank
@@ -9585,8 +9605,9 @@ Parlor_SpiralWipeIn::
 
 ; ================================================================================================================
 ; Mode0A_AlbumView
-; Mode $0A, the VIEW album: pick a photo, then browse with a slider and the edit pages (as mode $09). Dispatches
-; on `wState`.
+; Mode $0A, the album of the VIEW menu: the photo grid (`PhotoPicker_Far`, Album B allowed), then the photo in its
+; border with the same four pages as mode $09 (PAINT / STAMP, FRAME / COMMENT, PRINT, DELETE). Dispatches on
+; `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -9626,7 +9647,7 @@ Mode0A_StateTable::
 
 ; ================================================================================================================
 ; Mode0A_State00_Init
-; VIEW album state 0: the message strip and icon of the photo picker.
+; VIEW album state 0: the picker's strip 1 and icon 2, Album B allowed, substate 0.
 ; -- cross-references, generated from the code --
 ; Writes: wIconSel, wMsgStripSel, wStockNavAllowed, wSubstate
 ; Listed in: Mode0A_StateTable
@@ -9664,7 +9685,9 @@ Mode0A_State01_PickPhoto::
 
 ; ================================================================================================================
 ; Mode0A_State02_Setup
-; VIEW album state 2: loads the viewer, the border and the slider number.
+; VIEW album state 2 (also after a frame or comment save): B in the grid goes back to the VIEW menu; else the
+; photo `wPhotoIndex` (kept in `wCopyPhotoIdxA`) in its border, the split at line $54, the album music, its
+; number; state 3.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0A_State0C_FrameSave, Mode0A_State0F_CommentSave
 ; Calls: Album_DrawSliderNumber, Border_LoadMap_LcdOff, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn,
@@ -9740,7 +9763,8 @@ jr_004_748d:
 
 ; ================================================================================================================
 ; Mode0A_State03_SliderBrowse
-; VIEW album state 3: the slider of photo numbers.
+; VIEW album state 3: the photo alone (no key changes it here: the stepping routine `Unused_Mode0A_PhotoStepWrap`
+; has no caller); A or Select on an album photo: the four-arrow page (state 4); B: back to the grid (state 9).
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawSliderNumber, Album_LoadBorderScreen, Border_LoadMap_Safe, Oam_HideUnused,
 ;     Photo_LoadBorder_Far, Photo_LoadToVram_Far, Slider_DrawTimerSpark, Vram_CopyFromBank
@@ -10750,7 +10774,7 @@ AlbumPage_DrawDown_Tbl7AB0::
 
 ; ================================================================================================================
 ; Mode0A_State09_Leave
-; VIEW album state 9: leaves.
+; VIEW album state 9: screen off, back to the grid (state 0).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode0A_StateTable
 ; ================================================================================================================
@@ -10879,7 +10903,7 @@ Mode0A_State0F_CommentSave::
 
 ; ================================================================================================================
 ; Album_DrawChoiceMarker
-; The album (modes $09, $0A): Writes the 2x2 marker tiles $AC..$AF at HL.
+; Writes the 2 x 2 marker tiles $AC-$AF at map address HL (the chosen item of a page).
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State03_PageLeft, Mode09_State04_PageRight, Mode09_State05_PageUp, Mode09_State06_PageDown,
 ;     Mode0A_State05_PageLeft, Mode0A_State06_PageRight, Mode0A_State07_PageUp, Mode0A_State08_PageDown
@@ -10962,7 +10986,7 @@ Album_LoadBorderScreen::
 
 ; ================================================================================================================
 ; Slider_DrawTimerSpark
-; Album slider: the jittering sprite while the slider timer runs.
+; While `wSliderTimer` runs, the sparkle sprite ($0E at Y $14, X $14, random 0-1 pixel jitter).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0A_State03_SliderBrowse
 ; Calls: Oam_AddMeta_B01_4000, Rng_Next
@@ -11003,8 +11027,8 @@ jr_004_7c33:
 
 ; ================================================================================================================
 ; Unused_Mode0A_PhotoStepWrap
-; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: Left / Right steps
-; copy_photo_idx_a with wrap in 0..29 / 30..59. (I)
+; Never called: Left / Right step `wCopyPhotoIdxA` through 0-29 or 30-59 with wrap, Up / Down switch between the
+; album and Album B; it would make mode $0A's viewer browse like the slider of mode $09. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Photo_StepWrap
 ; Reads: wCopyPhotoIdxA
@@ -11058,7 +11082,7 @@ jr_004_7c6f:
 
 ; ================================================================================================================
 ; Photo_StepWrap
-; Photos in SRAM (docs §3): B = first C = last: Left/Right (bit 5 / 4 of HL) step A.
+; A = value, B = first, C = last: Left - 1, Right + 1 (bits 5 / 4 of [HL]), wrapping, with the key sound.
 ; -- cross-references, generated from the code --
 ; Called by: Unused_Mode0A_PhotoStepWrap
 ; ================================================================================================================
@@ -11100,7 +11124,7 @@ jr_004_7ca1:
 
 ; ================================================================================================================
 ; Album_DrawSliderNumber
-; Album: the photo number of the slider.
+; The number of `wCopyPhotoIdxA` + 1 at $8F80: a mark tile for Album B, then two numeral tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Album_LoadSliderScreen, Mode0A_State02_Setup, Mode0A_State03_SliderBrowse
 ; Calls: Album_LoadNumeralTileB
@@ -11143,7 +11167,7 @@ jr_004_7cba:
 
 ; ================================================================================================================
 ; Album_LoadNumeralTileB
-; The album (modes $09, $0A): Numeral tile (32 bytes) from bank 26:7E00.
+; Copies numeral tile A (32 bytes) of Gfx_26_7E00_Album_LoadNumeralTileB (Japanese ROM) to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Album_DrawSliderNumber
 ; Calls: Vram_CopyFromBank

@@ -307,9 +307,12 @@ bank,addr,place,label,tag,text
 00,2625,header,Oam_AddMetaTile_B01_5D2B_Dead,C,"The adder with a tile offset D, table OamPtrTbl_B01_5D47 (Japanese ROM); unreferenced."
 00,263E,header,Oam_AddMetaTile_B01_4000_Dead,C,"The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced."
 00,266D,trailing,Oam_AddMetaTile_B01_4000_Dead,C,"the caller's D, pushed at the entry"
-00,2685,header,Img_ReduceToThumbnail,C,Image processing: Photo -> 32x28 thumbnail (4x4 blocks with the quantizer); callers 02:472C / 02:47ED.
-00,271D,header,Img_PairLookup,C,Image processing: Two bytes through the table at $37xx -> one 2-bit value (b + 2*c).
-00,2733,header,Img_PackQuadBits,C,Image processing: Packs four rows of 2-bit values into BC after adding the dither offsets D / E.
+00,2685,header,Img_ReduceToThumbnail,C,"Photo -> the 32 x 28 thumbnail (4 x 4 tiles, the last row of tiles half used). In: HL = a 3-byte source descriptor (address, bank: a ROM bank below $A000, else an SRAM bank), BC = the destination tiles. Each thumbnail pixel is the sum of the 16 shades (0-3) of a 4 x 4 block of the photo (`Img_PairLookup`), 0-48, brought to 2 bits as (sum + 0 or 8) / 16 by `Img_PackQuadBits` (a fixed pattern of rounding offsets)."
+00,26A4,step,Img_ReduceToThumbnail,C,"4 rows of thumbnail tiles (the 4th: 2 groups of 4 pixel rows), 4 tiles across."
+00,26B8,step,Img_ReduceToThumbnail,C,Sum 4 source rows into the 16 accumulators `wReducerAccum` (left and right halves of each 8-pixel row).
+00,26DB,step,Img_ReduceToThumbnail,C,Pack the sums into the two bit planes of thumbnail rows.
+00,271D,header,Img_PairLookup,C,"The shades of one 8-pixel row (two bit-plane bytes at DE, DE += 2): A high nibble = sum of the left 4 pixels' shades, low nibble = the right 4 (`Img_PairLookupTbl`: popcount of each nibble of a byte; plane 1 counts twice)."
+00,2733,header,Img_PackQuadBits,C,"Packs 4 pairs of block sums at HL (4 bytes apart) into one thumbnail row: each sum + D (first) or + E (second), bits 4-5 of the result into the planes B and C (an offset $08 rounds, $80 or 0 truncates)."
 00,2758,header,Img_ReduceTo64x56,C,Image processing: Photo -> 64x56 preview at $C000.
 00,277C,header,Img_ReduceTo64x56_RowLoop,C,"Image processing: Row-group loop top of the 64x56 reducer (B = 2, C = 8 reloaded)."
 00,277F,header,Img_ReduceTo64x56_ColLoop,C,"Image processing: Column loop top of the 64x56 reducer (C = 8 reloaded, B counts down)."
@@ -870,29 +873,31 @@ bank,addr,place,label,tag,text
 04,6710,header,PenMenu_BuildSize,C,PAINT pen menu: builds the size page.
 04,6759,header,PenMenu_BuildPattern,C,PAINT pen menu: builds the pattern page.
 04,67A3,header,PenMenu_BuildSpeed,C,PAINT pen menu: builds the speed page.
-04,67EB,header,Mode09_AlbumEdit,C,"Mode $09, the album viewer with the edit pages: a slider of photo numbers, then the photo with four arrows, each opening a page (Paint / Stamp, Frame / Comment, Print, Delete). Dispatches on `wState`."
-04,680B,header,Mode09_State00_Init,C,Album edit state 0: loads the viewer and the photo number.
-04,68BD,header,Mode09_State01_SliderBrowse,C,Album edit state 1: the slider of photo numbers; Left / Right move it.
-04,691E,header,Mode09_State02_PhotoArrows,C,Album edit state 2: the photo with four blinking arrows; each direction opens a page.
-04,6A6C,header,Mode09_State03_PageLeft,C,"Album edit state 3: the left page, Paint or Stamp."
-04,6ABD,header,Mode09_State03_PageLeft_SlideOut,C,"The tail of the left page: slides the page out with the 16-step table at 00:2FB5, then state 2 or the fade-out."
-04,6B1E,header,Mode09_State04_PageRight,C,"Album edit state 4: the right page, Frame or Comment."
-04,6BA1,header,Mode09_State05_PageUp,C,"Album edit state 5: the up page, Print (mode $1C)."
-04,6C40,header,Mode09_State06_PageDown,C,"Album edit state 6: the down page, Delete (mode $0F)."
-04,6CDF,header,Mode09_State07_LeaveToShoot,C,"Album edit state 7: B, back to mode $01."
+04,67EB,header,Mode09_AlbumEdit,C,"Mode $09, the album of the SHOOT parlor: one photo at a time, chosen with a slider of photo numbers; A opens the photo with four arrows, each a page: left PAINT / STAMP, right FRAME / COMMENT, up PRINT, down DELETE. B returns to the parlor (mode $01). Dispatches on `wState`."
+04,680B,header,Mode09_State00_Init,C,"Album edit state 0 (also after a frame or comment save): the viewer's tiles and map, the photo `wPhotoNumberSel`, the tile-data split at line $54, the album music, the photo number; state 1."
+04,68BD,header,Mode09_State01_SliderBrowse,C,"Album edit state 1: the slider (`Slider_Input`, `Slider_Update`); when the knob arrives, the new photo and its number. A or Select on a photo: the four-arrow page (state 2); B: back to the parlor (state 7)."
+04,691E,header,Mode09_State02_PhotoArrows,C,"Album edit state 2: the photo with four arrows blinking every 16 frames; B or Select back to the slider. A direction slides the screen 16 frames (`Slide_ScyDeltaTbl`, the split line following a vertical slide) to its page: Left state 3, Right 4, Up 5, Down 6."
+04,6A6C,header,Mode09_State03_PageLeft,C,"Album edit state 3, the left page: Up / Down choose PAINT or STAMP; A marks the choice and opens it, B or Right slide back to the arrows."
+04,6ABD,header,Mode09_State03_PageLeft_SlideOut,C,"The slide back of the left page (16 frames); after A: screen off, the photo as `wPhotoIndex`, caller 1, and PAINT (mode $10) or STAMP (mode $11) at its set-up state; else the arrows (state 2)."
+04,6B1E,header,Mode09_State04_PageRight,C,"Album edit state 4, the right page: Up / Down choose FRAME or COMMENT; A marks it and goes to the frame edit (state 8) or the comment edit (state $0B); B or Left slide back."
+04,6BA1,header,Mode09_State05_PageUp,C,"Album edit state 5, the up page: A marks PRINT and opens the print screen of mode $1C for this photo (caller 1, no wild frame, no comment card); B or Down slide back."
+04,6C40,header,Mode09_State06_PageDown,C,"Album edit state 6, the down page: A marks DELETE and opens the YES / NO screen of mode $0F for this photo (caller 1); B or Up slide back."
+04,6CDF,header,Mode09_State07_LeaveToShoot,C,"Album edit state 7: screen off, back to the SHOOT parlor (mode $01)."
 04,6CFA,header,Mode09_State08_FrameInit,C,Album edit state 8: loads the photo's frame (far call).
 04,6D20,header,Mode09_State09_FrameEdit,C,Album edit state 9: the border picker (far call to bank 8).
 04,6D2B,header,Mode09_State0A_FrameSave,C,"Album edit state $0A: stores the frame, then restarts the viewer."
 04,6D3B,header,Mode09_State0B_CommentInit,C,Album edit state $0B: loads the photo's tag fields (far call).
 04,6D64,header,Mode09_State0C_CommentEdit,C,Album edit state $0C: the comment editor (far call to bank 9).
 04,6D6F,header,Mode09_State0D_CommentSave,C,"Album edit state $0D: stores the comment, then restarts the viewer."
-04,6D84,header,Album_ShowPageScreen,C,"The album (modes $09, $0A): Tilemap 27:4470 and the number tiles."
-04,6DE9,header,Album_ShowPageScreenB,C,"The album (modes $09, $0A): Same with other palettes."
-04,6E2D,header,Slider_Update,C,Album slider: slides the knob towards the target photo.
-04,6EA0,header,Slider_DrawBar,C,Album slider: the bar sprite.
-04,6EA9,header,Slider_Input,C,"Album slider: Left / Right (held too) change the target photo, with wrap."
-04,6F08,header,Album_DrawPhotoNumber,C,"The album (modes $09, $0A): Photo number +1 as two decimal digits (stock pictures count from 1 again)."
-04,6F2C,header,Album_LoadNumeralTile,C,"The album (modes $09, $0A): Loads one numeral tile (32 bytes) from bank 0C:7E00."
+04,6D84,header,Album_ShowPageScreen,C,"Back from the arrows to the slider screen: palettes, the map rows of the slider, the photo number."
+04,6DE9,header,Album_ShowPageScreenB,C,To the four-arrow screen: palettes and the map rows of the pages around the photo.
+04,6E2D,header,Slider_Update,C,"Moves the knob `wSliderPos` one step a frame towards `wSliderTarget` (two steps per photo; `Slider_Input` already puts it on the target, so this glide does not run in practice); on arrival, the photo `wPhotoNumberSel`, a redraw, the 64-frame timer. Draws the knob: while the timer runs, a still knob on the bar (lists $04-$07 at Y $80, list $08 for photo 30), then an animated pointer (lists $09-$0C, every 8 frames) at Y $86, X = 4 n + $17."
+04,6EA0,header,Slider_DrawBar,C,"The slider bar: sprite list $0D at Y 0, X 8."
+04,6EA9,header,Slider_Input,C,"When the knob is at rest: Left / Right held (the sticky held keys, so every frame while held) set the target one photo back or on, wrapping over 0-29, and the knob is put on it at once, so `Slider_Update`'s step-by-step glide never runs from here. Two tests of A are left without effect: `jr nz` to the next instruction ($6F09) and a `bit` with no branch after it ($6F44); an A-held variant (jump at once, or glide) seems to have been removed (I)."
+04,6EB1,step,Slider_Input,C,A test with no effect: the jump lands on the next instruction.
+04,6EEE,step,Slider_Input,C,A second A test with no branch: the knob always jumps to the target.
+04,6F08,header,Album_DrawPhotoNumber,C,The photo number + 1 as two numeral tiles at $8FA0 (Album B pictures count from 1 again).
+04,6F2C,header,Album_LoadNumeralTile,C,Copies numeral tile A (32 bytes) of `Gfx_0C_7E00_Album_LoadNumeralTile` to DE.
 04,6F42,header,Mode01_ShootParlor,C,"Mode $01, the SHOOT parlor: a menu drawn as a battle window of a role-playing game, over three pages of commands. Dispatches on `wState`."
 04,6F5E,header,Mode01_State00_Intro,C,"Parlor state 0: one chance in four to start on the second page, else page A with music 6."
 04,6F9C,header,Mode01_State01_MenuPageA,C,Parlor state 1: the command menu of page A.
@@ -917,11 +922,11 @@ bank,addr,place,label,tag,text
 04,7368,header,Parlor_ScreenOn,C,SHOOT parlor (mode $01): Clears OAM and fades the screen in once; sets lcdc and palettes.
 04,739B,header,Parlor_LoadPage,C,SHOOT parlor (mode $01): Graphics and map of page A in the table at 7436 (A = page).
 04,7425,header,Parlor_SpiralWipeIn,C,SHOOT parlor (mode $01): Spiral wipe in of the map saved in menu_map_ptr.
-04,7434,header,Mode0A_AlbumView,C,"Mode $0A, the VIEW album: pick a photo, then browse with a slider and the edit pages (as mode $09). Dispatches on `wState`."
-04,7458,header,Mode0A_State00_Init,C,VIEW album state 0: the message strip and icon of the photo picker.
+04,7434,header,Mode0A_AlbumView,C,"Mode $0A, the album of the VIEW menu: the photo grid (`PhotoPicker_Far`, Album B allowed), then the photo in its border with the same four pages as mode $09 (PAINT / STAMP, FRAME / COMMENT, PRINT, DELETE). Dispatches on `wState`."
+04,7458,header,Mode0A_State00_Init,C,"VIEW album state 0: the picker's strip 1 and icon 2, Album B allowed, substate 0."
 04,7470,header,Mode0A_State01_PickPhoto,C,VIEW album state 1: the photo grid (far call).
-04,747B,header,Mode0A_State02_Setup,C,"VIEW album state 2: loads the viewer, the border and the slider number."
-04,753F,header,Mode0A_State03_SliderBrowse,C,VIEW album state 3: the slider of photo numbers.
+04,747B,header,Mode0A_State02_Setup,C,"VIEW album state 2 (also after a frame or comment save): B in the grid goes back to the VIEW menu; else the photo `wPhotoIndex` (kept in `wCopyPhotoIdxA`) in its border, the split at line $54, the album music, its number; state 3."
+04,753F,header,Mode0A_State03_SliderBrowse,C,VIEW album state 3: the photo alone (no key changes it here: the stepping routine `Unused_Mode0A_PhotoStepWrap` has no caller); A or Select on an album photo: the four-arrow page (state 4); B: back to the grid (state 9).
 04,75C3,header,Mode0A_State04_PhotoArrows,C,VIEW album state 4: the photo with four blinking arrows.
 04,7711,header,Mode0A_State05_PageLeft,C,VIEW album state 5: the left page.
 04,7762,header,Mode0A_State05_PageLeft_SlideOut,C,"The tail of the left page of mode $0A (the table at 00:2FB5, as in mode $09)."
@@ -934,21 +939,21 @@ bank,addr,place,label,tag,text
 04,79A9,header,AlbumPage_DrawUp,C,"The album's edit pages (modes $09, $0A): Single item page (Print)."
 04,79E0,header,Mode0A_State08_PageDown,C,VIEW album state 8: the down page (Delete).
 04,7A7F,header,AlbumPage_DrawDown,C,"The album's edit pages (modes $09, $0A): Single item page (Delete)."
-04,7AB6,header,Mode0A_State09_Leave,C,VIEW album state 9: leaves.
+04,7AB6,header,Mode0A_State09_Leave,C,"VIEW album state 9: screen off, back to the grid (state 0)."
 04,7ACC,header,Mode0A_State0A_FrameInit,C,VIEW album state $0A: prepares the frame edit.
 04,7AE5,header,Mode0A_State0B_FrameEdit,C,VIEW album state $0B: the border picker (far call to bank 8).
 04,7AF0,header,Mode0A_State0C_FrameSave,C,VIEW album state $0C: stores the frame.
 04,7B05,header,Mode0A_State0D_CommentInit,C,VIEW album state $0D: loads the tag fields.
 04,7B2E,header,Mode0A_State0E_CommentEdit,C,VIEW album state $0E: the comment editor (far call to bank 9).
 04,7B39,header,Mode0A_State0F_CommentSave,C,VIEW album state $0F: stores the comment.
-04,7B4E,header,Album_DrawChoiceMarker,C,"The album (modes $09, $0A): Writes the 2x2 marker tiles $AC..$AF at HL."
+04,7B4E,header,Album_DrawChoiceMarker,C,Writes the 2 x 2 marker tiles $AC-$AF at map address HL (the chosen item of a page).
 04,7B66,header,Album_LoadSliderScreen,C,Album: loads the slider screen with the photo's border.
 04,7BD4,header,Album_LoadBorderScreen,C,Album: loads the border screen.
-04,7C18,header,Slider_DrawTimerSpark,C,Album slider: the jittering sprite while the slider timer runs.
-04,7C49,header,Unused_Mode0A_PhotoStepWrap,I,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: Left / Right steps copy_photo_idx_a with wrap in 0..29 / 30..59."
-04,7C80,header,Photo_StepWrap,C,Photos in SRAM (docs §3): B = first C = last: Left/Right (bit 5 / 4 of HL) step A.
-04,7CA3,header,Album_DrawSliderNumber,C,Album: the photo number of the slider.
-04,7CCD,header,Album_LoadNumeralTileB,C,"The album (modes $09, $0A): Numeral tile (32 bytes) from bank 26:7E00."
+04,7C18,header,Slider_DrawTimerSpark,C,"While `wSliderTimer` runs, the sparkle sprite ($0E at Y $14, X $14, random 0-1 pixel jitter)."
+04,7C49,header,Unused_Mode0A_PhotoStepWrap,I,"Never called: Left / Right step `wCopyPhotoIdxA` through 0-29 or 30-59 with wrap, Up / Down switch between the album and Album B; it would make mode $0A's viewer browse like the slider of mode $09."
+04,7C80,header,Photo_StepWrap,C,"A = value, B = first, C = last: Left - 1, Right + 1 (bits 5 / 4 of [HL]), wrapping, with the key sound."
+04,7CA3,header,Album_DrawSliderNumber,C,"The number of `wCopyPhotoIdxA` + 1 at $8F80: a mark tile for Album B, then two numeral tiles."
+04,7CCD,header,Album_LoadNumeralTileB,C,Copies numeral tile A (32 bytes) of Gfx_26_7E00_Album_LoadNumeralTileB (Japanese ROM) to DE.
 05,4000,header,Mode1F_DjEditor,C,"Mode $1F, D.J. (TRIPY-H), the music editor: the start menus (source, song, performer), the performance screen, the three edit pages SOUND I, SOUND II and NOISE, the save and quit panels. Dispatches on `wState`."
 05,401E,header,Mode1F_State00_TitleInit,C,"D.J. state 0: the title screen, its music and the defaults."
 05,4092,header,Mode1F_State01_MenuSource,C,"D.J. state 1: start menu 1, the source of the tune (a factory song, blank, the saved tune)."

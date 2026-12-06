@@ -9154,7 +9154,10 @@ Photo_LoadEmptyThumb::
 
 ; ================================================================================================================
 ; Img_ReduceToThumbnail
-; Image processing: Photo -> 32x28 thumbnail (4x4 blocks with the quantizer); callers 02:472C / 02:47ED.
+; Photo -> the 32 x 28 thumbnail (4 x 4 tiles, the last row of tiles half used). In: HL = a 3-byte source
+; descriptor (address, bank: a ROM bank below $A000, else an SRAM bank), BC = the destination tiles. Each
+; thumbnail pixel is the sum of the 16 shades (0-3) of a 4 x 4 block of the photo (`Img_PairLookup`), 0-48,
+; brought to 2 bits as (sum + 0 or 8) / 16 by `Img_PackQuadBits` (a fixed pattern of rounding offsets).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_MakeThumbnail
 ; Calls: Img_PackQuadBits, Img_PairLookup
@@ -9307,7 +9310,8 @@ jr_000_2642:
 
 ; ================================================================================================================
 ; Img_PairLookup
-; Image processing: Two bytes through the table at $37xx -> one 2-bit value (b + 2*c).
+; The shades of one 8-pixel row (two bit-plane bytes at DE, DE += 2): A high nibble = sum of the left 4 pixels'
+; shades, low nibble = the right 4 (`Img_PairLookupTbl`: popcount of each nibble of a byte; plane 1 counts twice).
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceToThumbnail
 ; ================================================================================================================
@@ -9336,7 +9340,8 @@ Img_PairLookup::
 
 ; ================================================================================================================
 ; Img_PackQuadBits
-; Image processing: Packs four rows of 2-bit values into BC after adding the dither offsets D / E.
+; Packs 4 pairs of block sums at HL (4 bytes apart) into one thumbnail row: each sum + D (first) or + E (second),
+; bits 4-5 of the result into the planes B and C (an offset $08 rounds, $80 or 0 truncates).
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceToThumbnail
 ; ================================================================================================================

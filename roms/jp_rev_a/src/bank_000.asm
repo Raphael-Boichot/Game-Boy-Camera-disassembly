@@ -8904,7 +8904,10 @@ jr_000_2576:
 
 ; ================================================================================================================
 ; Img_ReduceToThumbnail
-; Image processing: Photo -> 32x28 thumbnail (4x4 blocks with the quantizer); callers 02:472C / 02:47ED.
+; Photo -> the 32 x 28 thumbnail (4 x 4 tiles, the last row of tiles half used). In: HL = a 3-byte source
+; descriptor (address, bank: a ROM bank below $A000, else an SRAM bank), BC = the destination tiles. Each
+; thumbnail pixel is the sum of the 16 shades (0-3) of a 4 x 4 block of the photo (`Img_PairLookup`), 0-48,
+; brought to 2 bits as (sum + 0 or 8) / 16 by `Img_PackQuadBits` (a fixed pattern of rounding offsets).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far, Photo_StoreImage_Far
 ; Calls: Img_PackQuadBits, Img_PairLookup
@@ -8938,6 +8941,7 @@ jr_000_259e:
     ld [rRAMB], a                                 ; $259E
     and a                                         ; $25A1
 
+    ; 4 rows of thumbnail tiles (the 4th: 2 groups of 4 pixel rows), 4 tiles across.
 jr_000_25a2:
     push af                                       ; $25A2
     ld h, b                                       ; $25A3
@@ -8960,6 +8964,8 @@ jr_000_25b1:
 jr_000_25b4:
     push bc                                       ; $25B4
     push hl                                       ; $25B5
+
+    ; Sum 4 source rows into the 16 accumulators `wReducerAccum` (left and right halves of each 8-pixel row).
     ld hl, wReducerAccum                          ; $25B6
     ld b, $08                                     ; $25B9
 
@@ -8990,6 +8996,8 @@ jr_000_25c0:
     pop hl                                        ; $25D6
     push de                                       ; $25D7
     push hl                                       ; $25D8
+
+    ; Pack the sums into the two bit planes of thumbnail rows.
     ld hl, wReducerAccum                          ; $25D9
     ld de, $0080                                  ; $25DC
     call Img_PackQuadBits                         ; $25DF
@@ -9044,7 +9052,8 @@ jr_000_2617:
 
 ; ================================================================================================================
 ; Img_PairLookup
-; Image processing: Two bytes through the table at $37xx -> one 2-bit value (b + 2*c).
+; The shades of one 8-pixel row (two bit-plane bytes at DE, DE += 2): A high nibble = sum of the left 4 pixels'
+; shades, low nibble = the right 4 (`Img_PairLookupTbl`: popcount of each nibble of a byte; plane 1 counts twice).
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceToThumbnail
 ; ================================================================================================================
@@ -9074,7 +9083,8 @@ Img_PairLookup::
 
 ; ================================================================================================================
 ; Img_PackQuadBits
-; Image processing: Packs four rows of 2-bit values into BC after adding the dither offsets D / E.
+; Packs 4 pairs of block sums at HL (4 bytes apart) into one thumbnail row: each sum + D (first) or + E (second),
+; bits 4-5 of the result into the planes B and C (an offset $08 rounds, $80 or 0 truncates).
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceToThumbnail
 ; ================================================================================================================
