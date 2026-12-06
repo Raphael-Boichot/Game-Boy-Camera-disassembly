@@ -23,6 +23,9 @@ Scenarios (each from power-on, both units):
   receive_scroll  (2026-12-05) as receive, from a full album (CE10238211, 30 photos): the receiver presses Right 30 times, page after
                   page to the last one (positions 30-31 blank), then A on a photo; the responder confirms with A
   receive_cable_pulled  (2026-12-05) as receive, the cable taken out during the first thumbnail page (the 180-frame deadline runs out)
+  send_male_to_female, receive_male_from_female  (2026-12-05) as send / receive, the two owners given a sex first by the game's own
+                  profile editor in the core (with_sex): the receiver's counters of photos received from boys / girls
+                  (Counters_IncReceivedBySender, from the giver's byte $CFFF) and the tag's F12 / F13 (02:4660, the receiver's own sex)
 --sniff DIR also writes one byte log per scenario, DIR/<scenario>.csv (link_protocol/sniff_logs/, columns in link_protocol/README.md):
 one row per serial byte, with the states of both units read when the clock unit starts the byte; unit A = the initiator.
 Writes the coverage of all scenarios (ex / dr / rdr, organic, no poke) and a report: scenario, unit, the end mode:state, the
@@ -53,7 +56,9 @@ for L in LIBS:
     for f in ('gb_cov_exec_ptr', 'gb_cov_dread_ptr', 'gb_cov_reader_ptr', 'gb_sram_ptr'): getattr(L, f).restype = C.c_void_p
     assert L.gb_load_rom(a.rom.encode()) > 0
 def arr(L, f, n, t=C.c_uint8): return np.ctypeslib.as_array(C.cast(getattr(L, f)(), C.POINTER(t)), shape=(n,))
-def S(n): return open(os.path.join(a.savedir, n + '.sav'), 'rb').read()
+def S(n):
+    if '+' in n: return GIVER[n]
+    return open(os.path.join(a.savedir, n + '.sav'), 'rb').read()
 def demo(seq, boot=403):
     k = [0] * boot
     for x, hold, wait in seq: k += [BIT.get(x, 0)] * hold + [0] * wait
@@ -65,6 +70,20 @@ RECV = COMMON + [('Right', 8, 40), ('A', 8, 600), ('A', 8, 600)]
 WAIT = COMMON + [('-', 8, 600)]
 RESP_A = WAIT + taps('-', 1, 900) + taps('A', 12, 120)            # the responder presses A now and then (the confirmation dialog)
 RESP_B = WAIT + taps('-', 1, 900) + taps('B', 12, 120)
+# (2026-12-05) a giver with a sex in its owner profile ($DA56 / SRAM $AFC5: bit 0 male, bit 1 female), set by the game's own profile
+# editor (mode $08) in the core, from power-on (650 frames): title A, Start, A (the owner card), A (name), Down x 4, Right x 16, A
+# (END of the name grid), Right (male) or Right x 2 (female), A, then Down, A twice more (date, blood type left unknown) and END.
+# The receiver's Counters_IncReceivedBySender (JP 07:4A17) reads the giver's byte from the link buffer ($CFFF).
+def _tok(k, w=0): return (k, 4, 24 + w)
+PROFILE = ([_tok('A', 120), _tok('Start', 120), _tok('A', 120), _tok('A', 30)] + [_tok('Down', 10)] * 4 + [_tok('Right', 10)] * 16 +
+           [_tok('A', 120)])
+PROFILE_END = [_tok('Down', 20), _tok('A', 120)] + [_tok('Down', 20), _tok('Down', 20), _tok('A', 120)] * 2
+def with_sex(save, sex):
+    L = LIBS[0]; sv = S(save); L.gb_cov_clear(); L.gb_reset(sv, len(sv)); L.gb_set_organic(1); L.gb_link_enable(0)
+    for k in demo(PROFILE + [_tok('Right', 20)] * sex + [_tok('A', 60)] + PROFILE_END, boot=650): L.gb_set_keys(k); L.gb_run_frames(1)
+    sr = bytes(arr(L, 'gb_sram_ptr', 0x20000)); assert sr[0x2FC5] == sex and L.gb_peek(0xDA56) == sex, 'profile: sex not set'
+    return sr
+GIVER = {}
 SCEN = [  # name, initiator (save, keys), responder (save, keys), free frames, cut at the initiator's mode:state
     ('send', ('CE10785322', SEND), ('CE10063189', WAIT), 2500, None),
     ('receive', ('CE10063189', RECV), ('CE10785322', RESP_A), 2500, None),
@@ -77,8 +96,14 @@ SCEN = [  # name, initiator (save, keys), responder (save, keys), free frames, c
     ('receive_scroll', ('CE10063189', COMMON + [('Right', 8, 40), ('A', 8, 600)] + taps('Right', 30, 260) + [('A', 8, 600), ('A', 8, 600)]),
                        ('CE10238211', WAIT + taps('-', 1, 900) + taps('A', 40, 300)), 3000, None),
     ('receive_cable_pulled', ('CE10063189', RECV), ('CE10785322', RESP_A), 2500, 'data'),
+    # (2026-12-05) both owners have a sex in their profile: the receiver counts the photo as received from a boy / a girl (its own
+    # counters, from the giver's byte $CFFF) and adds the hop to the photo's tag by its own sex (F12 male / F13 female, 02:4660)
+    ('send_male_to_female', ('CE10785322+male', SEND), ('CE10063189+female', WAIT), 2500, None),
+    ('receive_male_from_female', ('CE10063189+male', RECV), ('CE10785322+female', RESP_A), 2500, None),
 ]
 if a.only: SCEN = [x for x in SCEN if x[0] in a.only.split(',')]
+for _n in sorted(set(x[1][0] for x in SCEN) | set(x[2][0] for x in SCEN if x[2])):
+    if '+' in _n: b, sx = _n.split('+'); GIVER[_n] = with_sex(b, dict(male=1, female=2)[sx])
 EX = np.zeros(N, np.uint8); DR = np.zeros(N, np.uint8); RDR = np.zeros(N, np.uint32); rows = []
 for name, ini, resp, after, cut in SCEN:
     U = []

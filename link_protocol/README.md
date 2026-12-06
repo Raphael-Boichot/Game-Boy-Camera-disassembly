@@ -38,6 +38,8 @@ Two kinds of logs: `real_datalogs/`, the owner's **logic-analyser captures of re
 | `no_partner` | A presses A with no other unit: each hello reads `$FF` and A re-arms as responder (docs §14.7) | 3 |
 | `receive_scroll` | (2026-12-05, after the real capture) A (empty album) browses B's full album (30 photos) with the D-pad: pages `$80`, `$99`, `$9A`, `$9B` (page change forward, pages 1-3; the last page's positions 30-31 drawn blank), asks for photo 25 (`$59`), B confirms; the last 13 rows are later hellos | 14,454 |
 | `receive_cable_pulled` | (2026-12-05) as `receive`, the cable taken out during the first thumbnail page: A's 180-frame deadline runs out (link error, message `$0C`), B's own wait runs out too | 76 |
+| `send_male_to_female` | (2026-12-05) as `send`, both owners given a sex first by the game's profile editor (A male, B female): the last DATA byte (`data_index` 4095, `$CFFF`) carries A's `$DA56` = `$01`, and B counts a photo received from a boy (docs §13, §14) | 4,103 |
+| `receive_male_from_female` | (2026-12-05) as `receive`, A male, B (the giver) female: the last DATA byte is `$02` | 15,854 |
 
 **Evidence and limits.**
 * The byte values and their order follow from the ROM code (docs §14, labelled **code**); these logs show them **in the emulator** (**observed**). The *timing* (frames, the length of the SYNC loops) is the emulator's.
