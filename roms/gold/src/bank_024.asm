@@ -9,6 +9,7 @@ SECTION "ROM Bank $024", ROMX[$4000], BANK[$24]
 ; Gfx_24_4000_CreditsGirlFrame01
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 72 tiles (1152 bytes, INCBIN)
+; Shown on: mode $08 state $16
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 1 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
@@ -21,6 +22,7 @@ Gfx_24_4000_CreditsGirlFrame01::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
 ; Copied by: Mode20_State00_MenuInit (to $9800, $0240 bytes)
+; Shown on: mode $20 state $00
 ; ================================================================================================================
 ; C: far pointer loaded by Mode20_State00_MenuInit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 8 replay(s) of the organic corpus, modes 08 20 (roms/jp_rev_a/experiments/l3_names/)
@@ -32,6 +34,7 @@ Map_24_4480_Mode20_State00_MenuInit::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 14 rows of 32 (448 bytes, INCBIN)
 ; Copied by: Ball_MenuLoadRow (to $9880, $0100 bytes)
+; Shown on: mode $20 state $01
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Ball_MenuLoadRow (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in
 ; 6 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here
@@ -44,6 +47,7 @@ Map_24_4480_Ball_MenuLoadRow_Part4500::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
 ; Copied by: Ball_MenuLoadRow (to $9880, $0100 bytes)
+; Shown on: mode $20 state $01
 ; ================================================================================================================
 ; C: far pointer loaded by Ball_MenuLoadRow (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 256 from the
 ; nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -56,6 +60,7 @@ Map_24_46C0_Ball_MenuLoadRow::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
 ; Copied by: Mode0D_State01_Hub (to $9800, $0080 bytes)
+; Shown on: mode $0D state $01
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0D_State01_Hub (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128 from the
 ; nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -69,6 +74,7 @@ Map_24_47C0_Mode0D_State01_Hub::
 ; Data: tile map, 16 rows of 32 (512 bytes, INCBIN)
 ; Copied by: Mode0D_State00_Init (to $9840, $0240 bytes), Mode0D_State02_OptionsMenu (to $9840, $0040 bytes),
 ;     Mode0D_State03_OptionA (to $9840, $0040 bytes), Mode0D_State04_OptionB (to $9840, $0040 bytes)
+; Shown on: mode $0D state $00, mode $0D state $02, mode $0D state $03, mode $0D state $04
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0D_State00_Init, Mode0D_State02_OptionsMenu, Mode0D_State03_OptionA,
 ; Mode0D_State04_OptionB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached by the 206 BGB
@@ -82,6 +88,7 @@ Map_24_4840_Mode0D_State00_Init::
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: Mode0D_State02_OptionsMenu (to $9a40, $0040 bytes), Mode0D_State03_OptionA (to $9a40, $0040 bytes),
 ;     Mode0D_State04_OptionB (to $9a40, $0040 bytes)
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0D_State02_OptionsMenu, Mode0D_State03_OptionA, Mode0D_State04_OptionB (ld a,BANK; ld
 ; hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
@@ -94,6 +101,7 @@ Map_24_4A40_Mode0D_State02_OptionsMenu::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
 ; Copied by: Mode0D_State01_Hub (to $9a40, $0080 bytes)
+; Shown on: mode $0D state $01
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0D_State01_Hub (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128 from the
 ; nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -106,6 +114,7 @@ Map_24_4A80_Mode0D_State01_Hub::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 1 rows of 32 (32 bytes, INCBIN)
 ; Copied by: PenMenu_BuildPattern (to $9c00, $0020 bytes), PenMenu_BuildSize (to $9c00, $0020 bytes)
+; Shown on: mode $10 state $03, mode $10 state $04, mode $10 state $05, mode $10 state $06
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_BuildPattern, PenMenu_BuildSize (ld a,BANK; ld hl,ADDR; call banked copy/far call);
 ; length 32 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 10
@@ -117,6 +126,7 @@ Map_24_4B00_PenMenu_BuildSize::
 ; Map_24_4B20_PenMenuSizePanel0
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
+; Shown on: mode $10 state $04
 ; Listed in: PenMenu_BuildSize_PtrTbl6751
 ; ================================================================================================================
 ; C: target 0 of the word table 04:67A5 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
@@ -130,6 +140,7 @@ Map_24_4B20_PenMenuSizePanel0::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 1 rows of 32 (32 bytes, INCBIN)
 ; Copied by: PenMenu_BuildPattern (to $9ce0, $0020 bytes), PenMenu_BuildSize (to $9ce0, $0020 bytes)
+; Shown on: mode $10 state $03, mode $10 state $04, mode $10 state $05, mode $10 state $06
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_BuildPattern, PenMenu_BuildSize (ld a,BANK; ld hl,ADDR; call banked copy/far call);
 ; length 32 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 10
@@ -141,6 +152,7 @@ Map_24_4BE0_PenMenu_BuildSize::
 ; Map_24_4C00_PenMenuSizePanel1
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
+; Shown on: mode $10 state $04
 ; Listed in: PenMenu_BuildSize_PtrTbl6751
 ; ================================================================================================================
 ; C: target 1 of the word table 04:67A5 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
@@ -153,6 +165,7 @@ Map_24_4C00_PenMenuSizePanel1::
 ; Map_24_4CC0_PenMenuSizePanel2
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
+; Shown on: mode $10 state $04
 ; Listed in: PenMenu_BuildSize_PtrTbl6751
 ; ================================================================================================================
 ; C: target 2 of the word table 04:67A5 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
@@ -165,6 +178,7 @@ Map_24_4CC0_PenMenuSizePanel2::
 ; Map_24_4D80_PenMenuSizePanel3
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
+; Shown on: mode $10 state $04
 ; Listed in: PenMenu_BuildSize_PtrTbl6751
 ; ================================================================================================================
 ; C: target 3 of the word table 04:67A5 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
@@ -189,6 +203,7 @@ Map_24_4E40_PenMenuSizePanel3_ExtraRow::
 ; Map_24_4E60_PenMenuPatternPanel0
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
+; Shown on: mode $10 state $05
 ; Listed in: PenMenu_BuildPattern_PtrTbl679B
 ; ================================================================================================================
 ; C: target 0 of the word table 04:67EF (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
@@ -213,6 +228,7 @@ Map_24_4F20_PenMenuPatternPanel0_ExtraRow::
 ; Map_24_4F40_PenMenuPatternPanel1
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
+; Shown on: mode $10 state $05
 ; Listed in: PenMenu_BuildPattern_PtrTbl679B
 ; ================================================================================================================
 ; C: target 1 of the word table 04:67EF (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
@@ -225,6 +241,7 @@ Map_24_4F40_PenMenuPatternPanel1::
 ; Map_24_5000_PenMenuPatternPanel2
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
+; Shown on: mode $10 state $05
 ; Listed in: PenMenu_BuildPattern_PtrTbl679B
 ; ================================================================================================================
 ; C: target 2 of the word table 04:67EF (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
@@ -237,6 +254,7 @@ Map_24_5000_PenMenuPatternPanel2::
 ; Map_24_50C0_PenMenuPatternPanel3
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
+; Shown on: mode $10 state $05
 ; Listed in: PenMenu_BuildPattern_PtrTbl679B
 ; ================================================================================================================
 ; C: target 3 of the word table 04:67EF (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
@@ -251,6 +269,7 @@ Map_24_50C0_PenMenuPatternPanel3::
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode0E_State06_ExchangeSetup (to $9800, $0260 bytes), Mode0E_State0A_ExchangeSetupB (to $9800, $0260
 ;     bytes)
+; Shown on: mode $0E state $06, mode $0E state $0A
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0E_State06_ExchangeSetup, Mode0E_State0A_ExchangeSetupB
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in the scenarios link_exchange 0E:06,
@@ -276,6 +295,7 @@ Map_24_53C0_Mode0E_State06_ExchangeSetup::
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: LinkPick_Substate0_Init (to $9800, $0240 bytes), Mode0F_State00_Init (to $9800, $0240 bytes),
 ;     Mode0F_State01_ReInit (to $9800, $0240 bytes), PhotoPicker_Init (to $9800, $0240 bytes)
+; Shown on: mode $0F state $00, mode $0F state $01
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by PhotoPicker_Init, Mode0F_State00_Init, Mode0F_State01_ReInit, LinkPick_Substate0_Init
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 83 replay(s) of the organic corpus, modes
@@ -290,6 +310,7 @@ Map_24_54C0_Mode0F_State00_Init::
 ; Copied by: LinkPick_PageTurnNext (to $9840, $0200 bytes), LinkPick_PageTurnPrev (to $9840, $0200 bytes),
 ;     PhotoPicker_PageTransitionNext (to $9840, $0200 bytes), PhotoPicker_PageTransitionPrev (to $9840, $0200
 ;     bytes)
+; Shown on: mode $0F state $02, mode $0F state $03, mode $0F state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
 ; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 83
@@ -327,6 +348,7 @@ Gfx_24_57E0_Cam_CalibSanityCheck_Part58E0::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 17 rows of 32 (544 bytes, INCBIN)
 ; Copied by: Mode08_State03_CardInit (to $9800, $0240 bytes), OwnerCard_BlinkTitle (to $9800, $0080 bytes)
+; Shown on: mode $08 state $03, mode $08 state $04
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State03_CardInit, OwnerCard_BlinkTitle (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/);
@@ -339,6 +361,7 @@ Map_24_5AE0_Mode08_State03_CardInit::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 1 rows of 32 (32 bytes, INCBIN)
 ; Copied by: OwnerCard_BlinkTitle (to $9a20, $0020 bytes)
+; Shown on: mode $08 state $04
 ; ================================================================================================================
 ; C: far pointer loaded by OwnerCard_BlinkTitle (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -350,6 +373,7 @@ Map_24_5D00_OwnerCard_BlinkTitle::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
 ; Copied by: OwnerCard_BlinkTitle (to $9800, $0080 bytes)
+; Shown on: mode $08 state $04
 ; ================================================================================================================
 ; C: far pointer loaded by OwnerCard_BlinkTitle (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 08
@@ -362,6 +386,7 @@ Map_24_5D20_OwnerCard_BlinkTitle::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 1 rows of 32 (32 bytes, INCBIN)
 ; Copied by: OwnerCard_BlinkTitle (to $9a20, $0020 bytes)
+; Shown on: mode $08 state $04
 ; ================================================================================================================
 ; C: far pointer loaded by OwnerCard_BlinkTitle (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 32 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 08
@@ -375,6 +400,7 @@ Map_24_5DA0_OwnerCard_BlinkTitle::
 ; Data: tile map, 10 rows of 32 (320 bytes, INCBIN)
 ; Copied by: Kb_Page1_PressSex_ToPage2 (to $98c0, $0140 bytes), Kb_Page3_PressBloodType_ToPage2 (to $98c0, $0140
 ;     bytes)
+; Shown on: mode $08 state $08, mode $08 state $0A
 ; ================================================================================================================
 ; C: far pointer loaded by Kb_Page1_PressSex, Kb_Page3_PressBloodType (ld a,BANK; ld hl,ADDR; call banked copy/far
 ; call); length 320 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes
@@ -422,6 +448,7 @@ Map_24_6080_Kb_Page2_PressBirthDate_ExtraRows::
 ; Map_24_60A0_Parlor_Page0
 ; -- cross-references, generated from the code --
 ; Data: tile map, 5 rows of 32 (160 bytes, INCBIN)
+; Shown on: mode $01 state $00, mode $01 state $03, mode $01 state $06
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: map of page 0 of the SHOOT parlor (04:743C list): 18 rows of 32 bytes (0x240 up to 24:62E0); Parlor_LoadPage
@@ -434,6 +461,7 @@ Map_24_60A0_Parlor_Page0::
 ; Map_24_6140_Parlor_Page0_QueenFrameA
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
+; Shown on: mode $01 state $01
 ; Listed in: Parlor_AnimQueenTiles_Tbl7276
 ; ================================================================================================================
 ; C: rows 5-6 of the page 0 map (0x40 bytes): first entry of Parlor_AnimQueenTiles_Tbl72CA, copied from bank $24 to
@@ -446,6 +474,7 @@ Map_24_6140_Parlor_Page0_QueenFrameA::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 9 rows of 32 (288 bytes, INCBIN)
 ; Copied by: Mode01_State02_ApplyPageA (to $9920, $0040 bytes)
+; Shown on: mode $01 state $02
 ; ================================================================================================================
 ; C: far pointer loaded by Mode01_State02_ApplyPageA (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64
 ; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 89 replay(s) of the organic corpus, modes 01
@@ -469,6 +498,7 @@ Map_24_62E0_Parlor_Page0_QueenFrameB::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: Mode01_State00_Intro (to $9920, $0040 bytes)
+; Shown on: mode $01 state $00
 ; ================================================================================================================
 ; C: far pointer loaded by Mode01_State00_Intro (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 88 replay(s) of the organic corpus, modes 01
@@ -480,6 +510,7 @@ Map_24_6320_Mode01_State00_Intro::
 ; Map_24_6360_Mode16_OptionPage2_HeadRows
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
+; Shown on: mode $16 state $01, mode $16 state $02
 ; Listed in: Mode16_OptionMapSrcTbl
 ; ================================================================================================================
 ; I: two head rows of the option-page map of mode $16: here Mode16_OptionMapSrcTbl entry 2 is this label + $20, so
@@ -492,6 +523,7 @@ Map_24_6360_Mode16_OptionPage2_HeadRows::
 ; Map_24_63A0_Mode16_OptionPage2
 ; -- cross-references, generated from the code --
 ; Data: tile map, 504 bytes (504 bytes, INCBIN)
+; Shown on: mode $16 state $01, mode $16 state $02
 ; Address taken by: Mode16_BuildList4
 ; ================================================================================================================
 ; C: option page 2: 16 rows to $9840 (table entry 2), then Mode16_BuildList4 reads pieces from 24:6507 and 24:65A0; L3
@@ -517,6 +549,7 @@ Gfx_24_6598_Mode17_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
 ; Copied by: Mode16_BuildList4 (to $9940, $0080 bytes)
+; Shown on: mode $16 state $01, mode $16 state $02
 ; ================================================================================================================
 ; C: far pointer loaded by Mode16_BuildList4 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 10 replay(s) of the organic corpus, modes 16
@@ -529,6 +562,7 @@ Map_24_65A0_Mode16_BuildList4::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 22 rows of 32 (704 bytes, INCBIN)
 ; Copied by: Mode1A_State02_Setup (to $9800, $02c0 bytes)
+; Shown on: mode $1A state $02
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1A_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 10 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
@@ -540,6 +574,7 @@ Map_24_6620_Mode1A_State02_Setup::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 10 rows of 32 (320 bytes, INCBIN)
 ; Copied by: Mode17_State00_Init (to $9800, $0240 bytes)
+; Shown on: mode $17 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
@@ -551,6 +586,7 @@ Map_24_68E0_Mode17_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
 ; Copied by: Compose_DrawLayoutPreview (to $9940, $0080 bytes)
+; Shown on: mode $17 state $00, mode $17 state $01
 ; ================================================================================================================
 ; C: far pointer loaded by Compose_DrawLayoutPreview (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/); L3
@@ -563,6 +599,7 @@ Map_24_6A20_Compose_DrawLayoutPreview::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
 ; Copied by: Compose_DrawLayoutPreview (to $9940, $0080 bytes)
+; Shown on: mode $17 state $00, mode $17 state $01
 ; ================================================================================================================
 ; C: far pointer loaded by Compose_DrawLayoutPreview (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128
 ; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 17
@@ -576,6 +613,7 @@ Map_24_6B20_Compose_DrawLayoutPreview::
 ; Data: tile map, 22 rows of 32 (704 bytes, INCBIN)
 ; Copied by: Mode1C_DrawOptionScreen (to $9800, $02c0 bytes), Mode1C_State02_ShowPrintScreen (to $9800, $02c0
 ;     bytes)
+; Shown on: mode $1C state $02, mode $1C state $03
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1C_State02_ShowPrintScreen, Mode1C_DrawOptionScreen
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes
@@ -588,6 +626,7 @@ Map_24_6BA0_Mode1C_State02_ShowPrintScreen::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 22 rows of 32 (704 bytes, INCBIN)
 ; Copied by: Shoot_DrawOptionPanel (to $9800, $02c0 bytes)
+; Shown on: mode $14 state $01
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_DrawOptionPanel (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 704 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 14
@@ -600,6 +639,7 @@ Map_24_6E60_Shoot_DrawOptionPanel::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 22 rows of 32 (704 bytes, INCBIN)
 ; Copied by: Mode10_State02_Setup (to $9800, $02c0 bytes), Unused_LoadTilemap24_7120 (to $9800, $02c0 bytes)
+; Shown on: mode $10 state $02
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode10_State02_Setup, Unused_LoadTilemap24_7120 (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/);
@@ -612,6 +652,7 @@ Map_24_7120_Mode10_State02_Setup::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 687 bytes (687 bytes, INCBIN)
 ; Copied by: Album_LoadBorderScreen (to $9800, $02c0 bytes), Album_ShowPageScreenB (to $9800, $02c0 bytes)
+; Shown on: mode $09 state $01, mode $0A state $03
 ; ================================================================================================================
 ; C: far pointer loaded by Album_LoadBorderScreen, Album_ShowPageScreenB (ld a,BANK; ld hl,ADDR; call banked copy/far
 ; call); length 704 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 71 replay(s) of the organic corpus,
@@ -634,6 +675,7 @@ Map_24_768F_Mode09_State01::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 1 rows of 32 (32 bytes, INCBIN)
 ; Copied by: PenMenu_BuildSpeed (to $9c00, $0020 bytes)
+; Shown on: mode $10 state $03, mode $10 state $04, mode $10 state $05, mode $10 state $06
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_BuildSpeed (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 32 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
@@ -645,6 +687,7 @@ Map_24_76A0_PenMenu_BuildSpeed::
 ; Map_24_76C0_PenMenuSpeedPanel0
 ; -- cross-references, generated from the code --
 ; Data: tile map, 3 rows of 32 (96 bytes, INCBIN)
+; Shown on: mode $10 state $06
 ; Listed in: PenMenu_BuildSpeed_PtrTbl67E5
 ; ================================================================================================================
 ; C: target 0 of the word table 04:6839 (indexed by the page builder: 3 panels of 192 bytes); length 192 from the
@@ -658,6 +701,7 @@ Map_24_76C0_PenMenuSpeedPanel0::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
 ; Copied by: PenMenu_BuildSpeed (to $9c80, $0080 bytes)
+; Shown on: mode $10 state $03, mode $10 state $04, mode $10 state $05, mode $10 state $06
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_BuildSpeed (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
@@ -669,6 +713,7 @@ Map_24_7720_PenMenu_BuildSpeed::
 ; Map_24_77A0_PenMenuSpeedPanel1
 ; -- cross-references, generated from the code --
 ; Data: tile map, 3 rows of 32 (96 bytes, INCBIN)
+; Shown on: mode $10 state $06
 ; Listed in: PenMenu_BuildSpeed_PtrTbl67E5
 ; ================================================================================================================
 ; C: target 1 of the word table 04:6839 (indexed by the page builder: 3 panels of 192 bytes); length 192 from the
@@ -681,6 +726,7 @@ Map_24_77A0_PenMenuSpeedPanel1::
 ; Map_24_7800_PenMenuSpeedPanel2
 ; -- cross-references, generated from the code --
 ; Data: tile map, 3 rows of 32 (96 bytes, INCBIN)
+; Shown on: mode $10 state $06
 ; Listed in: PenMenu_BuildSpeed_PtrTbl67E5
 ; ================================================================================================================
 ; C: target 2 of the word table 04:6839 (indexed by the page builder: 3 panels of 192 bytes); length 192 from the
@@ -694,6 +740,7 @@ Map_24_7800_PenMenuSpeedPanel2::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
 ; Copied by: PenMenu_Build (to $9c00, $0100 bytes)
+; Shown on: mode $10 state $03, mode $10 state $04, mode $10 state $05, mode $10 state $06
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 256 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 10
@@ -706,6 +753,8 @@ Map_24_7860_PenMenu_Build::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 22 rows of 32 (704 bytes, INCBIN)
 ; Copied by: Shoot_DrawOptionPanel (to $9800, $02c0 bytes), Shoot_RestoreViewScreen (to $9800, $02c0 bytes)
+; Shown on: mode $14 state $01, mode $14 state $04, mode $14 state $05, mode $14 state $06, mode $14 state $07,
+;     mode $14 state $08
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_DrawOptionPanel, Shoot_RestoreViewScreen (ld a,BANK; ld hl,ADDR; call banked copy/far
 ; call); length 704 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes
@@ -720,6 +769,7 @@ Map_24_7960_Shoot_RestoreViewScreen::
 ; Copied by: Album_ShowPageScreen (to $9800, $02c0 bytes), Mode09_State00_Init (to $9800, $02c0 bytes),
 ;     Mode0A_State02_Setup (to $9800, $02c0 bytes), Mode12_State11_TestStart (to $9800, $0400 bytes),
 ;     Mode13_State03_PlayPrepare (to $9800, $0400 bytes)
+; Shown on: mode $09 state $00, mode $09 state $02, mode $0A state $02, mode $12 state $11, mode $13 state $03
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode12_State11_TestStart, Mode13_State03_PlayPrepare, Mode09_State00_Init,
 ; Album_ShowPageScreen, Mode0A_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in

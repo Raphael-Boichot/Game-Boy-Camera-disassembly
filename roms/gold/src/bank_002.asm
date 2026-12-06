@@ -9,6 +9,8 @@ SECTION "ROM Bank $002", ROMX[$4000], BANK[$2]
 ; Sram_MagicString
 ; -- cross-references, generated from the code --
 ; Data: 1 bytes
+; Shown on: mode $0E state $09, mode $0E state $11, mode $14 state $02, mode $14 state $03, mode $17 state $09,
+;     mode $17 state $0F
 ; Address taken by: Photo_SaveReceived_Far, Photo_SaveShot_Far, Sram_CompareMagic, Sram_CompareMagic_B,
 ;     Sram_CompareMagic_C, Sram_CompareMagicAt, Sram_FormatOwnerBlocks, Sram_FormatSettingsBlocks (+ 2 more)
 ; ================================================================================================================
@@ -1928,6 +1930,7 @@ jr_002_47b1:
 ; Photo_SaveShot_Far_Tbl47CA
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $14 state $02, mode $14 state $03, mode $17 state $09, mode $17 state $0F
 ; Address taken by: Photo_SaveShot_Far
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Photo_SaveShot_Far. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the
@@ -3290,6 +3293,8 @@ jr_002_4db7:
 ; AlbumB_CheckGate_Tbl4DCE
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
+; Shown on: mode $09 state $00, mode $09 state $01, mode $0A state $02, mode $0A state $03, mode $0C state $02,
+;     mode $0C state $04 (+ 41 more)
 ; Address taken by: AlbumB_CheckGate
 ; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by AlbumB_CheckGate. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the
@@ -4359,6 +4364,8 @@ jr_002_526a:
 ; AlbumB_SlotTbl
 ; -- cross-references, generated from the code --
 ; Data: 90 bytes
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 62 more)
 ; Address taken by: Photo_GetSramAddress_Far, Photo_LoadHotspots_Far, Photo_LoadHotspotsTranslated_Far,
 ;     Photo_LoadImage_Far, Photo_LoadTagFields_Far
 ; ================================================================================================================
@@ -4401,6 +4408,8 @@ AlbumB_SlotTbl::
 ; OamPtrTbl_B02_52D4
 ; -- cross-references, generated from the code --
 ; Data: 406 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $07 (+ 44 more)
 ; Address taken by: Oam_AddMeta_B02_52D4, Oam_AddMetaTile_B02_52D4
 ; ================================================================================================================
 ; C: 203 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
@@ -4616,6 +4625,8 @@ OamPtrTbl_B02_52D4::
 ; OamList_B02_52D4_00
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 00 of the table 5272
@@ -4643,6 +4654,8 @@ OamList_B02_52D4_00::
 ; OamList_B02_52D4_01
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 01 of the table 5272
@@ -4670,6 +4683,8 @@ OamList_B02_52D4_01::
 ; OamList_B02_52D4_02
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 02 of the table 5272; C: entry $02 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -4690,6 +4705,8 @@ OamList_B02_52D4_02::
 ; OamList_B02_52D4_03
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 03 of the table 5272; C: entry $03 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -4710,6 +4727,8 @@ OamList_B02_52D4_03::
 ; OamList_B02_52D4_04
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 04 of the table 5272; C: entry $04 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -4730,6 +4749,8 @@ OamList_B02_52D4_04::
 ; OamList_B02_52D4_05
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 05 of the table 5272; C: entry $05 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -4750,6 +4771,8 @@ OamList_B02_52D4_05::
 ; OamList_B02_52D4_06
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 06 of the table 5272; C: entry $06 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -4770,6 +4793,8 @@ OamList_B02_52D4_06::
 ; OamList_B02_52D4_07
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 07 of the table 5272; C: entry $07 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -4790,6 +4815,8 @@ OamList_B02_52D4_07::
 ; OamList_B02_52D4_08
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 08 of the table 5272; C: entry $08 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -4810,6 +4837,8 @@ OamList_B02_52D4_08::
 ; OamList_B02_52D4_09
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 09 of the table 5272; C: entry $09 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -4830,6 +4859,8 @@ OamList_B02_52D4_09::
 ; OamList_B02_52D4_0A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 0A of the table 5272
@@ -4845,6 +4876,8 @@ OamList_B02_52D4_0A::
 ; OamList_B02_52D4_0B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 0B of the table 5272
@@ -4860,6 +4893,8 @@ OamList_B02_52D4_0B::
 ; OamList_B02_52D4_0C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 0C of the table 5272
@@ -4875,6 +4910,8 @@ OamList_B02_52D4_0C::
 ; OamList_B02_52D4_0D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 0D of the table 5272
@@ -4890,6 +4927,8 @@ OamList_B02_52D4_0D::
 ; OamList_B02_52D4_0E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 0E of the table 5272
@@ -4905,6 +4944,8 @@ OamList_B02_52D4_0E::
 ; OamList_B02_52D4_0F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 0F of the table 5272
@@ -4920,6 +4961,8 @@ OamList_B02_52D4_0F::
 ; OamList_B02_52D4_10
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 10 of the table 5272
@@ -4935,6 +4978,8 @@ OamList_B02_52D4_10::
 ; OamList_B02_52D4_11
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 11 of the table 5272
@@ -4950,6 +4995,8 @@ OamList_B02_52D4_11::
 ; OamList_B02_52D4_12
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 12 of the table 5272
@@ -4969,6 +5016,8 @@ OamList_B02_52D4_12::
 ; OamList_B02_52D4_13
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 13 of the table 5272
@@ -4988,6 +5037,8 @@ OamList_B02_52D4_13::
 ; OamList_B02_52D4_14
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 14 of the table 5272
@@ -5007,6 +5058,8 @@ OamList_B02_52D4_14::
 ; OamList_B02_52D4_15
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 15 of the table 5272
@@ -5026,6 +5079,8 @@ OamList_B02_52D4_15::
 ; OamList_B02_52D4_16
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 16 of the table 5272
@@ -5045,6 +5100,8 @@ OamList_B02_52D4_16::
 ; OamList_B02_52D4_17
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 17 of the table 5272
@@ -5064,6 +5121,8 @@ OamList_B02_52D4_17::
 ; OamList_B02_52D4_18
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 18 of the table 5272
@@ -5083,6 +5142,8 @@ OamList_B02_52D4_18::
 ; OamList_B02_52D4_19
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 19 of the table 5272
@@ -5102,6 +5163,8 @@ OamList_B02_52D4_19::
 ; OamList_B02_52D4_1A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 1A of the table 5272
@@ -5117,6 +5180,8 @@ OamList_B02_52D4_1A::
 ; OamList_B02_52D4_1B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 1B of the table 5272
@@ -5132,6 +5197,8 @@ OamList_B02_52D4_1B::
 ; OamList_B02_52D4_1C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 1C of the table 5272
@@ -5147,6 +5214,8 @@ OamList_B02_52D4_1C::
 ; OamList_B02_52D4_1D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 1D of the table 5272
@@ -5162,6 +5231,8 @@ OamList_B02_52D4_1D::
 ; OamList_B02_52D4_1E
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 1E of the table 5272
@@ -5201,6 +5272,8 @@ OamList_B02_52D4_1E::
 ; OamList_B02_52D4_1F
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 1F of the table 5272
@@ -5240,6 +5313,8 @@ OamList_B02_52D4_1F::
 ; OamList_B02_52D4_20
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 20 of the table 5272
@@ -5315,6 +5390,8 @@ OamList_B02_52D4_20::
 ; OamList_B02_52D4_21
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 21 of the table 5272
@@ -5390,6 +5467,8 @@ OamList_B02_52D4_21::
 ; OamList_B02_52D4_22
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 22 of the table 5272; C: entry $22 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -5466,6 +5545,8 @@ OamList_B02_52D4_22::
 ; OamList_B02_52D4_23
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 23 of the table 5272; C: entry $23 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -5542,6 +5623,8 @@ OamList_B02_52D4_23::
 ; OamList_B02_52D4_24
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 24 of the table 5272; C: entry $24 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -5618,6 +5701,8 @@ OamList_B02_52D4_24::
 ; OamList_B02_52D4_25
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 25 of the table 5272; C: entry $25 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -5694,6 +5779,8 @@ OamList_B02_52D4_25::
 ; OamList_B02_52D4_26
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 26 of the table 5272; C: entry $26 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -5770,6 +5857,8 @@ OamList_B02_52D4_26::
 ; OamList_B02_52D4_27
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 27 of the table 5272; C: entry $27 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -5846,6 +5935,8 @@ OamList_B02_52D4_27::
 ; OamList_B02_52D4_28
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 28 of the table 5272
@@ -5861,6 +5952,8 @@ OamList_B02_52D4_28::
 ; OamList_B02_52D4_29
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 29 of the table 5272
@@ -5876,6 +5969,8 @@ OamList_B02_52D4_29::
 ; OamList_B02_52D4_2A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 2A of the table 5272
@@ -5891,6 +5986,8 @@ OamList_B02_52D4_2A::
 ; OamList_B02_52D4_2B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 2B of the table 5272
@@ -5906,6 +6003,8 @@ OamList_B02_52D4_2B::
 ; OamList_B02_52D4_2C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 2C of the table 5272
@@ -5921,6 +6020,8 @@ OamList_B02_52D4_2C::
 ; OamList_B02_52D4_2D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 2D of the table 5272
@@ -5936,6 +6037,8 @@ OamList_B02_52D4_2D::
 ; OamList_B02_52D4_2E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 2E of the table 5272
@@ -5951,6 +6054,8 @@ OamList_B02_52D4_2E::
 ; OamList_B02_52D4_2F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 2F of the table 5272
@@ -5966,6 +6071,8 @@ OamList_B02_52D4_2F::
 ; OamList_B02_52D4_30
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 30 of the table 5272; C: entry $30 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -5982,6 +6089,8 @@ OamList_B02_52D4_30::
 ; OamList_B02_52D4_31
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 31 of the table 5272; C: entry $31 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -5998,6 +6107,8 @@ OamList_B02_52D4_31::
 ; OamList_B02_52D4_32
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 32 of the table 5272; C: entry $32 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6014,6 +6125,8 @@ OamList_B02_52D4_32::
 ; OamList_B02_52D4_33
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 33 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6037,6 +6150,8 @@ OamList_B02_52D4_33::
 ; OamList_B02_52D4_34
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 34 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6060,6 +6175,8 @@ OamList_B02_52D4_34::
 ; OamList_B02_52D4_35
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 35 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6075,6 +6192,8 @@ OamList_B02_52D4_35::
 ; OamList_B02_52D4_36
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 36 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6090,6 +6209,8 @@ OamList_B02_52D4_36::
 ; OamList_B02_52D4_37
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 37 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6105,6 +6226,8 @@ OamList_B02_52D4_37::
 ; OamList_B02_52D4_38
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 38 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6120,6 +6243,8 @@ OamList_B02_52D4_38::
 ; OamList_B02_52D4_39
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 39 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6135,6 +6260,8 @@ OamList_B02_52D4_39::
 ; OamList_B02_52D4_3A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 3A of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6150,6 +6277,8 @@ OamList_B02_52D4_3A::
 ; OamList_B02_52D4_3B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 3B of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6165,6 +6294,8 @@ OamList_B02_52D4_3B::
 ; OamList_B02_52D4_3C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 3C of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6180,6 +6311,8 @@ OamList_B02_52D4_3C::
 ; OamList_B02_52D4_3D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 3D of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6195,6 +6328,8 @@ OamList_B02_52D4_3D::
 ; OamList_B02_52D4_3E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 3E of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -6210,6 +6345,8 @@ OamList_B02_52D4_3E::
 ; OamList_B02_52D4_3F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 3F of the table 5272; C: entry $3F of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6226,6 +6363,8 @@ OamList_B02_52D4_3F::
 ; OamList_B02_52D4_40
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 40 of the table 5272; C: entry $40 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6242,6 +6381,8 @@ OamList_B02_52D4_40::
 ; OamList_B02_52D4_41
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 41 of the table 5272; C: entry $41 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6258,6 +6399,8 @@ OamList_B02_52D4_41::
 ; OamList_B02_52D4_42
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 42 of the table 5272; C: entry $42 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6274,6 +6417,8 @@ OamList_B02_52D4_42::
 ; OamList_B02_52D4_43
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 43 of the table 5272; C: entry $43 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6350,6 +6495,8 @@ OamList_B02_52D4_43::
 ; OamList_B02_52D4_44
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 44 of the table 5272; C: entry $44 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6426,6 +6573,8 @@ OamList_B02_52D4_44::
 ; OamList_B02_52D4_45
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 45 of the table 5272; C: entry $45 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6446,6 +6595,8 @@ OamList_B02_52D4_45::
 ; OamList_B02_52D4_46
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 46 of the table 5272; C: entry $46 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6466,6 +6617,8 @@ OamList_B02_52D4_46::
 ; OamList_B02_52D4_47
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 47 of the table 5272; C: entry $47 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6486,6 +6639,8 @@ OamList_B02_52D4_47::
 ; OamList_B02_52D4_48
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 48 of the table 5272; C: entry $48 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6506,6 +6661,8 @@ OamList_B02_52D4_48::
 ; OamList_B02_52D4_49
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 49 of the table 5272
@@ -6549,6 +6706,8 @@ OamList_B02_52D4_49::
 ; OamList_B02_52D4_4A
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 4A of the table 5272
@@ -6592,6 +6751,8 @@ OamList_B02_52D4_4A::
 ; OamList_B02_52D4_4B
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 4B of the table 5272
@@ -6635,6 +6796,8 @@ OamList_B02_52D4_4B::
 ; OamList_B02_52D4_4C
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 4C of the table 5272
@@ -6694,6 +6857,8 @@ OamList_B02_52D4_4C::
 ; OamList_B02_52D4_4D
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 4D of the table 5272
@@ -6753,6 +6918,8 @@ OamList_B02_52D4_4D::
 ; OamList_B02_52D4_4E
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 4E of the table 5272; C: entry $4E of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -6813,6 +6980,8 @@ OamList_B02_52D4_4E::
 ; OamList_B02_52D4_4F
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 4F of the table 5272
@@ -6856,6 +7025,8 @@ OamList_B02_52D4_4F::
 ; OamList_B02_52D4_50
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 50 of the table 5272
@@ -6899,6 +7070,8 @@ OamList_B02_52D4_50::
 ; OamList_B02_52D4_51
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 51 of the table 5272
@@ -6942,6 +7115,8 @@ OamList_B02_52D4_51::
 ; OamList_B02_52D4_52
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 52 of the table 5272
@@ -6969,6 +7144,8 @@ OamList_B02_52D4_52::
 ; OamList_B02_52D4_53
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 53 of the table 5272
@@ -6996,6 +7173,8 @@ OamList_B02_52D4_53::
 ; OamList_B02_52D4_54
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 54 of the table 5272
@@ -7039,6 +7218,8 @@ OamList_B02_52D4_54::
 ; OamList_B02_52D4_55
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 55 of the table 5272
@@ -7082,6 +7263,8 @@ OamList_B02_52D4_55::
 ; OamList_B02_52D4_56
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 56 of the table 5272
@@ -7125,6 +7308,8 @@ OamList_B02_52D4_56::
 ; OamList_B02_52D4_57
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 57 of the table 5272
@@ -7168,6 +7353,8 @@ OamList_B02_52D4_57::
 ; OamList_B02_52D4_58
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 58 of the table 5272
@@ -7211,6 +7398,8 @@ OamList_B02_52D4_58::
 ; OamList_B02_52D4_59
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 59 of the table 5272
@@ -7254,6 +7443,8 @@ OamList_B02_52D4_59::
 ; OamList_B02_52D4_5A
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 5A of the table 5272
@@ -7329,6 +7520,8 @@ OamList_B02_52D4_5A::
 ; OamList_B02_52D4_5B
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 5B of the table 5272
@@ -7404,6 +7597,8 @@ OamList_B02_52D4_5B::
 ; OamList_B02_52D4_5C
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 5C of the table 5272
@@ -7431,6 +7626,8 @@ OamList_B02_52D4_5C::
 ; OamList_B02_52D4_5D
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 5D of the table 5272
@@ -7458,6 +7655,8 @@ OamList_B02_52D4_5D::
 ; OamList_B02_52D4_5E
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 5E of the table 5272
@@ -7549,6 +7748,8 @@ OamList_B02_52D4_5E::
 ; OamList_B02_52D4_5F
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 5F of the table 5272
@@ -7616,6 +7817,8 @@ OamList_B02_52D4_5F::
 ; OamList_B02_52D4_60
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 60 of the table 5272
@@ -7683,6 +7886,8 @@ OamList_B02_52D4_60::
 ; OamList_B02_52D4_61
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 61 of the table 5272
@@ -7702,6 +7907,8 @@ OamList_B02_52D4_61::
 ; OamList_B02_52D4_62
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 62 of the table 5272
@@ -7721,6 +7928,8 @@ OamList_B02_52D4_62::
 ; OamList_B02_52D4_63
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 63 of the table 5272
@@ -7740,6 +7949,8 @@ OamList_B02_52D4_63::
 ; OamList_B02_52D4_64
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 64 of the table 5272
@@ -7759,6 +7970,8 @@ OamList_B02_52D4_64::
 ; OamList_B02_52D4_65
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 65 of the table 5272
@@ -7778,6 +7991,8 @@ OamList_B02_52D4_65::
 ; OamList_B02_52D4_66
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 66 of the table 5272
@@ -7797,6 +8012,8 @@ OamList_B02_52D4_66::
 ; OamList_B02_52D4_67
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 67 of the table 5272
@@ -7832,6 +8049,8 @@ OamList_B02_52D4_67::
 ; OamList_B02_52D4_68
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 68 of the table 5272
@@ -7867,6 +8086,8 @@ OamList_B02_52D4_68::
 ; OamList_B02_52D4_69
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 69 of the table 5272
@@ -7902,6 +8123,8 @@ OamList_B02_52D4_69::
 ; OamList_B02_52D4_6A
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 6A of the table 5272
@@ -7937,6 +8160,8 @@ OamList_B02_52D4_6A::
 ; OamList_B02_52D4_6B
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 6B of the table 5272
@@ -7956,6 +8181,8 @@ OamList_B02_52D4_6B::
 ; OamList_B02_52D4_6C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 6C of the table 5272
@@ -7975,6 +8202,8 @@ OamList_B02_52D4_6C::
 ; OamList_B02_52D4_6D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 6D of the table 5272
@@ -7994,6 +8223,8 @@ OamList_B02_52D4_6D::
 ; OamList_B02_52D4_6E
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 6E of the table 5272
@@ -8013,6 +8244,8 @@ OamList_B02_52D4_6E::
 ; OamList_B02_52D4_6F
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 6F of the table 5272
@@ -8032,6 +8265,8 @@ OamList_B02_52D4_6F::
 ; OamList_B02_52D4_70
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 70 of the table 5272
@@ -8051,6 +8286,8 @@ OamList_B02_52D4_70::
 ; OamList_B02_52D4_71
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 71 of the table 5272
@@ -8070,6 +8307,8 @@ OamList_B02_52D4_71::
 ; OamList_B02_52D4_72
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 72 of the table 5272
@@ -8089,6 +8328,8 @@ OamList_B02_52D4_72::
 ; OamList_B02_52D4_73
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 73 of the table 5272
@@ -8140,6 +8381,8 @@ OamList_B02_52D4_73::
 ; OamList_B02_52D4_74
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 74 of the table 5272
@@ -8187,6 +8430,8 @@ OamList_B02_52D4_74::
 ; OamList_B02_52D4_75
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 75 of the table 5272
@@ -8214,6 +8459,8 @@ OamList_B02_52D4_75::
 ; OamList_B02_52D4_76
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 76 of the table 5272
@@ -8241,6 +8488,8 @@ OamList_B02_52D4_76::
 ; OamList_B02_52D4_77
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 77 of the table 5272
@@ -8268,6 +8517,8 @@ OamList_B02_52D4_77::
 ; OamList_B02_52D4_78
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 78 of the table 5272
@@ -8295,6 +8546,8 @@ OamList_B02_52D4_78::
 ; OamList_B02_52D4_79
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 79 of the table 5272
@@ -8314,6 +8567,8 @@ OamList_B02_52D4_79::
 ; OamList_B02_52D4_7A
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 7A of the table 5272
@@ -8341,6 +8596,8 @@ OamList_B02_52D4_7A::
 ; OamList_B02_52D4_7B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 7B of the table 5272
@@ -8368,6 +8625,8 @@ OamList_B02_52D4_7B::
 ; OamList_B02_52D4_7C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 7C of the table 5272
@@ -8383,6 +8642,8 @@ OamList_B02_52D4_7C::
 ; OamList_B02_52D4_7D
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 7D of the table 5272
@@ -8410,6 +8671,8 @@ OamList_B02_52D4_7D::
 ; OamList_B02_52D4_7E
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 7E of the table 5272
@@ -8493,6 +8756,8 @@ OamList_B02_52D4_7E::
 ; OamList_B02_52D4_7F
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 7F of the table 5272
@@ -8576,6 +8841,8 @@ OamList_B02_52D4_7F::
 ; OamList_B02_52D4_80
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 80 of the table 5272
@@ -8659,6 +8926,8 @@ OamList_B02_52D4_80::
 ; OamList_B02_52D4_81
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 81 of the table 5272
@@ -8686,6 +8955,8 @@ OamList_B02_52D4_81::
 ; OamList_B02_52D4_82
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 82 of the table 5272
@@ -8713,6 +8984,8 @@ OamList_B02_52D4_82::
 ; OamList_B02_52D4_83
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 83 of the table 5272
@@ -8740,6 +9013,8 @@ OamList_B02_52D4_83::
 ; OamList_B02_52D4_84
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 84 of the table 5272
@@ -8767,6 +9042,8 @@ OamList_B02_52D4_84::
 ; OamList_B02_52D4_85
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 85 of the table 5272
@@ -8794,6 +9071,8 @@ OamList_B02_52D4_85::
 ; OamList_B02_52D4_86
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 86 of the table 5272
@@ -8821,6 +9100,8 @@ OamList_B02_52D4_86::
 ; OamList_B02_52D4_87
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 87 of the table 5272
@@ -8860,6 +9141,8 @@ OamList_B02_52D4_87::
 ; OamList_B02_52D4_88
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 88 of the table 5272
@@ -8899,6 +9182,8 @@ OamList_B02_52D4_88::
 ; OamList_B02_52D4_89
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 89 of the table 5272
@@ -8938,6 +9223,8 @@ OamList_B02_52D4_89::
 ; OamList_B02_52D4_8A
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 8A of the table 5272
@@ -8977,6 +9264,8 @@ OamList_B02_52D4_8A::
 ; OamList_B02_52D4_8B
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 8B of the table 5272
@@ -9016,6 +9305,8 @@ OamList_B02_52D4_8B::
 ; OamList_B02_52D4_8C
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 8C of the table 5272
@@ -9055,6 +9346,8 @@ OamList_B02_52D4_8C::
 ; OamList_B02_52D4_8D
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 8D of the table 5272
@@ -9094,6 +9387,8 @@ OamList_B02_52D4_8D::
 ; OamList_B02_52D4_8E
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 8E of the table 5272
@@ -9121,6 +9416,8 @@ OamList_B02_52D4_8E::
 ; OamList_B02_52D4_8F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 8F of the table 5272
@@ -9136,6 +9433,8 @@ OamList_B02_52D4_8F::
 ; OamList_B02_52D4_90
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 90 of the table 5272
@@ -9151,6 +9450,8 @@ OamList_B02_52D4_90::
 ; OamList_B02_52D4_91
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 91 of the table 5272
@@ -9186,6 +9487,8 @@ OamList_B02_52D4_91::
 ; OamList_B02_52D4_92
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 92 of the table 5272
@@ -9221,6 +9524,8 @@ OamList_B02_52D4_92::
 ; OamList_B02_52D4_93
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 93 of the table 5272
@@ -9256,6 +9561,8 @@ OamList_B02_52D4_93::
 ; OamList_B02_52D4_94
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 94 of the table 5272
@@ -9291,6 +9598,8 @@ OamList_B02_52D4_94::
 ; OamList_B02_52D4_95
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 95 of the table 5272
@@ -9326,6 +9635,8 @@ OamList_B02_52D4_95::
 ; OamList_B02_52D4_96
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 96 of the table 5272
@@ -9361,6 +9672,8 @@ OamList_B02_52D4_96::
 ; OamList_B02_52D4_97
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 97 of the table 5272; C: entry $97 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -9429,6 +9742,8 @@ OamList_B02_52D4_97::
 ; OamList_B02_52D4_98
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 98 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -9465,6 +9780,8 @@ OamList_B02_613C::
 ; OamList_B02_52D4_99
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 99 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -9490,6 +9807,8 @@ OamList_B02_52D4_99::
 ; OamList_B02_52D4_9A
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 9A of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -9515,6 +9834,8 @@ OamList_B02_52D4_9A::
 ; OamList_B02_52D4_9B
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 9B of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -9548,6 +9869,8 @@ OamList_B02_52D4_9B::
 ; OamList_B02_52D4_9C
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 9C of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -9615,6 +9938,8 @@ OamList_B02_52D4_9C::
 ; OamList_B02_52D4_9D
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 9D of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -9682,6 +10007,8 @@ OamList_B02_52D4_9D::
 ; OamList_B02_52D4_9E
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 9E of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -9749,6 +10076,8 @@ OamList_B02_52D4_9E::
 ; OamList_B02_52D4_9F
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list 9F of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -9816,6 +10145,8 @@ OamList_B02_52D4_9F::
 ; OamList_B02_52D4_A0
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A0 of the table 5272
@@ -9871,6 +10202,8 @@ OamList_B02_52D4_A0::
 ; OamList_B02_52D4_A1
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A1 of the table 5272
@@ -9926,6 +10259,8 @@ OamList_B02_52D4_A1::
 ; OamList_B02_52D4_A2
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A2 of the table 5272
@@ -9981,6 +10316,8 @@ OamList_B02_52D4_A2::
 ; OamList_B02_52D4_A3
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A3 of the table 5272; C: entry $A3 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -9998,6 +10335,8 @@ OamList_B02_52D4_A3::
 ; OamList_B02_52D4_A4
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A4 of the table 5272
@@ -10010,6 +10349,8 @@ OamList_B02_52D4_A4::
 ; OamList_B02_52D4_A5
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A5 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -10022,6 +10363,8 @@ OamList_B02_52D4_A5::
 ; OamList_B02_52D4_A6
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A6 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -10034,6 +10377,8 @@ OamList_B02_52D4_A6::
 ; OamList_B02_52D4_A7
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A7 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -10046,6 +10391,8 @@ OamList_B02_52D4_A7::
 ; OamList_B02_52D4_A8
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A8 of the table 5272; C: entry of the same word table as the Japanese name (structure)
@@ -10067,6 +10414,8 @@ OamList_B02_52D4_A8::
 ; OamList_B02_52D4_A9
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list A9 of the table 5272; C: entry $A9 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -10086,6 +10435,8 @@ OamList_B02_52D4_A9::
 ; OamList_B02_52D4_AA
 ; -- cross-references, generated from the code --
 ; Data: 125 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list AA of the table 5272
@@ -10128,6 +10479,8 @@ OamList_B02_52D4_AA::
 ; OamList_B02_52D4_AB
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list AB of the table 5272
@@ -10165,6 +10518,8 @@ OamList_B02_52D4_AB::
 ; OamList_B02_52D4_AC
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list AC of the table 5272
@@ -10182,6 +10537,8 @@ OamList_B02_52D4_AC::
 ; OamList_B02_52D4_AD
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list AD of the table 5272
@@ -10199,6 +10556,8 @@ OamList_B02_52D4_AD::
 ; OamList_B02_52D4_AE
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list AE of the table 5272
@@ -10218,6 +10577,8 @@ OamList_B02_52D4_AE::
 ; OamList_B02_52D4_AF
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list AF of the table 5272
@@ -10238,6 +10599,8 @@ OamList_B02_52D4_AF::
 ; OamList_B02_52D4_B0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B0 of the table 5272
@@ -10253,6 +10616,8 @@ OamList_B02_52D4_B0::
 ; OamList_B02_52D4_B1
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B1 of the table 5272
@@ -10268,6 +10633,8 @@ OamList_B02_52D4_B1::
 ; OamList_B02_52D4_B2
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B2 of the table 5272
@@ -10291,6 +10658,8 @@ OamList_B02_52D4_B2::
 ; OamList_B02_52D4_B3
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B3 of the table 5272
@@ -10314,6 +10683,8 @@ OamList_B02_52D4_B3::
 ; OamList_B02_52D4_B4
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B4 of the table 5272
@@ -10341,6 +10712,8 @@ OamList_B02_52D4_B4::
 ; OamList_B02_52D4_B5
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B5 of the table 5272
@@ -10372,6 +10745,8 @@ OamList_B02_52D4_B5::
 ; OamList_B02_52D4_B6
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B6 of the table 5272
@@ -10399,6 +10774,8 @@ OamList_B02_52D4_B6::
 ; OamList_B02_52D4_B7
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B7 of the table 5272
@@ -10430,6 +10807,8 @@ OamList_B02_52D4_B7::
 ; OamList_B02_52D4_B8
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B8 of the table 5272
@@ -10467,6 +10846,8 @@ OamList_B02_52D4_B8::
 ; OamList_B02_52D4_B9
 ; -- cross-references, generated from the code --
 ; Data: 141 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list B9 of the table 5272
@@ -10513,6 +10894,8 @@ OamList_B02_52D4_B9::
 ; OamList_B02_52D4_BA
 ; -- cross-references, generated from the code --
 ; Data: 141 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list BA of the table 5272
@@ -10559,6 +10942,8 @@ OamList_B02_52D4_BA::
 ; OamList_B02_52D4_BB
 ; -- cross-references, generated from the code --
 ; Data: 161 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list BB of the table 5272
@@ -10610,6 +10995,8 @@ OamList_B02_52D4_BB::
 ; OamList_B02_52D4_BC
 ; -- cross-references, generated from the code --
 ; Data: 161 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list BC of the table 5272
@@ -10661,6 +11048,8 @@ OamList_B02_52D4_BC::
 ; OamList_B02_52D4_BD
 ; -- cross-references, generated from the code --
 ; Data: 145 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list BD of the table 5272
@@ -10708,6 +11097,8 @@ OamList_B02_52D4_BD::
 ; OamList_B02_52D4_BE
 ; -- cross-references, generated from the code --
 ; Data: 145 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list BE of the table 5272
@@ -10755,6 +11146,8 @@ OamList_B02_52D4_BE::
 ; OamList_B02_52D4_BF
 ; -- cross-references, generated from the code --
 ; Data: 141 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list BF of the table 5272
@@ -10801,6 +11194,8 @@ OamList_B02_52D4_BF::
 ; OamList_B02_52D4_C0
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C0 of the table 5272
@@ -10844,6 +11239,8 @@ OamList_B02_52D4_C0::
 ; OamList_B02_52D4_C1
 ; -- cross-references, generated from the code --
 ; Data: 153 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C1 of the table 5272
@@ -10893,6 +11290,8 @@ OamList_B02_52D4_C1::
 ; OamList_B02_52D4_C2
 ; -- cross-references, generated from the code --
 ; Data: 141 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C2 of the table 5272
@@ -10939,6 +11338,8 @@ OamList_B02_52D4_C2::
 ; OamList_B02_52D4_C3
 ; -- cross-references, generated from the code --
 ; Data: 137 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C3 of the table 5272
@@ -10984,6 +11385,8 @@ OamList_B02_52D4_C3::
 ; OamList_B02_52D4_C4
 ; -- cross-references, generated from the code --
 ; Data: 121 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C4 of the table 5272
@@ -11025,6 +11428,8 @@ OamList_B02_52D4_C4::
 ; OamList_B02_52D4_C5
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C5 of the table 5272; C: entry $C5 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
@@ -11059,6 +11464,8 @@ OamList_B02_52D4_C5::
 ; OamList_B02_52D4_C6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C6 of the table 5272
@@ -11074,6 +11481,8 @@ OamList_B02_52D4_C6::
 ; OamList_B02_52D4_C7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C7 of the table 5272
@@ -11089,6 +11498,8 @@ OamList_B02_52D4_C7::
 ; OamList_B02_52D4_C8
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C8 of the table 5272
@@ -11118,6 +11529,8 @@ OamList_B02_52D4_C8::
 ; OamList_B02_52D4_C9
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list C9 of the table 5272
@@ -11147,6 +11560,8 @@ OamList_B02_52D4_C9::
 ; OamList_B02_52D4_CA
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $00 state $01, mode $00 state $02, mode $02 state $01, mode $02 state $02, mode $08 state $01,
+;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
 ; C: OAM list CA of the table 5272
@@ -11163,6 +11578,8 @@ OamList_B02_52D4_CA::
 ; OamPtrTbl_B02_6F2D
 ; -- cross-references, generated from the code --
 ; Data: 240 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $1F state $01,
+;     mode $1F state $02 (+ 9 more)
 ; Address taken by: Oam_AddMeta_B02_6F2D, Oam_AddMetaTile_B02_6F2D_Dead
 ; ================================================================================================================
 ; C: 122 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
@@ -11295,6 +11712,8 @@ OamPtrTbl_B02_6F2D::
 ; OamList_B02_6F2D_00
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 00 of the table 6E4B
@@ -11314,6 +11733,8 @@ OamList_B02_6F2D_00::
 ; OamList_B02_6F2D_01
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 01 of the table 6E4B
@@ -11333,6 +11754,8 @@ OamList_B02_6F2D_01::
 ; OamList_B02_6F2D_02
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 02 of the table 6E4B
@@ -11360,6 +11783,8 @@ OamList_B02_6F2D_02::
 ; OamList_B02_6F2D_03
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 03 of the table 6E4B
@@ -11387,6 +11812,8 @@ OamList_B02_6F2D_03::
 ; OamList_B02_6F2D_04
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 04 of the table 6E4B
@@ -11406,6 +11833,8 @@ OamList_B02_6F2D_04::
 ; OamList_B02_6F2D_05
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 05 of the table 6E4B
@@ -11425,6 +11854,8 @@ OamList_B02_6F2D_05::
 ; OamList_B02_6F2D_06
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 06 of the table 6E4B
@@ -11444,6 +11875,8 @@ OamList_B02_6F2D_06::
 ; OamList_B02_6F2D_07
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 07 of the table 6E4B
@@ -11463,6 +11896,8 @@ OamList_B02_6F2D_07::
 ; OamList_B02_6F2D_08
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 08 of the table 6E4B
@@ -11490,6 +11925,8 @@ OamList_B02_6F2D_08::
 ; OamList_B02_6F2D_09
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 09 of the table 6E4B
@@ -11517,6 +11954,8 @@ OamList_B02_6F2D_09::
 ; OamList_B02_6F2D_0A
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 0A of the table 6E4B
@@ -11544,6 +11983,8 @@ OamList_B02_6F2D_0A::
 ; OamList_B02_6F2D_0B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 0B of the table 6E4B
@@ -11571,6 +12012,8 @@ OamList_B02_6F2D_0B::
 ; OamList_B02_6F2D_0C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 0C of the table 6E4B; C: entry $0C of OamPtrTbl_B02_6F2D points here, as in the Japanese build (bytes
@@ -11592,6 +12035,8 @@ OamList_B02_6F2D_0C::
 ; OamList_B02_6F2D_0D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 0D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11607,6 +12052,8 @@ OamList_B02_6F2D_0D::
 ; OamList_B02_6F2D_0E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 0E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11622,6 +12069,8 @@ OamList_B02_6F2D_0E::
 ; OamList_B02_6F2D_0F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 0F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11637,6 +12086,8 @@ OamList_B02_6F2D_0F::
 ; OamList_B02_6F2D_10
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 10 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11676,6 +12127,8 @@ OamList_B02_6F2D_10::
 ; OamList_B02_6F2D_11
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 11 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11707,6 +12160,8 @@ OamList_B02_6F2D_11::
 ; OamList_B02_6F2D_12
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 12 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11734,6 +12189,8 @@ OamList_B02_6F2D_12::
 ; OamList_B02_6F2D_13
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 13 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11773,6 +12230,8 @@ OamList_B02_6F2D_13::
 ; OamList_B02_6F2D_14
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 14 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11816,6 +12275,8 @@ OamList_B02_6F2D_14::
 ; OamList_B02_6F2D_15
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 15 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11859,6 +12320,8 @@ OamList_B02_6F2D_15::
 ; OamList_B02_6F2D_16
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 16 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11886,6 +12349,8 @@ OamList_B02_6F2D_16::
 ; OamList_B02_6F2D_17
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 17 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11925,6 +12390,8 @@ OamList_B02_6F2D_17::
 ; OamList_B02_6F2D_18
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 18 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11944,6 +12411,8 @@ OamList_B02_6F2D_18::
 ; OamList_B02_6F2D_19
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 19 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11967,6 +12436,8 @@ OamList_B02_6F2D_19::
 ; OamList_B02_6F2D_1A
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 1A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -11986,6 +12457,8 @@ OamList_B02_6F2D_1A::
 ; OamList_B02_6F2D_1B
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 1B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12009,6 +12482,8 @@ OamList_B02_6F2D_1B::
 ; OamList_B02_6F2D_1C
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 1C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12032,6 +12507,8 @@ OamList_B02_6F2D_1C::
 ; OamList_B02_6F2D_1D
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 1D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12055,6 +12532,8 @@ OamList_B02_6F2D_1D::
 ; OamList_B02_6F2D_1E
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 1E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12078,6 +12557,8 @@ OamList_B02_6F2D_1E::
 ; OamList_B02_6F2D_1F
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 1F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12101,6 +12582,8 @@ OamList_B02_6F2D_1F::
 ; OamList_B02_6F2D_20
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 20 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12144,6 +12627,8 @@ OamList_B02_6F2D_20::
 ; OamList_B02_6F2D_21
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 21 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12187,6 +12672,8 @@ OamList_B02_6F2D_21::
 ; OamList_B02_6F2D_22
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 22 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12230,6 +12717,8 @@ OamList_B02_6F2D_22::
 ; OamList_B02_6F2D_23
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 23 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12261,6 +12750,8 @@ OamList_B02_6F2D_23::
 ; OamList_B02_6F2D_24
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 24 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12292,6 +12783,8 @@ OamList_B02_6F2D_24::
 ; OamList_B02_6F2D_25
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 25 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12323,6 +12816,8 @@ OamList_B02_6F2D_25::
 ; OamList_B02_6F2D_26
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 26 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12354,6 +12849,8 @@ OamList_B02_6F2D_26::
 ; OamList_B02_6F2D_27
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 27 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12385,6 +12882,8 @@ OamList_B02_6F2D_27::
 ; OamList_B02_6F2D_28
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 28 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12416,6 +12915,8 @@ OamList_B02_6F2D_28::
 ; OamList_B02_6F2D_29
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 29 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12431,6 +12932,8 @@ OamList_B02_6F2D_29::
 ; OamList_B02_6F2D_2A
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 2A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12470,6 +12973,8 @@ OamList_B02_6F2D_2A::
 ; OamList_B02_6F2D_2B
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 2B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12509,6 +13014,8 @@ OamList_B02_6F2D_2B::
 ; OamList_B02_6F2D_2C
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 2C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12548,6 +13055,8 @@ OamList_B02_6F2D_2C::
 ; OamList_B02_6F2D_2D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 2D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12567,6 +13076,8 @@ OamList_B02_6F2D_2D::
 ; OamList_B02_6F2D_2E
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 2E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12586,6 +13097,8 @@ OamList_B02_6F2D_2E::
 ; OamList_B02_6F2D_2F
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 2F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12605,6 +13118,8 @@ OamList_B02_6F2D_2F::
 ; OamList_B02_6F2D_30
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 30 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12640,6 +13155,8 @@ OamList_B02_6F2D_30::
 ; OamList_B02_6F2D_31
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 31 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12671,6 +13188,8 @@ OamList_B02_6F2D_31::
 ; OamList_B02_6F2D_32
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 32 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12718,6 +13237,8 @@ OamList_B02_6F2D_32::
 ; OamList_B02_6F2D_33
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 33 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12765,6 +13286,8 @@ OamList_B02_6F2D_33::
 ; OamList_B02_6F2D_34
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 34 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12812,6 +13335,8 @@ OamList_B02_6F2D_34::
 ; OamList_B02_6F2D_35
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 35 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12859,6 +13384,8 @@ OamList_B02_6F2D_35::
 ; OamList_B02_6F2D_36
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 36 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12906,6 +13433,8 @@ OamList_B02_6F2D_36::
 ; OamList_B02_6F2D_37
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 37 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -12953,6 +13482,8 @@ OamList_B02_6F2D_37::
 ; OamList_B02_6F2D_38
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 38 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13000,6 +13531,8 @@ OamList_B02_6F2D_38::
 ; OamList_B02_6F2D_39
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 39 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13047,6 +13580,8 @@ OamList_B02_6F2D_39::
 ; OamList_B02_6F2D_3A
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 3A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13078,6 +13613,8 @@ OamList_B02_6F2D_3A::
 ; OamList_B02_6F2D_3B
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 3B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13109,6 +13646,8 @@ OamList_B02_6F2D_3B::
 ; OamList_B02_6F2D_3C
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 3C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13140,6 +13679,8 @@ OamList_B02_6F2D_3C::
 ; OamList_B02_6F2D_3D
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 3D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13171,6 +13712,8 @@ OamList_B02_6F2D_3D::
 ; OamList_B02_6F2D_3E
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 3E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13202,6 +13745,8 @@ OamList_B02_6F2D_3E::
 ; OamList_B02_6F2D_3F
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 3F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13233,6 +13778,8 @@ OamList_B02_6F2D_3F::
 ; OamList_B02_6F2D_40
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 40 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13264,6 +13811,8 @@ OamList_B02_6F2D_40::
 ; OamList_B02_6F2D_41
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 41 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13295,6 +13844,8 @@ OamList_B02_6F2D_41::
 ; OamList_B02_6F2D_42
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 42 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13322,6 +13873,8 @@ OamList_B02_6F2D_42::
 ; OamList_B02_6F2D_43
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 43 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13349,6 +13902,8 @@ OamList_B02_6F2D_43::
 ; OamList_B02_6F2D_44
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 44 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13376,6 +13931,8 @@ OamList_B02_6F2D_44::
 ; OamList_B02_6F2D_45
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 45 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13407,6 +13964,8 @@ OamList_B02_6F2D_45::
 ; OamList_B02_6F2D_46
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 46 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13422,6 +13981,8 @@ OamList_B02_6F2D_46::
 ; OamList_B02_6F2D_47
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 47 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13437,6 +13998,8 @@ OamList_B02_6F2D_47::
 ; OamList_B02_6F2D_48
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 48 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13452,6 +14015,8 @@ OamList_B02_6F2D_48::
 ; OamList_B02_6F2D_49
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 49 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13467,6 +14032,8 @@ OamList_B02_6F2D_49::
 ; OamList_B02_6F2D_4A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 4A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13482,6 +14049,8 @@ OamList_B02_6F2D_4A::
 ; OamList_B02_6F2D_4B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 4B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13497,6 +14066,8 @@ OamList_B02_6F2D_4B::
 ; OamList_B02_6F2D_4C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 4C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13512,6 +14083,8 @@ OamList_B02_6F2D_4C::
 ; OamList_B02_6F2D_4D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 4D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13527,6 +14100,8 @@ OamList_B02_6F2D_4D::
 ; OamList_B02_6F2D_4E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 4E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13542,6 +14117,8 @@ OamList_B02_6F2D_4E::
 ; OamList_B02_6F2D_4F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 4F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13557,6 +14134,8 @@ OamList_B02_6F2D_4F::
 ; OamList_B02_6F2D_50
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 50 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13608,6 +14187,8 @@ OamList_B02_6F2D_50::
 ; OamList_B02_6F2D_51
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 51 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13667,6 +14248,8 @@ OamList_B02_6F2D_51::
 ; OamList_B02_6F2D_52
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 52 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13722,6 +14305,8 @@ OamList_B02_6F2D_52::
 ; OamList_B02_6F2D_53
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 53 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13769,6 +14354,8 @@ OamList_B02_6F2D_53::
 ; OamList_B02_6F2D_54
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 54 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13796,6 +14383,8 @@ OamList_B02_6F2D_54::
 ; OamList_B02_6F2D_55
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 55 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -13899,6 +14488,8 @@ OamList_B02_6F2D_55::
 ; OamList_B02_6F2D_56
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 56 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14002,6 +14593,8 @@ OamList_B02_6F2D_56::
 ; OamList_B02_6F2D_57
 ; -- cross-references, generated from the code --
 ; Data: 97 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 57 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14109,6 +14702,8 @@ OamList_B02_6F2D_57::
 ; OamList_B02_6F2D_58
 ; -- cross-references, generated from the code --
 ; Data: 97 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 58 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14216,6 +14811,8 @@ OamList_B02_6F2D_58::
 ; OamList_B02_6F2D_59
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 59 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14319,6 +14916,8 @@ OamList_B02_6F2D_59::
 ; OamList_B02_6F2D_5A
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 5A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14422,6 +15021,8 @@ OamList_B02_6F2D_5A::
 ; OamList_B02_6F2D_5B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 5B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14437,6 +15038,8 @@ OamList_B02_6F2D_5B::
 ; OamList_B02_6F2D_5C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 5C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14452,6 +15055,8 @@ OamList_B02_6F2D_5C::
 ; OamList_B02_6F2D_5D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 5D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14467,6 +15072,8 @@ OamList_B02_6F2D_5D::
 ; OamList_B02_6F2D_5E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 5E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14482,6 +15089,8 @@ OamList_B02_6F2D_5E::
 ; OamList_B02_6F2D_5F
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 5F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14513,6 +15122,8 @@ OamList_B02_6F2D_5F::
 ; OamList_B02_6F2D_60
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 60 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14544,6 +15155,8 @@ OamList_B02_6F2D_60::
 ; OamList_B02_6F2D_61
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 61 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14575,6 +15188,8 @@ OamList_B02_6F2D_61::
 ; OamList_B02_6F2D_62
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 62 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14606,6 +15221,8 @@ OamList_B02_6F2D_62::
 ; OamList_B02_6F2D_63
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 63 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14621,6 +15238,8 @@ OamList_B02_6F2D_63::
 ; OamList_B02_6F2D_64
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 64 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14636,6 +15255,8 @@ OamList_B02_6F2D_64::
 ; OamList_B02_6F2D_65
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 65 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14651,6 +15272,8 @@ OamList_B02_6F2D_65::
 ; OamList_B02_6F2D_66
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 66 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14666,6 +15289,8 @@ OamList_B02_6F2D_66::
 ; OamList_B02_6F2D_67
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 67 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14681,6 +15306,8 @@ OamList_B02_6F2D_67::
 ; OamList_B02_6F2D_68
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 68 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14696,6 +15323,8 @@ OamList_B02_6F2D_68::
 ; OamList_B02_6F2D_69
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 69 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14711,6 +15340,8 @@ OamList_B02_6F2D_69::
 ; OamList_B02_6F2D_6A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 6A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14726,6 +15357,8 @@ OamList_B02_6F2D_6A::
 ; OamList_B02_6F2D_6B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 6B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14741,6 +15374,8 @@ OamList_B02_6F2D_6B::
 ; OamList_B02_6F2D_6C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 6C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14756,6 +15391,8 @@ OamList_B02_6F2D_6C::
 ; OamList_B02_6F2D_6D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 6D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14771,6 +15408,8 @@ OamList_B02_6F2D_6D::
 ; OamList_B02_6F2D_6E
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 6E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14798,6 +15437,8 @@ OamList_B02_6F2D_6E::
 ; OamList_B02_6F2D_6F
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 6F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14821,6 +15462,8 @@ OamList_B02_6F2D_6F::
 ; OamList_B02_6F2D_70
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 70 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14856,6 +15499,8 @@ OamList_B02_6F2D_70::
 ; OamList_B02_6F2D_71
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 71 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14875,6 +15520,8 @@ OamList_B02_6F2D_71::
 ; OamList_B02_6F2D_72
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 72 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14894,6 +15541,8 @@ OamList_B02_6F2D_72::
 ; OamList_B02_6F2D_73
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 73 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14925,6 +15574,8 @@ OamList_B02_6F2D_73::
 ; OamList_B02_6F2D_74
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 74 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14948,6 +15599,8 @@ OamList_B02_6F2D_74::
 ; OamList_B02_6F2D_75
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 75 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
@@ -14971,6 +15624,8 @@ OamList_B02_6F2D_75::
 ; OamList_B02_6F2D_76
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $0D state $02, mode $0D state $03, mode $0D state $04, mode $13 state $01, mode $21 state $03,
+;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
 ; C: OAM list 76 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)

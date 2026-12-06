@@ -296,6 +296,7 @@ Frame_31_4700_Mode02_TakePhotos_State01::
 ; Gfx_31_4E00_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 367 tiles (5872 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Vram_CopyHBlank; first read on the screen Mode11_StrawberryChannel_State07
@@ -354,6 +355,7 @@ Map_31_69F0_Cam_CalibSanityCheck::
 ; Map_31_6C30_Cam_CalibSanityCheck_OkRow
 ; -- cross-references, generated from the code --
 ; Data: tile map, 1 rows of 32 (32 bytes, INCBIN)
+; Shown on: mode $0D state $01 (Quick factory check: please wait)
 ; Address taken by: Mode0D_State01
 ; ================================================================================================================
 ; C: the same 32 bytes as the Japanese Map_25_5A80_Cam_CalibSanityCheck_OkRow (25:5A80); read in the runs by
@@ -365,6 +367,7 @@ Map_31_6C30_Cam_CalibSanityCheck_OkRow::
 ; Gfx_31_6C50_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: binary (41 bytes, INCBIN)
+; Shown on: mode $0D state $01 (Quick factory check: please wait)
 ; Address taken by: Mode0D_State01
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01
@@ -435,6 +438,7 @@ Map_31_7140_Cam_FactoryCalibration::
 ; Map_31_7380_Mode02_TakePhotos_State08
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
+; Shown on: mode $0D state $04 (Factory calibration: please wait)
 ; Address taken by: Mode0D_State04
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
@@ -458,6 +462,7 @@ Gfx_31_73C0_Mode02_TakePhotos_State08::
 ; Gfx_31_75F0_Mode02_TakePhotos_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 36 tiles (576 bytes, INCBIN)
+; Shown on: mode $06 state $01
 ; Address taken by: Mode06_State01
 ; ================================================================================================================
 ; C: named by the code of Mode02_State00, Mode02_State04, Mode03_State04 (05:49BB 05:4B3C 05:733E); read in the runs

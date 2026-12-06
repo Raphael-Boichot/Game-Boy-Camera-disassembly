@@ -11,6 +11,7 @@ SECTION "ROM Bank $01d", ROMX[$4000], BANK[$1d]
 ; Data: 2bpp tiles, 48 tiles (768 bytes, INCBIN)
 ; Copied by: Mode1F_State08_EditPagesSetup (to $9500, $0300 bytes), Mode1F_State0B_PageNoise (to $9500, $0300
 ;     bytes)
+; Shown on: mode $1F state $08, mode $1F state $0B
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup, Mode1F_State0B_PageNoise
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
@@ -24,6 +25,7 @@ Gfx_1D_4000_Mode1F_State08_EditPagesSetup::
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: Mode1F_State08_EditPagesSetup (to $8800, $0200 bytes), Mode1F_State0B_PageNoise (to $8800, $0200
 ;     bytes)
+; Shown on: mode $1F state $08, mode $1F state $0B
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup, Mode1F_State0B_PageNoise
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
@@ -36,6 +38,7 @@ Gfx_1D_4300_Mode1F_State08_EditPagesSetup::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 48 tiles (768 bytes, INCBIN)
 ; Copied by: Mode1F_State09_PageSound1 (to $9500, $0300 bytes)
+; Shown on: mode $1F state $09
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State09_PageSound1 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 768
 ; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
@@ -48,6 +51,7 @@ Gfx_1D_4500_Mode1F_State09_PageSound1::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: Mode1F_State09_PageSound1 (to $8800, $0200 bytes)
+; Shown on: mode $1F state $09
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State09_PageSound1 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512
 ; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
@@ -60,6 +64,7 @@ Gfx_1D_4800_Mode1F_State09_PageSound1::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 48 tiles (768 bytes, INCBIN)
 ; Copied by: Mode1F_State0A_PageSound2 (to $9500, $0300 bytes)
+; Shown on: mode $1F state $0A
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State0A_PageSound2 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 768
 ; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise
@@ -72,6 +77,7 @@ Gfx_1D_4A00_Mode1F_State0A_PageSound2::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: Mode1F_State0A_PageSound2 (to $8800, $0200 bytes)
+; Shown on: mode $1F state $0A
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State0A_PageSound2 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512
 ; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise
@@ -443,6 +449,7 @@ Gfx_1D_724E_Parlor_Page0::
 ; Sheet_MenusShootMenu_1D_72A0
 ; -- cross-references, generated from the code --
 ; Data: binary (913 bytes, INCBIN)
+; Shown on: mode $01 state $00, mode $01 state $03, mode $01 state $06
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: Spriter's Resource sheet "Menus - Shoot Menu", 69 tiles | also inside record 1 of page 0 of Parlor_PageTbl
@@ -515,6 +522,7 @@ Gfx_1D_7860_Mode1F_State08_EditPagesSetup::
 ; Gfx_1D_78E0_StampCategoryIcons
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: the stamp category icons (ABC, abc, big stamps, symbols, faces ...): Stamp_CatIconSrcTbl1 (04:5391) points here
@@ -526,6 +534,7 @@ Gfx_1D_78E0_StampCategoryIcons::
 ; Src_1D_7940_Tbl539D_5
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: target 5 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
@@ -538,6 +547,7 @@ Src_1D_7940_Tbl539D_5::
 ; Src_1D_79A0_Tbl539D_0
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: target 0 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
@@ -550,6 +560,7 @@ Src_1D_79A0_Tbl539D_0::
 ; Src_1D_7A00_Tbl539D_16
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: target 16 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
@@ -562,6 +573,7 @@ Src_1D_7A00_Tbl539D_16::
 ; Src_1D_7A60_Tbl539D_17
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 17 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
@@ -574,6 +586,7 @@ Src_1D_7A60_Tbl539D_17::
 ; Src_1D_7AC0_Tbl539D_23
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 23 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
@@ -586,6 +599,7 @@ Src_1D_7AC0_Tbl539D_23::
 ; Src_1D_7B20_Stamp_CatIconSrcTbl1_Row12
 ; -- cross-references, generated from the code --
 ; Data: binary (33 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: target of record 12 of Stamp_CatIconSrcTbl1 (04:53B5, {lo, hi, bank} = $20 $7B $1D): a label here lets the source
@@ -609,6 +623,7 @@ Gfx_1D_7B41_Stamp_LoadCategoryIcons_Aux::
 ; Src_1D_7B80_Tbl539D_29
 ; -- cross-references, generated from the code --
 ; Data: binary (186 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 29 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
@@ -633,6 +648,7 @@ Sheet_MiscellaneousStampsJpn_1D_7C3A::
 ; Src_1D_7C40_Stamp_CatIconSrcTbl1_12
 ; -- cross-references, generated from the code --
 ; Data: binary (192 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: target 27 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
@@ -645,6 +661,7 @@ Src_1D_7C40_Stamp_CatIconSrcTbl1_12::
 ; Src_1D_7D00_Tbl539D_33
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 33 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
@@ -656,6 +673,7 @@ Src_1D_7D00_Tbl539D_33::
 ; Src_1D_7D60_Tbl539D_19
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 19 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
@@ -679,6 +697,7 @@ Src_1D_7DC0_Tbl539D_31::
 ; Src_1D_7E20_Tbl539D_21
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 21 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
@@ -691,6 +710,7 @@ Src_1D_7E20_Tbl539D_21::
 ; Src_1D_7E80_Tbl539D_18
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 18 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
@@ -702,6 +722,7 @@ Src_1D_7E80_Tbl539D_18::
 ; Src_1D_7EE0_Tbl539D_25
 ; -- cross-references, generated from the code --
 ; Data: binary (96 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 25 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
@@ -736,6 +757,7 @@ Src_1D_7F40_Tbl539D_20::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: Mode12_State08_ToolsMenu (to $9840, $0040 bytes)
+; Shown on: mode $12 state $08
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State08_ToolsMenu (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 20 replay(s) of the organic corpus, modes 12

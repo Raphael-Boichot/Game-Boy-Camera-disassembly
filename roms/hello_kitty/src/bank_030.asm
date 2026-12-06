@@ -335,6 +335,8 @@ Gfx_30_7808_Mode02_TakePhotos_State08::
 ; Gfx_30_7FA0_Mode02_TakePhotos_State08
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
+; Shown on: mode $03 state $00, mode $03 state $01, mode $06 state $16, mode $0A state $00, mode $0B state $00,
+;     mode $0B state $0F
 ; Address taken by: IdCard_DrawBloodType, IdCard_DrawBloodTypeToPrintBuf, NameCard_DrawBloodType,
 ;     NameCardEdit_LoadBloodGlyphs
 ; ================================================================================================================

@@ -9,6 +9,8 @@ SECTION "ROM Bank $01f", ROMX[$4000], BANK[$1f]
 ; Snd_NoiseNR43Tbl
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $1F state $05 (D.J. - performance), mode $1F state $09 (D.J. - page sound1), mode $1F state $0A
+;     (D.J. - page sound2), mode $1F state $0B (D.J. - page noise)
 ; Address taken by: DjSnd_StepNoise
 ; ================================================================================================================
 ; C: 37 bytes: NR43 value per noise note (bank 0 sound code; README 2.7 $D917)
@@ -22,6 +24,8 @@ Snd_NoiseNR43Tbl::
 ; Snd_LengthTbl
 ; -- cross-references, generated from the code --
 ; Data: 20 bytes
+; Shown on: mode $1F state $05 (D.J. - performance), mode $1F state $09 (D.J. - page sound1), mode $1F state $0A
+;     (D.J. - page sound2), mode $1F state $0B (D.J. - page noise)
 ; Address taken by: DjSnd_StepNoise, DjSnd_StepSoundI, DjSnd_StepSoundII, Snd_Trk_NoteOn
 ; ================================================================================================================
 ; C: 20 bytes: NR21/NR31 length values (bank 0 sound code)
@@ -34,6 +38,8 @@ Snd_LengthTbl::
 ; Snd_FreqTbl
 ; -- cross-references, generated from the code --
 ; Data: 144 bytes
+; Shown on: mode $1F state $05 (D.J. - performance), mode $1F state $09 (D.J. - page sound1), mode $1F state $0A
+;     (D.J. - page sound2), mode $1F state $0B (D.J. - page noise)
 ; Address taken by: DjSnd_StepSoundI, DjSnd_StepSoundII
 ; ================================================================================================================
 ; C: 72 words: GB frequency values; C-2 up (music note -> NR13/NR14)
@@ -252,6 +258,8 @@ Snd_DurTbl_41B3::
 ; Snd_ModBaseTbl
 ; -- cross-references, generated from the code --
 ; Data: 60 bytes
+; Shown on: mode $1F state $05 (D.J. - performance), mode $1F state $09 (D.J. - page sound1), mode $1F state $0A
+;     (D.J. - page sound2), mode $1F state $0B (D.J. - page noise)
 ; Address taken by: DjSnd_StepSoundI, DjSnd_StepSoundII
 ; ================================================================================================================
 ; C: 60 bytes: SOUND I modulation base per note (bank 0 sound code; $D907)

@@ -44,6 +44,8 @@ Gfx_17_7000_Mode08_ExchangePhotoTrain_State00::
 ; Gfx_17_7800_Mode08_ExchangePhotoTrain_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Shown on: mode $08 state $00, mode $08 state $01, mode $08 state $03, mode $09 state $0A (Exchange: receiving
+;     (please wait))
 ; Address taken by: Exchange_RequestPage, Photos_LoadPage8, PhotoTrain_FillEmptyTiles
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL, Copy_Unrolled; first read on the screen Mode08_ExchangePhotoTrain_State00

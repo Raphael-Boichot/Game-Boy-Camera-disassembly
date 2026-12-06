@@ -666,6 +666,7 @@ Sheet_MiscellaneousStampsJpn_2A_5FFA::
 ; Font_2A_6000_GlyphBase
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 170 tiles (2720 bytes, INCBIN)
+; Shown on: mode $08 state $03 (USER - card init), mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawOwnerName_Far, OwnerCard_LoadNameGlyphs
 ; ================================================================================================================
 ; C: font base handed to Glyph_LoadFromCharCode at 09:47C7 and 09:55A8 (owner card, keyboard); the Japanese name was
@@ -678,6 +679,8 @@ Font_2A_6000_GlyphBase::
 ; StampCat04_05_LettersA_Gfx
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 342 tiles (5472 bytes, INCBIN)
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $04
+;     (STAMP tool - place), mode $11 state $08 (STAMP tool - save result)
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
 ; C: stamp category 4/5 (letters, set A): the stamp tiles, 32 bytes per stamp; the block runs to the next set or name

@@ -9,6 +9,10 @@ SECTION "ROM Bank $035", ROMX[$4000], BANK[$35]
 ; Border09_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 9 of Border_SrcTbl (08:511F)
@@ -19,6 +23,10 @@ Border09_Tiles::
 ; Border09_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 9 of Border_SrcTbl (08:511F)
@@ -29,6 +37,10 @@ Border09_Map::
 ; Border10_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 10 of Border_SrcTbl (08:511F)
@@ -39,6 +51,10 @@ Border10_Tiles::
 ; Border10_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 10 of Border_SrcTbl (08:511F)
@@ -49,6 +65,10 @@ Border10_Map::
 ; Border11_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 11 of Border_SrcTbl (08:511F)
@@ -59,6 +79,10 @@ Border11_Tiles::
 ; Border11_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 11 of Border_SrcTbl (08:511F)
@@ -69,6 +93,10 @@ Border11_Map::
 ; Border12_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 12 of Border_SrcTbl (08:511F)
@@ -79,6 +107,10 @@ Border12_Tiles::
 ; Border12_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 12 of Border_SrcTbl (08:511F)
@@ -89,6 +121,10 @@ Border12_Map::
 ; Border13_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 13 of Border_SrcTbl (08:511F)
@@ -99,6 +135,10 @@ Border13_Tiles::
 ; Border13_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 13 of Border_SrcTbl (08:511F)
@@ -109,6 +149,10 @@ Border13_Map::
 ; Border14_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 14 of Border_SrcTbl (08:511F)
@@ -119,6 +163,10 @@ Border14_Tiles::
 ; Border14_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 14 of Border_SrcTbl (08:511F)
@@ -129,6 +177,10 @@ Border14_Map::
 ; Border15_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 15 of Border_SrcTbl (08:511F)
@@ -139,6 +191,10 @@ Border15_Tiles::
 ; Border15_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 15 of Border_SrcTbl (08:511F)
@@ -149,6 +205,10 @@ Border15_Map::
 ; Border16_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 16 of Border_SrcTbl (08:511F)
@@ -159,6 +219,10 @@ Border16_Tiles::
 ; Border16_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 16 of Border_SrcTbl (08:511F)
@@ -169,6 +233,10 @@ Border16_Map::
 ; Border17_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 17 of Border_SrcTbl (08:511F)

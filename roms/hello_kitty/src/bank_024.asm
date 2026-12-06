@@ -9,6 +9,7 @@ SECTION "ROM Bank $024", ROMX[$4000], BANK[$24]
 ; Gfx_24_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 672 tiles (10752 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
@@ -32,6 +33,7 @@ Gfx_24_6A00_Puzzle15_LoadGfx::
 ; Gfx_24_6BC0_Mode0F_FifteenPuzzle_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 68 tiles (1088 bytes, INCBIN)
+; Shown on: mode $0F state $08
 ; Address taken by: Mode0F_State08
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode0F_FifteenPuzzle_State00

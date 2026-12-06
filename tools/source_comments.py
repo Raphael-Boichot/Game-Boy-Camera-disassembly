@@ -62,7 +62,7 @@ def _ram_names(out):
     return names
 
 
-def xref(out):
+def xref(out, screens=None):
     """the cross-references of every global label of the tree, read from its bank files (2026-12-06, the lighter level of item 16):
     -> {label: [lines]}. Code: who calls / jumps to it, what it calls, the RAM it reads and writes; data: format and size, who
     copies it (farcopy), who takes its address, the tables that list it."""
@@ -139,6 +139,20 @@ def xref(out):
                     cnt += w * len([p for p in m.group(2).split(',') if p.strip()]) if m.group(1) != 'dwb' else 3
                 out_l.append('Data: %d bytes' % cnt)
             if lab in copied: out_l.append('Copied by: ' + names(copied[lab]))
+            # where it shows: the mode states among its loaders, or among their callers (up to three levels)
+            loaders = [c.split(' (')[0] for c in copied.get(lab, [])] + addr.get(lab, []) + tables.get(lab, [])
+            seen, front, ms = set(loaders), list(loaders), set()
+            for _ in range(4):
+                nxt = []
+                for x in front:
+                    m = re.match(r'^Mode([0-9A-F]{2})_State([0-9A-F]{2})', x)
+                    if m: ms.add((m.group(1), m.group(2))); continue
+                    for y in called.get(x, []) + jumped.get(x, []) + addr.get(x, []) + tables.get(x, []):
+                        if y not in seen: seen.add(y); nxt.append(y)
+                front = nxt
+            if ms:
+                sh = ['mode $%s state $%s%s' % (a, b, ' (%s)' % screens[(a, b)] if screens and (a, b) in screens else '') for a, b in sorted(ms)]
+                out_l.append('Shown on: ' + ', '.join(sh[:6]) + (' (+ %d more)' % (len(sh) - 6) if len(sh) > 6 else ''))
         else:
             if lab in called: out_l.append('Called by: ' + names(called[lab]))
             if lab in jumped: out_l.append('Jumped to from: ' + names(jumped[lab]))
@@ -167,7 +181,12 @@ def apply(out, csv_path):
     st = dict(comment_rows=0, comment_headers=0, comment_steps=0, comment_trailing=0, xref_headers=0)
     rows = list(csv.DictReader(open(csv_path, encoding='utf-8'))) if os.path.exists(csv_path) else []
     names = known_names(out)
-    XR = xref(out)
+    scr = {}
+    d = os.path.dirname(csv_path)
+    for f in os.listdir(d) if os.path.isdir(d) else []:
+        if f.startswith('screen_names_') and f.endswith('.csv'):
+            for r in csv.DictReader(open(os.path.join(d, f), encoding='utf-8')): scr[(r['mode'].upper(), r['state'].upper())] = r['name']
+    XR = xref(out, scr)
     by_bank = {int(f[5:8], 16): [] for f in os.listdir(out) if re.match(r'bank_[0-9a-f]{3}\.asm$', f)}
     for n, r in enumerate(rows, 2):
         if r['place'] not in ('header', 'step', 'trailing'): raise SystemExit('%s:%d: place %r' % (csv_path, n, r['place']))

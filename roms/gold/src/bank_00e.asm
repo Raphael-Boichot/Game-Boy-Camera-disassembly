@@ -9,6 +9,8 @@ SECTION "ROM Bank $00e", ROMX[$4000], BANK[$e]
 ; Gfx_0E_4000_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 0 of this build's table
@@ -20,6 +22,8 @@ Gfx_0E_4000_MsgStrip::
 ; Gfx_0E_4280_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 1 of this build's table
@@ -32,6 +36,8 @@ Gfx_0E_4280_MsgStrip::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Copied by: Mode0F_State0A_EraseAll (to $8800, $0280 bytes)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 2 of this build's table
@@ -43,6 +49,8 @@ Gfx_0E_4500_MsgStrip::
 ; Gfx_0E_4780_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 3 of this build's table
@@ -54,6 +62,8 @@ Gfx_0E_4780_MsgStrip::
 ; Gfx_0E_4A00_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 4 of this build's table
@@ -65,6 +75,8 @@ Gfx_0E_4A00_MsgStrip::
 ; Gfx_0E_4C80_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 5 of this build's table
@@ -76,6 +88,8 @@ Gfx_0E_4C80_MsgStrip::
 ; Gfx_0E_4F00_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 6 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 6 of this build's table
@@ -87,6 +101,8 @@ Gfx_0E_4F00_MsgStrip::
 ; Gfx_0E_5180_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 7 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 7 of this build's table
@@ -98,6 +114,8 @@ Gfx_0E_5180_MsgStrip::
 ; Gfx_0E_5400_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 8 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 8 of this build's table
@@ -109,6 +127,8 @@ Gfx_0E_5400_MsgStrip::
 ; Gfx_0E_5680_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 9 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 9 of this build's table
@@ -120,6 +140,8 @@ Gfx_0E_5680_MsgStrip::
 ; Gfx_0E_5900_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 10 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 10 of this build's table
@@ -131,6 +153,8 @@ Gfx_0E_5900_MsgStrip::
 ; Gfx_0E_5B80_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 11 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 11 of this build's table
@@ -142,6 +166,8 @@ Gfx_0E_5B80_MsgStrip::
 ; Gfx_0E_5E00_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 12 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 12 of this build's table
@@ -164,6 +190,8 @@ Gfx_0E_6080_MsgStrip::
 ; Gfx_0E_6300_StockFace2_Expr0
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04, mode $1F state $04, mode $1F state $05, mode $1F state $07, mode $20 state $02,
+;     mode $20 state $03 (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 2, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 2/0); the same bytes as
@@ -175,6 +203,8 @@ Gfx_0E_6300_StockFace2_Expr0::
 ; Gfx_0E_6680_StockFace2_Expr1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04, mode $1F state $04, mode $1F state $05, mode $1F state $07, mode $20 state $02,
+;     mode $20 state $03 (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 2, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 2/1); the same bytes as
@@ -186,6 +216,8 @@ Gfx_0E_6680_StockFace2_Expr1::
 ; Gfx_0E_6A00_StockFace2_Expr2
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04, mode $1F state $04, mode $1F state $05, mode $1F state $07, mode $20 state $02,
+;     mode $20 state $03 (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 2, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 2/2); the same bytes as
@@ -197,6 +229,8 @@ Gfx_0E_6A00_StockFace2_Expr2::
 ; Gfx_0E_6D80_StockFace2_Expr3
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04, mode $1F state $04, mode $1F state $05, mode $1F state $07, mode $20 state $02,
+;     mode $20 state $03 (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 2, expression 3 (StockFace_GfxTbl entry 2/3; $380 B): the face shown when the ball is missed
@@ -208,6 +242,8 @@ Gfx_0E_6D80_StockFace2_Expr3::
 ; Gfx_0E_7100_StockFace3_Expr0
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04, mode $1F state $04, mode $1F state $05, mode $1F state $07, mode $20 state $02,
+;     mode $20 state $03 (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 3, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 3/0); not in the Japanese ROM;
@@ -219,6 +255,8 @@ Gfx_0E_7100_StockFace3_Expr0::
 ; Gfx_0E_7480_StockFace3_Expr1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04, mode $1F state $04, mode $1F state $05, mode $1F state $07, mode $20 state $02,
+;     mode $20 state $03 (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 3, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 3/1); not in the Japanese ROM;
@@ -230,6 +268,8 @@ Gfx_0E_7480_StockFace3_Expr1::
 ; Gfx_0E_7800_StockFace3_Expr2
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04, mode $1F state $04, mode $1F state $05, mode $1F state $07, mode $20 state $02,
+;     mode $20 state $03 (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 3, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 3/2); not in the Japanese ROM;
@@ -241,6 +281,8 @@ Gfx_0E_7800_StockFace3_Expr2::
 ; Gfx_0E_7B80_StockFace3_Expr3
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04, mode $1F state $04, mode $1F state $05, mode $1F state $07, mode $20 state $02,
+;     mode $20 state $03 (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 3, expression 3 (StockFace_GfxTbl entry 3/3; $380 B): the face shown when the ball is missed
@@ -254,6 +296,7 @@ Gfx_0E_7B80_StockFace3_Expr3::
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
 ; Copied by: Mode1A_State04_PlaceOrDelete (to $9c00, $0120 bytes), Mode1A_State09_ExitDialog (to $9c00, $0120
 ;     bytes)
+; Shown on: mode $1A state $04, mode $1A state $09
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked
 ; copy/far call); length 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the organic

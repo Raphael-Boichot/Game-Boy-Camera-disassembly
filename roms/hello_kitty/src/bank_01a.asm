@@ -9,6 +9,8 @@ SECTION "ROM Bank $01a", ROMX[$4000], BANK[$1a]
 ; Frame_1A_4000_Mode06_Printing_State07
 ; -- cross-references, generated from the code --
 ; Data: binary (4480 bytes, INCBIN)
+; Shown on: mode $06 state $02, mode $06 state $0F (Printing: print intensity while START is held (うすい / こい)),
+;     mode $06 state $11
 ; Listed in: PrintFrame_Select_Tbl687D
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07
@@ -90,6 +92,8 @@ Frame_1A_5180_WildFrameSides::
 ; Frame_1A_5800_Mode06_Printing_State07
 ; -- cross-references, generated from the code --
 ; Data: binary (4480 bytes, INCBIN)
+; Shown on: mode $06 state $02, mode $06 state $0F (Printing: print intensity while START is held (うすい / こい)),
+;     mode $06 state $11
 ; Listed in: PrintFrame_Select_Tbl687D
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07
@@ -171,6 +175,7 @@ Frame_1A_6980_WildFrameSides::
 ; Map_1A_7000_Mode04_PlayMenu_State00
 ; -- cross-references, generated from the code --
 ; Data: tile map, 64 rows of 32 (2048 bytes, INCBIN)
+; Shown on: mode $00 state $07, mode $04 state $00
 ; Listed in: ObjScript_02_5B35_PlayMenu_ObjItemRecord
 ; ================================================================================================================
 ; C: named by the code of Mode04_State00 (07:6C24); read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on
@@ -183,6 +188,7 @@ Map_1A_7000_Mode04_PlayMenu_State00::
 ; Map_1A_7800_Mode04_PlayMenu_State01
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; Shown on: mode $00 state $07, mode $04 state $00
 ; Listed in: ObjScript_02_5B35_PlayMenu_ObjItemRecord
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode04_PlayMenu_State01
@@ -194,6 +200,7 @@ Map_1A_7800_Mode04_PlayMenu_State01::
 ; Map_1A_7C00_Mode04_PlayMenu_State01
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; Shown on: mode $00 state $07, mode $04 state $00
 ; Listed in: ObjScript_02_5B35_PlayMenu_ObjItemRecord
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode04_PlayMenu_State01

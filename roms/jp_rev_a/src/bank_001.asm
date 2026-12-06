@@ -9,6 +9,9 @@ SECTION "ROM Bank $001", ROMX[$4000], BANK[$1]
 ; OamPtrTbl_B01_4000
 ; -- cross-references, generated from the code --
 ; Data: 498 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 72 more)
 ; Address taken by: Oam_AddMeta_B01_4000, Oam_AddMetaTile_B01_4000_Dead
 ; ================================================================================================================
 ; C: 249 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
@@ -269,6 +272,9 @@ OamPtrTbl_B01_4000::
 ; OamList_B01_4000_00
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 00 of the table 4000
@@ -282,6 +288,9 @@ OamList_B01_4000_00::
 ; OamList_B01_4000_01
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 01 of the table 4000
@@ -295,6 +304,9 @@ OamList_B01_4000_01::
 ; OamList_B01_4000_02
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 02 of the table 4000
@@ -308,6 +320,9 @@ OamList_B01_4000_02::
 ; OamList_B01_4000_03
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 03 of the table 4000
@@ -321,6 +336,9 @@ OamList_B01_4000_03::
 ; OamList_B01_4000_04
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 04 of the table 4000
@@ -346,6 +364,9 @@ OamList_B01_4000_04::
 ; OamList_B01_4000_05
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 05 of the table 4000
@@ -371,6 +392,9 @@ OamList_B01_4000_05::
 ; OamList_B01_4000_06
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 06 of the table 4000
@@ -400,6 +424,9 @@ OamList_B01_4000_06::
 ; OamList_B01_4000_07
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 07 of the table 4000
@@ -425,6 +452,9 @@ OamList_B01_4000_07::
 ; OamList_B01_4000_08
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 08 of the table 4000
@@ -450,6 +480,9 @@ OamList_B01_4000_08::
 ; OamList_B01_4000_09
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 09 of the table 4000
@@ -462,6 +495,9 @@ OamList_B01_4000_09::
 ; OamList_B01_4000_0A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0A of the table 4000
@@ -474,6 +510,9 @@ OamList_B01_4000_0A::
 ; OamList_B01_4000_0B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0B of the table 4000
@@ -486,6 +525,9 @@ OamList_B01_4000_0B::
 ; OamList_B01_4000_0C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0C of the table 4000
@@ -498,6 +540,9 @@ OamList_B01_4000_0C::
 ; OamList_B01_4000_0D
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0D of the table 4000
@@ -516,6 +561,9 @@ OamList_B01_4000_0D::
 ; OamList_B01_4000_0E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0E of the table 4000
@@ -533,6 +581,9 @@ OamList_B01_4000_0E::
 ; OamList_B01_4000_0F
 ; -- cross-references, generated from the code --
 ; Data: 97 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0F of the table 4000
@@ -568,6 +619,9 @@ OamList_B01_4000_0F::
 ; OamList_B01_4000_10
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 10 of the table 4000
@@ -601,6 +655,9 @@ OamList_B01_4000_10::
 ; OamList_B01_4000_11
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 11 of the table 4000
@@ -634,6 +691,9 @@ OamList_B01_4000_11::
 ; OamList_B01_4000_12
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 12 of the table 4000
@@ -659,6 +719,9 @@ OamList_B01_4000_12::
 ; OamList_B01_4000_13
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 13 of the table 4000
@@ -679,6 +742,9 @@ OamList_B01_4000_13::
 ; OamList_B01_4000_14
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 14 of the table 4000
@@ -712,6 +778,9 @@ OamList_B01_4000_14::
 ; OamList_B01_4000_15
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 15 of the table 4000
@@ -749,6 +818,9 @@ OamList_B01_4000_15::
 ; OamList_B01_4000_16
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 16 of the table 4000
@@ -783,6 +855,9 @@ OamList_B01_4000_16::
 ; OamList_B01_4000_17
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 17 of the table 4000
@@ -820,6 +895,9 @@ OamList_B01_4000_17::
 ; OamList_B01_4000_18
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 18 of the table 4000
@@ -854,6 +932,9 @@ OamList_B01_4000_18::
 ; OamList_B01_4000_19
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 19 of the table 4000
@@ -887,6 +968,9 @@ OamList_B01_4000_19::
 ; OamList_B01_4000_1A
 ; -- cross-references, generated from the code --
 ; Data: 77 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1A of the table 4000
@@ -917,6 +1001,9 @@ OamList_B01_4000_1A::
 ; OamList_B01_4000_1B
 ; -- cross-references, generated from the code --
 ; Data: 69 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1B of the table 4000
@@ -945,6 +1032,9 @@ OamList_B01_4000_1B::
 ; OamList_B01_4000_1C
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1C of the table 4000
@@ -970,6 +1060,9 @@ OamList_B01_4000_1C::
 ; OamList_B01_4000_1D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1D of the table 4000
@@ -987,6 +1080,9 @@ OamList_B01_4000_1D::
 ; OamList_B01_4000_1E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1E of the table 4000
@@ -1004,6 +1100,9 @@ OamList_B01_4000_1E::
 ; OamList_B01_4000_1F
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1F of the table 4000
@@ -1020,6 +1119,9 @@ OamList_B01_4000_1F::
 ; OamList_B01_4000_20
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 20 of the table 4000
@@ -1039,6 +1141,9 @@ OamList_B01_4000_20::
 ; OamList_B01_4000_21
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 21 of the table 4000
@@ -1058,6 +1163,9 @@ OamList_B01_4000_21::
 ; OamList_B01_4000_22
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 22 of the table 4000
@@ -1072,6 +1180,9 @@ OamList_B01_4000_22::
 ; OamList_B01_4000_23
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 23 of the table 4000
@@ -1087,6 +1198,9 @@ OamList_B01_4000_23::
 ; OamList_B01_4000_24
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 24 of the table 4000
@@ -1102,6 +1216,9 @@ OamList_B01_4000_24::
 ; OamList_B01_4000_25
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 25 of the table 4000
@@ -1117,6 +1234,9 @@ OamList_B01_4000_25::
 ; OamList_B01_4000_26
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 26 of the table 4000
@@ -1132,6 +1252,9 @@ OamList_B01_4000_26::
 ; OamList_B01_4000_27
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 27 of the table 4000
@@ -1147,6 +1270,9 @@ OamList_B01_4000_27::
 ; OamList_B01_4000_28
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 28 of the table 4000
@@ -1160,6 +1286,9 @@ OamList_B01_4000_28::
 ; OamList_B01_4000_29
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 29 of the table 4000
@@ -1175,6 +1304,9 @@ OamList_B01_4000_29::
 ; OamList_B01_4000_2A
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2A of the table 4000
@@ -1190,6 +1322,9 @@ OamList_B01_4000_2A::
 ; OamList_B01_4000_2B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2B of the table 4000
@@ -1202,6 +1337,9 @@ OamList_B01_4000_2B::
 ; OamList_B01_4000_2C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2C of the table 4000
@@ -1214,6 +1352,9 @@ OamList_B01_4000_2C::
 ; OamList_B01_4000_2D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2D of the table 4000
@@ -1226,6 +1367,9 @@ OamList_B01_4000_2D::
 ; OamList_B01_4000_2E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2E of the table 4000
@@ -1238,6 +1382,9 @@ OamList_B01_4000_2E::
 ; OamList_B01_4000_2F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2F of the table 4000
@@ -1250,6 +1397,9 @@ OamList_B01_4000_2F::
 ; OamList_B01_4000_30
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 30 of the table 4000
@@ -1262,6 +1412,9 @@ OamList_B01_4000_30::
 ; OamList_B01_4000_31
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 31 of the table 4000
@@ -1274,6 +1427,9 @@ OamList_B01_4000_31::
 ; OamList_B01_4000_32
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 32 of the table 4000
@@ -1286,6 +1442,9 @@ OamList_B01_4000_32::
 ; OamList_B01_4000_33
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 33 of the table 4000
@@ -1301,6 +1460,9 @@ OamList_B01_4000_33::
 ; OamList_B01_4000_34
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 34 of the table 4000
@@ -1316,6 +1478,9 @@ OamList_B01_4000_34::
 ; OamList_B01_4000_35
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 35 of the table 4000
@@ -1331,6 +1496,9 @@ OamList_B01_4000_35::
 ; OamList_B01_4000_36
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 36 of the table 4000
@@ -1346,6 +1514,9 @@ OamList_B01_4000_36::
 ; OamList_B01_4000_37
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 37 of the table 4000
@@ -1361,6 +1532,9 @@ OamList_B01_4000_37::
 ; OamList_B01_4000_38
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 38 of the table 4000
@@ -1376,6 +1550,9 @@ OamList_B01_4000_38::
 ; OamList_B01_4000_39
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 39 of the table 4000
@@ -1389,6 +1566,9 @@ OamList_B01_4000_39::
 ; OamList_B01_4000_3A
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3A of the table 4000
@@ -1402,6 +1582,9 @@ OamList_B01_4000_3A::
 ; OamList_B01_4000_3B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3B of the table 4000
@@ -1417,6 +1600,9 @@ OamList_B01_4000_3B::
 ; OamList_B01_4000_3C
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3C of the table 4000
@@ -1432,6 +1618,9 @@ OamList_B01_4000_3C::
 ; OamList_B01_4000_3D
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3D of the table 4000
@@ -1447,6 +1636,9 @@ OamList_B01_4000_3D::
 ; OamList_B01_4000_3E
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3E of the table 4000
@@ -1462,6 +1654,9 @@ OamList_B01_4000_3E::
 ; OamList_B01_4000_3F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3F of the table 4000
@@ -1477,6 +1672,9 @@ OamList_B01_4000_3F::
 ; OamList_B01_4000_40
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 40 of the table 4000
@@ -1492,6 +1690,9 @@ OamList_B01_4000_40::
 ; OamList_B01_4000_41
 ; -- cross-references, generated from the code --
 ; Data: 121 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 41 of the table 4000
@@ -1533,6 +1734,9 @@ OamList_B01_4000_41::
 ; OamList_B01_4000_42
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 42 of the table 4000
@@ -1545,6 +1749,9 @@ OamList_B01_4000_42::
 ; OamList_B01_4000_43
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 43 of the table 4000
@@ -1557,6 +1764,9 @@ OamList_B01_4000_43::
 ; OamList_B01_4000_44
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 44 of the table 4000
@@ -1569,6 +1779,9 @@ OamList_B01_4000_44::
 ; OamList_B01_4000_45
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 45 of the table 4000
@@ -1581,6 +1794,9 @@ OamList_B01_4000_45::
 ; OamList_B01_4000_46
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 46 of the table 4000
@@ -1593,6 +1809,9 @@ OamList_B01_4000_46::
 ; OamList_B01_4000_47
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 47 of the table 4000
@@ -1605,6 +1824,9 @@ OamList_B01_4000_47::
 ; OamList_B01_4000_48
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 48 of the table 4000
@@ -1617,6 +1839,9 @@ OamList_B01_4000_48::
 ; OamList_B01_4000_49
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 49 of the table 4000
@@ -1629,6 +1854,9 @@ OamList_B01_4000_49::
 ; OamList_B01_4000_4A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4A of the table 4000
@@ -1641,6 +1869,9 @@ OamList_B01_4000_4A::
 ; OamList_B01_4000_4B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4B of the table 4000
@@ -1653,6 +1884,9 @@ OamList_B01_4000_4B::
 ; OamList_B01_4000_4C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4C of the table 4000
@@ -1665,6 +1899,9 @@ OamList_B01_4000_4C::
 ; OamList_B01_4000_4D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4D of the table 4000
@@ -1677,6 +1914,9 @@ OamList_B01_4000_4D::
 ; OamList_B01_4000_4E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4E of the table 4000
@@ -1689,6 +1929,9 @@ OamList_B01_4000_4E::
 ; OamList_B01_4000_4F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4F of the table 4000
@@ -1701,6 +1944,9 @@ OamList_B01_4000_4F::
 ; OamList_B01_4000_50
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 50 of the table 4000
@@ -1716,6 +1962,9 @@ OamList_B01_4000_50::
 ; OamList_B01_4000_51
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 51 of the table 4000
@@ -1731,6 +1980,9 @@ OamList_B01_4000_51::
 ; OamList_B01_4000_52
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 52 of the table 4000
@@ -1746,6 +1998,9 @@ OamList_B01_4000_52::
 ; OamList_B01_4000_53
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 53 of the table 4000
@@ -1761,6 +2016,9 @@ OamList_B01_4000_53::
 ; OamList_B01_4000_54
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 54 of the table 4000
@@ -1776,6 +2034,9 @@ OamList_B01_4000_54::
 ; OamList_B01_4000_55
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 55 of the table 4000
@@ -1791,6 +2052,9 @@ OamList_B01_4000_55::
 ; OamList_B01_4000_56
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 56 of the table 4000
@@ -1809,6 +2073,9 @@ OamList_B01_4000_56::
 ; OamList_B01_4000_57
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 57 of the table 4000
@@ -1827,6 +2094,9 @@ OamList_B01_4000_57::
 ; OamList_B01_4000_58
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 58 of the table 4000
@@ -1845,6 +2115,9 @@ OamList_B01_4000_58::
 ; OamList_B01_4000_59
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 59 of the table 4000
@@ -1864,6 +2137,9 @@ OamList_B01_4000_59::
 ; OamList_B01_4000_5A
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5A of the table 4000
@@ -1883,6 +2159,9 @@ OamList_B01_4000_5A::
 ; OamList_B01_4000_5B
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5B of the table 4000
@@ -1902,6 +2181,9 @@ OamList_B01_4000_5B::
 ; OamList_B01_4000_5C
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5C of the table 4000
@@ -1920,6 +2202,9 @@ OamList_B01_4000_5C::
 ; OamList_B01_4000_5D
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5D of the table 4000
@@ -1938,6 +2223,9 @@ OamList_B01_4000_5D::
 ; OamList_B01_4000_5E
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5E of the table 4000
@@ -1956,6 +2244,9 @@ OamList_B01_4000_5E::
 ; OamList_B01_4000_5F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5F of the table 4000
@@ -1971,6 +2262,9 @@ OamList_B01_4000_5F::
 ; OamList_B01_4000_60
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 60 of the table 4000
@@ -1994,6 +2288,9 @@ OamList_B01_4000_60::
 ; OamList_B01_4000_61
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 61 of the table 4000
@@ -2017,6 +2314,9 @@ OamList_B01_4000_61::
 ; OamList_B01_4000_62
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 62 of the table 4000
@@ -2040,6 +2340,9 @@ OamList_B01_4000_62::
 ; OamList_B01_4000_63
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 63 of the table 4000
@@ -2061,6 +2364,9 @@ OamList_B01_4000_63::
 ; OamList_B01_4000_64
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 64 of the table 4000
@@ -2078,6 +2384,9 @@ OamList_B01_4000_64::
 ; OamList_B01_4000_65
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 65 of the table 4000
@@ -2095,6 +2404,9 @@ OamList_B01_4000_65::
 ; OamList_B01_4000_66
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 66 of the table 4000
@@ -2112,6 +2424,9 @@ OamList_B01_4000_66::
 ; OamList_B01_4000_67
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 67 of the table 4000
@@ -2129,6 +2444,9 @@ OamList_B01_4000_67::
 ; OamList_B01_4000_68
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 68 of the table 4000
@@ -2146,6 +2464,9 @@ OamList_B01_4000_68::
 ; OamList_B01_4000_69
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 69 of the table 4000
@@ -2163,6 +2484,9 @@ OamList_B01_4000_69::
 ; OamList_B01_4000_6A
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6A of the table 4000
@@ -2180,6 +2504,9 @@ OamList_B01_4000_6A::
 ; OamList_B01_4000_6B
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6B of the table 4000
@@ -2197,6 +2524,9 @@ OamList_B01_4000_6B::
 ; OamList_B01_4000_6C
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6C of the table 4000
@@ -2214,6 +2544,9 @@ OamList_B01_4000_6C::
 ; OamList_B01_4000_6D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6D of the table 4000
@@ -2231,6 +2564,9 @@ OamList_B01_4000_6D::
 ; OamList_B01_4000_6E
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6E of the table 4000
@@ -2246,6 +2582,9 @@ OamList_B01_4000_6E::
 ; OamList_B01_4000_6F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6F of the table 4000
@@ -2261,6 +2600,9 @@ OamList_B01_4000_6F::
 ; OamList_B01_4000_70
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 70 of the table 4000
@@ -2276,6 +2618,9 @@ OamList_B01_4000_70::
 ; OamList_B01_4000_71
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 71 of the table 4000
@@ -2291,6 +2636,9 @@ OamList_B01_4000_71::
 ; OamList_B01_4000_72
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 72 of the table 4000
@@ -2306,6 +2654,9 @@ OamList_B01_4000_72::
 ; OamList_B01_4000_73
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 73 of the table 4000
@@ -2321,6 +2672,9 @@ OamList_B01_4000_73::
 ; OamList_B01_4000_74
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 74 of the table 4000
@@ -2338,6 +2692,9 @@ OamList_B01_4000_74::
 ; OamList_B01_4000_75
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 75 of the table 4000
@@ -2353,6 +2710,9 @@ OamList_B01_4000_75::
 ; OamList_B01_4000_76
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 76 of the table 4000
@@ -2368,6 +2728,9 @@ OamList_B01_4000_76::
 ; OamList_B01_4000_77
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 77 of the table 4000
@@ -2387,6 +2750,9 @@ OamList_B01_4000_77::
 ; OamList_B01_4000_78
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 78 of the table 4000
@@ -2406,6 +2772,9 @@ OamList_B01_4000_78::
 ; OamList_B01_4000_79
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 79 of the table 4000
@@ -2419,6 +2788,9 @@ OamList_B01_4000_79::
 ; OamList_B01_4000_7A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7A of the table 4000
@@ -2431,6 +2803,9 @@ OamList_B01_4000_7A::
 ; OamList_B01_4000_7B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7B of the table 4000
@@ -2443,6 +2818,9 @@ OamList_B01_4000_7B::
 ; OamList_B01_4000_7C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7C of the table 4000
@@ -2455,6 +2833,9 @@ OamList_B01_4000_7C::
 ; OamList_B01_4000_7D
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7D of the table 4000
@@ -2476,6 +2857,9 @@ OamList_B01_4000_7D::
 ; OamList_B01_4000_7E
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7E of the table 4000
@@ -2489,6 +2873,9 @@ OamList_B01_4000_7E::
 ; OamList_B01_4000_7F
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7F of the table 4000
@@ -2502,6 +2889,9 @@ OamList_B01_4000_7F::
 ; OamList_B01_4000_80
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 80 of the table 4000
@@ -2515,6 +2905,9 @@ OamList_B01_4000_80::
 ; OamList_B01_4000_81
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 81 of the table 4000
@@ -2528,6 +2921,9 @@ OamList_B01_4000_81::
 ; OamList_B01_4000_82
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 82 of the table 4000
@@ -2541,6 +2937,9 @@ OamList_B01_4000_82::
 ; OamList_B01_4000_83
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 83 of the table 4000
@@ -2554,6 +2953,9 @@ OamList_B01_4000_83::
 ; OamList_B01_4000_84
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 84 of the table 4000
@@ -2567,6 +2969,9 @@ OamList_B01_4000_84::
 ; OamList_B01_4000_85
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 85 of the table 4000
@@ -2580,6 +2985,9 @@ OamList_B01_4000_85::
 ; OamList_B01_4000_86
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 86 of the table 4000
@@ -2593,6 +3001,9 @@ OamList_B01_4000_86::
 ; OamList_B01_4000_87
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 87 of the table 4000
@@ -2606,6 +3017,9 @@ OamList_B01_4000_87::
 ; OamList_B01_4000_88
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 88 of the table 4000
@@ -2627,6 +3041,9 @@ OamList_B01_4000_88::
 ; OamList_B01_4000_89
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 89 of the table 4000
@@ -2648,6 +3065,9 @@ OamList_B01_4000_89::
 ; OamList_B01_4000_8A
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8A of the table 4000
@@ -2669,6 +3089,9 @@ OamList_B01_4000_8A::
 ; OamList_B01_4000_8B
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8B of the table 4000
@@ -2690,6 +3113,9 @@ OamList_B01_4000_8B::
 ; OamList_B01_4000_8C
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8C of the table 4000
@@ -2711,6 +3137,9 @@ OamList_B01_4000_8C::
 ; OamList_B01_4000_8D
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8D of the table 4000
@@ -2732,6 +3161,9 @@ OamList_B01_4000_8D::
 ; OamList_B01_4000_8E
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8E of the table 4000
@@ -2751,6 +3183,9 @@ OamList_B01_4000_8E::
 ; OamList_B01_4000_8F
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8F of the table 4000
@@ -2770,6 +3205,9 @@ OamList_B01_4000_8F::
 ; OamList_B01_4000_90
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 90 of the table 4000
@@ -2789,6 +3227,9 @@ OamList_B01_4000_90::
 ; OamList_B01_4000_91
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 91 of the table 4000
@@ -2807,6 +3248,9 @@ OamList_B01_4000_91::
 ; OamList_B01_4000_92
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 92 of the table 4000
@@ -2825,6 +3269,9 @@ OamList_B01_4000_92::
 ; OamList_B01_4000_93
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 93 of the table 4000
@@ -2843,6 +3290,9 @@ OamList_B01_4000_93::
 ; OamList_B01_4000_94
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 94 of the table 4000
@@ -2861,6 +3311,9 @@ OamList_B01_4000_94::
 ; OamList_B01_4000_95
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 95 of the table 4000
@@ -2879,6 +3332,9 @@ OamList_B01_4000_95::
 ; OamList_B01_4000_96
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 96 of the table 4000
@@ -2897,6 +3353,9 @@ OamList_B01_4000_96::
 ; OamList_B01_4000_97
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 97 of the table 4000
@@ -2922,6 +3381,9 @@ OamList_B01_4000_97::
 ; OamList_B01_4000_98
 ; -- cross-references, generated from the code --
 ; Data: 69 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 98 of the table 4000
@@ -2950,6 +3412,9 @@ OamList_B01_4000_98::
 ; OamList_B01_4000_99
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 99 of the table 4000
@@ -2977,6 +3442,9 @@ OamList_B01_4000_99::
 ; OamList_B01_4000_9A
 ; -- cross-references, generated from the code --
 ; Data: 69 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9A of the table 4000
@@ -3005,6 +3473,9 @@ OamList_B01_4000_9A::
 ; OamList_B01_4000_9B
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9B of the table 4000
@@ -3032,6 +3503,9 @@ OamList_B01_4000_9B::
 ; OamList_B01_4000_9C
 ; -- cross-references, generated from the code --
 ; Data: 61 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9C of the table 4000
@@ -3058,6 +3532,9 @@ OamList_B01_4000_9C::
 ; OamList_B01_4000_9D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9D of the table 4000
@@ -3075,6 +3552,9 @@ OamList_B01_4000_9D::
 ; OamList_B01_4000_9E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9E of the table 4000
@@ -3092,6 +3572,9 @@ OamList_B01_4000_9E::
 ; OamList_B01_4000_9F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9F of the table 4000
@@ -3107,6 +3590,9 @@ OamList_B01_4000_9F::
 ; OamList_B01_4000_A0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A0 of the table 4000
@@ -3122,6 +3608,9 @@ OamList_B01_4000_A0::
 ; OamList_B01_4000_A1
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A1 of the table 4000
@@ -3137,6 +3626,9 @@ OamList_B01_4000_A1::
 ; OamList_B01_4000_A2
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A2 of the table 4000
@@ -3150,6 +3642,9 @@ OamList_B01_4000_A2::
 ; OamList_B01_4000_A3
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A3 of the table 4000
@@ -3163,6 +3658,9 @@ OamList_B01_4000_A3::
 ; OamList_B01_4000_A4
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A4 of the table 4000
@@ -3176,6 +3674,9 @@ OamList_B01_4000_A4::
 ; OamList_B01_4000_A5
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A5 of the table 4000
@@ -3189,6 +3690,9 @@ OamList_B01_4000_A5::
 ; OamList_B01_4000_A6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A6 of the table 4000
@@ -3204,6 +3708,9 @@ OamList_B01_4000_A6::
 ; OamList_B01_4000_A7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A7 of the table 4000
@@ -3219,6 +3726,9 @@ OamList_B01_4000_A7::
 ; OamList_B01_4000_A8
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A8 of the table 4000
@@ -3234,6 +3744,9 @@ OamList_B01_4000_A8::
 ; OamList_B01_4000_A9
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A9 of the table 4000
@@ -3249,6 +3762,9 @@ OamList_B01_4000_A9::
 ; OamList_B01_4000_AA
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AA of the table 4000
@@ -3264,6 +3780,9 @@ OamList_B01_4000_AA::
 ; OamList_B01_4000_AB
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AB of the table 4000
@@ -3279,6 +3798,9 @@ OamList_B01_4000_AB::
 ; OamList_B01_4000_AC
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AC of the table 4000
@@ -3294,6 +3816,9 @@ OamList_B01_4000_AC::
 ; OamList_B01_4000_AD
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AD of the table 4000
@@ -3309,6 +3834,9 @@ OamList_B01_4000_AD::
 ; OamList_B01_4000_AE
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AE of the table 4000
@@ -3324,6 +3852,9 @@ OamList_B01_4000_AE::
 ; OamList_B01_4000_AF
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AF of the table 4000
@@ -3339,6 +3870,9 @@ OamList_B01_4000_AF::
 ; OamList_B01_4000_B0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B0 of the table 4000
@@ -3354,6 +3888,9 @@ OamList_B01_4000_B0::
 ; OamList_B01_4000_B1
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B1 of the table 4000
@@ -3369,6 +3906,9 @@ OamList_B01_4000_B1::
 ; OamList_B01_4000_B2
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B2 of the table 4000
@@ -3384,6 +3924,9 @@ OamList_B01_4000_B2::
 ; OamList_B01_4000_B3
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B3 of the table 4000
@@ -3399,6 +3942,9 @@ OamList_B01_4000_B3::
 ; OamList_B01_4000_B4
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B4 of the table 4000
@@ -3414,6 +3960,9 @@ OamList_B01_4000_B4::
 ; OamList_B01_4000_B5
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B5 of the table 4000
@@ -3429,6 +3978,9 @@ OamList_B01_4000_B5::
 ; OamList_B01_4000_B6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B6 of the table 4000
@@ -3444,6 +3996,9 @@ OamList_B01_4000_B6::
 ; OamList_B01_4000_B7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B7 of the table 4000
@@ -3459,6 +4014,9 @@ OamList_B01_4000_B7::
 ; OamList_B01_4000_B8
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B8 of the table 4000
@@ -3474,6 +4032,9 @@ OamList_B01_4000_B8::
 ; OamList_B01_4000_B9
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B9 of the table 4000
@@ -3489,6 +4050,9 @@ OamList_B01_4000_B9::
 ; OamList_B01_4000_BA
 ; -- cross-references, generated from the code --
 ; Data: 101 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BA of the table 4000
@@ -3525,6 +4089,9 @@ OamList_B01_4000_BA::
 ; OamList_B01_4000_BB
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BB of the table 4000
@@ -3540,6 +4107,9 @@ OamList_B01_4000_BB::
 ; OamList_B01_4000_BC
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BC of the table 4000
@@ -3555,6 +4125,9 @@ OamList_B01_4000_BC::
 ; OamList_B01_4000_BD
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BD of the table 4000
@@ -3570,6 +4143,9 @@ OamList_B01_4000_BD::
 ; OamList_B01_4000_BE
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BE of the table 4000
@@ -3585,6 +4161,9 @@ OamList_B01_4000_BE::
 ; OamList_B01_4000_BF
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BF of the table 4000
@@ -3602,6 +4181,9 @@ OamList_B01_4000_BF::
 ; OamList_B01_4000_C0
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C0 of the table 4000
@@ -3619,6 +4201,9 @@ OamList_B01_4000_C0::
 ; OamList_B01_4000_C1
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C1 of the table 4000
@@ -3636,6 +4221,9 @@ OamList_B01_4000_C1::
 ; OamList_B01_4000_C2
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C2 of the table 4000
@@ -3653,6 +4241,9 @@ OamList_B01_4000_C2::
 ; OamList_B01_4000_C3
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C3 of the table 4000
@@ -3668,6 +4259,9 @@ OamList_B01_4000_C3::
 ; OamList_B01_4000_C4
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C4 of the table 4000
@@ -3683,6 +4277,9 @@ OamList_B01_4000_C4::
 ; OamList_B01_4000_C5
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C5 of the table 4000
@@ -3698,6 +4295,9 @@ OamList_B01_4000_C5::
 ; OamList_B01_4000_C6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C6 of the table 4000
@@ -3713,6 +4313,9 @@ OamList_B01_4000_C6::
 ; OamList_B01_4000_C7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C7 of the table 4000
@@ -3728,6 +4331,9 @@ OamList_B01_4000_C7::
 ; OamList_B01_4000_C8
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C8 of the table 4000
@@ -3743,6 +4349,9 @@ OamList_B01_4000_C8::
 ; OamList_B01_4000_C9
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C9 of the table 4000
@@ -3758,6 +4367,9 @@ OamList_B01_4000_C9::
 ; OamList_B01_4000_CA
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CA of the table 4000
@@ -3774,6 +4386,9 @@ OamList_B01_4000_CA::
 ; OamList_B01_4000_CB
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CB of the table 4000
@@ -3791,6 +4406,9 @@ OamList_B01_4000_CB::
 ; OamList_B01_4000_CC
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CC of the table 4000
@@ -3808,6 +4426,9 @@ OamList_B01_4000_CC::
 ; OamList_B01_4000_CD
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CD of the table 4000
@@ -3825,6 +4446,9 @@ OamList_B01_4000_CD::
 ; OamList_B01_4000_CE
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CE of the table 4000
@@ -3839,6 +4463,9 @@ OamList_B01_4000_CE::
 ; OamList_B01_4000_CF
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CF of the table 4000
@@ -3854,6 +4481,9 @@ OamList_B01_4000_CF::
 ; OamList_B01_4000_D0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D0 of the table 4000
@@ -3869,6 +4499,9 @@ OamList_B01_4000_D0::
 ; OamList_B01_4000_D1
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D1 of the table 4000
@@ -3884,6 +4517,9 @@ OamList_B01_4000_D1::
 ; OamList_B01_4000_D2
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D2 of the table 4000
@@ -3899,6 +4535,9 @@ OamList_B01_4000_D2::
 ; OamList_B01_4000_D3
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D3 of the table 4000
@@ -3914,6 +4553,9 @@ OamList_B01_4000_D3::
 ; OamList_B01_4000_D4
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D4 of the table 4000
@@ -3929,6 +4571,9 @@ OamList_B01_4000_D4::
 ; OamList_B01_4000_D5
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D5 of the table 4000
@@ -3942,6 +4587,9 @@ OamList_B01_4000_D5::
 ; OamList_B01_4000_D6
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D6 of the table 4000
@@ -3955,6 +4603,9 @@ OamList_B01_4000_D6::
 ; OamList_B01_4000_D7
 ; -- cross-references, generated from the code --
 ; Data: 101 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D7 of the table 4000
@@ -3991,6 +4642,9 @@ OamList_B01_4000_D7::
 ; OamList_B01_4000_D8
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D8 of the table 4000
@@ -4028,6 +4682,9 @@ OamList_B01_4000_D8::
 ; OamList_B01_4000_D9
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D9 of the table 4000
@@ -4067,6 +4724,9 @@ OamList_B01_4000_D9::
 ; OamList_B01_4000_DA
 ; -- cross-references, generated from the code --
 ; Data: 121 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DA of the table 4000
@@ -4108,6 +4768,9 @@ OamList_B01_4000_DA::
 ; OamList_B01_4000_DB
 ; -- cross-references, generated from the code --
 ; Data: 145 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DB of the table 4000
@@ -4155,6 +4818,9 @@ OamList_B01_4000_DB::
 ; OamList_B01_4000_DC
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DC of the table 4000
@@ -4168,6 +4834,9 @@ OamList_B01_4000_DC::
 ; OamList_B01_4000_DD
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DD of the table 4000
@@ -4185,6 +4854,9 @@ OamList_B01_4000_DD::
 ; OamList_B01_4000_DE
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DE of the table 4000
@@ -4202,6 +4874,9 @@ OamList_B01_4000_DE::
 ; OamList_B01_4000_DF
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DF of the table 4000
@@ -4215,6 +4890,9 @@ OamList_B01_4000_DF::
 ; OamList_B01_4000_E0
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E0 of the table 4000
@@ -4229,6 +4907,9 @@ OamList_B01_4000_E0::
 ; OamList_B01_4000_E1
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E1 of the table 4000
@@ -4243,6 +4924,9 @@ OamList_B01_4000_E1::
 ; OamList_B01_4000_E2
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E2 of the table 4000
@@ -4257,6 +4941,9 @@ OamList_B01_4000_E2::
 ; OamList_B01_4000_E3
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E3 of the table 4000
@@ -4280,6 +4967,9 @@ OamList_B01_4000_E3::
 ; OamList_B01_4000_E4
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E4 of the table 4000
@@ -4303,6 +4993,9 @@ OamList_B01_4000_E4::
 ; OamList_B01_4000_E5
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E5 of the table 4000
@@ -4330,6 +5023,9 @@ OamList_B01_4000_E5::
 ; OamList_B01_4000_E6
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E6 of the table 4000
@@ -4357,6 +5053,9 @@ OamList_B01_4000_E6::
 ; OamList_B01_4000_E7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E7 of the table 4000
@@ -4372,6 +5071,9 @@ OamList_B01_4000_E7::
 ; OamList_B01_4000_E8
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E8 of the table 4000
@@ -4384,6 +5086,9 @@ OamList_B01_4000_E8::
 ; OamList_B01_4000_E9
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E9 of the table 4000
@@ -4396,6 +5101,9 @@ OamList_B01_4000_E9::
 ; OamList_B01_4000_EA
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EA of the table 4000
@@ -4408,6 +5116,9 @@ OamList_B01_4000_EA::
 ; OamList_B01_4000_EB
 ; -- cross-references, generated from the code --
 ; Data: 69 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EB of the table 4000
@@ -4436,6 +5147,9 @@ OamList_B01_4000_EB::
 ; OamList_B01_4000_EC
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EC of the table 4000
@@ -4451,6 +5165,9 @@ OamList_B01_4000_EC::
 ; OamList_B01_4000_ED
 ; -- cross-references, generated from the code --
 ; Data: 61 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list ED of the table 4000
@@ -4477,6 +5194,9 @@ OamList_B01_4000_ED::
 ; OamList_B01_4000_EE
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EE of the table 4000
@@ -4492,6 +5212,9 @@ OamList_B01_4000_EE::
 ; OamList_B01_4000_EF
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EF of the table 4000
@@ -4507,6 +5230,9 @@ OamList_B01_4000_EF::
 ; OamList_B01_4000_F0
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F0 of the table 4000
@@ -4524,6 +5250,9 @@ OamList_B01_4000_F0::
 ; OamList_B01_4000_F1
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F1 of the table 4000
@@ -4541,6 +5270,9 @@ OamList_B01_4000_F1::
 ; OamList_B01_4000_F2
 ; -- cross-references, generated from the code --
 ; Data: 145 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F2 of the table 4000
@@ -4588,6 +5320,9 @@ OamList_B01_4000_F2::
 ; OamList_B01_4000_F3
 ; -- cross-references, generated from the code --
 ; Data: 133 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F3 of the table 4000
@@ -4632,6 +5367,9 @@ OamList_B01_4000_F3::
 ; OamList_B01_4000_F4
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F4 of the table 4000
@@ -4645,6 +5383,9 @@ OamList_B01_4000_F4::
 ; OamList_B01_4000_F5
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F5 of the table 4000
@@ -4658,6 +5399,9 @@ OamList_B01_4000_F5::
 ; OamList_B01_4000_F6
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F6 of the table 4000
@@ -4670,6 +5414,9 @@ OamList_B01_4000_F6::
 ; OamList_B01_4000_F7
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F7 of the table 4000
@@ -4683,6 +5430,9 @@ OamList_B01_4000_F7::
 ; OamList_B01_4000_F8
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $01 (SHOOT parlor - menu page a), mode $01
+;     state $04 (SHOOT parlor - menu page b), mode $01 state $07 (SHOOT parlor - menu page c), mode $04 state $01
+;     (STAMP / PAINT tool pick - choose), mode $05 state $01 (ALBUM / ANIMATION - choose) (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F8 of the table 4000
@@ -4695,6 +5445,9 @@ OamList_B01_4000_F8::
 ; OamPtrTbl_B01_5D47
 ; -- cross-references, generated from the code --
 ; Data: 492 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 28 more)
 ; Address taken by: Oam_AddMeta_B01_5D47, Oam_AddMetaTile_B01_5D47_Dead
 ; ================================================================================================================
 ; C: 246 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
@@ -4952,6 +5705,9 @@ OamPtrTbl_B01_5D47::
 ; OamList_B01_5D47_00
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 00 of the table 5D47
@@ -4969,6 +5725,9 @@ OamList_B01_5D47_00::
 ; OamList_B01_5D47_01
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 01 of the table 5D47
@@ -4986,6 +5745,9 @@ OamList_B01_5D47_01::
 ; OamList_B01_5D47_02
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 02 of the table 5D47
@@ -5003,6 +5765,9 @@ OamList_B01_5D47_02::
 ; OamList_B01_5D47_03
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 03 of the table 5D47
@@ -5020,6 +5785,9 @@ OamList_B01_5D47_03::
 ; OamList_B01_5D47_04
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 04 of the table 5D47
@@ -5037,6 +5805,9 @@ OamList_B01_5D47_04::
 ; OamList_B01_5D47_05
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 05 of the table 5D47
@@ -5054,6 +5825,9 @@ OamList_B01_5D47_05::
 ; OamList_B01_5D47_06
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 06 of the table 5D47
@@ -5071,6 +5845,9 @@ OamList_B01_5D47_06::
 ; OamList_B01_5D47_07
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 07 of the table 5D47
@@ -5088,6 +5865,9 @@ OamList_B01_5D47_07::
 ; OamList_B01_5D47_08
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 08 of the table 5D47
@@ -5105,6 +5885,9 @@ OamList_B01_5D47_08::
 ; OamList_B01_5D47_09
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 09 of the table 5D47
@@ -5122,6 +5905,9 @@ OamList_B01_5D47_09::
 ; OamList_B01_5D47_0A
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 0A of the table 5D47
@@ -5139,6 +5925,9 @@ OamList_B01_5D47_0A::
 ; OamList_B01_5D47_0B
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 0B of the table 5D47
@@ -5156,6 +5945,9 @@ OamList_B01_5D47_0B::
 ; OamList_B01_5D47_0C
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 0C of the table 5D47
@@ -5173,6 +5965,9 @@ OamList_B01_5D47_0C::
 ; OamList_B01_5D47_0D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 0D of the table 5D47
@@ -5190,6 +5985,9 @@ OamList_B01_5D47_0D::
 ; OamList_B01_5D47_0E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 0E of the table 5D47
@@ -5207,6 +6005,9 @@ OamList_B01_5D47_0E::
 ; OamList_B01_5D47_0F
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 0F of the table 5D47
@@ -5224,6 +6025,9 @@ OamList_B01_5D47_0F::
 ; OamList_B01_5D47_10
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 10 of the table 5D47
@@ -5241,6 +6045,9 @@ OamList_B01_5D47_10::
 ; OamList_B01_5D47_11
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 11 of the table 5D47
@@ -5258,6 +6065,9 @@ OamList_B01_5D47_11::
 ; OamList_B01_5D47_12
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 12 of the table 5D47
@@ -5275,6 +6085,9 @@ OamList_B01_5D47_12::
 ; OamList_B01_5D47_13
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 13 of the table 5D47
@@ -5292,6 +6105,9 @@ OamList_B01_5D47_13::
 ; OamList_B01_5D47_14
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 14 of the table 5D47
@@ -5309,6 +6125,9 @@ OamList_B01_5D47_14::
 ; OamList_B01_5D47_15
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 15 of the table 5D47
@@ -5326,6 +6145,9 @@ OamList_B01_5D47_15::
 ; OamList_B01_5D47_16
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 16 of the table 5D47
@@ -5343,6 +6165,9 @@ OamList_B01_5D47_16::
 ; OamList_B01_5D47_17
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 17 of the table 5D47
@@ -5360,6 +6185,9 @@ OamList_B01_5D47_17::
 ; OamList_B01_5D47_18
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 18 of the table 5D47
@@ -5377,6 +6205,9 @@ OamList_B01_5D47_18::
 ; OamList_B01_5D47_19
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 19 of the table 5D47
@@ -5394,6 +6225,9 @@ OamList_B01_5D47_19::
 ; OamList_B01_5D47_1A
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 1A of the table 5D47
@@ -5411,6 +6245,9 @@ OamList_B01_5D47_1A::
 ; OamList_B01_5D47_1B
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 1B of the table 5D47
@@ -5428,6 +6265,9 @@ OamList_B01_5D47_1B::
 ; OamList_B01_5D47_1C
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 1C of the table 5D47
@@ -5445,6 +6285,9 @@ OamList_B01_5D47_1C::
 ; OamList_B01_5D47_1D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 1D of the table 5D47
@@ -5462,6 +6305,9 @@ OamList_B01_5D47_1D::
 ; OamList_B01_5D47_1E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 1E of the table 5D47
@@ -5479,6 +6325,9 @@ OamList_B01_5D47_1E::
 ; OamList_B01_5D47_1F
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 1F of the table 5D47
@@ -5496,6 +6345,9 @@ OamList_B01_5D47_1F::
 ; OamList_B01_5D47_20
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 20 of the table 5D47
@@ -5513,6 +6365,9 @@ OamList_B01_5D47_20::
 ; OamList_B01_5D47_21
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 21 of the table 5D47
@@ -5530,6 +6385,9 @@ OamList_B01_5D47_21::
 ; OamList_B01_5D47_22
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 22 of the table 5D47
@@ -5547,6 +6405,9 @@ OamList_B01_5D47_22::
 ; OamList_B01_5D47_23
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 23 of the table 5D47
@@ -5564,6 +6425,9 @@ OamList_B01_5D47_23::
 ; OamList_B01_5D47_24
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 24 of the table 5D47
@@ -5581,6 +6445,9 @@ OamList_B01_5D47_24::
 ; OamList_B01_5D47_25
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 25 of the table 5D47
@@ -5598,6 +6465,9 @@ OamList_B01_5D47_25::
 ; OamList_B01_5D47_26
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 26 of the table 5D47
@@ -5627,6 +6497,9 @@ OamList_B01_5D47_26::
 ; OamList_B01_5D47_27
 ; -- cross-references, generated from the code --
 ; Data: 85 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 27 of the table 5D47
@@ -5659,6 +6532,9 @@ OamList_B01_5D47_27::
 ; OamList_B01_5D47_28
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 28 of the table 5D47
@@ -5672,6 +6548,9 @@ OamList_B01_5D47_28::
 ; OamList_B01_5D47_29
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 29 of the table 5D47
@@ -5685,6 +6564,9 @@ OamList_B01_5D47_29::
 ; OamList_B01_5D47_2A
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 2A of the table 5D47
@@ -5698,6 +6580,9 @@ OamList_B01_5D47_2A::
 ; OamList_B01_5D47_2B
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 2B of the table 5D47
@@ -5711,6 +6596,9 @@ OamList_B01_5D47_2B::
 ; OamList_B01_5D47_2C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 2C of the table 5D47
@@ -5724,6 +6612,9 @@ OamList_B01_5D47_2C::
 ; OamList_B01_5D47_2D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 2D of the table 5D47
@@ -5737,6 +6628,9 @@ OamList_B01_5D47_2D::
 ; OamList_B01_5D47_2E
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 2E of the table 5D47
@@ -5750,6 +6644,9 @@ OamList_B01_5D47_2E::
 ; OamList_B01_5D47_2F
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 2F of the table 5D47
@@ -5763,6 +6660,9 @@ OamList_B01_5D47_2F::
 ; OamList_B01_5D47_30
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 30 of the table 5D47
@@ -5776,6 +6676,9 @@ OamList_B01_5D47_30::
 ; OamList_B01_5D47_31
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 31 of the table 5D47
@@ -5789,6 +6692,9 @@ OamList_B01_5D47_31::
 ; OamList_B01_5D47_32
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 32 of the table 5D47
@@ -5802,6 +6708,9 @@ OamList_B01_5D47_32::
 ; OamList_B01_5D47_33
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 33 of the table 5D47
@@ -5815,6 +6724,9 @@ OamList_B01_5D47_33::
 ; OamList_B01_5D47_34
 ; -- cross-references, generated from the code --
 ; Data: 61 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 34 of the table 5D47
@@ -5841,6 +6753,9 @@ OamList_B01_5D47_34::
 ; OamList_B01_5D47_35
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 35 of the table 5D47
@@ -5853,6 +6768,9 @@ OamList_B01_5D47_35::
 ; OamList_B01_5D47_36
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 36 of the table 5D47
@@ -5865,6 +6783,9 @@ OamList_B01_5D47_36::
 ; OamList_B01_5D47_37
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 37 of the table 5D47
@@ -5880,6 +6801,9 @@ OamList_B01_5D47_37::
 ; OamList_B01_5D47_38
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 38 of the table 5D47
@@ -5905,6 +6829,9 @@ OamList_B01_5D47_38::
 ; OamList_B01_5D47_39
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 39 of the table 5D47
@@ -5930,6 +6857,9 @@ OamList_B01_5D47_39::
 ; OamList_B01_5D47_3A
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 3A of the table 5D47
@@ -5957,6 +6887,9 @@ OamList_B01_5D47_3A::
 ; OamList_B01_5D47_3B
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 3B of the table 5D47
@@ -5984,6 +6917,9 @@ OamList_B01_5D47_3B::
 ; OamList_B01_5D47_3C
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 3C of the table 5D47
@@ -5998,6 +6934,9 @@ OamList_B01_5D47_3C::
 ; OamList_B01_5D47_3D
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 3D of the table 5D47
@@ -6012,6 +6951,9 @@ OamList_B01_5D47_3D::
 ; OamList_B01_5D47_3E
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 3E of the table 5D47
@@ -6027,6 +6969,9 @@ OamList_B01_5D47_3E::
 ; OamList_B01_5D47_3F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 3F of the table 5D47
@@ -6042,6 +6987,9 @@ OamList_B01_5D47_3F::
 ; OamList_B01_5D47_40
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 40 of the table 5D47
@@ -6062,6 +7010,9 @@ OamList_B01_5D47_40::
 ; OamList_B01_5D47_41
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 41 of the table 5D47
@@ -6082,6 +7033,9 @@ OamList_B01_5D47_41::
 ; OamList_B01_5D47_42
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 42 of the table 5D47
@@ -6095,6 +7049,9 @@ OamList_B01_5D47_42::
 ; OamList_B01_5D47_43
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 43 of the table 5D47
@@ -6108,6 +7065,9 @@ OamList_B01_5D47_43::
 ; OamList_B01_5D47_44
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 44 of the table 5D47
@@ -6121,6 +7081,9 @@ OamList_B01_5D47_44::
 ; OamList_B01_5D47_45
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 45 of the table 5D47
@@ -6136,6 +7099,9 @@ OamList_B01_5D47_45::
 ; OamList_B01_5D47_46
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 46 of the table 5D47
@@ -6151,6 +7117,9 @@ OamList_B01_5D47_46::
 ; OamList_B01_5D47_47
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 47 of the table 5D47
@@ -6166,6 +7135,9 @@ OamList_B01_5D47_47::
 ; OamList_B01_5D47_48
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 48 of the table 5D47
@@ -6181,6 +7153,9 @@ OamList_B01_5D47_48::
 ; OamList_B01_5D47_49
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 49 of the table 5D47
@@ -6196,6 +7171,9 @@ OamList_B01_5D47_49::
 ; OamList_B01_5D47_4A
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 4A of the table 5D47
@@ -6211,6 +7189,9 @@ OamList_B01_5D47_4A::
 ; OamList_B01_5D47_4B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 4B of the table 5D47
@@ -6226,6 +7207,9 @@ OamList_B01_5D47_4B::
 ; OamList_B01_5D47_4C
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 4C of the table 5D47
@@ -6241,6 +7225,9 @@ OamList_B01_5D47_4C::
 ; OamList_B01_5D47_4D
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 4D of the table 5D47
@@ -6256,6 +7243,9 @@ OamList_B01_5D47_4D::
 ; OamList_B01_5D47_4E
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 4E of the table 5D47
@@ -6277,6 +7267,9 @@ OamList_B01_5D47_4E::
 ; OamList_B01_5D47_4F
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 4F of the table 5D47
@@ -6290,6 +7283,9 @@ OamList_B01_5D47_4F::
 ; OamList_B01_5D47_50
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 50 of the table 5D47
@@ -6303,6 +7299,9 @@ OamList_B01_5D47_50::
 ; OamList_B01_5D47_51
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 51 of the table 5D47
@@ -6316,6 +7315,9 @@ OamList_B01_5D47_51::
 ; OamList_B01_5D47_52
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 52 of the table 5D47
@@ -6329,6 +7331,9 @@ OamList_B01_5D47_52::
 ; OamList_B01_5D47_53
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 53 of the table 5D47
@@ -6342,6 +7347,9 @@ OamList_B01_5D47_53::
 ; OamList_B01_5D47_54
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 54 of the table 5D47
@@ -6355,6 +7363,9 @@ OamList_B01_5D47_54::
 ; OamList_B01_5D47_55
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 55 of the table 5D47
@@ -6368,6 +7379,9 @@ OamList_B01_5D47_55::
 ; OamList_B01_5D47_56
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 56 of the table 5D47
@@ -6381,6 +7395,9 @@ OamList_B01_5D47_56::
 ; OamList_B01_5D47_57
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 57 of the table 5D47
@@ -6394,6 +7411,9 @@ OamList_B01_5D47_57::
 ; OamList_B01_5D47_58
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 58 of the table 5D47
@@ -6407,6 +7427,9 @@ OamList_B01_5D47_58::
 ; OamList_B01_5D47_59
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 59 of the table 5D47
@@ -6420,6 +7443,9 @@ OamList_B01_5D47_59::
 ; OamList_B01_5D47_5A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 5A of the table 5D47
@@ -6432,6 +7458,9 @@ OamList_B01_5D47_5A::
 ; OamList_B01_5D47_5B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 5B of the table 5D47
@@ -6444,6 +7473,9 @@ OamList_B01_5D47_5B::
 ; OamList_B01_5D47_5C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 5C of the table 5D47
@@ -6457,6 +7489,9 @@ OamList_B01_5D47_5C::
 ; OamList_B01_5D47_5D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 5D of the table 5D47
@@ -6469,6 +7504,9 @@ OamList_B01_5D47_5D::
 ; OamList_B01_5D47_5E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 5E of the table 5D47
@@ -6481,6 +7519,9 @@ OamList_B01_5D47_5E::
 ; OamList_B01_5D47_5F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 5F of the table 5D47
@@ -6493,6 +7534,9 @@ OamList_B01_5D47_5F::
 ; OamList_B01_5D47_60
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 60 of the table 5D47
@@ -6505,6 +7549,9 @@ OamList_B01_5D47_60::
 ; OamList_B01_5D47_61
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 61 of the table 5D47
@@ -6517,6 +7564,9 @@ OamList_B01_5D47_61::
 ; OamList_B01_5D47_62
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 62 of the table 5D47
@@ -6560,6 +7610,9 @@ OamList_B01_5D47_62::
 ; OamList_B01_5D47_63
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 63 of the table 5D47
@@ -6603,6 +7656,9 @@ OamList_B01_5D47_63::
 ; OamList_B01_5D47_64
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 64 of the table 5D47
@@ -6646,6 +7702,9 @@ OamList_B01_5D47_64::
 ; OamList_B01_5D47_65
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 65 of the table 5D47
@@ -6685,6 +7744,9 @@ OamList_B01_5D47_65::
 ; OamList_B01_5D47_66
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 66 of the table 5D47
@@ -6724,6 +7786,9 @@ OamList_B01_5D47_66::
 ; OamList_B01_5D47_67
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 67 of the table 5D47
@@ -6763,6 +7828,9 @@ OamList_B01_5D47_67::
 ; OamList_B01_5D47_68
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 68 of the table 5D47
@@ -6806,6 +7874,9 @@ OamList_B01_5D47_68::
 ; OamList_B01_5D47_69
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 69 of the table 5D47
@@ -6849,6 +7920,9 @@ OamList_B01_5D47_69::
 ; OamList_B01_5D47_6A
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 6A of the table 5D47
@@ -6892,6 +7966,9 @@ OamList_B01_5D47_6A::
 ; OamList_B01_5D47_6B
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 6B of the table 5D47
@@ -6931,6 +8008,9 @@ OamList_B01_5D47_6B::
 ; OamList_B01_5D47_6C
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 6C of the table 5D47
@@ -6970,6 +8050,9 @@ OamList_B01_5D47_6C::
 ; OamList_B01_5D47_6D
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 6D of the table 5D47
@@ -7009,6 +8092,9 @@ OamList_B01_5D47_6D::
 ; OamList_B01_5D47_6E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 6E of the table 5D47
@@ -7021,6 +8107,9 @@ OamList_B01_5D47_6E::
 ; OamList_B01_5D47_6F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 6F of the table 5D47
@@ -7033,6 +8122,9 @@ OamList_B01_5D47_6F::
 ; OamList_B01_5D47_70
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 70 of the table 5D47
@@ -7045,6 +8137,9 @@ OamList_B01_5D47_70::
 ; OamList_B01_5D47_71
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 71 of the table 5D47
@@ -7057,6 +8152,9 @@ OamList_B01_5D47_71::
 ; OamList_B01_5D47_72
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 72 of the table 5D47
@@ -7069,6 +8167,9 @@ OamList_B01_5D47_72::
 ; OamList_B01_5D47_73
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 73 of the table 5D47
@@ -7081,6 +8182,9 @@ OamList_B01_5D47_73::
 ; OamList_B01_5D47_74
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 74 of the table 5D47
@@ -7093,6 +8197,9 @@ OamList_B01_5D47_74::
 ; OamList_B01_5D47_75
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 75 of the table 5D47
@@ -7105,6 +8212,9 @@ OamList_B01_5D47_75::
 ; OamList_B01_5D47_76
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 76 of the table 5D47
@@ -7117,6 +8227,9 @@ OamList_B01_5D47_76::
 ; OamList_B01_5D47_77
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 77 of the table 5D47
@@ -7129,6 +8242,9 @@ OamList_B01_5D47_77::
 ; OamList_B01_5D47_78
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 78 of the table 5D47
@@ -7141,6 +8257,9 @@ OamList_B01_5D47_78::
 ; OamList_B01_5D47_79
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 79 of the table 5D47
@@ -7153,6 +8272,9 @@ OamList_B01_5D47_79::
 ; OamList_B01_5D47_7A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 7A of the table 5D47
@@ -7165,6 +8287,9 @@ OamList_B01_5D47_7A::
 ; OamList_B01_5D47_7B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 7B of the table 5D47
@@ -7177,6 +8302,9 @@ OamList_B01_5D47_7B::
 ; OamList_B01_5D47_7C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 7C of the table 5D47
@@ -7189,6 +8317,9 @@ OamList_B01_5D47_7C::
 ; OamList_B01_5D47_7D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 7D of the table 5D47
@@ -7202,6 +8333,9 @@ OamList_B01_5D47_7D::
 ; OamList_B01_5D47_7E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 7E of the table 5D47
@@ -7214,6 +8348,9 @@ OamList_B01_5D47_7E::
 ; OamList_B01_5D47_7F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 7F of the table 5D47
@@ -7226,6 +8363,9 @@ OamList_B01_5D47_7F::
 ; OamList_B01_5D47_80
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 80 of the table 5D47
@@ -7238,6 +8378,9 @@ OamList_B01_5D47_80::
 ; OamList_B01_5D47_81
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 81 of the table 5D47
@@ -7250,6 +8393,9 @@ OamList_B01_5D47_81::
 ; OamList_B01_5D47_82
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 82 of the table 5D47
@@ -7262,6 +8408,9 @@ OamList_B01_5D47_82::
 ; OamList_B01_5D47_83
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 83 of the table 5D47
@@ -7274,6 +8423,9 @@ OamList_B01_5D47_83::
 ; OamList_B01_5D47_84
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 84 of the table 5D47
@@ -7286,6 +8438,9 @@ OamList_B01_5D47_84::
 ; OamList_B01_5D47_85
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 85 of the table 5D47
@@ -7298,6 +8453,9 @@ OamList_B01_5D47_85::
 ; OamList_B01_5D47_86
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 86 of the table 5D47
@@ -7310,6 +8468,9 @@ OamList_B01_5D47_86::
 ; OamList_B01_5D47_87
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 87 of the table 5D47
@@ -7322,6 +8483,9 @@ OamList_B01_5D47_87::
 ; OamList_B01_5D47_88
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 88 of the table 5D47
@@ -7334,6 +8498,9 @@ OamList_B01_5D47_88::
 ; OamList_B01_5D47_89
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 89 of the table 5D47
@@ -7346,6 +8513,9 @@ OamList_B01_5D47_89::
 ; OamList_B01_5D47_8A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 8A of the table 5D47
@@ -7358,6 +8528,9 @@ OamList_B01_5D47_8A::
 ; OamList_B01_5D47_8B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 8B of the table 5D47
@@ -7373,6 +8546,9 @@ OamList_B01_5D47_8B::
 ; OamList_B01_5D47_8C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 8C of the table 5D47
@@ -7386,6 +8562,9 @@ OamList_B01_5D47_8C::
 ; OamList_B01_5D47_8D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 8D of the table 5D47
@@ -7399,6 +8578,9 @@ OamList_B01_5D47_8D::
 ; OamList_B01_5D47_8E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 8E of the table 5D47
@@ -7411,6 +8593,9 @@ OamList_B01_5D47_8E::
 ; OamList_B01_5D47_8F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 8F of the table 5D47
@@ -7423,6 +8608,9 @@ OamList_B01_5D47_8F::
 ; OamList_B01_5D47_90
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 90 of the table 5D47
@@ -7435,6 +8623,9 @@ OamList_B01_5D47_90::
 ; OamList_B01_5D47_91
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 91 of the table 5D47
@@ -7447,6 +8638,9 @@ OamList_B01_5D47_91::
 ; OamList_B01_5D47_92
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 92 of the table 5D47
@@ -7461,6 +8655,9 @@ OamList_B01_5D47_92::
 ; OamList_B01_5D47_93
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 93 of the table 5D47
@@ -7475,6 +8672,9 @@ OamList_B01_5D47_93::
 ; OamList_B01_5D47_94
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 94 of the table 5D47
@@ -7489,6 +8689,9 @@ OamList_B01_5D47_94::
 ; OamList_B01_5D47_95
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 95 of the table 5D47
@@ -7503,6 +8706,9 @@ OamList_B01_5D47_95::
 ; OamList_B01_5D47_96
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 96 of the table 5D47
@@ -7517,6 +8723,9 @@ OamList_B01_5D47_96::
 ; OamList_B01_5D47_97
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 97 of the table 5D47
@@ -7531,6 +8740,9 @@ OamList_B01_5D47_97::
 ; OamList_B01_5D47_98
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 98 of the table 5D47
@@ -7545,6 +8757,9 @@ OamList_B01_5D47_98::
 ; OamList_B01_5D47_99
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 99 of the table 5D47
@@ -7559,6 +8774,9 @@ OamList_B01_5D47_99::
 ; OamList_B01_5D47_9A
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 9A of the table 5D47
@@ -7573,6 +8791,9 @@ OamList_B01_5D47_9A::
 ; OamList_B01_5D47_9B
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 9B of the table 5D47
@@ -7587,6 +8808,9 @@ OamList_B01_5D47_9B::
 ; OamList_B01_5D47_9C
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 9C of the table 5D47
@@ -7601,6 +8825,9 @@ OamList_B01_5D47_9C::
 ; OamList_B01_5D47_9D
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 9D of the table 5D47
@@ -7615,6 +8842,9 @@ OamList_B01_5D47_9D::
 ; OamList_B01_5D47_9E
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 9E of the table 5D47
@@ -7629,6 +8859,9 @@ OamList_B01_5D47_9E::
 ; OamList_B01_5D47_9F
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list 9F of the table 5D47
@@ -7643,6 +8876,9 @@ OamList_B01_5D47_9F::
 ; OamList_B01_5D47_A0
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A0 of the table 5D47
@@ -7657,6 +8893,9 @@ OamList_B01_5D47_A0::
 ; OamList_B01_5D47_A1
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A1 of the table 5D47
@@ -7671,6 +8910,9 @@ OamList_B01_5D47_A1::
 ; OamList_B01_5D47_A2
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A2 of the table 5D47
@@ -7685,6 +8927,9 @@ OamList_B01_5D47_A2::
 ; OamList_B01_5D47_A3
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A3 of the table 5D47
@@ -7699,6 +8944,9 @@ OamList_B01_5D47_A3::
 ; OamList_B01_5D47_A4
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A4 of the table 5D47
@@ -7712,6 +8960,9 @@ OamList_B01_5D47_A4::
 ; OamList_B01_5D47_A5
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A5 of the table 5D47
@@ -7729,6 +8980,9 @@ OamList_B01_5D47_A5::
 ; OamList_B01_5D47_A6
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A6 of the table 5D47
@@ -7747,6 +9001,9 @@ OamList_B01_5D47_A6::
 ; OamList_B01_5D47_A7
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A7 of the table 5D47
@@ -7764,6 +9021,9 @@ OamList_B01_5D47_A7::
 ; OamList_B01_5D47_A8
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A8 of the table 5D47
@@ -7777,6 +9037,9 @@ OamList_B01_5D47_A8::
 ; OamList_B01_5D47_A9
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list A9 of the table 5D47
@@ -7790,6 +9053,9 @@ OamList_B01_5D47_A9::
 ; OamList_B01_5D47_AA
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list AA of the table 5D47
@@ -7804,6 +9070,9 @@ OamList_B01_5D47_AA::
 ; OamList_B01_5D47_AB
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list AB of the table 5D47
@@ -7817,6 +9086,9 @@ OamList_B01_5D47_AB::
 ; OamList_B01_5D47_AC
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list AC of the table 5D47
@@ -7830,6 +9102,9 @@ OamList_B01_5D47_AC::
 ; OamList_B01_5D47_AD
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list AD of the table 5D47
@@ -7843,6 +9118,9 @@ OamList_B01_5D47_AD::
 ; OamList_B01_5D47_AE
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list AE of the table 5D47
@@ -7855,6 +9133,9 @@ OamList_B01_5D47_AE::
 ; OamList_B01_5D47_AF
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list AF of the table 5D47
@@ -7867,6 +9148,9 @@ OamList_B01_5D47_AF::
 ; OamList_B01_5D47_B0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B0 of the table 5D47
@@ -7882,6 +9166,9 @@ OamList_B01_5D47_B0::
 ; OamList_B01_5D47_B1
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B1 of the table 5D47
@@ -7900,6 +9187,9 @@ OamList_B01_5D47_B1::
 ; OamList_B01_5D47_B2
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B2 of the table 5D47
@@ -7918,6 +9208,9 @@ OamList_B01_5D47_B2::
 ; OamList_B01_5D47_B3
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B3 of the table 5D47
@@ -7938,6 +9231,9 @@ OamList_B01_5D47_B3::
 ; OamList_B01_5D47_B4
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B4 of the table 5D47
@@ -7958,6 +9254,9 @@ OamList_B01_5D47_B4::
 ; OamList_B01_5D47_B5
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B5 of the table 5D47
@@ -7977,6 +9276,9 @@ OamList_B01_5D47_B5::
 ; OamList_B01_5D47_B6
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B6 of the table 5D47
@@ -7996,6 +9298,9 @@ OamList_B01_5D47_B6::
 ; OamList_B01_5D47_B7
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B7 of the table 5D47
@@ -8012,6 +9317,9 @@ OamList_B01_5D47_B7::
 ; OamList_B01_5D47_B8
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B8 of the table 5D47
@@ -8028,6 +9336,9 @@ OamList_B01_5D47_B8::
 ; OamList_B01_5D47_B9
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list B9 of the table 5D47
@@ -8046,6 +9357,9 @@ OamList_B01_5D47_B9::
 ; OamList_B01_5D47_BA
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list BA of the table 5D47
@@ -8061,6 +9375,9 @@ OamList_B01_5D47_BA::
 ; OamList_B01_5D47_BB
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list BB of the table 5D47
@@ -8076,6 +9393,9 @@ OamList_B01_5D47_BB::
 ; OamList_B01_5D47_BC
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list BC of the table 5D47
@@ -8097,6 +9417,9 @@ OamList_B01_5D47_BC::
 ; OamList_B01_5D47_BD
 ; -- cross-references, generated from the code --
 ; Data: 53 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list BD of the table 5D47
@@ -8121,6 +9444,9 @@ OamList_B01_5D47_BD::
 ; OamList_B01_5D47_BE
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list BE of the table 5D47
@@ -8142,6 +9468,9 @@ OamList_B01_5D47_BE::
 ; OamList_B01_5D47_BF
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list BF of the table 5D47
@@ -8156,6 +9485,9 @@ OamList_B01_5D47_BF::
 ; OamList_B01_5D47_C0
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C0 of the table 5D47
@@ -8170,6 +9502,9 @@ OamList_B01_5D47_C0::
 ; OamList_B01_5D47_C1
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C1 of the table 5D47
@@ -8184,6 +9519,9 @@ OamList_B01_5D47_C1::
 ; OamList_B01_5D47_C2
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C2 of the table 5D47
@@ -8198,6 +9536,9 @@ OamList_B01_5D47_C2::
 ; OamList_B01_5D47_C3
 ; -- cross-references, generated from the code --
 ; Data: 53 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C3 of the table 5D47
@@ -8222,6 +9563,9 @@ OamList_B01_5D47_C3::
 ; OamList_B01_5D47_C4
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C4 of the table 5D47
@@ -8243,6 +9587,9 @@ OamList_B01_5D47_C4::
 ; OamList_B01_5D47_C5
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C5 of the table 5D47
@@ -8257,6 +9604,9 @@ OamList_B01_5D47_C5::
 ; OamList_B01_5D47_C6
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C6 of the table 5D47
@@ -8271,6 +9621,9 @@ OamList_B01_5D47_C6::
 ; OamList_B01_5D47_C7
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C7 of the table 5D47
@@ -8285,6 +9638,9 @@ OamList_B01_5D47_C7::
 ; OamList_B01_5D47_C8
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C8 of the table 5D47
@@ -8299,6 +9655,9 @@ OamList_B01_5D47_C8::
 ; OamList_B01_5D47_C9
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list C9 of the table 5D47
@@ -8312,6 +9671,9 @@ OamList_B01_5D47_C9::
 ; OamList_B01_5D47_CA
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list CA of the table 5D47
@@ -8325,6 +9687,9 @@ OamList_B01_5D47_CA::
 ; OamList_B01_5D47_CB
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list CB of the table 5D47
@@ -8338,6 +9703,9 @@ OamList_B01_5D47_CB::
 ; OamList_B01_5D47_CC
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list CC of the table 5D47
@@ -8351,6 +9719,9 @@ OamList_B01_5D47_CC::
 ; OamList_B01_5D47_CD
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list CD of the table 5D47
@@ -8364,6 +9735,9 @@ OamList_B01_5D47_CD::
 ; OamList_B01_5D47_CE
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list CE of the table 5D47
@@ -8377,6 +9751,9 @@ OamList_B01_5D47_CE::
 ; OamList_B01_5D47_CF
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list CF of the table 5D47
@@ -8390,6 +9767,9 @@ OamList_B01_5D47_CF::
 ; OamList_B01_5D47_D0
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D0 of the table 5D47
@@ -8403,6 +9783,9 @@ OamList_B01_5D47_D0::
 ; OamList_B01_5D47_D1
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D1 of the table 5D47
@@ -8415,6 +9798,9 @@ OamList_B01_5D47_D1::
 ; OamList_B01_5D47_D2
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D2 of the table 5D47
@@ -8427,6 +9813,9 @@ OamList_B01_5D47_D2::
 ; OamList_B01_5D47_D3
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D3 of the table 5D47
@@ -8440,6 +9829,9 @@ OamList_B01_5D47_D3::
 ; OamList_B01_5D47_D4
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D4 of the table 5D47
@@ -8453,6 +9845,9 @@ OamList_B01_5D47_D4::
 ; OamList_B01_5D47_D5
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D5 of the table 5D47
@@ -8468,6 +9863,9 @@ OamList_B01_5D47_D5::
 ; OamList_B01_5D47_D6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D6 of the table 5D47
@@ -8483,6 +9881,9 @@ OamList_B01_5D47_D6::
 ; OamList_B01_5D47_D7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D7 of the table 5D47
@@ -8498,6 +9899,9 @@ OamList_B01_5D47_D7::
 ; OamList_B01_5D47_D8
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D8 of the table 5D47
@@ -8513,6 +9917,9 @@ OamList_B01_5D47_D8::
 ; OamList_B01_5D47_D9
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list D9 of the table 5D47
@@ -8526,6 +9933,9 @@ OamList_B01_5D47_D9::
 ; OamList_B01_5D47_DA
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list DA of the table 5D47
@@ -8539,6 +9949,9 @@ OamList_B01_5D47_DA::
 ; OamList_B01_5D47_DB
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list DB of the table 5D47
@@ -8552,6 +9965,9 @@ OamList_B01_5D47_DB::
 ; OamList_B01_5D47_DC
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list DC of the table 5D47
@@ -8565,6 +9981,9 @@ OamList_B01_5D47_DC::
 ; OamList_B01_5D47_DD
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list DD of the table 5D47
@@ -8594,6 +10013,9 @@ OamList_B01_5D47_DD::
 ; OamList_B01_5D47_DE
 ; -- cross-references, generated from the code --
 ; Data: 85 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list DE of the table 5D47
@@ -8626,6 +10048,9 @@ OamList_B01_5D47_DE::
 ; OamList_B01_5D47_DF
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list DF of the table 5D47
@@ -8657,6 +10082,9 @@ OamList_B01_5D47_DF::
 ; OamList_B01_5D47_E0
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E0 of the table 5D47
@@ -8688,6 +10116,9 @@ OamList_B01_5D47_E0::
 ; OamList_B01_5D47_E1
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E1 of the table 5D47
@@ -8719,6 +10150,9 @@ OamList_B01_5D47_E1::
 ; OamList_B01_5D47_E2
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E2 of the table 5D47
@@ -8750,6 +10184,9 @@ OamList_B01_5D47_E2::
 ; OamList_B01_5D47_E3
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E3 of the table 5D47
@@ -8779,6 +10216,9 @@ OamList_B01_5D47_E3::
 ; OamList_B01_5D47_E4
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E4 of the table 5D47
@@ -8810,6 +10250,9 @@ OamList_B01_5D47_E4::
 ; OamList_B01_5D47_E5
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E5 of the table 5D47
@@ -8841,6 +10284,9 @@ OamList_B01_5D47_E5::
 ; OamList_B01_5D47_E6
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E6 of the table 5D47
@@ -8874,6 +10320,9 @@ OamList_B01_5D47_E6::
 ; OamList_B01_5D47_E7
 ; -- cross-references, generated from the code --
 ; Data: 77 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E7 of the table 5D47
@@ -8904,6 +10353,9 @@ OamList_B01_5D47_E7::
 ; OamList_B01_5D47_E8
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E8 of the table 5D47
@@ -8933,6 +10385,9 @@ OamList_B01_5D47_E8::
 ; OamList_B01_5D47_E9
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list E9 of the table 5D47
@@ -8955,6 +10410,9 @@ OamList_B01_5D47_E9::
 ; OamList_B01_5D47_EA
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list EA of the table 5D47
@@ -8977,6 +10435,9 @@ OamList_B01_5D47_EA::
 ; OamList_B01_5D47_EB
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list EB of the table 5D47
@@ -8997,6 +10458,9 @@ OamList_B01_5D47_EB::
 ; OamList_B01_5D47_EC
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list EC of the table 5D47
@@ -9017,6 +10481,9 @@ OamList_B01_5D47_EC::
 ; OamList_B01_5D47_ED
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list ED of the table 5D47
@@ -9038,6 +10505,9 @@ OamList_B01_5D47_ED::
 ; OamList_B01_5D47_EE
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list EE of the table 5D47
@@ -9059,6 +10529,9 @@ OamList_B01_5D47_EE::
 ; OamList_B01_5D47_EF
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list EF of the table 5D47
@@ -9079,6 +10552,9 @@ OamList_B01_5D47_EF::
 ; OamList_B01_5D47_F0
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list F0 of the table 5D47
@@ -9099,6 +10575,9 @@ OamList_B01_5D47_F0::
 ; OamList_B01_5D47_F1
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list F1 of the table 5D47
@@ -9119,6 +10598,9 @@ OamList_B01_5D47_F1::
 ; OamList_B01_5D47_F2
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list F2 of the table 5D47
@@ -9139,6 +10621,9 @@ OamList_B01_5D47_F2::
 ; OamList_B01_5D47_F3
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list F3 of the table 5D47
@@ -9159,6 +10644,9 @@ OamList_B01_5D47_F3::
 ; OamList_B01_5D47_F4
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list F4 of the table 5D47
@@ -9179,6 +10667,9 @@ OamList_B01_5D47_F4::
 ; OamList_B01_5D47_F5
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01 (Space Fever II - start), mode $07 state $02 (Space Fever II - play), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b), mode $07
+;     state $05 (Space Fever II - goto dj), mode $07 state $06 (Space Fever II - goto ball) (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D47
 ; ================================================================================================================
 ; C: OAM list F5 of the table 5D47

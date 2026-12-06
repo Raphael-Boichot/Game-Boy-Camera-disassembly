@@ -9,6 +9,8 @@ SECTION "ROM Bank $01b", ROMX[$4000], BANK[$1b]
 ; Frame_1B_4000_Mode06_Printing_State02
 ; -- cross-references, generated from the code --
 ; Data: binary (4480 bytes, INCBIN)
+; Shown on: mode $06 state $02, mode $06 state $0F (Printing: print intensity while START is held (うすい / こい)),
+;     mode $06 state $11
 ; Listed in: PrintFrame_Select_Tbl687D
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State02
@@ -418,6 +420,7 @@ Gfx_1B_5D00_Mode0B_NameCardEdit_State10::
 ; Gfx_1B_6900_Mode00_BootAndTitle_State08
 ; -- cross-references, generated from the code --
 ; Data: binary (162 bytes, INCBIN)
+; Shown on: mode $00 state $07
 ; Address taken by: Mode00_State07
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode00_BootAndTitle_State08

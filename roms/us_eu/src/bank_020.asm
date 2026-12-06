@@ -10,6 +10,7 @@ SECTION "ROM Bank $020", ROMX[$4000], BANK[$20]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode08_State15_CreditsSheriffBonus (to $9000, $0800 bytes)
+; Shown on: mode $08 state $15 (USER - credits sheriff bonus)
 ; ================================================================================================================
 ; C: tiles of the second Sheriff scene (hearts, the couple, "BONUS !!"), copied by Mode08_State15_CreditsSheriffBonus;
 ; at this address the Japanese ROM has the One Love tiles (absent from this ROM)
@@ -21,6 +22,7 @@ Gfx_20_4000_CreditsSheriffBonus::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
 ; Copied by: Mode08_State15_CreditsSheriffBonus (to $8a00, $0600 bytes)
+; Shown on: mode $08 state $15 (USER - credits sheriff bonus)
 ; ================================================================================================================
 ; C: second block of the same tiles, copied by Mode08_State15_CreditsSheriffBonus to $8A00 ($600 bytes); Japanese: One
 ; Love tiles
@@ -32,6 +34,7 @@ Gfx_20_4800_CreditsSheriffBonus::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode08_State0C_RecordInit (to $9000, $0800 bytes), Mode08_State0F_HiScoreInit (to $9000, $0800 bytes)
+; Shown on: mode $08 state $0C (USER - record init), mode $08 state $0F (USER - hi score init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes
@@ -44,6 +47,7 @@ Gfx_20_4E00_Mode08_State0C_RecordInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
 ; Copied by: Mode08_State0C_RecordInit (to $8800, $0500 bytes), Mode08_State0F_HiScoreInit (to $8800, $0500 bytes)
+; Shown on: mode $08 state $0C (USER - record init), mode $08 state $0F (USER - hi score init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes
@@ -56,6 +60,7 @@ Gfx_20_5600_Mode08_State0C_RecordInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 88 tiles (1408 bytes, INCBIN)
 ; Copied by: Mode08_State06_EditorInit (to $9000, $0580 bytes)
+; Shown on: mode $08 state $06 (USER - editor init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
@@ -68,6 +73,7 @@ Gfx_20_5B00_Mode08_State06_EditorInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 68 tiles (1088 bytes, INCBIN)
 ; Copied by: Mode08_State06_EditorInit (to $8000, $0440 bytes)
+; Shown on: mode $08 state $06 (USER - editor init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
@@ -80,6 +86,8 @@ Gfx_20_6080_Mode08_State06_EditorInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
 ; Copied by: Kb_Page0_Press_ToPage1 (to $8800, $0300 bytes)
+; Shown on: mode $08 state $06 (USER - editor init), mode $08 state $07 (USER - edit name), mode $08 state $08
+;     (USER - edit sex)
 ; Address taken by: OwnerCard_LoadGenderTiles
 ; ================================================================================================================
 ; C: far pointer loaded by Kb_Page0_Press, OwnerCard_LoadGenderTiles (ld a,BANK; ld hl,ADDR; call banked copy/far
@@ -115,6 +123,7 @@ Sheet_MiscellaneousStampsJpn_20_6524::
 ; Src_20_6660_OwnerCard_LoadBirthNumberTiles
 ; -- cross-references, generated from the code --
 ; Data: binary (32 bytes, INCBIN)
+; Shown on: mode $08 state $06 (USER - editor init), mode $08 state $09 (USER - edit birth date)
 ; Address taken by: OwnerCard_LoadBirthNumberTiles
 ; ================================================================================================================
 ; C: far pointer loaded by OwnerCard_LoadBirthNumberTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -126,6 +135,7 @@ Src_20_6660_OwnerCard_LoadBirthNumberTiles::
 ; Gfx_20_6680_OwnerCard_LoadBloodTiles
 ; -- cross-references, generated from the code --
 ; Data: binary (42 bytes, INCBIN)
+; Shown on: mode $08 state $0A (USER - edit blood type)
 ; Address taken by: OwnerCard_LoadBloodTiles
 ; ================================================================================================================
 ; C: far pointer loaded by OwnerCard_LoadBloodTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
@@ -177,6 +187,7 @@ Gfx_20_67C0_Mode08_State06_EditorInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 100 tiles (1600 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $9000, $0640 bytes), Mode15_State05_IntervalInit (to $9000, $0640 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -189,6 +200,7 @@ Gfx_20_6800_Mode15_State01_TimerInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $9720, $0080 bytes), Mode15_State05_IntervalInit (to $9720, $0080 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -201,6 +213,7 @@ Gfx_20_6E40_Mode15_State01_TimerInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $97a0, $0060 bytes), Mode15_State05_IntervalInit (to $97a0, $0060 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -213,6 +226,7 @@ Gfx_20_6EC0_Mode15_State01_TimerInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 28 tiles (448 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $8800, $01c0 bytes), Mode15_State05_IntervalInit (to $8800, $01c0 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -224,6 +238,7 @@ Gfx_20_6F20_Mode15_State01_TimerInit::
 ; Gfx_20_70E0_Mode15_DrawTwoDigitsInterval
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
+; Shown on: mode $15 state $05 (Self-timer - interval init)
 ; Address taken by: Mode15_DrawTwoDigitsInterval
 ; ================================================================================================================
 ; C: digit table: Mode15_DrawTwoDigitsInterval (06:43F3) copies 16 bytes (1 tile) from $70E0 + digit x 16; 10 entries
@@ -235,6 +250,9 @@ Gfx_20_70E0_Mode15_DrawTwoDigitsInterval::
 ; Gfx_20_7180_Mode15_DrawTwoDigits
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 20 tiles (320 bytes, INCBIN)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $02 (Self-timer - timer choose), mode $15
+;     state $05 (Self-timer - interval init), mode $15 state $06 (Self-timer - interval choose), mode $15 state
+;     $07 (Self-timer - shots choose), mode $1E state $00 (Multi-photo print - init) (+ 2 more)
 ; Address taken by: Mode15_DrawTwoDigits, Print_DrawDigitTiles
 ; ================================================================================================================
 ; C: numeral table: Mode15_DrawTwoDigits (06:43BC) splits A into tens and units and copies 32 bytes from $7180 + digit
@@ -290,6 +308,7 @@ Gfx_20_72C0_Mode15_State01_TimerInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $8ff0, $0010 bytes), Mode15_State05_IntervalInit (to $8ff0, $0010 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -304,6 +323,10 @@ Gfx_20_74F0_Mode15_State01_TimerInit::
 ; Copied by: Album_LoadBorderScreen (to $9800, $02c0 bytes), Album_LoadSliderScreen (to $9800, $02c0 bytes),
 ;     Album_ShowPageScreen (to $9800, $02c0 bytes), Album_ShowPageScreenB (to $9800, $02c0 bytes),
 ;     Mode0A_State03_SliderBrowse (to $9800, $02c0 bytes), Mode0D_State06_PlayInit (to $9800, $02c0 bytes)
+; Shown on: mode $09 state $01 (Album viewer with the edit pages - slider browse), mode $09 state $02 (Album
+;     viewer with the edit pages - photo arrows), mode $0A state $03 (VIEW album - slider browse), mode $0A state
+;     $04 (VIEW album - photo arrows), mode $0D state $06 (Slide-show hub; options and auto-play viewer - play
+;     init)
 ; ================================================================================================================
 ; C: BG map, not tiles: Album_ShowPageScreen, Album_ShowPageScreenB, Album_LoadBorderScreen, Album_LoadSliderScreen,
 ; Mode0A_State03_SliderBrowse and 07:704C copy $2C0 bytes from here to $9800 (the BG map); the maps at 20:7502 and
@@ -316,6 +339,8 @@ Map_20_7500_Album_ShowPageScreen::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: Mode1C_DrawOptionScreen (to $9800, $02c0 bytes), Mode1C_DrawPrintScreen (to $9800, $02c0 bytes)
+; Shown on: mode $1C state $03 (Print one photo - print main), mode $1C state $04 (Print one photo - options
+;     menu), mode $1C state $05 (Print one photo - option density)
 ; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 08:4809: Map $2C0 bytes to $9800 (this build's trace)
 Map_20_7502_Mode1C_DrawPrintScreen::
@@ -327,6 +352,8 @@ Map_20_7502_Mode1C_DrawPrintScreen::
 ; Data: tile map, 958 bytes (958 bytes, INCBIN)
 ; Copied by: Mode0E_State04_PickDone (to $9800, $02c0 bytes), Mode0E_State0D_PickSecond (to $9800, $02c0 bytes),
 ;     Mode17_State08_Split_Build (to $9800, $02c0 bytes), Mode17_State0E_Fusion_Build (to $9800, $02c0 bytes)
+; Shown on: mode $0E state $04 (Link-cable exchange - pick done), mode $0E state $0D (Link-cable exchange - pick
+;     second), mode $17 state $08 (COMPOSE - split build), mode $17 state $0E (COMPOSE - fusion build)
 ; ================================================================================================================
 ; C: loaded by Mem_CopyFromBank at 06:50B4: Map $2C0 bytes to $9800 (this build's trace)
 Map_20_7542_Mode17_State08_Split_Build::
@@ -336,6 +363,9 @@ Map_20_7542_Mode17_State08_Split_Build::
 ; Map_20_7900_MainMenu_SlideC_Tbl0_0
 ; -- cross-references, generated from the code --
 ; Data: tile map, 14 rows of 32 (448 bytes, INCBIN)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade), mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05
+;     (Main menu - item4 link), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; Listed in: MainMenu_SlideC_Tbl0, MainMenu_SlideC_Tbl1
 ; ================================================================================================================
 ; C: BG map strip of $1C0 bytes (MainMenu_SlideC_Step copies it to $9860), target 0 of MainMenu_SlideC_Tbl0 / Tbl1;
@@ -348,6 +378,9 @@ Map_20_7900_MainMenu_SlideC_Tbl0_0::
 ; Map_20_7AC0_MainMenu_SlideC_Tbl0_2
 ; -- cross-references, generated from the code --
 ; Data: tile map, 14 rows of 32 (448 bytes, INCBIN)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade), mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05
+;     (Main menu - item4 link), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; Listed in: MainMenu_SlideC_Tbl0, MainMenu_SlideC_Tbl1
 ; ================================================================================================================
 ; C: BG map strip of $1C0 bytes to $9860 (MainMenu_SlideC_Step), target 2 of MainMenu_SlideC_Tbl0 / Tbl1 (Japanese
@@ -359,6 +392,9 @@ Map_20_7AC0_MainMenu_SlideC_Tbl0_2::
 ; Map_20_7C80_MainMenu_SlideC_Tbl0_1
 ; -- cross-references, generated from the code --
 ; Data: tile map, 14 rows of 32 (448 bytes, INCBIN)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade), mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05
+;     (Main menu - item4 link), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; Listed in: MainMenu_SlideC_Tbl0, MainMenu_SlideC_Tbl1
 ; ================================================================================================================
 ; C: BG map strip of $1C0 bytes to $9860 (MainMenu_SlideC_Step), target 1 of MainMenu_SlideC_Tbl0 / Tbl1 (Japanese
@@ -371,6 +407,7 @@ Map_20_7C80_MainMenu_SlideC_Tbl0_1::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
 ; Copied by: Mode1F_State04_PerformanceSetup (to $9e00, $01c0 bytes)
+; Shown on: mode $1F state $04 (D.J. - performance setup)
 ; ================================================================================================================
 ; C: loaded by Mem_CopyFromBank at 05:43A6: Map $1C0 bytes to $9E00 (this build's trace)
 Map_20_7E40_Mode1F_State04_PerformanceSetup::
@@ -381,6 +418,7 @@ Map_20_7E40_Mode1F_State04_PerformanceSetup::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
 ; Copied by: DjPerf_Equaliser (to wBgRowBuffer, $0014 bytes)
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; ================================================================================================================
 ; C: BG map: BGB, menu walk node P37 (tools/jp/guide_nodes.py, intl ROM): its first 16 bytes are in VRAM map; read by
 ; DjPerf_Equaliser

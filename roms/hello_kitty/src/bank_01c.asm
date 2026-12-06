@@ -9,6 +9,7 @@ SECTION "ROM Bank $01c", ROMX[$4000], BANK[$1c]
 ; Gfx_1C_4000_Mode05_StampWindow_State06
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 540 tiles (8640 bytes, INCBIN)
+; Shown on: mode $14 state $00
 ; Address taken by: Mode14_State00
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode05_StampWindow_State06
@@ -65,6 +66,7 @@ Map_1C_7A40_Mode03_ViewAlbum_State03::
 ; Gfx_1C_7E40_Mode0A_NameCard_State03
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; Shown on: mode $06 state $16
 ; Listed in: Print_LoadItemPicture_Tbl69DD
 ; ================================================================================================================
 ; C: read in the runs by Map_CopyColumnToD810, Vram_CopyHBlank; first read on the screen Mode0A_NameCard_State03

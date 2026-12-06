@@ -10,6 +10,7 @@ SECTION "ROM Bank $012", ROMX[$4000], BANK[$12]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode06_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $06 state $00 (ACCESS - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 9 replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
@@ -21,6 +22,7 @@ Gfx_12_4000_Mode06_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 11 tiles (176 bytes, INCBIN)
 ; Copied by: Mode06_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $06 state $00 (ACCESS - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 9 replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
@@ -32,6 +34,8 @@ Gfx_12_4800_Mode06_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 15 tiles (240 bytes, INCBIN)
 ; Copied by: LinkMenu_LoadTilesSelected (to $88b0, $00f0 bytes)
+; Shown on: mode $06 state $00 (ACCESS - init), mode $06 state $01 (ACCESS - choose), mode $06 state $02 (ACCESS -
+;     dispatch)
 ; ================================================================================================================
 ; C: far pointer loaded by LinkMenu_LoadTilesSelected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06 1B (roms/jp_rev_a/experiments/l3_names/)
@@ -43,6 +47,8 @@ Gfx_12_48B0_LinkMenu_LoadTilesSelected::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
 ; Copied by: LinkMenu_LoadTilesDeselected (to $89a0, $00a0 bytes)
+; Shown on: mode $06 state $00 (ACCESS - init), mode $06 state $01 (ACCESS - choose), mode $06 state $02 (ACCESS -
+;     dispatch)
 ; ================================================================================================================
 ; C: far pointer loaded by LinkMenu_LoadTilesDeselected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06 0E (roms/jp_rev_a/experiments/l3_names/)
@@ -54,6 +60,8 @@ Gfx_12_49A0_LinkMenu_LoadTilesDeselected::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 15 tiles (240 bytes, INCBIN)
 ; Copied by: LinkMenu_LoadTilesDeselected (to $88b0, $00f0 bytes)
+; Shown on: mode $06 state $00 (ACCESS - init), mode $06 state $01 (ACCESS - choose), mode $06 state $02 (ACCESS -
+;     dispatch)
 ; ================================================================================================================
 ; C: far pointer loaded by LinkMenu_LoadTilesDeselected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06 1B (roms/jp_rev_a/experiments/l3_names/)
@@ -65,6 +73,8 @@ Gfx_12_4A40_LinkMenu_LoadTilesDeselected::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 77 tiles (1232 bytes, INCBIN)
 ; Copied by: LinkMenu_LoadTilesSelected (to $89a0, $00a0 bytes)
+; Shown on: mode $06 state $00 (ACCESS - init), mode $06 state $01 (ACCESS - choose), mode $06 state $02 (ACCESS -
+;     dispatch)
 ; ================================================================================================================
 ; C: far pointer loaded by LinkMenu_LoadTilesSelected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06 0E (roms/jp_rev_a/experiments/l3_names/)
@@ -76,6 +86,7 @@ Gfx_12_4B30_LinkMenu_LoadTilesSelected::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode06_State00_Init (to $8000, $0800 bytes)
+; Shown on: mode $06 state $00 (ACCESS - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 9 replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
@@ -123,6 +134,7 @@ Gfx_12_6800_Mode21_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode03_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $03 state $00 (Special menu - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode03_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 23 replay(s) of the organic corpus, modes 03 (roms/jp_rev_a/experiments/l3_names/)

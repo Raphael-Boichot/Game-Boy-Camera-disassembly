@@ -2225,6 +2225,7 @@ jr_009_49c4:
 ; Mode08_State02_PlanetOpen_Tbl49D1
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $08 state $02 (USER - planet open)
 ; Address taken by: Mode08_State02_PlanetOpen
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Mode08_State02_PlanetOpen. L3 pass 2026-10-26: read in BGB in 14 replay(s) of
@@ -3266,6 +3267,7 @@ jr_009_5126:
 ; Credits_ScrollSpriteTileTbl
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Address taken by: Mode08_State16_CreditsScroll
 ; ================================================================================================================
 ; C: 2 bytes: OAM tile-number offset of the dancer sprite, indexed by the buffer toggle $C005. L3 pass 2026-10-26:
@@ -3278,6 +3280,7 @@ Credits_ScrollSpriteTileTbl::
 ; Credits_ScrollFrameTbl
 ; -- cross-references, generated from the code --
 ; Data: 52 bytes
+; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Address taken by: Mode08_State16_CreditsScroll
 ; ================================================================================================================
 ; C: 13 records {lo,hi,bank,duration}: the staff-roll dancer frames (a dancing girl, not identified) (0x500 bytes
@@ -3419,6 +3422,7 @@ jr_009_522b:
 ; Credits_NishimuraDanceFrameTbl
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $08 state $18 (USER - credits dancing man)
 ; Address taken by: Mode08_State18_CreditsDancingMan
 ; ================================================================================================================
 ; C: 4 records {lo,hi,bank,duration=8}: frames of the dance of Kentaro Nishimura (credited CORDINATOR (sic) and SOUND
@@ -3480,6 +3484,7 @@ jr_009_5251:
 ; Credits_NishimuraDanceMapTbl
 ; -- cross-references, generated from the code --
 ; Data: 15 bytes
+; Shown on: mode $08 state $18 (USER - credits dancing man)
 ; Address taken by: Credits_NextDancingFrame
 ; ================================================================================================================
 ; C: 5 records {lo,hi,bank}: BG maps of the Nishimura dance screen (26:5E80, 25:6860, 26:7500, 26:7740, 26:7980; 0x240
@@ -3670,6 +3675,7 @@ jr_009_5324:
 ; UserMap_DecoLimitTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $08 state $01 (USER - planet map)
 ; Address taken by: UserMap_AnimateDecoSprites
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 15 replay(s) of the organic corpus, modes 08
@@ -3716,6 +3722,7 @@ UserMap_DrawCursor::
 ; UserMap_CursorPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $08 state $01 (USER - planet map)
 ; Address taken by: UserMap_DrawCursor
 ; ================================================================================================================
 ; C
@@ -3727,6 +3734,7 @@ UserMap_CursorPosTbl::
 ; UserMap_DrawCursor_PtrTbl538E
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $08 state $01 (USER - planet map)
 ; Address taken by: UserMap_DrawCursor
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by UserMap_DrawCursor. L3 pass 2026-10-26: read in BGB in 15 replay(s) of
@@ -4019,6 +4027,8 @@ Kb_LoadGlyphSetA::
 ; Kb_GlyphListA
 ; -- cross-references, generated from the code --
 ; Data: 15 bytes
+; Shown on: mode $08 state $06 (USER - editor init), mode $08 state $07 (USER - edit name), mode $08 state $08
+;     (USER - edit sex)
 ; Address taken by: Kb_LoadGlyphSetA
 ; Listed in: Kb_Page0_Press_PtrTbl5CC5
 ; ================================================================================================================
@@ -4057,6 +4067,7 @@ Kb_LoadGlyphSetB::
 ; Kb_GlyphListB
 ; -- cross-references, generated from the code --
 ; Data: 15 bytes
+; Shown on: mode $08 state $07 (USER - edit name)
 ; Address taken by: Kb_LoadGlyphSetB
 ; Listed in: Kb_Page0_Press_PtrTbl5CC5
 ; ================================================================================================================
@@ -4097,6 +4108,7 @@ Unused_Kb_LoadGlyphSetC::
 ; Kb_GlyphListC
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $07 (USER - edit name)
 ; Address taken by: Unused_Kb_LoadGlyphSetC
 ; Listed in: Kb_Page0_Press_PtrTbl5CC5
 ; ================================================================================================================
@@ -4396,6 +4408,7 @@ OwnerCard_DrawGender::
 ; OwnerCard_DrawGender_Map55E8
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $08 state $03 (USER - card init)
 ; Address taken by: OwnerCard_DrawGender
 ; ================================================================================================================
 ; C: auto: 3 bytes, tile map; referenced by OwnerCard_DrawGender. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
@@ -4828,6 +4841,7 @@ Kb_Page0_Draw::
 ; Kb_Page0_Draw_Tbl5764
 ; -- cross-references, generated from the code --
 ; Data: 160 bytes
+; Shown on: mode $08 state $07 (USER - edit name)
 ; Address taken by: Kb_Page0_Draw
 ; ================================================================================================================
 ; C: 80 key highlight positions {y, x} (y = 3C, 4C, 5C, 6C, 7C; x from 08 to 90, then 70 / 88 repeated for the wide
@@ -4867,6 +4881,7 @@ Kb_Page1_Draw::
 ; Kb_Page1_Draw_Tbl5811
 ; -- cross-references, generated from the code --
 ; Data: 20 bytes
+; Shown on: mode $08 state $08 (USER - edit sex)
 ; Address taken by: Kb_Page1_Draw
 ; ================================================================================================================
 ; C: 10 key highlight positions {y, x} of page 1 of the keyboard, entry n for the key index $DA3C = n (Kb_Page1_Draw
@@ -4897,6 +4912,7 @@ Kb_Page2_Draw::
 ; Kb_Page2_Draw_Tbl5832
 ; -- cross-references, generated from the code --
 ; Data: 48 bytes
+; Shown on: mode $08 state $09 (USER - edit birth date)
 ; Address taken by: Kb_Page2_Draw
 ; ================================================================================================================
 ; C: 24 key highlight positions {y, x} of page 2 of the keyboard, entry n for the key index $DA3C = n (Kb_Page2_Draw
@@ -4928,6 +4944,7 @@ Kb_Page3_Draw::
 ; Kb_Page3_Draw_Tbl586F
 ; -- cross-references, generated from the code --
 ; Data: 36 bytes
+; Shown on: mode $08 state $0A (USER - edit blood type)
 ; Address taken by: Kb_Page3_Draw
 ; ================================================================================================================
 ; C: 18 key highlight positions {y, x} of page 3 of the keyboard, entry n for the key index $DA3C = n (Kb_Page3_Draw
@@ -4974,6 +4991,8 @@ Kb_DrawTabs::
 ; Kb_DrawTabs_Tbl58B6
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $08 state $07 (USER - edit name), mode $08 state $08 (USER - edit sex), mode $08 state $09 (USER
+;     - edit birth date), mode $08 state $0A (USER - edit blood type)
 ; Address taken by: Kb_DrawTabs
 ; ================================================================================================================
 ; C: base meta-sprite id of the page marker, indexed by the page $DA3D (0-5): 97 97 97 9A 9D A0; Kb_DrawTabs adds
@@ -4986,6 +5005,8 @@ Kb_DrawTabs_Tbl58B6::
 ; Kb_DrawTabs_Tbl58BC
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $08 state $07 (USER - edit name), mode $08 state $08 (USER - edit sex), mode $08 state $09 (USER
+;     - edit birth date), mode $08 state $0A (USER - edit blood type)
 ; Address taken by: Kb_DrawTabs
 ; ================================================================================================================
 ; C: 4 frame offsets 0, 1, 0, 2 of the page marker, selected by ($FFC8 >> 3) & 3 (Kb_DrawTabs) (C)
@@ -5055,6 +5076,8 @@ jr_009_58ea:
 ; Kb_DrawCursor_Tbl5906
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $08 state $07 (USER - edit name), mode $08 state $08 (USER - edit sex), mode $08 state $09 (USER
+;     - edit birth date), mode $08 state $0A (USER - edit blood type)
 ; Address taken by: Kb_DrawCursor
 ; ================================================================================================================
 ; C: 6 x {y, x of the first character} of the blinking cursor, indexed by the page $DA3D (pages 0-3: 19/28, 19/28,
@@ -5068,6 +5091,8 @@ Kb_DrawCursor_Tbl5906::
 ; Kb_DrawCursor_Tbl5912
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $08 state $07 (USER - edit name), mode $08 state $08 (USER - edit sex), mode $08 state $09 (USER
+;     - edit birth date), mode $08 state $0A (USER - edit blood type)
 ; Address taken by: Kb_DrawCursor
 ; ================================================================================================================
 ; C: 8 x {y, x} cursor positions of page 4 (y = 29; x = 28, 30, 38, 40, 50, 58, 68, 70), indexed by $DA3B:
@@ -5166,6 +5191,7 @@ jr_009_596f:
 ; Kb_TabAnimFrame_Tbl5977
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
+; Shown on: mode $08 state $07 (USER - edit name)
 ; Address taken by: Kb_TabAnimFrame
 ; ================================================================================================================
 ; C: 7 phases {frame 0/1, duration in frames}: 00/4, 00/4, 01/4, 00/3, 01/3, 00/2, 01/2 (accelerating blink);
@@ -5226,6 +5252,7 @@ Kb_Page0_Navigate::
 ; Kb_Page0_NavLimitsTbl
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $08 state $07 (USER - edit name)
 ; Address taken by: Kb_Page0_Navigate
 ; ================================================================================================================
 ; C: byte 0 = last row; then one byte per grid position (row<<4|col): steps allowed to the left << 4 | steps allowed
@@ -5244,6 +5271,7 @@ Kb_Page0_NavLimitsTbl::
 ; Kb_Page0_NavIndexToPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 80 bytes
+; Shown on: mode $08 state $07 (USER - edit name)
 ; Address taken by: Kb_Page0_Navigate
 ; ================================================================================================================
 ; C: cursor index ($DA3C) -> grid position (row<<4|col), 5 rows of 10; read by Kb_NavigateGeneric (HL)
@@ -5259,6 +5287,7 @@ Kb_Page0_NavIndexToPosTbl::
 ; Kb_Page0_NavPosToIndexTbl
 ; -- cross-references, generated from the code --
 ; Data: 80 bytes
+; Shown on: mode $08 state $07 (USER - edit name)
 ; Address taken by: Kb_Page0_Navigate
 ; ================================================================================================================
 ; C: grid position (row<<4|col) -> cursor index; row stride $10; read by Kb_NavigateGeneric (BC)
@@ -5291,6 +5320,7 @@ Kb_Page1_Navigate::
 ; Kb_Page1_NavLimitsTbl
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $08 state $08 (USER - edit sex)
 ; Address taken by: Kb_Page1_Navigate
 ; ================================================================================================================
 ; C: byte 0 = last row; then one byte per grid position (row<<4|col): steps allowed to the left << 4 | steps allowed
@@ -5305,6 +5335,7 @@ Kb_Page1_NavLimitsTbl::
 ; Kb_Page1_NavIndexToPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $08 state $08 (USER - edit sex)
 ; Address taken by: Kb_Page1_Navigate
 ; ================================================================================================================
 ; C: cursor index ($DA3C) -> grid position (row<<4|col); 10 cursor indexes (2 rows of 5); read by Kb_NavigateGeneric
@@ -5318,6 +5349,7 @@ Kb_Page1_NavIndexToPosTbl::
 ; Kb_Page1_NavPosToIndexTbl
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
+; Shown on: mode $08 state $08 (USER - edit sex)
 ; Address taken by: Kb_Page1_Navigate
 ; ================================================================================================================
 ; C: grid position (row<<4|col) -> cursor index; row stride $10; read by Kb_NavigateGeneric (BC), the result is stored
@@ -5348,6 +5380,7 @@ Kb_Page2_Navigate::
 ; Kb_Page2_NavLimitsTbl
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $08 state $09 (USER - edit birth date)
 ; Address taken by: Kb_Page2_Navigate
 ; ================================================================================================================
 ; C: byte 0 = last row; then one byte per grid position (row<<4|col): steps allowed to the left << 4 | steps allowed
@@ -5363,6 +5396,7 @@ Kb_Page2_NavLimitsTbl::
 ; Kb_Page2_NavIndexToPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $08 state $09 (USER - edit birth date)
 ; Address taken by: Kb_Page2_Navigate
 ; ================================================================================================================
 ; C: cursor index ($DA3C) -> grid position (row<<4|col); 24 cursor indexes (3 rows of 8); read by Kb_NavigateGeneric
@@ -5377,6 +5411,7 @@ Kb_Page2_NavIndexToPosTbl::
 ; Kb_Page2_NavPosToIndexTbl
 ; -- cross-references, generated from the code --
 ; Data: 48 bytes
+; Shown on: mode $08 state $09 (USER - edit birth date)
 ; Address taken by: Kb_Page2_Navigate
 ; ================================================================================================================
 ; C: grid position (row<<4|col) -> cursor index; row stride $10; read by Kb_NavigateGeneric (BC), the result is stored
@@ -5408,6 +5443,7 @@ Kb_Page3_Navigate::
 ; Kb_Page3_NavLimitsTbl
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $08 state $0A (USER - edit blood type)
 ; Address taken by: Kb_Page3_Navigate
 ; ================================================================================================================
 ; C: byte 0 = last row; then one byte per grid position (row<<4|col): steps allowed to the left << 4 | steps allowed
@@ -5423,6 +5459,7 @@ Kb_Page3_NavLimitsTbl::
 ; Kb_Page3_NavIndexToPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $08 state $0A (USER - edit blood type)
 ; Address taken by: Kb_Page3_Navigate
 ; ================================================================================================================
 ; C: cursor index ($DA3C) -> grid position (row<<4|col); 18 cursor indexes (3 rows of 6); read by Kb_NavigateGeneric
@@ -5437,6 +5474,7 @@ Kb_Page3_NavIndexToPosTbl::
 ; Kb_Page3_NavPosToIndexTbl
 ; -- cross-references, generated from the code --
 ; Data: 48 bytes
+; Shown on: mode $08 state $0A (USER - edit blood type)
 ; Address taken by: Kb_Page3_Navigate
 ; ================================================================================================================
 ; C: grid position (row<<4|col) -> cursor index; row stride $10; read by Kb_NavigateGeneric (BC), the result is stored
@@ -5652,6 +5690,7 @@ Kb_Page0_Press::
 ; Kb_Page0_Press_PtrTbl5CC5
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $08 state $07 (USER - edit name)
 ; Address taken by: Kb_Page0_Press
 ; ================================================================================================================
 ; C: 3 pointers to Kb_GlyphListA / B / C (09:53D3, 53F5, 5417) indexed by the page $DA3D (0-2); Kb_Page0_Press passes
@@ -7418,6 +7457,7 @@ Run_DrawPodiumPlayer::
 ; Run_PodiumPlayerTbl
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; Address taken by: Run_DrawPodiumPlayer
 ; ================================================================================================================
 ; C
@@ -7463,6 +7503,7 @@ Run_DrawPodiumChick::
 ; Run_PodiumChickTbl
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; Address taken by: Run_DrawPodiumChick
 ; ================================================================================================================
 ; C
@@ -7510,6 +7551,7 @@ Run_DrawPodiumMole::
 ; Run_PodiumMoleTbl
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; Address taken by: Run_DrawPodiumMole
 ; ================================================================================================================
 ; C
@@ -7850,6 +7892,7 @@ jr_009_67ef:
 ; Run_SpeedStepTbl
 ; -- cross-references, generated from the code --
 ; Data: 52 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_PlayerRun
 ; ================================================================================================================
 ; C
@@ -7864,6 +7907,7 @@ Run_SpeedStepTbl::
 ; Run_PlayerRun_Tbl6841
 ; -- cross-references, generated from the code --
 ; Data: 7 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_PlayerRun
 ; ================================================================================================================
 ; C: 7 values indexed by the speed level $D002 (0-6): 01 01 01 02 02 03 03, stored to $D008 at every A press of
@@ -7915,6 +7959,7 @@ Run_PlayerJump::
 ; Run_PlayerJump_Tbl687F
 ; -- cross-references, generated from the code --
 ; Data: 52 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_PlayerJump
 ; ================================================================================================================
 ; C: 52 jump heights indexed by the run counter $D003: 24 26 26 26 28 28 28 28 2A x8, 2B x4, 2C x4, 2D x4, 2E x4, 2F
@@ -7973,6 +8018,7 @@ jr_009_68cd:
 ; Run_PlayerAirB_Tbl68DD
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_PlayerAirB
 ; ================================================================================================================
 ; C: 32 bytes indexed by $D007 (0-31): 12 12 12 12 11 11 10 10 0F 0F 0E 0E 0D 0D 0C 0C 0B 0B 0A 0A 09 09 08 08 07 06
@@ -8045,6 +8091,7 @@ jr_009_693c:
 ; Run_SpeedLevelTbl
 ; -- cross-references, generated from the code --
 ; Data: 52 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_PlayerSpeedFromCounter
 ; ================================================================================================================
 ; C: 52 entries indexed by the counter $D003: speed level 0-6 (00 01 01 01 02.. 06); read by
@@ -8060,6 +8107,7 @@ Run_SpeedLevelTbl::
 ; Run_PlayerSpeedFromCounter_Tbl6976
 ; -- cross-references, generated from the code --
 ; Data: 7 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_PlayerSpeedFromCounter
 ; ================================================================================================================
 ; C: 7 values indexed by the speed level $D002: 0E 0E 12 15 20 2A 40, stored to $D004 = the tick step passed to
@@ -8182,6 +8230,7 @@ jr_009_69e8:
 ; Run_PlayerLanding_Tbl69F1
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_PlayerLanding
 ; ================================================================================================================
 ; C: 32 height steps indexed by $D007 (0-31): 12 12 10 10 0E 0E 0A 0A 08 x12, 07 x4, 06 x8; subtracted from the jump
@@ -8225,6 +8274,7 @@ jr_009_6a1e:
 ; Run_ChickPathTblSlow
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_UpdateChick
 ; ================================================================================================================
 ; C
@@ -8236,6 +8286,7 @@ Run_ChickPathTblSlow::
 ; Run_ChickPathTblFast
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_UpdateChick
 ; ================================================================================================================
 ; C
@@ -8277,6 +8328,7 @@ jr_009_6a52:
 ; Run_MolePathTblSlow
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_UpdateMole
 ; ================================================================================================================
 ; C
@@ -8288,6 +8340,7 @@ Run_MolePathTblSlow::
 ; Run_MolePathTblFast
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_UpdateMole
 ; ================================================================================================================
 ; C
@@ -8420,6 +8473,7 @@ jr_009_6ae1:
 ; Run_FlagHoistKeys_StepTbl
 ; -- cross-references, generated from the code --
 ; Data: 52 bytes
+; Shown on: mode $21 state $0C (RUN! RUN! RUN! - result screen)
 ; Address taken by: Run_FlagHoistKeys
 ; ================================================================================================================
 ; C: 52 entries indexed by the flag counter $D04A: 16 x8, 15 x4, 14 x4 ... 8 x4, 7 6 5 4 3 2 1 0 0 0 0 0; an A press
@@ -8435,6 +8489,7 @@ Run_FlagHoistKeys_StepTbl::
 ; Run_FlagHoistKeys_LevelTbl
 ; -- cross-references, generated from the code --
 ; Data: 52 bytes
+; Shown on: mode $21 state $0C (RUN! RUN! RUN! - result screen)
 ; Address taken by: Run_FlagHoistKeys
 ; ================================================================================================================
 ; C: 52 entries indexed by the flag counter $D04A: level 0-6 stored to $D049; byte for byte the same as
@@ -8972,6 +9027,7 @@ jr_009_6d5e:
 ; Run_CelebrationPoseTbl
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $21 state $0C (RUN! RUN! RUN! - result screen)
 ; Address taken by: Run_Celebration
 ; ================================================================================================================
 ; C
@@ -9145,6 +9201,9 @@ jr_009_6e0a:
 ; Run_DrawPlayer_Tbl6E1F
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $21 state $03 (RUN! RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown),
+;     mode $21 state $05 (RUN! RUN! RUN! - ready steady go), mode $21 state $06 (RUN! RUN! RUN! - race loop), mode
+;     $21 state $07 (RUN! RUN! RUN! - race end), mode $21 state $0B (RUN! RUN! RUN! - result setup) (+ 1 more)
 ; Address taken by: Run_DrawPlayer
 ; ================================================================================================================
 ; C: 8 vertical offsets for the metas $13-$1A, added to height/2 by Run_DrawPlayer before the second layer
@@ -9157,6 +9216,9 @@ Run_DrawPlayer_Tbl6E1F::
 ; Run_DrawPlayer_Tbl6E27
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $21 state $03 (RUN! RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown),
+;     mode $21 state $05 (RUN! RUN! RUN! - ready steady go), mode $21 state $06 (RUN! RUN! RUN! - race loop), mode
+;     $21 state $07 (RUN! RUN! RUN! - race end), mode $21 state $0B (RUN! RUN! RUN! - result setup) (+ 1 more)
 ; Address taken by: Run_DrawPlayer
 ; ================================================================================================================
 ; C: 4 vertical offsets for the metas $53-$56: 04 03 04 02 (Run_DrawPlayer) (C)
@@ -9168,6 +9230,9 @@ Run_DrawPlayer_Tbl6E27::
 ; Run_DrawPlayer_Tbl6E2B
 ; -- cross-references, generated from the code --
 ; Data: 52 bytes
+; Shown on: mode $21 state $03 (RUN! RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown),
+;     mode $21 state $05 (RUN! RUN! RUN! - ready steady go), mode $21 state $06 (RUN! RUN! RUN! - race loop), mode
+;     $21 state $07 (RUN! RUN! RUN! - race end), mode $21 state $0B (RUN! RUN! RUN! - result setup) (+ 1 more)
 ; Address taken by: Run_DrawPlayer
 ; ================================================================================================================
 ; C: player animation list ($D009 = pose, step $D004): 13 04 14 04 15 04 16 04 FF 00 (run cycle, loops to 0) / 13 80
@@ -9184,6 +9249,9 @@ Run_DrawPlayer_Tbl6E2B::
 ; Run_DrawPlayer_Tbl6E5F
 ; -- cross-references, generated from the code --
 ; Data: 42 bytes
+; Shown on: mode $21 state $03 (RUN! RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown),
+;     mode $21 state $05 (RUN! RUN! RUN! - ready steady go), mode $21 state $06 (RUN! RUN! RUN! - race loop), mode
+;     $21 state $07 (RUN! RUN! RUN! - race end), mode $21 state $0B (RUN! RUN! RUN! - result setup) (+ 1 more)
 ; Address taken by: Run_DrawPlayer
 ; ================================================================================================================
 ; C: second layer of the player: list of {value, duration} read by Run_SplitScreenLine with the state $D00B; the value
@@ -9240,6 +9308,9 @@ jr_009_6ea1:
 ; Run_DrawChick_Tbl6EB7
 ; -- cross-references, generated from the code --
 ; Data: 98 bytes
+; Shown on: mode $21 state $03 (RUN! RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown),
+;     mode $21 state $05 (RUN! RUN! RUN! - ready steady go), mode $21 state $06 (RUN! RUN! RUN! - race loop), mode
+;     $21 state $07 (RUN! RUN! RUN! - race end), mode $21 state $0B (RUN! RUN! RUN! - result setup) (+ 1 more)
 ; Address taken by: Run_DrawChick
 ; ================================================================================================================
 ; C: chick animation list ($D014 = state, step $D012): animation list read by Run_DrawMeta / Run_SplitScreenLine:
@@ -9300,6 +9371,9 @@ jr_009_6f31:
 ; Run_DrawMoleAndScene_Tbl6F47
 ; -- cross-references, generated from the code --
 ; Data: 70 bytes
+; Shown on: mode $21 state $03 (RUN! RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown),
+;     mode $21 state $05 (RUN! RUN! RUN! - ready steady go), mode $21 state $06 (RUN! RUN! RUN! - race loop), mode
+;     $21 state $07 (RUN! RUN! RUN! - race end), mode $21 state $0B (RUN! RUN! RUN! - result setup) (+ 1 more)
 ; Address taken by: Run_DrawMoleAndScene
 ; ================================================================================================================
 ; C: mole animation list ($D01D = state, step $D01B): animation list read by Run_DrawMeta / Run_SplitScreenLine: pairs
@@ -9371,6 +9445,7 @@ Run_DrawPodiumBanner::
 ; Run_BannerSpriteTbl
 ; -- cross-references, generated from the code --
 ; Data: 28 bytes
+; Shown on: mode $21 state $05 (RUN! RUN! RUN! - ready steady go)
 ; Address taken by: Run_DrawPodiumBanner
 ; ================================================================================================================
 ; C: banner animation list: 00 50 26 03 27 03 28 20 27 03 26 03 00 30 2A 01 29 01 2A 02 2B 10 00 02 00 80 FF 0C (meta
@@ -9465,6 +9540,7 @@ jr_009_7013:
 ; Run_HurdleXTbl
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_DrawHurdles, Run_HurdleCollision
 ; ================================================================================================================
 ; C: $180 $380 $580 $680 $880 $940 $B40 $C40 $D00 $F00 $1000 $1200
@@ -9477,6 +9553,7 @@ Run_HurdleXTbl::
 ; Run_DrawHurdles_Tbl7036
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_DrawHurdles
 ; ================================================================================================================
 ; C: hurdle animation list: 1B 04 FF 00 (still) / 1C 02 1D 02 1E 02 FF 04 (knocked over): animation list read by
@@ -9528,6 +9605,7 @@ Run_DrawFinishLine::
 ; Run_DrawFinishLine_Tbl7069
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_DrawFinishLine
 ; ================================================================================================================
 ; C: finish line animation list: 2D 06 2E 06 2F 06 FF 00 (loop): animation list read by Run_DrawMeta /
@@ -9563,6 +9641,8 @@ Run_DrawFlag::
 ; Run_FlagSpriteTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup), mode $21 state $0C (RUN! RUN! RUN! - result
+;     screen)
 ; Address taken by: Run_DrawFlag
 ; ================================================================================================================
 ; C: flag animation list: 35 08 36 08 37 08 FF 00 (loop; Run_DrawFlag draws it at x = $96, y = height $D048 with the
@@ -9659,6 +9739,8 @@ Run_DrawConfettiSprite::
 ; Run_DrawConfettiSprite_AnimTbl70CC
 ; -- cross-references, generated from the code --
 ; Data: 36 bytes
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup), mode $21 state $0C (RUN! RUN! RUN! - result
+;     screen)
 ; Address taken by: Run_DrawConfettiSprite
 ; ================================================================================================================
 ; C: animation list {meta id, duration} (the pair 'FF, n' jumps to entry n): 49 04 4A 04 4B 04 4C 04 4D 04 4C 04 4B 04
@@ -9709,6 +9791,7 @@ Run_DrawPickedCharacter::
 ; Run_DrawPickedCharacter_Tbl7111
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
+; Shown on: mode $21 state $01 (RUN! RUN! RUN! - pick character)
 ; Address taken by: Run_DrawPickedCharacter
 ; ================================================================================================================
 ; C: animation lists of the character-pick sprite, read by Run_DrawPickedCharacter (listing); the earlier name
@@ -10157,6 +10240,8 @@ jr_009_72bc:
 ; Run_CharacterToGfxIndex_Tbl72C6
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $21 state $02 (RUN! RUN! RUN! - race scene init), mode $21 state $0B (RUN! RUN! RUN! - result
+;     setup)
 ; Address taken by: Run_CharacterToGfxIndex
 ; ================================================================================================================
 ; C: 3 face sets for the Run! characters 0, 1, 2: 6, 3, 8 (set 8 = the Game Face; when it is picked and none is saved,

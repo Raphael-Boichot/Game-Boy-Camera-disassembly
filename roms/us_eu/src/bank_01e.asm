@@ -33,6 +33,7 @@ Gfx_1E_4E00_ResultPic0_StarFace_Tune28::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 48 tiles (768 bytes, INCBIN)
 ; Copied by: Mode17_State00_Init (to $9000, $0300 bytes)
+; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -45,6 +46,7 @@ Gfx_1E_5C00_Mode17_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 88 tiles (1408 bytes, INCBIN)
 ; Copied by: Mode17_State00_Init (to $8a80, $0580 bytes)
+; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -57,6 +59,7 @@ Gfx_1E_5F00_Mode17_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
 ; Copied by: Mode17_State00_Init (to $8000, $0030 bytes)
+; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
@@ -67,6 +70,9 @@ Gfx_1E_6480_Mode17_State00_Init::
 ; Gfx_1E_64B0_Compose_DrawPhotoNumber_AlbumLetter
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; Shown on: mode $17 state $02 (COMPOSE - split cursor), mode $17 state $03 (COMPOSE - split pick1), mode $17
+;     state $04 (COMPOSE - split pick2), mode $17 state $05 (COMPOSE - split pick3), mode $17 state $06 (COMPOSE -
+;     split pick4), mode $17 state $0A (COMPOSE - fusion cursor) (+ 2 more)
 ; Address taken by: Compose_DrawPhotoNumber
 ; ================================================================================================================
 ; C: 2 tiles, the letters A and B (rendered): Compose_DrawPhotoNumber (06:569E) copies 16 bytes from $64B0 + (album 0
@@ -78,6 +84,9 @@ Gfx_1E_64B0_Compose_DrawPhotoNumber_AlbumLetter::
 ; Gfx_1E_64D0_Compose_DrawPhotoNumber_Digits
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
+; Shown on: mode $17 state $02 (COMPOSE - split cursor), mode $17 state $03 (COMPOSE - split pick1), mode $17
+;     state $04 (COMPOSE - split pick2), mode $17 state $05 (COMPOSE - split pick3), mode $17 state $06 (COMPOSE -
+;     split pick4), mode $17 state $0A (COMPOSE - fusion cursor) (+ 2 more)
 ; Address taken by: Compose_DrawPhotoNumber
 ; ================================================================================================================
 ; C: 10 digit tiles 0-9 (rendered): Compose_DrawPhotoNumber copies 16 bytes from $64D0 + digit x 16 for the tens
@@ -90,6 +99,7 @@ Gfx_1E_64D0_Compose_DrawPhotoNumber_Digits::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Mode17_State00_Init (to $80f0, $0010 bytes)
+; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
@@ -101,6 +111,7 @@ Gfx_1E_6570_Mode17_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Mode17_State00_Init (to $8040, $0010 bytes)
+; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
@@ -111,6 +122,7 @@ Gfx_1E_6580_Mode17_State00_Init::
 ; Gfx_1E_6590_Mode17_State00_Init_LowerHalves
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 9 tiles (144 bytes, INCBIN)
+; Shown on: mode $17 state $00 (COMPOSE - init)
 ; Address taken by: Mode17_State00_Init
 ; ================================================================================================================
 ; C: 4 tiles (6590, 65A0, 65B0, 65C0) of which Mode17_State00_Init (06:4D3A-4D62) reads only the second 8 bytes (rows
@@ -340,6 +352,8 @@ Gfx_1E_7D00_Unref::
 ; Copied by: LinkPick_PageTurnNext (to $9840, $0200 bytes), LinkPick_PageTurnPrev (to $9840, $0200 bytes),
 ;     PhotoPicker_PageTransitionNext (to $9840, $0200 bytes), PhotoPicker_PageTransitionPrev (to $9840, $0200
 ;     bytes)
+; Shown on: mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? -
+;     selected), mode $0F state $0C (Delete which photo? - copy browse)
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
 ; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass

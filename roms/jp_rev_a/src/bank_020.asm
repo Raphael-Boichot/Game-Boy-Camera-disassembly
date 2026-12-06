@@ -10,6 +10,7 @@ SECTION "ROM Bank $020", ROMX[$4000], BANK[$20]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode08_State14_CreditsPageB (to $9000, $0800 bytes)
+; Shown on: mode $08 state $14 (USER - credits page b)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State14_CreditsPageB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -21,6 +22,7 @@ Gfx_20_4000_Mode08_State14_CreditsPageB::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
 ; Copied by: Mode08_State14_CreditsPageB (to $8a00, $0600 bytes)
+; Shown on: mode $08 state $14 (USER - credits page b)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State14_CreditsPageB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -32,6 +34,7 @@ Gfx_20_4800_Mode08_State14_CreditsPageB::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode08_State0C_RecordInit (to $9000, $0800 bytes), Mode08_State0F_HiScoreInit (to $9000, $0800 bytes)
+; Shown on: mode $08 state $0C (USER - record init), mode $08 state $0F (USER - hi score init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes
@@ -44,6 +47,7 @@ Gfx_20_4E00_Mode08_State0C_RecordInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
 ; Copied by: Mode08_State0C_RecordInit (to $8800, $0500 bytes), Mode08_State0F_HiScoreInit (to $8800, $0500 bytes)
+; Shown on: mode $08 state $0C (USER - record init), mode $08 state $0F (USER - hi score init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes
@@ -56,6 +60,7 @@ Gfx_20_5600_Mode08_State0C_RecordInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 88 tiles (1408 bytes, INCBIN)
 ; Copied by: Mode08_State06_EditorInit (to $9000, $0580 bytes)
+; Shown on: mode $08 state $06 (USER - editor init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -67,6 +72,7 @@ Gfx_20_5B00_Mode08_State06_EditorInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 68 tiles (1088 bytes, INCBIN)
 ; Copied by: Mode08_State06_EditorInit (to $8000, $0440 bytes)
+; Shown on: mode $08 state $06 (USER - editor init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -78,6 +84,8 @@ Gfx_20_6080_Mode08_State06_EditorInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
 ; Copied by: Kb_Page0_Press_ToPage1 (to $8800, $0300 bytes)
+; Shown on: mode $08 state $06 (USER - editor init), mode $08 state $07 (USER - edit name), mode $08 state $08
+;     (USER - edit sex)
 ; Address taken by: OwnerCard_LoadGenderTiles
 ; ================================================================================================================
 ; C: far pointer loaded by Kb_Page0_Press, OwnerCard_LoadGenderTiles (ld a,BANK; ld hl,ADDR; call banked copy/far
@@ -113,6 +121,7 @@ Sheet_MiscellaneousStampsJpn_20_6524::
 ; Src_20_6660_OwnerCard_LoadBirthNumberTiles
 ; -- cross-references, generated from the code --
 ; Data: binary (32 bytes, INCBIN)
+; Shown on: mode $08 state $06 (USER - editor init), mode $08 state $09 (USER - edit birth date)
 ; Address taken by: OwnerCard_LoadBirthNumberTiles
 ; ================================================================================================================
 ; C: far pointer loaded by OwnerCard_LoadBirthNumberTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -170,6 +179,7 @@ Gfx_20_67C0_Mode08_State06_EditorInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 100 tiles (1600 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $9000, $0640 bytes), Mode15_State05_IntervalInit (to $9000, $0640 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -182,6 +192,7 @@ Gfx_20_6800_Mode15_State01_TimerInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $9720, $0080 bytes), Mode15_State05_IntervalInit (to $9720, $0080 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -194,6 +205,7 @@ Gfx_20_6E40_Mode15_State01_TimerInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $97a0, $0060 bytes), Mode15_State05_IntervalInit (to $97a0, $0060 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -206,6 +218,7 @@ Gfx_20_6EC0_Mode15_State01_TimerInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 28 tiles (448 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $8800, $01c0 bytes), Mode15_State05_IntervalInit (to $8800, $01c0 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -217,6 +230,7 @@ Gfx_20_6F20_Mode15_State01_TimerInit::
 ; Gfx_20_70E0_Mode15_DrawTwoDigitsInterval
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
+; Shown on: mode $15 state $05 (Self-timer - interval init)
 ; Address taken by: Mode15_DrawTwoDigitsInterval
 ; ================================================================================================================
 ; C: digit table: Mode15_DrawTwoDigitsInterval (06:43F3) copies 16 bytes (1 tile) from $70E0 + digit x 16; 10 entries
@@ -228,6 +242,9 @@ Gfx_20_70E0_Mode15_DrawTwoDigitsInterval::
 ; Gfx_20_7180_Mode15_DrawTwoDigits
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 20 tiles (320 bytes, INCBIN)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $02 (Self-timer - timer choose), mode $15
+;     state $05 (Self-timer - interval init), mode $15 state $06 (Self-timer - interval choose), mode $15 state
+;     $07 (Self-timer - shots choose), mode $1E state $00 (Multi-photo print - init) (+ 2 more)
 ; Address taken by: Mode15_DrawTwoDigits, Print_DrawDigitTiles
 ; ================================================================================================================
 ; C: numeral table: Mode15_DrawTwoDigits (06:43BC) splits A into tens and units and copies 32 bytes from $7180 + digit
@@ -284,6 +301,7 @@ Gfx_20_72C0_Mode15_State01_TimerInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $8ff0, $0010 bytes), Mode15_State05_IntervalInit (to $8ff0, $0010 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
@@ -296,6 +314,7 @@ Gfx_20_74F0_Mode15_State01_TimerInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode1D_State01_LoadScreen (to $9000, $0800 bytes)
+; Shown on: mode $1D state $01 (Print job state machine - load screen)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1D_State01_LoadScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 11 replay(s) of the organic corpus, modes 1D (roms/jp_rev_a/experiments/l3_names/)
@@ -307,6 +326,7 @@ Gfx_20_7500_Mode1D_State01_LoadScreen::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 48 tiles (768 bytes, INCBIN)
 ; Copied by: Mode1D_State01_LoadScreen (to $8800, $0400 bytes)
+; Shown on: mode $1D state $01 (Print job state machine - load screen)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1D_State01_LoadScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 11 replay(s) of the organic corpus, modes 1D (roms/jp_rev_a/experiments/l3_names/)

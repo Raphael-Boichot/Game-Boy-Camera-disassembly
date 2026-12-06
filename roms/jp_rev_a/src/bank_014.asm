@@ -218,6 +218,7 @@ Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode0D_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $0D state $00 (Slide-show hub; options and auto-play viewer - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -230,6 +231,7 @@ Gfx_14_5800_Mode0D_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode0D_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $0D state $00 (Slide-show hub; options and auto-play viewer - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -242,6 +244,7 @@ Gfx_14_6000_Mode0D_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode0D_State00_Init (to $8000, $0800 bytes)
+; Shown on: mode $0D state $00 (Slide-show hub; options and auto-play viewer - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -254,6 +257,8 @@ Gfx_14_6800_Mode0D_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 67 tiles (1072 bytes, INCBIN)
 ; Copied by: PenMenu_Build (to $8a00, $0430 bytes)
+; Shown on: mode $10 state $03 (PAINT tool - draw), mode $10 state $04 (PAINT tool - menu size), mode $10 state
+;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1072 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
@@ -266,6 +271,7 @@ Gfx_14_7000_PenMenu_Build::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 27 tiles (432 bytes, INCBIN)
 ; Copied by: Mode10_State02_Setup (to $8e30, $01d0 bytes), Mode10_State0A_SaveResult (to $8e30, $01d0 bytes)
+; Shown on: mode $10 state $02 (PAINT tool - setup), mode $10 state $0A (PAINT tool - save result)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode10_State02_Setup, Mode10_State0A_SaveResult (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
@@ -277,6 +283,8 @@ Gfx_14_7430_Mode10_State02_Setup::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: PenMenu_Build (to $8fe0, $0020 bytes)
+; Shown on: mode $10 state $03 (PAINT tool - draw), mode $10 state $04 (PAINT tool - menu size), mode $10 state
+;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read
 ; in BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
@@ -288,6 +296,8 @@ Gfx_14_75E0_PenMenu_Build::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 11 tiles (176 bytes, INCBIN)
 ; Copied by: PenMenu_Build (to $8a00, $0400 bytes)
+; Shown on: mode $10 state $03 (PAINT tool - draw), mode $10 state $04 (PAINT tool - menu size), mode $10 state
+;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 10
@@ -311,6 +321,8 @@ Sheet_MiscellaneousDoodleRips_14_76B0::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
 ; Copied by: PenMenu_Build (to $8a00, $0430 bytes)
+; Shown on: mode $10 state $03 (PAINT tool - draw), mode $10 state $04 (PAINT tool - menu size), mode $10 state
+;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read
 ; in BGB in 4 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
@@ -333,6 +345,7 @@ Sheet_MiscellaneousDoodleRips_14_7A80::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 13 tiles (208 bytes, INCBIN)
 ; Copied by: Mode10_State02_Setup (to $8900, $00d0 bytes)
+; Shown on: mode $10 state $02 (PAINT tool - setup)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode10_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)

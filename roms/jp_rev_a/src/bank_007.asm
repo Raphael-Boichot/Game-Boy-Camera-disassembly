@@ -576,6 +576,7 @@ jr_007_4352:
 ; Link_DrawAnimatorSlot_Tbl4354
 ; -- cross-references, generated from the code --
 ; Data: 72 bytes
+; Shown on: mode $0E state $00 (Link-cable exchange - init), mode $0E state $01 (Link-cable exchange - handshake)
 ; Address taken by: Link_DrawAnimatorSlot
 ; ================================================================================================================
 ; C: auto: 72 bytes, bytes; referenced by Link_DrawAnimatorSlot. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the
@@ -1453,6 +1454,9 @@ jr_007_4997:
 ; Link_LampScriptTbl
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $0E state $07 (Link-cable exchange - exchange bars a), mode $0E state $08 (Link-cable exchange -
+;     exchange wait a), mode $0E state $0B (Link-cable exchange - exchange bars b), mode $0E state $0C (Link-cable
+;     exchange - exchange wait b), mode $0E state $10 (Link-cable exchange - exchange wait c)
 ; Address taken by: Link_DrawLamps
 ; ================================================================================================================
 ; C: 2-byte steps {flags; duration}; $FF loops
@@ -3052,6 +3056,7 @@ jr_007_52cc:
 ; ViewMenu_TargetModeTbl
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $02 state $02 (VIEW menu - leave)
 ; Address taken by: Mode02_State02_Leave
 ; ================================================================================================================
 ; C: $0A; $0B
@@ -3151,6 +3156,7 @@ ViewMenu_DrawCursor::
 ; ViewMenu_DrawCursor_Tbl5340
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Address taken by: ViewMenu_DrawCursor
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by ViewMenu_DrawCursor. L3 pass 2026-10-26: read in BGB in 35 replay(s) of the
@@ -3163,6 +3169,7 @@ ViewMenu_DrawCursor_Tbl5340::
 ; ViewMenu_DrawCursor_PtrTbl5344
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Address taken by: ViewMenu_DrawCursor
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by ViewMenu_DrawCursor. L3 pass 2026-10-26: read in BGB in 35 replay(s) of
@@ -3206,6 +3213,7 @@ ViewMenu_DrawCursorOnce::
 ; ViewMenu_DrawCursorOnce_Tbl5365
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $02 state $02 (VIEW menu - leave)
 ; Address taken by: ViewMenu_DrawCursorOnce
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by ViewMenu_DrawCursorOnce. L3 pass 2026-10-26: read in BGB in 33 replay(s) of
@@ -3273,6 +3281,7 @@ jr_007_538a:
 ; ViewMenu_AnimateBackground_Map53A6
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Address taken by: ViewMenu_AnimateBackground
 ; ================================================================================================================
 ; C: auto: 24 bytes, tile map; referenced by ViewMenu_AnimateBackground. L3 pass 2026-10-26: read in BGB in 35
@@ -3445,6 +3454,7 @@ jr_007_5481:
 ; SpecialMenu_TargetModeTbl
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $03 state $02 (Special menu - leave)
 ; Address taken by: Mode03_State02_Leave
 ; ================================================================================================================
 ; C: $1A; $17
@@ -3932,6 +3942,8 @@ jr_007_5735:
 ; SpaceFever_ChoiceCursorXTbl
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $07 state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu
+;     b)
 ; Address taken by: SpaceFever_DrawChoiceCursor
 ; ================================================================================================================
 ; C
@@ -3943,6 +3955,8 @@ SpaceFever_ChoiceCursorXTbl::
 ; SpaceFever_DrawChoiceCursor_Tbl5749
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $07 state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu
+;     b)
 ; Address taken by: SpaceFever_DrawChoiceCursor
 ; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by SpaceFever_DrawChoiceCursor. L3 pass 2026-10-26: read in BGB in 12 replay(s)
@@ -4084,6 +4098,7 @@ jr_007_57c5:
 ; SpaceFever_DrawPlayer_Tbl57CA
 ; -- cross-references, generated from the code --
 ; Data: 26 bytes
+; Shown on: mode $07 state $02 (Space Fever II - play)
 ; Address taken by: SpaceFever_DrawPlayer
 ; ================================================================================================================
 ; C: auto: 26 bytes, bytes; referenced by SpaceFever_DrawPlayer. L3 pass 2026-10-26: read in BGB in 13 replay(s) of
@@ -6987,6 +7002,7 @@ jr_007_678b:
 ; SpaceFever_BossHit_Tbl6792
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $02 (Space Fever II - play)
 ; Address taken by: SpaceFever_BossHit
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by SpaceFever_BossHit. L3 pass 2026-10-26: no organic run reached it (BGB
@@ -7245,6 +7261,8 @@ jr_007_68aa:
 ; SpaceFever_DigitTileTbl
 ; -- cross-references, generated from the code --
 ; Data: 22 bytes
+; Shown on: mode $07 state $00 (Space Fever II - init), mode $07 state $01 (Space Fever II - start), mode $07
+;     state $02 (Space Fever II - play)
 ; Address taken by: SpaceFever_DrawDigit
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 07
@@ -7408,6 +7426,7 @@ jr_007_6942:
 ; SpaceFever_BossGfxBankTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $07 state $04 (Space Fever II - target menu b)
 ; Address taken by: SpaceFever_GetBossGfxBank
 ; ================================================================================================================
 ; C: 05 04 06 01
@@ -7900,6 +7919,7 @@ jr_007_6b45:
 ; Mode0D_State00_Init_Gfx6BB3
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $0D state $00 (Slide-show hub; options and auto-play viewer - init)
 ; Address taken by: Mode0D_State00_Init
 ; ================================================================================================================
 ; C: auto: 8 bytes, tile data; referenced by Mode0D_State00_Init. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -8066,6 +8086,7 @@ jr_007_6c6a:
 ; SlideHub_ActorAnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 80 bytes
+; Shown on: mode $0D state $01 (Slide-show hub; options and auto-play viewer - hub)
 ; Address taken by: SlideHub_UpdateActors
 ; ================================================================================================================
 ; C: pairs: sprite id; duration
@@ -8197,6 +8218,7 @@ jr_007_6d3a:
 ; SlideHub_ActorLimitTbl
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $0D state $01 (Slide-show hub; options and auto-play viewer - hub)
 ; Address taken by: SlideHub_WalkActors
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -8209,6 +8231,7 @@ SlideHub_ActorLimitTbl::
 ; SlideHub_WalkActors_Tbl6D42
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $0D state $01 (Slide-show hub; options and auto-play viewer - hub)
 ; Address taken by: SlideHub_WalkActors
 ; ================================================================================================================
 ; C: auto: 2 bytes, bytes; referenced by SlideHub_WalkActors. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -8504,6 +8527,7 @@ jr_007_6ecc:
 ; SlideOptA_ArrowPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a)
 ; Address taken by: SlideOptA_DrawArrow
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -8516,6 +8540,7 @@ SlideOptA_ArrowPosTbl::
 ; SlideOptA_DrawArrow_Tbl6EDA
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a)
 ; Address taken by: SlideOptA_DrawArrow
 ; ================================================================================================================
 ; C: 3 x {meta, duration}: 08/10, 09/0B, 09/FF (the third entry is never used: phase 2 returns before the table is
@@ -8557,6 +8582,7 @@ SlideOptA_DrawValue::
 ; SlideOptA_ValuePosTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a)
 ; Address taken by: SlideOptA_DrawValue
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -8751,6 +8777,7 @@ jr_007_6fe3:
 ; SlideOptB_ArrowPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $0D state $04 (Slide-show hub; options and auto-play viewer - option b)
 ; Address taken by: SlideOptB_DrawArrow
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -8763,6 +8790,7 @@ SlideOptB_ArrowPosTbl::
 ; SlideOptB_DrawArrow_Tbl6FF1
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0D state $04 (Slide-show hub; options and auto-play viewer - option b)
 ; Address taken by: SlideOptB_DrawArrow
 ; ================================================================================================================
 ; C: 3 x {meta, duration}: 0A/10, 0B/0B, 0B/FF (the third entry is never used); read by SlideOptB_DrawArrow (C)
@@ -8805,6 +8833,7 @@ SlideOptB_DrawValue::
 ; SlideOptB_ValuePosTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $0D state $04 (Slide-show hub; options and auto-play viewer - option b)
 ; Address taken by: SlideOptB_DrawValue
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -9224,6 +9253,7 @@ Mode00_State00_Init::
 ; Mode00_State00_Init_Tbl7259
 ; -- cross-references, generated from the code --
 ; Data: 7 bytes
+; Shown on: mode $00 state $00 (Main menu - init)
 ; Address taken by: Mode00_State00_Init
 ; ================================================================================================================
 ; C: auto: 7 bytes, bytes; referenced by Mode00_State00_Init. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the
@@ -10023,6 +10053,7 @@ jr_007_77f9:
 ; MainMenu_ItemModeTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $00 state $08 (Main menu - launch)
 ; Address taken by: Mode00_State08_Launch
 ; ================================================================================================================
 ; C: $01 $02 $07 $04 $06 $03 $05
@@ -10283,6 +10314,7 @@ jr_007_7976:
 ; MainMenu_UpperItem0_AnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot)
 ; Address taken by: MainMenu_DrawUpperItem0
 ; ================================================================================================================
 ; C
@@ -10342,6 +10374,7 @@ jr_007_79d6:
 ; MainMenu_UpperItem1_AnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $00 state $02 (Main menu - item1 view)
 ; Address taken by: MainMenu_DrawUpperItem1
 ; ================================================================================================================
 ; C
@@ -10414,6 +10447,7 @@ jr_007_7a3a:
 ; MainMenu_DrawUpperItem2_Gfx7A43
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $00 state $03 (Main menu - item2 arcade)
 ; Address taken by: MainMenu_DrawUpperItem2
 ; ================================================================================================================
 ; C: auto: 18 bytes, tile data; referenced by MainMenu_DrawUpperItem2. L3 pass 2026-10-26: read in BGB in 14 replay(s)
@@ -10447,6 +10481,7 @@ MainMenu_DrawLowerItem3::
 ; MainMenu_LowerItem3_AnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 30 bytes
+; Shown on: mode $00 state $04 (Main menu - item3 doodle)
 ; Address taken by: MainMenu_DrawLowerItem3
 ; ================================================================================================================
 ; C
@@ -10483,6 +10518,7 @@ MainMenu_DrawLowerItem4::
 ; MainMenu_LowerItem4_AnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 30 bytes
+; Shown on: mode $00 state $05 (Main menu - item4 link)
 ; Address taken by: MainMenu_DrawLowerItem4
 ; ================================================================================================================
 ; C
@@ -10519,6 +10555,7 @@ MainMenu_DrawLowerItem5::
 ; MainMenu_LowerItem5_AnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 30 bytes
+; Shown on: mode $00 state $06 (Main menu - item5 special)
 ; Address taken by: MainMenu_DrawLowerItem5
 ; ================================================================================================================
 ; C
@@ -10555,6 +10592,7 @@ MainMenu_DrawLowerItem6::
 ; MainMenu_LowerItem6_AnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 30 bytes
+; Shown on: mode $00 state $07 (Main menu - item6 edit)
 ; Address taken by: MainMenu_DrawLowerItem6
 ; ================================================================================================================
 ; C
@@ -10692,6 +10730,8 @@ jr_007_7b3d:
 ; MainMenu_IconFrameTbl
 ; -- cross-references, generated from the code --
 ; Data: 152 bytes
+; Shown on: mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05 (Main menu - item4 link), mode $00
+;     state $06 (Main menu - item5 special), mode $00 state $07 (Main menu - item6 edit)
 ; Address taken by: MainMenu_IconCallback4
 ; ================================================================================================================
 ; C: 2-byte entries: sprite; duration; $FF = loop target in the next byte
@@ -10789,6 +10829,7 @@ MainMenu_SlideA_Step::
 ; MainMenu_SlideA_Tbl0
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot)
 ; Address taken by: Mode00_State01_Item0_Shoot
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6B80, 6D80, 6F80, 7180 (frames 1-4 of the 10-frame camera ball head animation 16:6980-7D7F,
@@ -10805,6 +10846,9 @@ MainMenu_SlideA_Tbl0::
 ; MainMenu_SlideA_Tbl1
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $00 state $02 (Main menu - item1 view), mode $00 state $03 (Main menu - item2 arcade), mode $00
+;     state $04 (Main menu - item3 doodle), mode $00 state $05 (Main menu - item4 link), mode $00 state $06 (Main
+;     menu - item5 special), mode $00 state $07 (Main menu - item6 edit)
 ; Address taken by: MainMenu_TransitionToUpperPage, Mode00_State02_Item1_View, Mode00_State03_Item2_Arcade
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6F80, 6D80, 6B80, 6980 (the same frames backwards, frame 0 last); used by the callers
@@ -10925,6 +10969,8 @@ MainMenu_SlideB_Step::
 ; MainMenu_SlideB_Tbl0
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade)
 ; Address taken by: MainMenu_TransitionToLowerPage
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:5A80, 5F80, 6480, 11:4000 (0x500 bytes each, frames 1-4 of the 7-frame strip 16:5580-697F +
@@ -10940,6 +10986,8 @@ MainMenu_SlideB_Tbl0::
 ; MainMenu_SlideB_Tbl1
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05 (Main menu - item4 link), mode $00
+;     state $06 (Main menu - item5 special), mode $00 state $07 (Main menu - item6 edit)
 ; Address taken by: MainMenu_TransitionToUpperPage
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6480, 5F80, 5A80, 5580 (backward); used by the caller 07:776C
@@ -10954,6 +11002,8 @@ MainMenu_SlideB_Tbl1::
 ; MainMenu_SlideB_Tbl2
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade)
 ; Address taken by: MainMenu_TransitionToLowerPage
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 11:4500, 4500, 4A00, 4A00 (each frame twice); used by the caller 07:7425
@@ -10968,6 +11018,8 @@ MainMenu_SlideB_Tbl2::
 ; MainMenu_SlideB_Tbl3
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05 (Main menu - item4 link), mode $00
+;     state $06 (Main menu - item5 special), mode $00 state $07 (Main menu - item6 edit)
 ; Address taken by: MainMenu_TransitionToUpperPage
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 11:4500, 4500, 4000, 4000 (each frame twice, backward); used by the caller 07:775C
@@ -11056,6 +11108,8 @@ MainMenu_SlideC_Step::
 ; MainMenu_SlideC_Tbl0
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade)
 ; Address taken by: MainMenu_TransitionToLowerPage
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 27:54B0, 5830, 5670, 5F30 (map strips of 0x1C0 bytes to $9860); used by the caller 07:742E
@@ -11070,6 +11124,8 @@ MainMenu_SlideC_Tbl0::
 ; MainMenu_SlideC_Tbl1
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05 (Main menu - item4 link), mode $00
+;     state $06 (Main menu - item5 special), mode $00 state $07 (Main menu - item6 edit)
 ; Address taken by: MainMenu_TransitionToUpperPage
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 27:5670, 5830, 54B0, 26:5A60 (map strips of 0x1C0 bytes to $9860, backward); used by the

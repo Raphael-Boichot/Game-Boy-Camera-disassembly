@@ -9,6 +9,7 @@ SECTION "ROM Bank $026", ROMX[$4000], BANK[$26]
 ; Gfx_26_4000_CreditsGirlFrame06
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
+; Shown on: mode $08 state $16
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 6 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
@@ -33,6 +34,7 @@ Map_26_4500_Unused_IconFrame::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 64 tiles (1024 bytes, INCBIN)
 ; Copied by: Mode1A_State03_Browse (to $8b00, $0400 bytes)
+; Shown on: mode $1A state $03
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State03_Browse (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 1A
@@ -56,6 +58,7 @@ Map_26_4C80_ResultScreen_Substate0_Init::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode08_State00_Init (to $9800, $0240 bytes)
+; Shown on: mode $08 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -68,6 +71,7 @@ Map_26_4EC0_Mode08_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Link_ShowScreenA (to $9800, $0240 bytes)
+; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Link_ShowScreenA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: no organic run
 ; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenA; C: the
@@ -80,6 +84,7 @@ Map_26_5100_Link_ShowScreenA::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: Mode02_State00_Init (to $9800, $02c0 bytes)
+; Shown on: mode $02 state $00
 ; ================================================================================================================
 ; C: far pointer loaded by Mode02_State00_Init (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 704 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 35 replay(s) of the organic corpus, modes 02
@@ -91,6 +96,7 @@ Map_26_5340_Mode02_State00_Init::
 ; Src_26_5380_ViewMenu_AnimateBackground_0
 ; -- cross-references, generated from the code --
 ; Data: binary (512 bytes, INCBIN)
+; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
 ; C: target 0 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
@@ -104,6 +110,7 @@ Src_26_5380_ViewMenu_AnimateBackground_0::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode1E_State00_Init (to $9800, $0240 bytes)
+; Shown on: mode $1E state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 36 replay(s) of the organic corpus, modes 02 1E (roms/jp_rev_a/experiments/l3_names/)
@@ -115,6 +122,7 @@ Map_26_5580_Mode1E_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 3 rows of 32 (96 bytes, INCBIN)
 ; Copied by: MainMenu_LoadBackground (to $9800, $0240 bytes)
+; Shown on: mode $00 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -126,6 +134,7 @@ Map_26_57C0_MainMenu_LoadBackground::
 ; Src_26_5820_MainMenu_SlideC_Tbl1_0
 ; -- cross-references, generated from the code --
 ; Data: binary (480 bytes, INCBIN)
+; Shown on: mode $00 state $04, mode $00 state $05, mode $00 state $06, mode $00 state $07
 ; Listed in: MainMenu_SlideC_Tbl1
 ; ================================================================================================================
 ; C: target 7 of the {lo,hi,bank} table 07:7CF9. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the organic
@@ -139,6 +148,7 @@ Src_26_5820_MainMenu_SlideC_Tbl1_0::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode1D_State06_LoadWaitScreen (to $9800, $0240 bytes)
+; Shown on: mode $1D state $06
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06
@@ -151,6 +161,7 @@ Map_26_5A00_Mode1D_State06_LoadWaitScreen::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode08_State12_CreditsEntry (to $9800, $0240 bytes)
+; Shown on: mode $08 state $12, mode $08 state $18
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
 ; C: map 0 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
@@ -164,6 +175,7 @@ Map_26_5C40_CreditsNishimuraDanceMap0::
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: WildFrame_LoadForOptionScreen (to $9840, $0240 bytes), WildFrame_LoadForPrintScreen (to $9840, $0240
 ;     bytes)
+; Shown on: mode $1C state $02, mode $1C state $04, mode $1C state $05
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by WildFrame_LoadForPrintScreen, WildFrame_LoadForOptionScreen
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes
@@ -176,6 +188,7 @@ Map_26_5E80_WildFrame_LoadForPrintScreen::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode08_State0C_RecordInit (to $9800, $0240 bytes)
+; Shown on: mode $08 state $0C
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State0C_RecordInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 3 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
@@ -188,6 +201,7 @@ Map_26_60C0_Mode08_State0C_RecordInit::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Link_ShowScreenB (to $9800, $0240 bytes)
+; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: no organic run
 ; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenB
@@ -200,6 +214,7 @@ Map_26_6300_Link_ShowScreenB::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode1F_State00_TitleInit (to $9800, $0240 bytes)
+; Shown on: mode $1F state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State00_TitleInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
 ; reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -212,6 +227,7 @@ Map_26_6540_Mode1F_State00_TitleInit::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode19_State00_CopyrightScreens (to $9800, $0240 bytes)
+; Shown on: mode $19 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode19_State00_CopyrightScreens (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in 205 replay(s) of the organic corpus, modes 19 (roms/jp_rev_a/experiments/l3_names/)
@@ -223,6 +239,7 @@ Map_26_6780_Mode19_State00_CopyrightScreens::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode21_State0B_ResultSetup (to $9800, $0240 bytes)
+; Shown on: mode $21 state $0B
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
@@ -235,6 +252,7 @@ Map_26_69C0_Mode21_State0B_ResultSetup::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode16_State08_StartShoot (to $9800, $0240 bytes)
+; Shown on: mode $16 state $08
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode16_State08_StartShoot (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
 ; reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -258,6 +276,7 @@ Map_26_6E40_Unused_Picture::
 ; Map_26_7080_CreditsNishimuraDanceMap2
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; Shown on: mode $08 state $18
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
 ; C: map 2 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
@@ -269,6 +288,7 @@ Map_26_7080_CreditsNishimuraDanceMap2::
 ; Map_26_72C0_CreditsNishimuraDanceMap3
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; Shown on: mode $08 state $18
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
 ; C: map 3 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
@@ -280,6 +300,7 @@ Map_26_72C0_CreditsNishimuraDanceMap3::
 ; Map_26_7500_CreditsNishimuraDanceMap4
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; Shown on: mode $08 state $18
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
 ; C: map 4 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
@@ -291,6 +312,7 @@ Map_26_7500_CreditsNishimuraDanceMap4::
 ; Map_26_7740_Parlor_Page2
 ; -- cross-references, generated from the code --
 ; Data: tile map, 564 bytes (564 bytes, INCBIN)
+; Shown on: mode $01 state $00, mode $01 state $03, mode $01 state $06
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: the BG map of parlor page 2: the map pointer of the page-2 record of Parlor_PageTbl (listing: dwb
@@ -316,6 +338,7 @@ Map_26_7974_Fill::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode04_State00_Init (to $9800, $0240 bytes)
+; Shown on: mode $04 state $00
 ; ================================================================================================================
 ; C: loaded by Mem_CopyFromBank at 03:7B3D: Map $240 bytes to $9800 (this build's trace)
 Map_26_7980_Mode04_State00_Init::
@@ -363,6 +386,7 @@ Gfx_26_7BC0_Album_LoadNumeralTileB::
 ; Map_26_7DC0_MainMenuAndUserMap
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
 ; C: $240 B = 18 rows of 32: a BG map read by MainMenu_LoadBackground and Mode08_State00_Init (the USER planet map);

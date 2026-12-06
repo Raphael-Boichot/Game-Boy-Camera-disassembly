@@ -10,6 +10,7 @@ SECTION "ROM Bank $013", ROMX[$4000], BANK[$13]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode02_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $02 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode02_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
@@ -21,6 +22,7 @@ Gfx_13_4000_Mode02_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode02_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $02 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode02_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -33,6 +35,7 @@ Gfx_13_4800_Mode02_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode02_State00_Init (to $8000, $0800 bytes)
+; Shown on: mode $02 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode02_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -46,6 +49,7 @@ Gfx_13_5000_Mode02_State00_Init::
 ; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
 ; Copied by: LinkPick_Substate0_Init (to $8000, $1000 bytes), Mode0F_State00_Init (to $8000, $1000 bytes),
 ;     Mode0F_State01_ReInit (to $8000, $1000 bytes), PhotoPicker_Init (to $8000, $1000 bytes)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $0C
 ; Address taken by: LinkPick_PageTilesLeft, LinkPick_PageTilesRight, PhotoPicker_LoadPageTabs2For,
 ;     PhotoPicker_LoadPageTabsFor
 ; ================================================================================================================
@@ -59,6 +63,7 @@ Gfx_13_5800_Mode0F_State00_Init::
 ; Gfx_13_5830_PhotoPicker_LoadPageTabsFor
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 5 tiles (80 bytes, INCBIN)
+; Shown on: mode $0F state $02, mode $0F state $03, mode $0F state $0C
 ; Address taken by: LinkPick_PageTilesLeft, LinkPick_PageTilesRight, PhotoPicker_LoadPageTabs2For,
 ;     PhotoPicker_LoadPageTabsFor
 ; ================================================================================================================
@@ -73,6 +78,7 @@ Gfx_13_5830_PhotoPicker_LoadPageTabsFor::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 13 tiles (208 bytes, INCBIN)
 ; Copied by: Mode0F_State0A_EraseAll (to $8080, $0600 bytes)
+; Shown on: mode $0F state $0A
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0F_State0A_EraseAll (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 83 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C
@@ -84,6 +90,7 @@ Gfx_13_5880_Mode0F_State0A_EraseAll::
 ; Gfx_13_5950_Mode0F_DrawCopyCount
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 53 tiles (848 bytes, INCBIN)
+; Shown on: mode $0F state $0E
 ; Address taken by: Mode0F_DrawCopyCount
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0F_DrawCopyCount (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -120,6 +127,8 @@ Gfx_13_5D00_PhotoPicker_Init_Cont::
 ; Src_13_6400_PhotoPicker_LoadPageThumbs
 ; -- cross-references, generated from the code --
 ; Data: binary (1024 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $02, mode $0F state $03, mode $0F state $09,
+;     mode $0F state $0A (+ 2 more)
 ; Address taken by: LinkPick_LoadPageThumbs, PhotoPicker_LoadPageThumbs
 ; ================================================================================================================
 ; C: far pointer loaded by LinkPick_LoadPageThumbs, PhotoPicker_LoadPageThumbs (ld a,BANK; ld hl,ADDR; call banked
@@ -132,6 +141,7 @@ Src_13_6400_PhotoPicker_LoadPageThumbs::
 ; Gfx_13_6800_Icon04_44DC
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $03, mode $0F state $0A
 ; Listed in: LinkPick_LoadIcon_Gfx4FB3, PhotoPicker_IconTbl
 ; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 04:44DC, 256 bytes each (constant pitch); C: entry 0 of this build's table
@@ -143,6 +153,7 @@ Gfx_13_6800_Icon04_44DC::
 ; Gfx_13_6900_Icon04_44DC
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $03, mode $0F state $0A
 ; Listed in: LinkPick_LoadIcon_Gfx4FB3, PhotoPicker_IconTbl
 ; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 04:44DC, 256 bytes each (constant pitch); C: entry 1 of this build's table
@@ -154,6 +165,7 @@ Gfx_13_6900_Icon04_44DC::
 ; Gfx_13_6A00_Icon04_44DC
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $03, mode $0F state $0A
 ; Listed in: LinkPick_LoadIcon_Gfx4FB3, PhotoPicker_IconTbl
 ; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 04:44DC, 256 bytes each (constant pitch); C: entry 2 of this build's table
@@ -165,6 +177,7 @@ Gfx_13_6A00_Icon04_44DC::
 ; Gfx_13_6B00_Icon04_44DC
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $03, mode $0F state $0A
 ; Listed in: PhotoPicker_IconTbl
 ; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 04:44DC, 256 bytes each (constant pitch); C: entry 3 of this build's table
@@ -176,6 +189,7 @@ Gfx_13_6B00_Icon04_44DC::
 ; Gfx_13_6C00_Icon04_44DC
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $03, mode $0F state $0A
 ; Listed in: LinkPick_LoadIcon_Gfx4FB3, PhotoPicker_IconTbl
 ; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 04:44DC, 256 bytes each (constant pitch); C: entry 4 of this build's table
@@ -187,6 +201,7 @@ Gfx_13_6C00_Icon04_44DC::
 ; Gfx_13_6D00_Icon04_44DC
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $0F state $00, mode $0F state $01, mode $0F state $03, mode $0F state $0A
 ; Listed in: LinkPick_LoadIcon_Gfx4FB3, PhotoPicker_IconTbl
 ; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 04:44DC, 256 bytes each (constant pitch); C: entry 5 of this build's table
@@ -228,6 +243,7 @@ Gfx_13_6E00_Icon04_44DC::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode08_CreditsReal (to $9000, $0800 bytes)
+; Shown on: mode $08 state $12
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_CreditsReal (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 6 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -239,6 +255,7 @@ Gfx_13_7000_Mode08_CreditsReal::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode08_CreditsReal (to $8800, $0800 bytes)
+; Shown on: mode $08 state $12
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_CreditsReal (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 6 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)

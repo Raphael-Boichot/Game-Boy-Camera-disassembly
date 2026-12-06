@@ -9,6 +9,9 @@ SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
 ; Gfx_10_4000_StockFace4_Expr0
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 4, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 4/0); the same bytes as
@@ -20,6 +23,9 @@ Gfx_10_4000_StockFace4_Expr0::
 ; Gfx_10_4380_StockFace4_Expr1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 4, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 4/1); the same bytes as
@@ -31,6 +37,9 @@ Gfx_10_4380_StockFace4_Expr1::
 ; Gfx_10_4700_StockFace4_Expr2
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 4, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 4/2); the same bytes as
@@ -42,6 +51,9 @@ Gfx_10_4700_StockFace4_Expr2::
 ; Gfx_10_4A80_StockFace4_Expr3
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 4, expression 3 (StockFace_GfxTbl entry 4/3; $380 B): the face shown when the ball is missed
@@ -53,6 +65,9 @@ Gfx_10_4A80_StockFace4_Expr3::
 ; Gfx_10_4E00_StockFace5_Expr0
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 5, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 5/0); not in the Japanese ROM;
@@ -65,6 +80,9 @@ Gfx_10_4E00_StockFace5_Expr0::
 ; Gfx_10_5180_StockFace5_Expr1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 5, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 5/1); not in the Japanese ROM;
@@ -77,6 +95,9 @@ Gfx_10_5180_StockFace5_Expr1::
 ; Gfx_10_5500_StockFace5_Expr2
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 5, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 5/2); not in the Japanese ROM;
@@ -89,6 +110,9 @@ Gfx_10_5500_StockFace5_Expr2::
 ; Gfx_10_5880_StockFace5_Expr3
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 5, expression 3 (StockFace_GfxTbl entry 5/3; $380 B): the face shown when the ball is missed
@@ -101,6 +125,7 @@ Gfx_10_5880_StockFace5_Expr3::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 360 tiles (5760 bytes, INCBIN)
 ; Copied by: Mode1F_State00_TitleInit (to $8000, $1800 bytes)
+; Shown on: mode $1F state $00 (D.J. - title init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State00_TitleInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
 ; reached by the 206 BGB replays; read in the organic runs of the core emulator

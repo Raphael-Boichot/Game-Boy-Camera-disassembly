@@ -40,6 +40,9 @@ WildFrame2_TilesTail::
 ; WildFrame3_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 280 tiles (4480 bytes, INCBIN)
+; Shown on: mode $1C state $02 (Print one photo - show print screen), mode $1C state $04 (Print one photo -
+;     options menu), mode $1C state $05 (Print one photo - option density), mode $1C state $08 (Print one photo -
+;     print job)
 ; Listed in: WildFrame_PageSrcTbl
 ; ================================================================================================================
 ; C: sheet tiles 0-279
@@ -70,6 +73,9 @@ WildFrame3_TilesTail::
 ; WildFrame4_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 280 tiles (4480 bytes, INCBIN)
+; Shown on: mode $1C state $02 (Print one photo - show print screen), mode $1C state $04 (Print one photo -
+;     options menu), mode $1C state $05 (Print one photo - option density), mode $1C state $08 (Print one photo -
+;     print job)
 ; Listed in: WildFrame_PageSrcTbl
 ; ================================================================================================================
 ; C: sheet tiles 0-279
@@ -100,6 +106,9 @@ WildFrame4_TilesTail::
 ; WildFrame5_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Shown on: mode $1C state $02 (Print one photo - show print screen), mode $1C state $04 (Print one photo -
+;     options menu), mode $1C state $05 (Print one photo - option density), mode $1C state $08 (Print one photo -
+;     print job)
 ; Listed in: WildFrame_PageSrcTbl
 ; ================================================================================================================
 ; C: sheet tiles 0-279

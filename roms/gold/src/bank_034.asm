@@ -9,6 +9,8 @@ SECTION "ROM Bank $034", ROMX[$4000], BANK[$34]
 ; Border00_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 0 of Border_SrcTbl (08:511F); C: entry 00 of Border_SrcTbl points here
@@ -19,6 +21,8 @@ Border00_Tiles::
 ; Border00_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 0 of Border_SrcTbl (08:511F); C: entry 00 of Border_SrcTbl points here
@@ -29,6 +33,8 @@ Border00_Map::
 ; Border01_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 1 of Border_SrcTbl (08:511F); C: entry 01 of Border_SrcTbl points here
@@ -39,6 +45,8 @@ Border01_Tiles::
 ; Border01_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 1 of Border_SrcTbl (08:511F); C: entry 01 of Border_SrcTbl points here
@@ -49,6 +57,8 @@ Border01_Map::
 ; Border02_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 2 of Border_SrcTbl (08:511F)
@@ -59,6 +69,8 @@ Border02_Tiles::
 ; Border02_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 2 of Border_SrcTbl (08:511F)
@@ -69,6 +81,8 @@ Border02_Map::
 ; Border03_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 3 of Border_SrcTbl (08:511F)
@@ -79,6 +93,8 @@ Border03_Tiles::
 ; Border03_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 3 of Border_SrcTbl (08:511F)
@@ -89,6 +105,8 @@ Border03_Map::
 ; Border04_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 4 of Border_SrcTbl (08:511F)
@@ -99,6 +117,8 @@ Border04_Tiles::
 ; Border04_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 4 of Border_SrcTbl (08:511F)
@@ -109,6 +129,8 @@ Border04_Map::
 ; Border05_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 5 of Border_SrcTbl (08:511F)
@@ -119,6 +141,8 @@ Border05_Tiles::
 ; Border05_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 5 of Border_SrcTbl (08:511F)
@@ -129,6 +153,8 @@ Border05_Map::
 ; Border06_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 6 of Border_SrcTbl (08:511F); C: entry 06 of Border_SrcTbl points here
@@ -139,6 +165,8 @@ Border06_Tiles::
 ; Border06_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 6 of Border_SrcTbl (08:511F); C: entry 06 of Border_SrcTbl points here
@@ -149,6 +177,8 @@ Border06_Map::
 ; Border07_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 7 of Border_SrcTbl (08:511F)
@@ -159,6 +189,8 @@ Border07_Tiles::
 ; Border07_Map
 ; -- cross-references, generated from the code --
 ; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 7 of Border_SrcTbl (08:511F)
@@ -169,6 +201,8 @@ Border07_Map::
 ; Border08_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Shown on: mode $0A state $02, mode $0A state $03, mode $0A state $04, mode $0F state $05, mode $12 state $11,
+;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
 ; C: entry 8 of Border_SrcTbl (08:511F); C: entry 08 of Border_SrcTbl points here

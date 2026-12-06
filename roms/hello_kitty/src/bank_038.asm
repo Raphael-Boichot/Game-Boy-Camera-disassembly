@@ -9,6 +9,7 @@ SECTION "ROM Bank $038", ROMX[$4000], BANK[$38]
 ; Gfx_38_4000_Mode11_StrawberryChannel_State04
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State04

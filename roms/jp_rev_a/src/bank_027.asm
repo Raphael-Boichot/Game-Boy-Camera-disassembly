@@ -9,6 +9,7 @@ SECTION "ROM Bank $027", ROMX[$4000], BANK[$27]
 ; Gfx_27_4000_CreditsNishimuraDanceFrame02
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 71 tiles (1136 bytes, INCBIN)
+; Shown on: mode $08 state $17 (USER - credits dancing man)
 ; Listed in: Credits_NishimuraDanceFrameTbl
 ; ================================================================================================================
 ; C: frame 2 of the dancing man (Kentaro Nishimura, credited CORDINATOR (sic) and SOUND COMPOSER; the "Miyamoto"
@@ -24,6 +25,10 @@ Gfx_27_4000_CreditsNishimuraDanceFrame02::
 ; Copied by: Album_LoadBorderScreen (to $9800, $02c0 bytes), Album_LoadSliderScreen (to $9800, $02c0 bytes),
 ;     Album_ShowPageScreen (to $9800, $02c0 bytes), Album_ShowPageScreenB (to $9800, $02c0 bytes),
 ;     Mode0A_State03_SliderBrowse (to $9800, $02c0 bytes), Mode0D_State06_PlayInit (to $9800, $02c0 bytes)
+; Shown on: mode $09 state $01 (Album viewer with the edit pages - slider browse), mode $09 state $02 (Album
+;     viewer with the edit pages - photo arrows), mode $0A state $03 (VIEW album - slider browse), mode $0A state
+;     $04 (VIEW album - photo arrows), mode $0D state $06 (Slide-show hub; options and auto-play viewer - play
+;     init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Album_ShowPageScreen, Album_ShowPageScreenB, Mode0A_State03_SliderBrowse,
 ; Album_LoadSliderScreen, Album_LoadBorderScreen, Mode0D_State06_PlayInit (roms/jp_rev_a/assets/catalog_jp.csv). L3
@@ -36,6 +41,8 @@ Map_27_4470_Mode0D_State06_PlayInit::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: Mode1C_DrawOptionScreen (to $9800, $02c0 bytes), Mode1C_DrawPrintScreen (to $9800, $02c0 bytes)
+; Shown on: mode $1C state $03 (Print one photo - print main), mode $1C state $04 (Print one photo - options
+;     menu), mode $1C state $05 (Print one photo - option density)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1C_DrawOptionScreen, Mode1C_DrawPrintScreen (ld a,BANK; ld hl,ADDR; call banked
 ; copy/far call). L3 pass 2026-10-26: read in BGB in 71 replay(s) of the organic corpus, modes 09 0A 1C
@@ -49,6 +56,8 @@ Map_27_4472_Mode1C_DrawOptionScreen::
 ; Data: tile map, 638 bytes (638 bytes, INCBIN)
 ; Copied by: Mode0E_State04_PickDone (to $9800, $02c0 bytes), Mode0E_State0D_PickSecond (to $9800, $02c0 bytes),
 ;     Mode17_State08_Split_Build (to $9800, $02c0 bytes), Mode17_State0E_Fusion_Build (to $9800, $02c0 bytes)
+; Shown on: mode $0E state $04 (Link-cable exchange - pick done), mode $0E state $0D (Link-cable exchange - pick
+;     second), mode $17 state $08 (COMPOSE - split build), mode $17 state $0E (COMPOSE - fusion build)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode17_State08_Split_Build, Mode17_State0E_Fusion_Build, Mode0E_State04_PickDone,
 ; Mode0E_State0D_PickSecond (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 71
@@ -83,6 +92,7 @@ Map_27_4772_BlankRows::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode04_State00_Init (to $9800, $0240 bytes)
+; Shown on: mode $04 state $00 (STAMP / PAINT tool pick - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode04_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 37 replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/)
@@ -93,6 +103,7 @@ Map_27_4870_Mode04_State00_Init::
 ; TileSet_27_4AB0
 ; -- cross-references, generated from the code --
 ; Data: binary (512 bytes, INCBIN)
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl6650
 ; ================================================================================================================
 ; C: small 2bpp tile set (round shapes, then $FF / $00 filler) read in part only by forced runs; it start. L3 pass
@@ -107,6 +118,8 @@ TileSet_27_4AB0::
 ; Copied by: LinkPick_PageTurnNext (to $9840, $0200 bytes), LinkPick_PageTurnPrev (to $9840, $0200 bytes),
 ;     PhotoPicker_PageTransitionNext (to $9840, $0200 bytes), PhotoPicker_PageTransitionPrev (to $9840, $0200
 ;     bytes)
+; Shown on: mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? -
+;     selected), mode $0F state $0C (Delete which photo? - copy browse)
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
 ; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
@@ -121,6 +134,8 @@ Map_27_4CB0_PhotoPicker_PageTransitionPrev::
 ; Copied by: LinkPick_PageTurnNext (to $9840, $0200 bytes), LinkPick_PageTurnPrev (to $9840, $0200 bytes),
 ;     PhotoPicker_PageTransitionNext (to $9840, $0200 bytes), PhotoPicker_PageTransitionPrev (to $9840, $0200
 ;     bytes)
+; Shown on: mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? -
+;     selected), mode $0F state $0C (Delete which photo? - copy browse)
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
 ; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
@@ -135,6 +150,8 @@ Map_27_4EB0_PhotoPicker_PageTransitionPrev::
 ; Copied by: LinkPick_PageTurnNext (to $9840, $0200 bytes), LinkPick_PageTurnPrev (to $9840, $0200 bytes),
 ;     PhotoPicker_PageTransitionNext (to $9840, $0200 bytes), PhotoPicker_PageTransitionPrev (to $9840, $0200
 ;     bytes)
+; Shown on: mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? -
+;     selected), mode $0F state $0C (Delete which photo? - copy browse)
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
 ; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
@@ -149,6 +166,8 @@ Map_27_50B0_PhotoPicker_PageTransitionPrev::
 ; Copied by: LinkPick_PageTurnNext (to $9840, $0200 bytes), LinkPick_PageTurnPrev (to $9840, $0200 bytes),
 ;     PhotoPicker_PageTransitionNext (to $9840, $0200 bytes), PhotoPicker_PageTransitionPrev (to $9840, $0200
 ;     bytes)
+; Shown on: mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? -
+;     selected), mode $0F state $0C (Delete which photo? - copy browse)
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
 ; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
@@ -160,6 +179,9 @@ Map_27_52B0_PhotoPicker_PageTransitionPrev::
 ; Src_27_54B0_Tbl7CF9_0
 ; -- cross-references, generated from the code --
 ; Data: binary (448 bytes, INCBIN)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade), mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05
+;     (Main menu - item4 link), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; Listed in: MainMenu_SlideC_Tbl0, MainMenu_SlideC_Tbl1
 ; ================================================================================================================
 ; C: target 0 of the {lo,hi,bank} table 07:7CF9; extent not known: runs to the next pointer or asset. L3 pass
@@ -171,6 +193,9 @@ Src_27_54B0_Tbl7CF9_0::
 ; Src_27_5670_Tbl7CF9_2
 ; -- cross-references, generated from the code --
 ; Data: binary (448 bytes, INCBIN)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade), mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05
+;     (Main menu - item4 link), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; Listed in: MainMenu_SlideC_Tbl0, MainMenu_SlideC_Tbl1
 ; ================================================================================================================
 ; C: target 2 of the {lo,hi,bank} table 07:7CF9; extent not known: runs to the next pointer or asset. L3 pass
@@ -182,6 +207,9 @@ Src_27_5670_Tbl7CF9_2::
 ; Src_27_5830_Tbl7CF9_1
 ; -- cross-references, generated from the code --
 ; Data: binary (448 bytes, INCBIN)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade), mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05
+;     (Main menu - item4 link), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; Listed in: MainMenu_SlideC_Tbl0, MainMenu_SlideC_Tbl1
 ; ================================================================================================================
 ; C: target 1 of the {lo,hi,bank} table 07:7CF9; extent not known: runs to the next pointer or asset. L3 pass
@@ -194,6 +222,7 @@ Src_27_5830_Tbl7CF9_1::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
 ; Copied by: Mode1F_State04_PerformanceSetup (to $9e00, $01c0 bytes)
+; Shown on: mode $1F state $04 (D.J. - performance setup)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State04_PerformanceSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -206,6 +235,7 @@ Map_27_59F0_Mode1F_State04_PerformanceSetup::
 ; -- cross-references, generated from the code --
 ; Data: binary (256 bytes, INCBIN)
 ; Copied by: DjPerf_Equaliser (to wBgRowBuffer, $0014 bytes)
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; ================================================================================================================
 ; C: far pointer loaded by DjPerf_Equaliser (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -217,6 +247,8 @@ Src_27_5AB0_DjPerf_Equaliser::
 ; Mask_27_5BB0_Img_AndMaskTiles_Oval
 ; -- cross-references, generated from the code --
 ; Data: binary (448 bytes, INCBIN)
+; Shown on: mode $14 state $01 (Live view and shutter - live view), mode $14 state $07 (Live view and shutter -
+;     option palette), mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Img_AndMaskTiles_Bank27
 ; ================================================================================================================
 ; C: 448 bytes = 56 tile masks x 8 bytes (one mask byte per tile row, the same byte for both bit planes), 8 x 7 tiles
@@ -230,6 +262,7 @@ Mask_27_5BB0_Img_AndMaskTiles_Oval::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 7 rows of 32 (224 bytes, INCBIN)
 ; Copied by: Mode1F_State05_Performance (to $9c00, $00e0 bytes)
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State05_Performance (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 224
 ; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
@@ -242,6 +275,7 @@ Map_27_5D70_Mode1F_State05_Performance::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 7 rows of 32 (224 bytes, INCBIN)
 ; Copied by: Mode1F_State06_SavePanel (to $9c00, $00e0 bytes)
+; Shown on: mode $1F state $06 (D.J. - save panel)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State06_SavePanel (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 224
 ; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
@@ -254,6 +288,8 @@ Map_27_5E50_Mode1F_State06_SavePanel::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 14 rows of 32 (448 bytes, INCBIN)
 ; Copied by: MainMenu_LoadBackground (to $9860, $01c0 bytes)
+; Shown on: mode $00 state $00 (Main menu - init), mode $00 state $01 (Main menu - item0 shoot), mode $00 state
+;     $02 (Main menu - item1 view), mode $00 state $03 (Main menu - item2 arcade)
 ; Listed in: MainMenu_SlideC_Tbl0
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
@@ -265,6 +301,7 @@ Map_27_5F30_MainMenu_LoadBackground::
 ; Src_27_60F0_Tbl53A6_7
 ; -- cross-references, generated from the code --
 ; Data: binary (384 bytes, INCBIN)
+; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Listed in: ViewMenu_AnimateBackground_Map53A6
 ; ================================================================================================================
 ; C: target 7 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
@@ -276,6 +313,7 @@ Src_27_60F0_Tbl53A6_7::
 ; Src_27_6270_Tbl53A6_6
 ; -- cross-references, generated from the code --
 ; Data: binary (384 bytes, INCBIN)
+; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Listed in: ViewMenu_AnimateBackground_Map53A6
 ; ================================================================================================================
 ; C: target 6 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
@@ -287,6 +325,7 @@ Src_27_6270_Tbl53A6_6::
 ; Src_27_63F0_Tbl53A6_1
 ; -- cross-references, generated from the code --
 ; Data: binary (384 bytes, INCBIN)
+; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Listed in: ViewMenu_AnimateBackground_Map53A6
 ; ================================================================================================================
 ; C: target 1 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
@@ -298,6 +337,7 @@ Src_27_63F0_Tbl53A6_1::
 ; Src_27_6570_Tbl53A6_2
 ; -- cross-references, generated from the code --
 ; Data: binary (384 bytes, INCBIN)
+; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Listed in: ViewMenu_AnimateBackground_Map53A6
 ; ================================================================================================================
 ; C: target 2 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
@@ -309,6 +349,7 @@ Src_27_6570_Tbl53A6_2::
 ; Src_27_66F0_Tbl53A6_5
 ; -- cross-references, generated from the code --
 ; Data: binary (1024 bytes, INCBIN)
+; Shown on: mode $02 state $01 (VIEW menu - choose), mode $07 state $02 (Space Fever II - play)
 ; Address taken by: SpaceFever_DrawBestHud, SpaceFever_DrawGameOverHud
 ; Listed in: ViewMenu_AnimateBackground_Map53A6
 ; ================================================================================================================
@@ -321,6 +362,8 @@ Src_27_66F0_Tbl53A6_5::
 ; Src_27_6AF0_Tbl539D_38
 ; -- cross-references, generated from the code --
 ; Data: binary (288 bytes, INCBIN)
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
 ; C: target 38 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
@@ -333,6 +376,8 @@ Src_27_6AF0_Tbl539D_38::
 ; Src_27_6C10_Tbl539D_35
 ; -- cross-references, generated from the code --
 ; Data: binary (288 bytes, INCBIN)
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
 ; C: target 35 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
@@ -346,6 +391,7 @@ Src_27_6C10_Tbl539D_35::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 9 rows of 32 (288 bytes, INCBIN)
 ; Copied by: Mode12_State1D_SortDialogOpen (to $9c00, $0120 bytes)
+; Shown on: mode $12 state $1D (Slide-show / animation editor - sort dialog open)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12
@@ -358,6 +404,7 @@ Map_27_6D30_Mode12_State1D_SortDialogOpen::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 9 rows of 32 (288 bytes, INCBIN)
 ; Copied by: Mode12_State17_ExitDialogOpen (to $9c00, $0120 bytes)
+; Shown on: mode $12 state $17 (Slide-show / animation editor - exit dialog open)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State17_ExitDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 12
@@ -369,6 +416,8 @@ Map_27_6E50_Mode12_State17_ExitDialogOpen::
 ; Src_27_6F70_Tbl539D_36
 ; -- cross-references, generated from the code --
 ; Data: binary (288 bytes, INCBIN)
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
 ; C: target 36 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
@@ -394,6 +443,7 @@ Map_27_7090_SaveDialog_Substate0_Init::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 9 rows of 32 (288 bytes, INCBIN)
 ; Copied by: Stamp_ReloadTilemapIfDifferent (to $9c00, $0120 bytes)
+; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; ================================================================================================================
 ; C: far pointer loaded by Stamp_ReloadTilemapIfDifferent (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 288 from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the
@@ -405,6 +455,8 @@ Map_27_71B0_Stamp_ReloadTilemapIfDifferent::
 ; Src_27_72D0_Tbl539D_34
 ; -- cross-references, generated from the code --
 ; Data: binary (288 bytes, INCBIN)
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
 ; C: target 34 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
@@ -416,6 +468,8 @@ Src_27_72D0_Tbl539D_34::
 ; Src_27_73F0_Tbl539D_37
 ; -- cross-references, generated from the code --
 ; Data: binary (288 bytes, INCBIN)
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
 ; C: target 37 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
@@ -429,6 +483,7 @@ Src_27_73F0_Tbl539D_37::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 9 rows of 32 (288 bytes, INCBIN)
 ; Copied by: Mode12_State14_SaveDialogOpen (to $9c00, $0120 bytes)
+; Shown on: mode $12 state $14 (Slide-show / animation editor - save dialog open)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State14_SaveDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 12
@@ -441,6 +496,7 @@ Map_27_7510_Mode12_State14_SaveDialogOpen::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
 ; Copied by: Mode1A_State09_ExitDialog (to $9c00, $0120 bytes)
+; Shown on: mode $1A state $09 (Select photo / edit the five hot spots - exit dialog)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 288
 ; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1A
@@ -453,6 +509,7 @@ Map_27_7630_Mode1A_State09_ExitDialog::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 3 rows of 32 (96 bytes, INCBIN)
 ; Copied by: HotSpotEd_DialogChoiceB (to $9c80, $0040 bytes)
+; Shown on: mode $1A state $0A (Select photo / edit the five hot spots - delete dialog)
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_DialogChoiceB (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1A
@@ -465,6 +522,8 @@ Map_27_76B0_HotSpotEd_DialogChoiceB::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: HotSpotEd_DialogChoiceB (to $9c80, $0040 bytes), Mode1A_State09_ExitDialog (to $9c80, $0040 bytes)
+; Shown on: mode $1A state $09 (Select photo / edit the five hot spots - exit dialog), mode $1A state $0A (Select
+;     photo / edit the five hot spots - delete dialog)
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_DialogChoiceB, Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked
 ; copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic
@@ -477,6 +536,7 @@ Map_27_7710_Mode1A_State09_ExitDialog::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
 ; Copied by: Mode1A_State03_Browse (to $9c00, $0120 bytes)
+; Shown on: mode $1A state $03 (Select photo / edit the five hot spots - browse)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State03_Browse (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 288 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 1A
@@ -489,6 +549,7 @@ Map_27_7750_Mode1A_State03_Browse::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 3 rows of 32 (96 bytes, INCBIN)
 ; Copied by: HotSpotEd_DialogChoiceA (to $9c80, $0040 bytes)
+; Shown on: mode $1A state $09 (Select photo / edit the five hot spots - exit dialog)
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_DialogChoiceA (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 1A
@@ -501,6 +562,7 @@ Map_27_77D0_HotSpotEd_DialogChoiceA::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: HotSpotEd_DialogChoiceA (to $9c80, $0040 bytes)
+; Shown on: mode $1A state $09 (Select photo / edit the five hot spots - exit dialog)
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_DialogChoiceA (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 1A
@@ -513,6 +575,7 @@ Map_27_7830_HotSpotEd_DialogChoiceA::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 9 rows of 32 (288 bytes, INCBIN)
 ; Copied by: Mode12_State1A_ClearDialogOpen (to $9c00, $0120 bytes)
+; Shown on: mode $12 state $1A (Slide-show / animation editor - clear dialog open)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1A_ClearDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12

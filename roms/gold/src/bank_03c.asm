@@ -9,6 +9,8 @@ SECTION "ROM Bank $03c", ROMX[$4000], BANK[$3c]
 ; AlbumB_Photo23_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; C: slot 23 of AlbumB_SlotTbl points here (thumbnail +$E00, footer +$F00); the
@@ -42,6 +44,8 @@ AlbumB_Photo23_Footer::
 ; AlbumB_Photo24_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; C: slot 24 of AlbumB_SlotTbl points here (thumbnail +$E00, footer +$F00); the
@@ -75,6 +79,8 @@ AlbumB_Photo24_Footer::
 ; AlbumB_Photo25_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; C: slot 25 of AlbumB_SlotTbl points here (thumbnail +$E00, footer +$F00); the
@@ -108,6 +114,8 @@ AlbumB_Photo25_Footer::
 ; AlbumB_Photo26_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; C: slot 26 of AlbumB_SlotTbl points here (thumbnail +$E00, footer +$F00); the

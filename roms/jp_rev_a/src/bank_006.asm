@@ -362,6 +362,7 @@ jr_006_4284:
 ; Mode15_IntervalValueTbl
 ; -- cross-references, generated from the code --
 ; Data: 30 bytes
+; Shown on: mode $15 state $06 (Self-timer - interval choose)
 ; Address taken by: Mode15_State06_IntervalChoose
 ; ================================================================================================================
 ; C: 30 numbers shown for the interval choice wIntervalIndex 0-29 (Mode15_StepValue limits B = 0, C = $1D): 0-15,
@@ -974,6 +975,7 @@ Mode16_State01_Redraw::
 ; Mode16_RedrawStateTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; Address taken by: Mode16_State01_Redraw
 ; ================================================================================================================
 ; C: 4 bytes: menu item (wOptMenuCursor) -> state that Mode16_State01_Redraw (06:45F7) resumes after rebuilding the
@@ -1040,6 +1042,7 @@ jr_006_4649:
 ; Mode16_ItemStateTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Address taken by: Mode16_State02_MainMenu
 ; ================================================================================================================
 ; C: 4 bytes: menu item -> state of its sub-screen when A is pressed (03-06), read by Mode16_State02_MainMenu
@@ -1052,6 +1055,7 @@ Mode16_ItemStateTbl::
 ; Mode16_MenuCursorPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Address taken by: Mode16_State02_MainMenu
 ; ================================================================================================================
 ; C: 4 x {y; x} of the cursor of the four MAGIC items: y = $4C / $5C / $6C / $7C, x = $30; Mode16_DrawCursorFromTable
@@ -1128,6 +1132,7 @@ jr_006_46b5:
 ; Mode16_TrickLensRowPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $16 state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Address taken by: Mode16_State03_TrickLensesMenu
 ; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the TRICK LENSES sub-screen (y = $60 / $68 / $70, x = $37); only entry 0 is read
@@ -1140,6 +1145,7 @@ Mode16_TrickLensRowPosTbl::
 ; Mode16_TrickLensIconTbl
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $16 state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Address taken by: Mode16_State03_TrickLensesMenu
 ; ================================================================================================================
 ; C: 9 x {OAM list id; OAM list id or $FF} drawn at (x, y) = ($60, $60) by Mode16_DrawIcon (06:4AA3) for wOpt1Value
@@ -1153,6 +1159,8 @@ Mode16_TrickLensIconTbl::
 ; Mode16_TrickLensIconSrcTbl
 ; -- cross-references, generated from the code --
 ; Data: 27 bytes
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Address taken by: Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State03_TrickLensesMenu
 ; ================================================================================================================
 ; C: 9 x {lo; hi; bank} = 0D:6000 6100 6300 6200 6400 6500 6600 6700 6800 (the Gfx_0D_*_Icon06_46EF rows):
@@ -1235,6 +1243,7 @@ jr_006_4759:
 ; Mode16_MontageRowPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $16 state $04 (SHUTTERBUG menu - montage menu)
 ; Address taken by: Mode16_State04_MontageMenu
 ; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the MONTAGE sub-screen (same bytes as Mode16_TrickLensRowPosTbl); only entry 0 is
@@ -1247,6 +1256,7 @@ Mode16_MontageRowPosTbl::
 ; Mode16_MontageIconTbl
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
+; Shown on: mode $16 state $04 (SHUTTERBUG menu - montage menu)
 ; Address taken by: Mode16_State04_MontageMenu
 ; ================================================================================================================
 ; C: 7 x {OAM list id; OAM list id or $FF} drawn by Mode16_DrawIcon for wOpt2Value 0-6 (read 2026-10-25)
@@ -1258,6 +1268,8 @@ Mode16_MontageIconTbl::
 ; Mode16_MontageIconSrcTbl
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $04 (SHUTTERBUG menu - montage menu)
 ; Address taken by: Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State04_MontageMenu
 ; ================================================================================================================
 ; C: 7 x {lo; hi; bank} = 0D:6900-6F00 (the Gfx_0D_*_Icon06_478F rows): Mode16_LoadIconTiles copies $100 B of the
@@ -1419,6 +1431,7 @@ jr_006_4869:
 ; Mode16_PanoramaRowPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $16 state $05 (SHUTTERBUG menu - panorama menu)
 ; Address taken by: Mode16_State05_PanoramaMenu
 ; ================================================================================================================
 ; C: 4 x {y; x} of the row cursor of the PANORAMA sub-screen (y = $60 / $68 / $70 / $78, x = $37);
@@ -1523,6 +1536,7 @@ jr_006_48fc:
 ; Mode16_GameFaceRowPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $16 state $06 (SHUTTERBUG menu - game face menu)
 ; Address taken by: Mode16_State06_GameFaceMenu
 ; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the GAME FACE page; row 2 (the hidden third choice) is reachable only while
@@ -1754,6 +1768,9 @@ jr_006_4a96:
 ; Mode16_CursorAnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $16 state $02 (SHUTTERBUG menu - main menu), mode $16 state $03 (SHUTTERBUG menu - trick lenses
+;     menu), mode $16 state $04 (SHUTTERBUG menu - montage menu), mode $16 state $05 (SHUTTERBUG menu - panorama
+;     menu), mode $16 state $06 (SHUTTERBUG menu - game face menu)
 ; Address taken by: Mode16_DrawCursorFromTable
 ; ================================================================================================================
 ; C: 4 x {OAM list id; ticks} = $30, $31, $32, $31, 9 ticks each: the animated cursor of Mode16_DrawCursorFromTable,
@@ -1906,6 +1923,8 @@ Mode16_LoadPageTiles::
 ; Mode16_PageTilesSrcTbl
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $02 (SHUTTERBUG menu - main menu)
 ; Address taken by: Mode16_LoadPageTiles
 ; ================================================================================================================
 ; C: 4 x {lo; hi; bank} = 0D:5A80 5800 5580 5300 (the Gfx_0D_*_Strip06_4B17 rows): Mode16_LoadPageTiles (06:4AF8)
@@ -1992,6 +2011,7 @@ Mode16_BuildOptionList::
 ; Mode16_OptionMapSrcTbl
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Address taken by: Mode16_BuildOptionList
 ; ================================================================================================================
 ; C: 4 x {lo; hi; bank} = 25:71A0, 25:50C0, 24:63A0, 25:5360 (Map_*_Mode16_OptionPage0-3): Mode16_BuildOptionList
@@ -2007,6 +2027,7 @@ Mode16_OptionMapSrcTbl::
 ; Mode16_BuilderTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Address taken by: Mode16_BuildOptionList
 ; ================================================================================================================
 ; C: 4 code pointers
@@ -2581,6 +2602,9 @@ Compose_DrawLayoutCursor::
 ; Compose_DrawLayoutCursor_Tbl4E5C
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $17 state $02 (COMPOSE - split cursor), mode $17 state $03 (COMPOSE - split pick1), mode $17
+;     state $04 (COMPOSE - split pick2), mode $17 state $05 (COMPOSE - split pick3), mode $17 state $06 (COMPOSE -
+;     split pick4), mode $17 state $07 (COMPOSE - split confirm) (+ 4 more)
 ; Address taken by: Compose_DrawLayoutCursor
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Compose_DrawLayoutCursor. L3 pass 2026-10-26: read in BGB in 19 replay(s) of
@@ -2668,6 +2692,7 @@ jr_006_4ec9:
 ; Mode17_State02_Split_Cursor_Tbl4ED9
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $17 state $02 (COMPOSE - split cursor)
 ; Address taken by: Mode17_State02_Split_Cursor
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Mode17_State02_Split_Cursor. L3 pass 2026-10-26: read in BGB in 16 replay(s)
@@ -2771,6 +2796,7 @@ Compose_Split_DrawCursor::
 ; Compose_Split_DrawCursor_Tbl4F4B
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $17 state $02 (COMPOSE - split cursor)
 ; Address taken by: Compose_Split_DrawCursor
 ; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by Compose_Split_DrawCursor. L3 pass 2026-10-26: read in BGB in 18 replay(s) of
@@ -2822,6 +2848,7 @@ jr_006_4f6c:
 ; Mode17_State03_Split_Pick1_PtrTbl4F8A
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $17 state $03 (COMPOSE - split pick1)
 ; Address taken by: Mode17_State03_Split_Pick1
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State03_Split_Pick1. L3 pass 2026-10-26: read in BGB in 16
@@ -2874,6 +2901,7 @@ jr_006_4fa7:
 ; Mode17_State04_Split_Pick2_PtrTbl4FC5
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $17 state $04 (COMPOSE - split pick2)
 ; Address taken by: Mode17_State04_Split_Pick2
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State04_Split_Pick2. L3 pass 2026-10-26: read in BGB in 2
@@ -2926,6 +2954,7 @@ jr_006_4fe2:
 ; Mode17_State05_Split_Pick3_PtrTbl5000
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $17 state $05 (COMPOSE - split pick3)
 ; Address taken by: Mode17_State05_Split_Pick3
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State05_Split_Pick3. L3 pass 2026-10-26: read in BGB in 1
@@ -2978,6 +3007,7 @@ jr_006_501d:
 ; Mode17_State06_Split_Pick4_PtrTbl503B
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $17 state $06 (COMPOSE - split pick4)
 ; Address taken by: Mode17_State06_Split_Pick4
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State06_Split_Pick4. L3 pass 2026-10-26: read in BGB in 1
@@ -3225,6 +3255,7 @@ jr_006_51cb:
 ; Mode17_State0A_Fusion_Cursor_Tbl51DB
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $17 state $0A (COMPOSE - fusion cursor)
 ; Address taken by: Mode17_State0A_Fusion_Cursor
 ; ================================================================================================================
 ; C: auto: 2 bytes, bytes; referenced by Mode17_State0A_Fusion_Cursor. L3 pass 2026-10-26: read in BGB in 1 replay(s)
@@ -3306,6 +3337,7 @@ Compose_Fusion_DrawCursor::
 ; Compose_Fusion_DrawCursor_Tbl5227
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $17 state $0A (COMPOSE - fusion cursor)
 ; Address taken by: Compose_Fusion_DrawCursor
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Compose_Fusion_DrawCursor. L3 pass 2026-10-26: read in BGB in 4 replay(s) of
@@ -3357,6 +3389,7 @@ jr_006_5244:
 ; Mode17_State0B_Fusion_Pick1_PtrTbl5262
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $17 state $0B (COMPOSE - fusion pick1)
 ; Address taken by: Mode17_State0B_Fusion_Pick1
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State0B_Fusion_Pick1. L3 pass 2026-10-26: read in BGB in 1
@@ -3409,6 +3442,7 @@ jr_006_527f:
 ; Mode17_State0C_Fusion_Pick2_PtrTbl529D
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $17 state $0C (COMPOSE - fusion pick2)
 ; Address taken by: Mode17_State0C_Fusion_Pick2
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State0C_Fusion_Pick2. L3 pass 2026-10-26: not reached by the 206
@@ -4301,6 +4335,7 @@ jr_006_5790:
 ; Compose_BuildFusion_Tbl57B5
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
+; Shown on: mode $17 state $0E (COMPOSE - fusion build)
 ; Address taken by: Compose_BuildFusion
 ; ================================================================================================================
 ; C: auto: 14 bytes, bytes; referenced by Compose_BuildFusion. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -5245,6 +5280,7 @@ jr_006_5c31:
 ; Mode18_Pick1_SlotPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $18 state $01 (PANORAMA print - pick first)
 ; Address taken by: Mode18_Pick1_DrawCursor
 ; ================================================================================================================
 ; C: 4 x {y; x} of the slot cursor of the first panorama pick: one row, y = $18, x = $10 / $30 / $50 / $70, indexed by
@@ -5257,6 +5293,7 @@ Mode18_Pick1_SlotPosTbl::
 ; Mode18_Pick1_CursorAnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 7 bytes
+; Shown on: mode $18 state $01 (PANORAMA print - pick first)
 ; Address taken by: Mode18_Pick1_DrawCursor
 ; ================================================================================================================
 ; C: {OAM list id; ticks} x 3 = $54, $55, $56, 5 ticks each, then $FF (loop to frame 0): frame wSelCursorFrame, tick
@@ -5321,6 +5358,7 @@ jr_006_5c77:
 ; Mode18_Pick2_SlotPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $18 state $02 (PANORAMA print - pick last)
 ; Address taken by: Mode18_Pick2_DrawCursor
 ; ================================================================================================================
 ; C: 4 x {y; x} of the slot cursor of the second panorama pick: one column, x = $70, y = $18 / $34 / $50 / $6C,
@@ -5336,6 +5374,7 @@ Mode18_Pick2_SlotPosTbl::
 ; Mode18_Pick2_CursorAnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 7 bytes
+; Shown on: mode $18 state $02 (PANORAMA print - pick last)
 ; Address taken by: Mode18_Pick2_DrawCursor
 ; ================================================================================================================
 ; C: {OAM list id; ticks} x 3 = $57, $58, $59, 5 ticks each, then $FF (loop): read by Mode18_Pick2_DrawCursor
@@ -5524,6 +5563,8 @@ jr_006_5d3c:
 ; Mode18_LoadThumb_Tbl5D44
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Address taken by: Mode18_LoadThumb
 ; ================================================================================================================
 ; C: 2 sets x 4 words ([$D5EA] x 8 + 2 x thumbnail): the VRAM destination of each thumbnail, $9200 $9300 $9400 $9500 /
@@ -5543,6 +5584,8 @@ Mode18_LoadThumb_Tbl5D44::
 ; Mode18_LoadThumb_Tbl5D54
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Address taken by: Mode18_LoadThumb
 ; ================================================================================================================
 ; C: 2 sets x 4 records {lo; hi; bank} (index [$D5EA] x 4 + thumbnail): $C8 B copied to the matching word of
@@ -6035,6 +6078,8 @@ Mode14_State01_LiveView_OptionKey::
 ; Shoot_CallVariantHandler_Tbl60DB
 ; -- cross-references, generated from the code --
 ; Data: 88 bytes
+; Shown on: mode $14 state $01 (Live view and shutter - live view), mode $14 state $07 (Live view and shutter -
+;     option palette), mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_CallVariantHandler, Shoot_SetupCapture
 ; ================================================================================================================
 ; C: auto: 88 bytes, bytes; referenced by Shoot_CallVariantHandler, Shoot_SetupCapture. L3 pass 2026-10-26: read in
@@ -6344,6 +6389,7 @@ jr_006_62d1:
 ; Shoot_DrawVariantIcon_Tbl62D5
 ; -- cross-references, generated from the code --
 ; Data: 66 bytes
+; Shown on: mode $14 state $01 (Live view and shutter - live view)
 ; Address taken by: Shoot_DrawVariantIcon
 ; ================================================================================================================
 ; C: auto: 66 bytes, bytes; referenced by Shoot_DrawVariantIcon. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -6457,6 +6503,7 @@ jr_006_637f:
 ; Mode14_State02_Shutter_JumpTbl6388
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $14 state $02 (Live view and shutter - shutter)
 ; Address taken by: Mode14_State02_Shutter
 ; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by Mode14_State02_Shutter. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -7182,6 +7229,7 @@ jr_006_67cc:
 ; Shoot_Options_DrawCursorA_Tbl67D6
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $14 state $05 (Live view and shutter - option dither)
 ; Address taken by: Shoot_Options_DrawCursorA
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorA. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -7195,6 +7243,7 @@ Shoot_Options_DrawCursorA_Tbl67D6::
 ; Shoot_Options_DrawCursorA_Tbl67DC
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $14 state $05 (Live view and shutter - option dither)
 ; Address taken by: Shoot_Options_DrawCursorA
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorA. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -7402,6 +7451,7 @@ jr_006_6898:
 ; Shoot_Options_DrawCursorB_Tbl68A2
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $14 state $06 (Live view and shutter - option shutter sound)
 ; Address taken by: Shoot_Options_DrawCursorB
 ; ================================================================================================================
 ; C: auto: 10 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
@@ -7414,6 +7464,7 @@ Shoot_Options_DrawCursorB_Tbl68A2::
 ; Shoot_Options_DrawCursorB_Tbl68AC
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $14 state $06 (Live view and shutter - option shutter sound)
 ; Address taken by: Shoot_Options_DrawCursorB
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
@@ -7636,6 +7687,7 @@ jr_006_699e:
 ; Shoot_Options_DrawCursorC_Gfx69A8
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $14 state $07 (Live view and shutter - option palette)
 ; Address taken by: Shoot_Options_DrawCursorC
 ; ================================================================================================================
 ; C: auto: 6 bytes, tile data; referenced by Shoot_Options_DrawCursorC. L3 pass 2026-10-26: read in BGB in 1 replay(s)
@@ -7648,6 +7700,7 @@ Shoot_Options_DrawCursorC_Gfx69A8::
 ; Shoot_Options_DrawCursorC_Tbl69AE
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $14 state $07 (Live view and shutter - option palette)
 ; Address taken by: Shoot_Options_DrawCursorC
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorC. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
@@ -7896,6 +7949,7 @@ jr_006_6ae1:
 ; Shoot_Options_DrawCursorD_Gfx6AEB
 ; -- cross-references, generated from the code --
 ; Data: 52 bytes
+; Shown on: mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_Options_DrawCursorD
 ; ================================================================================================================
 ; C: auto: 52 bytes, tile data; referenced by Shoot_Options_DrawCursorD. L3 pass 2026-10-26: read in BGB in 1
@@ -7911,6 +7965,7 @@ Shoot_Options_DrawCursorD_Gfx6AEB::
 ; Shoot_Options_DrawCursorD_Tbl6B1F
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_Options_DrawCursorD
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorD. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
@@ -7949,6 +8004,7 @@ Mode14_State09_LeaveByVariant::
 ; Mode14_State09_LeaveByVariant_Tbl6B4A
 ; -- cross-references, generated from the code --
 ; Data: 44 bytes
+; Shown on: mode $14 state $09 (Live view and shutter - leave by variant)
 ; Address taken by: Mode14_State09_LeaveByVariant
 ; ================================================================================================================
 ; C: auto: 44 bytes, bytes; referenced by Mode14_State09_LeaveByVariant. L3 pass 2026-10-26: read in BGB in 62
@@ -8071,6 +8127,7 @@ Shoot_LoadEffectGfxA::
 ; Shoot_LoadEffectGfxA_Tbl6C74
 ; -- cross-references, generated from the code --
 ; Data: 120 bytes
+; Shown on: mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_LoadEffectGfxA
 ; ================================================================================================================
 ; C: auto: 120 bytes, bytes; referenced by Shoot_LoadEffectGfxA. L3 pass 2026-10-26: read in BGB in 72 replay(s) of
@@ -8411,6 +8468,8 @@ jr_006_6e15:
 ; Shoot_LoadTimerScreen_Tbl6E32
 ; -- cross-references, generated from the code --
 ; Data: 640 bytes
+; Shown on: mode $14 state $01 (Live view and shutter - live view), mode $14 state $02 (Live view and shutter -
+;     shutter), mode $14 state $03 (Live view and shutter - shot)
 ; Address taken by: Shoot_LoadTimerScreen
 ; ================================================================================================================
 ; C: auto: 514 bytes, bytes; referenced by Shoot_LoadTimerScreen | 22 words 6E5E, 6E6D, 6E8A ... 70A3 (the last two
@@ -8717,6 +8776,8 @@ jr_006_7195:
 ; Shoot_ResetTimer_Tbl7199
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $14 state $00 (Live view and shutter - init), mode $14 state $02 (Live view and shutter -
+;     shutter), mode $14 state $03 (Live view and shutter - shot)
 ; Address taken by: Shoot_ResetTimer
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by Shoot_ResetTimer. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -9045,6 +9106,8 @@ Shoot_CallVariantHandler::
 ; Shoot_FxHandlerTbl
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
+; Shown on: mode $14 state $01 (Live view and shutter - live view), mode $14 state $07 (Live view and shutter -
+;     option palette), mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_CallVariantHandler
 ; ================================================================================================================
 ; C: 40 code pointers indexed by shoot_variant * 4 + shoot_phase

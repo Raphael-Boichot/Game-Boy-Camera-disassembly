@@ -10,6 +10,7 @@ SECTION "ROM Bank $019", ROMX[$4000], BANK[$19]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode0E_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $0E state $00 (Link-cable exchange - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 2 replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
@@ -21,6 +22,7 @@ Gfx_19_4000_Mode0E_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode0E_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $0E state $00 (Link-cable exchange - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 2 replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
@@ -32,6 +34,7 @@ Gfx_19_4800_Mode0E_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 38 tiles (608 bytes, INCBIN)
 ; Copied by: Mode0E_State00_Init (to $8000, $0800 bytes)
+; Shown on: mode $0E state $00 (Link-cable exchange - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 2 replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
@@ -43,6 +46,7 @@ Gfx_19_5000_Mode0E_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 90 tiles (1440 bytes, INCBIN)
 ; Copied by: Mode08_State13_CreditsPageA (to $9000, $0800 bytes)
+; Shown on: mode $08 state $13 (USER - credits page a)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode08_State13_CreditsPageA (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 6 replay(s) of the organic corpus, modes 08 0E (roms/jp_rev_a/experiments/l3_names/)
@@ -65,6 +69,7 @@ Gfx_19_5260_Mode08_State13_CreditsPageA_Part5800::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode08_State13_CreditsPageA (to $8800, $0800 bytes)
+; Shown on: mode $08 state $13 (USER - credits page a)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State13_CreditsPageA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -76,6 +81,7 @@ Gfx_19_5A60_Mode08_State13_CreditsPageA::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: Mode08_State13_CreditsPageA (to $8000, $0200 bytes)
+; Shown on: mode $08 state $13 (USER - credits page a)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State13_CreditsPageA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -87,6 +93,7 @@ Gfx_19_6260_Mode08_State13_CreditsPageA::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: Mode21_State0B_ResultSetup (to $9700, $0100 bytes)
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
@@ -99,6 +106,7 @@ Gfx_19_6460_Mode21_State0B_ResultSetup::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode21_State0B_ResultSetup (to $8800, $0800 bytes)
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
@@ -111,6 +119,7 @@ Gfx_19_6560_Mode21_State0B_ResultSetup::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 64 tiles (1024 bytes, INCBIN)
 ; Copied by: Mode21_State0B_ResultSetup (to $8000, $0400 bytes)
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
@@ -123,6 +132,7 @@ Gfx_19_6D60_Mode21_State0B_ResultSetup::
 ; -- cross-references, generated from the code --
 ; Data: binary (13 bytes, INCBIN)
 ; Copied by: Run_PodiumSetup (to $8a40, $01b0 bytes)
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: no organic run
 ; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: $1B0 bytes copied by Run_PodiumSetup
@@ -183,6 +193,7 @@ Gfx_19_7160_Run_PodiumSetup_Part7207::
 ; -- cross-references, generated from the code --
 ; Data: binary (4 bytes, INCBIN)
 ; Copied by: Run_PodiumSetup (to $8a40, $01b0 bytes)
+; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in
 ; the scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
@@ -265,6 +276,7 @@ Gfx_19_7310_Run_PodiumSetup_Part7340::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Copied by: Mode0F_State0A_EraseAll (to $8800, $0280 bytes)
+; Shown on: mode $0F state $0A (Delete which photo? - erase all)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0F_State0A_EraseAll (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 640 from
 ; the nearby ld bc. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C
@@ -387,6 +399,7 @@ Gfx_19_77E0_Mode0F_State0A_EraseAll::
 ; Src_19_7E60_Tbl53A6_4
 ; -- cross-references, generated from the code --
 ; Data: binary (384 bytes, INCBIN)
+; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Listed in: ViewMenu_AnimateBackground_Map53A6
 ; ================================================================================================================
 ; C: target 4 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
@@ -398,6 +411,7 @@ Src_19_7E60_Tbl53A6_4::
 ; Pen_LargeMask0
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl6650
 ; ================================================================================================================
 ; C: the 8 x 8 1-bit mask of the large pen, pattern 0: the large-pen record of Pen_Draw_Tbl6650 (04:6650) for this
@@ -411,6 +425,7 @@ Pen_LargeMask0::
 ; Pen_LargeMask1
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl6650
 ; ================================================================================================================
 ; C: the 8 x 8 1-bit mask of the large pen, pattern 1: the large-pen record of Pen_Draw_Tbl6650 (04:6650) for this
@@ -424,6 +439,7 @@ Pen_LargeMask1::
 ; Pen_LargeMask2
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl6650
 ; ================================================================================================================
 ; C: the 8 x 8 1-bit mask of the large pen, pattern 2: the large-pen record of Pen_Draw_Tbl6650 (04:6650) for this
@@ -437,6 +453,7 @@ Pen_LargeMask2::
 ; Pen_LargeMask3
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl6650
 ; ================================================================================================================
 ; C: the 8 x 8 1-bit mask of the large pen, pattern 3: the large-pen record of Pen_Draw_Tbl6650 (04:6650) for this

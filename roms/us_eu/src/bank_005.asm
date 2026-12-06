@@ -2617,6 +2617,8 @@ jr_005_4dbf:
 ; DjPerf_AnimateControlCursor_Tbl4DCA
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $1F state $05 (D.J. - performance), mode $1F state $06 (D.J. - save panel), mode $1F state $07
+;     (D.J. - quit panel)
 ; Address taken by: DjPerf_AnimateControlCursor
 ; ================================================================================================================
 ; C: auto: 45 bytes, bytes; referenced by DjPerf_AnimateControlCursor. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -2682,6 +2684,7 @@ jr_005_4e12:
 ; DjPerf_UpdatePose_Tbl4E2A
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_UpdatePose
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_UpdatePose. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -2719,6 +2722,7 @@ DjPerf_ScrollPerformer::
 ; DjPerf_ScrollPerformer_Tbl4E41
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_ScrollPerformer
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by DjPerf_ScrollPerformer. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -2805,6 +2809,7 @@ jr_005_4e80:
 ; DjPerf_StepBeatPhase_Tbl4E9F
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_StepBeatPhase
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjPerf_StepBeatPhase. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -2817,6 +2822,7 @@ DjPerf_StepBeatPhase_Tbl4E9F::
 ; DjPerf_StepBeatPhase_Tbl4EA2
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_StepBeatPhase
 ; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by DjPerf_StepBeatPhase. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -2853,6 +2859,7 @@ DjPerf_BounceOffset::
 ; DjPerf_BounceOffset_Tbl4EBF
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_BounceOffset
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjPerf_BounceOffset. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -2972,6 +2979,7 @@ jr_005_4f2a:
 ; DjPerf_PerformerScript_Tbl4F48
 ; -- cross-references, generated from the code --
 ; Data: 78 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript
 ; ================================================================================================================
 ; C: auto: 78 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -3021,6 +3029,7 @@ jr_005_4fa4:
 ; DjPerf_PerformerScript_Tbl4FB0
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript_Id1
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -3066,6 +3075,7 @@ jr_005_4fc3:
 ; DjPerf_PerformerScript_Tbl4FCF
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript_Id2
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
@@ -3111,6 +3121,7 @@ jr_005_4fe2:
 ; DjPerf_PerformerScript_Tbl4FEE
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript_Id3
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_PerformerScript | 5 bytes 22 25 50 60 03 (the last one was cut off by
@@ -3156,6 +3167,7 @@ jr_005_5001:
 ; DjPerf_PerformerScript_Tbl500D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript_Id4
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
@@ -3201,6 +3213,7 @@ jr_005_5020:
 ; DjPerf_PerformerScript_Tbl502C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript_Id5
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
@@ -3277,6 +3290,7 @@ jr_005_5071:
 ; DjPerf_PerformerScript_Tbl507D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript_Id6
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -3290,6 +3304,7 @@ DjPerf_PerformerScript_Tbl507D::
 ; DjPerf_PerformerScript_Tbl5082
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript_Id6
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: read in BGB in the scenarios
@@ -3337,6 +3352,7 @@ jr_005_509b:
 ; DjPerf_PerformerScript_Tbl50A7
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript_Id7
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
@@ -3383,6 +3399,7 @@ jr_005_50be:
 ; DjPerf_PerformerScript_Tbl50CA
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_PerformerScript_Id8
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -3513,6 +3530,8 @@ jr_005_5153:
 ; DjPerf_AnimateSpeakerBlink_Tbl515F
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $1F state $05 (D.J. - performance), mode $1F state $06 (D.J. - save panel), mode $1F state $07
+;     (D.J. - quit panel)
 ; Address taken by: DjPerf_AnimateSpeakerBlink
 ; ================================================================================================================
 ; C: auto: 10 bytes, bytes; referenced by DjPerf_AnimateSpeakerBlink. L3 pass 2026-10-26: read in BGB in the scenarios
@@ -3526,6 +3545,8 @@ DjPerf_AnimateSpeakerBlink_Tbl515F::
 ; DjPerf_AnimateSpeakerBlink_Tbl5169
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $1F state $05 (D.J. - performance), mode $1F state $06 (D.J. - save panel), mode $1F state $07
+;     (D.J. - quit panel)
 ; Address taken by: DjPerf_AnimateSpeakerBlink
 ; ================================================================================================================
 ; C: auto: 10 bytes, bytes; referenced by DjPerf_AnimateSpeakerBlink. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -3658,6 +3679,7 @@ DjPerf_CopyEqualiserRow::
 ; DjPerf_Equaliser_PtrTbl521E
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -3672,6 +3694,7 @@ DjPerf_Equaliser_PtrTbl521E::
 ; DjPerf_Equaliser_PtrTbl5222
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios
@@ -3686,6 +3709,7 @@ DjPerf_Equaliser_PtrTbl5222::
 ; DjPerf_Equaliser_Tbl5226
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
@@ -3699,6 +3723,7 @@ DjPerf_Equaliser_Tbl5226::
 ; DjPerf_Equaliser_Tbl522A
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
@@ -3712,6 +3737,7 @@ DjPerf_Equaliser_Tbl522A::
 ; DjPerf_Equaliser_Map522E
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
 ; C: auto: 4 bytes, tile map; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios
@@ -4768,6 +4794,7 @@ jr_005_5709:
 ; DjPerf_ToggleBlink_Tbl5715
 ; -- cross-references, generated from the code --
 ; Data: 15 bytes
+; Shown on: mode $1F state $04 (D.J. - performance setup), mode $1F state $05 (D.J. - performance)
 ; Address taken by: DjPerf_ToggleBlink
 ; ================================================================================================================
 ; C: auto: 15 bytes, bytes; referenced by DjPerf_ToggleBlink. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -5623,6 +5650,7 @@ DjPrint_RowDispatch::
 ; DjPrint_RowTbl
 ; -- cross-references, generated from the code --
 ; Data: 78 bytes
+; Shown on: mode $1F state $09 (D.J. - page sound1)
 ; Address taken by: DjPrint_RowDispatch
 ; ================================================================================================================
 ; C: 39 code pointers: one per printed line; C: the Japanese bytes with relocated pointers only (every differing byte
@@ -7709,6 +7737,8 @@ jr_005_6221:
 ; DjTitle_PickGraphicsBank_Tbl622B
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $1F state $04 (D.J. - performance setup), mode $1F state $05 (D.J. - performance), mode $1F state
+;     $07 (D.J. - quit panel)
 ; Address taken by: DjTitle_PickGraphicsBank
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjTitle_PickGraphicsBank. L3 pass 2026-10-26: not reached by the 206 BGB
@@ -7758,6 +7788,7 @@ DjEd_SetFieldCursor::
 ; DjEd_SetFieldCursor_Tbl6257
 ; -- cross-references, generated from the code --
 ; Data: 15 bytes
+; Shown on: mode $1F state $03 (D.J. - menu performer)
 ; Address taken by: DjEd_SetFieldCursor
 ; ================================================================================================================
 ; C: auto: 15 bytes, bytes; referenced by DjEd_SetFieldCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -12437,6 +12468,7 @@ Ball_MenuDrawCursor::
 ; Ball_MenuDrawCursor_Tbl7602
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $20 state $01 (BALL - menu)
 ; Address taken by: Ball_MenuDrawCursor
 ; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by Ball_MenuDrawCursor. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the
@@ -12527,6 +12559,7 @@ jr_005_763a:
 ; Ball_MenuAnimB_Tbl7658
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $20 state $01 (BALL - menu)
 ; Address taken by: Ball_MenuAnimB
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Ball_MenuAnimB. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
@@ -12539,6 +12572,7 @@ Ball_MenuAnimB_Tbl7658::
 ; Ball_MenuAnimB_Tbl765E
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $20 state $01 (BALL - menu)
 ; Address taken by: Ball_MenuAnimB
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimB. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
@@ -12613,6 +12647,7 @@ jr_005_7687:
 ; Ball_MenuAnimC_Tbl76A5
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $20 state $01 (BALL - menu)
 ; Address taken by: Ball_MenuAnimC
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Ball_MenuAnimC. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
@@ -12625,6 +12660,7 @@ Ball_MenuAnimC_Tbl76A5::
 ; Ball_MenuAnimC_Tbl76AB
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $20 state $01 (BALL - menu)
 ; Address taken by: Ball_MenuAnimC
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimC. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
@@ -12688,6 +12724,7 @@ jr_005_76c4:
 ; Ball_MenuAnimA_Tbl76E6
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $20 state $01 (BALL - menu)
 ; Address taken by: Ball_MenuAnimA
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimA. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
@@ -12700,6 +12737,7 @@ Ball_MenuAnimA_Tbl76E6::
 ; Ball_MenuAnimA_Tbl76EA
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $20 state $01 (BALL - menu)
 ; Address taken by: Ball_MenuAnimA
 ; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by Ball_MenuAnimA. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the
@@ -12879,6 +12917,7 @@ Mode20_State03_GameStart::
 ; Mode20_State03_GameStart_Tbl77F2
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $20 state $03 (BALL - game start), mode $20 state $07 (BALL - pause)
 ; Address taken by: Mode20_State03_GameStart, Mode20_State07_Pause
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Mode20_State03_GameStart, Mode20_State07_Pause. L3 pass 2026-10-26: read in
@@ -13335,6 +13374,8 @@ Ball_DrawPlayer::
 ; Ball_DrawPlayer_Tbl7A61
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo), mode $20 state $06 (BALL -
+;     game over), mode $20 state $07 (BALL - pause)
 ; Address taken by: Ball_DrawPlayer
 ; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by Ball_DrawPlayer. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -13372,6 +13413,7 @@ Ball_ScrollBg::
 ; Ball_ScrollBg_Tbl7A80
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo)
 ; Address taken by: Ball_ScrollBg
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Ball_ScrollBg. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic
@@ -13413,6 +13455,7 @@ Ball_PoseScroll::
 ; Ball_PoseScroll_Tbl7AA1
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo)
 ; Address taken by: Ball_PoseScroll
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Ball_PoseScroll. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -13425,6 +13468,7 @@ Ball_PoseScroll_Tbl7AA1::
 ; Ball_PoseScroll_Tbl7AA4
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo)
 ; Address taken by: Ball_PoseScroll
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Ball_PoseScroll. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -13560,6 +13604,7 @@ jr_005_7b32:
 ; Ball_StepObjects_Tbl7B55
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo)
 ; Address taken by: Ball_StepObjects
 ; ================================================================================================================
 ; C: auto: 2 bytes, bytes; referenced by Ball_StepObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -13572,6 +13617,7 @@ Ball_StepObjects_Tbl7B55::
 ; Ball_StepObjects_Tbl7B57
 ; -- cross-references, generated from the code --
 ; Data: 100 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo)
 ; Address taken by: Ball_StepObjects
 ; ================================================================================================================
 ; C: auto: 100 bytes, bytes; referenced by Ball_StepObjects. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -13590,6 +13636,7 @@ Ball_StepObjects_Tbl7B57::
 ; Ball_StepObjects_Tbl7BBB
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo)
 ; Address taken by: Ball_StepObjects
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Ball_StepObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -13672,6 +13719,8 @@ jr_005_7c06:
 ; Ball_DrawObjects_Tbl7C0B
 ; -- cross-references, generated from the code --
 ; Data: 20 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo), mode $20 state $06 (BALL -
+;     game over)
 ; Address taken by: Ball_DrawObjects
 ; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by Ball_DrawObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -13685,6 +13734,8 @@ Ball_DrawObjects_Tbl7C0B::
 ; Ball_DrawObjects_Tbl7C1F
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo), mode $20 state $06 (BALL -
+;     game over)
 ; Address taken by: Ball_DrawObjects
 ; ================================================================================================================
 ; C: auto: 24 bytes, bytes; referenced by Ball_DrawObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -13698,6 +13749,8 @@ Ball_DrawObjects_Tbl7C1F::
 ; Ball_DrawObjects_Tbl7C37
 ; -- cross-references, generated from the code --
 ; Data: 28 bytes
+; Shown on: mode $20 state $04 (BALL - play), mode $20 state $05 (BALL - play demo), mode $20 state $06 (BALL -
+;     game over)
 ; Address taken by: Ball_DrawObjects
 ; ================================================================================================================
 ; C: auto: 28 bytes, bytes; referenced by Ball_DrawObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the

@@ -2996,6 +2996,7 @@ Rng_Scaled::
 ; Rng_Scaled_Mul8Tbl
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
+; Shown on: mode $0D state $06, mode $0D state $07, mode $12 state $1F
 ; Address taken by: Rng_Scaled
 ; ================================================================================================================
 ; C: 32 entries n x 8 ($00 $08 ... $F8), read by Rng_Scaled as L for Math_MulAL (the multiplier n x 8 is shifted back
@@ -4222,6 +4223,8 @@ jr_000_0f90:
 ; Gfx_WipeTile
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; Shown on: mode $01 state $00, mode $01 state $02, mode $01 state $03, mode $01 state $05, mode $01 state $06,
+;     mode $01 state $08
 ; Address taken by: Map_SpiralWipeIn, Map_SpiralWipeOut
 ; ================================================================================================================
 ; C: 16-byte tile used by the wipes. L3 pass 2026-10-26: read in BGB in 89 replay(s) of the organic corpus, modes 01
@@ -4882,6 +4885,7 @@ jr_000_128e:
 ; DjSnd_StereoMaskI
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $1F state $05, mode $1F state $09, mode $1F state $0A, mode $1F state $0B
 ; Address taken by: DjSnd_StepSoundI
 ; ================================================================================================================
 ; C: 3 bytes NR51 masks
@@ -5014,6 +5018,7 @@ jr_000_134a:
 ; DjSnd_StereoMaskII
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $1F state $05, mode $1F state $09, mode $1F state $0A, mode $1F state $0B
 ; Address taken by: DjSnd_StepSoundII
 ; ================================================================================================================
 ; C: 3 bytes NR51 masks
@@ -5153,6 +5158,7 @@ jr_000_1415:
 ; DjSnd_StepNoise_Tbl1452
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $1F state $05, mode $1F state $09, mode $1F state $0A, mode $1F state $0B
 ; Address taken by: DjSnd_StepNoise
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjSnd_StepNoise. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
@@ -5326,6 +5332,7 @@ jr_000_14ed:
 ; DjSnd_WavePtrs
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $1F state $03, mode $1F state $05, mode $1F state $08
 ; Address taken by: DjSnd_BuildWaveStaging
 ; ================================================================================================================
 ; C: pointer table of the built-in waves. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
@@ -5748,6 +5755,7 @@ jr_000_16dd:
 ; Img_AndMaskTiles_Ptrs
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $14 state $01, mode $14 state $07, mode $14 state $08
 ; Address taken by: Img_AndMaskTiles_Bank27
 ; ================================================================================================================
 ; C: pointer table indexed by $D7E4 x 2: image pointers for Img_AndMaskTiles_Bank27
@@ -7144,6 +7152,7 @@ Prn_QueuePacket::
 ; Prn_SyncBytes
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $1D state $02, mode $1D state $04, mode $1D state $05
 ; Address taken by: Prn_SendSyncByte, Prn_StartTransmit
 ; ================================================================================================================
 ; C: developers' name PREAMBLEDATA (the prototype's older builds, printer library at 2C:6F3C, the code the same;
@@ -7156,6 +7165,7 @@ Prn_SyncBytes::
 ; Prn_PktInit
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $1D state $02
 ; Address taken by: Prn_QueueInit
 ; ================================================================================================================
 ; C: developers' name PACKET1 (the prototype's older builds, printer library at 2C:6F3E, the code the same; alias, I
@@ -7168,6 +7178,7 @@ Prn_PktInit::
 ; Prn_PktPrintHdr
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1D state $05
 ; Address taken by: Prn_QueuePrint
 ; ================================================================================================================
 ; C: developers' name PACKET2 (the prototype's older builds, printer library at 2C:6F46, the code the same; alias, I
@@ -7180,6 +7191,7 @@ Prn_PktPrintHdr::
 ; Prn_PktDataEnd
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $1D state $04
 ; Address taken by: Prn_QueueData, Prn_QueueDataEnd
 ; ================================================================================================================
 ; C: developers' name PACKET6 (the prototype's older builds, printer library at 2C:6F4A, the code the same; alias, I
@@ -8081,6 +8093,7 @@ jr_000_209f:
 ; Blit_LeftMaskTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03, mode $11 state $04
 ; Address taken by: Blit_PrepareMasks
 ; ================================================================================================================
 ; C: 8 byte mask table indexed by x mod 8. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes
@@ -8093,6 +8106,7 @@ Blit_LeftMaskTbl::
 ; Blit_RightMaskTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03, mode $11 state $04
 ; Address taken by: Blit_PrepareMasks
 ; ================================================================================================================
 ; C: 9 byte mask table indexed by (x+w) mod 8. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus,
@@ -10002,6 +10016,7 @@ jr_000_2b00:
 ; Thumb_CopyBadgeTbl
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $0F state $0E
 ; Address taken by: Thumb_DrawCopyBadge
 ; ================================================================================================================
 ; C: 6 x 3 bytes {offset, OR mask $FC, XOR mask}: 02 FC 30 / 04 FC 48 / 06 FC 40 / 08 FC 48 / 0A FC 30 / 0C FC 00 =
@@ -11172,6 +11187,8 @@ Mode_Table::
 ; Slide_ScyDeltaTbl
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $09 state $02, mode $0A state $04, mode $0D state $02, mode $12 state $07, mode $12 state $08,
+;     mode $14 state $04 (+ 2 more)
 ; Address taken by: Mode09_State02_PhotoArrows, Mode0A_State04_PhotoArrows, Mode0D_State02_OptionsMenu,
 ;     Mode12_State07_ToolsSlideIn, Mode12_State08_ToolsMenu, Mode14_State04_OptionsPage,
 ;     Mode1C_State04_OptionsMenu, Mode1C_State06_OptionToggle
@@ -11186,6 +11203,8 @@ Slide_ScyDeltaTbl::
 ; Mode09_State03_PageLeft_Tbl30B7
 ; -- cross-references, generated from the code --
 ; Data: 48 bytes
+; Shown on: mode $09 state $03, mode $09 state $04, mode $09 state $05, mode $09 state $06, mode $0A state $05,
+;     mode $0A state $06 (+ 9 more)
 ; Address taken by: Mode09_State03_PageLeft_SlideOut, Mode09_State04_PageRight, Mode09_State05_PageUp,
 ;     Mode09_State06_PageDown, Mode0A_State05_PageLeft_SlideOut, Mode0A_State06_PageRight, Mode0A_State07_PageUp,
 ;     Mode0A_State08_PageDown (+ 7 more)
@@ -11203,6 +11222,8 @@ Mode09_State03_PageLeft_Tbl30B7::
 ; Slide_WyDeltaTbl
 ; -- cross-references, generated from the code --
 ; Data: 48 bytes
+; Shown on: mode $10 state $03, mode $10 state $04, mode $10 state $05, mode $10 state $06, mode $11 state $03,
+;     mode $11 state $04 (+ 18 more)
 ; Address taken by: AnimEd_WindowSlideIn, AnimEd_WindowSlideOut, CommentEditor_SlidePanelIn,
 ;     CommentEditor_SlidePanelOut, DjPanel_SlideIn, DjPanel_SlideOut, HotSpotEd_DialogSlideIn,
 ;     HotSpotEd_DialogSlideOut (+ 8 more)
@@ -11384,6 +11405,7 @@ Mode1D_LoadProgressStep::
 ; Mode1D_ProgressTbl
 ; -- cross-references, generated from the code --
 ; Data: 31 bytes
+; Shown on: mode $1D state $02
 ; Address taken by: Mode1D_LoadProgressStep
 ; ================================================================================================================
 ; C: per layout offsets then per page progress words
@@ -11859,6 +11881,7 @@ jr_000_33de:
 ; Mode1D_LayoutScriptPtrs
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $1D state $03
 ; Address taken by: Mode1D_State03_BuildBand
 ; ================================================================================================================
 ; C: one word per layout type; L3 same: the readers here (Mode1D_State03_BuildBand) are the readers of the same name
@@ -12203,6 +12226,7 @@ Mode1D_ReturnToCaller::
 ; Mode1D_ReturnTbl
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $1D state $0B
 ; Address taken by: Mode1D_ReturnToCaller
 ; ================================================================================================================
 ; C: 5 x {mode
@@ -12339,6 +12363,7 @@ jr_000_35fe:
 ; Mode1D_TvAnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 30 bytes
+; Shown on: mode $1D state $01, mode $1D state $02, mode $1D state $03, mode $1D state $04, mode $1D state $05
 ; Address taken by: Mode1D_DrawTvAnimation
 ; ================================================================================================================
 ; C: 15 x {x; BGB watchpoint pass 2026-10-25: ran only in mode 1D (33360 hits in 4 runs: 1D:01 x150 1D:02 x300 1D:03
@@ -12569,6 +12594,7 @@ Img_NibbleMapTbl::
 ; Img_PairLookupTbl
 ; -- cross-references, generated from the code --
 ; Data: binary (256 bytes, INCBIN)
+; Shown on: mode $14 state $03, mode $17 state $09, mode $17 state $0F
 ; Address taken by: Img_PairLookup
 ; ================================================================================================================
 ; C: 256 entries; index = pixel pair byte | the false labels at 3780 (ld bc,$3780 of AlbumPage_DrawDown = a sprite

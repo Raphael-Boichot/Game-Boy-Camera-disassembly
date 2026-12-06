@@ -115,6 +115,7 @@ Map_2F_6A70_Mode06_Printing_State18::
 ; Gfx_2F_6B70_Mode0A_NameCard_State01
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 329 tiles (5264 bytes, INCBIN)
+; Shown on: mode $06 state $16
 ; Listed in: Print_LoadItemPicture_Tbl69DD
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0A_NameCard_State01

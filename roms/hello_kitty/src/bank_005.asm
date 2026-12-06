@@ -1937,6 +1937,8 @@ Mode02_State07::
 ; Mode02_State01_Tbl4C5F
 ; -- cross-references, generated from the code --
 ; Data: 80 bytes
+; Shown on: mode $02 state $00, mode $02 state $01 (Take photos: camera view), mode $02 state $07, mode $02 state
+;     $08, mode $02 state $0B
 ; Address taken by: Mode02_State01, TakePhotos_FrameCallback3
 ; ================================================================================================================
 ; C: named by the code of Mode02_State01, TakePhotos_FrameCallback3 (05:4A82 05:5136); read in the runs by
@@ -2065,6 +2067,7 @@ Unused_Mode02_State0C::
 ; TakePhotos_LoadFrameTiles_Tbl4D21
 ; -- cross-references, generated from the code --
 ; Data: 160 bytes
+; Shown on: mode $02 state $00, mode $02 state $07, mode $02 state $08, mode $02 state $0B
 ; Address taken by: TakePhotos_LoadFrameTiles
 ; ================================================================================================================
 ; C: named by the code of TakePhotos_LoadFrameTiles (05:4DD4); read in the runs by TakePhotos_LoadFrameTiles; first
@@ -2152,6 +2155,7 @@ jr_005_4e06:
 ; TakePhotos_PlaceFrameObjects_Tbl4E10
 ; -- cross-references, generated from the code --
 ; Data: 160 bytes
+; Shown on: mode $02 state $04
 ; Address taken by: TakePhotos_PlaceFrameObjects
 ; ================================================================================================================
 ; C: named by the code of TakePhotos_PlaceFrameObjects (05:4EC2); read in the runs by TakePhotos_PlaceFrameObjects;
@@ -6210,6 +6214,8 @@ TakePhotos_DrawRowsRightWin::
 ; Src_05_68D7_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: binary (422 bytes, INCBIN)
+; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
+;     mode $03 state $04 (+ 18 more)
 ; Address taken by: FrameRec_LoadMap, FrameRec_LoadMapScreenOff, FrameRec_LoadMapWin, FrameRec_LoadTiles,
 ;     FrameRec_LoadTilesScreenOff, FrameRec_SetRecords
 ; ================================================================================================================
@@ -7889,6 +7895,7 @@ Mode03_State0E::
 ; Mode03_State0E_Tbl74EE
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $03 state $0E
 ; Address taken by: Mode03_State0E
 ; ================================================================================================================
 ; C: named by the code of Mode03_State0E (05:74DA); read in the runs by Mode03_State0E; first read on the screen

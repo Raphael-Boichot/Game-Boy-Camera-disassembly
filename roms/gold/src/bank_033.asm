@@ -42,6 +42,7 @@ WildFrame5_TilesTail::
 ; WildFrame6_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 280 tiles (4480 bytes, INCBIN)
+; Shown on: mode $1C state $02, mode $1C state $04, mode $1C state $05, mode $1C state $08
 ; Listed in: WildFrame_PageSrcTbl
 ; ================================================================================================================
 ; C: sheet tiles 0-279; C: entry 6 of WildFrame_PageSrcTbl points to this page
@@ -72,6 +73,7 @@ WildFrame6_TilesTail::
 ; Unused_WildFrame7_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 280 tiles (4480 bytes, INCBIN)
+; Shown on: mode $1C state $02, mode $1C state $04, mode $1C state $05, mode $1C state $08
 ; Listed in: WildFrame_PageSrcTbl
 ; ================================================================================================================
 ; I: sheet tiles 0-279 of wild page 7: the Super Mario World frame of page 1 (31:5800) without the TM mark (18 bytes

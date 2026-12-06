@@ -66,6 +66,7 @@ Gfx_0C_7920_Mode02_TakePhotos_State06::
 ; Gfx_0C_7A40_Mode03_ViewAlbum_State0B
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; Shown on: mode $03 state $0A, mode $06 state $1C
 ; Address taken by: Digits_CopyDA60
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B
@@ -95,6 +96,7 @@ Leftover_0C_7A60::
 ; Gfx_0C_7AE0_Mode03_ViewAlbum_State0B
 ; -- cross-references, generated from the code --
 ; Data: binary (37 bytes, INCBIN)
+; Shown on: mode $03 state $0A, mode $06 state $1C
 ; Address taken by: Digits_CopyDA60
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B
@@ -153,6 +155,7 @@ Leftover_0C_7B51::
 ; Gfx_0C_7C40_Mode0A_NameCard_State01
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
+; Shown on: mode $06 state $23, mode $0C state $00, mode $11 state $00, mode $11 state $0A, mode $1B state $00
 ; Address taken by: Bcd_DrawDigit, Bcd_DrawDigitVram, Number_DrawDigit
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode0A_NameCard_State01
@@ -164,6 +167,7 @@ Gfx_0C_7C40_Mode0A_NameCard_State01::
 ; Gfx_0C_7CE0_Mode0C_RecordBook_State01
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
+; Shown on: mode $0A state $00, mode $0C state $00, mode $11 state $00, mode $11 state $0A
 ; Address taken by: Bcd_DrawDigit, Bcd_DrawDigitTall, Bcd_DrawDigitVram, IdCard_DrawIdNumber
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode0C_RecordBook_State01
@@ -195,6 +199,7 @@ Leftover_0C_7D80::
 ; Gfx_0C_7E20_Mode06_Printing_State24
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
+; Shown on: mode $06 state $23
 ; Address taken by: Number_DrawTallDigit
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode06_Printing_State24

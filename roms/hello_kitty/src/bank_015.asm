@@ -20,6 +20,7 @@ Gfx_15_4000_Mode03_ViewAlbum_State00::
 ; Gfx_15_44C0_Album_LoadTilesBank15
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
+; Shown on: mode $03 state $02 (View photos: album)
 ; Address taken by: Album_LoadTilesBank15
 ; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank15 (05:6F53); read in the runs by Copy_DEtoHL; first read on the screen
@@ -31,6 +32,7 @@ Gfx_15_44C0_Album_LoadTilesBank15::
 ; Gfx_15_4580_Album_LoadTilesBank15
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
+; Shown on: mode $03 state $02 (View photos: album)
 ; Address taken by: Album_LoadTilesBank15
 ; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank15 (05:6F61); read in the runs by Copy_DEtoHL; first read on the screen
@@ -42,6 +44,7 @@ Gfx_15_4580_Album_LoadTilesBank15::
 ; Gfx_15_4640_Album_LoadTilesBank15
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 156 tiles (2496 bytes, INCBIN)
+; Shown on: mode $03 state $02 (View photos: album)
 ; Address taken by: Album_LoadTilesBank15
 ; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank15 (05:6F6C); read in the runs by Copy_DEtoHL; first read on the screen
@@ -53,6 +56,7 @@ Gfx_15_4640_Album_LoadTilesBank15::
 ; Gfx_15_5000_Mode03_ViewAlbum_State02
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $03 state $00, mode $03 state $01
 ; Address taken by: Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State02
@@ -64,6 +68,7 @@ Gfx_15_5000_Mode03_ViewAlbum_State02::
 ; Gfx_15_5380_Mode03_ViewAlbum_State02
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
+; Shown on: mode $03 state $02 (View photos: album)
 ; Address taken by: Album_LoadTilesBank15
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State02
@@ -75,6 +80,7 @@ Gfx_15_5380_Mode03_ViewAlbum_State02::
 ; Gfx_15_5440_Album_LoadTilesBank15
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
+; Shown on: mode $03 state $02 (View photos: album)
 ; Address taken by: Album_LoadTilesBank15
 ; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank15 (05:6F3D); read in the runs by Copy_DEtoHL; first read on the screen
@@ -86,6 +92,7 @@ Gfx_15_5440_Album_LoadTilesBank15::
 ; Gfx_15_5500_Album_LoadTilesBank15
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 48 tiles (768 bytes, INCBIN)
+; Shown on: mode $03 state $02 (View photos: album)
 ; Address taken by: Album_LoadTilesBank15
 ; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank15 (05:6F48); read in the runs by Copy_DEtoHL; first read on the screen

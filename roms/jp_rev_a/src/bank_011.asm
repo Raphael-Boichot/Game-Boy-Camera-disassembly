@@ -9,6 +9,9 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
 ; Gfx_11_4000_MainMenu_IconStripB_F4
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade), mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05
+;     (Main menu - item4 link), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; Listed in: MainMenu_SlideB_Tbl0, MainMenu_SlideB_Tbl3
 ; ================================================================================================================
 ; C: frame 4 of 7 of the menu strip B (0x500 bytes = 80 tiles, copied to $9200 by the page transition B; frames 0-3 in
@@ -20,6 +23,9 @@ Gfx_11_4000_MainMenu_IconStripB_F4::
 ; Gfx_11_4500_MainMenu_IconStripB_F5
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $00
+;     state $03 (Main menu - item2 arcade), mode $00 state $04 (Main menu - item3 doodle), mode $00 state $05
+;     (Main menu - item4 link), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; Listed in: MainMenu_SlideB_Tbl2, MainMenu_SlideB_Tbl3
 ; ================================================================================================================
 ; C: frame 5 of 7 of the menu strip B (0x500 bytes = 80 tiles, copied to $9200 by the page transition B; frames 0-3 in
@@ -32,6 +38,8 @@ Gfx_11_4500_MainMenu_IconStripB_F5::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
 ; Copied by: MainMenu_LoadIconTilesB (to $9200, $0500 bytes)
+; Shown on: mode $00 state $00 (Main menu - init), mode $00 state $01 (Main menu - item0 shoot), mode $00 state
+;     $02 (Main menu - item1 view), mode $00 state $03 (Main menu - item2 arcade)
 ; Listed in: MainMenu_SlideB_Tbl2
 ; ================================================================================================================
 ; C: frame 6 of 7 of the menu strip B (0x500 bytes = 80 tiles, copied to $9200 by the page transition B; frames 0-3 in
@@ -45,6 +53,7 @@ Gfx_11_4A00_MainMenu_IconStripB_F6::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: MainMenu_DrawUpperItem0 (to $8000, $0200 bytes), MainMenu_LoadBaseTiles (to $8000, $0300 bytes)
+; Shown on: mode $00 state $00 (Main menu - init), mode $00 state $01 (Main menu - item0 shoot)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by MainMenu_LoadBaseTiles, MainMenu_DrawUpperItem0 (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -56,6 +65,7 @@ Gfx_11_4F00_MainMenu_LoadBaseTiles::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: MainMenu_DrawUpperItem1 (to $8100, $0200 bytes)
+; Shown on: mode $00 state $02 (Main menu - item1 view)
 ; ================================================================================================================
 ; C: far pointer loaded by MainMenu_DrawUpperItem1 (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -67,6 +77,7 @@ Gfx_11_5000_MainMenu_DrawUpperItem1::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: MainMenu_DrawUpperItem0 (to $8000, $0200 bytes)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot)
 ; ================================================================================================================
 ; C: far pointer loaded by MainMenu_DrawUpperItem0 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00
@@ -79,6 +90,7 @@ Gfx_11_5200_MainMenu_DrawUpperItem0::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: MainMenu_DrawUpperItem1 (to $8100, $0200 bytes)
+; Shown on: mode $00 state $02 (Main menu - item1 view)
 ; ================================================================================================================
 ; C: far pointer loaded by MainMenu_DrawUpperItem1 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00
@@ -103,6 +115,7 @@ Gfx_11_5400_MainMenuUpperItemFramesA::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: MainMenu_DrawUpperItem0 (to $8000, $0200 bytes)
+; Shown on: mode $00 state $01 (Main menu - item0 shoot)
 ; ================================================================================================================
 ; C: far pointer loaded by MainMenu_DrawUpperItem0 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00
@@ -115,6 +128,7 @@ Gfx_11_5500_MainMenu_DrawUpperItem0::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: MainMenu_DrawUpperItem1 (to $8100, $0200 bytes)
+; Shown on: mode $00 state $02 (Main menu - item1 view)
 ; ================================================================================================================
 ; C: far pointer loaded by MainMenu_DrawUpperItem1 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00
@@ -426,6 +440,7 @@ Unused_TCRF_HandNewspaperFrames_Gfx::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: Mode18_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $18 state $00 (PANORAMA print - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)
@@ -436,6 +451,8 @@ Gfx_11_7000_Mode18_State00_Init::
 ; Gfx_11_7200_Icon06_5D54
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Listed in: Mode18_LoadThumb_Tbl5D54
 ; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
@@ -446,6 +463,8 @@ Gfx_11_7200_Icon06_5D54::
 ; Gfx_11_7300_Icon06_5D54
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Listed in: Mode18_LoadThumb_Tbl5D54
 ; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
@@ -456,6 +475,8 @@ Gfx_11_7300_Icon06_5D54::
 ; Gfx_11_7400_Icon06_5D54
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Listed in: Mode18_LoadThumb_Tbl5D54
 ; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
@@ -466,6 +487,8 @@ Gfx_11_7400_Icon06_5D54::
 ; Gfx_11_7500_Icon06_5D54
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Listed in: Mode18_LoadThumb_Tbl5D54
 ; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
@@ -476,6 +499,8 @@ Gfx_11_7500_Icon06_5D54::
 ; Gfx_11_7600_Icon06_5D54
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Listed in: Mode18_LoadThumb_Tbl5D54
 ; ================================================================================================================
 ; C: entry 6 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
@@ -498,6 +523,8 @@ Gfx_11_7000_Compose_DrawJitter_Part7700::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 68 tiles (1088 bytes, INCBIN)
 ; Copied by: Mode18_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Address taken by: Mode18_DrawThumbFrame, Mode18_LoadTileIndexed
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
@@ -511,6 +538,8 @@ Gfx_11_7800_Mode18_State00_Init::
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
 ; Copied by: Mode18_DrawThumbFrame (to $8c20, $0010 bytes), Mode18_DrawThumbFrame (to $8c50, $0010 bytes),
 ;     Mode18_DrawThumbFrame (to $8c60, $0010 bytes)
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Address taken by: Mode18_DrawThumbFrame
 ; ================================================================================================================
 ; C: far pointer loaded by Mode18_DrawThumbFrame (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -522,6 +551,8 @@ Gfx_11_7C40_Mode18_DrawThumbFrame::
 ; Gfx_11_7D00_Icon06_5D54
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Listed in: Mode18_LoadThumb_Tbl5D54
 ; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
@@ -532,6 +563,8 @@ Gfx_11_7D00_Icon06_5D54::
 ; Gfx_11_7E00_Icon06_5D54
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
+;     state $02 (PANORAMA print - pick last)
 ; Listed in: Mode18_LoadThumb_Tbl5D54
 ; ================================================================================================================
 ; C: entry 7 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)

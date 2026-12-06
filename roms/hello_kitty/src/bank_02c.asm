@@ -9,6 +9,7 @@ SECTION "ROM Bank $02c", ROMX[$4000], BANK[$2c]
 ; Gfx_2C_4000_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 909 tiles (14544 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01

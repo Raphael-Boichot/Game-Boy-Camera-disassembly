@@ -9,6 +9,9 @@ SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
 ; Gfx_10_4000_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 16 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -19,6 +22,9 @@ Gfx_10_4000_Head::
 ; Gfx_10_4380_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 17 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -29,6 +35,9 @@ Gfx_10_4380_Head::
 ; Gfx_10_4700_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 18 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -39,6 +48,9 @@ Gfx_10_4700_Head::
 ; Gfx_10_4A80_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 19 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -49,6 +61,9 @@ Gfx_10_4A80_Head::
 ; Gfx_10_4E00_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 20 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -59,6 +74,9 @@ Gfx_10_4E00_Head::
 ; Gfx_10_5180_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 21 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -69,6 +87,9 @@ Gfx_10_5180_Head::
 ; Gfx_10_5500_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 22 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -79,6 +100,9 @@ Gfx_10_5500_Head::
 ; Gfx_10_5880_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 23 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -90,6 +114,7 @@ Gfx_10_5880_Head::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
 ; Copied by: Mode1F_State00_TitleInit (to $8000, $1800 bytes)
+; Shown on: mode $1F state $00 (D.J. - title init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State00_TitleInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
 ; reached by the 206 BGB replays; read in the organic runs of the core emulator

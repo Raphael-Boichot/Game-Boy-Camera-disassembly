@@ -9,6 +9,7 @@ SECTION "ROM Bank $026", ROMX[$4000], BANK[$26]
 ; Gfx_26_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 448 tiles (7168 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
@@ -44,6 +45,7 @@ Map_26_6500_Mode01_MainMenu_State05::
 ; Map_26_6A00_Mode01_MainMenu_State05
 ; -- cross-references, generated from the code --
 ; Data: tile map, 12 rows of 32 (384 bytes, INCBIN)
+; Shown on: mode $01 state $03
 ; Address taken by: Mode01_State03
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode01_MainMenu_State05
@@ -55,6 +57,7 @@ Map_26_6A00_Mode01_MainMenu_State05::
 ; Gfx_26_6B80_Mode0A_NameCard_State01
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 102 tiles (1632 bytes, INCBIN)
+; Shown on: mode $06 state $16
 ; Listed in: Print_LoadItemPicture_Tbl69DD
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0A_NameCard_State01
@@ -101,6 +104,7 @@ Map_26_7820_Puzzle15_LoadGfx::
 ; Map_26_7840_Mode0F_FifteenPuzzle_State00
 ; -- cross-references, generated from the code --
 ; Data: tile map, 17 rows of 32 (544 bytes, INCBIN)
+; Shown on: mode $0F state $0D
 ; Address taken by: Mode0F_State0D
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode0F_FifteenPuzzle_State00

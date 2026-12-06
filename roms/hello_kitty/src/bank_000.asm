@@ -1263,6 +1263,7 @@ jr_000_043c:
 ; Rng_InitOrder
 ; -- cross-references, generated from the code --
 ; Data: 54 bytes
+; Shown on: mode $0B state $03
 ; Address taken by: Rng_Init
 ; ================================================================================================================
 ; C: the same 54 bytes as the Japanese Rng_InitOrder (00:0977); read in the runs by Rng_Init; first read on the screen
@@ -3817,6 +3818,7 @@ Prn_QueuePacket::
 ; Prn_SyncBytes
 ; -- cross-references, generated from the code --
 ; Data: 38 bytes
+; Shown on: mode $06 state $1A, mode $06 state $1F (Printing: please wait (A spin / B cancel)), mode $06 state $22
 ; Address taken by: Prn_QueueData, Prn_QueuePrint, Prn_SendSyncByte, Prn_StartTransmit
 ; ================================================================================================================
 ; C: the same 38 bytes as the Japanese Prn_SyncBytes (00:1B71); named by the code of Prn_StartTransmit,
@@ -6407,6 +6409,7 @@ Jump_000_1bf4:
 ; ObjScript_00_1BF5_Mode03_ViewAlbum_State13
 ; -- cross-references, generated from the code --
 ; Data: 75 bytes
+; Shown on: mode $03 state $12
 ; Address taken by: Mode03_State12
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetPos, ObjCmd_CopyAtLine20; first read on the screen
@@ -6486,6 +6489,7 @@ Script_SetD882Bit3Wait::
 ; ObjScript_00_1CAB_Mode03_ViewAlbum_State12
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $03 state $12
 ; Address taken by: Mode03_State12
 ; ================================================================================================================
 ; C: named by the code of Mode03_State12 (05:75CB); read in the runs by Object_CreateWithParam; first read on the
@@ -6513,6 +6517,7 @@ Obj_Menu07Cursor::
 ; Gfx_00_1CBA_Mode12_SlideShow_State01
 ; -- cross-references, generated from the code --
 ; Data: binary (141 bytes, INCBIN)
+; Shown on: mode $12 state $00
 ; Address taken by: Mode12_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, ObjCmd_Jump; first read on the screen
@@ -6559,6 +6564,7 @@ SlideShow_ObjFollowD907::
 ; Gfx_00_1D5C_Mode12_SlideShow_State00
 ; -- cross-references, generated from the code --
 ; Data: binary (58 bytes, INCBIN)
+; Shown on: mode $12 state $00
 ; Address taken by: Mode12_State00
 ; ================================================================================================================
 ; C: named by the code of Mode12_State00 (07:4903); read in the runs by Object_RunAll, ObjCmd_CopyAtLine20,
@@ -6606,6 +6612,7 @@ SlideShow_ObjFollowD908::
 ; Gfx_00_1DAB_Mode12_SlideShow_State00
 ; -- cross-references, generated from the code --
 ; Data: binary (6 bytes, INCBIN)
+; Shown on: mode $12 state $00
 ; Address taken by: Mode12_State00
 ; ================================================================================================================
 ; C: named by the code of Mode12_State00 (07:4909); read in the runs by Copy_DEtoHL, Object_CreateWithParam; first
@@ -6796,6 +6803,7 @@ jr_000_1eb3:
 ; ObjScript_00_1EB4_Mode09_ExchangeCommunicating_State03
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $09 state $03, mode $09 state $08, mode $09 state $09
 ; Address taken by: Exchange_InitScreen, Mode09_State03
 ; ================================================================================================================
 ; C: named by the code of Mode09_State03, Exchange_InitScreen (06:6892 06:6A3B); read in the runs by
@@ -9297,6 +9305,9 @@ jr_000_2a6a:
 ; Thumb_CopyBadgeTbl
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $02 state $06 (Take photos: photo taken (Print / Keep / Cancel)), mode $03 state $02 (View
+;     photos: album), mode $03 state $11, mode $05 state $03, mode $11 state $0C (Strawberry Channel: picture
+;     paused (Print / Keep / Cancel))
 ; Address taken by: Thumb_DrawCopyBadge
 ; ================================================================================================================
 ; C: the same 18 bytes as the Japanese Thumb_CopyBadgeTbl (00:2A11); named by the code of Thumb_DrawCopyBadge
@@ -9341,6 +9352,9 @@ jr_000_2ab5:
 ; Photo_MakeThumbnail_Tbl2AB6
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $02 state $06 (Take photos: photo taken (Print / Keep / Cancel)), mode $03 state $02 (View
+;     photos: album), mode $03 state $11, mode $05 state $03, mode $11 state $0C (Strawberry Channel: picture
+;     paused (Print / Keep / Cancel))
 ; Address taken by: Photo_MakeThumbnail
 ; ================================================================================================================
 ; C: named by the code of Photo_MakeThumbnail (00:2A98); read in the runs by Img_ReduceToThumbnail; first read on the
@@ -9807,6 +9821,7 @@ Src_00_2E00_Mode05_StampWindow_State06::
 ; Img_PairLookupTbl
 ; -- cross-references, generated from the code --
 ; Data: binary (2304 bytes, INCBIN)
+; Shown on: mode $05 state $03
 ; Address taken by: Img_PairLookup
 ; ================================================================================================================
 ; C: the same 2304 bytes as the Japanese Img_PairLookupTbl (00:3700); read in the runs by Stamp_BlitFromD9F3,

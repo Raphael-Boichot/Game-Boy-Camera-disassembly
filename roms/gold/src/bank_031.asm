@@ -9,6 +9,7 @@ SECTION "ROM Bank $031", ROMX[$4000], BANK[$31]
 ; WildFrame0_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 280 tiles (4480 bytes, INCBIN)
+; Shown on: mode $1C state $02, mode $1C state $04, mode $1C state $05, mode $1C state $08
 ; Listed in: WildFrame_PageSrcTbl
 ; ================================================================================================================
 ; C: sheet tiles 0-279; C: entry 0 of WildFrame_PageSrcTbl points to this page
@@ -39,6 +40,7 @@ WildFrame0_TilesTail::
 ; WildFrame1_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 280 tiles (4480 bytes, INCBIN)
+; Shown on: mode $1C state $02, mode $1C state $04, mode $1C state $05, mode $1C state $08
 ; Listed in: WildFrame_PageSrcTbl
 ; ================================================================================================================
 ; C: sheet tiles 0-279; C: entry 1 of WildFrame_PageSrcTbl points to this page
@@ -69,6 +71,7 @@ WildFrame1_TilesTail::
 ; WildFrame2_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 256 tiles (4096 bytes, INCBIN)
+; Shown on: mode $1C state $02, mode $1C state $04, mode $1C state $05, mode $1C state $08
 ; Listed in: WildFrame_PageSrcTbl
 ; ================================================================================================================
 ; C: sheet tiles 0-279; C: entry 2 of WildFrame_PageSrcTbl points to this page

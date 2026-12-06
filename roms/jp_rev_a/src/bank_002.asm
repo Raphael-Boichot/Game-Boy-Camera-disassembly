@@ -9,6 +9,9 @@ SECTION "ROM Bank $002", ROMX[$4000], BANK[$2]
 ; Sram_MagicString
 ; -- cross-references, generated from the code --
 ; Data: 1 bytes
+; Shown on: mode $0E state $09 (Link-cable exchange - exchange done a), mode $0E state $11 (Link-cable exchange -
+;     exchange done b), mode $14 state $02 (Live view and shutter - shutter), mode $14 state $03 (Live view and
+;     shutter - shot), mode $17 state $09 (COMPOSE - split result), mode $17 state $0F (COMPOSE - fusion result)
 ; Address taken by: Photo_SaveReceived_Far, Photo_SaveShot_Far, Sram_CompareMagic, Sram_CompareMagic_B,
 ;     Sram_CompareMagic_C, Sram_CompareMagicAt, Sram_FormatOwnerBlocks, Sram_FormatSettingsBlocks (+ 2 more)
 ; ================================================================================================================
@@ -1904,6 +1907,8 @@ jr_002_479a:
 ; Photo_SaveShot_Far_Tbl47B3
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $14 state $02 (Live view and shutter - shutter), mode $14 state $03 (Live view and shutter -
+;     shot), mode $17 state $09 (COMPOSE - split result), mode $17 state $0F (COMPOSE - fusion result)
 ; Address taken by: Photo_SaveShot_Far
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Photo_SaveShot_Far. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the
@@ -3217,6 +3222,10 @@ jr_002_4d70:
 ; AlbumB_CheckGate_Tbl4D80
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $01 (Album viewer with
+;     the edit pages - slider browse), mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album -
+;     slider browse), mode $0C state $02 (Photo grid then the photo with the pointer hand - setup), mode $0C state
+;     $04 (Photo grid then the photo with the pointer hand - activate) (+ 41 more)
 ; Address taken by: AlbumB_CheckGate
 ; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by AlbumB_CheckGate. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the
@@ -4261,6 +4270,10 @@ jr_002_5208:
 ; AlbumB_SlotTbl
 ; -- cross-references, generated from the code --
 ; Data: 90 bytes
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $01 (Album viewer with
+;     the edit pages - slider browse), mode $09 state $0B (Album viewer with the edit pages - comment init), mode
+;     $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A state $0D
+;     (VIEW album - comment init) (+ 62 more)
 ; Address taken by: Photo_GetSramAddress_Far, Photo_LoadHotspots_Far, Photo_LoadHotspotsTranslated_Far,
 ;     Photo_LoadImage_Far, Photo_LoadTagFields_Far
 ; ================================================================================================================
@@ -4303,6 +4316,9 @@ AlbumB_SlotTbl::
 ; OamPtrTbl_B02_5272
 ; -- cross-references, generated from the code --
 ; Data: 406 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $07 (USER - edit name) (+ 44 more)
 ; Address taken by: Oam_AddMeta_B02_5272, Oam_AddMetaTile_B02_5272
 ; ================================================================================================================
 ; C: 203 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
@@ -4517,6 +4533,9 @@ OamPtrTbl_B02_5272::
 ; OamList_B02_5272_00
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 00 of the table 5272
@@ -4532,6 +4551,9 @@ OamList_B02_5272_00::
 ; OamList_B02_5272_01
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 01 of the table 5272
@@ -4547,6 +4569,9 @@ OamList_B02_5272_01::
 ; OamList_B02_5272_02
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 02 of the table 5272
@@ -4560,6 +4585,9 @@ OamList_B02_5272_02::
 ; OamList_B02_5272_03
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 03 of the table 5272
@@ -4573,6 +4601,9 @@ OamList_B02_5272_03::
 ; OamList_B02_5272_04
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 04 of the table 5272
@@ -4586,6 +4617,9 @@ OamList_B02_5272_04::
 ; OamList_B02_5272_05
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 05 of the table 5272
@@ -4599,6 +4633,9 @@ OamList_B02_5272_05::
 ; OamList_B02_5272_06
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 06 of the table 5272
@@ -4612,6 +4649,9 @@ OamList_B02_5272_06::
 ; OamList_B02_5272_07
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 07 of the table 5272
@@ -4625,6 +4665,9 @@ OamList_B02_5272_07::
 ; OamList_B02_5272_08
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 08 of the table 5272
@@ -4638,6 +4681,9 @@ OamList_B02_5272_08::
 ; OamList_B02_5272_09
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 09 of the table 5272
@@ -4651,6 +4697,9 @@ OamList_B02_5272_09::
 ; OamList_B02_5272_0A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 0A of the table 5272
@@ -4663,6 +4712,9 @@ OamList_B02_5272_0A::
 ; OamList_B02_5272_0B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 0B of the table 5272
@@ -4675,6 +4727,9 @@ OamList_B02_5272_0B::
 ; OamList_B02_5272_0C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 0C of the table 5272
@@ -4687,6 +4742,9 @@ OamList_B02_5272_0C::
 ; OamList_B02_5272_0D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 0D of the table 5272
@@ -4699,6 +4757,9 @@ OamList_B02_5272_0D::
 ; OamList_B02_5272_0E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 0E of the table 5272
@@ -4711,6 +4772,9 @@ OamList_B02_5272_0E::
 ; OamList_B02_5272_0F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 0F of the table 5272
@@ -4723,6 +4787,9 @@ OamList_B02_5272_0F::
 ; OamList_B02_5272_10
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 10 of the table 5272
@@ -4735,6 +4802,9 @@ OamList_B02_5272_10::
 ; OamList_B02_5272_11
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 11 of the table 5272
@@ -4747,6 +4817,9 @@ OamList_B02_5272_11::
 ; OamList_B02_5272_12
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 12 of the table 5272
@@ -4760,6 +4833,9 @@ OamList_B02_5272_12::
 ; OamList_B02_5272_13
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 13 of the table 5272
@@ -4773,6 +4849,9 @@ OamList_B02_5272_13::
 ; OamList_B02_5272_14
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 14 of the table 5272
@@ -4786,6 +4865,9 @@ OamList_B02_5272_14::
 ; OamList_B02_5272_15
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 15 of the table 5272
@@ -4799,6 +4881,9 @@ OamList_B02_5272_15::
 ; OamList_B02_5272_16
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 16 of the table 5272
@@ -4812,6 +4897,9 @@ OamList_B02_5272_16::
 ; OamList_B02_5272_17
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 17 of the table 5272
@@ -4825,6 +4913,9 @@ OamList_B02_5272_17::
 ; OamList_B02_5272_18
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 18 of the table 5272
@@ -4838,6 +4929,9 @@ OamList_B02_5272_18::
 ; OamList_B02_5272_19
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 19 of the table 5272
@@ -4851,6 +4945,9 @@ OamList_B02_5272_19::
 ; OamList_B02_5272_1A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 1A of the table 5272
@@ -4863,6 +4960,9 @@ OamList_B02_5272_1A::
 ; OamList_B02_5272_1B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 1B of the table 5272
@@ -4875,6 +4975,9 @@ OamList_B02_5272_1B::
 ; OamList_B02_5272_1C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 1C of the table 5272
@@ -4887,6 +4990,9 @@ OamList_B02_5272_1C::
 ; OamList_B02_5272_1D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 1D of the table 5272
@@ -4899,6 +5005,9 @@ OamList_B02_5272_1D::
 ; OamList_B02_5272_1E
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 1E of the table 5272
@@ -4917,6 +5026,9 @@ OamList_B02_5272_1E::
 ; OamList_B02_5272_1F
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 1F of the table 5272
@@ -4935,6 +5047,9 @@ OamList_B02_5272_1F::
 ; OamList_B02_5272_20
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 20 of the table 5272
@@ -4962,6 +5077,9 @@ OamList_B02_5272_20::
 ; OamList_B02_5272_21
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 21 of the table 5272
@@ -4989,6 +5107,9 @@ OamList_B02_5272_21::
 ; OamList_B02_5272_22
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 22 of the table 5272
@@ -5016,6 +5137,9 @@ OamList_B02_5272_22::
 ; OamList_B02_5272_23
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 23 of the table 5272
@@ -5043,6 +5167,9 @@ OamList_B02_5272_23::
 ; OamList_B02_5272_24
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 24 of the table 5272
@@ -5070,6 +5197,9 @@ OamList_B02_5272_24::
 ; OamList_B02_5272_25
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 25 of the table 5272
@@ -5097,6 +5227,9 @@ OamList_B02_5272_25::
 ; OamList_B02_5272_26
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 26 of the table 5272
@@ -5124,6 +5257,9 @@ OamList_B02_5272_26::
 ; OamList_B02_5272_27
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 27 of the table 5272
@@ -5151,6 +5287,9 @@ OamList_B02_5272_27::
 ; OamList_B02_5272_28
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 28 of the table 5272
@@ -5163,6 +5302,9 @@ OamList_B02_5272_28::
 ; OamList_B02_5272_29
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 29 of the table 5272
@@ -5175,6 +5317,9 @@ OamList_B02_5272_29::
 ; OamList_B02_5272_2A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 2A of the table 5272
@@ -5187,6 +5332,9 @@ OamList_B02_5272_2A::
 ; OamList_B02_5272_2B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 2B of the table 5272
@@ -5199,6 +5347,9 @@ OamList_B02_5272_2B::
 ; OamList_B02_5272_2C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 2C of the table 5272
@@ -5211,6 +5362,9 @@ OamList_B02_5272_2C::
 ; OamList_B02_5272_2D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 2D of the table 5272
@@ -5223,6 +5377,9 @@ OamList_B02_5272_2D::
 ; OamList_B02_5272_2E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 2E of the table 5272
@@ -5235,6 +5392,9 @@ OamList_B02_5272_2E::
 ; OamList_B02_5272_2F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 2F of the table 5272
@@ -5247,6 +5407,9 @@ OamList_B02_5272_2F::
 ; OamList_B02_5272_30
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 30 of the table 5272
@@ -5259,6 +5422,9 @@ OamList_B02_5272_30::
 ; OamList_B02_5272_31
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 31 of the table 5272
@@ -5271,6 +5437,9 @@ OamList_B02_5272_31::
 ; OamList_B02_5272_32
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 32 of the table 5272
@@ -5283,6 +5452,9 @@ OamList_B02_5272_32::
 ; OamList_B02_5272_33
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 33 of the table 5272
@@ -5296,6 +5468,9 @@ OamList_B02_5272_33::
 ; OamList_B02_5272_34
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 34 of the table 5272
@@ -5309,6 +5484,9 @@ OamList_B02_5272_34::
 ; OamList_B02_5272_35
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 35 of the table 5272
@@ -5322,6 +5500,9 @@ OamList_B02_5272_35::
 ; OamList_B02_5272_36
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 36 of the table 5272
@@ -5335,6 +5516,9 @@ OamList_B02_5272_36::
 ; OamList_B02_5272_37
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 37 of the table 5272
@@ -5348,6 +5532,9 @@ OamList_B02_5272_37::
 ; OamList_B02_5272_38
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 38 of the table 5272
@@ -5361,6 +5548,9 @@ OamList_B02_5272_38::
 ; OamList_B02_5272_39
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 39 of the table 5272
@@ -5375,6 +5565,9 @@ OamList_B02_5272_39::
 ; OamList_B02_5272_3A
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 3A of the table 5272
@@ -5389,6 +5582,9 @@ OamList_B02_5272_3A::
 ; OamList_B02_5272_3B
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 3B of the table 5272
@@ -5402,6 +5598,9 @@ OamList_B02_5272_3B::
 ; OamList_B02_5272_3C
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 3C of the table 5272
@@ -5416,6 +5615,9 @@ OamList_B02_5272_3C::
 ; OamList_B02_5272_3D
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 3D of the table 5272
@@ -5432,6 +5634,9 @@ OamList_B02_5272_3D::
 ; OamList_B02_5272_3E
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 3E of the table 5272
@@ -5445,6 +5650,9 @@ OamList_B02_5272_3E::
 ; OamList_B02_5272_3F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 3F of the table 5272
@@ -5457,6 +5665,9 @@ OamList_B02_5272_3F::
 ; OamList_B02_5272_40
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 40 of the table 5272
@@ -5469,6 +5680,9 @@ OamList_B02_5272_40::
 ; OamList_B02_5272_41
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 41 of the table 5272
@@ -5481,6 +5695,9 @@ OamList_B02_5272_41::
 ; OamList_B02_5272_42
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 42 of the table 5272
@@ -5493,6 +5710,9 @@ OamList_B02_5272_42::
 ; OamList_B02_5272_43
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 43 of the table 5272
@@ -5520,6 +5740,9 @@ OamList_B02_5272_43::
 ; OamList_B02_5272_44
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 44 of the table 5272
@@ -5547,6 +5770,9 @@ OamList_B02_5272_44::
 ; OamList_B02_5272_45
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 45 of the table 5272
@@ -5560,6 +5786,9 @@ OamList_B02_5272_45::
 ; OamList_B02_5272_46
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 46 of the table 5272
@@ -5573,6 +5802,9 @@ OamList_B02_5272_46::
 ; OamList_B02_5272_47
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 47 of the table 5272
@@ -5586,6 +5818,9 @@ OamList_B02_5272_47::
 ; OamList_B02_5272_48
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 48 of the table 5272
@@ -5599,6 +5834,9 @@ OamList_B02_5272_48::
 ; OamList_B02_5272_49
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 49 of the table 5272
@@ -5618,6 +5856,9 @@ OamList_B02_5272_49::
 ; OamList_B02_5272_4A
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 4A of the table 5272
@@ -5637,6 +5878,9 @@ OamList_B02_5272_4A::
 ; OamList_B02_5272_4B
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 4B of the table 5272
@@ -5656,6 +5900,9 @@ OamList_B02_5272_4B::
 ; OamList_B02_5272_4C
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 4C of the table 5272
@@ -5679,6 +5926,9 @@ OamList_B02_5272_4C::
 ; OamList_B02_5272_4D
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 4D of the table 5272
@@ -5702,6 +5952,9 @@ OamList_B02_5272_4D::
 ; OamList_B02_5272_4E
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 4E of the table 5272
@@ -5724,6 +5977,9 @@ OamList_B02_5272_4E::
 ; OamList_B02_5272_4F
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 4F of the table 5272
@@ -5743,6 +5999,9 @@ OamList_B02_5272_4F::
 ; OamList_B02_5272_50
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 50 of the table 5272
@@ -5762,6 +6021,9 @@ OamList_B02_5272_50::
 ; OamList_B02_5272_51
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 51 of the table 5272
@@ -5781,6 +6043,9 @@ OamList_B02_5272_51::
 ; OamList_B02_5272_52
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 52 of the table 5272
@@ -5796,6 +6061,9 @@ OamList_B02_5272_52::
 ; OamList_B02_5272_53
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 53 of the table 5272
@@ -5811,6 +6079,9 @@ OamList_B02_5272_53::
 ; OamList_B02_5272_54
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 54 of the table 5272
@@ -5830,6 +6101,9 @@ OamList_B02_5272_54::
 ; OamList_B02_5272_55
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 55 of the table 5272
@@ -5849,6 +6123,9 @@ OamList_B02_5272_55::
 ; OamList_B02_5272_56
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 56 of the table 5272
@@ -5868,6 +6145,9 @@ OamList_B02_5272_56::
 ; OamList_B02_5272_57
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 57 of the table 5272
@@ -5887,6 +6167,9 @@ OamList_B02_5272_57::
 ; OamList_B02_5272_58
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 58 of the table 5272
@@ -5906,6 +6189,9 @@ OamList_B02_5272_58::
 ; OamList_B02_5272_59
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 59 of the table 5272
@@ -5925,6 +6211,9 @@ OamList_B02_5272_59::
 ; OamList_B02_5272_5A
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 5A of the table 5272
@@ -5952,6 +6241,9 @@ OamList_B02_5272_5A::
 ; OamList_B02_5272_5B
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 5B of the table 5272
@@ -5979,6 +6271,9 @@ OamList_B02_5272_5B::
 ; OamList_B02_5272_5C
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 5C of the table 5272
@@ -5994,6 +6289,9 @@ OamList_B02_5272_5C::
 ; OamList_B02_5272_5D
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 5D of the table 5272
@@ -6009,6 +6307,9 @@ OamList_B02_5272_5D::
 ; OamList_B02_5272_5E
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 5E of the table 5272
@@ -6040,6 +6341,9 @@ OamList_B02_5272_5E::
 ; OamList_B02_5272_5F
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 5F of the table 5272
@@ -6065,6 +6369,9 @@ OamList_B02_5272_5F::
 ; OamList_B02_5272_60
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 60 of the table 5272
@@ -6090,6 +6397,9 @@ OamList_B02_5272_60::
 ; OamList_B02_5272_61
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 61 of the table 5272
@@ -6103,6 +6413,9 @@ OamList_B02_5272_61::
 ; OamList_B02_5272_62
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 62 of the table 5272
@@ -6116,6 +6429,9 @@ OamList_B02_5272_62::
 ; OamList_B02_5272_63
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 63 of the table 5272
@@ -6129,6 +6445,9 @@ OamList_B02_5272_63::
 ; OamList_B02_5272_64
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 64 of the table 5272
@@ -6142,6 +6461,9 @@ OamList_B02_5272_64::
 ; OamList_B02_5272_65
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 65 of the table 5272
@@ -6155,6 +6477,9 @@ OamList_B02_5272_65::
 ; OamList_B02_5272_66
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 66 of the table 5272
@@ -6168,6 +6493,9 @@ OamList_B02_5272_66::
 ; OamList_B02_5272_67
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 67 of the table 5272
@@ -6185,6 +6513,9 @@ OamList_B02_5272_67::
 ; OamList_B02_5272_68
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 68 of the table 5272
@@ -6202,6 +6533,9 @@ OamList_B02_5272_68::
 ; OamList_B02_5272_69
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 69 of the table 5272
@@ -6219,6 +6553,9 @@ OamList_B02_5272_69::
 ; OamList_B02_5272_6A
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 6A of the table 5272
@@ -6236,6 +6573,9 @@ OamList_B02_5272_6A::
 ; OamList_B02_5272_6B
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 6B of the table 5272
@@ -6249,6 +6589,9 @@ OamList_B02_5272_6B::
 ; OamList_B02_5272_6C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 6C of the table 5272
@@ -6262,6 +6605,9 @@ OamList_B02_5272_6C::
 ; OamList_B02_5272_6D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 6D of the table 5272
@@ -6275,6 +6621,9 @@ OamList_B02_5272_6D::
 ; OamList_B02_5272_6E
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 6E of the table 5272
@@ -6288,6 +6637,9 @@ OamList_B02_5272_6E::
 ; OamList_B02_5272_6F
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 6F of the table 5272
@@ -6301,6 +6653,9 @@ OamList_B02_5272_6F::
 ; OamList_B02_5272_70
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 70 of the table 5272
@@ -6314,6 +6669,9 @@ OamList_B02_5272_70::
 ; OamList_B02_5272_71
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 71 of the table 5272
@@ -6327,6 +6685,9 @@ OamList_B02_5272_71::
 ; OamList_B02_5272_72
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 72 of the table 5272
@@ -6340,6 +6701,9 @@ OamList_B02_5272_72::
 ; OamList_B02_5272_73
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 73 of the table 5272
@@ -6361,6 +6725,9 @@ OamList_B02_5272_73::
 ; OamList_B02_5272_74
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 74 of the table 5272
@@ -6381,6 +6748,9 @@ OamList_B02_5272_74::
 ; OamList_B02_5272_75
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 75 of the table 5272
@@ -6396,6 +6766,9 @@ OamList_B02_5272_75::
 ; OamList_B02_5272_76
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 76 of the table 5272
@@ -6411,6 +6784,9 @@ OamList_B02_5272_76::
 ; OamList_B02_5272_77
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 77 of the table 5272
@@ -6426,6 +6802,9 @@ OamList_B02_5272_77::
 ; OamList_B02_5272_78
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 78 of the table 5272
@@ -6441,6 +6820,9 @@ OamList_B02_5272_78::
 ; OamList_B02_5272_79
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 79 of the table 5272
@@ -6454,6 +6836,9 @@ OamList_B02_5272_79::
 ; OamList_B02_5272_7A
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 7A of the table 5272
@@ -6469,6 +6854,9 @@ OamList_B02_5272_7A::
 ; OamList_B02_5272_7B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 7B of the table 5272
@@ -6484,6 +6872,9 @@ OamList_B02_5272_7B::
 ; OamList_B02_5272_7C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 7C of the table 5272
@@ -6496,6 +6887,9 @@ OamList_B02_5272_7C::
 ; OamList_B02_5272_7D
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 7D of the table 5272
@@ -6511,6 +6905,9 @@ OamList_B02_5272_7D::
 ; OamList_B02_5272_7E
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 7E of the table 5272
@@ -6540,6 +6937,9 @@ OamList_B02_5272_7E::
 ; OamList_B02_5272_7F
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 7F of the table 5272
@@ -6569,6 +6969,9 @@ OamList_B02_5272_7F::
 ; OamList_B02_5272_80
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 80 of the table 5272
@@ -6598,6 +7001,9 @@ OamList_B02_5272_80::
 ; OamList_B02_5272_81
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 81 of the table 5272
@@ -6613,6 +7019,9 @@ OamList_B02_5272_81::
 ; OamList_B02_5272_82
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 82 of the table 5272
@@ -6628,6 +7037,9 @@ OamList_B02_5272_82::
 ; OamList_B02_5272_83
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 83 of the table 5272
@@ -6643,6 +7055,9 @@ OamList_B02_5272_83::
 ; OamList_B02_5272_84
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 84 of the table 5272
@@ -6658,6 +7073,9 @@ OamList_B02_5272_84::
 ; OamList_B02_5272_85
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 85 of the table 5272
@@ -6673,6 +7091,9 @@ OamList_B02_5272_85::
 ; OamList_B02_5272_86
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 86 of the table 5272
@@ -6688,6 +7109,9 @@ OamList_B02_5272_86::
 ; OamList_B02_5272_87
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 87 of the table 5272
@@ -6706,6 +7130,9 @@ OamList_B02_5272_87::
 ; OamList_B02_5272_88
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 88 of the table 5272
@@ -6724,6 +7151,9 @@ OamList_B02_5272_88::
 ; OamList_B02_5272_89
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 89 of the table 5272
@@ -6742,6 +7172,9 @@ OamList_B02_5272_89::
 ; OamList_B02_5272_8A
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 8A of the table 5272
@@ -6760,6 +7193,9 @@ OamList_B02_5272_8A::
 ; OamList_B02_5272_8B
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 8B of the table 5272
@@ -6778,6 +7214,9 @@ OamList_B02_5272_8B::
 ; OamList_B02_5272_8C
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 8C of the table 5272
@@ -6796,6 +7235,9 @@ OamList_B02_5272_8C::
 ; OamList_B02_5272_8D
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 8D of the table 5272
@@ -6814,6 +7256,9 @@ OamList_B02_5272_8D::
 ; OamList_B02_5272_8E
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 8E of the table 5272
@@ -6829,6 +7274,9 @@ OamList_B02_5272_8E::
 ; OamList_B02_5272_8F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 8F of the table 5272
@@ -6841,6 +7289,9 @@ OamList_B02_5272_8F::
 ; OamList_B02_5272_90
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 90 of the table 5272
@@ -6853,6 +7304,9 @@ OamList_B02_5272_90::
 ; OamList_B02_5272_91
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 91 of the table 5272
@@ -6870,6 +7324,9 @@ OamList_B02_5272_91::
 ; OamList_B02_5272_92
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 92 of the table 5272
@@ -6887,6 +7344,9 @@ OamList_B02_5272_92::
 ; OamList_B02_5272_93
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 93 of the table 5272
@@ -6904,6 +7364,9 @@ OamList_B02_5272_93::
 ; OamList_B02_5272_94
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 94 of the table 5272
@@ -6921,6 +7384,9 @@ OamList_B02_5272_94::
 ; OamList_B02_5272_95
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 95 of the table 5272
@@ -6938,6 +7404,9 @@ OamList_B02_5272_95::
 ; OamList_B02_5272_96
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 96 of the table 5272
@@ -6955,6 +7424,9 @@ OamList_B02_5272_96::
 ; OamList_B02_5272_97
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 97 of the table 5272
@@ -6972,6 +7444,9 @@ OamList_B02_5272_97::
 ; OamList_B02_5272_98
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 98 of the table 5272
@@ -6989,6 +7464,9 @@ OamList_B02_5272_98::
 ; OamList_B02_5272_99
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 99 of the table 5272
@@ -7006,6 +7484,9 @@ OamList_B02_5272_99::
 ; OamList_B02_5272_9A
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 9A of the table 5272
@@ -7024,6 +7505,9 @@ OamList_B02_5272_9A::
 ; OamList_B02_5272_9B
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 9B of the table 5272
@@ -7042,6 +7526,9 @@ OamList_B02_5272_9B::
 ; OamList_B02_5272_9C
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 9C of the table 5272
@@ -7060,6 +7547,9 @@ OamList_B02_5272_9C::
 ; OamList_B02_5272_9D
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 9D of the table 5272
@@ -7082,6 +7572,9 @@ OamList_B02_5272_9D::
 ; OamList_B02_5272_9E
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 9E of the table 5272
@@ -7104,6 +7597,9 @@ OamList_B02_5272_9E::
 ; OamList_B02_5272_9F
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list 9F of the table 5272
@@ -7126,6 +7622,9 @@ OamList_B02_5272_9F::
 ; OamList_B02_5272_A0
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A0 of the table 5272
@@ -7148,6 +7647,9 @@ OamList_B02_5272_A0::
 ; OamList_B02_5272_A1
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A1 of the table 5272
@@ -7170,6 +7672,9 @@ OamList_B02_5272_A1::
 ; OamList_B02_5272_A2
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A2 of the table 5272
@@ -7192,6 +7697,9 @@ OamList_B02_5272_A2::
 ; OamList_B02_5272_A3
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A3 of the table 5272
@@ -7205,6 +7713,9 @@ OamList_B02_5272_A3::
 ; OamList_B02_5272_A4
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A4 of the table 5272
@@ -7217,6 +7728,9 @@ OamList_B02_5272_A4::
 ; OamList_B02_5272_A5
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A5 of the table 5272
@@ -7234,6 +7748,9 @@ OamList_B02_5272_A5::
 ; OamList_B02_5272_A6
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A6 of the table 5272
@@ -7251,6 +7768,9 @@ OamList_B02_5272_A6::
 ; OamList_B02_5272_A7
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A7 of the table 5272
@@ -7268,6 +7788,9 @@ OamList_B02_5272_A7::
 ; OamList_B02_5272_A8
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A8 of the table 5272
@@ -7286,6 +7809,9 @@ OamList_B02_5272_A8::
 ; OamList_B02_5272_A9
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list A9 of the table 5272
@@ -7304,6 +7830,9 @@ OamList_B02_5272_A9::
 ; OamList_B02_5272_AA
 ; -- cross-references, generated from the code --
 ; Data: 125 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list AA of the table 5272
@@ -7346,6 +7875,9 @@ OamList_B02_5272_AA::
 ; OamList_B02_5272_AB
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list AB of the table 5272
@@ -7383,6 +7915,9 @@ OamList_B02_5272_AB::
 ; OamList_B02_5272_AC
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list AC of the table 5272
@@ -7400,6 +7935,9 @@ OamList_B02_5272_AC::
 ; OamList_B02_5272_AD
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list AD of the table 5272
@@ -7417,6 +7955,9 @@ OamList_B02_5272_AD::
 ; OamList_B02_5272_AE
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list AE of the table 5272
@@ -7436,6 +7977,9 @@ OamList_B02_5272_AE::
 ; OamList_B02_5272_AF
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list AF of the table 5272
@@ -7456,6 +8000,9 @@ OamList_B02_5272_AF::
 ; OamList_B02_5272_B0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B0 of the table 5272
@@ -7471,6 +8018,9 @@ OamList_B02_5272_B0::
 ; OamList_B02_5272_B1
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B1 of the table 5272
@@ -7486,6 +8036,9 @@ OamList_B02_5272_B1::
 ; OamList_B02_5272_B2
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B2 of the table 5272
@@ -7509,6 +8062,9 @@ OamList_B02_5272_B2::
 ; OamList_B02_5272_B3
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B3 of the table 5272
@@ -7532,6 +8088,9 @@ OamList_B02_5272_B3::
 ; OamList_B02_5272_B4
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B4 of the table 5272
@@ -7559,6 +8118,9 @@ OamList_B02_5272_B4::
 ; OamList_B02_5272_B5
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B5 of the table 5272
@@ -7590,6 +8152,9 @@ OamList_B02_5272_B5::
 ; OamList_B02_5272_B6
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B6 of the table 5272
@@ -7617,6 +8182,9 @@ OamList_B02_5272_B6::
 ; OamList_B02_5272_B7
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B7 of the table 5272
@@ -7648,6 +8216,9 @@ OamList_B02_5272_B7::
 ; OamList_B02_5272_B8
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B8 of the table 5272
@@ -7685,6 +8256,9 @@ OamList_B02_5272_B8::
 ; OamList_B02_5272_B9
 ; -- cross-references, generated from the code --
 ; Data: 141 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list B9 of the table 5272
@@ -7731,6 +8305,9 @@ OamList_B02_5272_B9::
 ; OamList_B02_5272_BA
 ; -- cross-references, generated from the code --
 ; Data: 141 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list BA of the table 5272
@@ -7777,6 +8354,9 @@ OamList_B02_5272_BA::
 ; OamList_B02_5272_BB
 ; -- cross-references, generated from the code --
 ; Data: 161 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list BB of the table 5272
@@ -7828,6 +8408,9 @@ OamList_B02_5272_BB::
 ; OamList_B02_5272_BC
 ; -- cross-references, generated from the code --
 ; Data: 161 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list BC of the table 5272
@@ -7879,6 +8462,9 @@ OamList_B02_5272_BC::
 ; OamList_B02_5272_BD
 ; -- cross-references, generated from the code --
 ; Data: 145 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list BD of the table 5272
@@ -7926,6 +8512,9 @@ OamList_B02_5272_BD::
 ; OamList_B02_5272_BE
 ; -- cross-references, generated from the code --
 ; Data: 145 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list BE of the table 5272
@@ -7973,6 +8562,9 @@ OamList_B02_5272_BE::
 ; OamList_B02_5272_BF
 ; -- cross-references, generated from the code --
 ; Data: 141 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list BF of the table 5272
@@ -8019,6 +8611,9 @@ OamList_B02_5272_BF::
 ; OamList_B02_5272_C0
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C0 of the table 5272
@@ -8062,6 +8657,9 @@ OamList_B02_5272_C0::
 ; OamList_B02_5272_C1
 ; -- cross-references, generated from the code --
 ; Data: 153 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C1 of the table 5272
@@ -8111,6 +8709,9 @@ OamList_B02_5272_C1::
 ; OamList_B02_5272_C2
 ; -- cross-references, generated from the code --
 ; Data: 141 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C2 of the table 5272
@@ -8157,6 +8758,9 @@ OamList_B02_5272_C2::
 ; OamList_B02_5272_C3
 ; -- cross-references, generated from the code --
 ; Data: 137 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C3 of the table 5272
@@ -8202,6 +8806,9 @@ OamList_B02_5272_C3::
 ; OamList_B02_5272_C4
 ; -- cross-references, generated from the code --
 ; Data: 121 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C4 of the table 5272
@@ -8243,6 +8850,9 @@ OamList_B02_5272_C4::
 ; OamList_B02_5272_C5
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C5 of the table 5272
@@ -8276,6 +8886,9 @@ OamList_B02_5272_C5::
 ; OamList_B02_5272_C6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C6 of the table 5272
@@ -8291,6 +8904,9 @@ OamList_B02_5272_C6::
 ; OamList_B02_5272_C7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C7 of the table 5272
@@ -8306,6 +8922,9 @@ OamList_B02_5272_C7::
 ; OamList_B02_5272_C8
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C8 of the table 5272
@@ -8335,6 +8954,9 @@ OamList_B02_5272_C8::
 ; OamList_B02_5272_C9
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list C9 of the table 5272
@@ -8364,6 +8986,9 @@ OamList_B02_5272_C9::
 ; OamList_B02_5272_CA
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $00 state $01 (Main menu - item0 shoot), mode $00 state $02 (Main menu - item1 view), mode $02
+;     state $01 (VIEW menu - choose), mode $02 state $02 (VIEW menu - leave), mode $08 state $01 (USER - planet
+;     map), mode $08 state $14 (USER - credits page b) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_5272
 ; ================================================================================================================
 ; C: OAM list CA of the table 5272
@@ -8380,6 +9005,10 @@ OamList_B02_5272_CA::
 ; OamPtrTbl_B02_6E4B
 ; -- cross-references, generated from the code --
 ; Data: 244 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $1F state $01 (D.J. - menu
+;     source), mode $1F state $02 (D.J. - menu song) (+ 9 more)
 ; Address taken by: Oam_AddMeta_B02_6E4B, Oam_AddMetaTile_B02_6E4B_Dead
 ; ================================================================================================================
 ; C: 122 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
@@ -8513,6 +9142,10 @@ OamPtrTbl_B02_6E4B::
 ; OamList_B02_6E4B_00
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 00 of the table 6E4B
@@ -8526,6 +9159,10 @@ OamList_B02_6E4B_00::
 ; OamList_B02_6E4B_01
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 01 of the table 6E4B
@@ -8539,6 +9176,10 @@ OamList_B02_6E4B_01::
 ; OamList_B02_6E4B_02
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 02 of the table 6E4B
@@ -8554,6 +9195,10 @@ OamList_B02_6E4B_02::
 ; OamList_B02_6E4B_03
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 03 of the table 6E4B
@@ -8569,6 +9214,10 @@ OamList_B02_6E4B_03::
 ; OamList_B02_6E4B_04
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 04 of the table 6E4B
@@ -8582,6 +9231,10 @@ OamList_B02_6E4B_04::
 ; OamList_B02_6E4B_05
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 05 of the table 6E4B
@@ -8595,6 +9248,10 @@ OamList_B02_6E4B_05::
 ; OamList_B02_6E4B_06
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 06 of the table 6E4B
@@ -8608,6 +9265,10 @@ OamList_B02_6E4B_06::
 ; OamList_B02_6E4B_07
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 07 of the table 6E4B
@@ -8621,6 +9282,10 @@ OamList_B02_6E4B_07::
 ; OamList_B02_6E4B_08
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 08 of the table 6E4B
@@ -8636,6 +9301,10 @@ OamList_B02_6E4B_08::
 ; OamList_B02_6E4B_09
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 09 of the table 6E4B
@@ -8651,6 +9320,10 @@ OamList_B02_6E4B_09::
 ; OamList_B02_6E4B_0A
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 0A of the table 6E4B
@@ -8666,6 +9339,10 @@ OamList_B02_6E4B_0A::
 ; OamList_B02_6E4B_0B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 0B of the table 6E4B
@@ -8681,6 +9358,10 @@ OamList_B02_6E4B_0B::
 ; OamList_B02_6E4B_0C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 0C of the table 6E4B
@@ -8694,6 +9375,10 @@ OamList_B02_6E4B_0C::
 ; OamList_B02_6E4B_0D
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 0D of the table 6E4B
@@ -8712,6 +9397,10 @@ OamList_B02_6E4B_0D::
 ; OamList_B02_6E4B_0E
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 0E of the table 6E4B
@@ -8737,6 +9426,10 @@ OamList_B02_6E4B_0E::
 ; OamList_B02_6E4B_0F
 ; -- cross-references, generated from the code --
 ; Data: 85 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 0F of the table 6E4B
@@ -8769,6 +9462,10 @@ OamList_B02_6E4B_0F::
 ; OamList_B02_6E4B_10
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 10 of the table 6E4B
@@ -8803,6 +9500,10 @@ OamList_B02_6E4B_10::
 ; OamList_B02_6E4B_11
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 11 of the table 6E4B
@@ -8837,6 +9538,10 @@ OamList_B02_6E4B_11::
 ; OamList_B02_6E4B_12
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 12 of the table 6E4B
@@ -8871,6 +9576,10 @@ OamList_B02_6E4B_12::
 ; OamList_B02_6E4B_13
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 13 of the table 6E4B
@@ -8889,6 +9598,10 @@ OamList_B02_6E4B_13::
 ; OamList_B02_6E4B_14
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 14 of the table 6E4B
@@ -8905,6 +9618,10 @@ OamList_B02_6E4B_14::
 ; OamList_B02_6E4B_15
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 15 of the table 6E4B
@@ -8920,6 +9637,10 @@ OamList_B02_6E4B_15::
 ; OamList_B02_6E4B_16
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 16 of the table 6E4B
@@ -8938,6 +9659,10 @@ OamList_B02_6E4B_16::
 ; OamList_B02_6E4B_17
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 17 of the table 6E4B
@@ -8957,6 +9682,10 @@ OamList_B02_6E4B_17::
 ; OamList_B02_6E4B_18
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 18 of the table 6E4B
@@ -8976,6 +9705,10 @@ OamList_B02_6E4B_18::
 ; OamList_B02_6E4B_19
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 19 of the table 6E4B
@@ -8991,6 +9724,10 @@ OamList_B02_6E4B_19::
 ; OamList_B02_6E4B_1A
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 1A of the table 6E4B
@@ -9009,6 +9746,10 @@ OamList_B02_6E4B_1A::
 ; OamList_B02_6E4B_1B
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 1B of the table 6E4B
@@ -9022,6 +9763,10 @@ OamList_B02_6E4B_1B::
 ; OamList_B02_6E4B_1C
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 1C of the table 6E4B
@@ -9036,6 +9781,10 @@ OamList_B02_6E4B_1C::
 ; OamList_B02_6E4B_1D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 1D of the table 6E4B
@@ -9049,6 +9798,10 @@ OamList_B02_6E4B_1D::
 ; OamList_B02_6E4B_1E
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 1E of the table 6E4B
@@ -9063,6 +9816,10 @@ OamList_B02_6E4B_1E::
 ; OamList_B02_6E4B_1F
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 1F of the table 6E4B
@@ -9077,6 +9834,10 @@ OamList_B02_6E4B_1F::
 ; OamList_B02_6E4B_20
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 20 of the table 6E4B
@@ -9091,6 +9852,10 @@ OamList_B02_6E4B_20::
 ; OamList_B02_6E4B_21
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 21 of the table 6E4B
@@ -9105,6 +9870,10 @@ OamList_B02_6E4B_21::
 ; OamList_B02_6E4B_22
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 22 of the table 6E4B
@@ -9119,6 +9888,10 @@ OamList_B02_6E4B_22::
 ; OamList_B02_6E4B_23
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 23 of the table 6E4B
@@ -9138,6 +9911,10 @@ OamList_B02_6E4B_23::
 ; OamList_B02_6E4B_24
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 24 of the table 6E4B
@@ -9157,6 +9934,10 @@ OamList_B02_6E4B_24::
 ; OamList_B02_6E4B_25
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 25 of the table 6E4B
@@ -9176,6 +9957,10 @@ OamList_B02_6E4B_25::
 ; OamList_B02_6E4B_26
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 26 of the table 6E4B
@@ -9192,6 +9977,10 @@ OamList_B02_6E4B_26::
 ; OamList_B02_6E4B_27
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 27 of the table 6E4B
@@ -9208,6 +9997,10 @@ OamList_B02_6E4B_27::
 ; OamList_B02_6E4B_28
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 28 of the table 6E4B
@@ -9224,6 +10017,10 @@ OamList_B02_6E4B_28::
 ; OamList_B02_6E4B_29
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 29 of the table 6E4B
@@ -9240,6 +10037,10 @@ OamList_B02_6E4B_29::
 ; OamList_B02_6E4B_2A
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 2A of the table 6E4B
@@ -9256,6 +10057,10 @@ OamList_B02_6E4B_2A::
 ; OamList_B02_6E4B_2B
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 2B of the table 6E4B
@@ -9272,6 +10077,10 @@ OamList_B02_6E4B_2B::
 ; OamList_B02_6E4B_2C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 2C of the table 6E4B
@@ -9284,6 +10093,10 @@ OamList_B02_6E4B_2C::
 ; OamList_B02_6E4B_2D
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 2D of the table 6E4B
@@ -9302,6 +10115,10 @@ OamList_B02_6E4B_2D::
 ; OamList_B02_6E4B_2E
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 2E of the table 6E4B
@@ -9320,6 +10137,10 @@ OamList_B02_6E4B_2E::
 ; OamList_B02_6E4B_2F
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 2F of the table 6E4B
@@ -9338,6 +10159,10 @@ OamList_B02_6E4B_2F::
 ; OamList_B02_6E4B_30
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 30 of the table 6E4B
@@ -9351,6 +10176,10 @@ OamList_B02_6E4B_30::
 ; OamList_B02_6E4B_31
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 31 of the table 6E4B
@@ -9364,6 +10193,10 @@ OamList_B02_6E4B_31::
 ; OamList_B02_6E4B_32
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 32 of the table 6E4B
@@ -9377,6 +10210,10 @@ OamList_B02_6E4B_32::
 ; OamList_B02_6E4B_33
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 33 of the table 6E4B
@@ -9394,6 +10231,10 @@ OamList_B02_6E4B_33::
 ; OamList_B02_6E4B_34
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 34 of the table 6E4B
@@ -9410,6 +10251,10 @@ OamList_B02_6E4B_34::
 ; OamList_B02_6E4B_35
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 35 of the table 6E4B
@@ -9430,6 +10275,10 @@ OamList_B02_6E4B_35::
 ; OamList_B02_6E4B_36
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 36 of the table 6E4B
@@ -9450,6 +10299,10 @@ OamList_B02_6E4B_36::
 ; OamList_B02_6E4B_37
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 37 of the table 6E4B
@@ -9470,6 +10323,10 @@ OamList_B02_6E4B_37::
 ; OamList_B02_6E4B_38
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 38 of the table 6E4B
@@ -9490,6 +10347,10 @@ OamList_B02_6E4B_38::
 ; OamList_B02_6E4B_39
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 39 of the table 6E4B
@@ -9510,6 +10371,10 @@ OamList_B02_6E4B_39::
 ; OamList_B02_6E4B_3A
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 3A of the table 6E4B
@@ -9530,6 +10395,10 @@ OamList_B02_6E4B_3A::
 ; OamList_B02_6E4B_3B
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 3B of the table 6E4B
@@ -9550,6 +10419,10 @@ OamList_B02_6E4B_3B::
 ; OamList_B02_6E4B_3C
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 3C of the table 6E4B
@@ -9570,6 +10443,10 @@ OamList_B02_6E4B_3C::
 ; OamList_B02_6E4B_3D
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 3D of the table 6E4B
@@ -9586,6 +10463,10 @@ OamList_B02_6E4B_3D::
 ; OamList_B02_6E4B_3E
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 3E of the table 6E4B
@@ -9602,6 +10483,10 @@ OamList_B02_6E4B_3E::
 ; OamList_B02_6E4B_3F
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 3F of the table 6E4B
@@ -9618,6 +10503,10 @@ OamList_B02_6E4B_3F::
 ; OamList_B02_6E4B_40
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 40 of the table 6E4B
@@ -9634,6 +10523,10 @@ OamList_B02_6E4B_40::
 ; OamList_B02_6E4B_41
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 41 of the table 6E4B
@@ -9650,6 +10543,10 @@ OamList_B02_6E4B_41::
 ; OamList_B02_6E4B_42
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 42 of the table 6E4B
@@ -9666,6 +10563,10 @@ OamList_B02_6E4B_42::
 ; OamList_B02_6E4B_43
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 43 of the table 6E4B
@@ -9682,6 +10583,10 @@ OamList_B02_6E4B_43::
 ; OamList_B02_6E4B_44
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 44 of the table 6E4B
@@ -9698,6 +10603,10 @@ OamList_B02_6E4B_44::
 ; OamList_B02_6E4B_45
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 45 of the table 6E4B
@@ -9713,6 +10622,10 @@ OamList_B02_6E4B_45::
 ; OamList_B02_6E4B_46
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 46 of the table 6E4B
@@ -9728,6 +10641,10 @@ OamList_B02_6E4B_46::
 ; OamList_B02_6E4B_47
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 47 of the table 6E4B
@@ -9743,6 +10660,10 @@ OamList_B02_6E4B_47::
 ; OamList_B02_6E4B_48
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 48 of the table 6E4B
@@ -9759,6 +10680,10 @@ OamList_B02_6E4B_48::
 ; OamList_B02_6E4B_49
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 49 of the table 6E4B
@@ -9771,6 +10696,10 @@ OamList_B02_6E4B_49::
 ; OamList_B02_6E4B_4A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 4A of the table 6E4B
@@ -9783,6 +10712,10 @@ OamList_B02_6E4B_4A::
 ; OamList_B02_6E4B_4B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 4B of the table 6E4B
@@ -9795,6 +10728,10 @@ OamList_B02_6E4B_4B::
 ; OamList_B02_6E4B_4C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 4C of the table 6E4B
@@ -9807,6 +10744,10 @@ OamList_B02_6E4B_4C::
 ; OamList_B02_6E4B_4D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 4D of the table 6E4B
@@ -9819,6 +10760,10 @@ OamList_B02_6E4B_4D::
 ; OamList_B02_6E4B_4E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 4E of the table 6E4B
@@ -9831,6 +10776,10 @@ OamList_B02_6E4B_4E::
 ; OamList_B02_6E4B_4F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 4F of the table 6E4B
@@ -9843,6 +10792,10 @@ OamList_B02_6E4B_4F::
 ; OamList_B02_6E4B_50
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 50 of the table 6E4B
@@ -9855,6 +10808,10 @@ OamList_B02_6E4B_50::
 ; OamList_B02_6E4B_51
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 51 of the table 6E4B
@@ -9867,6 +10824,10 @@ OamList_B02_6E4B_51::
 ; OamList_B02_6E4B_52
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 52 of the table 6E4B
@@ -9879,6 +10840,10 @@ OamList_B02_6E4B_52::
 ; OamList_B02_6E4B_53
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 53 of the table 6E4B
@@ -9900,6 +10865,10 @@ OamList_B02_6E4B_53::
 ; OamList_B02_6E4B_54
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 54 of the table 6E4B
@@ -9923,6 +10892,10 @@ OamList_B02_6E4B_54::
 ; OamList_B02_6E4B_55
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 55 of the table 6E4B
@@ -9945,6 +10918,10 @@ OamList_B02_6E4B_55::
 ; OamList_B02_6E4B_56
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 56 of the table 6E4B
@@ -9965,6 +10942,10 @@ OamList_B02_6E4B_56::
 ; OamList_B02_6E4B_57
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 57 of the table 6E4B
@@ -9980,6 +10961,10 @@ OamList_B02_6E4B_57::
 ; OamList_B02_6E4B_58
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 58 of the table 6E4B
@@ -10014,6 +10999,10 @@ OamList_B02_6E4B_58::
 ; OamList_B02_6E4B_59
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 59 of the table 6E4B
@@ -10048,6 +11037,10 @@ OamList_B02_6E4B_59::
 ; OamList_B02_6E4B_5A
 ; -- cross-references, generated from the code --
 ; Data: 97 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 5A of the table 6E4B
@@ -10083,6 +11076,10 @@ OamList_B02_6E4B_5A::
 ; OamList_B02_6E4B_5B
 ; -- cross-references, generated from the code --
 ; Data: 97 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 5B of the table 6E4B
@@ -10118,6 +11115,10 @@ OamList_B02_6E4B_5B::
 ; OamList_B02_6E4B_5C
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 5C of the table 6E4B
@@ -10152,6 +11153,10 @@ OamList_B02_6E4B_5C::
 ; OamList_B02_6E4B_5D
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 5D of the table 6E4B
@@ -10186,6 +11191,10 @@ OamList_B02_6E4B_5D::
 ; OamList_B02_6E4B_5E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 5E of the table 6E4B
@@ -10198,6 +11207,10 @@ OamList_B02_6E4B_5E::
 ; OamList_B02_6E4B_5F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 5F of the table 6E4B
@@ -10210,6 +11223,10 @@ OamList_B02_6E4B_5F::
 ; OamList_B02_6E4B_60
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 60 of the table 6E4B
@@ -10222,6 +11239,10 @@ OamList_B02_6E4B_60::
 ; OamList_B02_6E4B_61
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 61 of the table 6E4B
@@ -10234,6 +11255,10 @@ OamList_B02_6E4B_61::
 ; OamList_B02_6E4B_62
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 62 of the table 6E4B
@@ -10250,6 +11275,10 @@ OamList_B02_6E4B_62::
 ; OamList_B02_6E4B_63
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 63 of the table 6E4B
@@ -10266,6 +11295,10 @@ OamList_B02_6E4B_63::
 ; OamList_B02_6E4B_64
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 64 of the table 6E4B
@@ -10282,6 +11315,10 @@ OamList_B02_6E4B_64::
 ; OamList_B02_6E4B_65
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 65 of the table 6E4B
@@ -10298,6 +11335,10 @@ OamList_B02_6E4B_65::
 ; OamList_B02_6E4B_66
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 66 of the table 6E4B
@@ -10310,6 +11351,10 @@ OamList_B02_6E4B_66::
 ; OamList_B02_6E4B_67
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 67 of the table 6E4B
@@ -10322,6 +11367,10 @@ OamList_B02_6E4B_67::
 ; OamList_B02_6E4B_68
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 68 of the table 6E4B
@@ -10334,6 +11383,10 @@ OamList_B02_6E4B_68::
 ; OamList_B02_6E4B_69
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 69 of the table 6E4B
@@ -10346,6 +11399,10 @@ OamList_B02_6E4B_69::
 ; OamList_B02_6E4B_6A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 6A of the table 6E4B
@@ -10358,6 +11415,10 @@ OamList_B02_6E4B_6A::
 ; OamList_B02_6E4B_6B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 6B of the table 6E4B
@@ -10370,6 +11431,10 @@ OamList_B02_6E4B_6B::
 ; OamList_B02_6E4B_6C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 6C of the table 6E4B
@@ -10382,6 +11447,10 @@ OamList_B02_6E4B_6C::
 ; OamList_B02_6E4B_6D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 6D of the table 6E4B
@@ -10394,6 +11463,10 @@ OamList_B02_6E4B_6D::
 ; OamList_B02_6E4B_6E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 6E of the table 6E4B
@@ -10406,6 +11479,10 @@ OamList_B02_6E4B_6E::
 ; OamList_B02_6E4B_6F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 6F of the table 6E4B
@@ -10418,6 +11495,10 @@ OamList_B02_6E4B_6F::
 ; OamList_B02_6E4B_70
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 70 of the table 6E4B
@@ -10430,6 +11511,10 @@ OamList_B02_6E4B_70::
 ; OamList_B02_6E4B_71
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 71 of the table 6E4B
@@ -10445,6 +11530,10 @@ OamList_B02_6E4B_71::
 ; OamList_B02_6E4B_72
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 72 of the table 6E4B
@@ -10459,6 +11548,10 @@ OamList_B02_6E4B_72::
 ; OamList_B02_6E4B_73
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 73 of the table 6E4B
@@ -10476,6 +11569,10 @@ OamList_B02_6E4B_73::
 ; OamList_B02_6E4B_74
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 74 of the table 6E4B
@@ -10489,6 +11586,10 @@ OamList_B02_6E4B_74::
 ; OamList_B02_6E4B_75
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 75 of the table 6E4B
@@ -10502,6 +11603,10 @@ OamList_B02_6E4B_75::
 ; OamList_B02_6E4B_76
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 76 of the table 6E4B
@@ -10518,6 +11623,10 @@ OamList_B02_6E4B_76::
 ; OamList_B02_6E4B_77
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 77 of the table 6E4B
@@ -10532,6 +11641,10 @@ OamList_B02_6E4B_77::
 ; OamList_B02_6E4B_78
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 78 of the table 6E4B
@@ -10546,6 +11659,10 @@ OamList_B02_6E4B_78::
 ; OamList_B02_6E4B_79
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $08 state $14 (USER - credits page b), mode $0D state $02 (Slide-show hub; options and auto-play
+;     viewer - options menu), mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a), mode
+;     $0D state $04 (Slide-show hub; options and auto-play viewer - option b), mode $21 state $03 (RUN! RUN! RUN!
+;     - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6E4B
 ; ================================================================================================================
 ; C: OAM list 79 of the table 6E4B

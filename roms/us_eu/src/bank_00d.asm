@@ -10,6 +10,7 @@ SECTION "ROM Bank $00d", ROMX[$4000], BANK[$d]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode16_State00_Init (to $9000, $0800 bytes), Mode16_State01_Redraw (to $9000, $0800 bytes)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); L3
@@ -22,6 +23,7 @@ Gfx_0D_4000_Mode16_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode16_State00_Init (to $8800, $0800 bytes), Mode16_State01_Redraw (to $8800, $0800 bytes)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); L3
@@ -34,6 +36,7 @@ Gfx_0D_4800_Mode16_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 48 tiles (768 bytes, INCBIN)
 ; Copied by: Mode16_State00_Init (to $8000, $0300 bytes), Mode16_State01_Redraw (to $8000, $0300 bytes)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); L3
@@ -148,6 +151,8 @@ Gfx_0D_5D00_MsgStrip::
 ; Gfx_0D_6000_Icon06_46E6
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
@@ -158,6 +163,8 @@ Gfx_0D_6000_Icon06_46E6::
 ; Gfx_0D_6100_Icon06_46E6
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
@@ -168,6 +175,8 @@ Gfx_0D_6100_Icon06_46E6::
 ; Gfx_0D_6200_Icon06_46E6
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
@@ -178,6 +187,8 @@ Gfx_0D_6200_Icon06_46E6::
 ; Gfx_0D_6300_Icon06_46E6
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
@@ -188,6 +199,8 @@ Gfx_0D_6300_Icon06_46E6::
 ; Gfx_0D_6400_Icon06_46E6
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
@@ -198,6 +211,8 @@ Gfx_0D_6400_Icon06_46E6::
 ; Gfx_0D_6500_Icon06_46E6
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
@@ -208,6 +223,8 @@ Gfx_0D_6500_Icon06_46E6::
 ; Gfx_0D_6600_Icon06_46E6
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
 ; C: entry 6 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
@@ -218,6 +235,8 @@ Gfx_0D_6600_Icon06_46E6::
 ; Gfx_0D_6700_Icon06_46E6
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
 ; C: entry 7 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
@@ -228,6 +247,8 @@ Gfx_0D_6700_Icon06_46E6::
 ; Gfx_0D_6800_Icon06_46E6
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
 ; C: entry 8 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
@@ -238,6 +259,8 @@ Gfx_0D_6800_Icon06_46E6::
 ; Gfx_0D_6900_Icon06_4786
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
@@ -248,6 +271,8 @@ Gfx_0D_6900_Icon06_4786::
 ; Gfx_0D_6A00_Icon06_4786
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
@@ -258,6 +283,8 @@ Gfx_0D_6A00_Icon06_4786::
 ; Gfx_0D_6B00_Icon06_4786
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
@@ -268,6 +295,8 @@ Gfx_0D_6B00_Icon06_4786::
 ; Gfx_0D_6C00_Icon06_4786
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
@@ -278,6 +307,8 @@ Gfx_0D_6C00_Icon06_4786::
 ; Gfx_0D_6D00_Icon06_4786
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
@@ -288,6 +319,8 @@ Gfx_0D_6D00_Icon06_4786::
 ; Gfx_0D_6E00_Icon06_4786
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch); C: entry 5 of this build's table
@@ -299,6 +332,8 @@ Gfx_0D_6E00_Icon06_4786::
 ; Gfx_0D_6F00_Icon06_4786
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
 ; C: entry 6 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
@@ -346,6 +381,7 @@ Gfx_0D_77E0_FillPatternTiles_Cont::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 112 tiles (1792 bytes, INCBIN)
 ; Copied by: Mode0F_State05_ConfirmInit (to $8900, $0700 bytes)
+; Shown on: mode $0F state $05 (Delete which photo? - confirm init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)

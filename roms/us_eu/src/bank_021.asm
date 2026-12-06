@@ -10,6 +10,7 @@ SECTION "ROM Bank $021", ROMX[$4000], BANK[$21]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 117 tiles (1872 bytes, INCBIN)
 ; Copied by: Mode07_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $07 state $00 (Space Fever II - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode07_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -22,6 +23,7 @@ Gfx_21_4000_Mode07_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 11 tiles (176 bytes, INCBIN)
 ; Copied by: SpaceFever_LoadHudTiles (to $9750, $0060 bytes)
+; Shown on: mode $07 state $01 (Space Fever II - start)
 ; ================================================================================================================
 ; C: far pointer loaded by SpaceFever_LoadHudTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
@@ -33,6 +35,7 @@ Gfx_21_4750_SpaceFever_LoadHudTiles::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 5 tiles (80 bytes, INCBIN)
 ; Copied by: Mode07_State00_Init (to $8800, $0400 bytes)
+; Shown on: mode $07 state $00 (Space Fever II - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode07_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
@@ -44,6 +47,7 @@ Gfx_21_4800_Mode07_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 59 tiles (944 bytes, INCBIN)
 ; Copied by: SpaceFever_LoadHudTiles (to $8850, $0060 bytes)
+; Shown on: mode $07 state $01 (Space Fever II - start)
 ; ================================================================================================================
 ; C: far pointer loaded by SpaceFever_LoadHudTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
@@ -55,6 +59,7 @@ Gfx_21_4850_SpaceFever_LoadHudTiles::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
 ; Copied by: SpaceFever_DrawBestHud (to $9750, $0060 bytes)
+; Shown on: mode $07 state $02 (Space Fever II - play)
 ; ================================================================================================================
 ; C: Spriter's Resource sheet "Minigames - Space Fever II", 157 tiles. L3 pass 2026-10-26: read in BGB in 11 replay(s)
 ; of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
@@ -66,6 +71,7 @@ Sheet_MinigamesSpaceFeverIi_21_49FC_Part4C00::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
 ; Copied by: SpaceFever_DrawBestHud (to $8850, $0060 bytes)
+; Shown on: mode $07 state $02 (Space Fever II - play)
 ; ================================================================================================================
 ; C: far pointer loaded by SpaceFever_DrawBestHud (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 11 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
@@ -76,6 +82,7 @@ Gfx_21_4C60_SpaceFever_DrawBestHud::
 ; Gfx_21_4D00_CommentCard_DrawPhotoNumber_Tens
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawDigitC, CommentCard_DrawPhotoNumber_Far
 ; ================================================================================================================
 ; C: tens digits 0-3 of the photo number on the comment card: 4 entries of 0x40 bytes (4 tiles each), $4D00 + 0x40 x
@@ -88,6 +95,7 @@ Gfx_21_4D00_CommentCard_DrawPhotoNumber_Tens::
 ; Gfx_21_4E00_CommentCard_DrawPhotoNumber_Ones
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawPhotoNumber_Far
 ; ================================================================================================================
 ; C: units digits 0-9 of the photo number on the comment card: 10 entries of 0x40 bytes, $4E00 + 0x40 x digit; the
@@ -100,6 +108,7 @@ Gfx_21_4E00_CommentCard_DrawPhotoNumber_Ones::
 ; Gfx_21_5080_CommentCard_DrawDigit
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 70 tiles (1120 bytes, INCBIN)
+; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawDigit, CommentCard_DrawDigitB, CommentCard_DrawTotal_Far
 ; ================================================================================================================
 ; C: far pointer loaded by CommentCard_DrawDigit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -111,6 +120,7 @@ Gfx_21_5080_CommentCard_DrawDigit::
 ; Gfx_21_54E0_CommentCard_DrawBlood_Far
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 20 tiles (320 bytes, INCBIN)
+; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawBlood_Far
 ; ================================================================================================================
 ; C: far pointer loaded by CommentCard_DrawBlood_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -134,6 +144,7 @@ Src_21_5620_CommentCard_DrawNibble::
 ; Gfx_21_56C0_CommentCard_DrawNumber
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawNumber
 ; ================================================================================================================
 ; C: far pointer loaded by CommentCard_DrawNumber (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -145,6 +156,7 @@ Gfx_21_56C0_CommentCard_DrawNumber::
 ; Gfx_21_56D0_CommentCard_DrawGender_Far
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
+; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawGender_Far
 ; ================================================================================================================
 ; C: far pointer loaded by CommentCard_DrawGender_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -157,6 +169,7 @@ Gfx_21_56D0_CommentCard_DrawGender_Far::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 14 tiles (224 bytes, INCBIN)
 ; Copied by: CommentCard_DrawCopyBadge_Far (to $92b0, $00e0 bytes)
+; Shown on: mode $1C state $08 (Print one photo - print job)
 ; ================================================================================================================
 ; C: far pointer loaded by CommentCard_DrawCopyBadge_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 224 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 09 0A
@@ -221,6 +234,8 @@ Gfx_21_5C31_Parlor_Page2::
 ; Sheet_MenusShootMenu_21_5FD0
 ; -- cross-references, generated from the code --
 ; Data: binary (1361 bytes, INCBIN)
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $03 (SHOOT parlor - intro page b), mode $01
+;     state $06 (SHOOT parlor - intro page c)
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: the same shoot-parlor art as in Japan; the last tiles differ (32 bytes): English text tiles where the Japanese
@@ -232,6 +247,8 @@ Sheet_MenusShootMenu_21_5FD0::
 ; Gfx_21_6521_Mode01_State06
 ; -- cross-references, generated from the code --
 ; Data: binary (69 bytes, INCBIN)
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $03 (SHOOT parlor - intro page b), mode $01
+;     state $06 (SHOOT parlor - intro page c)
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: tiles of the SHOOT parlor (mode $01): read by Parlor_LoadPage (109 bytes; also first read by
@@ -400,6 +417,7 @@ Gfx_21_6BC0_Mode19_State00_CopyrightScreens::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
 ; Copied by: Mode19_State00_CopyrightScreens (to $9000, $0600 bytes)
+; Shown on: mode $19 state $00 (Copyright; title scene - copyright screens)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode19_State00_CopyrightScreens (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in 205 replay(s) of the organic corpus, modes 19 (roms/jp_rev_a/experiments/l3_names/)

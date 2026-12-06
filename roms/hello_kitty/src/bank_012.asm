@@ -9,6 +9,7 @@ SECTION "ROM Bank $012", ROMX[$4000], BANK[$12]
 ; Font8x16Thin_Bank12
 ; -- cross-references, generated from the code --
 ; Data: binary (8160 bytes, INCBIN)
+; Shown on: mode $03 state $00, mode $03 state $01, mode $03 state $0A, mode $06 state $1C
 ; Address taken by: Text_SmallGlyphAddr, Text_SmallGlyphAddrDA56
 ; ================================================================================================================
 ; C: the thin 8x16 font of the name / comment text: 255 glyphs of 32 B (12:4000-5FDF), the glyph of character code c

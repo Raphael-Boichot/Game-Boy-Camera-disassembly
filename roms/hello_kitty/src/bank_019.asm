@@ -9,6 +9,8 @@ SECTION "ROM Bank $019", ROMX[$4000], BANK[$19]
 ; Frame_19_4000_Mode06_Printing_State07
 ; -- cross-references, generated from the code --
 ; Data: binary (4480 bytes, INCBIN)
+; Shown on: mode $06 state $02, mode $06 state $0F (Printing: print intensity while START is held (うすい / こい)),
+;     mode $06 state $11
 ; Listed in: PrintFrame_Select_Tbl687D
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07
@@ -90,6 +92,8 @@ Frame_19_5180_WildFrameSides::
 ; Frame_19_5800_Mode06_Printing_State07
 ; -- cross-references, generated from the code --
 ; Data: binary (4480 bytes, INCBIN)
+; Shown on: mode $06 state $02, mode $06 state $0F (Printing: print intensity while START is held (うすい / こい)),
+;     mode $06 state $11
 ; Listed in: PrintFrame_Select_Tbl687D
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07

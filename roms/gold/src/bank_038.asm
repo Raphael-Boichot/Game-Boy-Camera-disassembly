@@ -9,6 +9,8 @@ SECTION "ROM Bank $038", ROMX[$4000], BANK[$38]
 ; AlbumB_Photo07_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; entry 7 of AlbumB_SlotTbl (02:527A); a Gold picture (not in the international
@@ -40,6 +42,8 @@ AlbumB_Photo07_Footer::
 ; AlbumB_Photo08_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; entry 8 of AlbumB_SlotTbl (02:527A); a Gold picture (not in the international
@@ -71,6 +75,8 @@ AlbumB_Photo08_Footer::
 ; AlbumB_Photo09_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; entry 9 of AlbumB_SlotTbl (02:527A); same bytes as the international picture
@@ -101,6 +107,8 @@ AlbumB_Photo09_Footer::
 ; AlbumB_Photo10_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; entry 10 of AlbumB_SlotTbl (02:527A); same bytes as the international picture

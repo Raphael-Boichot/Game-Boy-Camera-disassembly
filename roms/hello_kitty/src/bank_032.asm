@@ -20,6 +20,7 @@ Frame_32_4000_Mode02_TakePhotos_State01::
 ; Map_32_7800_Mode1B_PrintingAppleGame_State00
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; Shown on: mode $06 state $23
 ; Address taken by: Mode06_State23
 ; ================================================================================================================
 ; C: named by the code of Mode1B_State00 (07:40AD); read in the runs by Vram_CopyHBlank; first read on the screen

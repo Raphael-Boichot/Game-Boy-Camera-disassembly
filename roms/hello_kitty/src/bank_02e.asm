@@ -9,6 +9,7 @@ SECTION "ROM Bank $02e", ROMX[$4000], BANK[$2e]
 ; Gfx_2E_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: binary (10782 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
@@ -54,6 +55,7 @@ Map_2E_7C00_Mode00_BootAndTitle_State06::
 ; Map_2E_7C80_Mode00_BootAndTitle_State00
 ; -- cross-references, generated from the code --
 ; Data: tile map, 14 rows of 32 (448 bytes, INCBIN)
+; Shown on: mode $00 state $07
 ; Address taken by: Mode00_State07
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode00_BootAndTitle_State00

@@ -9,6 +9,7 @@ SECTION "ROM Bank $01c", ROMX[$4000], BANK[$1c]
 ; Gfx_1C_4000_Parlor_Page1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; Shown on: mode $01 state $00, mode $01 state $03, mode $01 state $06
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: the start of the page-1 record of Parlor_PageTbl ($800 bytes to $9000), read by Parlor_LoadPage; the earlier name
@@ -66,6 +67,7 @@ Gfx_1C_44B0_Parlor_Page1::
 ; Sheet_MenusShootMenu_1C_4670
 ; -- cross-references, generated from the code --
 ; Data: binary (1993 bytes, INCBIN)
+; Shown on: mode $01 state $00, mode $01 state $03, mode $01 state $06
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: the same shoot-parlor art as in Japan; the last tiles differ (150 bytes): stripes and the English text "Welcome
@@ -170,6 +172,7 @@ Gfx_1C_5160_Mode1A_State02_Setup::
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: Mode1A_State04_PlaceOrDelete (to $8de0, $0200 bytes), Mode1A_State09_ExitDialog (to $8de0, $0200
 ;     bytes)
+; Shown on: mode $1A state $04, mode $1A state $09
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked
 ; copy/far call); length 512 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the organic
@@ -182,6 +185,7 @@ Gfx_1C_51A0_Mode1A_State04_PlaceOrDelete::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 38 tiles (608 bytes, INCBIN)
 ; Copied by: Mode1A_State02_Setup (to $8580, $0280 bytes)
+; Shown on: mode $1A state $02
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1A_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 10 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
@@ -194,6 +198,7 @@ Gfx_1C_53A0_Mode1A_State02_Setup::
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: Album_LoadBorderScreen (to $87e0, $0020 bytes), Album_ShowPageScreenB (to $87e0, $0020 bytes),
 ;     Mode1C_DrawOptionScreen (to $87e0, $0020 bytes), Shoot_DrawOptionPanel (to $87e0, $0020 bytes)
+; Shown on: mode $09 state $01, mode $0A state $03, mode $14 state $01, mode $1C state $03
 ; ================================================================================================================
 ; C: far pointer loaded by Album_ShowPageScreenB, Album_LoadBorderScreen, Shoot_DrawOptionPanel,
 ; Mode1C_DrawOptionScreen (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 76
@@ -217,6 +222,7 @@ TileGap_1C_5620::
 ; Gfx_1C_5660_HotSpotEd_CopyNumberTile
 ; -- cross-references, generated from the code --
 ; Data: binary (174 bytes, INCBIN)
+; Shown on: mode $1A state $05, mode $1A state $06, mode $1A state $07
 ; Address taken by: HotSpotEd_CopyNumberTile
 ; ================================================================================================================
 ; C: digit table: HotSpotEd_CopyNumberTile (03:74C7) copies 16 bytes (1 tile) from $5660 + digit x 16 (+ B, 0 or a
@@ -241,6 +247,7 @@ Gfx_1C_570E_HotSpotEd_ShowJump::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: HotSpotEd_ShowJump (to $8d70, $0010 bytes)
+; Shown on: mode $1A state $04, mode $1A state $07, mode $1A state $09
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_ShowJump (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 16 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the organic corpus, modes 1A
@@ -264,6 +271,7 @@ Gfx_1C_5720_HotSpotEd_CopyNumberTile::
 ; Gfx_1C_5760_HotSpotEd_ShowEffectIcon
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 20 tiles (320 bytes, INCBIN)
+; Shown on: mode $1A state $04, mode $1A state $06, mode $1A state $09
 ; Address taken by: HotSpotEd_ShowEffect_CopyThumb
 ; ================================================================================================================
 ; C: 64-byte entries: 03:74EA-7504 copies 64 bytes from $5760 + A x 64 to $8CF0 (A = byte of the table $D657 indexed
@@ -277,6 +285,7 @@ Gfx_1C_5760_HotSpotEd_ShowEffectIcon::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
 ; Copied by: Mode0C_State02_Setup (to $8580, $0280 bytes), Mode0F_State05_ConfirmInit (to $8580, $0280 bytes)
+; Shown on: mode $0C state $02, mode $0F state $05
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0C_State02_Setup, Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 33 replay(s) of the organic corpus, modes 0F 1A
@@ -313,6 +322,7 @@ Gfx_1C_5B20_Parlor_LoadPage_Cont::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: Mode0C_State02_Setup (to $8660, $0060 bytes), Mode0F_State05_ConfirmInit (to $8660, $0060 bytes)
+; Shown on: mode $0C state $02, mode $0F state $05
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0C_State02_Setup, Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
@@ -326,6 +336,7 @@ Gfx_1C_5B60_Mode0C_State02_Setup::
 ; Copied by: Mode09_State02_PhotoArrows (to $8680, $0040 bytes), Mode0A_State04_PhotoArrows (to $8680, $0040
 ;     bytes), Mode14_State04_OptionsPage (to $8680, $0040 bytes), Mode1A_State02_Setup (to $8680, $0040 bytes),
 ;     Mode1C_State04_OptionsMenu (to $8680, $0040 bytes)
+; Shown on: mode $09 state $02, mode $0A state $04, mode $14 state $04, mode $1A state $02, mode $1C state $04
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State02_Setup, Mode09_State02_PhotoArrows, Mode0A_State04_PhotoArrows,
 ; Mode14_State04_OptionsPage, Mode1C_State04_OptionsMenu (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -351,6 +362,7 @@ TileGap_1C_5BC0::
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: Mode09_State02_PhotoArrows (to $8680, $0040 bytes), Mode0A_State04_PhotoArrows (to $8680, $0040
 ;     bytes), Mode14_State04_OptionsPage (to $8680, $0040 bytes)
+; Shown on: mode $09 state $02, mode $0A state $04, mode $14 state $04
 ; ================================================================================================================
 ; C: far pointer loaded by Mode09_State02_PhotoArrows, Mode0A_State04_PhotoArrows, Mode14_State04_OptionsPage (ld
 ; a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in
@@ -374,6 +386,7 @@ Gfx_1C_5C20_Mode09_State02_PhotoArrows_Aux::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: Mode0C_State02_Setup (to $8760, $0060 bytes), Mode0F_State05_ConfirmInit (to $8760, $0060 bytes)
+; Shown on: mode $0C state $02, mode $0F state $05
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0C_State02_Setup, Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
@@ -387,6 +400,7 @@ Gfx_1C_5C60_Mode0C_State02_Setup::
 ; Copied by: Mode09_State02_PhotoArrows (to $8780, $0040 bytes), Mode0A_State04_PhotoArrows (to $8780, $0040
 ;     bytes), Mode14_State04_OptionsPage (to $8780, $0040 bytes), Mode1A_State02_Setup (to $8780, $0040 bytes),
 ;     Mode1C_State04_OptionsMenu (to $8780, $0040 bytes)
+; Shown on: mode $09 state $02, mode $0A state $04, mode $14 state $04, mode $1A state $02, mode $1C state $04
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State02_Setup, Mode09_State02_PhotoArrows, Mode0A_State04_PhotoArrows,
 ; Mode14_State04_OptionsPage, Mode1C_State04_OptionsMenu (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -412,6 +426,7 @@ TileGap_1C_5CC0::
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: Mode09_State02_PhotoArrows (to $8780, $0040 bytes), Mode0A_State04_PhotoArrows (to $8780, $0040
 ;     bytes), Mode14_State04_OptionsPage (to $8780, $0040 bytes)
+; Shown on: mode $09 state $02, mode $0A state $04, mode $14 state $04
 ; ================================================================================================================
 ; C: far pointer loaded by Mode09_State02_PhotoArrows, Mode0A_State04_PhotoArrows, Mode14_State04_OptionsPage (ld
 ; a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in
@@ -437,6 +452,7 @@ TileGap_1C_5D20::
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
 ; Copied by: HotSpotEd_ShowJumpThumb (to $8c30, $00c0 bytes), Mode1A_State04_PlaceOrDelete (to $8c30, $00c0
 ;     bytes), Mode1A_State09_ExitDialog (to $8c30, $00c0 bytes)
+; Shown on: mode $1A state $04, mode $1A state $07, mode $1A state $09
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_ShowJumpThumb, Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog (ld
 ; a,BANK; ld hl,ADDR; call banked copy/far call); length 192 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in
@@ -450,6 +466,7 @@ Gfx_1C_5D60_Mode1A_State04_PlaceOrDelete::
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: HotSpotEd_ShowJumpThumb (to $8da0, $0040 bytes), Mode1A_State04_PlaceOrDelete (to $8da0, $0040
 ;     bytes), Mode1A_State09_ExitDialog (to $8da0, $0040 bytes)
+; Shown on: mode $1A state $04, mode $1A state $07, mode $1A state $09
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_ShowJumpThumb, Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog (ld
 ; a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in
@@ -462,6 +479,7 @@ Gfx_1C_5E20_Mode1A_State04_PlaceOrDelete::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 113 tiles (1808 bytes, INCBIN)
 ; Copied by: Link_ShowScreenA (to $9000, $0800 bytes), Link_ShowScreenB (to $9000, $0800 bytes)
+; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Link_ShowScreenA, Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: tiles loaded
@@ -486,6 +504,7 @@ Gfx_1C_6570_Link_ShowScreenA::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 111 tiles (1776 bytes, INCBIN)
 ; Copied by: Link_ShowScreenA (to $8800, $0700 bytes), Link_ShowScreenB (to $8800, $0700 bytes)
+; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
 ; C: loaded by Mem_CopyFromBank at 07:4AE3: Gfx $700 bytes to $8800 (this build's trace)
 Gfx_1C_6660_Link_ShowScreenA::
@@ -496,6 +515,7 @@ Gfx_1C_6660_Link_ShowScreenA::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Link_ShowScreenA (to $8ff0, $0010 bytes), Link_ShowScreenB (to $8ff0, $0010 bytes)
+; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
 ; C: far pointer loaded by Link_ShowScreenA, Link_ShowScreenB (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3
 ; pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: tile
@@ -509,6 +529,7 @@ Gfx_1C_6D50_Link_ShowScreenB::
 ; Data: 128 bytes
 ; Copied by: Mode1F_State08_EditPagesSetup (to $9000, $0500 bytes), Mode1F_State08_EditPagesSetup (to
 ;     wLevelTileStaging, $0080 bytes)
+; Shown on: mode $1F state $08
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -541,6 +562,7 @@ Gfx_1C_6D60_Mode1F_State07_QuitPanel_Part6DE0::
 ; -- cross-references, generated from the code --
 ; Data: binary (256 bytes, INCBIN)
 ; Copied by: Mode1F_State08_EditPagesSetup (to wLevelTileStaging + $80, $0080 bytes)
+; Shown on: mode $1F state $08
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State08_EditPagesSetup (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -553,6 +575,7 @@ Src_1C_6E60_Mode1F_State08_EditPagesSetup::
 ; -- cross-references, generated from the code --
 ; Data: binary (256 bytes, INCBIN)
 ; Copied by: Mode1F_State08_EditPagesSetup (to wLevelTileStaging + $100, $0080 bytes)
+; Shown on: mode $1F state $08
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State08_EditPagesSetup (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -565,6 +588,7 @@ Src_1C_6F60_Mode1F_State08_EditPagesSetup::
 ; -- cross-references, generated from the code --
 ; Data: binary (512 bytes, INCBIN)
 ; Copied by: Mode1F_State08_EditPagesSetup (to wLevelTileStaging + $180, $0080 bytes)
+; Shown on: mode $1F state $08
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State08_EditPagesSetup (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -577,6 +601,7 @@ Src_1C_7060_Mode1F_State08_EditPagesSetup::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
 ; Copied by: Mode1F_State08_EditPagesSetup (to $8a00, $0600 bytes)
+; Shown on: mode $1F state $08
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -589,6 +614,7 @@ Gfx_1C_7260_Mode1F_State08_EditPagesSetup::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 64 tiles (1024 bytes, INCBIN)
 ; Copied by: Mode1F_State08_EditPagesSetup (to $8400, $0400 bytes)
+; Shown on: mode $1F state $08
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -601,6 +627,7 @@ Gfx_1C_7860_Mode1F_State08_EditPagesSetup::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 5 rows of 32 (160 bytes, INCBIN)
 ; Copied by: Mode08_CreditsReal (to $9800, $0240 bytes)
+; Shown on: mode $08 state $12
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_CreditsReal (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 6 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -612,6 +639,7 @@ Map_1C_7C60_Mode08_CreditsReal::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 13 rows of 32 (416 bytes, INCBIN)
 ; Copied by: Mode08_State13_CreditsPageA (to $98a0, $0160 bytes)
+; Shown on: mode $08 state $13
 ; ================================================================================================================
 ; C: far pointer loaded by Mode08_State13_CreditsPageA (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 6 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -623,6 +651,7 @@ Map_1C_7D00_Mode08_State13_CreditsPageA::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 11 rows of 32 (352 bytes, INCBIN)
 ; Copied by: Mode08_State13_CreditsPageA (to $98a0, $0160 bytes)
+; Shown on: mode $08 state $13
 ; ================================================================================================================
 ; C: far pointer loaded by Mode08_State13_CreditsPageA (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 352
 ; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 08

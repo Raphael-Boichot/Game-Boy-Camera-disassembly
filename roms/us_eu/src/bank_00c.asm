@@ -11,6 +11,8 @@ SECTION "ROM Bank $00c", ROMX[$4000], BANK[$c]
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
 ; Copied by: Mode12_State00_Init (to $8000, $1800 bytes), Mode12_State13_TestEnd (to $8000, $1800 bytes),
 ;     Mode12_State22_BorderPickerReturn (to $8000, $1800 bytes)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $13 (Slide-show / animation
+;     editor - test end), mode $12 state $22 (Slide-show / animation editor - border picker return)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode12_State00_Init, Mode12_State13_TestEnd, Mode12_State22_BorderPickerReturn
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes
@@ -23,6 +25,7 @@ Gfx_0C_4000_Mode12_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: Mode12_State1F_SortDialogClose (to $8500, $0300 bytes)
+; Shown on: mode $12 state $1F (Slide-show / animation editor - sort dialog close)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1F_SortDialogClose (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -35,6 +38,9 @@ Gfx_0C_4500_Mode12_State1F_SortDialogClose::
 ; Data: 2bpp tiles, 44 tiles (704 bytes, INCBIN)
 ; Copied by: Mode12_State16_SaveDialogClose (to $8600, $01f0 bytes), Mode12_State19_ExitDialogClose (to $8600,
 ;     $01f0 bytes), Mode12_State1C_ClearDialogClose (to $8600, $01f0 bytes)
+; Shown on: mode $12 state $16 (Slide-show / animation editor - save dialog close), mode $12 state $19 (Slide-show
+;     / animation editor - exit dialog close), mode $12 state $1C (Slide-show / animation editor - clear dialog
+;     close)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State16_SaveDialogClose, Mode12_State19_ExitDialogClose,
 ; Mode12_State1C_ClearDialogClose (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB
@@ -48,6 +54,8 @@ Gfx_0C_4600_Mode12_State16_SaveDialogClose::
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
 ; Copied by: Mode12_State03_EditSpeed (to $88c0, $00c0 bytes), Mode12_State0F_ClearAll (to $88c0, $00c0 bytes),
 ;     Mode12_State10_Pack (to $88c0, $00c0 bytes)
+; Shown on: mode $12 state $03 (Slide-show / animation editor - edit speed), mode $12 state $0F (Slide-show /
+;     animation editor - clear all), mode $12 state $10 (Slide-show / animation editor - pack)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State03_EditSpeed, Mode12_State0F_ClearAll, Mode12_State10_Pack (ld a,BANK; ld
 ; hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12
@@ -60,6 +68,7 @@ Gfx_0C_48C0_Mode12_State0F_ClearAll::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
 ; Copied by: Mode12_State20_BorderRow (to $8920, $0030 bytes)
+; Shown on: mode $12 state $20 (Slide-show / animation editor - border row)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State20_BorderRow (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -71,6 +80,7 @@ Gfx_0C_4920_Mode12_State20_BorderRow::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 49 tiles (784 bytes, INCBIN)
 ; Copied by: Mode12_State03_EditSpeed (to $8950, $0030 bytes)
+; Shown on: mode $12 state $03 (Slide-show / animation editor - edit speed)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State03_EditSpeed (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -84,6 +94,9 @@ Gfx_0C_4950_Mode12_State03_EditSpeed::
 ; Copied by: Mode12_State16_SaveDialogClose (to $8c60, $0370 bytes), Mode12_State19_ExitDialogClose (to $8c60,
 ;     $0370 bytes), Mode12_State1C_ClearDialogClose (to $8c60, $0370 bytes), Mode12_State1F_SortDialogClose (to
 ;     $8c60, $0370 bytes)
+; Shown on: mode $12 state $16 (Slide-show / animation editor - save dialog close), mode $12 state $19 (Slide-show
+;     / animation editor - exit dialog close), mode $12 state $1C (Slide-show / animation editor - clear dialog
+;     close), mode $12 state $1F (Slide-show / animation editor - sort dialog close)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State16_SaveDialogClose, Mode12_State19_ExitDialogClose,
 ; Mode12_State1C_ClearDialogClose, Mode12_State1F_SortDialogClose (ld a,BANK; ld hl,ADDR; call banked copy/far call).
@@ -96,6 +109,7 @@ Gfx_0C_4C60_Mode12_State16_SaveDialogClose::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 42 tiles (672 bytes, INCBIN)
 ; Copied by: Mode12_State07_ToolsSlideIn (to $8d50, $0280 bytes)
+; Shown on: mode $12 state $07 (Slide-show / animation editor - tools slide in)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State07_ToolsSlideIn (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/); L3
@@ -108,6 +122,10 @@ Gfx_0C_4D50_Mode12_State07_ToolsSlideIn::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 17 tiles (272 bytes, INCBIN)
 ; Copied by: AnimEd_ShowEntryValue (to $8be0, $0010 bytes), AnimEd_ShowEntryValue (to $8bf0, $0010 bytes)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $01 (Slide-show / animation
+;     editor - browse), mode $12 state $02 (Slide-show / animation editor - entry released), mode $12 state $04
+;     (Slide-show / animation editor - toggle loop), mode $12 state $09 (Slide-show / animation editor - range
+;     browse), mode $12 state $0A (Slide-show / animation editor - range anim) (+ 6 more)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -120,6 +138,10 @@ Gfx_0C_4FF0_AnimEd_ShowEntryValue::
 ; Data: 2bpp tiles, 64 tiles (1024 bytes, INCBIN)
 ; Copied by: AnimEd_LoadEntryThumb (to $9100, $0380 bytes), Mode12_State0F_ClearAll (to $9100, $0380 bytes),
 ;     Mode12_State10_Pack (to $9100, $0380 bytes)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $01 (Slide-show / animation
+;     editor - browse), mode $12 state $02 (Slide-show / animation editor - entry released), mode $12 state $04
+;     (Slide-show / animation editor - toggle loop), mode $12 state $09 (Slide-show / animation editor - range
+;     browse), mode $12 state $0A (Slide-show / animation editor - range anim) (+ 6 more)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_LoadEntryThumb, Mode12_State0F_ClearAll, Mode12_State10_Pack (ld a,BANK; ld hl,ADDR;
 ; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12
@@ -133,6 +155,9 @@ Gfx_0C_5100_Mode12_State0F_ClearAll::
 ; Data: 2bpp tiles, 39 tiles (624 bytes, INCBIN)
 ; Copied by: AnimEd_StartExitTransition (to $9500, $0060 bytes), Mode12_State0F_ClearAll (to $9500, $0060 bytes),
 ;     Mode12_State10_Pack (to $9500, $0060 bytes)
+; Shown on: mode $12 state $05 (Slide-show / animation editor - exit), mode $12 state $0F (Slide-show / animation
+;     editor - clear all), mode $12 state $10 (Slide-show / animation editor - pack), mode $12 state $11 (Slide-
+;     show / animation editor - test start)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_StartExitTransition, Mode12_State0F_ClearAll, Mode12_State10_Pack (ld a,BANK; ld
 ; hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12
@@ -145,6 +170,9 @@ Gfx_0C_5500_Mode12_State0F_ClearAll::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 9 tiles (144 bytes, INCBIN)
 ; Copied by: AnimEd_ShowLoopFlag (to $9770, $0010 bytes)
+; Shown on: mode $12 state $04 (Slide-show / animation editor - toggle loop), mode $12 state $0F (Slide-show /
+;     animation editor - clear all), mode $12 state $10 (Slide-show / animation editor - pack), mode $12 state $1F
+;     (Slide-show / animation editor - sort dialog close)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26:
 ; read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -167,6 +195,10 @@ Gfx_0C_5800_AnimEdMenuLabelsAlt::
 ; Gfx_0C_5A40_AnimEd_LoadMenuTiles_Entries0to1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $08 (Slide-show / animation
+;     editor - tools menu), mode $12 state $0F (Slide-show / animation editor - clear all), mode $12 state $13
+;     (Slide-show / animation editor - test end), mode $12 state $22 (Slide-show / animation editor - border
+;     picker return)
 ; Listed in: AnimEd_LoadMenuTiles_Tbl5E21
 ; ================================================================================================================
 ; C: entries 0 (5A40 -> $8D50) and 1 (5AC0 -> $8DD0) of AnimEd_LoadMenuTiles_Tbl5DF1: 0x80 bytes each from bank $0C
@@ -180,6 +212,10 @@ Gfx_0C_5A40_AnimEd_LoadMenuTiles_Entries0to1::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: AnimEd_ShowEntryValue (to $8be0, $0020 bytes)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $01 (Slide-show / animation
+;     editor - browse), mode $12 state $02 (Slide-show / animation editor - entry released), mode $12 state $04
+;     (Slide-show / animation editor - toggle loop), mode $12 state $09 (Slide-show / animation editor - range
+;     browse), mode $12 state $0A (Slide-show / animation editor - range anim) (+ 6 more)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -191,6 +227,10 @@ Gfx_0C_5B40_AnimEd_ShowEntryValue::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 18 tiles (288 bytes, INCBIN)
 ; Copied by: AnimEd_ShowEntryValue (to $8be0, $0020 bytes)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $01 (Slide-show / animation
+;     editor - browse), mode $12 state $02 (Slide-show / animation editor - entry released), mode $12 state $04
+;     (Slide-show / animation editor - toggle loop), mode $12 state $08 (Slide-show / animation editor - tools
+;     menu), mode $12 state $09 (Slide-show / animation editor - range browse) (+ 7 more)
 ; Listed in: AnimEd_LoadMenuTiles_Tbl5E21
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call) | also entries 3
@@ -204,6 +244,9 @@ Gfx_0C_5B60_AnimEd_ShowEntryValue::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: AnimEd_ShowLoopFlag (to $97c0, $0020 bytes)
+; Shown on: mode $12 state $04 (Slide-show / animation editor - toggle loop), mode $12 state $0F (Slide-show /
+;     animation editor - clear all), mode $12 state $10 (Slide-show / animation editor - pack), mode $12 state $1F
+;     (Slide-show / animation editor - sort dialog close)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26:
 ; read in BGB in 1 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -215,6 +258,10 @@ Gfx_0C_5C80_AnimEd_ShowLoopFlag::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: AnimEd_Ctx0_Decor (to $97c0, $0020 bytes), AnimEd_ShowLoopFlag (to $97c0, $0020 bytes)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $04 (Slide-show / animation
+;     editor - toggle loop), mode $12 state $0F (Slide-show / animation editor - clear all), mode $12 state $10
+;     (Slide-show / animation editor - pack), mode $12 state $13 (Slide-show / animation editor - test end), mode
+;     $12 state $1F (Slide-show / animation editor - sort dialog close) (+ 1 more)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_Ctx0_Decor, AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call).
 ; L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -226,6 +273,10 @@ Gfx_0C_5CA0_AnimEd_Ctx0_Decor::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
 ; Copied by: AnimEd_Ctx0_Decor (to $9770, $0010 bytes), AnimEd_ShowLoopFlag (to $9770, $0010 bytes)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $04 (Slide-show / animation
+;     editor - toggle loop), mode $12 state $0F (Slide-show / animation editor - clear all), mode $12 state $10
+;     (Slide-show / animation editor - pack), mode $12 state $13 (Slide-show / animation editor - test end), mode
+;     $12 state $1F (Slide-show / animation editor - sort dialog close) (+ 1 more)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_Ctx0_Decor, AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call).
 ; L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -238,6 +289,8 @@ Gfx_0C_5CC0_AnimEd_Ctx0_Decor::
 ; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
 ; Copied by: Mode12_State03_EditSpeed (to $8920, $0030 bytes), Mode12_State22_BorderPickerReturn (to $8920, $0030
 ;     bytes)
+; Shown on: mode $12 state $03 (Slide-show / animation editor - edit speed), mode $12 state $22 (Slide-show /
+;     animation editor - border picker return)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State03_EditSpeed, Mode12_State22_BorderPickerReturn (ld a,BANK; ld hl,ADDR; call
 ; banked copy/far call). L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes 12
@@ -251,6 +304,8 @@ Gfx_0C_5D40_Mode12_State22_BorderPickerReturn::
 ; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
 ; Copied by: Mode12_State01_Browse (to $8950, $0030 bytes), Mode12_State09_RangeBrowse (to $8950, $0030 bytes),
 ;     Mode12_State20_BorderRow (to $8950, $0030 bytes)
+; Shown on: mode $12 state $01 (Slide-show / animation editor - browse), mode $12 state $09 (Slide-show /
+;     animation editor - range browse), mode $12 state $20 (Slide-show / animation editor - border row)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State01_Browse, Mode12_State09_RangeBrowse, Mode12_State20_BorderRow (ld a,BANK; ld
 ; hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 12
@@ -264,6 +319,8 @@ Gfx_0C_5D70_Mode12_State01_Browse::
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
 ; Copied by: Mode12_State01_Browse (to $88c0, $0060 bytes), Mode12_State09_RangeBrowse (to $88c0, $0060 bytes),
 ;     Mode12_State22_BorderPickerReturn (to $88c0, $0060 bytes)
+; Shown on: mode $12 state $01 (Slide-show / animation editor - browse), mode $12 state $09 (Slide-show /
+;     animation editor - range browse), mode $12 state $22 (Slide-show / animation editor - border picker return)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State01_Browse, Mode12_State09_RangeBrowse, Mode12_State22_BorderPickerReturn (ld
 ; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic
@@ -275,6 +332,10 @@ Gfx_0C_5DA0_Mode12_State01_Browse::
 ; Src_0C_5E60_AnimEd_CopyDigitTile
 ; -- cross-references, generated from the code --
 ; Data: binary (320 bytes, INCBIN)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $01 (Slide-show / animation
+;     editor - browse), mode $12 state $02 (Slide-show / animation editor - entry released), mode $12 state $03
+;     (Slide-show / animation editor - edit speed), mode $12 state $04 (Slide-show / animation editor - toggle
+;     loop), mode $12 state $09 (Slide-show / animation editor - range browse) (+ 7 more)
 ; Address taken by: AnimEd_CopyDigitTile
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_CopyDigitTile (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -287,6 +348,10 @@ Src_0C_5E60_AnimEd_CopyDigitTile::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: AnimEd_ShowEntryValue (to $8aa0, $0040 bytes)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $01 (Slide-show / animation
+;     editor - browse), mode $12 state $02 (Slide-show / animation editor - entry released), mode $12 state $04
+;     (Slide-show / animation editor - toggle loop), mode $12 state $09 (Slide-show / animation editor - range
+;     browse), mode $12 state $0A (Slide-show / animation editor - range anim) (+ 6 more)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -298,6 +363,7 @@ Gfx_0C_5FA0_AnimEd_ShowEntryValue::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: Mode12_State04_ToggleLoop (to $97c0, $0020 bytes)
+; Shown on: mode $12 state $04 (Slide-show / animation editor - toggle loop)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State04_ToggleLoop (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
@@ -309,6 +375,7 @@ Gfx_0C_5FE0_Mode12_State04_ToggleLoop::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: Mode12_State04_ToggleLoop (to $97c0, $0020 bytes)
+; Shown on: mode $12 state $04 (Slide-show / animation editor - toggle loop)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State04_ToggleLoop (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -321,6 +388,10 @@ Gfx_0C_6000_Mode12_State04_ToggleLoop::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 22 tiles (352 bytes, INCBIN)
 ; Copied by: AnimEd_Ctx0_Decor_RowLoop (to $9500, $0060 bytes)
+; Shown on: mode $12 state $00 (Slide-show / animation editor - init), mode $12 state $08 (Slide-show / animation
+;     editor - tools menu), mode $12 state $0F (Slide-show / animation editor - clear all), mode $12 state $13
+;     (Slide-show / animation editor - test end), mode $12 state $22 (Slide-show / animation editor - border
+;     picker return)
 ; Listed in: AnimEd_LoadMenuTiles_Tbl5E21
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_Ctx0_Decor (ld a,BANK; ld hl,ADDR; call banked copy/far call) | also entry 2 (6100
@@ -334,6 +405,7 @@ Gfx_0C_6020_AnimEd_Ctx0_Decor::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 62 tiles (992 bytes, INCBIN)
 ; Copied by: Mode12_State14_SaveDialogOpen (to $8c00, $03e0 bytes)
+; Shown on: mode $12 state $14 (Slide-show / animation editor - save dialog open)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State14_SaveDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 992 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 12
@@ -346,6 +418,7 @@ Gfx_0C_6180_Mode12_State14_SaveDialogOpen::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 29 tiles (464 bytes, INCBIN)
 ; Copied by: Mode12_State1A_ClearDialogOpen (to $8c00, $0370 bytes)
+; Shown on: mode $12 state $1A (Slide-show / animation editor - clear dialog open)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1A_ClearDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 880 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12
@@ -358,6 +431,7 @@ Gfx_0C_6560_Mode12_State1A_ClearDialogOpen::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 26 tiles (416 bytes, INCBIN)
 ; Copied by: Mode12_State17_ExitDialogOpen (to $8c00, $0380 bytes)
+; Shown on: mode $12 state $17 (Slide-show / animation editor - exit dialog open)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State17_ExitDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 896 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 12
@@ -425,6 +499,7 @@ Gfx_0C_6C00_AnimEd_LoadMenuTiles_Aux::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 55 tiles (880 bytes, INCBIN)
 ; Copied by: Mode12_State1D_SortDialogOpen (to $8c70, $0370 bytes)
+; Shown on: mode $12 state $1D (Slide-show / animation editor - sort dialog open)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 880 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12
@@ -492,6 +567,8 @@ Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: Album_ShowPageScreen (to $8900, $0300 bytes), Mode09_State00_Init (to $8900, $0300 bytes)
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $02 (Album viewer with
+;     the edit pages - photo arrows)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode09_State00_Init, Album_ShowPageScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 42 replay(s) of the organic corpus, modes 09 (roms/jp_rev_a/experiments/l3_names/)
@@ -503,6 +580,7 @@ Gfx_0C_7800_Mode09_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
 ; Copied by: Album_LoadSliderScreen (to $8600, $0200 bytes)
+; Shown on: mode $0A state $04 (VIEW album - photo arrows)
 ; ================================================================================================================
 ; C: far pointer loaded by Album_LoadSliderScreen (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 45 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
@@ -516,6 +594,9 @@ Gfx_0C_7900_Album_LoadSliderScreen::
 ; Copied by: Album_LoadSliderScreen (to $8ff0, $0010 bytes), Album_ShowPageScreen (to $8ff0, $0010 bytes),
 ;     Mode09_State00_Init (to $8ff0, $0010 bytes), Mode0A_State02_Setup (to $8ff0, $0010 bytes),
 ;     Mode0D_State06_PlayInit (to $8ff0, $0010 bytes)
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $02 (Album viewer with
+;     the edit pages - photo arrows), mode $0A state $02 (VIEW album - setup), mode $0A state $04 (VIEW album -
+;     photo arrows), mode $0D state $06 (Slide-show hub; options and auto-play viewer - play init)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode09_State00_Init, Album_ShowPageScreen, Mode0A_State02_Setup, Album_LoadSliderScreen,
 ; Mode0D_State06_PlayInit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 75
@@ -528,6 +609,7 @@ Gfx_0C_7930_Mode09_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 22 tiles (352 bytes, INCBIN)
 ; Copied by: Album_LoadSliderScreen (to $8f70, $0010 bytes), Mode0A_State02_Setup (to $8f70, $0010 bytes)
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $04 (VIEW album - photo arrows)
 ; ================================================================================================================
 ; C: far pointer loaded by Album_LoadSliderScreen, Mode0A_State02_Setup (ld a,BANK; ld hl,ADDR; call banked copy/far
 ; call). L3 pass 2026-10-26: read in BGB in 75 replay(s) of the organic corpus, modes 09 0A
@@ -540,6 +622,8 @@ Gfx_0C_79A0_Mode0A_State02_Setup::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: Album_ShowPageScreen (to $8500, $0300 bytes), Mode09_State00_Init (to $8500, $0300 bytes)
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $02 (Album viewer with
+;     the edit pages - photo arrows)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode09_State00_Init, Album_ShowPageScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 42 replay(s) of the organic corpus, modes 09 (roms/jp_rev_a/experiments/l3_names/)
@@ -551,6 +635,7 @@ Gfx_0C_7B00_Mode09_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: Album_LoadSliderScreen (to $8900, $0200 bytes)
+; Shown on: mode $0A state $04 (VIEW album - photo arrows)
 ; ================================================================================================================
 ; C: far pointer loaded by Album_LoadSliderScreen (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 45 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
@@ -600,6 +685,8 @@ Gfx_0C_7E00_Album_LoadNumeralTile::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
 ; Copied by: Album_ShowPageScreen (to $8f70, $0030 bytes), Mode09_State00_Init (to $8f70, $0030 bytes)
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $02 (Album viewer with
+;     the edit pages - photo arrows)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode09_State00_Init, Album_ShowPageScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 42 replay(s) of the organic corpus, modes 09 (roms/jp_rev_a/experiments/l3_names/)

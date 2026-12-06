@@ -9,6 +9,7 @@ SECTION "ROM Bank $023", ROMX[$4000], BANK[$23]
 ; Gfx_23_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
@@ -136,6 +137,7 @@ Map_23_7150_Stamp_LoadWindowMapDefault::
 ; Gfx_23_7350_Mode02_TakePhotos_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Shown on: mode $06 state $01
 ; Address taken by: Mode06_State01
 ; ================================================================================================================
 ; C: named by the code of Mode02_State00, Mode02_State04, Mode03_State04 (05:49B1 05:4B32 05:7334); read in the runs

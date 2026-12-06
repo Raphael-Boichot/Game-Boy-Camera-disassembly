@@ -132,6 +132,8 @@ Cam_ReduceTbl_Lo::
 ; Cam_ExposureShiftTable
 ; -- cross-references, generated from the code --
 ; Data: 160 bytes
+; Shown on: mode $02 state $01 (Take photos: camera view), mode $02 state $0A, mode $0B state $04 (Name card:
+;     choose a photo), mode $0F state $0C (15 puzzle: the live camera)
 ; Address taken by: Cam_MainDispatch
 ; ================================================================================================================
 ; C: the same 160 bytes as the Japanese Cam_ExposureShiftTable (0A:7B00); the camera code of this ROM is the Japanese
@@ -201,6 +203,8 @@ Cam_ORegSAR_Table_Below::
 ; Cam_DitherRamp_ParamsA
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
+; Shown on: mode $00 state $03, mode $02 state $00, mode $02 state $01 (Take photos: camera view), mode $02 state
+;     $0A, mode $0B state $03, mode $0B state $04 (Name card: choose a photo) (+ 2 more)
 ; Address taken by: Cam_BuildDitherMatrix
 ; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_DitherRamp_ParamsA (0A:7C20), 16 sets of 4 bytes; the camera code of this
@@ -220,6 +224,8 @@ Cam_DitherRamp_ParamsA::
 ; Cam_DitherRamp_ParamsB
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
+; Shown on: mode $00 state $03, mode $02 state $00, mode $02 state $01 (Take photos: camera view), mode $02 state
+;     $0A, mode $0B state $03, mode $0B state $04 (Name card: choose a photo) (+ 2 more)
 ; Address taken by: Cam_BuildDitherMatrix
 ; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_DitherRamp_ParamsB (0A:7C60); the camera code of this ROM is the Japanese
@@ -3371,6 +3377,7 @@ Cam_DispatchEffect::
 ; Cam_DispatchEffect_JumpTbl5E8A
 ; -- cross-references, generated from the code --
 ; Data: 192 bytes
+; Shown on: mode $02 state $01 (Take photos: camera view), mode $0F state $0C (15 puzzle: the live camera)
 ; Address taken by: Cam_DispatchEffect
 ; ================================================================================================================
 ; C: named by the code of Cam_DispatchEffect (04:5E78); read in the runs by Cam_DispatchEffect; first read on the

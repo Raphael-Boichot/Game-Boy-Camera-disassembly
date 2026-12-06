@@ -9,6 +9,7 @@ SECTION "ROM Bank $025", ROMX[$4000], BANK[$25]
 ; Gfx_25_4000_CreditsGirlFrame05
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 72 tiles (1152 bytes, INCBIN)
+; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 5 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
@@ -21,6 +22,7 @@ Gfx_25_4000_CreditsGirlFrame05::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
 ; Copied by: Mode08_State15_CreditsSheriffBonus (to $8000, $0500 bytes)
+; Shown on: mode $08 state $15 (USER - credits sheriff bonus), mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: far pointer loaded by Mode08_State14_CreditsPageB (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
@@ -45,6 +47,10 @@ Gfx_25_4480_CreditsGirlFrame00_Part4500::
 ; Data: tile map, 14 rows of 32 (448 bytes, INCBIN)
 ; Copied by: Mode14_State00_Init (to $9800, $02c0 bytes), Mode14_State0C_Reinit (to $9800, $02c0 bytes),
 ;     Shoot_RestoreViewScreen (to $9800, $02c0 bytes)
+; Shown on: mode $14 state $00 (Live view and shutter - init), mode $14 state $04 (Live view and shutter - options
+;     page), mode $14 state $05 (Live view and shutter - option dither), mode $14 state $06 (Live view and shutter
+;     - option shutter sound), mode $14 state $07 (Live view and shutter - option palette), mode $14 state $08
+;     (Live view and shutter - option flip effect) (+ 1 more)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode14_State00_Init, Mode14_State0C_Reinit, Shoot_RestoreViewScreen (ld a,BANK; ld hl,ADDR;
 ; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 74 replay(s) of the organic corpus, modes 08 14
@@ -93,6 +99,7 @@ BgMap_25_4B00::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 22 rows of 32 (704 bytes, INCBIN)
 ; Copied by: Mode11_State02_Setup (to $9800, $02c0 bytes)
+; Shown on: mode $11 state $02 (STAMP tool - setup)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode11_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 35 replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
@@ -103,6 +110,7 @@ Map_25_4DC0_Mode11_State02_Setup::
 ; Map_25_5080_Mode16_OptionPage1_HeadRows
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Listed in: Mode16_OptionMapSrcTbl
 ; ================================================================================================================
 ; I: rows 0-1 (ramp 00-27) of option page 1 (rows 2-17 = 25:50C0); never loaded; L3 module: read here by
@@ -115,6 +123,7 @@ Map_25_5080_Mode16_OptionPage1_HeadRows::
 ; Map_25_50C0_Mode16_OptionPage1
 ; -- cross-references, generated from the code --
 ; Data: tile map, 16 rows of 32 (512 bytes, INCBIN)
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Address taken by: Mode16_BuildList2
 ; ================================================================================================================
 ; C: option page 1: 16 rows to $9840 (table entry 1), then Mode16_BuildList2 reads 8-byte pieces from 25:51E7 and
@@ -127,6 +136,7 @@ Map_25_50C0_Mode16_OptionPage1::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 3 rows of 32 (96 bytes, INCBIN)
 ; Copied by: Mode16_BuildList2 (to $9940, $0060 bytes)
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode16_BuildList2 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 96 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 16
@@ -138,6 +148,7 @@ Map_25_52C0_Mode16_BuildList2::
 ; Map_25_5320_Mode16_OptionPage3_HeadRows
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Listed in: Mode16_OptionMapSrcTbl
 ; ================================================================================================================
 ; I: rows 0-1 (ramp 00-27) of option page 3 (rows 2-17 = 25:5360); never loaded; L3 module: read here by
@@ -150,6 +161,7 @@ Map_25_5320_Mode16_OptionPage3_HeadRows::
 ; Map_25_5360_Mode16_OptionPage3
 ; -- cross-references, generated from the code --
 ; Data: tile map, 16 rows of 32 (512 bytes, INCBIN)
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Address taken by: Mode16_BuildList6
 ; ================================================================================================================
 ; C: option page 3: 16 rows to $9840 (table entry 3), then Mode16_BuildList6 reads pieces from 25:5507 and 25:5560; L3
@@ -162,6 +174,7 @@ Map_25_5360_Mode16_OptionPage3::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 3 rows of 32 (96 bytes, INCBIN)
 ; Copied by: Mode16_BuildList6 (to $9960, $0060 bytes)
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode16_BuildList6 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 96 from the
 ; nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -174,6 +187,8 @@ Map_25_5560_Mode16_BuildList6::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 6 rows of 32 (192 bytes, INCBIN)
 ; Copied by: Mode07_State00_Init (to $9800, $0240 bytes)
+; Shown on: mode $07 state $00 (Space Fever II - init), mode $07 state $01 (Space Fever II - start), mode $07
+;     state $03 (Space Fever II - target menu a), mode $07 state $04 (Space Fever II - target menu b)
 ; Address taken by: SpaceFever_DrawChoiceText
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode07_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
@@ -269,6 +284,7 @@ Map_25_5D00_Cam_FactoryCalibration::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode08_State0F_HiScoreInit (to $9800, $0240 bytes)
+; Shown on: mode $08 state $0F (USER - hi score init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State0F_HiScoreInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
@@ -281,6 +297,7 @@ Map_25_5D20_Mode08_State0F_HiScoreInit::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode21_State02_RaceSceneInit (to $9c00, $0240 bytes)
+; Shown on: mode $21 state $02 (RUN! RUN! RUN! - race scene init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State02_RaceSceneInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -293,6 +310,7 @@ Map_25_5F60_Mode21_State02_RaceSceneInit::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode1D_State01_LoadScreen (to $9800, $0240 bytes)
+; Shown on: mode $1D state $01 (Print job state machine - load screen)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1D_State01_LoadScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 11 replay(s) of the organic corpus, modes 1D (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
@@ -305,6 +323,7 @@ Map_25_61A0_Mode1D_State01_LoadScreen::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode15_State01_TimerInit (to $9800, $0240 bytes)
+; Shown on: mode $15 state $01 (Self-timer - timer init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 25 replay(s) of the organic corpus, modes 15 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
@@ -316,6 +335,7 @@ Map_25_63E0_Mode15_State01_TimerInit::
 ; Map_25_6620_CreditsNishimuraDanceMap1
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; Shown on: mode $08 state $18 (USER - credits dancing man)
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
 ; C: map 1 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
@@ -328,6 +348,7 @@ Map_25_6620_CreditsNishimuraDanceMap1::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode15_State05_IntervalInit (to $9800, $0240 bytes)
+; Shown on: mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State05_IntervalInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in 6 replay(s) of the organic corpus, modes 15 (roms/jp_rev_a/experiments/l3_names/); C: the bytes
@@ -352,6 +373,7 @@ Map_25_6AA0_WildFramePicker_Substate0_Init::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode05_State00_Init (to $9800, $0240 bytes)
+; Shown on: mode $05 state $00 (ALBUM / ANIMATION - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode05_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 32 replay(s) of the organic corpus, modes 05 (roms/jp_rev_a/experiments/l3_names/)
@@ -362,6 +384,7 @@ Map_25_6CE0_Mode05_State00_Init::
 ; Map_25_6F20_Mode16_OptionPage0_HeadRows
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
+; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Listed in: Mode16_OptionMapSrcTbl
 ; ================================================================================================================
 ; I: rows 0-1 (ramp 00-27) of option page 0 (rows 2-17 = 25:71A0); never loaded, as for every page; L3 module: read
@@ -389,6 +412,9 @@ Map_25_6F60_Mode16_OptionPage0::
 ; Copied by: Mode16_State00_Init (to $9800, $0240 bytes), Mode16_State01_Redraw (to $9800, $0240 bytes),
 ;     Mode16_State03_TrickLensesMenu (to $9800, $0240 bytes), Mode16_State04_MontageMenu (to $9800, $0240 bytes),
 ;     Mode16_State05_PanoramaMenu (to $9800, $0240 bytes), Mode16_State06_GameFaceMenu (to $9800, $0240 bytes)
+; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16
+;     state $03 (SHUTTERBUG menu - trick lenses menu), mode $16 state $04 (SHUTTERBUG menu - montage menu), mode
+;     $16 state $05 (SHUTTERBUG menu - panorama menu), mode $16 state $06 (SHUTTERBUG menu - game face menu)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State03_TrickLensesMenu,
 ; Mode16_State04_MontageMenu, Mode16_State05_PanoramaMenu, Mode16_State06_GameFaceMenu
@@ -449,6 +475,7 @@ Map_25_7820_Boot_EraseAllPrompt_Far::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode1B_State00_Init (to $9800, $0240 bytes)
+; Shown on: mode $1B state $00 (Printer menu - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 9 replay(s) of the organic corpus, modes 1B (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -461,6 +488,7 @@ Map_25_7A60_Mode1B_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 9 rows of 32 (288 bytes, INCBIN)
 ; Copied by: Mode08_State16_CreditsScroll (to $9800, $0240 bytes)
+; Shown on: mode $08 state $16 (USER - credits scroll)
 ; ================================================================================================================
 ; C: BG map: Mode08_State16_CreditsScroll copies it to $9800 (farcopy); also target 40 of the stamp table 04:539D. Was
 ; Src_25_7CA0_Mode08_State16_CreditsScroll
@@ -471,6 +499,8 @@ Map_25_7CA0_Mode08_State16_CreditsScroll::
 ; Map_25_7DC0_OptionScreens
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
 ; C: $240 B = 18 rows of 32: a BG map read through Vram_CopyFromBank by Mode16_BuildOptionList (SHUTTERBUG / option

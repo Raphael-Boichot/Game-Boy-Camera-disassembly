@@ -10,6 +10,8 @@ SECTION "ROM Bank $036", ROMX[$4000], BANK[$36]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
 ; Copied by: Photo_LoadImage_Far (to wPhotoImage, $0fb8 bytes)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $0A state $02, mode $0A state $03, mode $0C state $02,
+;     mode $0C state $04 (+ 57 more)
 ; Address taken by: Photo_GetSramAddress_Far
 ; ================================================================================================================
 ; C: slot-sized (4096 B) blank picture: all zero; the slot table 02:5218 starts at 36:6000 so this slot is never
@@ -46,6 +48,8 @@ AlbumB_UnusedSlotA_Footer::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
 ; Copied by: Photo_LoadImage_Far (to wPhotoImage, $0fb8 bytes)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $0A state $02, mode $0A state $03, mode $0C state $02,
+;     mode $0C state $04 (+ 58 more)
 ; Address taken by: Mode0F_CopyPieceToVram, Photo_GetSramAddress_Far
 ; ================================================================================================================
 ; C: blank picture; second slot before the table range. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic
@@ -80,6 +84,8 @@ AlbumB_UnusedSlotB_Footer::
 ; AlbumB_Photo01_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles
@@ -111,6 +117,8 @@ AlbumB_Photo01_Footer::
 ; AlbumB_Photo02_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00, mode $09 state $01, mode $09 state $0B, mode $0A state $02, mode $0A state $03,
+;     mode $0A state $0D (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles

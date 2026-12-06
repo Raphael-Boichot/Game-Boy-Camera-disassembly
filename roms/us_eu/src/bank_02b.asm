@@ -9,6 +9,8 @@ SECTION "ROM Bank $02b", ROMX[$4000], BANK[$2b]
 ; StampCat03_Mario_Gfx
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $04
+;     (STAMP tool - place), mode $11 state $08 (STAMP tool - save result)
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
 ; C: stamp category 3 (Mario (international only, TCRF)): the stamp tiles, 480 bytes per stamp; the block runs to the
@@ -21,6 +23,8 @@ StampCat03_Mario_Gfx::
 ; StampCat02_Pokemon_Mask
 ; -- cross-references, generated from the code --
 ; Data: binary (4096 bytes, INCBIN)
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $08
+;     (STAMP tool - save result)
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================
 ; C: stamp category 2 (Pokemon): the 1bpp masks, 200 bytes per stamp; the block runs to the next set or name
@@ -33,6 +37,8 @@ StampCat02_Pokemon_Mask::
 ; StampCat03_Mario_Mask
 ; -- cross-references, generated from the code --
 ; Data: binary (3072 bytes, INCBIN)
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $08
+;     (STAMP tool - save result)
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================
 ; C: stamp category 3 (Mario (international only, TCRF)): the 1bpp masks, 240 bytes per stamp; the block runs to the
@@ -45,6 +51,8 @@ StampCat03_Mario_Mask::
 ; StampCat14_Symbols_Mask
 ; -- cross-references, generated from the code --
 ; Data: binary (3072 bytes, INCBIN)
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $08
+;     (STAMP tool - save result)
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================
 ; C: stamp category 14 (symbols): the 1bpp masks, 32 bytes per stamp; the block runs to the next set or name

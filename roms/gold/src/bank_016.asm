@@ -10,6 +10,7 @@ SECTION "ROM Bank $016", ROMX[$4000], BANK[$16]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode0B_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $0B state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -22,6 +23,7 @@ Gfx_16_4000_Mode0B_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode0B_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $0B state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -34,6 +36,7 @@ Gfx_16_4800_Mode0B_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 88 tiles (1408 bytes, INCBIN)
 ; Copied by: Mode0B_State00_Init (to $8000, $0800 bytes)
+; Shown on: mode $0B state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -46,6 +49,7 @@ Gfx_16_5000_Mode0B_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
 ; Copied by: MainMenu_LoadIconTilesB (to $9200, $0500 bytes)
+; Shown on: mode $00 state $00, mode $00 state $04, mode $00 state $05, mode $00 state $06, mode $00 state $07
 ; Listed in: MainMenu_SlideB_Tbl1
 ; ================================================================================================================
 ; C: frame 0 of 7 of the menu strip B (0x500 bytes = 80 tiles, copied to $9200 by the page transition B; frames 0-3 in
@@ -58,6 +62,8 @@ Gfx_16_5580_MainMenu_IconStripB_F0::
 ; Gfx_16_5A80_MainMenu_IconStripB_F1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
+; Shown on: mode $00 state $01, mode $00 state $02, mode $00 state $03, mode $00 state $04, mode $00 state $05,
+;     mode $00 state $06 (+ 1 more)
 ; Listed in: MainMenu_SlideB_Tbl0, MainMenu_SlideB_Tbl1
 ; ================================================================================================================
 ; C: frame 1 of 7 of the menu strip B (0x500 bytes = 80 tiles, copied to $9200 by the page transition B; frames 0-3 in
@@ -69,6 +75,8 @@ Gfx_16_5A80_MainMenu_IconStripB_F1::
 ; Gfx_16_5F80_MainMenu_IconStripB_F2
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
+; Shown on: mode $00 state $01, mode $00 state $02, mode $00 state $03, mode $00 state $04, mode $00 state $05,
+;     mode $00 state $06 (+ 1 more)
 ; Listed in: MainMenu_SlideB_Tbl0, MainMenu_SlideB_Tbl1
 ; ================================================================================================================
 ; C: frame 2 of 7 of the menu strip B (0x500 bytes = 80 tiles, copied to $9200 by the page transition B; frames 0-3 in
@@ -80,6 +88,8 @@ Gfx_16_5F80_MainMenu_IconStripB_F2::
 ; Gfx_16_6480_MainMenu_IconStripB_F3
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
+; Shown on: mode $00 state $01, mode $00 state $02, mode $00 state $03, mode $00 state $04, mode $00 state $05,
+;     mode $00 state $06 (+ 1 more)
 ; Listed in: MainMenu_SlideB_Tbl0, MainMenu_SlideB_Tbl1
 ; ================================================================================================================
 ; C: frame 3 of 7 of the menu strip B (0x500 bytes = 80 tiles, copied to $9200 by the page transition B; frames 0-3 in
@@ -92,6 +102,8 @@ Gfx_16_6480_MainMenu_IconStripB_F3::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: MainMenu_LoadIconTilesA (to $9100, $0200 bytes)
+; Shown on: mode $00 state $00, mode $00 state $02, mode $00 state $03, mode $00 state $04, mode $00 state $05,
+;     mode $00 state $06 (+ 1 more)
 ; Listed in: MainMenu_SlideA_Tbl1
 ; ================================================================================================================
 ; C: frame 0 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
@@ -104,6 +116,8 @@ Gfx_16_6980_MainMenu_BallHeadAnim_F0::
 ; Gfx_16_6B80_MainMenu_BallHeadAnim_F1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
+; Shown on: mode $00 state $01, mode $00 state $02, mode $00 state $03, mode $00 state $04, mode $00 state $05,
+;     mode $00 state $06 (+ 1 more)
 ; Listed in: MainMenu_SlideA_Tbl0, MainMenu_SlideA_Tbl1
 ; ================================================================================================================
 ; C: frame 1 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
@@ -115,6 +129,8 @@ Gfx_16_6B80_MainMenu_BallHeadAnim_F1::
 ; Gfx_16_6D80_MainMenu_BallHeadAnim_F2
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
+; Shown on: mode $00 state $01, mode $00 state $02, mode $00 state $03, mode $00 state $04, mode $00 state $05,
+;     mode $00 state $06 (+ 1 more)
 ; Listed in: MainMenu_SlideA_Tbl0, MainMenu_SlideA_Tbl1
 ; ================================================================================================================
 ; C: frame 2 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
@@ -126,6 +142,8 @@ Gfx_16_6D80_MainMenu_BallHeadAnim_F2::
 ; Gfx_16_6F80_MainMenu_BallHeadAnim_F3
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
+; Shown on: mode $00 state $01, mode $00 state $02, mode $00 state $03, mode $00 state $04, mode $00 state $05,
+;     mode $00 state $06 (+ 1 more)
 ; Listed in: MainMenu_SlideA_Tbl0, MainMenu_SlideA_Tbl1
 ; ================================================================================================================
 ; C: frame 3 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
@@ -138,6 +156,7 @@ Gfx_16_6F80_MainMenu_BallHeadAnim_F3::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: MainMenu_LoadIconTilesA (to $9100, $0200 bytes)
+; Shown on: mode $00 state $00, mode $00 state $01
 ; Listed in: MainMenu_SlideA_Tbl0
 ; ================================================================================================================
 ; C: frame 4 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
@@ -199,6 +218,7 @@ Gfx_16_7980_MainMenu_BallHeadAnim_F8_Unref::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: MainMenu_LoadIconTilesA (to $9100, $0200 bytes)
+; Shown on: mode $00 state $00
 ; Listed in: MainMenu_SlideA_Tbl2
 ; ================================================================================================================
 ; C: frame 9 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
@@ -212,6 +232,7 @@ Gfx_16_7B80_MainMenu_BallHeadAnim_F9::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: Mode18_State00_Init (to $9800, $0240 bytes)
+; Shown on: mode $18 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -224,6 +245,7 @@ Map_16_7D80_Mode18_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; Copied by: Mode18_State00_Init (to $9800, $0040 bytes)
+; Shown on: mode $18 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 3 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but

@@ -9,6 +9,10 @@ SECTION "ROM Bank $039", ROMX[$4000], BANK[$39]
 ; AlbumB_Photo11_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $01 (Album viewer with
+;     the edit pages - slider browse), mode $09 state $0B (Album viewer with the edit pages - comment init), mode
+;     $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A state $0D
+;     (VIEW album - comment init) (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; C: slot 11 of AlbumB_SlotTbl points here (thumbnail +$E00, footer +$F00); the
@@ -40,6 +44,10 @@ AlbumB_Photo11_Footer::
 ; AlbumB_Photo12_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $01 (Album viewer with
+;     the edit pages - slider browse), mode $09 state $0B (Album viewer with the edit pages - comment init), mode
+;     $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A state $0D
+;     (VIEW album - comment init) (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; entry 12 of AlbumB_SlotTbl (02:5263); the picture is the Japanese album B picture
@@ -71,6 +79,10 @@ AlbumB_Photo12_Footer::
 ; AlbumB_Photo13_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $01 (Album viewer with
+;     the edit pages - slider browse), mode $09 state $0B (Album viewer with the edit pages - comment init), mode
+;     $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A state $0D
+;     (VIEW album - comment init) (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; entry 13 of AlbumB_SlotTbl (02:5263); a picture of this build (no Japanese album
@@ -102,6 +114,10 @@ AlbumB_Photo13_Footer::
 ; AlbumB_Photo14_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $01 (Album viewer with
+;     the edit pages - slider browse), mode $09 state $0B (Album viewer with the edit pages - comment init), mode
+;     $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A state $0D
+;     (VIEW album - comment init) (+ 47 more)
 ; Listed in: AlbumB_SlotTbl
 ; ================================================================================================================
 ; C: 128x112 picture, 14 x 16 tiles; entry 14 of AlbumB_SlotTbl (02:5263); a picture of this build (no Japanese album

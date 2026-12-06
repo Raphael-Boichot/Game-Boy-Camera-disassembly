@@ -1293,6 +1293,7 @@ MainMenu_CursorTick::
 ; ObjScript_02_4DF2_Mode01_MainMenu_State00
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
+; Shown on: mode $01 state $00, mode $01 state $01
 ; Address taken by: Mode01_State00, Mode01_State01
 ; ================================================================================================================
 ; C: named by the code of Mode01_State00 (05:4591); read in the runs by PlayMenu_CursorUpdate, Object_RunAll,
@@ -1324,6 +1325,7 @@ MainMenu_CursorTickB::
 ; ObjScript_02_4E39_Mode01_MainMenu_State03
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $01 state $03, mode $01 state $04
 ; Address taken by: Mode01_State03, Mode01_State04
 ; ================================================================================================================
 ; C: named by the code of Mode01_State03 (05:4716); read in the runs by Object_CreateWithParam; first read on the
@@ -1573,6 +1575,7 @@ Obj_SetD8E0One::
 ; ObjScript_02_4F99_Album_CursorUpdate
 ; -- cross-references, generated from the code --
 ; Data: 63 bytes
+; Shown on: mode $03 state $00, mode $03 state $01, mode $11 state $00, mode $11 state $0A
 ; Address taken by: Album_CursorUpdate, Mode03_State00, Mode03_State01, Mode11_State00, Mode11_State0A
 ; ================================================================================================================
 ; C: named by the code of Album_CursorUpdate (02:4F08); read in the runs by ObjCmd_CopyAtLine20, Object_RunAll,
@@ -1666,6 +1669,7 @@ StrawberryCh_DotHidden::
 ; ObjScript_02_5016_Mode11_StrawberryChannel_State00
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $11 state $00, mode $11 state $0A
 ; Address taken by: Mode11_State00, Mode11_State0A
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode11_StrawberryChannel_State00
@@ -1703,6 +1707,7 @@ StrawberryCh_HintTick::
 ; ObjScript_02_5032_Mode11_StrawberryChannel_State04
 ; -- cross-references, generated from the code --
 ; Data: 62 bytes
+; Shown on: mode $0F state $08, mode $11 state $02, mode $11 state $03, mode $11 state $04
 ; Address taken by: Mode0F_State08, Mode11_State02, Mode11_State03, Mode11_State04
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_JumpByByte; first read on the screen
@@ -1741,6 +1746,7 @@ Puzzle15_ObjFrameByD97C::
 ; ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $0F state $08
 ; Address taken by: Mode0F_State08
 ; ================================================================================================================
 ; C: read in the runs by Puzzle15_ObjFrameByD97C, Object_CreateWithParam, Object_RunAll; first read on the screen
@@ -1809,6 +1815,7 @@ jr_002_50c3:
 ; ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0F state $08
 ; Address taken by: Mode0F_State08
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0F_FifteenPuzzle_State0A
@@ -2252,6 +2259,7 @@ Puzzle15_ObjRet528A::
 ; ObjScript_02_528B_Mode0F_FifteenPuzzle_State05
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0F state $00, mode $0F state $08
 ; Address taken by: Mode0F_State00, Mode0F_State08
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0F_FifteenPuzzle_State05
@@ -2538,6 +2546,7 @@ Puzzle15_ShuffleInit::
 ; ObjScript_02_5387_Mode0F_FifteenPuzzle_State05
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0F state $00
 ; Address taken by: Mode0F_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0F_FifteenPuzzle_State05
@@ -2572,6 +2581,7 @@ Puzzle15_ObjEndAtCA::
 ; ObjScript_02_539F_Mode0F_FifteenPuzzle_State07
 ; -- cross-references, generated from the code --
 ; Data: 60 bytes
+; Shown on: mode $0F state $06, mode $0F state $0D
 ; Address taken by: Mode0F_State06, Mode0F_State0D
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetSpeed, Object_CreateWithParam; first read on the screen
@@ -2785,6 +2795,7 @@ Jump_002_54db:
 ; ObjScript_02_54E3_Scratch_CursorUpdate
 ; -- cross-references, generated from the code --
 ; Data: binary (352 bytes, INCBIN)
+; Shown on: mode $10 state $00, mode $10 state $01
 ; Address taken by: Mode10_State00, Mode10_State01, Scratch_CursorUpdate
 ; ================================================================================================================
 ; C: named by the code of Scratch_CursorUpdate (02:546F); read in the runs by Object_RunAll, ObjCmd_Wait,
@@ -2903,6 +2914,7 @@ Scratch_ObjCountdown::
 ; ObjScript_02_5691_Mode10_ScratchCard_State03
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $10 state $00, mode $10 state $01
 ; Address taken by: Mode10_State00, Mode10_State01
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen
@@ -2955,6 +2967,7 @@ ObjScript_02_56A9_Mode10_ScratchCard_State02::
 ; ObjScript_02_5702_Mode10_ScratchCard_State02
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $10 state $00, mode $10 state $01
 ; Address taken by: Mode10_State00, Mode10_State01
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode10_ScratchCard_State02
@@ -3028,6 +3041,7 @@ KittHost_ObjSaveD2::
 ; ObjScript_02_5736_Mode0E_KittGamesHost_State15
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0E state $04, mode $0E state $0D, mode $0E state $15, mode $0E state $18, mode $0E state $1D
 ; Address taken by: Mode0E_State04, Mode0E_State0D, Mode0E_State15, Mode0E_State18, Mode0E_State1D
 ; ================================================================================================================
 ; C: named by the code of Mode0E_State15, Mode0E_State1D (07:6AD6 07:6B94); read in the runs by
@@ -3271,6 +3285,7 @@ KittHost_ItemRecord::
 ; ObjScript_02_584A_KittHost_YesNoCursor
 ; -- cross-references, generated from the code --
 ; Data: 250 bytes
+; Shown on: mode $0E state $06, mode $0E state $09, mode $0E state $10, mode $0E state $12, mode $0E state $1F
 ; Address taken by: Jump_002_57f2, Mode0E_State06, Mode0E_State09, Mode0E_State10, Mode0E_State12, Mode0E_State1F
 ; ================================================================================================================
 ; C: named by the code of KittHost_YesNoCursor (02:580D); read in the runs by KittHost_YesNoCursor, Object_RunAll,
@@ -3315,6 +3330,7 @@ KittHost_ObjEndOnD8E0Bit2::
 ; ObjScript_02_594D_Mode0E_KittGamesHost_State13
 ; -- cross-references, generated from the code --
 ; Data: 36 bytes
+; Shown on: mode $0E state $06, mode $0E state $09, mode $0E state $10, mode $0E state $12, mode $0E state $1F
 ; Address taken by: Mode0E_State06, Mode0E_State09, Mode0E_State10, Mode0E_State12, Mode0E_State1F
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0E_KittGamesHost_State13
@@ -3368,6 +3384,8 @@ Obj_SetD8E0One_B::
 ; ObjScript_02_598B_Mode0E_KittGamesHost_State08
 ; -- cross-references, generated from the code --
 ; Data: binary (358 bytes, INCBIN)
+; Shown on: mode $04 state $00, mode $0E state $07 (15 puzzle: 25 Kitts a play - play?), mode $0E state $0E, mode
+;     $0E state $13 (Scratch card: 10 Kitts a card - try?), mode $0E state $19
 ; Address taken by: KittHost_PayPuzzle, KittHost_PayScratch, Mode04_State00, Mode0E_State0E, Mode0E_State19
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, PlayMenu_CursorUpdate; first read on the screen
@@ -3449,6 +3467,7 @@ PlayMenu_ObjItemRecord::
 ; ObjScript_02_5B35_PlayMenu_ObjItemRecord
 ; -- cross-references, generated from the code --
 ; Data: 28 bytes
+; Shown on: mode $00 state $07, mode $04 state $00
 ; Address taken by: Mode00_State07, Mode04_State00, PlayMenu_ObjItemRecord
 ; ================================================================================================================
 ; C: named by the code of PlayMenu_ObjItemRecord (02:5B1A); read in the runs by PlayMenu_ObjItemRecord,
@@ -3542,6 +3561,7 @@ Obj_ClearD8E0_B::
 ; ObjScript_02_5B83_Mode00_BootAndTitle_State00
 ; -- cross-references, generated from the code --
 ; Data: 86 bytes
+; Shown on: mode $00 state $07
 ; Address taken by: Mode00_State07
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen
@@ -3671,6 +3691,7 @@ jr_002_5c29:
 ; ObjScript_02_5C2A_MainMenu_ObjTick
 ; -- cross-references, generated from the code --
 ; Data: 137 bytes
+; Shown on: mode $01 state $00, mode $01 state $01
 ; Address taken by: MainMenu_ObjTick, Mode01_State00, Mode01_State01
 ; ================================================================================================================
 ; C: named by the code of MainMenu_ObjTick (02:5C1F); read in the runs by Object_RunAll, Object_CreateWithParam,
@@ -3724,6 +3745,7 @@ jr_002_5ccd:
 ; ObjScript_02_5CCE_MainMenu_ObjTickB
 ; -- cross-references, generated from the code --
 ; Data: 165 bytes
+; Shown on: mode $01 state $00, mode $01 state $01
 ; Address taken by: MainMenu_ObjTickB, Mode01_State00, Mode01_State01
 ; ================================================================================================================
 ; C: named by the code of MainMenu_ObjTickB (02:5CC3); read in the runs by ObjCmd_CopyAtLine20, Object_RunAll,
@@ -3799,6 +3821,7 @@ Obj_UnblockKeys::
 ; ObjScript_02_5D96_Mode01_MainMenu_State05
 ; -- cross-references, generated from the code --
 ; Data: 185 bytes
+; Shown on: mode $01 state $04, mode $01 state $05 (Option menu: Name / Record book / Exchange)
 ; Address taken by: Mode01_State04, Mode01_State05
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -3853,6 +3876,7 @@ jr_002_5e5a:
 ; ObjScript_02_5E6B_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $02 state $00, mode $02 state $07, mode $02 state $08, mode $02 state $0B
 ; Address taken by: TakePhotos_LoadFrameTiles
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen
@@ -3985,6 +4009,7 @@ TakePhotos_ObjPosFromDA1E::
 ; ObjScript_02_5EFE_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $02 state $09
 ; Address taken by: Mode02_State09
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen
@@ -4024,6 +4049,7 @@ TakePhotos_ObjPosFromDA1F::
 ; ObjScript_02_5F2E_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
+; Shown on: mode $02 state $09
 ; Address taken by: Mode02_State09
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_SetPos; first read on the screen
@@ -4080,6 +4106,7 @@ jr_002_5f5c:
 ; ObjScript_02_5F6B_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 20 bytes
+; Shown on: mode $02 state $04
 ; Address taken by: TakePhotos_PlaceFrameObjects
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode02_TakePhotos_State01
@@ -4275,6 +4302,8 @@ FramePick_LoadAndHide::
 ; ObjScript_02_5FF8_Mode02_TakePhotos_State08
 ; -- cross-references, generated from the code --
 ; Data: 208 bytes
+; Shown on: mode $02 state $00, mode $02 state $07, mode $02 state $08, mode $02 state $0B, mode $03 state $07,
+;     mode $06 state $03 (Printing: choose the print frame (Left / Right))
 ; Address taken by: Jump_005_5159, Mode03_State07, Mode06_State03
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -4322,6 +4351,7 @@ Obj_Timeout78::
 ; ObjScript_02_60DA_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 112 bytes
+; Shown on: mode $02 state $00, mode $03 state $04, mode $03 state $06, mode $06 state $00, mode $0A state $00
 ; Address taken by: Mode02_State00, Mode03_State04, Mode03_State06, Mode06_State00, Mode0A_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_SetPos; first read on the screen
@@ -4389,6 +4419,7 @@ Album_Arrow615F::
 ; ObjScript_02_616A_Album_Arrow614A
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $03 state $00, mode $03 state $01
 ; Address taken by: Album_Arrow614A, Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: named by the code of Album_Arrow614A (02:614F); read in the runs by Object_RunAll, Object_CreateWithParam,
@@ -4456,6 +4487,7 @@ Album_Arrow6194::
 ; ObjScript_02_61A2_Album_Arrow617C
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $03 state $00, mode $03 state $01
 ; Address taken by: Album_Arrow617C, Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: named by the code of Album_Arrow617C (02:6184); read in the runs by Object_RunAll, Object_CreateWithParam,
@@ -4507,6 +4539,7 @@ Album_ObjDrawIndex::
 ; ObjScript_02_61CF_Album_ObjOnLeftRight
 ; -- cross-references, generated from the code --
 ; Data: 26 bytes
+; Shown on: mode $03 state $04
 ; Address taken by: Album_ObjOnLeftRight, Mode03_State04
 ; ================================================================================================================
 ; C: named by the code of Album_ObjOnLeftRight (02:61BA); read in the runs by Object_RunAll, Object_CreateWithParam,
@@ -4537,6 +4570,7 @@ Album_ObjEndOnKey::
 ; ObjScript_02_61F2_Mode05_StampWindow_State06
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $03 state $06, mode $05 state $00, mode $06 state $00
 ; Address taken by: Mode03_State06, Mode05_State00, Mode06_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam; first read on the screen Mode05_StampWindow_State06
@@ -4598,6 +4632,7 @@ Album_Arrow6213::
 ; ObjScript_02_621E_Album_Arrow61FE
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $03 state $00, mode $03 state $01
 ; Address taken by: Album_Arrow61FE, Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: named by the code of Album_Arrow61FE (02:6203); read in the runs by Object_RunAll, Object_CreateWithParam,
@@ -4648,6 +4683,7 @@ Obj_UnblockKeysShowWindow::
 ; ObjScript_02_6246_Mode03_ViewAlbum_State03
 ; -- cross-references, generated from the code --
 ; Data: 100 bytes
+; Shown on: mode $03 state $02 (View photos: album)
 ; Address taken by: Jump_005_7269
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -4683,6 +4719,7 @@ Leftover_02_62AA::
 ; ObjScript_02_630C_Mode03_ViewAlbum_State03
 ; -- cross-references, generated from the code --
 ; Data: 95 bytes
+; Shown on: mode $03 state $02 (View photos: album)
 ; Address taken by: Jump_005_7269
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -4765,6 +4802,7 @@ jr_002_63a1:
 ; ObjScript_02_63B6_Mode03_ViewAlbum_State03
 ; -- cross-references, generated from the code --
 ; Data: 190 bytes
+; Shown on: mode $03 state $02 (View photos: album)
 ; Address taken by: Jump_005_7269
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -4831,6 +4869,7 @@ jr_002_648b:
 ; ObjScript_02_648E_Mode03_ViewAlbum_State05
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
+; Shown on: mode $03 state $05
 ; Address taken by: Mode03_State05
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State05
@@ -4978,6 +5017,7 @@ Obj_SetD8D3Bit6::
 ; ObjScript_02_6518_Mode06_Printing_State05
 ; -- cross-references, generated from the code --
 ; Data: 98 bytes
+; Shown on: mode $06 state $02, mode $06 state $07
 ; Address taken by: Mode06_State02, Mode06_State07
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -5061,6 +5101,7 @@ Obj_ClearD8D3Bit6::
 ; ObjScript_02_659A_Mode06_Printing_State08
 ; -- cross-references, generated from the code --
 ; Data: 103 bytes
+; Shown on: mode $06 state $06 (Printing: the photo in the wild frame (A prints))
 ; Address taken by: Mode06_State06
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -5237,6 +5278,8 @@ PrintFrame_Show::
 ; ObjScript_02_6A59_Mode06_Printing_State08
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $06 state $04 (Printing: choose a wild frame (six; Up / Down)), mode $06 state $08, mode $06
+;     state $09
 ; Address taken by: Mode06_State04, Mode06_State08, Mode06_State09
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State08
@@ -5331,6 +5374,7 @@ Stamp_ObjSelectCategoryB::
 ; ObjScript_02_6AD4_Mode05_StampWindow_State06
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $05 state $00
 ; Address taken by: Mode05_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode05_StampWindow_State06
@@ -5638,6 +5682,7 @@ jr_002_6c3b:
 ; ObjScript_02_6C3E_Mode05_StampWindow_State06
 ; -- cross-references, generated from the code --
 ; Data: 72 bytes
+; Shown on: mode $05 state $00
 ; Address taken by: Mode05_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetCallback, Object_CreateWithParam; first read on the screen
@@ -5749,6 +5794,7 @@ jr_002_6cda:
 ; ObjScript_02_6CDB_Mode05_StampWindow_State06
 ; -- cross-references, generated from the code --
 ; Data: 62 bytes
+; Shown on: mode $05 state $00
 ; Address taken by: Mode05_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetCallback, ObjCmd_Jump; first read on the screen
@@ -5910,6 +5956,7 @@ jr_002_6db8:
 ; ObjScript_02_6DD0_Mode05_StampWindow_State06
 ; -- cross-references, generated from the code --
 ; Data: 54 bytes
+; Shown on: mode $05 state $00, mode $19 state $00, mode $1A state $00, mode $1C state $00
 ; Address taken by: Mode05_State00, Mode19_State00, Mode1A_State00, Mode1C_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen
@@ -6046,6 +6093,7 @@ Printing_ObjPosFromDAD6::
 ; ObjScript_02_6E79_Mode06_Printing_State0D
 ; -- cross-references, generated from the code --
 ; Data: 28 bytes
+; Shown on: mode $06 state $0C
 ; Address taken by: Mode06_State0C
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen
@@ -6100,6 +6148,7 @@ Obj_Ret6F19::
 ; ObjScript_02_6F1A_Mode06_Printing_State1F
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $06 state $1A
 ; Address taken by: Mode06_State1A
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State1F
@@ -6187,6 +6236,7 @@ jr_002_6f5f:
 ; ObjScript_02_6F60_Mode06_Printing_State1F
 ; -- cross-references, generated from the code --
 ; Data: 62 bytes
+; Shown on: mode $06 state $1A
 ; Address taken by: Mode06_State1A
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen
@@ -6338,6 +6388,7 @@ Obj_ClearD8E0_C::
 ; ObjScript_02_7023_Mode06_Printing_State1F
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $06 state $1A
 ; Address taken by: Mode06_State1A
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State1F
@@ -6384,6 +6435,7 @@ jr_002_7043:
 ; ObjScript_02_7044_Mode06_Printing_State1F
 ; -- cross-references, generated from the code --
 ; Data: 34 bytes
+; Shown on: mode $06 state $1A, mode $06 state $23, mode $1B state $00
 ; Address taken by: Call_002_7066, Mode06_State1A, Mode06_State23, Mode1B_State00
 ; ================================================================================================================
 ; C: read in the runs by PrintGame_ObjCheckLanded, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -6686,6 +6738,7 @@ PrintGame_ObjEndIfNoneLeft::
 ; ObjScript_02_71F2_Mode06_Printing_State24
 ; -- cross-references, generated from the code --
 ; Data: binary (339 bytes, INCBIN)
+; Shown on: mode $06 state $23, mode $1B state $00
 ; Address taken by: Mode06_State23, Mode1B_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, Vram_CopyHBlank; first read on the screen
@@ -6697,6 +6750,7 @@ ObjScript_02_71F2_Mode06_Printing_State24::
 ; ObjScript_02_7345_Mode06_Printing_State24
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $06 state $23, mode $1B state $00
 ; Address taken by: Mode06_State23, Mode1B_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State24
@@ -6725,6 +6779,7 @@ Obj_ScriptNop::
 ; ObjScript_02_734F_Mode06_Printing_State2A
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $06 state $23
 ; Address taken by: Mode06_State23
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen
@@ -7313,6 +7368,7 @@ Obj_SetD94D::
 ; ObjScript_02_75F0_Mode06_Printing_State24
 ; -- cross-references, generated from the code --
 ; Data: binary (309 bytes, INCBIN)
+; Shown on: mode $06 state $23, mode $1B state $00
 ; Address taken by: Mode06_State23, Mode1B_State00
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump, ObjCmd_SetCallback; first read on the screen
@@ -7406,6 +7462,7 @@ jr_002_77d4:
 ; ObjScript_02_77DE_Mode06_Printing_State2A
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $06 state $23
 ; Address taken by: Mode06_State23
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen
@@ -7490,6 +7547,7 @@ Obj_Ret7853::
 ; ObjScript_02_7854_Mode03_ViewAlbum_State0B
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $03 state $0A
 ; Address taken by: Mode03_State0A
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State0B
@@ -7639,6 +7697,7 @@ jr_002_78e9:
 ; ObjScript_02_7901_Mode03_ViewAlbum_State0B
 ; -- cross-references, generated from the code --
 ; Data: 58 bytes
+; Shown on: mode $03 state $0A
 ; Address taken by: Mode03_State0A
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_Sound; first read on the screen
@@ -7715,6 +7774,7 @@ AlbumText_ObjLoadGlyphPage::
 ; ObjScript_02_7962_Mode0A_NameCard_State01
 ; -- cross-references, generated from the code --
 ; Data: 55 bytes
+; Shown on: mode $03 state $0A
 ; Address taken by: Mode03_State0A
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -7786,6 +7846,7 @@ Obj_ClearD98B::
 ; ObjScript_02_79B4_Mode0A_NameCard_State01
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0A state $00, mode $0A state $02 (Name card: change / print / cancel)
 ; Address taken by: Mode0A_State00, Mode0A_State02
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0A_NameCard_State01
@@ -7829,6 +7890,7 @@ NameCard_ObjCursorPlace::
 ; ObjScript_02_79CD_Mode0B_NameCardEdit_State10
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $0B state $00, mode $0B state $01, mode $0B state $0F
 ; Address taken by: Mode0B_State00, Mode0B_State01, Mode0B_State0F
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetFrac; first read on the screen
@@ -7935,6 +7997,7 @@ jr_002_7a34:
 ; ObjScript_02_7A35_NameCardEdit_ObjFieldTick
 ; -- cross-references, generated from the code --
 ; Data: 70 bytes
+; Shown on: mode $0B state $03, mode $0B state $07, mode $0B state $09, mode $0B state $0B, mode $0B state $0D
 ; Address taken by: Mode0B_State03, Mode0B_State07, Mode0B_State09, Mode0B_State0B, Mode0B_State0D,
 ;     NameCardEdit_ObjFieldPos, NameCardEdit_ObjFieldTick
 ; ================================================================================================================
@@ -8090,6 +8153,7 @@ jr_002_7b0a:
 ; ObjScript_02_7B22_Mode0B_NameCardEdit_State04
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $0B state $03, mode $0B state $07, mode $0B state $09, mode $0B state $0B, mode $0B state $0D
 ; Address taken by: Mode0B_State03, Mode0B_State07, Mode0B_State09, Mode0B_State0B, Mode0B_State0D
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_Sound; first read on the screen
@@ -8142,6 +8206,7 @@ NameCardEdit_ObjLoadField::
 ; ObjScript_02_7B7B_Mode0B_NameCardEdit_State10
 ; -- cross-references, generated from the code --
 ; Data: 54 bytes
+; Shown on: mode $0B state $03, mode $0B state $07, mode $0B state $09, mode $0B state $0B, mode $0B state $0D
 ; Address taken by: Mode0B_State03, Mode0B_State07, Mode0B_State09, Mode0B_State0B, Mode0B_State0D
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
@@ -8181,6 +8246,7 @@ jr_002_7bc1:
 ; ObjScript_02_7BC2_Mode0B_NameCardEdit_State10
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0B state $00, mode $0B state $01, mode $0B state $0F
 ; Address taken by: Mode0B_State00, Mode0B_State01, Mode0B_State0F
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0B_NameCardEdit_State10
@@ -8231,6 +8297,7 @@ Obj_Ret7BD3::
 ; ObjScript_02_7BD4_Mode0B_NameCardEdit_State10
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0B state $01, mode $0B state $0F
 ; Address taken by: Mode0B_State01, Mode0B_State0F
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0B_NameCardEdit_State10
@@ -8468,6 +8535,7 @@ ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05::
 ; ObjScript_02_7E32_Mode0C_RecordBook_State01
 ; -- cross-references, generated from the code --
 ; Data: 38 bytes
+; Shown on: mode $08 state $01, mode $0C state $00
 ; Address taken by: Mode08_State01, Mode0C_State00
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_CreateWithParam, Object_RunAll; first read on the screen
@@ -8574,6 +8642,8 @@ Fade_SetModeFromObject::
 ; ObjScript_02_7EB2_Mode00_BootAndTitle_State00
 ; -- cross-references, generated from the code --
 ; Data: 60 bytes
+; Shown on: mode $00 state $01, mode $00 state $03, mode $00 state $04, mode $00 state $06, mode $01 state $00,
+;     mode $01 state $03 (+ 50 more)
 ; Address taken by: Fade_GoTo, Fade_GoToC
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Wait, Object_CreateWithParam; first read on the screen
@@ -8703,6 +8773,9 @@ Fade_End::
 ; ObjScript_02_7F75_Mode00_BootAndTitle_State00
 ; -- cross-references, generated from the code --
 ; Data: 34 bytes
+; Shown on: mode $00 state $02 (Boot: throw away all the save data?), mode $00 state $05 (Boot: copyright notice),
+;     mode $00 state $08 (Title screen), mode $01 state $02 (Main menu: Take / View / Play), mode $01 state $05
+;     (Option menu: Name / Record book / Exchange), mode $02 state $00 (+ 79 more)
 ; Address taken by: Fade_GoToB
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Wait, Object_CreateWithParam; first read on the screen

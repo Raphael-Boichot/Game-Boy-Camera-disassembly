@@ -31,6 +31,9 @@ Credits_ScrollRowTbl_ZeroRows::
 ; Gfx_29_6000_StockFace6_Expr0
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 6, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 6/0); not in the Japanese ROM;
@@ -42,6 +45,9 @@ Gfx_29_6000_StockFace6_Expr0::
 ; Gfx_29_6380_StockFace6_Expr1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 6, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 6/1); not in the Japanese ROM;
@@ -53,6 +59,9 @@ Gfx_29_6380_StockFace6_Expr1::
 ; Gfx_29_6700_StockFace6_Expr2
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 6, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 6/2); not in the Japanese ROM;
@@ -64,6 +73,9 @@ Gfx_29_6700_StockFace6_Expr2::
 ; Gfx_29_6A80_StockFace6_Expr3
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 6, expression 3 (StockFace_GfxTbl entry 6/3; $380 B): the face shown when the ball is missed
@@ -75,6 +87,9 @@ Gfx_29_6A80_StockFace6_Expr3::
 ; Gfx_29_6E00_StockFace7_Expr0
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 7, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 7/0); not in the Japanese ROM;
@@ -87,6 +102,9 @@ Gfx_29_6E00_StockFace7_Expr0::
 ; Gfx_29_7180_StockFace7_Expr1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 7, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 7/1); not in the Japanese ROM;
@@ -99,6 +117,9 @@ Gfx_29_7180_StockFace7_Expr1::
 ; Gfx_29_7500_StockFace7_Expr2
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 7, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 7/2); not in the Japanese ROM;
@@ -111,6 +132,9 @@ Gfx_29_7500_StockFace7_Expr2::
 ; Gfx_29_7880_StockFace7_Expr3
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 7, expression 3 (StockFace_GfxTbl entry 7/3; $380 B): the face shown when the ball is missed
@@ -122,6 +146,7 @@ Gfx_29_7880_StockFace7_Expr3::
 ; DjPresetTune0_29_7C00
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $1F state $03 (D.J. - menu performer)
 ; Listed in: DjEd_SetFieldCursor_Tbl6257
 ; ================================================================================================================
 ; C: entry 0 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
@@ -223,6 +248,7 @@ DjPresetTune0_29_7C00::
 ; DjPresetTune1_29_7C59
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $1F state $03 (D.J. - menu performer)
 ; Listed in: DjEd_SetFieldCursor_Tbl6257
 ; ================================================================================================================
 ; C: entry 1 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
@@ -324,6 +350,7 @@ DjPresetTune1_29_7C59::
 ; DjPresetTune4_29_7CB2
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $1F state $03 (D.J. - menu performer)
 ; Listed in: DjEd_SetFieldCursor_Tbl6257
 ; ================================================================================================================
 ; C: entry 4 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
@@ -425,6 +452,7 @@ DjPresetTune4_29_7CB2::
 ; DjPresetTune3_29_7D0B
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $1F state $03 (D.J. - menu performer)
 ; Listed in: DjEd_SetFieldCursor_Tbl6257
 ; ================================================================================================================
 ; C: entry 3 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and

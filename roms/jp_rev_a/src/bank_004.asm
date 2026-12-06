@@ -284,6 +284,9 @@ jr_004_416f:
 ; PhotoPicker_WobbleTbl
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
+; Shown on: mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? -
+;     selected), mode $0F state $04 (Delete which photo? - leave selected), mode $0F state $0C (Delete which
+;     photo? - copy browse)
 ; Address taken by: PhotoPicker_Wobble
 ; ================================================================================================================
 ; C: 16 {scx. L3 pass 2026-10-26: read in BGB in 81 replay(s) of the organic corpus, modes 0A 0F 11 1A 1C
@@ -334,6 +337,10 @@ jr_004_41a6:
 ; PhotoPicker_CursorPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? -
+;     selected), mode $0F state $04 (Delete which photo? - leave selected), mode $0F state $09 (Delete which
+;     photo? - erase one), mode $0F state $0A (Delete which photo? - erase all), mode $0F state $0C (Delete which
+;     photo? - copy browse) (+ 1 more)
 ; Address taken by: PhotoPicker_DrawCursor
 ; ================================================================================================================
 ; C: 8 {y. L3 pass 2026-10-26: read in BGB in 81 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C
@@ -464,6 +471,8 @@ jr_004_4275:
 ; PhotoPicker_NeighborTbl
 ; -- cross-references, generated from the code --
 ; Data: 240 bytes
+; Shown on: mode $0F state $02 (Delete which photo? - browse), mode $0F state $0C (Delete which photo? - copy
+;     browse)
 ; Address taken by: PhotoPicker_MoveCursor
 ; ================================================================================================================
 ; C: 4 neighbours (left
@@ -750,6 +759,10 @@ PhotoPicker_LoadMessageStrip::
 ; PhotoPicker_MessageStripTbl
 ; -- cross-references, generated from the code --
 ; Data: 42 bytes
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Address taken by: PhotoPicker_LoadMessageStrip
 ; ================================================================================================================
 ; C: {addr
@@ -806,6 +819,8 @@ PhotoPicker_LoadIcon::
 ; PhotoPicker_IconTbl
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $03 (Delete which photo? - selected), mode $0F state $0A (Delete which photo? - erase all)
 ; Address taken by: PhotoPicker_LoadIcon
 ; ================================================================================================================
 ; C: {addr
@@ -2524,6 +2539,7 @@ jr_004_4ff0:
 ; Mode0F_CopiedMarkerPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $0F state $0E (Delete which photo? - copy do)
 ; Address taken by: Mode0F_DrawCopyCount
 ; ================================================================================================================
 ; C: 8 x {x; y} of the copied-marker sprite (wCopiedMarkerXy): Mode0F_DrawCopyCount (04:4FF7) indexes it by
@@ -2668,6 +2684,7 @@ jr_004_508d:
 ; Mode0F_EraseTileTbl
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $0F state $07 (Delete which photo? - confirm apply)
 ; Address taken by: Mode0F_EraseJingleTiles
 ; ================================================================================================================
 ; C: table read by 5044; BGB watchpoint pass 2026-10-25: ran only in mode 0F (144 hits in 1 runs: 0F:07 x144;
@@ -2882,6 +2899,8 @@ jr_004_518c:
 ; EraseAnim_StartAngleTbl
 ; -- cross-references, generated from the code --
 ; Data: 48 bytes
+; Shown on: mode $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase
+;     all)
 ; Address taken by: EraseAnim_Run
 ; ================================================================================================================
 ; C: start angles per photo position (8 words). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
@@ -3224,6 +3243,8 @@ EraseAnim_DrawOne::
 ; Stamp_PageGfxTbl
 ; -- cross-references, generated from the code --
 ; Data: 102 bytes
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Address taken by: Stamp_LoadPageGfx
 ; ================================================================================================================
 ; C: 17 records x 6 B, one per stamp category ([$D63D] x 6): {sheet pointer lo; hi; bank; block bytes lo; hi; blocks}.
@@ -3270,6 +3291,8 @@ Stamp_PageGfxTbl::
 ; Stamp_CatIconSrcTbl1
 ; -- cross-references, generated from the code --
 ; Data: 51 bytes
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Address taken by: Stamp_LoadCategoryIcons
 ; ================================================================================================================
 ; C: 17 x {lo; hi; bank} by category ([$D63D] x 3): $60 B of icon tiles copied to VRAM $8F00 by
@@ -3298,6 +3321,8 @@ Stamp_CatIconSrcTbl1::
 ; Stamp_CatIconSrcTbl2
 ; -- cross-references, generated from the code --
 ; Data: 51 bytes
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Address taken by: Stamp_LoadCategoryIcons
 ; ================================================================================================================
 ; C: 17 x {lo; hi; bank} by category: $60 B of icon tiles copied to VRAM $8F60 by Stamp_LoadCategoryIcons; the
@@ -3326,6 +3351,8 @@ Stamp_CatIconSrcTbl2::
 ; Stamp_CatMapSrcTbl
 ; -- cross-references, generated from the code --
 ; Data: 51 bytes
+; Shown on: mode $11 state $03 (STAMP tool - palette), mode $11 state $04 (STAMP tool - place), mode $11 state $08
+;     (STAMP tool - save result)
 ; Address taken by: Stamp_LoadCategoryIcons, Stamp_ReloadTilemapIfDifferent
 ; ================================================================================================================
 ; C: 17 x {lo; hi; bank} by category: the $120 B BG map (9 rows) copied to VRAM $9C00 by Stamp_LoadCategoryIcons; read
@@ -3354,6 +3381,8 @@ Stamp_CatMapSrcTbl::
 ; Stamp_IconSrcGfxTbl
 ; -- cross-references, generated from the code --
 ; Data: 85 bytes
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $08
+;     (STAMP tool - save result)
 ; Address taken by: Stamp_PrepareBuffers
 ; ================================================================================================================
 ; C: 17 records x 5 B by category ([$D63D] x 5): {sheet pointer lo; hi; bank; bytes per stamp lo; hi};
@@ -3400,6 +3429,8 @@ Stamp_IconSrcGfxTbl::
 ; Stamp_IconSrcMaskTbl
 ; -- cross-references, generated from the code --
 ; Data: 85 bytes
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $08
+;     (STAMP tool - save result)
 ; Address taken by: Stamp_PrepareBuffers
 ; ================================================================================================================
 ; C: 17 records x 5 B by category: {mask pointer lo; hi; bank; bytes per stamp lo; hi}: the 1bpp mask of the stamp,
@@ -3425,6 +3456,8 @@ Stamp_IconSrcMaskTbl::
 ; Stamp_BuildGraphicsLayer_Tbl54E0
 ; -- cross-references, generated from the code --
 ; Data: 34 bytes
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $08
+;     (STAMP tool - save result)
 ; Address taken by: Stamp_BuildGraphicsLayer, Stamp_BuildMaskLayer
 ; ================================================================================================================
 ; C: auto: 11 bytes, bytes; referenced by Stamp_BuildGraphicsLayer, Stamp_BuildMaskLayer. L3 pass 2026-10-26: read in
@@ -3461,6 +3494,7 @@ Stamp_BuildGraphicsLayer_Tbl54E0::
 ; Stamp_DrawPaletteCursor_PtrTbl5502
 ; -- cross-references, generated from the code --
 ; Data: 96 bytes
+; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; Address taken by: Stamp_DrawPaletteCursor
 ; ================================================================================================================
 ; C: auto: 96 bytes, word table; referenced by Stamp_DrawPaletteCursor. L3 pass 2026-10-26: read in BGB in 2 replay(s)
@@ -3520,6 +3554,7 @@ Stamp_DrawPaletteCursor_PtrTbl5502::
 ; Stamp_DrawPaletteCursor_Tbl5562
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; Address taken by: Stamp_DrawPaletteCursor
 ; ================================================================================================================
 ; C: auto: 17 bytes, bytes; referenced by Stamp_DrawPaletteCursor. L3 pass 2026-10-26: read in BGB in 2 replay(s) of
@@ -3546,6 +3581,7 @@ Main_Entry_Tbl5573::
 ; Stamp_PaletteInput_Tbl5584
 ; -- cross-references, generated from the code --
 ; Data: 118 bytes
+; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; Address taken by: Stamp_PaletteInput
 ; ================================================================================================================
 ; C: auto: 118 bytes, bytes; referenced by Stamp_PaletteInput. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the
@@ -3580,6 +3616,7 @@ Stamp_PaletteInput_Tbl5584::
 ; Stamp_PaletteInput_Tbl55FA
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; Address taken by: Stamp_PaletteInput
 ; ================================================================================================================
 ; C: auto: 17 bytes, bytes; referenced by Stamp_PaletteInput. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the
@@ -3593,6 +3630,7 @@ Stamp_PaletteInput_Tbl55FA::
 ; Stamp_PageStrideJmpTbl
 ; -- cross-references, generated from the code --
 ; Data: 34 bytes
+; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; Address taken by: Stamp_PageStrideCall
 ; ================================================================================================================
 ; C: 17 code pointers (5634 / 562D / 563D) selected by category
@@ -3673,6 +3711,7 @@ Stamp_PageTimes5::
 ; Stamp_PaletteCursorTbl
 ; -- cross-references, generated from the code --
 ; Data: 68 bytes
+; Shown on: mode $11 state $04 (STAMP tool - place)
 ; Address taken by: Stamp_MoveCursor
 ; ================================================================================================================
 ; C: cursor limits of the stamp palette, 4 bytes per category (17 categories, 68 bytes, 04:5648-568B):
@@ -3702,6 +3741,7 @@ Stamp_PaletteCursorTbl::
 ; Stamp_MirrorBuffer_Gfx568C
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $11 state $04 (STAMP tool - place)
 ; Address taken by: Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer
 ; ================================================================================================================
 ; C: auto: 17 bytes, tile data; referenced by Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer. L3
@@ -3716,6 +3756,7 @@ Stamp_MirrorBuffer_Gfx568C::
 ; Stamp_Commit_Tbl569D
 ; -- cross-references, generated from the code --
 ; Data: 92 bytes
+; Shown on: mode $11 state $04 (STAMP tool - place)
 ; Address taken by: Stamp_Commit
 ; ================================================================================================================
 ; C: auto: 92 bytes, bytes; referenced by Stamp_Commit. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic
@@ -6116,6 +6157,8 @@ jr_004_62fe:
 ; PenMenu_ItemCountTbl
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $10 state $04 (PAINT tool - menu size), mode $10 state $05 (PAINT tool - menu pattern), mode $10
+;     state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_Input
 ; ================================================================================================================
 ; C: items per row 3 / 3 / 2
@@ -6183,6 +6226,8 @@ jr_004_6341:
 ; PenMenu_CursorPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $10 state $04 (PAINT tool - menu size), mode $10 state $05 (PAINT tool - menu pattern), mode $10
+;     state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_DrawCursor
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 10
@@ -6196,6 +6241,8 @@ PenMenu_CursorPosTbl::
 ; PenMenu_DrawCursor_Tbl6365
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $10 state $04 (PAINT tool - menu size), mode $10 state $05 (PAINT tool - menu pattern), mode $10
+;     state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_DrawCursor
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by PenMenu_DrawCursor. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the
@@ -6397,6 +6444,7 @@ Pen_DrawCursor::
 ; Pen_CursorSpriteTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_DrawCursor
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes 10
@@ -6657,6 +6705,7 @@ jr_004_656e:
 ; Pen_Update_Tbl657C
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_Update
 ; ================================================================================================================
 ; C: auto: 16 bytes, bytes; referenced by Pen_Update. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
@@ -6669,6 +6718,7 @@ Pen_Update_Tbl657C::
 ; Pen_Update_Tbl658C
 ; -- cross-references, generated from the code --
 ; Data: 114 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_Update
 ; ================================================================================================================
 ; C: auto: 114 bytes, bytes; referenced by Pen_Update. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
@@ -6744,6 +6794,7 @@ jr_004_6610:
 ; Pen_Draw_Tbl6648
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_Draw
 ; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by Pen_Draw. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic
@@ -6756,6 +6807,7 @@ Pen_Draw_Tbl6648::
 ; Pen_Draw_Tbl6650
 ; -- cross-references, generated from the code --
 ; Data: 108 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_Draw
 ; ================================================================================================================
 ; C: auto: 108 bytes, bytes; referenced by Pen_Draw. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic
@@ -6960,6 +7012,8 @@ PenMenu_BuildSize::
 ; PenMenu_BuildSize_PtrTbl67A5
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw), mode $10 state $04 (PAINT tool - menu size), mode $10 state
+;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_BuildSize
 ; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by PenMenu_BuildSize. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -7009,6 +7063,8 @@ PenMenu_BuildPattern::
 ; PenMenu_BuildPattern_PtrTbl67EF
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw), mode $10 state $04 (PAINT tool - menu size), mode $10 state
+;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_BuildPattern
 ; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by PenMenu_BuildPattern. L3 pass 2026-10-26: read in BGB in 2 replay(s) of
@@ -7058,6 +7114,8 @@ PenMenu_BuildSpeed::
 ; PenMenu_BuildSpeed_PtrTbl6839
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $10 state $03 (PAINT tool - draw), mode $10 state $04 (PAINT tool - menu size), mode $10 state
+;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_BuildSpeed
 ; ================================================================================================================
 ; C: auto: 6 bytes, word table; referenced by PenMenu_BuildSpeed. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
@@ -8359,6 +8417,7 @@ Mode01_State01_MenuPageA::
 ; Parlor_PageA_CursorPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $01 state $01 (SHOOT parlor - menu page a)
 ; Address taken by: Mode01_State01_MenuPageA
 ; ================================================================================================================
 ; C: 5 x {y; x} of the cursor sprite $DC of parlor page A, indexed by wMode1CursorA: Parlor_DrawCursor (04:7279) loads
@@ -8425,6 +8484,7 @@ jr_004_7060:
 ; Parlor_PageA_TargetTbl
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $01 state $02 (SHOOT parlor - apply page a)
 ; Address taken by: Mode01_State02_ApplyPageA
 ; ================================================================================================================
 ; C: 5 x {mode; state} of parlor page A (SHOOT / ITEMS / MAGIC / CHECK / RUN): $15:00, $01:06, $16:00, $09:00, $01:09;
@@ -8498,6 +8558,7 @@ Mode01_State04_MenuPageB::
 ; Parlor_PageB_CursorPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $01 state $04 (SHOOT parlor - menu page b)
 ; Address taken by: Mode01_State04_MenuPageB
 ; ================================================================================================================
 ; C: 5 x {y; x} of the cursor sprite $DF of parlor page B (same bytes as Parlor_PageA_CursorPosTbl), read by
@@ -8561,6 +8622,7 @@ jr_004_7107:
 ; Parlor_PageB_TargetTbl
 ; -- cross-references, generated from the code --
 ; Data: 10 bytes
+; Shown on: mode $01 state $05 (SHOOT parlor - apply page b)
 ; Address taken by: Mode01_State05_ApplyPageB
 ; ================================================================================================================
 ; C: 5 x {mode; state} of parlor page B, the same five targets as page A; Mode01_State05_ApplyPageB (04:7112) (read
@@ -8633,6 +8695,7 @@ Mode01_State07_MenuPageC::
 ; Parlor_PageC_CursorPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $01 state $07 (SHOOT parlor - menu page c)
 ; Address taken by: Mode01_State07_MenuPageC
 ; ================================================================================================================
 ; C: 2 x {y; x} of the cursor sprite $DF of parlor page C (the ITEMS sub-menu, cursor $D5E1): y = $6A / $79, x = $09;
@@ -8681,6 +8744,7 @@ jr_004_7196:
 ; Parlor_PageC_TargetTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $01 state $08 (SHOOT parlor - apply page c)
 ; Address taken by: Mode01_State08_ApplyPageC
 ; ================================================================================================================
 ; C: 2 x {mode; state} of the ITEMS sub-menu: $15:01 (self-timer, Mode15_State01_TimerInit) and $15:05 (interval,
@@ -8845,6 +8909,7 @@ jr_004_7227:
 ; Parlor_PageAB_NavTbl
 ; -- cross-references, generated from the code --
 ; Data: 34 bytes
+; Shown on: mode $01 state $01 (SHOOT parlor - menu page a), mode $01 state $04 (SHOOT parlor - menu page b)
 ; Address taken by: Mode01_State01_MenuPageA, Mode01_State04_MenuPageB
 ; ================================================================================================================
 ; C: cursor graph of parlor pages A and B for Parlor_MenuInput (04:720D): 5 offset bytes (one per item, relative to
@@ -8860,6 +8925,7 @@ Parlor_PageAB_NavTbl::
 ; Parlor_PageC_NavTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $01 state $07 (SHOOT parlor - menu page c)
 ; Address taken by: Mode01_State07_MenuPageC
 ; ================================================================================================================
 ; C: cursor graph of parlor page C for Parlor_MenuInput (same format as Parlor_PageAB_NavTbl): 2 items, Down 0 -> 1,
@@ -8962,6 +9028,7 @@ jr_004_72c5:
 ; Parlor_AnimQueenTiles_Tbl72CA
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $01 (SHOOT parlor - menu page a)
 ; Address taken by: Parlor_AnimQueenTiles
 ; ================================================================================================================
 ; C: 4-byte records {src lo, src hi, duration, flag}: 24:6140 for $10 ticks, 24:62E0 for $0E, ... flag $FF wraps the
@@ -9033,6 +9100,7 @@ jr_004_731c:
 ; Parlor_AnimQueenSprite_Tbl7321
 ; -- cross-references, generated from the code --
 ; Data: 31 bytes
+; Shown on: mode $01 state $01 (SHOOT parlor - menu page a)
 ; Address taken by: Parlor_AnimQueenSprite
 ; ================================================================================================================
 ; C: auto: 31 bytes, bytes; referenced by Parlor_AnimQueenSprite. L3 pass 2026-10-26: read in BGB in 88 replay(s) of
@@ -9089,6 +9157,7 @@ jr_004_736e:
 ; Parlor_AnimateB_PtrTbl7372
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $01 state $04 (SHOOT parlor - menu page b)
 ; Address taken by: Parlor_AnimateB
 ; ================================================================================================================
 ; C: word table: the two 11-row map pieces 23:7040 and 23:7280 copied by Parlor_AnimateB (04:7340), index $D500 xor 1
@@ -9147,6 +9216,7 @@ jr_004_739d:
 ; Parlor_AnimateC_Tbl73A2
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $07 (SHOOT parlor - menu page c)
 ; Address taken by: Parlor_AnimateC
 ; ================================================================================================================
 ; C: auto: 9 bytes, bytes; referenced by Parlor_AnimateC. L3 pass 2026-10-26: read in BGB in 27 replay(s) of the
@@ -9282,6 +9352,8 @@ jr_004_7419:
 ; Parlor_PageTbl
 ; -- cross-references, generated from the code --
 ; Data: 67 bytes
+; Shown on: mode $01 state $00 (SHOOT parlor - intro), mode $01 state $03 (SHOOT parlor - intro page b), mode $01
+;     state $06 (SHOOT parlor - intro page c)
 ; Address taken by: Parlor_LoadPage
 ; ================================================================================================================
 ; C: 3 pointers to lists of 7-byte records {src lo, src hi, bank, dst lo, dst hi, len lo, len hi} ended by $FF; the
@@ -9941,6 +10013,8 @@ jr_004_7865:
 ; AlbumPage_ChoiceAPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $09 state $03 (Album viewer with the edit pages - page left), mode $0A state $05 (VIEW album -
+;     page left)
 ; Address taken by: AlbumPage_DrawChoiceA
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 09 0A
@@ -9953,6 +10027,8 @@ AlbumPage_ChoiceAPosTbl::
 ; AlbumPage_ArrowAnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $09 state $03 (Album viewer with the edit pages - page left), mode $0A state $05 (VIEW album -
+;     page left)
 ; Address taken by: AlbumPage_DrawChoiceA
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 09 0A
@@ -10151,6 +10227,8 @@ jr_004_794a:
 ; AlbumPage_DrawChoiceB_Tbl7954
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $09 state $04 (Album viewer with the edit pages - page right), mode $0A state $06 (VIEW album -
+;     page right)
 ; Address taken by: AlbumPage_DrawChoiceB
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by AlbumPage_DrawChoiceB. L3 pass 2026-10-26: read in BGB in 43 replay(s) of the
@@ -10163,6 +10241,8 @@ AlbumPage_DrawChoiceB_Tbl7954::
 ; AlbumPage_DrawChoiceB_Tbl7958
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $09 state $04 (Album viewer with the edit pages - page right), mode $0A state $06 (VIEW album -
+;     page right)
 ; Address taken by: AlbumPage_DrawChoiceB
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by AlbumPage_DrawChoiceB. L3 pass 2026-10-26: read in BGB in 43 replay(s) of the
@@ -10321,6 +10401,8 @@ jr_004_7a24:
 ; AlbumPage_DrawUp_Tbl7A2E
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $09 state $05 (Album viewer with the edit pages - page up), mode $0A state $07 (VIEW album - page
+;     up)
 ; Address taken by: AlbumPage_DrawUp
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by AlbumPage_DrawUp. L3 pass 2026-10-26: read in BGB in 63 replay(s) of the
@@ -10478,6 +10560,8 @@ jr_004_7afa:
 ; AlbumPage_DrawDown_Tbl7B04
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $09 state $06 (Album viewer with the edit pages - page down), mode $0A state $08 (VIEW album -
+;     page down)
 ; Address taken by: AlbumPage_DrawDown
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by AlbumPage_DrawDown. L3 pass 2026-10-26: read in BGB in 35 replay(s) of the

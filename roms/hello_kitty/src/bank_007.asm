@@ -870,6 +870,7 @@ CameraFrame_RunType::
 ; CameraFrame_RunType_JumpTbl449C
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
+; Shown on: mode $02 state $01 (Take photos: camera view), mode $0F state $0C (15 puzzle: the live camera)
 ; Address taken by: CameraFrame_RunType
 ; ================================================================================================================
 ; C: named by the code of CameraFrame_RunType (07:4494); read in the runs by CameraFrame_RunType; first read on the
@@ -1496,6 +1497,7 @@ FrameCorner_DrawSet::
 ; FrameCorner_DrawSet_Tbl470B
 ; -- cross-references, generated from the code --
 ; Data: 20 bytes
+; Shown on: mode $0F state $02
 ; Address taken by: FrameCorner_DrawSet
 ; ================================================================================================================
 ; C: named by the code of FrameCorner_DrawSet (07:46F4); read in the runs by FrameCorner_DrawSet; first read on the
@@ -1786,6 +1788,7 @@ SlideShow_SetInterval::
 ; SlideShow_SetInterval_Tbl48A5
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $12 state $03
 ; Address taken by: SlideShow_SetInterval
 ; ================================================================================================================
 ; C: named by the code of SlideShow_SetInterval (07:489A); read in the runs by SlideShow_SetInterval; first read on
@@ -2193,6 +2196,7 @@ Mode13_BackToMainMenu13::
 ; Mode13_StateTable
 ; -- cross-references, generated from the code --
 ; Data: 950 bytes
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Address taken by: Mode13_BackToMainMenu13, StrawberryCh_SetCornerTable
 ; ================================================================================================================
 ; C: state table of mode $13, read by $0189 with hFF8E
@@ -2324,6 +2328,8 @@ StrawberryCh_SetCornerTable::
 ; StrawberryCh_PageAddr_Tbl4E70
 ; -- cross-references, generated from the code --
 ; Data: 133 bytes
+; Shown on: mode $11 state $00, mode $11 state $04, mode $11 state $07 (Strawberry Channel: story pictures (Left /
+;     Right turn the page))
 ; Address taken by: StrawberryCh_PageAddr, StrawberryCh_PickRandomPage
 ; ================================================================================================================
 ; C: read in the runs by StrawberryCh_PageAddr, StrawberryCh_PickRandomPage; first read on the screen
@@ -2407,6 +2413,7 @@ StrawberryCh_PageAddr::
 ; StrawberryCh_CheckAfford_Tbl4F3A
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
+; Shown on: mode $11 state $01, mode $11 state $04, mode $11 state $0A
 ; Address taken by: StrawberryCh_CheckAfford
 ; ================================================================================================================
 ; C: named by the code of StrawberryCh_CheckAfford (07:4F50); read in the runs by StrawberryCh_CheckAfford; first read
@@ -3913,6 +3920,7 @@ Puzzle15_ScreenPosPrev::
 ; Puzzle15_MapAddrPrev_Tbl58B1
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
+; Shown on: mode $0F state $01
 ; Address taken by: Puzzle15_DrawBoard, Puzzle15_EmptyCellMapAddr, Puzzle15_MapAddrPrev
 ; ================================================================================================================
 ; C: named by the code of Puzzle15_MapAddrPrev, Puzzle15_DrawBoard, Puzzle15_EmptyCellMapAddr (07:58ED 07:5957
@@ -5277,6 +5285,7 @@ Scratch_PrizeTableB::
 ; Scratch_PrizeTable_Tbl5F21
 ; -- cross-references, generated from the code --
 ; Data: 76 bytes
+; Shown on: mode $10 state $00, mode $10 state $01
 ; Address taken by: Scratch_PickCardArt, Scratch_PrizeTable, Scratch_ReloadCardArt
 ; ================================================================================================================
 ; C: named by the code of Scratch_PrizeTable (07:5F0F); read in the runs by Scratch_DealSpots, Scratch_PickCardArt;
@@ -5747,6 +5756,7 @@ jr_007_6209:
 ; Mode10_State03_Tbl623A
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $10 state $03
 ; Address taken by: Mode10_State03
 ; ================================================================================================================
 ; C: named by the code of Mode10_State03 (07:61D3); read in the runs by Mode10_State03; first read on the screen
@@ -5823,6 +5833,7 @@ Scratch_PrizeWord::
 ; Scratch_PrizeWord_Tbl626F
 ; -- cross-references, generated from the code --
 ; Data: 12 bytes
+; Shown on: mode $10 state $03
 ; Address taken by: Scratch_PrizeWord
 ; ================================================================================================================
 ; C: named by the code of Scratch_PrizeWord (07:6267); read in the runs by Scratch_PrizeWord; first read on the screen
@@ -5951,6 +5962,7 @@ Mode10_StateTable::
 ; KittHost_TextStep_Tbl637F
 ; -- cross-references, generated from the code --
 ; Data: 22 bytes
+; Shown on: mode $0E state $00
 ; Listed in: Mode0E_State00_Tbl668C
 ; ================================================================================================================
 ; C: a text script of the Kitt host, read by KittHost_TextStep (a word of Mode0E_State00_Tbl668C points to it); kept
@@ -5982,6 +5994,7 @@ KittHost_TextStep_Tbl6395::
 ; KittHost_TextStep_Tbl63EE
 ; -- cross-references, generated from the code --
 ; Data: 53 bytes
+; Shown on: mode $0E state $00
 ; Listed in: Mode0E_State00_Tbl668C
 ; ================================================================================================================
 ; C: a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs of 2026-11-14
@@ -5997,6 +6010,7 @@ KittHost_TextStep_Tbl63EE::
 ; KittHost_TextStep_Tbl6423
 ; -- cross-references, generated from the code --
 ; Data: binary (344 bytes, INCBIN)
+; Shown on: mode $0E state $00
 ; Listed in: Mode0E_State00_Tbl668C
 ; ================================================================================================================
 ; C: a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs of 2026-11-14
@@ -6281,6 +6295,7 @@ KittHost_NextTextByte::
 ; Mode0E_State00_Tbl668C
 ; -- cross-references, generated from the code --
 ; Data: 156 bytes
+; Shown on: mode $0E state $00
 ; Address taken by: Mode0E_State00
 ; ================================================================================================================
 ; C: named by the code of Mode0E_State00 (07:67A8); read in the runs by KittHost_NextTextByte, KittHost_TextStep;

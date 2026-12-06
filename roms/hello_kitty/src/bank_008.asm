@@ -23,6 +23,7 @@ Sgb_MltReqPackets::
 ; Sgb_PalSetPacket
 ; -- cross-references, generated from the code --
 ; Data: 176 bytes
+; Shown on: mode $00 state $00
 ; Address taken by: Sgb_FreezeScreen, Sgb_UnfreezeScreen
 ; Listed in: Sgb_InitDataSnd
 ; ================================================================================================================

@@ -476,6 +476,7 @@ Mode19_StateTable::
 ; Mode14_State01_Tbl420D
 ; -- cross-references, generated from the code --
 ; Data: binary (619 bytes, INCBIN)
+; Shown on: mode $14 state $00, mode $14 state $01 (Print error: #01-#04, picture 1 of 4)
 ; Address taken by: Mode14_State00, Mode14_State01
 ; ================================================================================================================
 ; C: read in the runs by Mode14_State01, Mode14_State00; first read on the screen Mode14_MessageScreen_State01
@@ -2867,6 +2868,7 @@ jr_006_51c4:
 ; Mode0B_State01_Tbl51DA
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $0B state $01
 ; Address taken by: Mode0B_State01
 ; ================================================================================================================
 ; C: named by the code of Mode0B_State01 (06:5172); read in the runs by Mode0B_State01; first read on the screen
@@ -4671,6 +4673,8 @@ Mode0C_StateTable::
 ; KeyPrompt_LoadSounds_Tbl5DFA
 ; -- cross-references, generated from the code --
 ; Data: binary (411 bytes, INCBIN)
+; Shown on: mode $02 state $03, mode $02 state $0D, mode $03 state $07, mode $03 state $0C, mode $03 state $10,
+;     mode $05 state $02 (+ 9 more)
 ; Address taken by: KeyPrompt_LoadSounds, KeyPrompt_LoadSoundsB
 ; ================================================================================================================
 ; C: read in the runs by KeyPrompt_LoadSounds, KeyPrompt_LoadSoundsB; first read on the screen
@@ -5074,6 +5078,7 @@ jr_006_6125:
 ; PhotoTrain_LoadPageMap_Tbl6129
 ; -- cross-references, generated from the code --
 ; Data: 11 bytes
+; Shown on: mode $08 state $00
 ; Address taken by: PhotoTrain_LoadPageMap
 ; ================================================================================================================
 ; C: named by the code of PhotoTrain_LoadPageMap (06:613A); read in the runs by PhotoTrain_LoadPageMap; first read on

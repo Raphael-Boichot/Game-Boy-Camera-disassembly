@@ -9,6 +9,7 @@ SECTION "ROM Bank $02b", ROMX[$4000], BANK[$2b]
 ; StampCat03_ZeldaOoT_Gfx
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
+; Shown on: mode $11 state $02, mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
 ; C: stamp category 3 (Zelda: Ocarina of Time characters (Link x3, Zelda, Ganondorf, Hylian Shield; 6 stamps) in place
@@ -20,6 +21,7 @@ StampCat03_ZeldaOoT_Gfx::
 ; StampCat02_ZeldaSmall_Mask
 ; -- cross-references, generated from the code --
 ; Data: binary (4096 bytes, INCBIN)
+; Shown on: mode $11 state $02, mode $11 state $03, mode $11 state $08
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================
 ; C: stamp category 2 (Zelda: Ocarina of Time items (eyes, elf ears, Triforce, Navi; 6 stamps) in place of the 6
@@ -31,6 +33,7 @@ StampCat02_ZeldaSmall_Mask::
 ; StampCat03_ZeldaOoT_Mask
 ; -- cross-references, generated from the code --
 ; Data: binary (3072 bytes, INCBIN)
+; Shown on: mode $11 state $02, mode $11 state $03, mode $11 state $08
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================
 ; C: stamp category 3 (Zelda: Ocarina of Time characters (Link x3, Zelda, Ganondorf, Hylian Shield; 6 stamps) in place
@@ -42,6 +45,7 @@ StampCat03_ZeldaOoT_Mask::
 ; StampCat14_Symbols_Mask
 ; -- cross-references, generated from the code --
 ; Data: binary (3072 bytes, INCBIN)
+; Shown on: mode $11 state $02, mode $11 state $03, mode $11 state $08
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================
 ; C: stamp category 14 (symbols): the 1bpp masks, 32 bytes per stamp; block to 2B:8000, room for 96 stamps (an upper

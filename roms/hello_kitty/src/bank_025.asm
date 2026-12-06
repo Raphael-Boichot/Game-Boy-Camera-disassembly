@@ -9,6 +9,7 @@ SECTION "ROM Bank $025", ROMX[$4000], BANK[$25]
 ; Gfx_25_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 448 tiles (7168 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
@@ -20,6 +21,7 @@ Gfx_25_4000_Mode11_StrawberryChannel_State07::
 ; Gfx_25_5C00_Mode11_StrawberryChannel_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 127 tiles (2032 bytes, INCBIN)
+; Shown on: mode $11 state $05
 ; Address taken by: Mode11_State05
 ; ================================================================================================================
 ; C: named by the code of Mode11_State00, Mode11_State0A (07:4F9B 07:51EA); read in the runs by Copy_DEtoHL; first
@@ -32,6 +34,7 @@ Gfx_25_5C00_Mode11_StrawberryChannel_State00::
 ; Gfx_25_63F0_Mode11_StrawberryChannel_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 33 tiles (528 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $0A
 ; Address taken by: Mode11_State00, Mode11_State0A
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State00
@@ -55,6 +58,7 @@ Gfx_25_6600_Mode05_StampWindow_State00::
 ; Gfx_25_6800_Mode05_StampWindow_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Shown on: mode $05 state $05
 ; Address taken by: Mode05_State05
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode05_StampWindow_State00

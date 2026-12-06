@@ -493,6 +493,7 @@ Credits_ScrollRowTbl::
 ; Map_29_6000_Map05_62A3
 ; -- cross-references, generated from the code --
 ; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Shown on: mode $1F state $03 (D.J. - menu performer)
 ; Listed in: DjEd_SetFieldCursor_Tbl62A3
 ; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
@@ -503,6 +504,7 @@ Map_29_6000_Map05_62A3::
 ; Map_29_6059_Map05_62A3
 ; -- cross-references, generated from the code --
 ; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Shown on: mode $1F state $03 (D.J. - menu performer)
 ; Listed in: DjEd_SetFieldCursor_Tbl62A3
 ; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
@@ -513,6 +515,7 @@ Map_29_6059_Map05_62A3::
 ; Map_29_60B2_Map05_62A3
 ; -- cross-references, generated from the code --
 ; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Shown on: mode $1F state $03 (D.J. - menu performer)
 ; Listed in: DjEd_SetFieldCursor_Tbl62A3
 ; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
@@ -523,6 +526,7 @@ Map_29_60B2_Map05_62A3::
 ; Map_29_610B_Map05_62A3
 ; -- cross-references, generated from the code --
 ; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Shown on: mode $1F state $03 (D.J. - menu performer)
 ; Listed in: DjEd_SetFieldCursor_Tbl62A3
 ; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)

@@ -9,6 +9,7 @@ SECTION "ROM Bank $022", ROMX[$4000], BANK[$22]
 ; Gfx_22_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
@@ -92,6 +93,7 @@ Map_22_7240_NameCardEdit_RedrawScreen::
 ; Map_22_7640_Mode0B_NameCardEdit_State04
 ; -- cross-references, generated from the code --
 ; Data: tile map, 11 rows of 32 (352 bytes, INCBIN)
+; Shown on: mode $0B state $03
 ; Address taken by: Mode0B_State03
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State04
@@ -103,6 +105,7 @@ Map_22_7640_Mode0B_NameCardEdit_State04::
 ; Map_22_77A0_Mode0B_NameCardEdit_State0E
 ; -- cross-references, generated from the code --
 ; Data: tile map, 21 rows of 32 (672 bytes, INCBIN)
+; Shown on: mode $0B state $0D
 ; Address taken by: Mode0B_State0D
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State0E
@@ -114,6 +117,7 @@ Map_22_77A0_Mode0B_NameCardEdit_State0E::
 ; Map_22_7A40_Mode0B_NameCardEdit_State03
 ; -- cross-references, generated from the code --
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
+; Shown on: mode $0B state $03
 ; Address taken by: Mode0B_State03
 ; ================================================================================================================
 ; C: named by the code of Mode0B_State03 (06:5278); read in the runs by Vram_CopyHBlank; first read on the screen
@@ -126,6 +130,7 @@ Map_22_7A40_Mode0B_NameCardEdit_State03::
 ; Map_22_7B40_Mode0B_NameCardEdit_State08
 ; -- cross-references, generated from the code --
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
+; Shown on: mode $0B state $07
 ; Address taken by: Mode0B_State07
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State08
@@ -137,6 +142,7 @@ Map_22_7B40_Mode0B_NameCardEdit_State08::
 ; Map_22_7C40_Mode0B_NameCardEdit_State0C
 ; -- cross-references, generated from the code --
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
+; Shown on: mode $0B state $0B
 ; Address taken by: Mode0B_State0B
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State0C
@@ -148,6 +154,7 @@ Map_22_7C40_Mode0B_NameCardEdit_State0C::
 ; Map_22_7D40_Mode0B_NameCardEdit_State0A
 ; -- cross-references, generated from the code --
 ; Data: tile map, 21 rows of 32 (672 bytes, INCBIN)
+; Shown on: mode $0B state $09
 ; Address taken by: Mode0B_State09
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Map_CopyColumnToD810; first read on the screen Mode0B_NameCardEdit_State0A

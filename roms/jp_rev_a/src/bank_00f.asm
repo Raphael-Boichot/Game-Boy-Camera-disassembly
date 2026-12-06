@@ -10,6 +10,7 @@ SECTION "ROM Bank $00f", ROMX[$4000], BANK[$f]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode08_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $08 state $00 (USER - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -21,6 +22,7 @@ Gfx_0F_4000_Mode08_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode08_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $08 state $00 (USER - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -32,6 +34,7 @@ Gfx_0F_4800_Mode08_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
 ; Copied by: Mode08_State00_Init (to $8000, $0800 bytes)
+; Shown on: mode $08 state $00 (USER - init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -43,6 +46,7 @@ Gfx_0F_5000_Mode08_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Copied by: UserMap_LoadPlanetTiles (to $8500, $0280 bytes)
+; Shown on: mode $08 state $00 (USER - init)
 ; ================================================================================================================
 ; C: far pointer loaded by UserMap_LoadPlanetTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -54,6 +58,7 @@ Gfx_0F_5500_UserMap_LoadPlanetTiles::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Copied by: UserMap_LoadPlanetTiles (to $8500, $0280 bytes)
+; Shown on: mode $08 state $00 (USER - init)
 ; ================================================================================================================
 ; C: 40 tiles (640 bytes) copied whole to $8500 by UserMap_LoadPlanetTiles (copy site 09:51DC,
 ; roms/jp_rev_a/assets/copy_sites_jp.csv); the four planet sets are 5500 / 5780 / 5A00 / 5C80; the labels 5800 (Aux),
@@ -168,6 +173,9 @@ Gfx_0F_5C80_UserMap_LoadPlanetTiles::
 ; Gfx_0F_5F00_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -178,6 +186,9 @@ Gfx_0F_5F00_Head::
 ; Gfx_0F_6280_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -188,6 +199,9 @@ Gfx_0F_6280_Head::
 ; Gfx_0F_6600_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -198,6 +212,9 @@ Gfx_0F_6600_Head::
 ; Gfx_0F_6980_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -208,6 +225,9 @@ Gfx_0F_6980_Head::
 ; Gfx_0F_6D00_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -218,6 +238,9 @@ Gfx_0F_6D00_Head::
 ; Gfx_0F_7080_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -228,6 +251,9 @@ Gfx_0F_7080_Head::
 ; Gfx_0F_7400_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 6 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -238,6 +264,9 @@ Gfx_0F_7400_Head::
 ; Gfx_0F_7780_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 7 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)

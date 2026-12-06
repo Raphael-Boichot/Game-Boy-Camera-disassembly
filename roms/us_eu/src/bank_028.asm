@@ -205,6 +205,7 @@ Gfx_28_6080_MsgStripB::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 121 tiles (1936 bytes, INCBIN)
 ; Copied by: Mode08_State16_CreditsScroll (to $9000, $0800 bytes)
+; Shown on: mode $08 state $16 (USER - credits scroll)
 ; ================================================================================================================
 ; C: ending picture 'Don't butter me up! Be happy!!' (fork and plate on a checkered border): tiles to $9000 by
 ; Mode08_State15_CreditsScroll; seen in BGB at 08:16; L3 copy-descr: copied here by Mode08_State16_CreditsScroll; the
@@ -216,6 +217,7 @@ Gfx_28_7000_CreditsEndingPlate_TilesA::
 ; Gfx_28_7790_CreditsEndingPlate_TilesB
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 135 tiles (2160 bytes, INCBIN)
+; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Address taken by: Mode08_State16_CreditsScroll
 ; ================================================================================================================
 ; C: second half of the ending picture, tiles to $8800 (BGB screenshot of 08:16); L3 copy-descr: copied here by

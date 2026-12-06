@@ -142,6 +142,7 @@ jr_008_40a6:
 ; Mode1B_TargetModeTbl
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $1B state $02 (Printer menu - leave)
 ; Address taken by: Mode1B_State02_Leave
 ; ================================================================================================================
 ; C: $1C; $1E
@@ -194,6 +195,7 @@ jr_008_40d2:
 ; Mode1B_CursorPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1B state $01 (Printer menu - choose)
 ; Address taken by: Mode1B_DrawCursor
 ; ================================================================================================================
 ; C: (x;y) = ($08;$30) / ($39;$30)
@@ -1003,6 +1005,7 @@ jr_008_4579:
 ; Mode1C_ToggleArrowPosTbl
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1C state $06 (Print one photo - option toggle)
 ; Address taken by: Mode1C_DrawToggleArrow
 ; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 1C (710 hits in 2 runs: 1C:06 x710;
@@ -1015,6 +1018,7 @@ Mode1C_ToggleArrowPosTbl::
 ; Mode1C_ToggleArrowAnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $1C state $06 (Print one photo - option toggle)
 ; Address taken by: Mode1C_DrawToggleArrow
 ; ================================================================================================================
 ; C: 3 x {OAM list id; ticks}: frame 0 = $BC (resting, no tick), frame 1 = $BD for $0B ticks, frame 2 = $BD, $FF;
@@ -1448,6 +1452,8 @@ Mode1C_DrawOptionScreen::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Mode1C_DrawOptionScreen (to $8ff0, $0010 bytes), Mode1C_DrawPrintScreen (to $8ff0, $0010 bytes)
+; Shown on: mode $1C state $03 (Print one photo - print main), mode $1C state $04 (Print one photo - options
+;     menu), mode $1C state $05 (Print one photo - option density)
 ; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 08:47FB: Gfx $10 bytes to $8FF0 (this build's trace)
 Gfx_08_48B1_Mode1C_DrawPrintScreen::
@@ -1458,6 +1464,7 @@ Gfx_08_48B1_Mode1C_DrawPrintScreen::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Mode1C_DrawOptionScreen (to $8ff0, $0010 bytes)
+; Shown on: mode $1C state $03 (Print one photo - print main)
 ; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 08:48AD: Gfx $10 bytes to $8FF0 (this build's trace)
 Gfx_08_48C1_Mode1C_DrawOptionScreen::
@@ -1963,6 +1970,8 @@ jr_008_4b8d:
 ; Print_BitMaskTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $1E state $02 (Multi-photo print - page2 select photos), mode $1E state $05 (Multi-photo print -
+;     print job)
 ; Address taken by: Mode1E_State05_PrintJob, Print_DrawSelectedMarker, Print_ToggleSelectBit
 ; ================================================================================================================
 ; C: $80 $40 .. $01
@@ -2050,6 +2059,8 @@ jr_008_4bb6:
 ; Print_CursorSpriteTbl
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $1E state $01 (Multi-photo print - page1 margin), mode $1E state $02 (Multi-photo print - page2
+;     select photos), mode $1E state $03 (Multi-photo print - page3 confirm)
 ; Address taken by: Print_DrawBlinkingCursor
 ; ================================================================================================================
 ; C: 3 x (x; y; sprite). L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E
@@ -2310,6 +2321,8 @@ jr_008_4c9d:
 ; Print_SelectMarkTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $1E state $00 (Multi-photo print - init), mode $1E state $02 (Multi-photo print - page2 select
+;     photos)
 ; Address taken by: Print_DrawSelectionDigits
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E
@@ -2322,6 +2335,8 @@ Print_SelectMarkTbl::
 ; Print_DrawSelectionDigits_PtrTbl4CB9
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
+; Shown on: mode $1E state $00 (Multi-photo print - init), mode $1E state $02 (Multi-photo print - page2 select
+;     photos)
 ; Address taken by: Print_DrawSelectionDigits
 ; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Print_DrawSelectionDigits. L3 pass 2026-10-26: read in BGB in 1
@@ -2416,6 +2431,7 @@ jr_008_4d03:
 ; Print_ShiftMaskTbl
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $1E state $05 (Multi-photo print - print job)
 ; Address taken by: Print_TestSelectBit
 ; ================================================================================================================
 ; C: $7F $3F .. $00. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
@@ -3355,6 +3371,10 @@ Border_FillPrintSource::
 ; Border_SrcTbl
 ; -- cross-references, generated from the code --
 ; Data: 114 bytes
+; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
+;     state $04 (VIEW album - photo arrows), mode $0F state $05 (Delete which photo? - confirm init), mode $12
+;     state $11 (Slide-show / animation editor - test start), mode $13 state $03 (Plays the show - play prepare)
+;     (+ 5 more)
 ; Address taken by: Border_FillPrintSource, Border_LoadMap_LcdOff, Border_LoadMap_Safe, Border_LoadMapRect
 ; ================================================================================================================
 ; C: 19 entries x 2 {lo;hi;bank}: tiles; map; entry $12 = plain
@@ -4068,6 +4088,9 @@ Wild_VramCopyAdvance::
 ; WildFrame_PageSrcTbl
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $1C state $02 (Print one photo - show print screen), mode $1C state $04 (Print one photo -
+;     options menu), mode $1C state $05 (Print one photo - option density), mode $1C state $08 (Print one photo -
+;     print job)
 ; Address taken by: WildFrame_LoadForOptionScreen, WildFrame_LoadForPrintJob, WildFrame_LoadForPrintScreen,
 ;     WildFramePicker_LoadPage
 ; ================================================================================================================
@@ -4088,6 +4111,7 @@ WildFrame_PageSrcTbl::
 ; Print_ProgressPackets
 ; -- cross-references, generated from the code --
 ; Data: 80 bytes
+; Shown on: mode $1D state $04 (Print job state machine - send band)
 ; Address taken by: Mode1D_AdvanceProgress
 ; ================================================================================================================
 ; C: 16 VRAM-queue streams of 5 bytes {dest hi, dest lo, control $01 = 1 byte, tile, $00 end}: cell k of the progress
@@ -4116,6 +4140,7 @@ Print_ProgressPackets::
 ; Print_Layout0_Plain
 ; -- cross-references, generated from the code --
 ; Data: binary (720 bytes, INCBIN)
+; Shown on: mode $1D state $03 (Print job state machine - build band)
 ; Listed in: Mode1D_LayoutScriptPtrs
 ; ================================================================================================================
 ; C: layout script 0 of Mode1D_LayoutScriptPtrs (00:32E8, index print_layout_type $DB6D = 0, the plain print): 360
@@ -4128,6 +4153,7 @@ Print_Layout0_Plain::
 ; Print_Layout1_Framed
 ; -- cross-references, generated from the code --
 ; Data: binary (1200 bytes, INCBIN)
+; Shown on: mode $1D state $03 (Print job state machine - build band)
 ; Listed in: Mode1D_LayoutScriptPtrs
 ; ================================================================================================================
 ; C: layout script 1 (print_layout_type 1, the framed print): 600 descriptors = 30 tile rows in THREE printer pages of
@@ -4140,6 +4166,7 @@ Print_Layout1_Framed::
 ; Print_Layout2_FourPhotos
 ; -- cross-references, generated from the code --
 ; Data: binary (2240 bytes, INCBIN)
+; Shown on: mode $1D state $03 (Print job state machine - build band)
 ; Listed in: Mode1D_LayoutScriptPtrs
 ; ================================================================================================================
 ; C: layout script 2 (print_layout_type 2 = ($D5EA xor 1) + 2 at 06:5B22, the 4-photo SHOOT print): 4 printer pages of
@@ -4152,6 +4179,7 @@ Print_Layout2_FourPhotos::
 ; Print_Layout3_FourPhotosRotated
 ; -- cross-references, generated from the code --
 ; Data: binary (2560 bytes, INCBIN)
+; Shown on: mode $1D state $03 (Print job state machine - build band)
 ; Listed in: Mode1D_LayoutScriptPtrs
 ; ================================================================================================================
 ; C: layout script 3 (print_layout_type 3, the other 4-photo layout): 4 printer pages of 8 bands (16 rows, 640 B each,
@@ -4164,6 +4192,7 @@ Print_Layout3_FourPhotosRotated::
 ; Print_Layout4_InfoPage
 ; -- cross-references, generated from the code --
 ; Data: binary (720 bytes, INCBIN)
+; Shown on: mode $1D state $03 (Print job state machine - build band)
 ; Listed in: Mode1D_LayoutScriptPtrs
 ; ================================================================================================================
 ; C: layout script 4 (print_layout_type 4 = the info page of 08:475F, source 0 = the page built at $C000 of bank 0):
@@ -4308,6 +4337,7 @@ jr_008_7339:
 ; Title_CoroTagConst
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $19 state $00 (Copyright; title scene - copyright screens)
 ; Address taken by: Title_CheckCoroTag
 ; ================================================================================================================
 ; C: 56 56 53
@@ -4611,6 +4641,8 @@ Title_LoadScene::
 ; Title_SceneTbl
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $19 state $01 (Copyright; title scene - title first), mode $19 state $02 (Copyright; title scene
+;     - title from menu), mode $19 state $03 (Copyright; title scene - title wait)
 ; Address taken by: Title_LoadScene
 ; ================================================================================================================
 ; C: 3-byte {lo;hi;bank}: 3E:4000. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic corpus, modes 19

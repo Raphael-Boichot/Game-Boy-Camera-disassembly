@@ -22,6 +22,7 @@ Gfx_17_4000_Shoot_DrawDigitAt_Digits::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: Mode14_State00_Init (to $8a00, $0040 bytes), Mode14_State0C_Reinit (to $8a00, $0040 bytes)
+; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv) | also
 ; the first sources of lists 1 and 2 of Shoot_LoadTimerScreen (06:6E06, table 06:6E32): 4140 -> $8950 and 4160 ->
@@ -34,6 +35,7 @@ Gfx_17_4140_Mode14_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
 ; Copied by: Mode14_State00_Init (to $8a40, $0080 bytes), Mode14_State0C_Reinit (to $8a40, $0080 bytes)
+; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv) | also
 ; the first record of every list of Shoot_LoadTimerScreen (06:6E06): 4180 -> $89A0 and 41C0 -> $8AA0, 0x40 bytes each
@@ -61,6 +63,8 @@ Gfx_17_4200_Shoot_LoadTimerScreen_Frames::
 ;     Mode0F_State05_ConfirmInit (to $8500, $0010 bytes), Mode14_State00_Init (to $8600, $0080 bytes),
 ;     Mode14_State0C_Reinit (to $8600, $0080 bytes), Mode17_State08_Split_Build (to $8600, $0080 bytes),
 ;     Mode17_State0E_Fusion_Build (to $8600, $0080 bytes), Mode1C_State02_ShowPrintScreen (to $8500, $0080 bytes)
+; Shown on: mode $0E state $04, mode $0E state $0D, mode $0F state $05, mode $14 state $00, mode $14 state $0C,
+;     mode $17 state $08 (+ 2 more)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit, Mode17_State08_Split_Build, Mode17_State0E_Fusion_Build,
 ; Mode14_State00_Init, Mode14_State0C_Reinit, Mode0E_State04_PickDone, Mode0E_State0D_PickSecond,
@@ -85,6 +89,7 @@ Gfx_17_4680_Compose_Split_DrawMakeBlink_Part4690::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
 ; Copied by: Mode0F_State05_ConfirmInit (to $8510, $0010 bytes)
+; Shown on: mode $0F state $05
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0F_State05_ConfirmInit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 88 replay(s) of the organic corpus, modes 0F 14 1C (roms/jp_rev_a/experiments/l3_names/)
@@ -96,6 +101,7 @@ Gfx_17_46A0_Mode0F_State05_ConfirmInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: Shoot_LoadBurstIcons (to $8500, $0100 bytes)
+; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 256 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14
@@ -108,6 +114,7 @@ Gfx_17_4700_Shoot_LoadBurstIcons::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: Shoot_LoadBurstIcons (to $8540, $00c0 bytes)
+; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 192 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14
@@ -120,6 +127,7 @@ Gfx_17_4740_Shoot_LoadBurstIcons::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: Shoot_LoadBurstIcons (to $8580, $0080 bytes)
+; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14
@@ -132,6 +140,7 @@ Gfx_17_4780_Shoot_LoadBurstIcons::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: Shoot_LoadBurstIcons (to $85c0, $0040 bytes)
+; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14
@@ -143,6 +152,7 @@ Gfx_17_47C0_Shoot_LoadBurstIcons::
 ; Gfx_17_4800_Compose_DrawFreeCount
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; Shown on: mode $14 state $01, mode $17 state $08, mode $17 state $0E
 ; Address taken by: Compose_DrawFreeCount, Shoot_DrawShotsLeft, Unused_Link_DrawPhotoNumber
 ; ================================================================================================================
 ; C: far pointer loaded by Compose_DrawFreeCount, Shoot_DrawShotsLeft, Unused_Link_DrawPhotoNumber (ld a,BANK; ld
@@ -168,6 +178,7 @@ Gfx_17_4820_Shoot_DrawShotsLeft_Digits1to9::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Mode14_State00_Init (to $8fd0, $0020 bytes), Mode14_State0C_Reinit (to $8fd0, $0020 bytes)
+; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -180,6 +191,7 @@ Gfx_17_4940_Mode14_State00_Init::
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Mode0E_State04_PickDone (to $8ff0, $0010 bytes), Mode0E_State0D_PickSecond (to $8ff0, $0010 bytes),
 ;     Shoot_DrawTimerMinutes (to $8a90, $0010 bytes)
+; Shown on: mode $0E state $04, mode $0E state $0D, mode $14 state $01, mode $14 state $02, mode $14 state $03
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Shoot_DrawTimerMinutes (ld a,BANK; ld
 ; hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 72 replay(s), modes 14 (states 14:01 14:00
@@ -192,6 +204,7 @@ Gfx_17_4950_Shoot_DrawTimerMinutes::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: Mode14_State00_Init (to $86e0, $0020 bytes), Mode14_State0C_Reinit (to $86e0, $0020 bytes)
+; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -205,6 +218,8 @@ Gfx_17_4960_Mode14_State00_Init::
 ; Copied by: Mode14_State00_Init (to $8cc0, $0260 bytes), Mode14_State0C_Reinit (to $8cc0, $0260 bytes),
 ;     Mode17_State08_Split_Build (to $8cc0, $0260 bytes), Mode17_State0E_Fusion_Build (to $8cc0, $0260 bytes),
 ;     Shoot_RestoreViewScreen (to $8cc0, $0260 bytes)
+; Shown on: mode $14 state $00, mode $14 state $04, mode $14 state $05, mode $14 state $06, mode $14 state $07,
+;     mode $14 state $08 (+ 3 more)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State08_Split_Build, Mode17_State0E_Fusion_Build, Mode14_State00_Init,
 ; Shoot_RestoreViewScreen, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
@@ -218,6 +233,7 @@ Gfx_17_4980_Mode17_State08_Split_Build::
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: Mode0E_State04_PickDone (to $8620, $0020 bytes), Mode0E_State0D_PickSecond (to $8620, $0020 bytes),
 ;     Mode1C_State02_ShowPrintScreen (to $8620, $0020 bytes)
+; Shown on: mode $0E state $04, mode $0E state $0D, mode $1C state $02
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode1C_State02_ShowPrintScreen (ld
 ; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 80 replay(s) of the organic
@@ -231,6 +247,7 @@ Gfx_17_4A60_Mode0E_State04_PickDone::
 ; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
 ; Copied by: Mode0E_State04_PickDone (to $8640, $0030 bytes), Mode0E_State0D_PickSecond (to $8640, $0030 bytes),
 ;     Mode1C_State02_ShowPrintScreen (to $8640, $0030 bytes)
+; Shown on: mode $0E state $04, mode $0E state $0D, mode $1C state $02
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode1C_State02_ShowPrintScreen (ld
 ; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 80 replay(s) of the organic
@@ -244,6 +261,7 @@ Gfx_17_4B60_Mode0E_State04_PickDone::
 ; Data: 2bpp tiles, 5 tiles (80 bytes, INCBIN)
 ; Copied by: Mode0E_State04_PickDone (to $8720, $0050 bytes), Mode0E_State0D_PickSecond (to $8720, $0050 bytes),
 ;     Mode1C_State02_ShowPrintScreen (to $8720, $0050 bytes)
+; Shown on: mode $0E state $04, mode $0E state $0D, mode $1C state $02
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode1C_State02_ShowPrintScreen (ld
 ; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 80 replay(s) of the organic
@@ -271,6 +289,7 @@ Gfx_17_4BE0_Shoot_DrawTimerMinutes::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 64 tiles (1024 bytes, INCBIN)
 ; Copied by: Shoot_DrawOptionPanel (to $8900, $0400 bytes)
+; Shown on: mode $14 state $01
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_DrawOptionPanel (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 14
@@ -283,6 +302,7 @@ Gfx_17_4C00_Shoot_DrawOptionPanel::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; Copied by: Mode14_State04_OptionsPage (to $8d00, $0200 bytes)
+; Shown on: mode $14 state $04
 ; ================================================================================================================
 ; C: far pointer loaded by Mode14_State04_OptionsPage (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512
 ; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 14
@@ -326,6 +346,7 @@ Gfx_17_5200_Mode14_State04_OptionsPage::
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: Shoot_LoadBurstIcons (to $8500, $0040 bytes), Shoot_LoadBurstIcons (to $8540, $0040 bytes),
 ;     Shoot_LoadBurstIcons (to $8580, $0040 bytes), Shoot_LoadBurstIcons (to $85c0, $0040 bytes)
+; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the
 ; nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -339,6 +360,8 @@ Gfx_17_5400_Shoot_LoadBurstIcons::
 ; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
 ; Copied by: Mode14_State00_Init (to $8f20, $00a0 bytes), Mode14_State0C_Reinit (to $8f20, $00a0 bytes),
 ;     Shoot_RestoreViewScreen (to $8f20, $00a0 bytes)
+; Shown on: mode $14 state $00, mode $14 state $04, mode $14 state $05, mode $14 state $06, mode $14 state $07,
+;     mode $14 state $08 (+ 1 more)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Shoot_RestoreViewScreen, Mode14_State0C_Reinit
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes
@@ -351,6 +374,7 @@ Gfx_17_5440_Mode14_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: Mode14_State00_Init (to $8740, $0020 bytes), Mode14_State0C_Reinit (to $8740, $0020 bytes)
+; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -374,6 +398,7 @@ Gfx_17_5500_Unused_MainMenuTiles::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode13_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $13 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -386,6 +411,7 @@ Gfx_17_6800_Mode13_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode13_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $13 state $00, mode $13 state $01
 ; Address taken by: Player_CopyDigitTile
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
@@ -399,6 +425,7 @@ Gfx_17_7000_Mode13_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; Copied by: Mode13_State00_Init (to $8000, $0140 bytes)
+; Shown on: mode $13 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -453,6 +480,7 @@ Gfx_17_7940_AnimTitleTickTiles::
 ; Gfx_17_7B00_CreditsGirlFrame04
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
+; Shown on: mode $08 state $16
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 4 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13

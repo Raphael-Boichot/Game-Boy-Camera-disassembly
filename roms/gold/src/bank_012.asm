@@ -10,6 +10,7 @@ SECTION "ROM Bank $012", ROMX[$4000], BANK[$12]
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: Mode06_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $06 state $00
 ; ================================================================================================================
 ; C: loaded by Mem_CopyFromBank at 03:76FD: Gfx $800 bytes to $9000 (this build's trace)
 Gfx_12_4000_Mode06_State00_Init::
@@ -32,6 +33,7 @@ Gfx_12_4010_Mode06_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 11 tiles (176 bytes, INCBIN)
 ; Copied by: Mode06_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $06 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 9 replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
@@ -56,6 +58,7 @@ Gfx_12_48B0_Mode06_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: LinkMenu_LoadTilesDeselected (to $8990, $00a0 bytes)
+; Shown on: mode $06 state $00, mode $06 state $01, mode $06 state $02
 ; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 03:7902: Gfx $A0 bytes to $8990 (this build's trace)
 Gfx_12_4990_LinkMenu_LoadTilesDeselected::
@@ -78,6 +81,7 @@ Gfx_12_49A0_Mode06_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; Copied by: LinkMenu_LoadTilesSelected (to $8a30, $00e0 bytes)
+; Shown on: mode $06 state $00, mode $06 state $01, mode $06 state $02
 ; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 03:78EB: Gfx $E0 bytes to $8A30 (this build's trace)
 Gfx_12_4A30_LinkMenu_LoadTilesSelected::
@@ -100,6 +104,7 @@ Gfx_12_4A40_Mode06_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; Copied by: LinkMenu_LoadTilesSelected (to $8990, $00a0 bytes)
+; Shown on: mode $06 state $00, mode $06 state $01, mode $06 state $02
 ; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 03:78DB: Gfx $A0 bytes to $8990 (this build's trace)
 Gfx_12_4B10_LinkMenu_LoadTilesSelected::
@@ -122,6 +127,7 @@ Gfx_12_4B30_Mode06_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 41 tiles (656 bytes, INCBIN)
 ; Copied by: LinkMenu_LoadTilesDeselected (to $8a30, $0020 bytes)
+; Shown on: mode $06 state $00, mode $06 state $01, mode $06 state $02
 ; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 03:7912: Gfx $20 bytes to $8A30 (this build's trace)
 Gfx_12_4BB0_LinkMenu_LoadTilesDeselected::
@@ -132,6 +138,7 @@ Gfx_12_4BB0_LinkMenu_LoadTilesDeselected::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 28 tiles (448 bytes, INCBIN)
 ; Copied by: LinkMenu_LoadTilesDeselected (to $8a50, $00c0 bytes)
+; Shown on: mode $06 state $00, mode $06 state $01, mode $06 state $02
 ; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 03:7920: Gfx $C0 bytes to $8A50 (this build's trace)
 Gfx_12_4E40_LinkMenu_LoadTilesDeselected::
@@ -142,6 +149,7 @@ Gfx_12_4E40_LinkMenu_LoadTilesDeselected::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode06_State00_Init (to $8000, $0800 bytes)
+; Shown on: mode $06 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 9 replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
@@ -153,6 +161,7 @@ Gfx_12_5000_Mode06_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode21_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $21 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -165,6 +174,7 @@ Gfx_12_5800_Mode21_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode21_State00_Init (to $8800, $0800 bytes)
+; Shown on: mode $21 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -177,6 +187,7 @@ Gfx_12_6000_Mode21_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode21_State00_Init (to $8000, $0800 bytes)
+; Shown on: mode $21 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
@@ -189,6 +200,7 @@ Gfx_12_6800_Mode21_State00_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode03_State00_Init (to $9000, $0800 bytes)
+; Shown on: mode $03 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode03_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 23 replay(s) of the organic corpus, modes 03 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but

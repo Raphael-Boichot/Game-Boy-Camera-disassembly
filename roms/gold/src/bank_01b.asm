@@ -11,6 +11,7 @@ SECTION "ROM Bank $01b", ROMX[$4000], BANK[$1b]
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: CommentEditor_Sub0_Init (to $9000, $0800 bytes), Mode1C_State08_PrintJob_CommentCard (to $9000, $0800
 ;     bytes)
+; Shown on: mode $1C state $08
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1C_State08_PrintJob, CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name
@@ -24,6 +25,7 @@ Gfx_1B_4000_Mode1C_State08_PrintJob::
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: CommentEditor_Sub0_Init (to $8800, $0800 bytes), Mode1C_State08_PrintJob_CommentCard (to $8800, $0800
 ;     bytes)
+; Shown on: mode $1C state $08
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1C_State08_PrintJob, CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name
@@ -52,6 +54,7 @@ Gfx_1B_5000_CommentEditor_Sub0_Init::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 256 tiles (4096 bytes, INCBIN)
 ; Copied by: Mode20_State09_ResultInit (to $8000, $1000 bytes)
+; Shown on: mode $20 state $09
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode20_State09_ResultInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 1 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
@@ -64,6 +67,7 @@ Gfx_1B_5100_Mode20_State09_ResultInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 88 tiles (1408 bytes, INCBIN)
 ; Copied by: Mode21_State02_RaceSceneInit (to $8a80, $0580 bytes)
+; Shown on: mode $21 state $02
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State02_RaceSceneInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -76,6 +80,7 @@ Gfx_1B_6100_Mode21_State02_RaceSceneInit::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode21_State02_RaceSceneInit (to $8000, $0800 bytes)
+; Shown on: mode $21 state $02
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State02_RaceSceneInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
@@ -87,6 +92,7 @@ Gfx_1B_6680_Mode21_State02_RaceSceneInit::
 ; Gfx_1B_6E80_Run_DrawTimerDigitB
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 20 tiles (320 bytes, INCBIN)
+; Shown on: mode $21 state $06
 ; Address taken by: Run_DrawTimerDigitB
 ; ================================================================================================================
 ; C: 10 digits 0-9 of 32 bytes (2 tiles, 8 x 16 pixels), rendered; Run_DrawTimerDigitB (09:717E) copies 32 bytes from
@@ -124,6 +130,7 @@ Gfx_1B_6FC0_Mode21_State05_ReadySteadyGo::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
 ; Copied by: Mode1D_State06_LoadWaitScreen (to $9000, $0800 bytes)
+; Shown on: mode $1D state $06
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06

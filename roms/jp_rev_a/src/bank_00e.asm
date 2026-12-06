@@ -9,6 +9,10 @@ SECTION "ROM Bank $00e", ROMX[$4000], BANK[$e]
 ; Gfx_0E_4000_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -19,6 +23,10 @@ Gfx_0E_4000_MsgStrip::
 ; Gfx_0E_4280_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -30,6 +38,10 @@ Gfx_0E_4280_MsgStrip::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Copied by: Mode0F_State0A_EraseAll (to $8800, $0280 bytes)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -40,6 +52,10 @@ Gfx_0E_4500_MsgStrip::
 ; Gfx_0E_4780_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -50,6 +66,10 @@ Gfx_0E_4780_MsgStrip::
 ; Gfx_0E_4A00_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -60,6 +80,10 @@ Gfx_0E_4A00_MsgStrip::
 ; Gfx_0E_4C80_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -70,6 +94,10 @@ Gfx_0E_4C80_MsgStrip::
 ; Gfx_0E_4F00_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 6 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -80,6 +108,10 @@ Gfx_0E_4F00_MsgStrip::
 ; Gfx_0E_5180_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 7 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -90,6 +122,10 @@ Gfx_0E_5180_MsgStrip::
 ; Gfx_0E_5400_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 8 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -100,6 +136,10 @@ Gfx_0E_5400_MsgStrip::
 ; Gfx_0E_5680_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 9 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -110,6 +150,10 @@ Gfx_0E_5680_MsgStrip::
 ; Gfx_0E_5900_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 10 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -120,6 +164,10 @@ Gfx_0E_5900_MsgStrip::
 ; Gfx_0E_5B80_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 11 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -130,6 +178,10 @@ Gfx_0E_5B80_MsgStrip::
 ; Gfx_0E_5E00_MsgStrip
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Shown on: mode $0F state $00 (Delete which photo? - init), mode $0F state $01 (Delete which photo? - re init),
+;     mode $0F state $02 (Delete which photo? - browse), mode $0F state $03 (Delete which photo? - selected), mode
+;     $0F state $09 (Delete which photo? - erase one), mode $0F state $0A (Delete which photo? - erase all) (+ 2
+;     more)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl
 ; ================================================================================================================
 ; C: entry 12 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)
@@ -150,6 +202,9 @@ Gfx_0E_6080_MsgStrip::
 ; Gfx_0E_6300_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 8 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -160,6 +215,9 @@ Gfx_0E_6300_Head::
 ; Gfx_0E_6680_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 9 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -170,6 +228,9 @@ Gfx_0E_6680_Head::
 ; Gfx_0E_6A00_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 10 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -180,6 +241,9 @@ Gfx_0E_6A00_Head::
 ; Gfx_0E_6D80_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 11 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -190,6 +254,9 @@ Gfx_0E_6D80_Head::
 ; Gfx_0E_7100_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 12 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -200,6 +267,9 @@ Gfx_0E_7100_Head::
 ; Gfx_0E_7480_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 13 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -210,6 +280,9 @@ Gfx_0E_7480_Head::
 ; Gfx_0E_7800_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 14 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -220,6 +293,9 @@ Gfx_0E_7800_Head::
 ; Gfx_0E_7B80_Head
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Shown on: mode $07 state $04 (Space Fever II - target menu b), mode $1F state $04 (D.J. - performance setup),
+;     mode $1F state $05 (D.J. - performance), mode $1F state $07 (D.J. - quit panel), mode $20 state $02 (BALL -
+;     game setup), mode $20 state $03 (BALL - game start) (+ 3 more)
 ; Listed in: Photo_FarGetAddress_Tbl7F86
 ; ================================================================================================================
 ; C: entry 15 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
@@ -232,6 +308,8 @@ Gfx_0E_7B80_Head::
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
 ; Copied by: Mode1A_State04_PlaceOrDelete (to $9c00, $0120 bytes), Mode1A_State09_ExitDialog (to $9c00, $0120
 ;     bytes)
+; Shown on: mode $1A state $04 (Select photo / edit the five hot spots - place or delete), mode $1A state $09
+;     (Select photo / edit the five hot spots - exit dialog)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked
 ; copy/far call); length 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the organic

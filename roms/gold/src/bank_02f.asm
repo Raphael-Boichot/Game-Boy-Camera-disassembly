@@ -9,6 +9,7 @@ SECTION "ROM Bank $02f", ROMX[$4000], BANK[$2f]
 ; StampCat01_BigStamps_Mask
 ; -- cross-references, generated from the code --
 ; Data: binary (6144 bytes, INCBIN)
+; Shown on: mode $11 state $02, mode $11 state $03, mode $11 state $08
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================
 ; C: stamp category 1 (big stamps): the 1bpp masks, 128 bytes per stamp; block to 2F:5800, room for 48 stamps (an
@@ -20,6 +21,7 @@ StampCat01_BigStamps_Mask::
 ; StampCat14_Symbols_Gfx
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 640 tiles (10240 bytes, INCBIN)
+; Shown on: mode $11 state $02, mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
 ; C: stamp category 14 (symbols): the stamp tiles, 64 bytes per stamp; block to 2F:8000, room for 160 stamps (an upper

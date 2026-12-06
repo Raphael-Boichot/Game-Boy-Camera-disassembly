@@ -3171,6 +3171,8 @@ Cam_DispatchEffect::
 ; Cam_EffectJumpTbl
 ; -- cross-references, generated from the code --
 ; Data: 192 bytes
+; Shown on: mode $14 state $01 (Live view and shutter - live view), mode $14 state $08 (Live view and shutter -
+;     option flip effect)
 ; Address taken by: Cam_DispatchEffect
 ; ================================================================================================================
 ; C: 96 entries; index = 06:60DB byte | D7EB (0/$20/$40)
@@ -9651,6 +9653,7 @@ Cam_ReduceTbl_Hi::
 ; Cam_ExposureShiftTable
 ; -- cross-references, generated from the code --
 ; Data: 160 bytes
+; Shown on: mode $14 state $01 (Live view and shutter - live view)
 ; Address taken by: Cam_MainDispatch
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 71 replay(s) of the organic
@@ -9852,6 +9855,8 @@ Cam_ORegSAR_Table_Below::
 ; Cam_DitherRamp_ParamsA
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
+; Shown on: mode $14 state $00 (Live view and shutter - init), mode $14 state $01 (Live view and shutter - live
+;     view), mode $14 state $05 (Live view and shutter - option dither)
 ; Address taken by: Cam_BuildDitherMatrix
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 26 replay(s) of the organic
@@ -9867,6 +9872,8 @@ Cam_DitherRamp_ParamsA::
 ; Cam_DitherRamp_ParamsB
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
+; Shown on: mode $14 state $00 (Live view and shutter - init), mode $14 state $01 (Live view and shutter - live
+;     view), mode $14 state $05 (Live view and shutter - option dither)
 ; Address taken by: Cam_BuildDitherMatrix
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic

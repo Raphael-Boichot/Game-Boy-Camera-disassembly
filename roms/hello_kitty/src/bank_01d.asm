@@ -43,6 +43,8 @@ Gfx_1D_6B00_Mode07_Exchange_State00::
 ; Gfx_1D_7F40_Mode0B_NameCardEdit_State0A
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
+; Shown on: mode $03 state $00, mode $03 state $01, mode $06 state $16, mode $0A state $00, mode $0B state $00,
+;     mode $0B state $0F
 ; Address taken by: IdCard_DrawSex, IdCard_DrawSexToPrintBuf, NameCard_DrawSex, NameCardEdit_LoadSexGlyphs
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State0A

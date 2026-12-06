@@ -9,6 +9,8 @@ SECTION "ROM Bank $001", ROMX[$4000], BANK[$1]
 ; OamPtrTbl_B01_4000
 ; -- cross-references, generated from the code --
 ; Data: 498 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 72 more)
 ; Address taken by: Oam_AddMeta_B01_4000, Oam_AddMetaTile_B01_4000_Dead
 ; ================================================================================================================
 ; C: 249 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
@@ -270,6 +272,8 @@ OamPtrTbl_B01_4000::
 ; OamList_B01_4000_00
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 00 of the table 4000
@@ -283,6 +287,8 @@ OamList_B01_4000_00::
 ; OamList_B01_4000_01
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 01 of the table 4000
@@ -296,6 +302,8 @@ OamList_B01_4000_01::
 ; OamList_B01_4000_02
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 02 of the table 4000
@@ -309,6 +317,8 @@ OamList_B01_4000_02::
 ; OamList_B01_4000_03
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 03 of the table 4000
@@ -322,6 +332,8 @@ OamList_B01_4000_03::
 ; OamList_B01_4000_04
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 04 of the table 4000
@@ -347,6 +359,8 @@ OamList_B01_4000_04::
 ; OamList_B01_4000_05
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 05 of the table 4000
@@ -372,6 +386,8 @@ OamList_B01_4000_05::
 ; OamList_B01_4000_06
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 06 of the table 4000
@@ -401,6 +417,8 @@ OamList_B01_4000_06::
 ; OamList_B01_4000_07
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 07 of the table 4000
@@ -426,6 +444,8 @@ OamList_B01_4000_07::
 ; OamList_B01_4000_08
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 08 of the table 4000
@@ -451,6 +471,8 @@ OamList_B01_4000_08::
 ; OamList_B01_4000_09
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 09 of the table 4000
@@ -463,6 +485,8 @@ OamList_B01_4000_09::
 ; OamList_B01_4000_0A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0A of the table 4000
@@ -475,6 +499,8 @@ OamList_B01_4000_0A::
 ; OamList_B01_4000_0B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0B of the table 4000
@@ -487,6 +513,8 @@ OamList_B01_4000_0B::
 ; OamList_B01_4000_0C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0C of the table 4000
@@ -499,6 +527,8 @@ OamList_B01_4000_0C::
 ; OamList_B01_4000_0D
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0D of the table 4000
@@ -517,6 +547,8 @@ OamList_B01_4000_0D::
 ; OamList_B01_4000_0E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0E of the table 4000
@@ -534,6 +566,8 @@ OamList_B01_4000_0E::
 ; OamList_B01_4000_0F
 ; -- cross-references, generated from the code --
 ; Data: 97 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 0F of the table 4000
@@ -569,6 +603,8 @@ OamList_B01_4000_0F::
 ; OamList_B01_4000_10
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 10 of the table 4000
@@ -602,6 +638,8 @@ OamList_B01_4000_10::
 ; OamList_B01_4000_11
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 11 of the table 4000
@@ -635,6 +673,8 @@ OamList_B01_4000_11::
 ; OamList_B01_4000_12
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 12 of the table 4000
@@ -660,6 +700,8 @@ OamList_B01_4000_12::
 ; OamList_B01_4000_13
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 13 of the table 4000
@@ -680,6 +722,8 @@ OamList_B01_4000_13::
 ; OamList_B01_4000_14
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 14 of the table 4000
@@ -713,6 +757,8 @@ OamList_B01_4000_14::
 ; OamList_B01_4000_15
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 15 of the table 4000
@@ -750,6 +796,8 @@ OamList_B01_4000_15::
 ; OamList_B01_4000_16
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 16 of the table 4000
@@ -784,6 +832,8 @@ OamList_B01_4000_16::
 ; OamList_B01_4000_17
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 17 of the table 4000
@@ -821,6 +871,8 @@ OamList_B01_4000_17::
 ; OamList_B01_4000_18
 ; -- cross-references, generated from the code --
 ; Data: 93 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 18 of the table 4000
@@ -855,6 +907,8 @@ OamList_B01_4000_18::
 ; OamList_B01_4000_19
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 19 of the table 4000
@@ -888,6 +942,8 @@ OamList_B01_4000_19::
 ; OamList_B01_4000_1A
 ; -- cross-references, generated from the code --
 ; Data: 77 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1A of the table 4000
@@ -918,6 +974,8 @@ OamList_B01_4000_1A::
 ; OamList_B01_4000_1B
 ; -- cross-references, generated from the code --
 ; Data: 69 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1B of the table 4000
@@ -946,6 +1004,8 @@ OamList_B01_4000_1B::
 ; OamList_B01_4000_1C
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1C of the table 4000
@@ -971,6 +1031,8 @@ OamList_B01_4000_1C::
 ; OamList_B01_4000_1D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1D of the table 4000
@@ -988,6 +1050,8 @@ OamList_B01_4000_1D::
 ; OamList_B01_4000_1E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1E of the table 4000
@@ -1005,6 +1069,8 @@ OamList_B01_4000_1E::
 ; OamList_B01_4000_1F
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 1F of the table 4000
@@ -1021,6 +1087,8 @@ OamList_B01_4000_1F::
 ; OamList_B01_4000_20
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 20 of the table 4000
@@ -1040,6 +1108,8 @@ OamList_B01_4000_20::
 ; OamList_B01_4000_21
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 21 of the table 4000
@@ -1059,6 +1129,8 @@ OamList_B01_4000_21::
 ; OamList_B01_4000_22
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 22 of the table 4000
@@ -1073,6 +1145,8 @@ OamList_B01_4000_22::
 ; OamList_B01_4000_23
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 23 of the table 4000
@@ -1088,6 +1162,8 @@ OamList_B01_4000_23::
 ; OamList_B01_4000_24
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 24 of the table 4000
@@ -1103,6 +1179,8 @@ OamList_B01_4000_24::
 ; OamList_B01_4000_25
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 25 of the table 4000
@@ -1118,6 +1196,8 @@ OamList_B01_4000_25::
 ; OamList_B01_4000_26
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 26 of the table 4000
@@ -1133,6 +1213,8 @@ OamList_B01_4000_26::
 ; OamList_B01_4000_27
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 27 of the table 4000
@@ -1148,6 +1230,8 @@ OamList_B01_4000_27::
 ; OamList_B01_4000_28
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 28 of the table 4000
@@ -1161,6 +1245,8 @@ OamList_B01_4000_28::
 ; OamList_B01_4000_29
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 29 of the table 4000
@@ -1176,6 +1262,8 @@ OamList_B01_4000_29::
 ; OamList_B01_4000_2A
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2A of the table 4000
@@ -1191,6 +1279,8 @@ OamList_B01_4000_2A::
 ; OamList_B01_4000_2B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2B of the table 4000
@@ -1203,6 +1293,8 @@ OamList_B01_4000_2B::
 ; OamList_B01_4000_2C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2C of the table 4000
@@ -1215,6 +1307,8 @@ OamList_B01_4000_2C::
 ; OamList_B01_4000_2D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2D of the table 4000
@@ -1227,6 +1321,8 @@ OamList_B01_4000_2D::
 ; OamList_B01_4000_2E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2E of the table 4000
@@ -1239,6 +1335,8 @@ OamList_B01_4000_2E::
 ; OamList_B01_4000_2F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 2F of the table 4000
@@ -1251,6 +1349,8 @@ OamList_B01_4000_2F::
 ; OamList_B01_4000_30
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 30 of the table 4000
@@ -1263,6 +1363,8 @@ OamList_B01_4000_30::
 ; OamList_B01_4000_31
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 31 of the table 4000
@@ -1275,6 +1377,8 @@ OamList_B01_4000_31::
 ; OamList_B01_4000_32
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 32 of the table 4000
@@ -1287,6 +1391,8 @@ OamList_B01_4000_32::
 ; OamList_B01_4000_33
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 33 of the table 4000
@@ -1302,6 +1408,8 @@ OamList_B01_4000_33::
 ; OamList_B01_4000_34
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 34 of the table 4000
@@ -1317,6 +1425,8 @@ OamList_B01_4000_34::
 ; OamList_B01_4000_35
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 35 of the table 4000
@@ -1332,6 +1442,8 @@ OamList_B01_4000_35::
 ; OamList_B01_4000_36
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 36 of the table 4000
@@ -1347,6 +1459,8 @@ OamList_B01_4000_36::
 ; OamList_B01_4000_37
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 37 of the table 4000
@@ -1362,6 +1476,8 @@ OamList_B01_4000_37::
 ; OamList_B01_4000_38
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 38 of the table 4000
@@ -1377,6 +1493,8 @@ OamList_B01_4000_38::
 ; OamList_B01_4000_39
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 39 of the table 4000
@@ -1390,6 +1508,8 @@ OamList_B01_4000_39::
 ; OamList_B01_4000_3A
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3A of the table 4000
@@ -1403,6 +1523,8 @@ OamList_B01_4000_3A::
 ; OamList_B01_4000_3B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3B of the table 4000
@@ -1418,6 +1540,8 @@ OamList_B01_4000_3B::
 ; OamList_B01_4000_3C
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3C of the table 4000
@@ -1433,6 +1557,8 @@ OamList_B01_4000_3C::
 ; OamList_B01_4000_3D
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3D of the table 4000
@@ -1448,6 +1574,8 @@ OamList_B01_4000_3D::
 ; OamList_B01_4000_3E
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3E of the table 4000
@@ -1463,6 +1591,8 @@ OamList_B01_4000_3E::
 ; OamList_B01_4000_3F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 3F of the table 4000
@@ -1478,6 +1608,8 @@ OamList_B01_4000_3F::
 ; OamList_B01_4000_40
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 40 of the table 4000
@@ -1493,6 +1625,8 @@ OamList_B01_4000_40::
 ; OamList_B01_4000_41
 ; -- cross-references, generated from the code --
 ; Data: 121 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 41 of the table 4000
@@ -1534,6 +1668,8 @@ OamList_B01_4000_41::
 ; OamList_B01_4000_42
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 42 of the table 4000
@@ -1546,6 +1682,8 @@ OamList_B01_4000_42::
 ; OamList_B01_4000_43
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 43 of the table 4000
@@ -1558,6 +1696,8 @@ OamList_B01_4000_43::
 ; OamList_B01_4000_44
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 44 of the table 4000
@@ -1570,6 +1710,8 @@ OamList_B01_4000_44::
 ; OamList_B01_4000_45
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 45 of the table 4000
@@ -1582,6 +1724,8 @@ OamList_B01_4000_45::
 ; OamList_B01_4000_46
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 46 of the table 4000
@@ -1594,6 +1738,8 @@ OamList_B01_4000_46::
 ; OamList_B01_4000_47
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 47 of the table 4000
@@ -1606,6 +1752,8 @@ OamList_B01_4000_47::
 ; OamList_B01_4000_48
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 48 of the table 4000
@@ -1618,6 +1766,8 @@ OamList_B01_4000_48::
 ; OamList_B01_4000_49
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 49 of the table 4000
@@ -1630,6 +1780,8 @@ OamList_B01_4000_49::
 ; OamList_B01_4000_4A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4A of the table 4000
@@ -1642,6 +1794,8 @@ OamList_B01_4000_4A::
 ; OamList_B01_4000_4B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4B of the table 4000
@@ -1654,6 +1808,8 @@ OamList_B01_4000_4B::
 ; OamList_B01_4000_4C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4C of the table 4000
@@ -1666,6 +1822,8 @@ OamList_B01_4000_4C::
 ; OamList_B01_4000_4D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4D of the table 4000
@@ -1678,6 +1836,8 @@ OamList_B01_4000_4D::
 ; OamList_B01_4000_4E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4E of the table 4000
@@ -1690,6 +1850,8 @@ OamList_B01_4000_4E::
 ; OamList_B01_4000_4F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 4F of the table 4000
@@ -1702,6 +1864,8 @@ OamList_B01_4000_4F::
 ; OamList_B01_4000_50
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 50 of the table 4000
@@ -1717,6 +1881,8 @@ OamList_B01_4000_50::
 ; OamList_B01_4000_51
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 51 of the table 4000
@@ -1732,6 +1898,8 @@ OamList_B01_4000_51::
 ; OamList_B01_4000_52
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 52 of the table 4000
@@ -1747,6 +1915,8 @@ OamList_B01_4000_52::
 ; OamList_B01_4000_53
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 53 of the table 4000
@@ -1762,6 +1932,8 @@ OamList_B01_4000_53::
 ; OamList_B01_4000_54
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 54 of the table 4000
@@ -1777,6 +1949,8 @@ OamList_B01_4000_54::
 ; OamList_B01_4000_55
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 55 of the table 4000
@@ -1792,6 +1966,8 @@ OamList_B01_4000_55::
 ; OamList_B01_4000_56
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 56 of the table 4000
@@ -1810,6 +1986,8 @@ OamList_B01_4000_56::
 ; OamList_B01_4000_57
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 57 of the table 4000
@@ -1828,6 +2006,8 @@ OamList_B01_4000_57::
 ; OamList_B01_4000_58
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 58 of the table 4000
@@ -1846,6 +2026,8 @@ OamList_B01_4000_58::
 ; OamList_B01_4000_59
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 59 of the table 4000
@@ -1865,6 +2047,8 @@ OamList_B01_4000_59::
 ; OamList_B01_4000_5A
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5A of the table 4000
@@ -1884,6 +2068,8 @@ OamList_B01_4000_5A::
 ; OamList_B01_4000_5B
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5B of the table 4000
@@ -1903,6 +2089,8 @@ OamList_B01_4000_5B::
 ; OamList_B01_4000_5C
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5C of the table 4000
@@ -1921,6 +2109,8 @@ OamList_B01_4000_5C::
 ; OamList_B01_4000_5D
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5D of the table 4000
@@ -1939,6 +2129,8 @@ OamList_B01_4000_5D::
 ; OamList_B01_4000_5E
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5E of the table 4000
@@ -1957,6 +2149,8 @@ OamList_B01_4000_5E::
 ; OamList_B01_4000_5F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 5F of the table 4000
@@ -1972,6 +2166,8 @@ OamList_B01_4000_5F::
 ; OamList_B01_4000_60
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 60 of the table 4000
@@ -1995,6 +2191,8 @@ OamList_B01_4000_60::
 ; OamList_B01_4000_61
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 61 of the table 4000
@@ -2018,6 +2216,8 @@ OamList_B01_4000_61::
 ; OamList_B01_4000_62
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 62 of the table 4000
@@ -2041,6 +2241,8 @@ OamList_B01_4000_62::
 ; OamList_B01_4000_63
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 63 of the table 4000
@@ -2062,6 +2264,8 @@ OamList_B01_4000_63::
 ; OamList_B01_4000_64
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 64 of the table 4000
@@ -2079,6 +2283,8 @@ OamList_B01_4000_64::
 ; OamList_B01_4000_65
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 65 of the table 4000
@@ -2096,6 +2302,8 @@ OamList_B01_4000_65::
 ; OamList_B01_4000_66
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 66 of the table 4000
@@ -2113,6 +2321,8 @@ OamList_B01_4000_66::
 ; OamList_B01_4000_67
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 67 of the table 4000
@@ -2130,6 +2340,8 @@ OamList_B01_4000_67::
 ; OamList_B01_4000_68
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 68 of the table 4000
@@ -2147,6 +2359,8 @@ OamList_B01_4000_68::
 ; OamList_B01_4000_69
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 69 of the table 4000
@@ -2164,6 +2378,8 @@ OamList_B01_4000_69::
 ; OamList_B01_4000_6A
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6A of the table 4000
@@ -2181,6 +2397,8 @@ OamList_B01_4000_6A::
 ; OamList_B01_4000_6B
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6B of the table 4000
@@ -2198,6 +2416,8 @@ OamList_B01_4000_6B::
 ; OamList_B01_4000_6C
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6C of the table 4000
@@ -2215,6 +2435,8 @@ OamList_B01_4000_6C::
 ; OamList_B01_4000_6D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6D of the table 4000
@@ -2232,6 +2454,8 @@ OamList_B01_4000_6D::
 ; OamList_B01_4000_6E
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6E of the table 4000
@@ -2247,6 +2471,8 @@ OamList_B01_4000_6E::
 ; OamList_B01_4000_6F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 6F of the table 4000
@@ -2262,6 +2488,8 @@ OamList_B01_4000_6F::
 ; OamList_B01_4000_70
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 70 of the table 4000
@@ -2277,6 +2505,8 @@ OamList_B01_4000_70::
 ; OamList_B01_4000_71
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 71 of the table 4000
@@ -2292,6 +2522,8 @@ OamList_B01_4000_71::
 ; OamList_B01_4000_72
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 72 of the table 4000
@@ -2307,6 +2539,8 @@ OamList_B01_4000_72::
 ; OamList_B01_4000_73
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 73 of the table 4000
@@ -2322,6 +2556,8 @@ OamList_B01_4000_73::
 ; OamList_B01_4000_74
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 74 of the table 4000
@@ -2339,6 +2575,8 @@ OamList_B01_4000_74::
 ; OamList_B01_4000_75
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 75 of the table 4000
@@ -2354,6 +2592,8 @@ OamList_B01_4000_75::
 ; OamList_B01_4000_76
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 76 of the table 4000
@@ -2369,6 +2609,8 @@ OamList_B01_4000_76::
 ; OamList_B01_4000_77
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 77 of the table 4000
@@ -2388,6 +2630,8 @@ OamList_B01_4000_77::
 ; OamList_B01_4000_78
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 78 of the table 4000
@@ -2407,6 +2651,8 @@ OamList_B01_4000_78::
 ; OamList_B01_4000_79
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 79 of the table 4000
@@ -2420,6 +2666,8 @@ OamList_B01_4000_79::
 ; OamList_B01_4000_7A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7A of the table 4000
@@ -2432,6 +2680,8 @@ OamList_B01_4000_7A::
 ; OamList_B01_4000_7B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7B of the table 4000
@@ -2444,6 +2694,8 @@ OamList_B01_4000_7B::
 ; OamList_B01_4000_7C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7C of the table 4000
@@ -2456,6 +2708,8 @@ OamList_B01_4000_7C::
 ; OamList_B01_4000_7D
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7D of the table 4000
@@ -2477,6 +2731,8 @@ OamList_B01_4000_7D::
 ; OamList_B01_4000_7E
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7E of the table 4000
@@ -2490,6 +2746,8 @@ OamList_B01_4000_7E::
 ; OamList_B01_4000_7F
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 7F of the table 4000
@@ -2503,6 +2761,8 @@ OamList_B01_4000_7F::
 ; OamList_B01_4000_80
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 80 of the table 4000
@@ -2516,6 +2776,8 @@ OamList_B01_4000_80::
 ; OamList_B01_4000_81
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 81 of the table 4000
@@ -2529,6 +2791,8 @@ OamList_B01_4000_81::
 ; OamList_B01_4000_82
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 82 of the table 4000
@@ -2542,6 +2806,8 @@ OamList_B01_4000_82::
 ; OamList_B01_4000_83
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 83 of the table 4000
@@ -2555,6 +2821,8 @@ OamList_B01_4000_83::
 ; OamList_B01_4000_84
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 84 of the table 4000
@@ -2568,6 +2836,8 @@ OamList_B01_4000_84::
 ; OamList_B01_4000_85
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 85 of the table 4000
@@ -2581,6 +2851,8 @@ OamList_B01_4000_85::
 ; OamList_B01_4000_86
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 86 of the table 4000
@@ -2594,6 +2866,8 @@ OamList_B01_4000_86::
 ; OamList_B01_4000_87
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 87 of the table 4000
@@ -2607,6 +2881,8 @@ OamList_B01_4000_87::
 ; OamList_B01_4000_88
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 88 of the table 4000
@@ -2628,6 +2904,8 @@ OamList_B01_4000_88::
 ; OamList_B01_4000_89
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 89 of the table 4000
@@ -2649,6 +2927,8 @@ OamList_B01_4000_89::
 ; OamList_B01_4000_8A
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8A of the table 4000
@@ -2670,6 +2950,8 @@ OamList_B01_4000_8A::
 ; OamList_B01_4000_8B
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8B of the table 4000
@@ -2691,6 +2973,8 @@ OamList_B01_4000_8B::
 ; OamList_B01_4000_8C
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8C of the table 4000
@@ -2712,6 +2996,8 @@ OamList_B01_4000_8C::
 ; OamList_B01_4000_8D
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8D of the table 4000
@@ -2733,6 +3019,8 @@ OamList_B01_4000_8D::
 ; OamList_B01_4000_8E
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8E of the table 4000
@@ -2752,6 +3040,8 @@ OamList_B01_4000_8E::
 ; OamList_B01_4000_8F
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 8F of the table 4000
@@ -2771,6 +3061,8 @@ OamList_B01_4000_8F::
 ; OamList_B01_4000_90
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 90 of the table 4000
@@ -2790,6 +3082,8 @@ OamList_B01_4000_90::
 ; OamList_B01_4000_91
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 91 of the table 4000
@@ -2808,6 +3102,8 @@ OamList_B01_4000_91::
 ; OamList_B01_4000_92
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 92 of the table 4000
@@ -2826,6 +3122,8 @@ OamList_B01_4000_92::
 ; OamList_B01_4000_93
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 93 of the table 4000
@@ -2844,6 +3142,8 @@ OamList_B01_4000_93::
 ; OamList_B01_4000_94
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 94 of the table 4000
@@ -2862,6 +3162,8 @@ OamList_B01_4000_94::
 ; OamList_B01_4000_95
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 95 of the table 4000
@@ -2880,6 +3182,8 @@ OamList_B01_4000_95::
 ; OamList_B01_4000_96
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 96 of the table 4000
@@ -2898,6 +3202,8 @@ OamList_B01_4000_96::
 ; OamList_B01_4000_97
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 97 of the table 4000; C: entry $97 of OamPtrTbl_B01_4000 points here, as in the Japanese build (bytes
@@ -2924,6 +3230,8 @@ OamList_B01_4000_97::
 ; OamList_B01_4000_98
 ; -- cross-references, generated from the code --
 ; Data: 61 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 98 of the table 4000; C: entry of the same word table as the Japanese name (structure)
@@ -2995,6 +3303,8 @@ OamList_B01_4000_98::
 ; OamList_B01_4000_99
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 99 of the table 4000; C: entry of the same word table as the Japanese name (structure)
@@ -3062,6 +3372,8 @@ OamList_B01_4000_99::
 ; OamList_B01_4000_9A
 ; -- cross-references, generated from the code --
 ; Data: 61 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9A of the table 4000; C: entry of the same word table as the Japanese name (structure)
@@ -3133,6 +3445,8 @@ OamList_B01_4000_9A::
 ; OamList_B01_4000_9B
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9B of the table 4000; C: entry of the same word table as the Japanese name (structure)
@@ -3200,6 +3514,8 @@ OamList_B01_4000_9B::
 ; OamList_B01_4000_9C
 ; -- cross-references, generated from the code --
 ; Data: 61 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9C of the table 4000; C: entry $9C of OamPtrTbl_B01_4000 points here, as in the Japanese build (bytes
@@ -3272,6 +3588,8 @@ OamList_B01_4000_9C::
 ; OamList_B01_4000_9D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9D of the table 4000
@@ -3307,6 +3625,8 @@ OamList_B01_4000_9D::
 ; OamList_B01_4000_9E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9E of the table 4000
@@ -3342,6 +3662,8 @@ OamList_B01_4000_9E::
 ; OamList_B01_4000_9F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list 9F of the table 4000
@@ -3369,6 +3691,8 @@ OamList_B01_4000_9F::
 ; OamList_B01_4000_A0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A0 of the table 4000
@@ -3396,6 +3720,8 @@ OamList_B01_4000_A0::
 ; OamList_B01_4000_A1
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A1 of the table 4000
@@ -3423,6 +3749,8 @@ OamList_B01_4000_A1::
 ; OamList_B01_4000_A2
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A2 of the table 4000
@@ -3442,6 +3770,8 @@ OamList_B01_4000_A2::
 ; OamList_B01_4000_A3
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A3 of the table 4000
@@ -3461,6 +3791,8 @@ OamList_B01_4000_A3::
 ; OamList_B01_4000_A4
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A4 of the table 4000
@@ -3480,6 +3812,8 @@ OamList_B01_4000_A4::
 ; OamList_B01_4000_A5
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A5 of the table 4000
@@ -3499,6 +3833,8 @@ OamList_B01_4000_A5::
 ; OamList_B01_4000_A6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A6 of the table 4000
@@ -3526,6 +3862,8 @@ OamList_B01_4000_A6::
 ; OamList_B01_4000_A7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A7 of the table 4000
@@ -3553,6 +3891,8 @@ OamList_B01_4000_A7::
 ; OamList_B01_4000_A8
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A8 of the table 4000
@@ -3580,6 +3920,8 @@ OamList_B01_4000_A8::
 ; OamList_B01_4000_A9
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list A9 of the table 4000
@@ -3607,6 +3949,8 @@ OamList_B01_4000_A9::
 ; OamList_B01_4000_AA
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AA of the table 4000
@@ -3634,6 +3978,8 @@ OamList_B01_4000_AA::
 ; OamList_B01_4000_AB
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AB of the table 4000
@@ -3661,6 +4007,8 @@ OamList_B01_4000_AB::
 ; OamList_B01_4000_AC
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AC of the table 4000
@@ -3688,6 +4036,8 @@ OamList_B01_4000_AC::
 ; OamList_B01_4000_AD
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AD of the table 4000
@@ -3715,6 +4065,8 @@ OamList_B01_4000_AD::
 ; OamList_B01_4000_AE
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AE of the table 4000
@@ -3742,6 +4094,8 @@ OamList_B01_4000_AE::
 ; OamList_B01_4000_AF
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list AF of the table 4000
@@ -3769,6 +4123,8 @@ OamList_B01_4000_AF::
 ; OamList_B01_4000_B0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B0 of the table 4000
@@ -3796,6 +4152,8 @@ OamList_B01_4000_B0::
 ; OamList_B01_4000_B1
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B1 of the table 4000
@@ -3823,6 +4181,8 @@ OamList_B01_4000_B1::
 ; OamList_B01_4000_B2
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B2 of the table 4000
@@ -3850,6 +4210,8 @@ OamList_B01_4000_B2::
 ; OamList_B01_4000_B3
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B3 of the table 4000
@@ -3877,6 +4239,8 @@ OamList_B01_4000_B3::
 ; OamList_B01_4000_B4
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B4 of the table 4000
@@ -3904,6 +4268,8 @@ OamList_B01_4000_B4::
 ; OamList_B01_4000_B5
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B5 of the table 4000
@@ -3931,6 +4297,8 @@ OamList_B01_4000_B5::
 ; OamList_B01_4000_B6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B6 of the table 4000
@@ -3958,6 +4326,8 @@ OamList_B01_4000_B6::
 ; OamList_B01_4000_B7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B7 of the table 4000
@@ -3985,6 +4355,8 @@ OamList_B01_4000_B7::
 ; OamList_B01_4000_B8
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B8 of the table 4000
@@ -4012,6 +4384,8 @@ OamList_B01_4000_B8::
 ; OamList_B01_4000_B9
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list B9 of the table 4000
@@ -4039,6 +4413,8 @@ OamList_B01_4000_B9::
 ; OamList_B01_4000_BA
 ; -- cross-references, generated from the code --
 ; Data: 101 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BA of the table 4000
@@ -4150,6 +4526,8 @@ OamList_B01_4000_BA::
 ; OamList_B01_4000_BB
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BB of the table 4000
@@ -4177,6 +4555,8 @@ OamList_B01_4000_BB::
 ; OamList_B01_4000_BC
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BC of the table 4000
@@ -4204,6 +4584,8 @@ OamList_B01_4000_BC::
 ; OamList_B01_4000_BD
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BD of the table 4000
@@ -4231,6 +4613,8 @@ OamList_B01_4000_BD::
 ; OamList_B01_4000_BE
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BE of the table 4000
@@ -4258,6 +4642,8 @@ OamList_B01_4000_BE::
 ; OamList_B01_4000_BF
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list BF of the table 4000
@@ -4293,6 +4679,8 @@ OamList_B01_4000_BF::
 ; OamList_B01_4000_C0
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C0 of the table 4000
@@ -4328,6 +4716,8 @@ OamList_B01_4000_C0::
 ; OamList_B01_4000_C1
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C1 of the table 4000
@@ -4363,6 +4753,8 @@ OamList_B01_4000_C1::
 ; OamList_B01_4000_C2
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C2 of the table 4000
@@ -4398,6 +4790,8 @@ OamList_B01_4000_C2::
 ; OamList_B01_4000_C3
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C3 of the table 4000
@@ -4425,6 +4819,8 @@ OamList_B01_4000_C3::
 ; OamList_B01_4000_C4
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C4 of the table 4000
@@ -4452,6 +4848,8 @@ OamList_B01_4000_C4::
 ; OamList_B01_4000_C5
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C5 of the table 4000
@@ -4479,6 +4877,8 @@ OamList_B01_4000_C5::
 ; OamList_B01_4000_C6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C6 of the table 4000
@@ -4506,6 +4906,8 @@ OamList_B01_4000_C6::
 ; OamList_B01_4000_C7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C7 of the table 4000
@@ -4533,6 +4935,8 @@ OamList_B01_4000_C7::
 ; OamList_B01_4000_C8
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C8 of the table 4000
@@ -4560,6 +4964,8 @@ OamList_B01_4000_C8::
 ; OamList_B01_4000_C9
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list C9 of the table 4000
@@ -4587,6 +4993,8 @@ OamList_B01_4000_C9::
 ; OamList_B01_4000_CA
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CA of the table 4000
@@ -4618,6 +5026,8 @@ OamList_B01_4000_CA::
 ; OamList_B01_4000_CB
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CB of the table 4000
@@ -4653,6 +5063,8 @@ OamList_B01_4000_CB::
 ; OamList_B01_4000_CC
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CC of the table 4000
@@ -4688,6 +5100,8 @@ OamList_B01_4000_CC::
 ; OamList_B01_4000_CD
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CD of the table 4000
@@ -4723,6 +5137,8 @@ OamList_B01_4000_CD::
 ; OamList_B01_4000_CE
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CE of the table 4000
@@ -4746,6 +5162,8 @@ OamList_B01_4000_CE::
 ; OamList_B01_4000_CF
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list CF of the table 4000
@@ -4773,6 +5191,8 @@ OamList_B01_4000_CF::
 ; OamList_B01_4000_D0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D0 of the table 4000
@@ -4800,6 +5220,8 @@ OamList_B01_4000_D0::
 ; OamList_B01_4000_D1
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D1 of the table 4000
@@ -4827,6 +5249,8 @@ OamList_B01_4000_D1::
 ; OamList_B01_4000_D2
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D2 of the table 4000
@@ -4854,6 +5278,8 @@ OamList_B01_4000_D2::
 ; OamList_B01_4000_D3
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D3 of the table 4000
@@ -4881,6 +5307,8 @@ OamList_B01_4000_D3::
 ; OamList_B01_4000_D4
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D4 of the table 4000
@@ -4908,6 +5336,8 @@ OamList_B01_4000_D4::
 ; OamList_B01_4000_D5
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D5 of the table 4000
@@ -4927,6 +5357,8 @@ OamList_B01_4000_D5::
 ; OamList_B01_4000_D6
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D6 of the table 4000
@@ -4946,6 +5378,8 @@ OamList_B01_4000_D6::
 ; OamList_B01_4000_D7
 ; -- cross-references, generated from the code --
 ; Data: 101 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D7 of the table 4000
@@ -5057,6 +5491,8 @@ OamList_B01_4000_D7::
 ; OamList_B01_4000_D8
 ; -- cross-references, generated from the code --
 ; Data: 105 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D8 of the table 4000
@@ -5172,6 +5608,8 @@ OamList_B01_4000_D8::
 ; OamList_B01_4000_D9
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list D9 of the table 4000
@@ -5295,6 +5733,8 @@ OamList_B01_4000_D9::
 ; OamList_B01_4000_DA
 ; -- cross-references, generated from the code --
 ; Data: 121 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DA of the table 4000
@@ -5426,6 +5866,8 @@ OamList_B01_4000_DA::
 ; OamList_B01_4000_DB
 ; -- cross-references, generated from the code --
 ; Data: 145 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DB of the table 4000
@@ -5581,6 +6023,8 @@ OamList_B01_4000_DB::
 ; OamList_B01_4000_DC
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DC of the table 4000
@@ -5600,6 +6044,8 @@ OamList_B01_4000_DC::
 ; OamList_B01_4000_DD
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DD of the table 4000
@@ -5635,6 +6081,8 @@ OamList_B01_4000_DD::
 ; OamList_B01_4000_DE
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DE of the table 4000
@@ -5670,6 +6118,8 @@ OamList_B01_4000_DE::
 ; OamList_B01_4000_DF
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list DF of the table 4000
@@ -5689,6 +6139,8 @@ OamList_B01_4000_DF::
 ; OamList_B01_4000_E0
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E0 of the table 4000
@@ -5712,6 +6164,8 @@ OamList_B01_4000_E0::
 ; OamList_B01_4000_E1
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E1 of the table 4000
@@ -5735,6 +6189,8 @@ OamList_B01_4000_E1::
 ; OamList_B01_4000_E2
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E2 of the table 4000
@@ -5758,6 +6214,8 @@ OamList_B01_4000_E2::
 ; OamList_B01_4000_E3
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E3 of the table 4000
@@ -5817,6 +6275,8 @@ OamList_B01_4000_E3::
 ; OamList_B01_4000_E4
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E4 of the table 4000
@@ -5876,6 +6336,8 @@ OamList_B01_4000_E4::
 ; OamList_B01_4000_E5
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E5 of the table 4000
@@ -5951,6 +6413,8 @@ OamList_B01_4000_E5::
 ; OamList_B01_4000_E6
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E6 of the table 4000
@@ -6026,6 +6490,8 @@ OamList_B01_4000_E6::
 ; OamList_B01_4000_E7
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E7 of the table 4000; C: entry $E7 of OamPtrTbl_B01_4000 points here, as in the Japanese build (bytes
@@ -6067,6 +6533,8 @@ OamList_01_5AEA_EditMenu_DrawBlinker::
 ; OamList_B01_4000_E8
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E8 of the table 4000
@@ -6082,6 +6550,8 @@ OamList_B01_4000_E8::
 ; OamList_B01_4000_E9
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list E9 of the table 4000
@@ -6097,6 +6567,8 @@ OamList_B01_4000_E9::
 ; OamList_B01_4000_EA
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EA of the table 4000
@@ -6112,6 +6584,8 @@ OamList_B01_4000_EA::
 ; OamList_B01_4000_EB
 ; -- cross-references, generated from the code --
 ; Data: 69 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EB of the table 4000
@@ -6191,6 +6665,8 @@ OamList_B01_4000_EB::
 ; OamList_B01_4000_EC
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EC of the table 4000
@@ -6218,6 +6694,8 @@ OamList_B01_4000_EC::
 ; OamList_B01_4000_ED
 ; -- cross-references, generated from the code --
 ; Data: 61 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list ED of the table 4000
@@ -6289,6 +6767,8 @@ OamList_B01_4000_ED::
 ; OamList_B01_4000_EE
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EE of the table 4000
@@ -6316,6 +6796,8 @@ OamList_B01_4000_EE::
 ; OamList_B01_4000_EF
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list EF of the table 4000
@@ -6343,6 +6825,8 @@ OamList_B01_4000_EF::
 ; OamList_B01_4000_F0
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F0 of the table 4000
@@ -6378,6 +6862,8 @@ OamList_B01_4000_F0::
 ; OamList_B01_4000_F1
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F1 of the table 4000
@@ -6413,6 +6899,8 @@ OamList_B01_4000_F1::
 ; OamList_B01_4000_F2
 ; -- cross-references, generated from the code --
 ; Data: 145 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F2 of the table 4000
@@ -6568,6 +7056,8 @@ OamList_B01_4000_F2::
 ; OamList_B01_4000_F3
 ; -- cross-references, generated from the code --
 ; Data: 133 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F3 of the table 4000
@@ -6711,6 +7201,8 @@ OamList_B01_4000_F3::
 ; OamList_B01_4000_F4
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F4 of the table 4000
@@ -6730,6 +7222,8 @@ OamList_B01_4000_F4::
 ; OamList_B01_4000_F5
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F5 of the table 4000
@@ -6749,6 +7243,8 @@ OamList_B01_4000_F5::
 ; OamList_B01_4000_F6
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F6 of the table 4000
@@ -6764,6 +7260,8 @@ OamList_B01_4000_F6::
 ; OamList_B01_4000_F7
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F7 of the table 4000
@@ -6783,6 +7281,8 @@ OamList_B01_4000_F7::
 ; OamList_B01_4000_F8
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $01 state $00, mode $01 state $01, mode $01 state $04, mode $01 state $07, mode $04 state $01,
+;     mode $05 state $01 (+ 66 more)
 ; Listed in: OamPtrTbl_B01_4000
 ; ================================================================================================================
 ; C: OAM list F8 of the table 4000
@@ -6798,6 +7298,8 @@ OamList_B01_4000_F8::
 ; OamPtrTbl_B01_5D2B
 ; -- cross-references, generated from the code --
 ; Data: 492 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 28 more)
 ; Address taken by: Oam_AddMeta_B01_5D2B, Oam_AddMetaTile_B01_5D2B_Dead
 ; ================================================================================================================
 ; C: 246 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
@@ -7056,6 +7558,8 @@ OamPtrTbl_B01_5D2B::
 ; OamList_B01_5D2B_00
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 00 of the table 5D47
@@ -7091,6 +7595,8 @@ OamList_B01_5D2B_00::
 ; OamList_B01_5D2B_01
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 01 of the table 5D47
@@ -7126,6 +7632,8 @@ OamList_B01_5D2B_01::
 ; OamList_B01_5D2B_02
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 02 of the table 5D47
@@ -7161,6 +7669,8 @@ OamList_B01_5D2B_02::
 ; OamList_B01_5D2B_03
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 03 of the table 5D47
@@ -7196,6 +7706,8 @@ OamList_B01_5D2B_03::
 ; OamList_B01_5D2B_04
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 04 of the table 5D47
@@ -7231,6 +7743,8 @@ OamList_B01_5D2B_04::
 ; OamList_B01_5D2B_05
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 05 of the table 5D47
@@ -7266,6 +7780,8 @@ OamList_B01_5D2B_05::
 ; OamList_B01_5D2B_06
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 06 of the table 5D47
@@ -7301,6 +7817,8 @@ OamList_B01_5D2B_06::
 ; OamList_B01_5D2B_07
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 07 of the table 5D47
@@ -7336,6 +7854,8 @@ OamList_B01_5D2B_07::
 ; OamList_B01_5D2B_08
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 08 of the table 5D47
@@ -7371,6 +7891,8 @@ OamList_B01_5D2B_08::
 ; OamList_B01_5D2B_09
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 09 of the table 5D47
@@ -7406,6 +7928,8 @@ OamList_B01_5D2B_09::
 ; OamList_B01_5D2B_0A
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 0A of the table 5D47
@@ -7441,6 +7965,8 @@ OamList_B01_5D2B_0A::
 ; OamList_B01_5D2B_0B
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 0B of the table 5D47
@@ -7476,6 +8002,8 @@ OamList_B01_5D2B_0B::
 ; OamList_B01_5D2B_0C
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 0C of the table 5D47
@@ -7511,6 +8039,8 @@ OamList_B01_5D2B_0C::
 ; OamList_B01_5D2B_0D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 0D of the table 5D47
@@ -7546,6 +8076,8 @@ OamList_B01_5D2B_0D::
 ; OamList_B01_5D2B_0E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 0E of the table 5D47
@@ -7581,6 +8113,8 @@ OamList_B01_5D2B_0E::
 ; OamList_B01_5D2B_0F
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 0F of the table 5D47
@@ -7616,6 +8150,8 @@ OamList_B01_5D2B_0F::
 ; OamList_B01_5D2B_10
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 10 of the table 5D47
@@ -7651,6 +8187,8 @@ OamList_B01_5D2B_10::
 ; OamList_B01_5D2B_11
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 11 of the table 5D47
@@ -7686,6 +8224,8 @@ OamList_B01_5D2B_11::
 ; OamList_B01_5D2B_12
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 12 of the table 5D47
@@ -7721,6 +8261,8 @@ OamList_B01_5D2B_12::
 ; OamList_B01_5D2B_13
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 13 of the table 5D47
@@ -7756,6 +8298,8 @@ OamList_B01_5D2B_13::
 ; OamList_B01_5D2B_14
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 14 of the table 5D47
@@ -7791,6 +8335,8 @@ OamList_B01_5D2B_14::
 ; OamList_B01_5D2B_15
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 15 of the table 5D47
@@ -7826,6 +8372,8 @@ OamList_B01_5D2B_15::
 ; OamList_B01_5D2B_16
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 16 of the table 5D47
@@ -7861,6 +8409,8 @@ OamList_B01_5D2B_16::
 ; OamList_B01_5D2B_17
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 17 of the table 5D47
@@ -7896,6 +8446,8 @@ OamList_B01_5D2B_17::
 ; OamList_B01_5D2B_18
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 18 of the table 5D47
@@ -7931,6 +8483,8 @@ OamList_B01_5D2B_18::
 ; OamList_B01_5D2B_19
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 19 of the table 5D47
@@ -7966,6 +8520,8 @@ OamList_B01_5D2B_19::
 ; OamList_B01_5D2B_1A
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 1A of the table 5D47
@@ -8001,6 +8557,8 @@ OamList_B01_5D2B_1A::
 ; OamList_B01_5D2B_1B
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 1B of the table 5D47
@@ -8036,6 +8594,8 @@ OamList_B01_5D2B_1B::
 ; OamList_B01_5D2B_1C
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 1C of the table 5D47
@@ -8071,6 +8631,8 @@ OamList_B01_5D2B_1C::
 ; OamList_B01_5D2B_1D
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 1D of the table 5D47
@@ -8106,6 +8668,8 @@ OamList_B01_5D2B_1D::
 ; OamList_B01_5D2B_1E
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 1E of the table 5D47
@@ -8141,6 +8705,8 @@ OamList_B01_5D2B_1E::
 ; OamList_B01_5D2B_1F
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 1F of the table 5D47
@@ -8176,6 +8742,8 @@ OamList_B01_5D2B_1F::
 ; OamList_B01_5D2B_20
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 20 of the table 5D47
@@ -8211,6 +8779,8 @@ OamList_B01_5D2B_20::
 ; OamList_B01_5D2B_21
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 21 of the table 5D47
@@ -8246,6 +8816,8 @@ OamList_B01_5D2B_21::
 ; OamList_B01_5D2B_22
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 22 of the table 5D47
@@ -8281,6 +8853,8 @@ OamList_B01_5D2B_22::
 ; OamList_B01_5D2B_23
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 23 of the table 5D47
@@ -8316,6 +8890,8 @@ OamList_B01_5D2B_23::
 ; OamList_B01_5D2B_24
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 24 of the table 5D47
@@ -8351,6 +8927,8 @@ OamList_B01_5D2B_24::
 ; OamList_B01_5D2B_25
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 25 of the table 5D47
@@ -8386,6 +8964,8 @@ OamList_B01_5D2B_25::
 ; OamList_B01_5D2B_26
 ; -- cross-references, generated from the code --
 ; Data: 61 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 26 of the table 5D47; C: entry $26 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
@@ -8459,6 +9039,8 @@ OamList_B01_5D2B_26::
 ; OamList_B01_5D2B_27
 ; -- cross-references, generated from the code --
 ; Data: 85 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 27 of the table 5D47; C: entry $27 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
@@ -8555,6 +9137,8 @@ OamList_B01_5D2B_27::
 ; OamList_B01_5D2B_28
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 28 of the table 5D47
@@ -8574,6 +9158,8 @@ OamList_B01_5D2B_28::
 ; OamList_B01_5D2B_29
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 29 of the table 5D47
@@ -8593,6 +9179,8 @@ OamList_B01_5D2B_29::
 ; OamList_B01_5D2B_2A
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 2A of the table 5D47
@@ -8612,6 +9200,8 @@ OamList_B01_5D2B_2A::
 ; OamList_B01_5D2B_2B
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 2B of the table 5D47
@@ -8631,6 +9221,8 @@ OamList_B01_5D2B_2B::
 ; OamList_B01_5D2B_2C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 2C of the table 5D47
@@ -8650,6 +9242,8 @@ OamList_B01_5D2B_2C::
 ; OamList_B01_5D2B_2D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 2D of the table 5D47
@@ -8669,6 +9263,8 @@ OamList_B01_5D2B_2D::
 ; OamList_B01_5D2B_2E
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 2E of the table 5D47
@@ -8688,6 +9284,8 @@ OamList_B01_5D2B_2E::
 ; OamList_B01_5D2B_2F
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 2F of the table 5D47
@@ -8707,6 +9305,8 @@ OamList_B01_5D2B_2F::
 ; OamList_B01_5D2B_30
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 30 of the table 5D47
@@ -8726,6 +9326,8 @@ OamList_B01_5D2B_30::
 ; OamList_B01_5D2B_31
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 31 of the table 5D47
@@ -8745,6 +9347,8 @@ OamList_B01_5D2B_31::
 ; OamList_B01_5D2B_32
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 32 of the table 5D47
@@ -8764,6 +9368,8 @@ OamList_B01_5D2B_32::
 ; OamList_B01_5D2B_33
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 33 of the table 5D47
@@ -8783,6 +9389,8 @@ OamList_B01_5D2B_33::
 ; OamList_B01_5D2B_34
 ; -- cross-references, generated from the code --
 ; Data: 49 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 34 of the table 5D47; C: entry $34 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
@@ -8844,6 +9452,8 @@ OamList_B01_5D2B_34::
 ; OamList_B01_5D2B_35
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 35 of the table 5D47
@@ -8859,6 +9469,8 @@ OamList_B01_5D2B_35::
 ; OamList_B01_5D2B_36
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 36 of the table 5D47
@@ -8874,6 +9486,8 @@ OamList_B01_5D2B_36::
 ; OamList_B01_5D2B_37
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 37 of the table 5D47
@@ -8901,6 +9515,8 @@ OamList_B01_5D2B_37::
 ; OamList_B01_5D2B_38
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 38 of the table 5D47
@@ -8968,6 +9584,8 @@ OamList_B01_5D2B_38::
 ; OamList_B01_5D2B_39
 ; -- cross-references, generated from the code --
 ; Data: 57 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 39 of the table 5D47
@@ -9035,6 +9653,8 @@ OamList_B01_5D2B_39::
 ; OamList_B01_5D2B_3A
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 3A of the table 5D47
@@ -9110,6 +9730,8 @@ OamList_B01_5D2B_3A::
 ; OamList_B01_5D2B_3B
 ; -- cross-references, generated from the code --
 ; Data: 65 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 3B of the table 5D47
@@ -9185,6 +9807,8 @@ OamList_B01_5D2B_3B::
 ; OamList_B01_5D2B_3C
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 3C of the table 5D47
@@ -9208,6 +9832,8 @@ OamList_B01_5D2B_3C::
 ; OamList_B01_5D2B_3D
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 3D of the table 5D47
@@ -9231,6 +9857,8 @@ OamList_B01_5D2B_3D::
 ; OamList_B01_5D2B_3E
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 3E of the table 5D47
@@ -9258,6 +9886,8 @@ OamList_B01_5D2B_3E::
 ; OamList_B01_5D2B_3F
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 3F of the table 5D47
@@ -9285,6 +9915,8 @@ OamList_B01_5D2B_3F::
 ; OamList_B01_5D2B_40
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 40 of the table 5D47
@@ -9332,6 +9964,8 @@ OamList_B01_5D2B_40::
 ; OamList_B01_5D2B_41
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 41 of the table 5D47
@@ -9379,6 +10013,8 @@ OamList_B01_5D2B_41::
 ; OamList_B01_5D2B_42
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 42 of the table 5D47
@@ -9398,6 +10034,8 @@ OamList_B01_5D2B_42::
 ; OamList_B01_5D2B_43
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 43 of the table 5D47
@@ -9417,6 +10055,8 @@ OamList_B01_5D2B_43::
 ; OamList_B01_5D2B_44
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 44 of the table 5D47
@@ -9436,6 +10076,8 @@ OamList_B01_5D2B_44::
 ; OamList_B01_5D2B_45
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 45 of the table 5D47
@@ -9463,6 +10105,8 @@ OamList_B01_5D2B_45::
 ; OamList_B01_5D2B_46
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 46 of the table 5D47
@@ -9490,6 +10134,8 @@ OamList_B01_5D2B_46::
 ; OamList_B01_5D2B_47
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 47 of the table 5D47
@@ -9517,6 +10163,8 @@ OamList_B01_5D2B_47::
 ; OamList_B01_5D2B_48
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 48 of the table 5D47
@@ -9544,6 +10192,8 @@ OamList_B01_5D2B_48::
 ; OamList_B01_5D2B_49
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 49 of the table 5D47
@@ -9571,6 +10221,8 @@ OamList_B01_5D2B_49::
 ; OamList_B01_5D2B_4A
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 4A of the table 5D47
@@ -9598,6 +10250,8 @@ OamList_B01_5D2B_4A::
 ; OamList_B01_5D2B_4B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 4B of the table 5D47
@@ -9625,6 +10279,8 @@ OamList_B01_5D2B_4B::
 ; OamList_B01_5D2B_4C
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 4C of the table 5D47
@@ -9652,6 +10308,8 @@ OamList_B01_5D2B_4C::
 ; OamList_B01_5D2B_4D
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 4D of the table 5D47
@@ -9679,6 +10337,8 @@ OamList_B01_5D2B_4D::
 ; OamList_B01_5D2B_4E
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 4E of the table 5D47; C: entry $4E of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
@@ -9731,6 +10391,8 @@ OamList_B01_5D2B_4E::
 ; OamList_B01_5D2B_4F
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 4F of the table 5D47
@@ -9750,6 +10412,8 @@ OamList_B01_5D2B_4F::
 ; OamList_B01_5D2B_50
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 50 of the table 5D47
@@ -9769,6 +10433,8 @@ OamList_B01_5D2B_50::
 ; OamList_B01_5D2B_51
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 51 of the table 5D47
@@ -9788,6 +10454,8 @@ OamList_B01_5D2B_51::
 ; OamList_B01_5D2B_52
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 52 of the table 5D47
@@ -9807,6 +10475,8 @@ OamList_B01_5D2B_52::
 ; OamList_B01_5D2B_53
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 53 of the table 5D47
@@ -9826,6 +10496,8 @@ OamList_B01_5D2B_53::
 ; OamList_B01_5D2B_54
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 54 of the table 5D47
@@ -9845,6 +10517,8 @@ OamList_B01_5D2B_54::
 ; OamList_B01_5D2B_55
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 55 of the table 5D47
@@ -9864,6 +10538,8 @@ OamList_B01_5D2B_55::
 ; OamList_B01_5D2B_56
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 56 of the table 5D47
@@ -9883,6 +10559,8 @@ OamList_B01_5D2B_56::
 ; OamList_B01_5D2B_57
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 57 of the table 5D47
@@ -9902,6 +10580,8 @@ OamList_B01_5D2B_57::
 ; OamList_B01_5D2B_58
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 58 of the table 5D47
@@ -9921,6 +10601,8 @@ OamList_B01_5D2B_58::
 ; OamList_B01_5D2B_59
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 59 of the table 5D47
@@ -9940,6 +10622,8 @@ OamList_B01_5D2B_59::
 ; OamList_B01_5D2B_5A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 5A of the table 5D47
@@ -9955,6 +10639,8 @@ OamList_B01_5D2B_5A::
 ; OamList_B01_5D2B_5B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 5B of the table 5D47
@@ -9970,6 +10656,8 @@ OamList_B01_5D2B_5B::
 ; OamList_B01_5D2B_5C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 5C of the table 5D47
@@ -9989,6 +10677,8 @@ OamList_B01_5D2B_5C::
 ; OamList_B01_5D2B_5D
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 5D of the table 5D47
@@ -10004,6 +10694,8 @@ OamList_B01_5D2B_5D::
 ; OamList_B01_5D2B_5E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 5E of the table 5D47
@@ -10019,6 +10711,8 @@ OamList_B01_5D2B_5E::
 ; OamList_B01_5D2B_5F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 5F of the table 5D47
@@ -10034,6 +10728,8 @@ OamList_B01_5D2B_5F::
 ; OamList_B01_5D2B_60
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 60 of the table 5D47
@@ -10049,6 +10745,8 @@ OamList_B01_5D2B_60::
 ; OamList_B01_5D2B_61
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 61 of the table 5D47
@@ -10064,6 +10762,8 @@ OamList_B01_5D2B_61::
 ; OamList_B01_5D2B_62
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 62 of the table 5D47
@@ -10203,6 +10903,8 @@ OamList_B01_5D2B_62::
 ; OamList_B01_5D2B_63
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 63 of the table 5D47
@@ -10342,6 +11044,8 @@ OamList_B01_5D2B_63::
 ; OamList_B01_5D2B_64
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 64 of the table 5D47
@@ -10481,6 +11185,8 @@ OamList_B01_5D2B_64::
 ; OamList_B01_5D2B_65
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 65 of the table 5D47
@@ -10604,6 +11310,8 @@ OamList_B01_5D2B_65::
 ; OamList_B01_5D2B_66
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 66 of the table 5D47
@@ -10727,6 +11435,8 @@ OamList_B01_5D2B_66::
 ; OamList_B01_5D2B_67
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 67 of the table 5D47
@@ -10850,6 +11560,8 @@ OamList_B01_5D2B_67::
 ; OamList_B01_5D2B_68
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 68 of the table 5D47
@@ -10989,6 +11701,8 @@ OamList_B01_5D2B_68::
 ; OamList_B01_5D2B_69
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 69 of the table 5D47
@@ -11128,6 +11842,8 @@ OamList_B01_5D2B_69::
 ; OamList_B01_5D2B_6A
 ; -- cross-references, generated from the code --
 ; Data: 129 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 6A of the table 5D47
@@ -11267,6 +11983,8 @@ OamList_B01_5D2B_6A::
 ; OamList_B01_5D2B_6B
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 6B of the table 5D47
@@ -11390,6 +12108,8 @@ OamList_B01_5D2B_6B::
 ; OamList_B01_5D2B_6C
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 6C of the table 5D47
@@ -11513,6 +12233,8 @@ OamList_B01_5D2B_6C::
 ; OamList_B01_5D2B_6D
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 6D of the table 5D47
@@ -11636,6 +12358,8 @@ OamList_B01_5D2B_6D::
 ; OamList_B01_5D2B_6E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 6E of the table 5D47
@@ -11651,6 +12375,8 @@ OamList_B01_5D2B_6E::
 ; OamList_B01_5D2B_6F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 6F of the table 5D47
@@ -11666,6 +12392,8 @@ OamList_B01_5D2B_6F::
 ; OamList_B01_5D2B_70
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 70 of the table 5D47
@@ -11681,6 +12409,8 @@ OamList_B01_5D2B_70::
 ; OamList_B01_5D2B_71
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 71 of the table 5D47
@@ -11696,6 +12426,8 @@ OamList_B01_5D2B_71::
 ; OamList_B01_5D2B_72
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 72 of the table 5D47
@@ -11711,6 +12443,8 @@ OamList_B01_5D2B_72::
 ; OamList_B01_5D2B_73
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 73 of the table 5D47
@@ -11726,6 +12460,8 @@ OamList_B01_5D2B_73::
 ; OamList_B01_5D2B_74
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 74 of the table 5D47
@@ -11741,6 +12477,8 @@ OamList_B01_5D2B_74::
 ; OamList_B01_5D2B_75
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 75 of the table 5D47
@@ -11756,6 +12494,8 @@ OamList_B01_5D2B_75::
 ; OamList_B01_5D2B_76
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 76 of the table 5D47
@@ -11771,6 +12511,8 @@ OamList_B01_5D2B_76::
 ; OamList_B01_5D2B_77
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 77 of the table 5D47
@@ -11786,6 +12528,8 @@ OamList_B01_5D2B_77::
 ; OamList_B01_5D2B_78
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 78 of the table 5D47
@@ -11801,6 +12545,8 @@ OamList_B01_5D2B_78::
 ; OamList_B01_5D2B_79
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 79 of the table 5D47
@@ -11816,6 +12562,8 @@ OamList_B01_5D2B_79::
 ; OamList_B01_5D2B_7A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 7A of the table 5D47
@@ -11831,6 +12579,8 @@ OamList_B01_5D2B_7A::
 ; OamList_B01_5D2B_7B
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 7B of the table 5D47
@@ -11846,6 +12596,8 @@ OamList_B01_5D2B_7B::
 ; OamList_B01_5D2B_7C
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 7C of the table 5D47
@@ -11861,6 +12613,8 @@ OamList_B01_5D2B_7C::
 ; OamList_B01_5D2B_7D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 7D of the table 5D47
@@ -11880,6 +12634,8 @@ OamList_B01_5D2B_7D::
 ; OamList_B01_5D2B_7E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 7E of the table 5D47
@@ -11895,6 +12651,8 @@ OamList_B01_5D2B_7E::
 ; OamList_B01_5D2B_7F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 7F of the table 5D47
@@ -11910,6 +12668,8 @@ OamList_B01_5D2B_7F::
 ; OamList_B01_5D2B_80
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 80 of the table 5D47
@@ -11925,6 +12685,8 @@ OamList_B01_5D2B_80::
 ; OamList_B01_5D2B_81
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 81 of the table 5D47
@@ -11940,6 +12702,8 @@ OamList_B01_5D2B_81::
 ; OamList_B01_5D2B_82
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 82 of the table 5D47
@@ -11955,6 +12719,8 @@ OamList_B01_5D2B_82::
 ; OamList_B01_5D2B_83
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 83 of the table 5D47
@@ -11970,6 +12736,8 @@ OamList_B01_5D2B_83::
 ; OamList_B01_5D2B_84
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 84 of the table 5D47
@@ -11985,6 +12753,8 @@ OamList_B01_5D2B_84::
 ; OamList_B01_5D2B_85
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 85 of the table 5D47
@@ -12000,6 +12770,8 @@ OamList_B01_5D2B_85::
 ; OamList_B01_5D2B_86
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 86 of the table 5D47
@@ -12015,6 +12787,8 @@ OamList_B01_5D2B_86::
 ; OamList_B01_5D2B_87
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 87 of the table 5D47
@@ -12030,6 +12804,8 @@ OamList_B01_5D2B_87::
 ; OamList_B01_5D2B_88
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 88 of the table 5D47
@@ -12045,6 +12821,8 @@ OamList_B01_5D2B_88::
 ; OamList_B01_5D2B_89
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 89 of the table 5D47
@@ -12060,6 +12838,8 @@ OamList_B01_5D2B_89::
 ; OamList_B01_5D2B_8A
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 8A of the table 5D47
@@ -12075,6 +12855,8 @@ OamList_B01_5D2B_8A::
 ; OamList_B01_5D2B_8B
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 8B of the table 5D47
@@ -12102,6 +12884,8 @@ OamList_B01_5D2B_8B::
 ; OamList_B01_5D2B_8C
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 8C of the table 5D47
@@ -12121,6 +12905,8 @@ OamList_B01_5D2B_8C::
 ; OamList_B01_5D2B_8D
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 8D of the table 5D47
@@ -12140,6 +12926,8 @@ OamList_B01_5D2B_8D::
 ; OamList_B01_5D2B_8E
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 8E of the table 5D47
@@ -12155,6 +12943,8 @@ OamList_B01_5D2B_8E::
 ; OamList_B01_5D2B_8F
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 8F of the table 5D47
@@ -12170,6 +12960,8 @@ OamList_B01_5D2B_8F::
 ; OamList_B01_5D2B_90
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 90 of the table 5D47
@@ -12185,6 +12977,8 @@ OamList_B01_5D2B_90::
 ; OamList_B01_5D2B_91
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 91 of the table 5D47
@@ -12200,6 +12994,8 @@ OamList_B01_5D2B_91::
 ; OamList_B01_5D2B_92
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 92 of the table 5D47
@@ -12223,6 +13019,8 @@ OamList_B01_5D2B_92::
 ; OamList_B01_5D2B_93
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 93 of the table 5D47
@@ -12246,6 +13044,8 @@ OamList_B01_5D2B_93::
 ; OamList_B01_5D2B_94
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 94 of the table 5D47
@@ -12269,6 +13069,8 @@ OamList_B01_5D2B_94::
 ; OamList_B01_5D2B_95
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 95 of the table 5D47
@@ -12292,6 +13094,8 @@ OamList_B01_5D2B_95::
 ; OamList_B01_5D2B_96
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 96 of the table 5D47
@@ -12315,6 +13119,8 @@ OamList_B01_5D2B_96::
 ; OamList_B01_5D2B_97
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 97 of the table 5D47
@@ -12338,6 +13144,8 @@ OamList_B01_5D2B_97::
 ; OamList_B01_5D2B_98
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 98 of the table 5D47
@@ -12361,6 +13169,8 @@ OamList_B01_5D2B_98::
 ; OamList_B01_5D2B_99
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 99 of the table 5D47
@@ -12384,6 +13194,8 @@ OamList_B01_5D2B_99::
 ; OamList_B01_5D2B_9A
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 9A of the table 5D47
@@ -12407,6 +13219,8 @@ OamList_B01_5D2B_9A::
 ; OamList_B01_5D2B_9B
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 9B of the table 5D47
@@ -12430,6 +13244,8 @@ OamList_B01_5D2B_9B::
 ; OamList_B01_5D2B_9C
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 9C of the table 5D47
@@ -12453,6 +13269,8 @@ OamList_B01_5D2B_9C::
 ; OamList_B01_5D2B_9D
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 9D of the table 5D47
@@ -12476,6 +13294,8 @@ OamList_B01_5D2B_9D::
 ; OamList_B01_5D2B_9E
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 9E of the table 5D47
@@ -12499,6 +13319,8 @@ OamList_B01_5D2B_9E::
 ; OamList_B01_5D2B_9F
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list 9F of the table 5D47
@@ -12522,6 +13344,8 @@ OamList_B01_5D2B_9F::
 ; OamList_B01_5D2B_A0
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A0 of the table 5D47
@@ -12545,6 +13369,8 @@ OamList_B01_5D2B_A0::
 ; OamList_B01_5D2B_A1
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A1 of the table 5D47
@@ -12568,6 +13394,8 @@ OamList_B01_5D2B_A1::
 ; OamList_B01_5D2B_A2
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A2 of the table 5D47
@@ -12591,6 +13419,8 @@ OamList_B01_5D2B_A2::
 ; OamList_B01_5D2B_A3
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A3 of the table 5D47
@@ -12614,6 +13444,8 @@ OamList_B01_5D2B_A3::
 ; OamList_B01_5D2B_A4
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A4 of the table 5D47
@@ -12633,6 +13465,8 @@ OamList_B01_5D2B_A4::
 ; OamList_B01_5D2B_A5
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A5 of the table 5D47
@@ -12668,6 +13502,8 @@ OamList_B01_5D2B_A5::
 ; OamList_B01_5D2B_A6
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A6 of the table 5D47
@@ -12707,6 +13543,8 @@ OamList_B01_5D2B_A6::
 ; OamList_B01_5D2B_A7
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A7 of the table 5D47; C: entry $A7 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
@@ -12756,6 +13594,8 @@ OamList_01_6EA0_DjEd_DrawPageTabs::
 ; OamList_B01_5D2B_A8
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A8 of the table 5D47
@@ -12775,6 +13615,8 @@ OamList_B01_5D2B_A8::
 ; OamList_B01_5D2B_A9
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list A9 of the table 5D47
@@ -12794,6 +13636,8 @@ OamList_B01_5D2B_A9::
 ; OamList_B01_5D2B_AA
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list AA of the table 5D47
@@ -12817,6 +13661,8 @@ OamList_B01_5D2B_AA::
 ; OamList_B01_5D2B_AB
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list AB of the table 5D47
@@ -12836,6 +13682,8 @@ OamList_B01_5D2B_AB::
 ; OamList_B01_5D2B_AC
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list AC of the table 5D47
@@ -12855,6 +13703,8 @@ OamList_B01_5D2B_AC::
 ; OamList_B01_5D2B_AD
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list AD of the table 5D47
@@ -12874,6 +13724,8 @@ OamList_B01_5D2B_AD::
 ; OamList_B01_5D2B_AE
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list AE of the table 5D47
@@ -12889,6 +13741,8 @@ OamList_B01_5D2B_AE::
 ; OamList_B01_5D2B_AF
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list AF of the table 5D47
@@ -12904,6 +13758,8 @@ OamList_B01_5D2B_AF::
 ; OamList_B01_5D2B_B0
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B0 of the table 5D47
@@ -12931,6 +13787,8 @@ OamList_B01_5D2B_B0::
 ; OamList_B01_5D2B_B1
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B1 of the table 5D47
@@ -12970,6 +13828,8 @@ OamList_B01_5D2B_B1::
 ; OamList_B01_5D2B_B2
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B2 of the table 5D47
@@ -13009,6 +13869,8 @@ OamList_B01_5D2B_B2::
 ; OamList_B01_5D2B_B3
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B3 of the table 5D47
@@ -13056,6 +13918,8 @@ OamList_B01_5D2B_B3::
 ; OamList_B01_5D2B_B4
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B4 of the table 5D47
@@ -13103,6 +13967,8 @@ OamList_B01_5D2B_B4::
 ; OamList_B01_5D2B_B5
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B5 of the table 5D47
@@ -13146,6 +14012,8 @@ OamList_B01_5D2B_B5::
 ; OamList_B01_5D2B_B6
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B6 of the table 5D47
@@ -13189,6 +14057,8 @@ OamList_B01_5D2B_B6::
 ; OamList_B01_5D2B_B7
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B7 of the table 5D47
@@ -13220,6 +14090,8 @@ OamList_B01_5D2B_B7::
 ; OamList_B01_5D2B_B8
 ; -- cross-references, generated from the code --
 ; Data: 21 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B8 of the table 5D47
@@ -13251,6 +14123,8 @@ OamList_B01_5D2B_B8::
 ; OamList_B01_5D2B_B9
 ; -- cross-references, generated from the code --
 ; Data: 29 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list B9 of the table 5D47
@@ -13290,6 +14164,8 @@ OamList_B01_5D2B_B9::
 ; OamList_B01_5D2B_BA
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list BA of the table 5D47
@@ -13317,6 +14193,8 @@ OamList_B01_5D2B_BA::
 ; OamList_B01_5D2B_BB
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list BB of the table 5D47
@@ -13344,6 +14222,8 @@ OamList_B01_5D2B_BB::
 ; OamList_B01_5D2B_BC
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list BC of the table 5D47
@@ -13395,6 +14275,8 @@ OamList_B01_5D2B_BC::
 ; OamList_B01_5D2B_BD
 ; -- cross-references, generated from the code --
 ; Data: 53 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list BD of the table 5D47
@@ -13458,6 +14340,8 @@ OamList_B01_5D2B_BD::
 ; OamList_B01_5D2B_BE
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list BE of the table 5D47
@@ -13509,6 +14393,8 @@ OamList_B01_5D2B_BE::
 ; OamList_B01_5D2B_BF
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list BF of the table 5D47
@@ -13532,6 +14418,8 @@ OamList_B01_5D2B_BF::
 ; OamList_B01_5D2B_C0
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C0 of the table 5D47
@@ -13555,6 +14443,8 @@ OamList_B01_5D2B_C0::
 ; OamList_B01_5D2B_C1
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C1 of the table 5D47
@@ -13578,6 +14468,8 @@ OamList_B01_5D2B_C1::
 ; OamList_B01_5D2B_C2
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C2 of the table 5D47
@@ -13601,6 +14493,8 @@ OamList_B01_5D2B_C2::
 ; OamList_B01_5D2B_C3
 ; -- cross-references, generated from the code --
 ; Data: 53 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C3 of the table 5D47
@@ -13664,6 +14558,8 @@ OamList_B01_5D2B_C3::
 ; OamList_B01_5D2B_C4
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C4 of the table 5D47
@@ -13715,6 +14611,8 @@ OamList_B01_5D2B_C4::
 ; OamList_B01_5D2B_C5
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C5 of the table 5D47
@@ -13738,6 +14636,8 @@ OamList_B01_5D2B_C5::
 ; OamList_B01_5D2B_C6
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C6 of the table 5D47
@@ -13761,6 +14661,8 @@ OamList_B01_5D2B_C6::
 ; OamList_B01_5D2B_C7
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C7 of the table 5D47
@@ -13784,6 +14686,8 @@ OamList_B01_5D2B_C7::
 ; OamList_B01_5D2B_C8
 ; -- cross-references, generated from the code --
 ; Data: 13 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C8 of the table 5D47
@@ -13807,6 +14711,8 @@ OamList_B01_5D2B_C8::
 ; OamList_B01_5D2B_C9
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list C9 of the table 5D47
@@ -13826,6 +14732,8 @@ OamList_B01_5D2B_C9::
 ; OamList_B01_5D2B_CA
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list CA of the table 5D47
@@ -13845,6 +14753,8 @@ OamList_B01_5D2B_CA::
 ; OamList_B01_5D2B_CB
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list CB of the table 5D47
@@ -13864,6 +14774,8 @@ OamList_B01_5D2B_CB::
 ; OamList_B01_5D2B_CC
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list CC of the table 5D47
@@ -13883,6 +14795,8 @@ OamList_B01_5D2B_CC::
 ; OamList_B01_5D2B_CD
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list CD of the table 5D47
@@ -13902,6 +14816,8 @@ OamList_B01_5D2B_CD::
 ; OamList_B01_5D2B_CE
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list CE of the table 5D47
@@ -13921,6 +14837,8 @@ OamList_B01_5D2B_CE::
 ; OamList_B01_5D2B_CF
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list CF of the table 5D47
@@ -13940,6 +14858,8 @@ OamList_B01_5D2B_CF::
 ; OamList_B01_5D2B_D0
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D0 of the table 5D47
@@ -13959,6 +14879,8 @@ OamList_B01_5D2B_D0::
 ; OamList_B01_5D2B_D1
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D1 of the table 5D47
@@ -13974,6 +14896,8 @@ OamList_B01_5D2B_D1::
 ; OamList_B01_5D2B_D2
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D2 of the table 5D47
@@ -13989,6 +14913,8 @@ OamList_B01_5D2B_D2::
 ; OamList_B01_5D2B_D3
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D3 of the table 5D47
@@ -14008,6 +14934,8 @@ OamList_B01_5D2B_D3::
 ; OamList_B01_5D2B_D4
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D4 of the table 5D47
@@ -14027,6 +14955,8 @@ OamList_B01_5D2B_D4::
 ; OamList_B01_5D2B_D5
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D5 of the table 5D47
@@ -14054,6 +14984,8 @@ OamList_B01_5D2B_D5::
 ; OamList_B01_5D2B_D6
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D6 of the table 5D47
@@ -14081,6 +15013,8 @@ OamList_B01_5D2B_D6::
 ; OamList_B01_5D2B_D7
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D7 of the table 5D47
@@ -14108,6 +15042,8 @@ OamList_B01_5D2B_D7::
 ; OamList_B01_5D2B_D8
 ; -- cross-references, generated from the code --
 ; Data: 17 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D8 of the table 5D47
@@ -14135,6 +15071,8 @@ OamList_B01_5D2B_D8::
 ; OamList_B01_5D2B_D9
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list D9 of the table 5D47
@@ -14154,6 +15092,8 @@ OamList_B01_5D2B_D9::
 ; OamList_B01_5D2B_DA
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list DA of the table 5D47
@@ -14173,6 +15113,8 @@ OamList_B01_5D2B_DA::
 ; OamList_B01_5D2B_DB
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list DB of the table 5D47
@@ -14192,6 +15134,8 @@ OamList_B01_5D2B_DB::
 ; OamList_B01_5D2B_DC
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list DC of the table 5D47
@@ -14211,6 +15155,8 @@ OamList_B01_5D2B_DC::
 ; OamList_B01_5D2B_DD
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list DD of the table 5D47
@@ -14294,6 +15240,8 @@ OamList_B01_5D2B_DD::
 ; OamList_B01_5D2B_DE
 ; -- cross-references, generated from the code --
 ; Data: 85 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list DE of the table 5D47
@@ -14389,6 +15337,8 @@ OamList_B01_5D2B_DE::
 ; OamList_B01_5D2B_DF
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list DF of the table 5D47
@@ -14480,6 +15430,8 @@ OamList_B01_5D2B_DF::
 ; OamList_B01_5D2B_E0
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E0 of the table 5D47
@@ -14571,6 +15523,8 @@ OamList_B01_5D2B_E0::
 ; OamList_B01_5D2B_E1
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E1 of the table 5D47
@@ -14662,6 +15616,8 @@ OamList_B01_5D2B_E1::
 ; OamList_B01_5D2B_E2
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E2 of the table 5D47
@@ -14753,6 +15709,8 @@ OamList_B01_5D2B_E2::
 ; OamList_B01_5D2B_E3
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E3 of the table 5D47
@@ -14836,6 +15794,8 @@ OamList_B01_5D2B_E3::
 ; OamList_B01_5D2B_E4
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E4 of the table 5D47
@@ -14927,6 +15887,8 @@ OamList_B01_5D2B_E4::
 ; OamList_B01_5D2B_E5
 ; -- cross-references, generated from the code --
 ; Data: 81 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E5 of the table 5D47
@@ -15018,6 +15980,8 @@ OamList_B01_5D2B_E5::
 ; OamList_B01_5D2B_E6
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E6 of the table 5D47
@@ -15117,6 +16081,8 @@ OamList_B01_5D2B_E6::
 ; OamList_B01_5D2B_E7
 ; -- cross-references, generated from the code --
 ; Data: 77 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E7 of the table 5D47
@@ -15204,6 +16170,8 @@ OamList_B01_5D2B_E7::
 ; OamList_B01_5D2B_E8
 ; -- cross-references, generated from the code --
 ; Data: 73 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E8 of the table 5D47
@@ -15287,6 +16255,8 @@ OamList_B01_5D2B_E8::
 ; OamList_B01_5D2B_E9
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list E9 of the table 5D47
@@ -15342,6 +16312,8 @@ OamList_B01_5D2B_E9::
 ; OamList_B01_5D2B_EA
 ; -- cross-references, generated from the code --
 ; Data: 45 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list EA of the table 5D47
@@ -15397,6 +16369,8 @@ OamList_B01_5D2B_EA::
 ; OamList_B01_5D2B_EB
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list EB of the table 5D47
@@ -15444,6 +16418,8 @@ OamList_B01_5D2B_EB::
 ; OamList_B01_5D2B_EC
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list EC of the table 5D47
@@ -15491,6 +16467,8 @@ OamList_B01_5D2B_EC::
 ; OamList_B01_5D2B_ED
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list ED of the table 5D47
@@ -15542,6 +16520,8 @@ OamList_B01_5D2B_ED::
 ; OamList_B01_5D2B_EE
 ; -- cross-references, generated from the code --
 ; Data: 41 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list EE of the table 5D47
@@ -15593,6 +16573,8 @@ OamList_B01_5D2B_EE::
 ; OamList_B01_5D2B_EF
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list EF of the table 5D47
@@ -15640,6 +16622,8 @@ OamList_B01_5D2B_EF::
 ; OamList_B01_5D2B_F0
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list F0 of the table 5D47
@@ -15687,6 +16671,8 @@ OamList_B01_5D2B_F0::
 ; OamList_B01_5D2B_F1
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list F1 of the table 5D47
@@ -15734,6 +16720,8 @@ OamList_B01_5D2B_F1::
 ; OamList_B01_5D2B_F2
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list F2 of the table 5D47
@@ -15781,6 +16769,8 @@ OamList_B01_5D2B_F2::
 ; OamList_B01_5D2B_F3
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list F3 of the table 5D47
@@ -15828,6 +16818,8 @@ OamList_B01_5D2B_F3::
 ; OamList_B01_5D2B_F4
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list F4 of the table 5D47
@@ -15875,6 +16867,8 @@ OamList_B01_5D2B_F4::
 ; OamList_B01_5D2B_F5
 ; -- cross-references, generated from the code --
 ; Data: 113 bytes
+; Shown on: mode $07 state $01, mode $07 state $02, mode $07 state $03, mode $07 state $04, mode $07 state $05,
+;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
 ; C: OAM list F5 of the table 5D47

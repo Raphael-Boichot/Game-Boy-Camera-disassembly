@@ -9,6 +9,8 @@ SECTION "ROM Bank $030", ROMX[$4000], BANK[$30]
 ; StampCat10_11_LettersD_Gfx
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 512 tiles (8192 bytes, INCBIN)
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $04
+;     (STAMP tool - place), mode $11 state $08 (STAMP tool - save result)
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
 ; C: stamp category 10/11 (letters, set D): the stamp tiles, 64 bytes per stamp; the block runs to the next set or
@@ -20,6 +22,8 @@ StampCat10_11_LettersD_Gfx::
 ; StampCat08_09_LettersC_Gfx
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 512 tiles (8192 bytes, INCBIN)
+; Shown on: mode $11 state $02 (STAMP tool - setup), mode $11 state $03 (STAMP tool - palette), mode $11 state $04
+;     (STAMP tool - place), mode $11 state $08 (STAMP tool - save result)
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
 ; C: stamp category 8/9 (letters, set C): the stamp tiles, 64 bytes per stamp; the block runs to the next set or name

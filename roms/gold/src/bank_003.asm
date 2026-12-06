@@ -442,6 +442,7 @@ jr_003_4295:
 ; AnimEd_DrawSpeedHand_Gfx429D
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $12 state $03
 ; Address taken by: AnimEd_DrawSpeedHand
 ; ================================================================================================================
 ; C: auto: 8 bytes, tile data; referenced by AnimEd_DrawSpeedHand. L3 pass 2026-10-26: read in BGB in 9 replay(s) of
@@ -626,6 +627,7 @@ jr_003_4393:
 ; AnimEd_DrawLoopHand_Map439B
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $12 state $04
 ; Address taken by: AnimEd_DrawLoopHand
 ; ================================================================================================================
 ; C: auto: 8 bytes, tile map; referenced by AnimEd_DrawLoopHand. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
@@ -812,6 +814,7 @@ jr_003_4495:
 ; AnimEd_ToolsStateTbl
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $12 state $08
 ; Address taken by: Mode12_State08_ToolsMenu
 ; ================================================================================================================
 ; C: 5 states reached by the tools menu
@@ -888,6 +891,7 @@ AnimEd_ToolsMenuCursor::
 ; AnimEd_ToolsMenuCursor_Tbl44E2
 ; -- cross-references, generated from the code --
 ; Data: 5 bytes
+; Shown on: mode $12 state $08
 ; Address taken by: AnimEd_ToolsMenuCursor
 ; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by AnimEd_ToolsMenuCursor. L3 pass 2026-10-26: read in BGB in 20 replay(s) of
@@ -1372,6 +1376,7 @@ jr_003_478b:
 ; AnimEd_StepRangeAnim_Tbl4794
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $12 state $0A, mode $12 state $0B
 ; Address taken by: AnimEd_StepRangeAnim
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by AnimEd_StepRangeAnim. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the
@@ -1384,6 +1389,7 @@ AnimEd_StepRangeAnim_Tbl4794::
 ; AnimEd_DrawRangeArrow_Tbl4797
 ; -- cross-references, generated from the code --
 ; Data: 164 bytes
+; Shown on: mode $12 state $0A, mode $12 state $0B
 ; Address taken by: AnimEd_DrawRangeArrow
 ; ================================================================================================================
 ; C: auto: 164 bytes, bytes; referenced by AnimEd_DrawRangeArrow. L3 pass 2026-10-26: read in BGB in 12 replay(s) of
@@ -3036,6 +3042,7 @@ jr_003_511a:
 ; AnimEd_SortChoiceCursor_Tbl5131
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $12 state $1D, mode $12 state $1E, mode $12 state $1F
 ; Address taken by: AnimEd_SortChoiceCursor
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by AnimEd_SortChoiceCursor. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
@@ -3048,6 +3055,7 @@ AnimEd_SortChoiceCursor_Tbl5131::
 ; AnimEd_SortChoiceCursor_Tbl5134
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $12 state $1D, mode $12 state $1E, mode $12 state $1F
 ; Address taken by: AnimEd_SortChoiceCursor
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by AnimEd_SortChoiceCursor. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
@@ -3312,6 +3320,7 @@ jr_003_52a2:
 ; AnimEd_DrawBorderHand_Gfx52AA
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $12 state $20
 ; Address taken by: AnimEd_DrawBorderHand
 ; ================================================================================================================
 ; C: auto: 8 bytes, tile data; referenced by AnimEd_DrawBorderHand. L3 pass 2026-10-26: read in BGB in 7 replay(s) of
@@ -3601,6 +3610,8 @@ jr_003_5413:
 ; AnimEd_DrawEntryCursor_Tbl541B
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
+; Shown on: mode $12 state $01, mode $12 state $02, mode $12 state $03, mode $12 state $04, mode $12 state $09,
+;     mode $12 state $0A (+ 2 more)
 ; Address taken by: AnimEd_DrawEntryCursor
 ; ================================================================================================================
 ; C: auto: 18 bytes, bytes; referenced by AnimEd_DrawEntryCursor. L3 pass 2026-10-26: read in BGB in 22 replay(s) of
@@ -3704,6 +3715,7 @@ jr_003_548e:
 ; AnimEd_DrawHandSprite_Tbl5496
 ; -- cross-references, generated from the code --
 ; Data: 94 bytes
+; Shown on: mode $12 state $01, mode $12 state $02, mode $12 state $09
 ; Address taken by: AnimEd_DrawHandSprite
 ; ================================================================================================================
 ; C: auto: 94 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass 2026-10-26: read in BGB in 22 replay(s) of
@@ -3721,6 +3733,7 @@ AnimEd_DrawHandSprite_Tbl5496::
 ; AnimEd_DrawHandSprite_Tbl54F4
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $12 state $01, mode $12 state $02, mode $12 state $09
 ; Address taken by: AnimEd_DrawHandSprite
 ; ================================================================================================================
 ; C: auto: 24 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass 2026-10-26: read in BGB in 22 replay(s) of
@@ -3734,6 +3747,7 @@ AnimEd_DrawHandSprite_Tbl54F4::
 ; AnimEd_DrawHandSprite_Tbl550C
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $12 state $01, mode $12 state $02, mode $12 state $09
 ; Address taken by: AnimEd_DrawHandSprite
 ; ================================================================================================================
 ; C: auto: 24 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass 2026-10-26: read in BGB in 19 replay(s) of
@@ -4331,6 +4345,8 @@ jr_003_5772:
 ; AnimEd_Ctx0_Decor_Map57D6
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $12 state $00, mode $12 state $0F, mode $12 state $10, mode $12 state $13, mode $12 state $1F,
+;     mode $12 state $22
 ; Address taken by: AnimEd_Ctx0_Decor
 ; ================================================================================================================
 ; C: auto: 24 bytes, tile map; referenced by AnimEd_Ctx0_Decor. L3 pass 2026-10-26: read in BGB in 22 replay(s) of the
@@ -4438,6 +4454,8 @@ AnimEd_Ctx1_BorderSprite::
 ; AnimEd_Ctx1_BorderSprite_PtrTbl586F
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $12 state $00, mode $12 state $0F, mode $12 state $10, mode $12 state $13, mode $12 state $1F,
+;     mode $12 state $22
 ; Address taken by: AnimEd_Ctx1_BorderSprite
 ; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by AnimEd_Ctx1_BorderSprite. L3 pass 2026-10-26: read in BGB in 22
@@ -4603,6 +4621,8 @@ AnimEd_Ctx2_BorderSprite::
 ; AnimEd_Ctx2_BorderSprite_PtrTbl5928
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $12 state $00, mode $12 state $0F, mode $12 state $10, mode $12 state $13, mode $12 state $1F,
+;     mode $12 state $22
 ; Address taken by: AnimEd_Ctx2_BorderSprite
 ; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by AnimEd_Ctx2_BorderSprite. L3 pass 2026-10-26: read in BGB in 22
@@ -4989,6 +5009,7 @@ AnimEd_ExitCtx1_Sprite::
 ; AnimEd_ExitCtx1_Sprite_PtrTbl5B28
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $12 state $05, mode $12 state $11
 ; Address taken by: AnimEd_ExitCtx1_Sprite
 ; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by AnimEd_ExitCtx1_Sprite. L3 pass 2026-10-26: read in BGB in 2 replay(s)
@@ -5156,6 +5177,7 @@ AnimEd_ExitCtx2_Sprite::
 ; AnimEd_ExitCtx2_Sprite_PtrTbl5BE0
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $12 state $05, mode $12 state $11
 ; Address taken by: AnimEd_ExitCtx2_Sprite
 ; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by AnimEd_ExitCtx2_Sprite. L3 pass 2026-10-26: read in BGB in 2 replay(s)
@@ -5614,6 +5636,7 @@ AnimEd_LoadMenuTiles::
 ; AnimEd_LoadMenuTiles_Tbl5E21
 ; -- cross-references, generated from the code --
 ; Data: 30 bytes
+; Shown on: mode $12 state $00, mode $12 state $08, mode $12 state $0F, mode $12 state $13, mode $12 state $22
 ; Address taken by: AnimEd_LoadMenuTiles
 ; ================================================================================================================
 ; C: 5 records of 6 bytes {src lo, src hi, dst lo, dst hi, len lo, len hi}, bank $0C: 5A40 -> $8D50, 5AC0 -> $8DD0,
@@ -5863,6 +5886,7 @@ AnimEd_DrawSpark::
 ; AnimEd_DrawSpark_Tbl5F4B
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $12 state $01, mode $12 state $02, mode $12 state $03, mode $12 state $04, mode $12 state $20
 ; Address taken by: AnimEd_DrawSpark
 ; ================================================================================================================
 ; C: auto: 16 bytes, bytes; referenced by AnimEd_DrawSpark. L3 pass 2026-10-26: read in BGB in 20 replay(s) of the
@@ -6369,6 +6393,7 @@ jr_003_6155:
 ; Mode13_State00_Init_Tbl61F0
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
+; Shown on: mode $13 state $00, mode $13 state $01, mode $13 state $03
 ; Address taken by: Mode13_State00_Init, Mode13_State01_MusicSelect, Mode13_State03_PlayPrepare
 ; ================================================================================================================
 ; C: auto: 64 bytes, bytes; referenced by Mode13_State00_Init, Mode13_State01_MusicSelect, Mode13_State03_PlayPrepare.
@@ -6924,6 +6949,7 @@ jr_003_64c4:
 ; HotSpot_DrawPointer_Tbl64D1
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $0C state $03, mode $0C state $04
 ; Address taken by: HotSpot_DrawPointer
 ; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by HotSpot_DrawPointer. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -7119,6 +7145,7 @@ HotSpot_RunEffect_Return::
 ; HotSpot_EffectTbl
 ; -- cross-references, generated from the code --
 ; Data: 34 bytes
+; Shown on: mode $0C state $04
 ; Address taken by: HotSpot_RunEffect
 ; ================================================================================================================
 ; C: 17 words: effect $FF (plain swap); C: the Japanese bytes with relocated pointers only (every differing byte is in
@@ -7439,6 +7466,7 @@ jr_003_667f:
 ; HotSpotFx_00_Checkerboard_CellTbl
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
+; Shown on: mode $0C state $04
 ; Address taken by: HotSpotFx_00_Checkerboard
 ; ================================================================================================================
 ; C: 16 tile-index offsets $1F,$1D,...,$11,$0E,$0C,...,$00 (not tile graphics): the 16 cells of a checkerboard over
@@ -8090,6 +8118,7 @@ jr_003_691d:
 ; HotSpotFx_WaveTbl
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
+; Shown on: mode $0C state $04
 ; Address taken by: HotSpotFx_07_Wave
 ; ================================================================================================================
 ; C: SCY offsets of HotSpotFx_07_Wave: 1,2,3,4,5,6,7,7,7,7,6,5,4,3,2,1 twice (read with ld a,[hl+] on the 16-line
@@ -9491,6 +9520,7 @@ jr_003_7149:
 ; HotSpotEd_DrawPointer_Tbl7156
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $1A state $03
 ; Address taken by: HotSpotEd_DrawPointer
 ; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by HotSpotEd_DrawPointer. L3 pass 2026-10-26: read in BGB in 9 replay(s) of the
@@ -9556,6 +9586,7 @@ jr_003_718e:
 ; HotSpotEd_DrawSlotPointer_Tbl719B
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
+; Shown on: mode $1A state $03
 ; Address taken by: HotSpotEd_DrawSlotPointer
 ; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by HotSpotEd_DrawSlotPointer. L3 pass 2026-10-26: read in BGB in 10 replay(s) of
@@ -10756,6 +10787,7 @@ jr_003_763c:
 ; HotSpotEd_SoundList
 ; -- cross-references, generated from the code --
 ; Data: 128 bytes
+; Shown on: mode $0C state $04, mode $1A state $04, mode $1A state $05, mode $1A state $09
 ; Address taken by: HotSpot_PlayJingle, HotSpotEd_PreviewSound
 ; ================================================================================================================
 ; C: list of {sound; L3 same: the readers here (HotSpotEd_PreviewSound, HotSpot_PlayJingle) are the readers of the
@@ -10996,6 +11028,7 @@ jr_003_77c7:
 ; LinkMenu_WindowAnimTbl
 ; -- cross-references, generated from the code --
 ; Data: 33 bytes
+; Shown on: mode $06 state $01
 ; Address taken by: LinkMenu_AnimateWindow
 ; ================================================================================================================
 ; C: pairs {wy. L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06
@@ -11087,6 +11120,7 @@ jr_003_7845:
 ; LinkMenu_TargetModeTbl
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $06 state $02
 ; Address taken by: Mode06_State02_Dispatch
 ; ================================================================================================================
 ; C: 2 bytes: target mode of PRINT / TRANSFER
@@ -11429,6 +11463,7 @@ jr_003_7a0a:
 ; ShowMenu_TargetModeTbl
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $0B state $02
 ; Address taken by: Mode0B_State02_Dispatch
 ; ================================================================================================================
 ; C: 3 bytes: target mode of the three items ($FF = none)
@@ -11497,6 +11532,7 @@ jr_003_7a58:
 ; ShowMenu_DrawCursor_Tbl7A5D
 ; -- cross-references, generated from the code --
 ; Data: 3 bytes
+; Shown on: mode $0B state $01, mode $0B state $02
 ; Address taken by: ShowMenu_DrawCursor
 ; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by ShowMenu_DrawCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -11509,6 +11545,7 @@ ShowMenu_DrawCursor_Tbl7A5D::
 ; ShowMenu_DrawCursor_Tbl7A60
 ; -- cross-references, generated from the code --
 ; Data: 11 bytes
+; Shown on: mode $0B state $01, mode $0B state $02
 ; Address taken by: ShowMenu_DrawCursor
 ; ================================================================================================================
 ; C: auto: 11 bytes, bytes; referenced by ShowMenu_DrawCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
@@ -11788,6 +11825,7 @@ jr_003_7bbf:
 ; DoodleMenu_TargetModeTbl
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $04 state $02
 ; Address taken by: Mode04_State02_Dispatch
 ; ================================================================================================================
 ; C: 2 bytes: target mode of STAMP / PAINT
@@ -12097,6 +12135,7 @@ jr_003_7d3d:
 ; EditMenu_TargetModeTbl
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
+; Shown on: mode $05 state $02
 ; Address taken by: Mode05_State02_Dispatch
 ; ================================================================================================================
 ; C: 2 bytes: target mode of ALBUM / ANIMATION
@@ -12191,6 +12230,7 @@ jr_003_7d95:
 ; EditMenu_AnimateIcons_Tbl7DAA
 ; -- cross-references, generated from the code --
 ; Data: 6 bytes
+; Shown on: mode $05 state $01, mode $05 state $02
 ; Address taken by: EditMenu_AnimateIcons
 ; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by EditMenu_AnimateIcons. L3 pass 2026-10-26: read in BGB in 30 replay(s) of the
@@ -12203,6 +12243,7 @@ EditMenu_AnimateIcons_Tbl7DAA::
 ; EditMenu_AnimateIcons_Tbl7DB0
 ; -- cross-references, generated from the code --
 ; Data: 43 bytes
+; Shown on: mode $05 state $01, mode $05 state $02
 ; Address taken by: EditMenu_AnimateIcons
 ; ================================================================================================================
 ; C: auto: 43 bytes, bytes; referenced by EditMenu_AnimateIcons. L3 pass 2026-10-26: read in BGB in 30 replay(s) of
