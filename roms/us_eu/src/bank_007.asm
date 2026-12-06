@@ -7604,7 +7604,11 @@ SpaceFever_ClearVramBlock::
 
 ; ================================================================================================================
 ; SaveDialog_Far
-; The save dialog (bank 7): Save-photo dialog (far call from banks 3/4; 6 substates).
+; The save dialog (bank 7), a far call from the editors (PAINT, STAMP, hot spots): the target in
+; `wSaveTargetPhoto`, what to store in `wSaveDialogWhat` (bit 0 the picture, bit 1 the hot spots). The first
+; window asks to save (A stores, B does not), then a second window, whose answer goes to `wSaveDialogResult` (A:
+; 0, the caller leaves; B: $FF, back to editing). A target of $1E or more skips the first window. Substates in
+; `wSubstate`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State09_SaveDialog, Mode11_State07_SaveDialog, Mode1A_State0E_FarSaveRoutine
 ; Reads: wSubstate
@@ -7634,7 +7638,8 @@ SaveDialog_SubstateTbl::
 
 ; ================================================================================================================
 ; SaveDialog_Substate0_Init
-; The save dialog (bank 7): Album full (>= $1E) goes to substate 3.
+; Save dialog substate 0: a target of $1E or more goes straight to the second window (substate 3); otherwise the
+; first window slides in (substate 1).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Reads: wSaveTargetPhoto
@@ -7701,7 +7706,8 @@ SaveDialog_Substate1_WaitKey::
 
 ; ================================================================================================================
 ; SaveDialog_Substate2_Answer
-; The save dialog (bank 7): A saves the photo.
+; Save dialog substate 2: the window slides out; A stores (`SaveDialog_StoreEditedPhoto`); either way on to the
+; second window (substate 3).
 ; -- cross-references, generated from the code --
 ; Calls: SaveDialog_SlideOut, SaveDialog_StoreEditedPhoto
 ; Reads: wAbResult, wSaveTargetPhoto
@@ -7728,7 +7734,10 @@ jr_007_69df:
 
 ; ================================================================================================================
 ; SaveDialog_StoreEditedPhoto
-; The save dialog (bank 7): VRAM to $C000 buffer; far calls 02:47C4 / 02:4C37 / 02:488F.
+; Stores what `wSaveDialogWhat` asks: bit 0, the picture read back from VRAM (`$9000`, `$8800`, `$8000`: 3,584
+; bytes into `wPhotoImage`) into the target photo (`Photo_StoreImage_Far`) or, when the doodle came from
+; SHUTTERBUG, into the Game Face (`GameFace_Store_Far`); bit 1, the hot spots
+; (`Photo_StoreHotspotsTranslated_Far`).
 ; -- cross-references, generated from the code --
 ; Called by: SaveDialog_Substate2_Answer
 ; Calls: GameFace_Store_Far, Photo_StoreHotspotsTranslated_Far, Photo_StoreImage_Far, Vram_CopyFromBank_4
@@ -7784,7 +7793,8 @@ jr_007_6a36:
 
 ; ================================================================================================================
 ; SaveDialog_Substate3_FullInit
-; The save dialog (bank 7): Album-full message.
+; Save dialog substate 3: the second window slides in (its own tiles; the name says album full, from the target
+; test of substate 0). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Writes: wSaveDialogScratch
@@ -7842,7 +7852,8 @@ SaveDialog_Substate4_WaitKey::
 
 ; ================================================================================================================
 ; SaveDialog_Substate5_Finish
-; The save dialog (bank 7): Save_dialog_result := 0 (A) or $FF.
+; Save dialog substate 5: the window slides out; `wSaveDialogResult` = 0 for A, $FF for B; the caller's next
+; state.
 ; -- cross-references, generated from the code --
 ; Calls: SaveDialog_SlideOut
 ; Reads: wAbResult
@@ -7933,8 +7944,10 @@ jr_007_6ada:
 
 ; ================================================================================================================
 ; Mode0D_SlideShow
-; Mode $0D, the slide show: a hub screen with two wandering figures and the options (BGM or P.VOICE, random or in
-; order), then the automatic viewer. Dispatches on `wState`.
+; Mode $0D, the slide show (SHOW > SLIDE SHOW): a hub screen with two wandering figures; Select opens the options
+; (Up: BGM or P.VOICE, Down: random or in order), A plays, B leaves to the SHOW menu. The play shows a photo every
+; `wPlayInterval` frames (60 at the start; Up held shortens it, Down held lengthens it, 1-250), Left / Right turn
+; the direction in order mode, A or B ends it; with no photo, a result-screen message. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -7970,7 +7983,9 @@ Mode0D_StateTable::
 
 ; ================================================================================================================
 ; Mode0D_State00_Init
-; Slide show state 0: loads the hub screen.
+; Slide show state 0: the hub: SCY $10, the two figures' animation state cleared and their start positions from
+; Mode0D_State00_Init_Gfx6BB3 (Japanese ROM) (x, y pairs; not graphics), tiles from bank $14, the map
+; `Map_24_4840_Mode0D_State00_Init`, the hub music; fade in; state 1.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0D_State0B_Restart
 ; Calls: Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn
@@ -8045,7 +8060,8 @@ Mode0D_State00_Init_Gfx6B99::
 
 ; ================================================================================================================
 ; Mode0D_State01_Hub
-; Slide show state 1: the hub; Select opens the options, A starts, B leaves.
+; Slide show state 1, the hub: the two figures walk at random; Select draws the options rows (top and bottom
+; strips) and goes to state 2; A or B (kept in `wAbResult`, with their sounds): state 5.
 ; -- cross-references, generated from the code --
 ; Calls: SlideHub_RandomizeSpeed, SlideHub_UpdateActors, SlideHub_WalkActors, Snd_Sfx1, Vram_CopyFromBank
 ; Reads: hKeysNewSticky
@@ -8356,7 +8372,9 @@ SlideHub_WalkActors_Tbl6D28::
 
 ; ================================================================================================================
 ; Mode0D_State02_OptionsMenu
-; Slide show state 2: the options menu, Up / Down pick a row.
+; Slide show state 2, the options: two blinking arrows; B or Select restore the hub strips (state 1); Up scrolls
+; the screen 16 frames to option A (state 3), Down the other way to option B (state 4), each starting from the
+; current value.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B02_6F16, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNewSticky, hKeysRepeatSticky, hScyShadow, wBlinkCounter, wPlayOptA, wPlayOptB
@@ -8458,8 +8476,10 @@ jr_007_6dbf:
 
 ; ================================================================================================================
 ; Mode0D_State03_OptionA
-; Slide show state 3: option A: BGM (song $21) or P.VOICE (no music; after each photo its four checksum digits are
-; spoken, sfx1 $10).
+; Slide show state 3, option A: Left / Right choose BGM (0, song `MUSIC_SLIDESHOW_PLAY`) or P.VOICE (1: no music,
+; after each photo a jingle of the four nibbles of its image checksum, `Snd_PlayTagDigits`). A keeps the choice in
+; `wPlayOptA` (the arrow's two-frame press) and returns to the hub; B drops it, Down keeps nothing either: both
+; scroll back to the options (state 2).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Oam_HideUnused, SlideOptA_DrawArrow, SlideOptA_DrawValue, SlideOptA_ReadKeys, Snd_Sfx1,
 ;     Vram_CopyFromBank
@@ -8513,6 +8533,7 @@ jr_007_6e0f:
     cp $02                                        ; $6E1C
     jr nz, jr_007_6e0f                            ; $6E1E
 
+    ; Scroll back: then A to the hub, B / Down to the options.
 jr_007_6e20:
     call Oam_ClearShadow                          ; $6E20
     ld hl, Mode09_State03_PageLeft_Tbl30B7        ; $6E23
@@ -8707,7 +8728,8 @@ SlideOptA_ValuePosTbl::
 
 ; ================================================================================================================
 ; Mode0D_State04_OptionB
-; Slide show state 4: option B: random order or in order.
+; Slide show state 4, option B: Left / Right choose random (0) or in order (1); as state 3, with Up for the way
+; back and `wPlayOptB`; the scroll also moves the STAT split line with SCY.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Oam_HideUnused, SlideOptB_DrawArrow, SlideOptB_DrawValue, SlideOptB_ReadKeys, Snd_Sfx1,
 ;     Vram_CopyFromBank
@@ -8958,7 +8980,7 @@ SlideOptB_ValuePosTbl::
 
 ; ================================================================================================================
 ; Mode0D_State05_FadeOutHub
-; Slide show state 5: fades the hub out; B goes back to mode $0B, A on to the play.
+; Slide show state 5: screen off; B: back to the SHOW menu (mode $0B); A: on to the play (state 6).
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Writes: wMode
@@ -8985,7 +9007,10 @@ jr_007_7018:
 
 ; ================================================================================================================
 ; Mode0D_State06_PlayInit
-; Slide show state 6: starts the play with the first photo; with no photo, the message state.
+; Slide show state 6: no photo: the message state (9). Else the photo screen (map
+; Map_27_4470_Mode0D_State06_PlayInit (Japanese ROM)), the first photo (0 in order, a random one otherwise),
+; interval and countdown 60, direction +1, the STAT split at line $54, the play music for BGM or none for P.VOICE,
+; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, Photo_LoadTagFields_Far, Photo_LoadToVram_Far, Rng_Scaled,
 ;     Snd_PlayTagDigits
@@ -9029,6 +9054,7 @@ jr_007_7029:
     call Rng_Scaled                               ; $7067
     ld [wSlideshowIdx], a                         ; $706A
 
+    ; The interval, the direction and the first photo.
 jr_007_706d:
     ld a, $3c                                     ; $706D
     ld [wPlayInterval], a                         ; $706F
@@ -9075,8 +9101,8 @@ jr_007_70ba:
 
 ; ================================================================================================================
 ; Mode0D_State07_Play
-; Slide show state 7: counts down and shows the next photo; Left / Right change the direction, Up / Down the
-; interval.
+; Slide show state 7: when the countdown runs out, the next photo (`SlidePlay_ShowNext`) and a new countdown of
+; `wPlayInterval`; the keys (`SlidePlay_ReadKeys`); A or B: state 8.
 ; -- cross-references, generated from the code --
 ; Calls: SlidePlay_ReadKeys, SlidePlay_ShowNext
 ; Reads: hKeysNewSticky, wPlayInterval
@@ -9110,7 +9136,8 @@ jr_007_70e4:
 
 ; ================================================================================================================
 ; Mode0D_State08_PlayExit
-; Slide show state 8: leaves the play.
+; Slide show state 8: screen off, the STAT split off, back to the hub (state 0): A and B lead to the same state,
+; so the test of A has no effect.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Listed in: Mode0D_StateTable
@@ -9135,7 +9162,7 @@ jr_007_7111:
 
 ; ================================================================================================================
 ; Mode0D_State09_NoPhotosMessage
-; Slide show state 9: no photo: the message of the result screen.
+; Slide show state 9, no photo in the album: result message 5, then the result screen.
 ; -- cross-references, generated from the code --
 ; Writes: wResultMsgId, wSubstate
 ; Listed in: Mode0D_StateTable
@@ -9169,7 +9196,8 @@ Mode0D_State0A_ResultScreen::
 
 ; ================================================================================================================
 ; Mode0D_State0B_Restart
-; Slide show state $0B: back to state 0.
+; Slide show state $0B: jumps to state 0's code (the hub) without changing `wState`, which state 0 sets to 1
+; itself.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode0D_StateTable
 ; ================================================================================================================
@@ -9181,8 +9209,9 @@ Mode0D_State0B_Restart::
 
 ; ================================================================================================================
 ; SlidePlay_ShowNext
-; Random (Rng_Scaled) or next/previous; far calls 02:5110 and 02:4E5F; with the P.VOICE option ($D7D2 = 1) also
-; Snd_PlayTagDigits (07:7169-717E).
+; The next photo of the play: in order, the index plus `wPlayDirection`, wrapping at both ends of the album; at
+; random, `Rng_Scaled` of the photo count (the same photo can come twice). Loads it to VRAM; with P.VOICE, loads
+; its tag fields and plays the jingle of its checksum nibbles (`Snd_PlayTagDigits`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State07_Play
 ; Calls: Photo_LoadTagFields_Far, Photo_LoadToVram_Far, Rng_Scaled, Snd_PlayTagDigits
@@ -9239,7 +9268,8 @@ jr_007_7157:
 
 ; ================================================================================================================
 ; SlidePlay_ReadKeys
-; Left/Right = direction; Up/Down = interval 1..$FA.
+; Left / Right (new) set `wPlayDirection` to -1 / +1 (used only in order); Up / Down held lower or raise
+; `wPlayInterval` by one a frame, 1-250 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State07_Play
 ; Reads: hKeysHeldSticky, hKeysNewSticky, wPlayInterval

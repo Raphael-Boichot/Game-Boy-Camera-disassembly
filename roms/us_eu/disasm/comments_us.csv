@@ -517,17 +517,20 @@ bank,addr,place,label,tag,text
 02,521B,header,Owner_GenerateId_Far,C,"At start-up: if the owner ID (4 bytes) is all zero, draws 8 digits, each (random AND 15 + the previous digit) mod 10, stored as digit + 1 in a nibble (docs §3), and saves the owner block."
 03,4000,header,Mode12_AnimationEditor,C,"Mode $12, the animation editor (EDIT > ANIMATION): a list of 47 entries, each a photo number shown for a time, with a speed, loop ranges, a border, the tools LOOP / SORT / PACK / TEST / CLEAR and the SAVE / exit / CLEAR / SORT dialogs. Dispatches on `wState`."
 03,404A,header,Mode12_State00_Init,C,"Animation editor state 0: loads the editor graphics, the saved list and the timing markers."
-03,40C4,header,Mode12_State01_Browse,C,Animation editor state 1: the D-pad moves the entry cursor; A selects the entry's value.
-03,415C,header,Mode12_State02_EntryReleased,C,Animation editor state 2: A released: writes the entry value into the grid.
-03,41B5,header,Mode12_State03_EditSpeed,C,Animation editor state 3: A held: Up / Down change the animation speed.
+03,40C4,header,Mode12_State01_Browse,C,"Animation editor state 1, the cursor on the grid of 47 entries (three rows of 16 cells, entry n in cell n + 1, so the first cell of the top row is not an entry): the D-pad moves it (`AnimEd_MoveEntryCursor`; Up from the top row goes to the speed field, state 3; Left of entry 0 or Right of entry 46 to the loop flag, state 4). A held: a never-set entry ($FE) becomes blank ($FF) and the value edit starts (bit 7 of `wCurEntryIndex`, state 2). B: the exit, through the save dialog when something changed; Select: the tools menu (state 6)."
+03,4100,step,Mode12_State01_Browse,C,"Inside the grid: the cursor, the hand, the sparks, then the keys."
+03,4135,step,Mode12_State01_Browse,C,B: leave (the save dialog if changed); Select: the tools.
+03,415C,header,Mode12_State02_EntryReleased,C,"Animation editor state 2, A held on an entry: Left / Right step its value, Up switches to the stock pictures and Down back to the photos (`AnimEd_ChangeEntryValue`). When A is released: the entry's grid cell gets the photo mark ($85) or the blank mark ($7E) at `$99C2` + 64 x row + column of its cell (index + 1; the rows are two tile rows apart), a spark, the value and index shown again; back to state 1, the animation marked changed. (The name tells only the end of the state.)"
+03,41B5,header,Mode12_State03_EditSpeed,C,"Animation editor state 3, the cursor on the speed field: A held with Up / Down (with repeat) lowers or raises `wAnimSpeed`, 0-99 wrapping (frames per photo = speed + 1, `Mode13_State04_PlayRun`); Down (A up) back to the grid (state 1, or 9 in the range mode); Up to the border field (state $20); Select: the tools; B: the exit."
+03,41F5,step,Mode12_State03_EditSpeed,C,A not held: the moves out of the field.
 03,4266,header,AnimEd_DrawSpeedHand,C,Animation editor (mode $12): Animated hand sprite beside the speed digits.
-03,42A5,header,Mode12_State04_ToggleLoop,C,Animation editor state 4: toggles the loop-at-end flag.
+03,42A5,header,Mode12_State04_ToggleLoop,C,"Animation editor state 4, the cursor on the loop-at-end flag: A toggles `wAnimLoopFlag` when released (the animation marked changed); Left goes to entry 46, Right to entry 0 (state 1, or 9 in the range mode); Select: the tools; B: the exit."
 03,4364,header,AnimEd_DrawLoopHand,C,Animation editor (mode $12): Animated hand sprite beside the loop indicator.
-03,43A3,header,Mode12_State05_Exit,C,Animation editor state 5: fades out and returns to the EDIT menu (mode $05).
+03,43A3,header,Mode12_State05_Exit,C,"Animation editor state 5: the exit transition, LCD off, back to the EDIT menu (mode $05): both branches of the test of A lead there, so it has no effect."
 03,43C6,header,Mode12_State06_ToolsOpen,C,Animation editor state 6: loads the tools window.
 03,43E0,header,Mode12_State07_ToolsSlideIn,C,Animation editor state 7: slides the tools window in.
-03,440E,header,Mode12_State08_ToolsMenu,C,"Animation editor state 8: the tools menu (LOOP, SORT, PACK, TEST, CLEAR); the choice goes through the table at 03:449D."
-03,44A9,header,AnimEd_ToolsMenuMove,C,Animation editor (mode $12): Up / Down moves the tool selection (0..4).
+03,440E,header,Mode12_State08_ToolsMenu,C,"Animation editor state 8, the tools menu: Left / Right pick one of five tools (`wEditorMenuOption`); A: its press frame, 25 frames, then the menu scrolls away and `AnimEd_ToolsStateTbl` gives the next state ($09 range / loop, $1D sort dialog, $10 pack, $11 test, $1A clear dialog); B or Down scroll it away back to the grid (state 1)."
+03,44A9,header,AnimEd_ToolsMenuMove,C,"Left / Right (with repeat) move the tools-menu choice, 0-4, with a sound."
 03,44CA,header,AnimEd_ToolsMenuCursor,C,Animation editor (mode $12): Draws the tool menu cursor sprite.
 03,44E7,header,Mode12_State09_RangeBrowse,C,Animation editor state 9: the range mode (loop markers): the cursor moves.
 03,45BD,header,Mode12_State0A_RangeAnim,C,Animation editor state $0A: the animated start of a range.
@@ -571,11 +574,11 @@ bank,addr,place,label,tag,text
 03,53A7,header,AnimEd_PutGridTile,C,Animation editor (mode $12): A = entry index.
 03,53C4,header,AnimEd_DrawEntryCursor,C,Animation editor (mode $12): Animated cursor sprite on the current entry.
 03,542D,header,AnimEd_DrawHandSprite,C,Animation editor (mode $12): Animated pointer sprite (position from the table at 5466).
-03,5524,header,AnimEd_ChangeEntryValue,C,Animation editor (mode $12): Up / Down changes the photo of the current entry.
-03,5555,header,AnimEd_StepPhotoValue,C,Animation editor (mode $12): Steps through the album photos.
-03,557C,header,AnimEd_StepStockValue,C,Animation editor (mode $12): Steps through the stock pictures.
+03,5524,header,AnimEd_ChangeEntryValue,C,"While A is held on an entry: the new value from `AnimEd_StepPhotoValue` (photos: bit 7 clear) or `AnimEd_StepStockValue` (stock pictures: bit 7 set); when it changed, `wCurEntryValue`, the thumbnail, the value field and the entry in `wAnimList` are updated."
+03,5555,header,AnimEd_StepPhotoValue,C,"A = a photo number: Left / Right step it through 0 to `wPhotoCount` - 1, wrapping; Up turns it into a stock picture (bit 7 set, the number kept within the photo count)."
+03,557C,header,AnimEd_StepStockValue,C,"A = a stock picture (bit 7) or blank ($FF): Left / Right step it through 0 to `wStockPictureCount` - 1 and blank, wrapping; Down (with at least one photo) turns it back into a photo number within the photo count."
 03,55B0,header,AnimEd_ReadStepKeys,C,Animation editor (mode $12): Left / Right repeat -> -1 / +1 with a blip.
-03,55C9,header,AnimEd_MoveEntryCursor,C,Animation editor (mode $12): D-pad moves the entry cursor; carry at the end of the list.
+03,55C9,header,AnimEd_MoveEntryCursor,C,"The D-pad (with repeat) moves the grid cursor: Left / Right by one, Up / Down by a row of 16 (Up does nothing on entry 15, under the cell that is not an entry; Down only from entries 0-30, the bottom row has none below). Carry set when the cursor leaves the grid: A = 1 past either end (the loop flag), A = 0 above the top row (the speed field). Otherwise, on a move, the index, the value and the thumbnail are shown."
 03,560A,header,AnimEd_CursorLeftRight,C,Animation editor: Left / Right move the entry cursor.
 03,5623,header,AnimEd_CursorUpDown,C,Animation editor (mode $12): Moves by 16 entries (one row).
 03,5644,header,AnimEd_StartDecorations,C,Animation editor (mode $12): Sets the three decoration contexts (5691 / 57BE / 5847).
@@ -617,97 +620,107 @@ bank,addr,place,label,tag,text
 03,5F99,header,AnimEd_WindowSlideIn_Resume,C,Animation editor: resumes the window slide in after a frame.
 03,5FA7,header,AnimEd_WindowSlideOut,C,Animation editor (mode $12): Reverse slide.
 03,5FC2,header,AnimEd_WindowSlideOut_Resume,C,Animation editor: resumes the window slide out after a frame.
-03,5FD0,header,Mode13_AnimationPlayer,C,"Mode $13, the animation player (SHOW > ANIMATION): the music choice, then the saved animation played with its speed, loops and border. Dispatches on `wState`."
-03,5FE6,header,Mode13_State00_Init,C,Animation player state 0: loads the player screen (bank $17) and shows the music number.
-03,60BC,header,Player_ShowMusicNumber,C,Animation player: the music number as two digit tiles.
-03,60D1,header,Player_CopyDigitTile,C,Animation player: copies one digit glyph from bank $17 to VRAM.
-03,60E3,header,Mode13_State02_Start,C,Animation player state 2: B back to the SHOW menu (mode $0B); A shows the start banner and fades out.
-03,610D,header,Mode13_State03_PlayPrepare,C,"Animation player state 3: loads the animation list (far call to bank 2), the border and the first photo."
-03,6230,header,Mode13_State04_PlayRun,C,"Animation player state 4: steps the entries at the animation speed, with the loops."
-03,62BB,header,Mode13_State04_PlayRun_Keys,C,"The keys of the play: B ends, Start toggles the pause."
-03,62D1,header,Mode13_State05_Exit,C,"Animation player state 5: fades out, back to state 0."
-03,62E7,header,Mode13_State06_EndMessageSetup,C,Animation player state 6: selects result message 6.
+03,5FD0,header,Mode13_AnimationPlayer,C,"Mode $13, the animation player (SHOW > ANIMATION): Select cycles the music (32 choices, each previewed), A starts, B leaves to the SHOW menu; the play shows the saved animation's photos one per (speed + 1) frames with its loops and border; Start pauses, B ends; an empty animation gives result message 6. Dispatches on `wState`."
+03,5FE6,header,Mode13_State00_Init,C,"Animation player state 0: the music screen (tiles of bank $17, map `Map_23_48C0_Mode13_State00_Init`, a STAT split at line $60), the music number shown and played, fade in; the key repeat set to 22 / 8 frames for the music choice; state 1."
+03,60BC,header,Player_ShowMusicNumber,C,"Shows music A + 1 (1-32) as two 2-tile digits at `$8100` (tens, then units), from Src_17_7900_Player_CopyDigitTile (Japanese ROM)."
+03,60D1,header,Player_CopyDigitTile,C,Copies the 32 bytes (two tiles) of digit A from Src_17_7900_Player_CopyDigitTile (Japanese ROM) to DE.
+03,60E3,header,Mode13_State02_Start,C,"Animation player state 2: B: screen off, back to the SHOW menu (mode $0B). A: a two-step start banner (Map_23_4B00_Mode13_State02_Start (Japanese ROM) 29 frames, then Map_23_49E0_Mode13_State02_Start (Japanese ROM) 30 frames), fade out, music off, LCD off: state 3."
+03,610D,header,Mode13_State03_PlayPrepare,C,"Animation player state 3: loads the saved animation (`Settings_LoadAnimTranslated_Far`: list, timing, speed, loop flag, border); the first entry below $FE (a photo) is the start; none: the end message (state 6). A loop-start marker (bit 7 of its timing byte) on that entry arms the loop at once. Then the play screen (`Map_24_7C20_Mode12_State11_TestStart`), the photo tiles blanked, the border, a STAT split at line $54; fade in, 80 frames, the chosen music, 10 frames, the first photo: state 4."
+03,6134,step,Mode13_State03_PlayPrepare,C,The first photo's entry: its index (`wSpriteAnimTick` + $0A serves as the play position) and the loop state.
+03,6230,header,Mode13_State04_PlayRun,C,"Animation player state 4, one frame of the play: unless ended or paused, when `wPlayTick` reaches `wAnimSpeed` the next entry: a loop-end marker (bit 6, count in bits 0-5) sends the position back to the loop start until the count is reached; past entry 46 it wraps to 0 when the loop flag is set, else the play ends (`wPlayDone`); blank entries ($FE / $FF) are skipped; a loop-start marker (bit 7) re-arms the loop. Then the keys."
+03,624D,trailing,Mode13_State04_PlayRun,C,"B is reset on every pass, so the count of 47 loaded above never ends the search; it ends because state 3 found at least one photo entry."
+03,627F,step,Mode13_State04_PlayRun,C,The new position; a loop-start marker after a finished loop starts a new loop.
+03,62BB,header,Mode13_State04_PlayRun_Keys,C,"The keys of the play: B ends it (state 5), Start toggles the pause (`wPlayerPause`)."
+03,62D1,header,Mode13_State05_Exit,C,"Animation player state 5: screen off, the STAT split off, back to the music screen (state 0)."
+03,62E7,header,Mode13_State06_EndMessageSetup,C,"Animation player state 6, no photo in the animation: result message 6, then the result screen (state 7)."
 03,62F5,header,Mode13_State07_FarResultScreen,C,Animation player state 7: the shared result screen (far call to bank 9).
 03,6300,header,Mode13_State08_Restart,C,Animation player state 8: back to state 0.
-03,6303,header,Mode0C_HotSpotViewer,C,"Mode $0C, the hot-spot viewer (SHOW > HOT SPOT): pick a photo, then move the pointer hand over it; A on a hot spot plays its effect (docs §16.8). Dispatches on `wState`."
+03,6303,header,Mode0C_HotSpotViewer,C,"Mode $0C, the hot-spot viewer (SHOW > HOT SPOT): pick a photo in the photo grid, then move the pointer hand over it (15 x 13 cells); A on a cell holding a hot spot plays its sound, loads its JUMP photo with its transition effect and goes on with the hot spots of that photo; B goes back to the grid (docs §16.8). Dispatches on `wState`."
 03,6311,header,Mode0C_State00_Init,C,Hot-spot viewer state 0: the message strip and icon of the photo picker.
 03,6327,header,Mode0C_State01_FarPhotoPicker,C,Hot-spot viewer state 1: the photo grid (far call to bank 4).
-03,6332,header,Mode0C_State02_Setup,C,Hot-spot viewer state 2: B back to the SHOW menu; A builds the viewer screen and loads the photo.
-03,6415,header,Mode0C_State03_Browse,C,Hot-spot viewer state 3: the pointer hand moves over the photo.
-03,6428,header,Mode0C_State04_Activate,C,Hot-spot viewer state 4: A looks for a hot spot under the pointer and plays its effect; B leaves.
-03,6475,header,HotSpot_PointerAnimWait,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Runs the pointer animation until frame E.; executed in the organic runs of the core emulator."
-03,648E,header,HotSpot_DrawPointer,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Draws the pointer hand at (cursor_x."
-03,64D9,header,HotSpot_PointerMove,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): D-pad moves the pointer (x 0..14."
-03,64EF,header,HotSpot_PointerMoveX,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Executed in the organic runs of the core emulator."
-03,64FF,header,HotSpot_PointerMoveY,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Executed in the organic runs of the core emulator."
-03,650F,header,HotSpot_PlayJingle,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Plays the sound list of the hot spot.; C from the code: plays the sound of a hot spot (byte $0F of its record in wHotspotBlock, $FF = none) through HotSpotEd_SoundList."
-03,6520,header,HotSpot_LoadTargetPhoto,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Far call 02:4C80 for the JUMP target photo."
-03,6538,header,HotSpot_RunEffect,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Dispatches the effect number through the table at 655D."
+03,6332,header,Mode0C_State02_Setup,C,"Hot-spot viewer state 2, after the grid: B there goes back to the SHOW menu (mode $0B); A builds the viewer: the pointer at cell (8, 7), the hand and frame tiles, the map `Map_3F_7D00_Mode0C_State02_Setup`, the photo as tiles $00-$DF (`$9000` and `$8800`), and its five hot spots into `wHotspotBlock`; music off, fade in."
+03,6344,step,Mode0C_State02_Setup,C,"A in the grid: the viewer screen (window map at $9C00, no scroll)."
+03,63C4,step,Mode0C_State02_Setup,C,"The picked photo (`wHotSpotShownPhoto`): its 224 tiles straight from `wPhotoImage` to VRAM, then its hot spots (positions, sounds, effects, jump targets)."
+03,6415,header,Mode0C_State03_Browse,C,Hot-spot viewer state 3: the D-pad moves the pointer (with repeat); A or B is kept in `wAbResult` for state 4.
+03,6428,header,Mode0C_State04_Activate,C,"Hot-spot viewer state 4: B: screen off, back to the photo grid (state 0). A: the pointer's press animation; on a cell with no hot spot it springs back (frame 2) to state 3; on a hot spot (index in C) it plays the spot's sound, loads its JUMP photo and runs its effect, then loads that photo's hot spots, so the visitor can go on from photo to photo."
+03,6443,step,Mode0C_State04_Activate,C,"A hot spot: sound, the JUMP photo, the transition, then the new photo's hot spots."
+03,6460,trailing,Mode0C_State04_Activate,C,Loaded and not used: `set_state` writes its own value.
+03,6475,header,HotSpot_PointerAnimWait,C,"Draws the pointer hand frame after frame (one VBlank each) until its animation frame `wSpriteAnimFrame` reaches E, then resets it to 0: the press (E = 3) or the spring back (E = 2). Keeps BC."
+03,648E,header,HotSpot_DrawPointer,C,"Draws the pointer hand of the viewer at cell (`wHsCursorX`, `wHsCursorY`), i.e. x = 8 cx + $18, y = 8 cy + $20, with the meta-sprite of HotSpot_DrawPointer_Tbl64DE (Japanese ROM) [frame] (pairs {meta-sprite, frames to hold}); the frame advances only while it is neither 0 (rest) nor 3 (held)."
+03,64D9,header,HotSpot_PointerMove,C,"The D-pad (keys new with repeat) moves the viewer's pointer: x 0-14, y 0-12, stopping at the edges. No sound."
+03,64EF,header,HotSpot_PointerMoveX,C,"A = x; Left lowers it down to 0, Right raises it up to 14 (B = keys)."
+03,64FF,header,HotSpot_PointerMoveY,C,"A = y; Up lowers it down to 0, Down raises it up to 12 (B = keys)."
+03,650F,header,HotSpot_PlayJingle,C,"Plays the sound of hot spot C (byte $0F + C of `wHotspotBlock`; $FF = none) through `HotSpotEd_SoundList`: $00-$1F sound effects, $20-$3F songs. B must be 0."
+03,6520,header,HotSpot_LoadTargetPhoto,C,Loads the JUMP photo of hot spot C (byte $19 + C of `wHotspotBlock`; $FF = none: nothing loaded) into `wPhotoImage` and makes it `wHotSpotShownPhoto`. Keeps BC.
+03,6538,header,HotSpot_RunEffect,C,"Runs the transition effect of hot spot C (byte $14 + C of `wHotspotBlock`) through `HotSpot_EffectTbl` [effect + 1]: $FF none (plain swap), 0-7 the eight effects, 8-15 the page flip; each effect ends with the new photo in VRAM. Returns through `HotSpot_RunEffect_Return` (pushed), keeping BC."
 03,6550,header,HotSpot_RunEffect_Return,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): C from the code: pop bc / ret tail of HotSpot_RunEffect."
 03,6574,header,HotSpot_WaitFrame,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Rst 08 keeping BC / DE / HL.; C from the code: waits one VBlank keeping BC, DE, HL (hot-spot tile effects)."
 03,657C,header,HotSpot_CopyTile,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): A = tile number: copies the 16-byte tile of the working buffer to VRAM.; C from the code: copies tile A of the photo (wPhotoImage) to its own VRAM slot ($8000 / $9000 by bit 7), used by the spiral steps of the hot-spot effects."
 03,65A8,header,HotSpot_CopyTileFrom,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): A = destination tile.; C from the code: copies photo tile C to the VRAM slot of tile A (hot-spot effects)."
 03,65DD,header,HotSpot_MoveTileInVram,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): A = destination tile.; C from the code: copies VRAM tile C to the slot of tile A (hot-spot effects)."
 03,661A,header,HotSpotFx_FF_PlainSwap,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): No effect: copies the new photo to VRAM."
-03,6637,header,HotSpotFx_00_Checkerboard,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Dissolve through a checkerboard of tiles."
-03,66A4,header,HotSpotFx_01_StripeWipe,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Ragged stripe wipe."
-03,66D1,header,HotSpotFx_02_FadeThroughBlack,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Fade through black."
-03,67CA,header,HotSpotFx_03_Negative,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Inverts the palette for 60 frames."
-03,67F6,header,HotSpotFx_04_WhiteFlash,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Flash to white."
-03,682D,header,HotSpotFx_05_ColumnShear,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Columns shear and re-form."
+03,6637,header,HotSpotFx_00_Checkerboard,C,"Effect 0: the new photo comes in by a checkerboard of tiles in nine frames: the 16 cells of `HotSpotFx_00_Checkerboard_CellTbl` (every other tile of two rows) at E, moving up two rows a frame from row $C, then their neighbours (offset ^1) at D two frames later."
+03,66A4,header,HotSpotFx_01_StripeWipe,I,"Effect 1: 16 passes, each copying a growing run of diagonal stripes of the new photo (D and E step through the tiles 16 apart, 14 rows), so the photo arrives in slanted stripes from the right."
+03,66D1,header,HotSpotFx_02_FadeThroughBlack,C,"Effect 2: reads the shown photo back from VRAM into `wPhotoImage` and darkens its planes in four steps (shown after each), then loads the new photo and shows it at the darkest step, one step lighter, then plain: a fade through black."
+03,67CA,header,HotSpotFx_03_Negative,C,"Effect 3: inverts the palette (`hBgpShadow` complemented) for 60 frames, swaps in the new photo while it is inverted, then restores the palette."
+03,67F6,header,HotSpotFx_04_WhiteFlash,C,"Effect 4: the palette steps to white in two frames, stays white 10 frames while the new photo is copied, then comes back."
+03,682D,header,HotSpotFx_05_ColumnShear,I,"Effect 5: eight passes; in each the columns already moved slide one more column inward from both edges (`HotSpotFx_MoveColumn14` on a column and its mirror), and the next column pair of the new photo is copied behind them, so the new photo closes in from both sides."
 03,6867,header,HotSpotFx_MirrorColumnsDE,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): D ^= $0F, E ^= $0F: mirrors the column (low nibble) of the two tile indices D and E (tile index = row x 16 + column, HotSpot_CopyTile: offset = index x 16 from $9000 / $8000); used by HotSpotFx_05_ColumnShear between its column passes. Code read 2026-10-18."
 03,6870,header,HotSpotFx_MoveColumn14,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Moves the 14 tiles of a column inside VRAM: HotSpot_MoveTileInVram(tile D -> tile E), then D += $10, E += $10, 14 times. Code read 2026-10-18."
 03,6887,header,HotSpotFx_CopyColumn14,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies the 14 tiles of column E from the work buffer to VRAM: HotSpot_CopyTile(E), E += $10, 14 times. Code read 2026-10-18."
-03,6899,header,HotSpotFx_06_CentreWindow,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Rectangular window opens at the centre."
+03,6899,header,HotSpotFx_06_CentreWindow,C,"Effect 6: a clockwise spiral of new tiles out of tile $79 (row 7, column 9): left 3, up 1, right 4, down 2, left 5, ... until a step of 17 (b = $11), with `HotSpotFx_Delay` between tiles."
 03,68B8,header,HotSpotFx_SpiralStepLeft,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking left: HotSpot_CopyTile(E), delay, E -= 1 (tile index = row x 16 + column). The old name said Up; the four steps of HotSpotFx_06_CentreWindow (left, up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read 2026-10-18."
 03,68C4,header,HotSpotFx_SpiralStepRight,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking right: HotSpot_CopyTile(E), delay, E += 1. Code read 2026-10-18."
 03,68D0,header,HotSpotFx_SpiralStepUp,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking up: HotSpot_CopyTile(E), delay, E -= $10 (one tile row up). The old name said Down. Code read 2026-10-18."
 03,68DF,header,HotSpotFx_SpiralStepDown,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking down: HotSpot_CopyTile(E), delay, E += $10 (one tile row down). The old name said Left. Code read 2026-10-18."
 03,68EE,header,HotSpotFx_Delay,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait: 255 passes of dec b / jr nz (about 1,000 cycles) between two tiles of the spiral. Code read 2026-10-18."
-03,68F6,header,HotSpotFx_07_Wave,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Sinusoidal row displacement (S shape icon)."
+03,68F6,header,HotSpotFx_07_Wave,C,"Effect 7 (the editor's picker cannot reach it: it offers OFF and 0-6, docs §16.8): from LY $48, two bands of 16 lines move apart two lines a frame for 36 frames, each displaced by `HotSpotFx_WaveTbl` through SCY written in HBlank on every line; then the new photo is copied."
 03,6972,header,HotSpotFx_Delay2,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait of 4 passes (dec a / jr nz) between two scanlines of the wave. Code read 2026-10-18."
-03,6978,header,HotSpotFx_08_to_0F_PageFlip,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Quick page flip used by the eight unused values."
+03,6978,header,HotSpotFx_08_to_0F_PageFlip,C,"Effects 8-15 (not offered by the picker): `HotSpotFx_PageFlipRamp`, then the new photo is copied."
 03,6998,header,HotSpotFx_PageFlipRamp,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Raster effect of HotSpotFx_08_to_0F_PageFlip: for c = 1..7, on every scanline LY from $0F to $7E, SCY = b - LY with b += 1 every c scanlines, SCY back to 0 afterwards. Code read 2026-10-18."
 03,69E4,header,HotSpotFx_Delay3,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait of 4 passes (dec a / jr nz), the same code as HotSpotFx_Delay2, between two scanlines of the page flip. Code read 2026-10-18."
-03,69EA,header,Mode1A_HotSpotEditor,C,"Mode $1A, the hot-spot editor (SPECIAL > HOT SPOT EDIT): pick a photo, then place up to five hot spots, each with a sound, a transition effect and a JUMP target photo; save at the end (docs §16.8). Dispatches on `wState`."
+03,69EA,header,Mode1A_HotSpotEditor,C,"Mode $1A, the hot-spot editor (SPECIAL > HOT SPOT EDIT): pick a photo, then up to five hot spots, each a cell (15 x 13) with a sound (OFF, 32 sound effects, 32 songs), a transition effect (OFF, 0-6) and a JUMP photo (OFF or one of the album). The pointer is on the photo or, below its last row, on the row of the five slot icons. B leaves, through the save dialog when something changed (docs §16.8). Dispatches on `wState`."
 03,6A0E,header,Mode1A_State00_Init,C,Hot-spot editor state 0: the message strip and icon of the photo picker.
 03,6A24,header,Mode1A_State01_FarPhotoPicker,C,Hot-spot editor state 1: the photo grid (far call to bank 4).
-03,6A2F,header,Mode1A_State02_Setup,C,Hot-spot editor state 2: B back to the SPECIAL menu (mode $03); A builds the editor screen and loads the photo.
-03,6B18,header,Mode1A_State03_Browse,C,Hot-spot editor state 3: the pointer moves and selects a hot-spot slot; A edits or places a spot.
-03,6BBD,header,HotSpotEd_NewSpot,C,Hot-spot editor (mode $1A): Initialises a new hot spot in the block (position 7.
-03,6C06,header,HotSpotEd_LoadSpotFields,C,Hot-spot editor (mode $1A): Copies sound / effect / jump of the selected spot to the edit variables.
-03,6C29,header,Mode1A_State04_PlaceOrDelete,C,Hot-spot editor state 4: A opens the sound picker for the spot.
-03,6C92,header,Mode1A_State05_PickSound,C,"Hot-spot editor state 5: picks the spot's sound (values $20-$3F are songs; B here leaves with a song playing, docs §16.29 C16)."
-03,6CE7,header,HotSpotEd_StoreSpotFields,C,Hot-spot editor (mode $1A): Copies the edit variables back to the block; Z if the spot is not new.
-03,6D0A,header,Mode1A_State06_PickEffect,C,"Hot-spot editor state 6: picks the transition effect, 0-7."
-03,6D56,header,Mode1A_State07_PickJump,C,Hot-spot editor state 7: picks the JUMP target photo.
-03,6DA9,header,Mode1A_State08_PickConfirm,C,"Hot-spot editor state 8: A confirms, with the button animation."
-03,6E00,header,Mode1A_State09_ExitDialog,C,Hot-spot editor state 9: the keep / discard dialog when leaving.
-03,6E94,header,Mode1A_State09_ExitDialog_Cancel,C,B in the exit dialog: slides it out and returns to state 3.
-03,6EA0,header,HotSpotEd_DialogChoiceA,C,Hot-spot editor (mode $1A): Left / Right toggles dialog_choice and swaps the dialog tiles.
-03,6EDD,header,Mode1A_State0A_DeleteDialog,C,Hot-spot editor state $0A: the delete-this-hot-spot dialog.
-03,6F3A,header,HotSpotEd_DialogChoiceB,C,Hot-spot editor (mode $1A): Same for the delete dialog.
+03,6A2F,header,Mode1A_State02_Setup,C,"Hot-spot editor state 2, after the grid: B there goes back to the SPECIAL menu (mode $03). A: the editor screen (the window at WY $94 for the pickers and dialogs, a STAT split at line $54, handler 1), the pointer on the slot row (slot 0), the photo in VRAM and its hot spots in `wHotspotBlock`; `wDirtyFlag` cleared; music off, fade in."
+03,6B18,header,Mode1A_State03_Browse,C,"Hot-spot editor state 3. On the photo (`wHsCursorMode` = 0): the spot under the pointer is selected; A on it opens the EDIT / DELETE dialog (state 9); the D-pad moves the pointer, Down past the last row goes to the slot row. On the slot row: Left / Right pick a slot, Up goes back to the photo; A on a used slot opens the same dialog, on a free one makes a new spot (state 4). B: the save dialog (state $0D) if something changed, else the exit (state $0C)."
+03,6B3D,step,Mode1A_State03_Browse,C,The slot row.
+03,6B6E,step,Mode1A_State03_Browse,C,"A on a spot: the window gets the EDIT / DELETE dialog (choice 0, EDIT) and slides up."
+03,6BA4,step,Mode1A_State03_Browse,C,"B: leave, through the save dialog if the spots changed."
+03,6BBD,header,HotSpotEd_NewSpot,C,"Makes hot spot `wHsSelected` a new one: in use, at cell (7, 6), sound, effect and jump OFF ($FF, also in the edit copies), its slot animation reset; sets `wDirtyFlag` and `wHsIsNew`."
+03,6C06,header,HotSpotEd_LoadSpotFields,C,"Copies the sound, effect and jump of hot spot `wHsSelected` to `wHsEditSound` / `wHsEditEffect` / `wHsEditJump`, and clears `wHsIsNew`."
+03,6C29,header,Mode1A_State04_PlaceOrDelete,C,"Hot-spot editor state 4, a new spot: the D-pad moves it (`HotSpotEd_MoveSpot`); A loads the picker window and slides it up (state 5, the sound); B removes the new spot (slot free again) and goes back to state 3."
+03,6C92,header,Mode1A_State05_PickSound,C,"Hot-spot editor state 5, the picker on SOUND: Up / Down scroll the value (OFF, $00-$1F sound effects, $20-$3F songs, wrapping; each new value is previewed); A or Right: on to EFFECT. B: the edit copies are stored back to the spot and the picker slides out, to state 4 for a new spot or state 3; the preview keeps playing, so a song can go on (docs §16.29 C16)."
+03,6CE7,header,HotSpotEd_StoreSpotFields,C,Copies `wHsEditSound` / `wHsEditEffect` / `wHsEditJump` back to hot spot `wHsSelected`; returns NZ when the spot is new (`wHsIsNew`).
+03,6D0A,header,Mode1A_State06_PickEffect,C,"Hot-spot editor state 6, the picker on EFFECT: Up / Down scroll OFF and 0-6 (limit 7: effect 7, the wave, and 8-15 cannot be picked, docs §16.8), with the effect's number and icon; A or Right: on to JUMP; B or Left: back to SOUND."
+03,6D56,header,Mode1A_State07_PickJump,C,"Hot-spot editor state 7, the picker on JUMP: Up / Down scroll OFF and the album photos (limit `wPhotoCount`), with the photo's number and a small thumbnail; A or Right: on to the OK button (state 8); B or Left: back to EFFECT."
+03,6DA9,header,Mode1A_State08_PickConfirm,C,"Hot-spot editor state 8, the OK button: A: the button blinks 12 frames, the picker slides out, back to state 3 (the values are already in the spot: the pickers scroll the bytes of `wHotspotBlock` directly). B or Left: back to JUMP."
+03,6E00,header,Mode1A_State09_ExitDialog,C,"Hot-spot editor state 9: the EDIT / DELETE dialog of the selected spot (opened by A in state 3; the old name said exit, but leaving goes through the save dialog of state $0D). Left / Right choose; A on EDIT: the picker window slides up on SOUND (state 5) and the spots count as changed; A on DELETE: the window is reloaded with the delete-confirm dialog (choice 1) and slides up (state $0A); B: back to state 3."
+03,6E94,header,Mode1A_State09_ExitDialog_Cancel,C,B in the EDIT / DELETE dialog: slides it out and returns to state 3.
+03,6EA0,header,HotSpotEd_DialogChoiceA,C,"Left / Right in the EDIT / DELETE dialog: choice 0 or 1 in `wDialogChoice`; on a change, a sound and the dialog's highlight row redrawn (`$9C80`, 64 bytes)."
+03,6EDD,header,Mode1A_State0A_DeleteDialog,C,"Hot-spot editor state $0A, the delete-confirm dialog: Left / Right choose; A on choice 0 deletes the spot (slot free, changed flag set), on choice 1 keeps it, each with its sound and 10 frames; B cancels. All three go back to state 3."
+03,6F3A,header,HotSpotEd_DialogChoiceB,C,"Left / Right in the delete-confirm dialog, as `HotSpotEd_DialogChoiceA` with its own highlight rows."
 03,6F77,header,Mode1A_State0B_Unused,C,Hot-spot editor state $0B: a lone `ret`.
 03,6F78,header,Mode1A_State0C_Exit,C,"Hot-spot editor state $0C: fades out, back to state 0."
-03,6F8E,header,Mode1A_State0D_SavePrepare,C,Hot-spot editor state $0D: the parameters of the save dialog.
+03,6F8E,header,Mode1A_State0D_SavePrepare,C,Hot-spot editor state $0D: the save dialog will store the hot spots (`wSaveDialogWhat` = 2) of the edited photo (`wCopyPhotoIdxE`).
 03,6FA2,header,Mode1A_State0E_FarSaveRoutine,C,Hot-spot editor state $0E: the save dialog (far call to bank 7).
-03,6FAD,header,Mode1A_State0F_SaveResult,C,"Hot-spot editor state $0F: back to browsing, or leave."
-03,6FBF,header,HotSpotEd_DrawSlots,C,Hot-spot editor (mode $1A): Draws the five hot-spot slot sprites (blinking when not selected).
+03,6FAD,header,Mode1A_State0F_SaveResult,C,"Hot-spot editor state $0F: the save dialog's answer: `wSaveDialogResult` 0 leaves (state $0C), else back to the editor (state 3)."
+03,6FBF,header,HotSpotEd_DrawSlots,I,"Draws the five hot spots, starting with the selected one: a used spot at its cell, a free one as an icon on the slot row (x = 24 slot + $20, y $88); the meta-sprite comes from `HotSpotEd_SlotAnimTbl` by which of sound / effect / jump are set (`HotSpotEd_SlotIconFlags`) and the slot's own animation. The unselected spots are drawn on alternate frames (a flicker that keeps under the 10-sprites-a-line limit)."
 03,6FCA,header,HotSpotEd_DrawSlots_SlotLoop,C,"Hot-spot editor (mode $1A): Per-slot loop top (B counts the slots, C the slot number): draws the slot icon when it is the cursor slot or its flag is set."
-03,703C,header,HotSpotEd_SlotIconFlags,C,Hot-spot editor (mode $1A): E = bit mask of the fields (sound / effect / jump) that are set.
-03,705E,header,HotSpotEd_SlotXY,C,Hot-spot editor (mode $1A): B / C = screen position of slot C.
-03,7113,header,HotSpotEd_DrawPointer,C,Hot-spot editor (mode $1A): Animated pointer at (cursor_x.
-03,715E,header,HotSpotEd_DrawSlotPointer,C,Hot-spot editor (mode $1A): Animated pointer in slot-selection mode.
-03,71A3,header,HotSpotEd_PointerMove,C,Hot-spot editor (mode $1A): D-pad moves the pointer; Down at the bottom switches to slot selection.
+03,703C,header,HotSpotEd_SlotIconFlags,C,"E = bit 0 sound set, bit 1 effect set, bit 2 jump set (each field not $FF) for hot spot C."
+03,705E,header,HotSpotEd_SlotXY,C,"B, C = sprite x, y of hot spot C: its cell (8 x + $18, 8 y + $18) when in use, else its place on the slot row (24 C + $20, $88)."
+03,7113,header,HotSpotEd_DrawPointer,C,"The editor's pointer hand on the photo, as `HotSpot_DrawPointer` with the table HotSpotEd_DrawPointer_Tbl715A (Japanese ROM)."
+03,715E,header,HotSpotEd_DrawSlotPointer,C,"The editor's pointer on the slot row: x = 24 slot + $20, y $7A, animated like the hand."
+03,71A3,header,HotSpotEd_PointerMove,C,"The D-pad moves the editor's pointer on the photo (x 0-14, y 0-12, with sounds) and clears the selection; Down on the last row switches to the slot row with slot x / 3."
 03,71D5,header,HotSpotEd_PointerMoveX,C,Hot-spot editor: moves the pointer horizontally.
 03,71F3,header,HotSpotEd_PointerMoveY,C,Hot-spot editor: moves the pointer vertically.
-03,7221,header,HotSpotEd_SlotMove,C,Hot-spot editor (mode $1A): Left / Right selects the slot.
+03,7221,header,HotSpotEd_SlotMove,C,Left / Right pick slot 0-4 on the slot row (it becomes `wHsSelected`); Up goes back to the photo with x = 3 slot + 1.
 03,7244,header,HotSpotEd_SlotMoveX,C,Hot-spot editor: moves the slot cursor horizontally.
 03,7262,header,HotSpotEd_SlotMoveUp,C,Hot-spot editor: moves the slot cursor up.
-03,7271,header,HotSpotEd_MoveSpot,C,Hot-spot editor (mode $1A): D-pad moves the selected spot over the photo.
+03,7271,header,HotSpotEd_MoveSpot,C,"The D-pad moves hot spot `wHsSelected` on the photo (x 0-14, y 0-12, with sounds)."
 03,728D,header,HotSpotEd_MoveSpotX,C,Hot-spot editor: moves the spot horizontally.
 03,72AB,header,HotSpotEd_MoveSpotY,C,Hot-spot editor: moves the spot vertically.
-03,72C9,header,HotSpot_FindUnderPointer,C,"Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Carry and C = index when a spot is at the pointer position."
+03,72C9,header,HotSpot_FindUnderPointer,C,"Carry set and C = the first used hot spot (0-4) whose cell is the pointer's (`wHsCursorX`, `wHsCursorY`); carry clear when none."
 03,72F5,header,HotSpotEd_PickerSlideOut,C,Hot-spot editor (mode $1A): Slides the picker window out (WY table 00:2FE5) keeping the icons drawn.
 03,732A,header,HotSpotEd_PickerSlideIn,C,Hot-spot editor (mode $1A): Draws the three pickers and slides the window in.
 03,7376,header,HotSpotEd_DialogSlideOut,C,Hot-spot editor (mode $1A): Slides a dialog out.
@@ -723,7 +736,7 @@ bank,addr,place,label,tag,text
 03,74F5,header,HotSpotEd_CopyNumberTile,C,Hot-spot editor: copies a number tile to VRAM.
 03,7508,header,HotSpotEd_ShowEffect_CopyThumb,C,"Hot-spot editor (mode $1A): Copies the 64-byte effect thumbnail of the current slot ($5760 + 64 x effect id, bank $1C) to $8CF0."
 03,7533,header,HotSpotEd_ShowJumpThumb,C,Hot-spot editor (mode $1A): Thumbnail of the jump target.
-03,75A1,header,HotSpotEd_PickerScroll,C,Hot-spot editor (mode $1A): Scrolls the value picker while Up / Down is held; Z/NZ.
+03,75A1,header,HotSpotEd_PickerScroll,C,"Up / Down held scroll the picker field at HL with a 10-step animation (`wPickerScrollPhase`, `wPickerDir`); at the end of a step the value moves by one, wrapping between $FF (OFF) and D - 1. Returns NZ while the phase changed, for the caller's redraw."
 03,75DE,header,HotSpotEd_PickerScrollStep,C,Hot-spot editor: one step of the picker's scroll.
 03,75F4,header,HotSpotEd_DrawArrows,C,"Hot-spot editor (mode $1A): Arrow sprite of the HotSpotEd pickers: the caller puts the position in BC (the effect picker passes x = $3F, y = $78 through `ld bc`); the meta is $CF while no key is held, $D1 while Up ($FFA1 bit 6) and $D0 while Down (bit 7) is held, drawn by Oam_AddMeta_B01_4000."
 03,7607,header,HotSpotEd_ClearAnim,C,Hot-spot editor (mode $1A): Zeroes the pointer animation state.
@@ -1696,41 +1709,43 @@ bank,addr,place,label,tag,text
 07,68F4,header,SpaceFever_GetBossGfxBank,C,Space Fever II: the bank of the boss graphics.
 07,6912,header,SpaceFever_CopyBossTiles,C,Space Fever II: copies the boss tiles.
 07,6951,header,SpaceFever_ClearVramBlock,C,Space Fever II: clears a block of VRAM.
-07,695E,header,SaveDialog_Far,C,The save dialog (bank 7): Save-photo dialog (far call from banks 3/4; 6 substates).
-07,696E,header,SaveDialog_Substate0_Init,C,The save dialog (bank 7): Album full (>= $1E) goes to substate 3.
+07,695E,header,SaveDialog_Far,C,"The save dialog (bank 7), a far call from the editors (PAINT, STAMP, hot spots): the target in `wSaveTargetPhoto`, what to store in `wSaveDialogWhat` (bit 0 the picture, bit 1 the hot spots). The first window asks to save (A stores, B does not), then a second window, whose answer goes to `wSaveDialogResult` (A: 0, the caller leaves; B: $FF, back to editing). A target of $1E or more skips the first window. Substates in `wSubstate`."
+07,696E,header,SaveDialog_Substate0_Init,C,Save dialog substate 0: a target of $1E or more goes straight to the second window (substate 3); otherwise the first window slides in (substate 1).
 07,69AA,header,SaveDialog_Substate1_WaitKey,C,The save dialog: waits for A or B.
-07,69CD,header,SaveDialog_Substate2_Answer,C,The save dialog (bank 7): A saves the photo.
-07,69E6,header,SaveDialog_StoreEditedPhoto,C,The save dialog (bank 7): VRAM to $C000 buffer; far calls 02:47C4 / 02:4C37 / 02:488F.
-07,6A4A,header,SaveDialog_Substate3_FullInit,C,The save dialog (bank 7): Album-full message.
+07,69CD,header,SaveDialog_Substate2_Answer,C,Save dialog substate 2: the window slides out; A stores (`SaveDialog_StoreEditedPhoto`); either way on to the second window (substate 3).
+07,69E6,header,SaveDialog_StoreEditedPhoto,C,"Stores what `wSaveDialogWhat` asks: bit 0, the picture read back from VRAM (`$9000`, `$8800`, `$8000`: 3,584 bytes into `wPhotoImage`) into the target photo (`Photo_StoreImage_Far`) or, when the doodle came from SHUTTERBUG, into the Game Face (`GameFace_Store_Far`); bit 1, the hot spots (`Photo_StoreHotspotsTranslated_Far`)."
+07,6A4A,header,SaveDialog_Substate3_FullInit,I,"Save dialog substate 3: the second window slides in (its own tiles; the name says album full, from the target test of substate 0)."
 07,6A77,header,SaveDialog_Substate4_WaitKey,C,The save dialog: waits for A or B (second question).
-07,6A9A,header,SaveDialog_Substate5_Finish,C,The save dialog (bank 7): Save_dialog_result := 0 (A) or $FF.
+07,6A9A,header,SaveDialog_Substate5_Finish,C,"Save dialog substate 5: the window slides out; `wSaveDialogResult` = 0 for A, $FF for B; the caller's next state."
 07,6AB3,header,SaveDialog_SlideOut,C,The save dialog (bank 7): Window moves down with the WY delta table; sound $12.
 07,6ACE,header,SaveDialog_SlideIn,C,The save dialog: slides it in (sound $13).
-07,6AE9,header,Mode0D_SlideShow,C,"Mode $0D, the slide show: a hub screen with two wandering figures and the options (BGM or P.VOICE, random or in order), then the automatic viewer. Dispatches on `wState`."
-07,6B05,header,Mode0D_State00_Init,C,Slide show state 0: loads the hub screen.
-07,6BA1,header,Mode0D_State01_Hub,C,"Slide show state 1: the hub; Select opens the options, A starts, B leaves."
+07,6AE9,header,Mode0D_SlideShow,C,"Mode $0D, the slide show (SHOW > SLIDE SHOW): a hub screen with two wandering figures; Select opens the options (Up: BGM or P.VOICE, Down: random or in order), A plays, B leaves to the SHOW menu. The play shows a photo every `wPlayInterval` frames (60 at the start; Up held shortens it, Down held lengthens it, 1-250), Left / Right turn the direction in order mode, A or B ends it; with no photo, a result-screen message. Dispatches on `wState`."
+07,6B05,header,Mode0D_State00_Init,C,"Slide show state 0: the hub: SCY $10, the two figures' animation state cleared and their start positions from Mode0D_State00_Init_Gfx6BB3 (Japanese ROM) (x, y pairs; not graphics), tiles from bank $14, the map `Map_24_4840_Mode0D_State00_Init`, the hub music; fade in; state 1."
+07,6BA1,header,Mode0D_State01_Hub,C,"Slide show state 1, the hub: the two figures walk at random; Select draws the options rows (top and bottom strips) and goes to state 2; A or B (kept in `wAbResult`, with their sounds): state 5."
 07,6BF6,header,SlideHub_UpdateActors,C,Slide-show hub: the two wandering figures.
 07,6C22,header,SlideHub_ActorDurations,C,Slide-show hub: the figures' random durations.
 07,6CB1,header,SlideHub_RandomizeSpeed,C,Slide-show hub: a random speed.
 07,6CDF,header,SlideHub_WalkActors,C,"Slide-show hub: the figures' random walk (-1, 0, 0, +1 per frame) inside limits."
-07,6D2A,header,Mode0D_State02_OptionsMenu,C,"Slide show state 2: the options menu, Up / Down pick a row."
-07,6DD3,header,Mode0D_State03_OptionA,C,"Slide show state 3: option A: BGM (song $21) or P.VOICE (no music; after each photo its four checksum digits are spoken, sfx1 $10)."
+07,6D2A,header,Mode0D_State02_OptionsMenu,C,"Slide show state 2, the options: two blinking arrows; B or Select restore the hub strips (state 1); Up scrolls the screen 16 frames to option A (state 3), Down the other way to option B (state 4), each starting from the current value."
+07,6DD3,header,Mode0D_State03_OptionA,C,"Slide show state 3, option A: Left / Right choose BGM (0, song `MUSIC_SLIDESHOW_PLAY`) or P.VOICE (1: no music, after each photo a jingle of the four nibbles of its image checksum, `Snd_PlayTagDigits`). A keeps the choice in `wPlayOptA` (the arrow's two-frame press) and returns to the hub; B drops it, Down keeps nothing either: both scroll back to the options (state 2)."
+07,6E20,step,Mode0D_State03_OptionA,C,"Scroll back: then A to the hub, B / Down to the options."
 07,6E63,header,SlideOptA_ReadKeys,C,Slide-show option A: Left / Right toggle it.
 07,6E7F,header,SlideOptA_DrawArrow,C,"Slide-show option A: the arrow, at its position for the value."
 07,6EC6,header,SlideOptA_DrawValue,C,Slide-show option A: the value.
-07,6EE5,header,Mode0D_State04_OptionB,C,Slide show state 4: option B: random order or in order.
+07,6EE5,header,Mode0D_State04_OptionB,C,"Slide show state 4, option B: Left / Right choose random (0) or in order (1); as state 3, with Up for the way back and `wPlayOptB`; the scroll also moves the STAT split line with SCY."
 07,6F7A,header,SlideOptB_ReadKeys,C,Slide-show option B: Left / Right toggle it.
 07,6F96,header,SlideOptB_DrawArrow,C,Slide-show option B: the arrow.
 07,6FDD,header,SlideOptB_DrawValue,C,Slide-show option B: the value.
-07,7000,header,Mode0D_State05_FadeOutHub,C,"Slide show state 5: fades the hub out; B goes back to mode $0B, A on to the play."
-07,701D,header,Mode0D_State06_PlayInit,C,"Slide show state 6: starts the play with the first photo; with no photo, the message state."
-07,70D7,header,Mode0D_State07_Play,C,"Slide show state 7: counts down and shows the next photo; Left / Right change the direction, Up / Down the interval."
-07,70F4,header,Mode0D_State08_PlayExit,C,Slide show state 8: leaves the play.
-07,7117,header,Mode0D_State09_NoPhotosMessage,C,Slide show state 9: no photo: the message of the result screen.
+07,7000,header,Mode0D_State05_FadeOutHub,C,Slide show state 5: screen off; B: back to the SHOW menu (mode $0B); A: on to the play (state 6).
+07,701D,header,Mode0D_State06_PlayInit,C,"Slide show state 6: no photo: the message state (9). Else the photo screen (map Map_27_4470_Mode0D_State06_PlayInit (Japanese ROM)), the first photo (0 in order, a random one otherwise), interval and countdown 60, direction +1, the STAT split at line $54, the play music for BGM or none for P.VOICE, fade in."
+07,706D,step,Mode0D_State06_PlayInit,C,"The interval, the direction and the first photo."
+07,70D7,header,Mode0D_State07_Play,C,"Slide show state 7: when the countdown runs out, the next photo (`SlidePlay_ShowNext`) and a new countdown of `wPlayInterval`; the keys (`SlidePlay_ReadKeys`); A or B: state 8."
+07,70F4,header,Mode0D_State08_PlayExit,C,"Slide show state 8: screen off, the STAT split off, back to the hub (state 0): A and B lead to the same state, so the test of A has no effect."
+07,7117,header,Mode0D_State09_NoPhotosMessage,C,"Slide show state 9, no photo in the album: result message 5, then the result screen."
 07,7125,header,Mode0D_State0A_ResultScreen,C,Slide show state $0A: the shared result screen (far call to bank 9).
-07,7130,header,Mode0D_State0B_Restart,C,Slide show state $0B: back to state 0.
-07,7133,header,SlidePlay_ShowNext,C,Random (Rng_Scaled) or next/previous; far calls 02:5110 and 02:4E5F; with the P.VOICE option ($D7D2 = 1) also Snd_PlayTagDigits (07:7169-717E).
-07,717A,header,SlidePlay_ReadKeys,C,Left/Right = direction; Up/Down = interval 1..$FA.
+07,7130,header,Mode0D_State0B_Restart,C,"Slide show state $0B: jumps to state 0's code (the hub) without changing `wState`, which state 0 sets to 1 itself."
+07,7133,header,SlidePlay_ShowNext,C,"The next photo of the play: in order, the index plus `wPlayDirection`, wrapping at both ends of the album; at random, `Rng_Scaled` of the photo count (the same photo can come twice). Loads it to VRAM; with P.VOICE, loads its tag fields and plays the jingle of its checksum nibbles (`Snd_PlayTagDigits`)."
+07,717A,header,SlidePlay_ReadKeys,C,"Left / Right (new) set `wPlayDirection` to -1 / +1 (used only in order); Up / Down held lower or raise `wPlayInterval` by one a frame, 1-250 frames."
 07,71AA,header,Mode00_MainMenu,C,"Mode $00, the main menu, two pages. Upper: VIEW (left), SHOOT (right), PLAY (below). Lower, in a diamond: LINK (top), DOODLE (left), SPECIAL (right), EDIT (bottom). Select turns the page; A opens the item (`MainMenu_ItemModeTbl`); on the upper page B goes to the title scenes and Start to the owner screens. Dispatches on `wState`."
 07,71C0,header,Mode00_State00_Init,C,"Main menu state 0: a new owner ID if there is none (`Owner_GenerateId_Far`), the icon and base tiles and the background of the page of `wMenuItem`, LCD on, fade in, the menu music; then the state of the item last chosen (Mode00_State00_Init_Tbl7259 (Japanese ROM))."
 07,7277,header,Mode00_State01_Item0_Shoot,C,"Main menu state 1, SHOOT: A, B or Start: state 8 (launch); Left: VIEW (with a slide); Down: PLAY; Select: the lower page."
@@ -1888,23 +1903,23 @@ bank,addr,place,label,tag,text
 09,41FF,header,ScrollEngine_DrawRowUp1,C,The scroll engine (the staff roll of the credits): BG row $9800 + 32 * ((C012-1) and $1F).
 09,4234,header,ScrollEngine_DrawRowUp2,C,Scroll engine: draws a row (second step).
 09,4272,header,ScrollEngine_RowToOffset,C,The scroll engine (the staff roll of the credits): A * 32 in BC.
-09,4281,header,CommentEditor_Far,C,The comment editor (bank 9): Photo comment / tag editor (4 substates); far call from the album.
-09,428D,header,CommentEditor_Sub0_Init,C,"Comment editor substate 0: loads the editor with the card fields (sex, blood type, birth date, counters) and the comment."
-09,4389,header,CommentEditor_Sub1_SlideIn,C,The comment editor (bank 9): Start slides the panel in.
-09,43AE,header,CommentEditor_Sub2_Edit,C,The comment editor (bank 9): Character grid; cursor; delete and arrows.
-09,43D2,header,CommentEditor_Sub3_Exit,C,Comment editor substate 3: closes.
-09,43DF,header,CommentEditor_DispatchControl,C,The comment editor (bank 9): Cmt_ctrl: 0 grid; 1 delete; 2 left; 3 right.
-09,43F7,header,CommentEditor_CtrlGrid,C,The comment editor (bank 9): A types the character under the cursor.
-09,4418,header,CommentEditor_CtrlDelete,C,Comment editor: the delete key.
-09,443D,header,CommentEditor_CtrlRight,C,The comment editor (bank 9): Cursor limit $1A.
-09,4442,header,CommentEditor_StepCursorRight,C,"The comment editor (bank 9): Moves the text cursor $DA91 one place right (limit $1A, sfx $21); the second half of CommentEditor_CtrlRight, also reached after a character was typed."
-09,4454,header,CommentEditor_CtrlLeft,C,Comment editor: moves the text cursor left.
+09,4281,header,CommentEditor_Far,C,"The comment editor (bank 9, a far call from the album's photo options): the photo's comment card, and on Start a panel with the character grid to write the 27-character comment (`wTagComment`, three lines of 9). Substates in `wSubstate`: 0 build, 1 the card (Start: the panel, B: leave), 2 the panel (B: back to the card), 3 leave."
+09,428D,header,CommentEditor_Sub0_Init,C,"Comment editor substate 0: the window parked at WY $94; the cursors cleared; the owner loaded; the card drawn (thumbnail, comment, owner name, sex, blood type, birth date, counters, total, copy badge, photo number); its music; fade in."
+09,4389,header,CommentEditor_Sub1_SlideIn,C,"Comment editor substate 1, the card: Start loads the grid page and slides the panel in (substate 2); B (kept in `wAbResult`) leaves (substate 3)."
+09,43AE,header,CommentEditor_Sub2_Edit,C,"Comment editor substate 2, the panel: the D-pad (`CommentEditor_ReadDirections`), A on the grid or a control (`CommentEditor_DispatchControl`), the grid cursor, the caret and the blinking text cursor; B slides the panel out (substate 1)."
+09,43D2,header,CommentEditor_Sub3_Exit,C,"Comment editor substate 3: screen off, the caller's next state."
+09,43DF,header,CommentEditor_DispatchControl,C,"Runs the A handler of `wCmtCtrl` through `CommentEditor_ControlJumpTbl`: 0 the grid (type), 1 delete, 2 caret left, 3 caret right."
+09,43F7,header,CommentEditor_CtrlGrid,C,"A on the grid: the character code (cell + 1; 0 is the blank) goes into `wTagComment` at the caret, is drawn, and the caret moves right."
+09,4418,header,CommentEditor_CtrlDelete,C,A on delete (with repeat): the character under the caret becomes blank (0) and is redrawn; the caret moves left unless at 0.
+09,443D,header,CommentEditor_CtrlRight,C,A on the right arrow (with repeat): the caret moves right (`CommentEditor_StepCursorRight`).
+09,4442,header,CommentEditor_StepCursorRight,C,"The caret `wCmtCursor` one character right, up to 26 ($1A, the last of 27), with a sound."
+09,4454,header,CommentEditor_CtrlLeft,C,"A on the left arrow (with repeat): the caret one character left, down to 0."
 09,446A,header,CommentEditor_DrawTextCursor,C,The comment editor (bank 9): Blinking sprite $7D.
-09,4478,header,CommentEditor_DrawCaret,C,The comment editor (bank 9): Executed in the organic runs of the core emulator.
-09,449E,header,CommentEditor_DrawGridCursor,C,Comment editor: the cursor on the character grid.
-09,44F9,header,CommentEditor_ReadDirections,C,The comment editor (bank 9): Moves the grid cursor; scrolls the grid page.
-09,4594,header,CommentEditor_GridRowUp,C,Comment editor: the grid row up.
-09,45A4,header,CommentEditor_GridRowDown,C,Comment editor: the grid row down.
+09,4478,header,CommentEditor_DrawCaret,C,"Draws the caret under character `wCmtCursor` of the comment (9 to a line: x = 8 column + $48, y from line), shown 12 frames of 16."
+09,449E,header,CommentEditor_DrawGridCursor,C,"Draws the grid cursor, blinking every 8 frames: on a control (`wCmtCtrl` 1-3) or on the grid cell (5 columns, two rows shown: the row on screen comes from `wCmtGridRow`), its position from CommentEditor_DrawGridCursor_Tbl44DB (Japanese ROM)."
+09,44F9,header,CommentEditor_ReadDirections,C,"The D-pad in the panel (with repeat). On the grid (`wCmtGridCell`, 5 cells a row, 245 cells): Left / Right by one (Left stops at column 0, Right on column 4 goes to the controls, delete), Up / Down by a row, scrolling the two shown rows at the edges (`CommentEditor_GridRowUp`, `CommentEditor_GridRowDown`). On the controls: Up / Down among delete, left, right; Left back to the grid."
+09,4594,header,CommentEditor_GridRowUp,C,"Up on the top shown row: the shown rows scroll up one (`wCmtGridRow` - 1, the page reloaded). C = the cursor's row."
+09,45A4,header,CommentEditor_GridRowDown,C,"Down on the bottom shown row: the shown rows scroll down one (`wCmtGridRow` + 1, the page reloaded). C = the cursor's row."
 09,45B4,header,CommentCard_UploadThumbnail_Far,C,"The comment card (printed, bank 9): Far: $CE00 thumbnail to VRAM $9600."
 09,45EF,header,CommentEditor_DrawChar,C,Comment editor: draws one character of the comment.
 09,4622,header,CommentCard_DrawComment_Far,C,"The comment card (printed, bank 9): Far: tag_comment to $9700."
@@ -2112,12 +2127,12 @@ bank,addr,place,label,tag,text
 09,7288,header,Unused_Run_LoadCharacterGraphicsD,C,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7206."
 09,72AA,header,Run_CharacterToGfxIndex,C,"RUN! RUN! RUN! (mode $21): Graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of $D581 (Game Face) is clear, $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C)."
 09,72C9,header,Run_CompareRecord,C,RUN! RUN! RUN! (mode $21): Time vs record DAA6/7 (nine complement).
-09,72FB,header,ResultScreen_Far,C,The shared result / error screen (bank 9): Shared result / error screen (3 substates); Totaka tune 1 in 3.
-09,7305,header,ResultScreen_Substate0_Init,C,The result screen: loads its picture and message.
-09,73AF,header,ResultScreen_ChoosePicture,C,The shared result / error screen (bank 9): Id $0E forces picture 3; else random of 3.
-09,73C3,header,ResultScreen_Substate1_WaitKey,C,The result screen: waits for a key.
-09,73D1,header,ResultScreen_Substate2_Exit,C,The result screen: closes.
-09,73E8,header,ResultScreen_LoadMessage,C,The shared result / error screen (bank 9): Message table 09:739E; 3 bytes per entry.
+09,72FB,header,ResultScreen_Far,C,"The shared result / message screen (bank 9), a far call from many modes: a picture with its own music and the message `wResultMsgId` in the strip; A or B closes it and the caller goes to its next state. Substates in `wSubstate`: 0 build, 1 wait, 2 close."
+09,7305,header,ResultScreen_Substate0_Init,C,"Result screen substate 0: picture k from `ResultScreen_PictureTbl` (tiles for `$9000`, `$8800`, `$8000`), the map Map_26_4EC0_ResultScreen_Substate0_Init (Japanese ROM), the message tiles at `$8900`, a STAT split at line $54, then picture k's music from ResultScreen_Substate0_Init_Tbl733E (Japanese ROM); fade in."
+09,73AF,header,ResultScreen_ChoosePicture,C,"A = the picture: 3 (the equator, with Jambo Nintendo) for message $0E, else a random 0-2 (`Rng_Next` x 3 / 256), so the Totaka tune of picture 1 comes one time in three."
+09,73C3,header,ResultScreen_Substate1_WaitKey,C,Result screen substate 1: waits for A or B.
+09,73D1,header,ResultScreen_Substate2_Exit,C,"Result screen substate 2: screen off, the STAT split off, the caller's next state."
+09,73E8,header,ResultScreen_LoadMessage,C,"Copies the 640-byte message strip of `wResultMsgId` (far pointer from `ResultScreen_MessageTbl`, 3 bytes an entry) to `$8900`."
 0A,4000,header,Cam_MainDispatch,C,"The auto-exposure step, once per live-view frame after a capture (docs §10, §18.6). It meters the last frame, corrects the 16-bit exposure by 2^-s of itself and, when the exposure leaves the current band's range, switches the sensor to the next band (gain, edge mode, Vref, offset). // In: A = the BRIGHTNESS setpoint (`wCamBrightnessSetpoint`, default 84); the last frame in SRAM bank 0. // Out: the new exposure in `wCamExposureShadow` and in the sensor registers C1:C0 ($A002/$A003); on a band switch also reg 1, reg 7, reg 0 ($A001, $A004, $A005) and their shadows, and the dither matrix for some switches. Leaves SRAM bank $10 (the MAC-GBD registers) selected. // Uses: `hScratchA` = the metering level L, `hScratchB` = the shift s. // Called by: `Cam_FarStub_MainDispatch` (far call from `Mode14_State01_LiveView`). Checked against a real camera's bus (207 of 207 live steps) and BGB (2,377 dispatches)."
 0A,4003,step,Cam_MainDispatch,C,"Meter the last frame: SRAM bank 0 holds the 128x128 frame buffer. Cam_PopcountSampleLoop returns BC = 2 x S1 + S2, a centre-weighted sum of 168 sparse tile-row reads (the larger, the darker the picture; docs §10 B)."
 0A,400B,trailing,Cam_MainDispatch,C,"the read pattern starts at $A320 (tile row 3, column 2)"

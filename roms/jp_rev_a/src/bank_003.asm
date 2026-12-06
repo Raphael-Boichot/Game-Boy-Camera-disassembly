@@ -115,7 +115,11 @@ Mode12_State00_Init::
 
 ; ================================================================================================================
 ; Mode12_State01_Browse
-; Animation editor state 1: the D-pad moves the entry cursor; A selects the entry's value.
+; Animation editor state 1, the cursor on the grid of 47 entries (three rows of 16 cells, entry n in cell n + 1,
+; so the first cell of the top row is not an entry): the D-pad moves it (`AnimEd_MoveEntryCursor`; Up from the top
+; row goes to the speed field, state 3; Left of entry 0 or Right of entry 46 to the loop flag, state 4). A held: a
+; never-set entry ($FE) becomes blank ($FF) and the value edit starts (bit 7 of `wCurEntryIndex`, state 2). B: the
+; exit, through the save dialog when something changed; Select: the tools menu (state 6).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawHandSprite, AnimEd_LoadEntryThumb,
 ;     AnimEd_MoveEntryCursor, AnimEd_PreviewTick, AnimEd_ShowEntryValue, AnimEd_UpdateSparks (+ 1 more)
@@ -149,6 +153,7 @@ jr_003_40fa:
     ret                                           ; $40FF
 
 
+    ; Inside the grid: the cursor, the hand, the sparks, then the keys.
 jr_003_4100:
     call AnimEd_DrawEntryCursor                   ; $4100
     call AnimEd_DrawHandSprite                    ; $4103
@@ -179,6 +184,7 @@ jr_003_412a:
     ret                                           ; $4134
 
 
+    ; B: leave (the save dialog if changed); Select: the tools.
 jr_003_4135:
     ldh a, [hKeysNew]                             ; $4135
     bit PADB_B, a                                 ; $4137
@@ -210,7 +216,11 @@ jr_003_4150:
 
 ; ================================================================================================================
 ; Mode12_State02_EntryReleased
-; Animation editor state 2: A released: writes the entry value into the grid.
+; Animation editor state 2, A held on an entry: Left / Right step its value, Up switches to the stock pictures and
+; Down back to the photos (`AnimEd_ChangeEntryValue`). When A is released: the entry's grid cell gets the photo
+; mark ($85) or the blank mark ($7E) at `$99C2` + 64 x row + column of its cell (index + 1; the rows are two tile
+; rows apart), a spark, the value and index shown again; back to state 1, the animation marked changed. (The name
+; tells only the end of the state.)
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ChangeEntryValue, AnimEd_DrawEntryCursor, AnimEd_DrawHandSprite, AnimEd_PreviewTick,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_SpawnSpark, AnimEd_UpdateSparks (+ 1 more)
@@ -275,7 +285,9 @@ jr_003_4188:
 
 ; ================================================================================================================
 ; Mode12_State03_EditSpeed
-; Animation editor state 3: A held: Up / Down change the animation speed.
+; Animation editor state 3, the cursor on the speed field: A held with Up / Down (with repeat) lowers or raises
+; `wAnimSpeed`, 0-99 wrapping (frames per photo = speed + 1, `Mode13_State04_PlayRun`); Down (A up) back to the
+; grid (state 1, or 9 in the range mode); Up to the border field (state $20); Select: the tools; B: the exit.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawSpeedHand, AnimEd_ShowSpeed, AnimEd_UpdateSparks,
 ;     Vram_CopyFromBank
@@ -328,6 +340,7 @@ jr_003_41e9:
     ret                                           ; $41F4
 
 
+    ; A not held: the moves out of the field.
 jr_003_41f5:
     ldh a, [hKeysNew]                             ; $41F5
     bit PADB_DOWN, a                              ; $41F7
@@ -452,7 +465,9 @@ AnimEd_DrawSpeedHand_Gfx429D::
 
 ; ================================================================================================================
 ; Mode12_State04_ToggleLoop
-; Animation editor state 4: toggles the loop-at-end flag.
+; Animation editor state 4, the cursor on the loop-at-end flag: A toggles `wAnimLoopFlag` when released (the
+; animation marked changed); Left goes to entry 46, Right to entry 0 (state 1, or 9 in the range mode); Select:
+; the tools; B: the exit.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawLoopHand, AnimEd_LoadEntryThumb,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowLoopFlag, AnimEd_UpdateSparks (+ 2 more)
@@ -635,7 +650,8 @@ AnimEd_DrawLoopHand_Map4394::
 
 ; ================================================================================================================
 ; Mode12_State05_Exit
-; Animation editor state 5: fades out and returns to the EDIT menu (mode $05).
+; Animation editor state 5: the exit transition, LCD off, back to the EDIT menu (mode $05): both branches of the
+; test of A lead there, so it has no effect.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_StartExitTransition, Lcd_Off
 ; Reads: wAbResult
@@ -718,8 +734,10 @@ jr_003_43f4:
 
 ; ================================================================================================================
 ; Mode12_State08_ToolsMenu
-; Animation editor state 8: the tools menu (LOOP, SORT, PACK, TEST, CLEAR); the choice goes through the table at
-; 03:449D.
+; Animation editor state 8, the tools menu: Left / Right pick one of five tools (`wEditorMenuOption`); A: its
+; press frame, 25 frames, then the menu scrolls away and `AnimEd_ToolsStateTbl` gives the next state ($09 range /
+; loop, $1D sort dialog, $10 pack, $11 test, $1A clear dialog); B or Down scroll it away back to the grid (state
+; 1).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadMenuTiles, AnimEd_ToolsMenuCursor, AnimEd_ToolsMenuMove, Oam_ClearShadow, Oam_HideUnused,
 ;     Snd_Sfx1, Vram_CopyFromBank, Wait_Frames
@@ -821,7 +839,7 @@ AnimEd_ToolsStateTbl::
 
 ; ================================================================================================================
 ; AnimEd_ToolsMenuMove
-; Animation editor (mode $12): Up / Down moves the tool selection (0..4).
+; Left / Right (with repeat) move the tools-menu choice, 0-4, with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State08_ToolsMenu
 ; Reads: hKeysNewRepeat, wEditorMenuOption
@@ -3741,7 +3759,9 @@ AnimEd_DrawHandSprite_Tbl54DC::
 
 ; ================================================================================================================
 ; AnimEd_ChangeEntryValue
-; Animation editor (mode $12): Up / Down changes the photo of the current entry.
+; While A is held on an entry: the new value from `AnimEd_StepPhotoValue` (photos: bit 7 clear) or
+; `AnimEd_StepStockValue` (stock pictures: bit 7 set); when it changed, `wCurEntryValue`, the thumbnail, the value
+; field and the entry in `wAnimList` are updated.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State02_EntryReleased
 ; Calls: AnimEd_LoadEntryThumb, AnimEd_ShowEntryValue, AnimEd_StepPhotoValue, AnimEd_StepStockValue
@@ -3785,7 +3805,8 @@ jr_003_5506:
 
 ; ================================================================================================================
 ; AnimEd_StepPhotoValue
-; Animation editor (mode $12): Steps through the album photos.
+; A = a photo number: Left / Right step it through 0 to `wPhotoCount` - 1, wrapping; Up turns it into a stock
+; picture (bit 7 set, the number kept within the photo count).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ChangeEntryValue
 ; Calls: AnimEd_ReadStepKeys
@@ -3828,7 +3849,8 @@ jr_003_5549:
 
 ; ================================================================================================================
 ; AnimEd_StepStockValue
-; Animation editor (mode $12): Steps through the stock pictures.
+; A = a stock picture (bit 7) or blank ($FF): Left / Right step it through 0 to `wStockPictureCount` - 1 and
+; blank, wrapping; Down (with at least one photo) turns it back into a photo number within the photo count.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ChangeEntryValue
 ; Calls: AnimEd_ReadStepKeys
@@ -3907,7 +3929,10 @@ jr_003_558d:
 
 ; ================================================================================================================
 ; AnimEd_MoveEntryCursor
-; Animation editor (mode $12): D-pad moves the entry cursor; carry at the end of the list.
+; The D-pad (with repeat) moves the grid cursor: Left / Right by one, Up / Down by a row of 16 (Up does nothing on
+; entry 15, under the cell that is not an entry; Down only from entries 0-30, the bottom row has none below).
+; Carry set when the cursor leaves the grid: A = 1 past either end (the loop flag), A = 0 above the top row (the
+; speed field). Otherwise, on a move, the index, the value and the thumbnail are shown.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State01_Browse, Mode12_State09_RangeBrowse
 ; Calls: AnimEd_CursorLeftRight, AnimEd_CursorUpDown, AnimEd_LoadEntryThumb, AnimEd_ShowEntryIndex,
@@ -6046,8 +6071,9 @@ AnimEd_WindowSlideOut_Resume::
 
 ; ================================================================================================================
 ; Mode13_AnimationPlayer
-; Mode $13, the animation player (SHOW > ANIMATION): the music choice, then the saved animation played with its
-; speed, loops and border. Dispatches on `wState`.
+; Mode $13, the animation player (SHOW > ANIMATION): Select cycles the music (32 choices, each previewed), A
+; starts, B leaves to the SHOW menu; the play shows the saved animation's photos one per (speed + 1) frames with
+; its loops and border; Start pauses, B ends; an empty animation gives result message 6. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -6079,7 +6105,9 @@ Mode13_StateTable::
 
 ; ================================================================================================================
 ; Mode13_State00_Init
-; Animation player state 0: loads the player screen (bank $17) and shows the music number.
+; Animation player state 0: the music screen (tiles of bank $17, map `Map_23_48C0_Mode13_State00_Init`, a STAT
+; split at line $60), the music number shown and played, fade in; the key repeat set to 22 / 8 frames for the
+; music choice; state 1.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode13_State08_Restart
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, Player_ShowMusicNumber, Snd_PlayFromList
@@ -6131,7 +6159,9 @@ Mode13_State00_Init::
 
 ; ================================================================================================================
 ; Mode13_State01_MusicSelect
-; Animation player state 1: Select cycles the music, 0-31, from the list at 03:61FD.
+; Animation player state 1: Select (with repeat): the next music, 0-31 wrapping, shown and played from
+; `Mode13_State00_Init_Tbl61FD`; A or B (kept in `wAbResult`, with their sounds) restores the key repeat to 11 / 4
+; frames: state 2.
 ; -- cross-references, generated from the code --
 ; Calls: Player_ShowMusicNumber, Snd_PlayFromList, Snd_Sfx1
 ; Reads: hKeysNew, hKeysNewRepeat, wPlayerMusic
@@ -6185,7 +6215,8 @@ jr_003_6062:
 
 ; ================================================================================================================
 ; Player_ShowMusicNumber
-; Animation player: the music number as two digit tiles.
+; Shows music A + 1 (1-32) as two 2-tile digits at `$8100` (tens, then units), from
+; `Src_17_7900_Player_CopyDigitTile`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode13_State00_Init, Mode13_State01_MusicSelect
 ; Calls: Player_CopyDigitTile
@@ -6214,7 +6245,7 @@ jr_003_6095:
 
 ; ================================================================================================================
 ; Player_CopyDigitTile
-; Animation player: copies one digit glyph from bank $17 to VRAM.
+; Copies the 32 bytes (two tiles) of digit A from `Src_17_7900_Player_CopyDigitTile` to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Player_ShowMusicNumber
 ; Calls: Vram_CopyFromBank
@@ -6238,7 +6269,9 @@ Player_CopyDigitTile::
 
 ; ================================================================================================================
 ; Mode13_State02_Start
-; Animation player state 2: B back to the SHOW menu (mode $0B); A shows the start banner and fades out.
+; Animation player state 2: B: screen off, back to the SHOW menu (mode $0B). A: a two-step start banner
+; (`Map_23_4B00_Mode13_State02_Start` 29 frames, then `Map_23_49E0_Mode13_State02_Start` 30 frames), fade out,
+; music off, LCD off: state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_Off, Pal_FadeOut, Vram_CopyFromBank, Wait_Frames
 ; Reads: wAbResult
@@ -6277,7 +6310,11 @@ jr_003_60d6:
 
 ; ================================================================================================================
 ; Mode13_State03_PlayPrepare
-; Animation player state 3: loads the animation list (far call to bank 2), the border and the first photo.
+; Animation player state 3: loads the saved animation (`Settings_LoadAnimTranslated_Far`: list, timing, speed,
+; loop flag, border); the first entry below $FE (a photo) is the start; none: the end message (state 6). A loop-
+; start marker (bit 7 of its timing byte) on that entry arms the loop at once. Then the play screen
+; (`Map_24_7C20_Mode12_State11_TestStart`), the photo tiles blanked, the border, a STAT split at line $54; fade
+; in, 80 frames, the chosen music, 10 frames, the first photo: state 4.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadEntryPhoto, Border_LoadMap_LcdOff, Mem_CopyFromBank, Mem_FillWords, Pal_FadeIn,
 ;     Settings_LoadAnimTranslated_Far, Snd_PlayFromList, Wait_Frames
@@ -6310,6 +6347,7 @@ jr_003_6133:
     ret                                           ; $6140
 
 
+    ; The first photo's entry: its index (`wSpriteAnimTick` + $0A serves as the play position) and the loop state.
 jr_003_6141:
     ld [wPlayEntry], a                            ; $6141
     ld a, $2f                                     ; $6144
@@ -6433,7 +6471,10 @@ Mode13_State00_Init_Tbl61FD::
 
 ; ================================================================================================================
 ; Mode13_State04_PlayRun
-; Animation player state 4: steps the entries at the animation speed, with the loops.
+; Animation player state 4, one frame of the play: unless ended or paused, when `wPlayTick` reaches `wAnimSpeed`
+; the next entry: a loop-end marker (bit 6, count in bits 0-5) sends the position back to the loop start until the
+; count is reached; past entry 46 it wraps to 0 when the loop flag is set, else the play ends (`wPlayDone`); blank
+; entries ($FE / $FF) are skipped; a loop-start marker (bit 7) re-arms the loop. Then the keys.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadEntryPhoto
 ; Reads: wAnimLoopFlag, wAnimSpeed, wPlayDone, wPlayerPause, wPlayLoopStart, wSpriteAnimTick
@@ -6462,7 +6503,7 @@ Mode13_State04_PlayRun::
 jr_003_6256:
     ld a, [wSpriteAnimTick + $a]                  ; $6256
     ld c, a                                       ; $6259
-    ld b, $00                                     ; $625A
+    ld b, $00                                     ; $625A  B is reset on every pass, so the count of 47 loaded above never ends the search; it ends because state 3 found at least one photo entry.
     ld hl, wAnimTiming                            ; $625C
     add hl, bc                                    ; $625F
     bit 6, [hl]                                   ; $6260
@@ -6502,6 +6543,7 @@ jr_003_627c:
 jr_003_628b:
     xor a                                         ; $628B
 
+    ; The new position; a loop-start marker after a finished loop starts a new loop.
 jr_003_628c:
     ld [wSpriteAnimTick + $a], a                  ; $628C
     ld c, a                                       ; $628F
@@ -6547,7 +6589,7 @@ jr_003_62c4:
 
 ; ================================================================================================================
 ; Mode13_State04_PlayRun_Keys
-; The keys of the play: B ends, Start toggles the pause.
+; The keys of the play: B ends it (state 5), Start toggles the pause (`wPlayerPause`).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode13_State04_PlayRun
 ; Reads: hKeysNewSticky, wPlayerPause
@@ -6577,7 +6619,7 @@ jr_003_62d3:
 
 ; ================================================================================================================
 ; Mode13_State05_Exit
-; Animation player state 5: fades out, back to state 0.
+; Animation player state 5: screen off, the STAT split off, back to the music screen (state 0).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
@@ -6592,7 +6634,7 @@ Mode13_State05_Exit::
 
 ; ================================================================================================================
 ; Mode13_State06_EndMessageSetup
-; Animation player state 6: selects result message 6.
+; Animation player state 6, no photo in the animation: result message 6, then the result screen (state 7).
 ; -- cross-references, generated from the code --
 ; Writes: wResultMsgId, wSubstate
 ; Listed in: Mode13_StateTable
@@ -6638,8 +6680,10 @@ Mode13_State08_Restart::
 
 ; ================================================================================================================
 ; Mode0C_HotSpotViewer
-; Mode $0C, the hot-spot viewer (SHOW > HOT SPOT): pick a photo, then move the pointer hand over it; A on a hot
-; spot plays its effect (docs §16.8). Dispatches on `wState`.
+; Mode $0C, the hot-spot viewer (SHOW > HOT SPOT): pick a photo in the photo grid, then move the pointer hand over
+; it (15 x 13 cells); A on a cell holding a hot spot plays its sound, loads its JUMP photo with its transition
+; effect and goes on with the hot spots of that photo; B goes back to the grid (docs §16.8). Dispatches on
+; `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -6704,7 +6748,9 @@ Mode0C_State01_FarPhotoPicker::
 
 ; ================================================================================================================
 ; Mode0C_State02_Setup
-; Hot-spot viewer state 2: B back to the SHOW menu; A builds the viewer screen and loads the photo.
+; Hot-spot viewer state 2, after the grid: B there goes back to the SHOW menu (mode $0B); A builds the viewer: the
+; pointer at cell (8, 7), the hand and frame tiles, the map `Map_3F_7D00_Mode0C_State02_Setup`, the photo as tiles
+; $00-$DF (`$9000` and `$8800`), and its five hot spots into `wHotspotBlock`; music off, fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Anim_ClearSlots, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn,
 ;     Photo_LoadHotspotsTranslated_Far, Photo_LoadImage_Far
@@ -6726,6 +6772,7 @@ Mode0C_State02_Setup::
     ret                                           ; $6350
 
 
+    ; A in the grid: the viewer screen (window map at $9C00, no scroll).
 jr_003_6351:
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $6351
     ldh [hLcdcShadow], a                          ; $6353
@@ -6755,6 +6802,9 @@ jr_003_6351:
     ld bc, $0010                                  ; $63C8
     ld de, $ffff                                  ; $63CB
     call Mem_FillWords                            ; $63CE
+
+    ; The picked photo (`wHotSpotShownPhoto`): its 224 tiles straight from `wPhotoImage` to VRAM, then its hot spots
+    ; (positions, sounds, effects, jump targets).
     ld a, [wPhotoIndex]                           ; $63D1
     ld [wHotSpotShownPhoto], a                    ; $63D4
     ldh [hFarcallAArg], a                         ; $63D7
@@ -6782,7 +6832,7 @@ jr_003_6351:
 
 ; ================================================================================================================
 ; Mode0C_State03_Browse
-; Hot-spot viewer state 3: the pointer hand moves over the photo.
+; Hot-spot viewer state 3: the D-pad moves the pointer (with repeat); A or B is kept in `wAbResult` for state 4.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_DrawPointer, HotSpot_PointerMove
 ; Reads: hKeysNew
@@ -6805,7 +6855,10 @@ Mode0C_State03_Browse::
 
 ; ================================================================================================================
 ; Mode0C_State04_Activate
-; Hot-spot viewer state 4: A looks for a hot spot under the pointer and plays its effect; B leaves.
+; Hot-spot viewer state 4: B: screen off, back to the photo grid (state 0). A: the pointer's press animation; on a
+; cell with no hot spot it springs back (frame 2) to state 3; on a hot spot (index in C) it plays the spot's
+; sound, loads its JUMP photo and runs its effect, then loads that photo's hot spots, so the visitor can go on
+; from photo to photo.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_FindUnderPointer, HotSpot_LoadTargetPhoto, HotSpot_PlayJingle, HotSpot_PointerAnimWait,
 ;     HotSpot_RunEffect, Photo_LoadHotspotsTranslated_Far
@@ -6831,6 +6884,7 @@ Mode0C_State04_Activate::
     ret                                           ; $644F
 
 
+    ; A hot spot: sound, the JUMP photo, the transition, then the new photo's hot spots.
 jr_003_6450:
     ld e, $03                                     ; $6450
     call HotSpot_PointerAnimWait                  ; $6452
@@ -6841,7 +6895,7 @@ jr_003_6450:
     ld a, [wHotSpotShownPhoto]                    ; $6460
     ldh [hFarcallAArg], a                         ; $6463
     farcall Photo_LoadHotspotsTranslated_Far      ; $6465
-    ld a, [wHotSpotShownPhoto]                    ; $646D
+    ld a, [wHotSpotShownPhoto]                    ; $646D  Loaded and not used: `set_state` writes its own value.
     set_state STATE_0C_BROWSE                     ; $6470
     ret                                           ; $6475
 
@@ -6855,8 +6909,8 @@ jr_003_6476:
 
 ; ================================================================================================================
 ; HotSpot_PointerAnimWait
-; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Runs the pointer animation until frame E.; executed
-; in the organic runs of the core emulator.
+; Draws the pointer hand frame after frame (one VBlank each) until its animation frame `wSpriteAnimFrame` reaches
+; E, then resets it to 0: the press (E = 3) or the spring back (E = 2). Keeps BC.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate
 ; Calls: HotSpot_DrawPointer, Oam_HideUnused
@@ -6888,7 +6942,9 @@ jr_003_6483:
 
 ; ================================================================================================================
 ; HotSpot_DrawPointer
-; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Draws the pointer hand at (cursor_x.
+; Draws the pointer hand of the viewer at cell (`wHsCursorX`, `wHsCursorY`), i.e. x = 8 cx + $18, y = 8 cy + $20,
+; with the meta-sprite of `HotSpot_DrawPointer_Tbl64DE` [frame] (pairs {meta-sprite, frames to hold}); the frame
+; advances only while it is neither 0 (rest) nor 3 (held).
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_PointerAnimWait, Mode0C_State03_Browse
 ; Calls: Oam_AddMeta_B01_4000
@@ -6957,7 +7013,7 @@ HotSpot_DrawPointer_Tbl64DE::
 
 ; ================================================================================================================
 ; HotSpot_PointerMove
-; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): D-pad moves the pointer (x 0..14.
+; The D-pad (keys new with repeat) moves the viewer's pointer: x 0-14, y 0-12, stopping at the edges. No sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State03_Browse
 ; Calls: HotSpot_PointerMoveX, HotSpot_PointerMoveY
@@ -6980,7 +7036,7 @@ HotSpot_PointerMove::
 
 ; ================================================================================================================
 ; HotSpot_PointerMoveX
-; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Executed in the organic runs of the core emulator.
+; A = x; Left lowers it down to 0, Right raises it up to 14 (B = keys).
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_PointerMove
 ; ================================================================================================================
@@ -7011,7 +7067,7 @@ jr_003_6504:
 
 ; ================================================================================================================
 ; HotSpot_PointerMoveY
-; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Executed in the organic runs of the core emulator.
+; A = y; Up lowers it down to 0, Down raises it up to 12 (B = keys).
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_PointerMove
 ; ================================================================================================================
@@ -7042,9 +7098,8 @@ jr_003_6514:
 
 ; ================================================================================================================
 ; HotSpot_PlayJingle
-; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Plays the sound list of the hot spot.; C from the
-; code: plays the sound of a hot spot (byte $0F of its record in wHotspotBlock, $FF = none) through
-; HotSpotEd_SoundList.
+; Plays the sound of hot spot C (byte $0F + C of `wHotspotBlock`; $FF = none) through `HotSpotEd_SoundList`:
+; $00-$1F sound effects, $20-$3F songs. B must be 0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate
 ; Calls: Snd_PlayFromList
@@ -7068,7 +7123,8 @@ HotSpot_PlayJingle::
 
 ; ================================================================================================================
 ; HotSpot_LoadTargetPhoto
-; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Far call 02:4C80 for the JUMP target photo.
+; Loads the JUMP photo of hot spot C (byte $19 + C of `wHotspotBlock`; $FF = none: nothing loaded) into
+; `wPhotoImage` and makes it `wHotSpotShownPhoto`. Keeps BC.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate
 ; Calls: Photo_LoadImage_Far
@@ -7094,8 +7150,9 @@ HotSpot_LoadTargetPhoto::
 
 ; ================================================================================================================
 ; HotSpot_RunEffect
-; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Dispatches the effect number through the table at
-; 655D.
+; Runs the transition effect of hot spot C (byte $14 + C of `wHotspotBlock`) through `HotSpot_EffectTbl` [effect +
+; 1]: $FF none (plain swap), 0-7 the eight effects, 8-15 the page flip; each effect ends with the new photo in
+; VRAM. Returns through `HotSpot_RunEffect_Return` (pushed), keeping BC.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate
 ; Takes the address of: wHotspotBlock
@@ -7375,7 +7432,9 @@ HotSpotFx_FF_PlainSwap::
 
 ; ================================================================================================================
 ; HotSpotFx_00_Checkerboard
-; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Dissolve through a checkerboard of tiles.
+; Effect 0: the new photo comes in by a checkerboard of tiles in nine frames: the 16 cells of
+; `HotSpotFx_00_Checkerboard_CellTbl` (every other tile of two rows) at E, moving up two rows a frame from row $C,
+; then their neighbours (offset ^1) at D two frames later.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_CopyTile, HotSpot_WaitFrame
 ; Listed in: HotSpot_EffectTbl
@@ -7472,7 +7531,8 @@ HotSpotFx_00_Checkerboard_CellTbl::
 
 ; ================================================================================================================
 ; HotSpotFx_01_StripeWipe
-; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Ragged stripe wipe.
+; Effect 1: 16 passes, each copying a growing run of diagonal stripes of the new photo (D and E step through the
+; tiles 16 apart, 14 rows), so the photo arrives in slanted stripes from the right. (I)
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_CopyTileFrom
 ; Listed in: HotSpot_EffectTbl
@@ -7527,7 +7587,9 @@ jr_003_66bf:
 
 ; ================================================================================================================
 ; HotSpotFx_02_FadeThroughBlack
-; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Fade through black.
+; Effect 2: reads the shown photo back from VRAM into `wPhotoImage` and darkens its planes in four steps (shown
+; after each), then loads the new photo and shows it at the darkest step, one step lighter, then plain: a fade
+; through black.
 ; -- cross-references, generated from the code --
 ; Calls: Photo_LoadImage_Far, Vram_CopyFromBank, Vram_CopyFromBank_4
 ; Reads: wHotSpotShownPhoto
@@ -7665,7 +7727,8 @@ jr_003_677f:
 
 ; ================================================================================================================
 ; HotSpotFx_03_Negative
-; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Inverts the palette for 60 frames.
+; Effect 3: inverts the palette (`hBgpShadow` complemented) for 60 frames, swaps in the new photo while it is
+; inverted, then restores the palette.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Reads: hBgpShadow
@@ -7699,7 +7762,8 @@ HotSpotFx_03_Negative::
 
 ; ================================================================================================================
 ; HotSpotFx_04_WhiteFlash
-; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Flash to white.
+; Effect 4: the palette steps to white in two frames, stays white 10 frames while the new photo is copied, then
+; comes back.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Reads: hBgpShadow
@@ -7739,7 +7803,9 @@ HotSpotFx_04_WhiteFlash::
 
 ; ================================================================================================================
 ; HotSpotFx_05_ColumnShear
-; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Columns shear and re-form.
+; Effect 5: eight passes; in each the columns already moved slide one more column inward from both edges
+; (`HotSpotFx_MoveColumn14` on a column and its mirror), and the next column pair of the new photo is copied
+; behind them, so the new photo closes in from both sides. (I)
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotFx_CopyColumn14, HotSpotFx_MirrorColumnsDE, HotSpotFx_MoveColumn14
 ; Listed in: HotSpot_EffectTbl
@@ -7882,7 +7948,8 @@ jr_003_6895:
 
 ; ================================================================================================================
 ; HotSpotFx_06_CentreWindow
-; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Rectangular window opens at the centre.
+; Effect 6: a clockwise spiral of new tiles out of tile $79 (row 7, column 9): left 3, up 1, right 4, down 2, left
+; 5, ... until a step of 17 (b = $11), with `HotSpotFx_Delay` between tiles.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotFx_SpiralStepDown, HotSpotFx_SpiralStepLeft, HotSpotFx_SpiralStepRight, HotSpotFx_SpiralStepUp
 ; Listed in: HotSpot_EffectTbl
@@ -8028,7 +8095,9 @@ jr_003_68fc:
 
 ; ================================================================================================================
 ; HotSpotFx_07_Wave
-; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Sinusoidal row displacement (S shape icon).
+; Effect 7 (the editor's picker cannot reach it: it offers OFF and 0-6, docs §16.8): from LY $48, two bands of 16
+; lines move apart two lines a frame for 36 frames, each displaced by `HotSpotFx_WaveTbl` through SCY written in
+; HBlank on every line; then the new photo is copied.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotFx_Delay2, Vram_CopyFromBank
 ; Takes the address of: wPhotoImage
@@ -8143,7 +8212,7 @@ jr_003_697f:
 
 ; ================================================================================================================
 ; HotSpotFx_08_to_0F_PageFlip
-; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Quick page flip used by the eight unused values.
+; Effects 8-15 (not offered by the picker): `HotSpotFx_PageFlipRamp`, then the new photo is copied.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotFx_PageFlipRamp, Vram_CopyFromBank
 ; Takes the address of: wPhotoImage
@@ -8273,8 +8342,10 @@ jr_003_69f1:
 
 ; ================================================================================================================
 ; Mode1A_HotSpotEditor
-; Mode $1A, the hot-spot editor (SPECIAL > HOT SPOT EDIT): pick a photo, then place up to five hot spots, each
-; with a sound, a transition effect and a JUMP target photo; save at the end (docs §16.8). Dispatches on `wState`.
+; Mode $1A, the hot-spot editor (SPECIAL > HOT SPOT EDIT): pick a photo, then up to five hot spots, each a cell
+; (15 x 13) with a sound (OFF, 32 sound effects, 32 songs), a transition effect (OFF, 0-6) and a JUMP photo (OFF
+; or one of the album). The pointer is on the photo or, below its last row, on the row of the five slot icons. B
+; leaves, through the save dialog when something changed (docs §16.8). Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -8350,7 +8421,9 @@ Mode1A_State01_FarPhotoPicker::
 
 ; ================================================================================================================
 ; Mode1A_State02_Setup
-; Hot-spot editor state 2: B back to the SPECIAL menu (mode $03); A builds the editor screen and loads the photo.
+; Hot-spot editor state 2, after the grid: B there goes back to the SPECIAL menu (mode $03). A: the editor screen
+; (the window at WY $94 for the pickers and dialogs, a STAT split at line $54, handler 1), the pointer on the slot
+; row (slot 0), the photo in VRAM and its hot spots in `wHotspotBlock`; `wDirtyFlag` cleared; music off, fade in.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_ClearAnim, Mem_CopyFromBank, Pal_FadeIn, Photo_LoadHotspotsTranslated_Far, Photo_LoadToVram_Far
 ; Reads: wAbResult, wCopyPhotoIdxE, wPhotoIndex
@@ -8429,7 +8502,11 @@ jr_003_6a4c:
 
 ; ================================================================================================================
 ; Mode1A_State03_Browse
-; Hot-spot editor state 3: the pointer moves and selects a hot-spot slot; A edits or places a spot.
+; Hot-spot editor state 3. On the photo (`wHsCursorMode` = 0): the spot under the pointer is selected; A on it
+; opens the EDIT / DELETE dialog (state 9); the D-pad moves the pointer, Down past the last row goes to the slot
+; row. On the slot row: Left / Right pick a slot, Up goes back to the photo; A on a used slot opens the same
+; dialog, on a free one makes a new spot (state 4). B: the save dialog (state $0D) if something changed, else the
+; exit (state $0C).
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_FindUnderPointer, HotSpotEd_DialogSlideIn, HotSpotEd_DrawPointer, HotSpotEd_DrawSlotPointer,
 ;     HotSpotEd_DrawSlots, HotSpotEd_LoadSpotFields, HotSpotEd_NewSpot, HotSpotEd_PointerMove (+ 3 more)
@@ -8465,6 +8542,7 @@ jr_003_6b31:
     ret                                           ; $6B47
 
 
+    ; The slot row.
 jr_003_6b48:
     call HotSpotEd_DrawSlotPointer                ; $6B48
     call HotSpotEd_DrawSlots                      ; $6B4B
@@ -8494,6 +8572,7 @@ jr_003_6b71:
     ret                                           ; $6B78
 
 
+    ; A on a spot: the window gets the EDIT / DELETE dialog (choice 0, EDIT) and slides up.
 jr_003_6b79:
     ld a, [wHsSelected]                           ; $6B79
     cp $05                                        ; $6B7C
@@ -8511,6 +8590,7 @@ jr_003_6b79:
     ret                                           ; $6BAE
 
 
+    ; B: leave, through the save dialog if the spots changed.
 jr_003_6baf:
     ld a, [wDirtyFlag]                            ; $6BAF
     and a                                         ; $6BB2
@@ -8528,7 +8608,8 @@ jr_003_6bbb:
 
 ; ================================================================================================================
 ; HotSpotEd_NewSpot
-; Hot-spot editor (mode $1A): Initialises a new hot spot in the block (position 7.
+; Makes hot spot `wHsSelected` a new one: in use, at cell (7, 6), sound, effect and jump OFF ($FF, also in the
+; edit copies), its slot animation reset; sets `wDirtyFlag` and `wHsIsNew`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Reads: wHsSelected
@@ -8581,7 +8662,8 @@ HotSpotEd_NewSpot::
 
 ; ================================================================================================================
 ; HotSpotEd_LoadSpotFields
-; Hot-spot editor (mode $1A): Copies sound / effect / jump of the selected spot to the edit variables.
+; Copies the sound, effect and jump of hot spot `wHsSelected` to `wHsEditSound` / `wHsEditEffect` / `wHsEditJump`,
+; and clears `wHsIsNew`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Reads: wHsSelected
@@ -8613,7 +8695,8 @@ HotSpotEd_LoadSpotFields::
 
 ; ================================================================================================================
 ; Mode1A_State04_PlaceOrDelete
-; Hot-spot editor state 4: A opens the sound picker for the spot.
+; Hot-spot editor state 4, a new spot: the D-pad moves it (`HotSpotEd_MoveSpot`); A loads the picker window and
+; slides it up (state 5, the sound); B removes the new spot (slot free again) and goes back to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawSlots, HotSpotEd_MoveSpot, HotSpotEd_PickerSlideIn, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wHsSelected
@@ -8662,8 +8745,10 @@ jr_003_6c7d:
 
 ; ================================================================================================================
 ; Mode1A_State05_PickSound
-; Hot-spot editor state 5: picks the spot's sound (values $20-$3F are songs; B here leaves with a song playing,
-; docs §16.29 C16).
+; Hot-spot editor state 5, the picker on SOUND: Up / Down scroll the value (OFF, $00-$1F sound effects, $20-$3F
+; songs, wrapping; each new value is previewed); A or Right: on to EFFECT. B: the edit copies are stored back to
+; the spot and the picker slides out, to state 4 for a new spot or state 3; the preview keeps playing, so a song
+; can go on (docs §16.29 C16).
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawArrows, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
 ;     HotSpotEd_DrawSoundIcon, HotSpotEd_PickerScroll, HotSpotEd_PickerSlideOut, HotSpotEd_ShowSound (+ 1 more)
@@ -8722,7 +8807,8 @@ jr_003_6ce7:
 
 ; ================================================================================================================
 ; HotSpotEd_StoreSpotFields
-; Hot-spot editor (mode $1A): Copies the edit variables back to the block; Z if the spot is not new.
+; Copies `wHsEditSound` / `wHsEditEffect` / `wHsEditJump` back to hot spot `wHsSelected`; returns NZ when the spot
+; is new (`wHsIsNew`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State05_PickSound
 ; Reads: wHsEditEffect, wHsEditJump, wHsEditSound, wHsIsNew, wHsSelected
@@ -8753,7 +8839,9 @@ HotSpotEd_StoreSpotFields::
 
 ; ================================================================================================================
 ; Mode1A_State06_PickEffect
-; Hot-spot editor state 6: picks the transition effect, 0-7.
+; Hot-spot editor state 6, the picker on EFFECT: Up / Down scroll OFF and 0-6 (limit 7: effect 7, the wave, and
+; 8-15 cannot be picked, docs §16.8), with the effect's number and icon; A or Right: on to JUMP; B or Left: back
+; to SOUND.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawArrows, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
 ;     HotSpotEd_DrawSoundIcon, HotSpotEd_PickerScroll, HotSpotEd_ShowEffect
@@ -8804,7 +8892,9 @@ jr_003_6d49:
 
 ; ================================================================================================================
 ; Mode1A_State07_PickJump
-; Hot-spot editor state 7: picks the JUMP target photo.
+; Hot-spot editor state 7, the picker on JUMP: Up / Down scroll OFF and the album photos (limit `wPhotoCount`),
+; with the photo's number and a small thumbnail; A or Right: on to the OK button (state 8); B or Left: back to
+; EFFECT.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawArrows, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
 ;     HotSpotEd_DrawSoundIcon, HotSpotEd_PickerScroll, HotSpotEd_ShowJump
@@ -8859,7 +8949,9 @@ jr_003_6d9c:
 
 ; ================================================================================================================
 ; Mode1A_State08_PickConfirm
-; Hot-spot editor state 8: A confirms, with the button animation.
+; Hot-spot editor state 8, the OK button: A: the button blinks 12 frames, the picker slides out, back to state 3
+; (the values are already in the spot: the pickers scroll the bytes of `wHotspotBlock` directly). B or Left: back
+; to JUMP.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon, HotSpotEd_DrawSoundIcon,
 ;     HotSpotEd_PickerSlideOut, Oam_HideUnused
@@ -8919,7 +9011,10 @@ jr_003_6def:
 
 ; ================================================================================================================
 ; Mode1A_State09_ExitDialog
-; Hot-spot editor state 9: the keep / discard dialog when leaving.
+; Hot-spot editor state 9: the EDIT / DELETE dialog of the selected spot (opened by A in state 3; the old name
+; said exit, but leaving goes through the save dialog of state $0D). Left / Right choose; A on EDIT: the picker
+; window slides up on SOUND (state 5) and the spots count as changed; A on DELETE: the window is reloaded with the
+; delete-confirm dialog (choice 1) and slides up (state $0A); B: back to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DialogChoiceA, HotSpotEd_DialogSlideIn, HotSpotEd_DialogSlideOut, HotSpotEd_PickerSlideIn,
 ;     Vram_CopyFromBank
@@ -8966,7 +9061,7 @@ jr_003_6e5d:
 
 ; ================================================================================================================
 ; Mode1A_State09_ExitDialog_Cancel
-; B in the exit dialog: slides it out and returns to state 3.
+; B in the EDIT / DELETE dialog: slides it out and returns to state 3.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode1A_State09_ExitDialog
 ; Calls: HotSpotEd_DialogSlideOut
@@ -8984,7 +9079,8 @@ Mode1A_State09_ExitDialog_Cancel::
 
 ; ================================================================================================================
 ; HotSpotEd_DialogChoiceA
-; Hot-spot editor (mode $1A): Left / Right toggles dialog_choice and swaps the dialog tiles.
+; Left / Right in the EDIT / DELETE dialog: choice 0 or 1 in `wDialogChoice`; on a change, a sound and the
+; dialog's highlight row redrawn (`$9C80`, 64 bytes).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State09_ExitDialog
 ; Calls: Vram_CopyFromBank
@@ -9030,7 +9126,9 @@ jr_003_6ed2:
 
 ; ================================================================================================================
 ; Mode1A_State0A_DeleteDialog
-; Hot-spot editor state $0A: the delete-this-hot-spot dialog.
+; Hot-spot editor state $0A, the delete-confirm dialog: Left / Right choose; A on choice 0 deletes the spot (slot
+; free, changed flag set), on choice 1 keeps it, each with its sound and 10 frames; B cancels. All three go back
+; to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DialogChoiceB, HotSpotEd_DialogSlideOut, Wait_Frames
 ; Reads: hKeysNew, wDialogChoice, wHsSelected
@@ -9091,7 +9189,7 @@ jr_003_6f28:
 
 ; ================================================================================================================
 ; HotSpotEd_DialogChoiceB
-; Hot-spot editor (mode $1A): Same for the delete dialog.
+; Left / Right in the delete-confirm dialog, as `HotSpotEd_DialogChoiceA` with its own highlight rows.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State0A_DeleteDialog
 ; Calls: Vram_CopyFromBank
@@ -9164,7 +9262,8 @@ Mode1A_State0C_Exit::
 
 ; ================================================================================================================
 ; Mode1A_State0D_SavePrepare
-; Hot-spot editor state $0D: the parameters of the save dialog.
+; Hot-spot editor state $0D: the save dialog will store the hot spots (`wSaveDialogWhat` = 2) of the edited photo
+; (`wCopyPhotoIdxE`).
 ; -- cross-references, generated from the code --
 ; Reads: wCopyPhotoIdxE
 ; Writes: wSaveDialogWhat, wSaveTargetPhoto, wSubstate
@@ -9201,7 +9300,8 @@ Mode1A_State0E_FarSaveRoutine::
 
 ; ================================================================================================================
 ; Mode1A_State0F_SaveResult
-; Hot-spot editor state $0F: back to browsing, or leave.
+; Hot-spot editor state $0F: the save dialog's answer: `wSaveDialogResult` 0 leaves (state $0C), else back to the
+; editor (state 3).
 ; -- cross-references, generated from the code --
 ; Reads: wSaveDialogResult
 ; Listed in: Mode1A_StateTable
@@ -9224,7 +9324,10 @@ jr_003_6fbd:
 
 ; ================================================================================================================
 ; HotSpotEd_DrawSlots
-; Hot-spot editor (mode $1A): Draws the five hot-spot slot sprites (blinking when not selected).
+; Draws the five hot spots, starting with the selected one: a used spot at its cell, a free one as an icon on the
+; slot row (x = 24 slot + $20, y $88); the meta-sprite comes from `HotSpotEd_SlotAnimTbl` by which of sound /
+; effect / jump are set (`HotSpotEd_SlotIconFlags`) and the slot's own animation. The unselected spots are drawn
+; on alternate frames (a flicker that keeps under the 10-sprites-a-line limit). (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse, Mode1A_State04_PlaceOrDelete
 ; Reads: wHsSelected
@@ -9346,7 +9449,7 @@ jr_003_703a:
 
 ; ================================================================================================================
 ; HotSpotEd_SlotIconFlags
-; Hot-spot editor (mode $1A): E = bit mask of the fields (sound / effect / jump) that are set.
+; E = bit 0 sound set, bit 1 effect set, bit 2 jump set (each field not $FF) for hot spot C.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_DrawSlots_SlotLoop
 ; Takes the address of: wHotspotBlock
@@ -9387,7 +9490,8 @@ jr_003_7061:
 
 ; ================================================================================================================
 ; HotSpotEd_SlotXY
-; Hot-spot editor (mode $1A): B / C = screen position of slot C.
+; B, C = sprite x, y of hot spot C: its cell (8 x + $18, 8 y + $18) when in use, else its place on the slot row
+; (24 C + $20, $88).
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_DrawSlots_SlotLoop
 ; Takes the address of: wHotspotBlock
@@ -9454,7 +9558,7 @@ HotSpotEd_SlotAnimTbl::
 
 ; ================================================================================================================
 ; HotSpotEd_DrawPointer
-; Hot-spot editor (mode $1A): Animated pointer at (cursor_x.
+; The editor's pointer hand on the photo, as `HotSpot_DrawPointer` with the table `HotSpotEd_DrawPointer_Tbl715A`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Calls: Oam_AddMeta_B01_4000
@@ -9522,7 +9626,7 @@ HotSpotEd_DrawPointer_Tbl715A::
 
 ; ================================================================================================================
 ; HotSpotEd_DrawSlotPointer
-; Hot-spot editor (mode $1A): Animated pointer in slot-selection mode.
+; The editor's pointer on the slot row: x = 24 slot + $20, y $7A, animated like the hand.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Calls: Oam_AddMeta_B01_4000
@@ -9588,7 +9692,8 @@ HotSpotEd_DrawSlotPointer_Tbl719F::
 
 ; ================================================================================================================
 ; HotSpotEd_PointerMove
-; Hot-spot editor (mode $1A): D-pad moves the pointer; Down at the bottom switches to slot selection.
+; The D-pad moves the editor's pointer on the photo (x 0-14, y 0-12, with sounds) and clears the selection; Down
+; on the last row switches to the slot row with slot x / 3.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Calls: HotSpotEd_PointerMoveX, HotSpotEd_PointerMoveY
@@ -9707,7 +9812,8 @@ jr_003_7216:
 
 ; ================================================================================================================
 ; HotSpotEd_SlotMove
-; Hot-spot editor (mode $1A): Left / Right selects the slot.
+; Left / Right pick slot 0-4 on the slot row (it becomes `wHsSelected`); Up goes back to the photo with x = 3 slot
+; + 1.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Calls: HotSpotEd_SlotMoveUp, HotSpotEd_SlotMoveX
@@ -9792,7 +9898,7 @@ HotSpotEd_SlotMoveUp::
 
 ; ================================================================================================================
 ; HotSpotEd_MoveSpot
-; Hot-spot editor (mode $1A): D-pad moves the selected spot over the photo.
+; The D-pad moves hot spot `wHsSelected` on the photo (x 0-14, y 0-12, with sounds).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State04_PlaceOrDelete
 ; Calls: HotSpotEd_MoveSpotX, HotSpotEd_MoveSpotY
@@ -9888,8 +9994,8 @@ jr_003_72be:
 
 ; ================================================================================================================
 ; HotSpot_FindUnderPointer
-; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Carry and C = index when a spot is at the pointer
-; position.
+; Carry set and C = the first used hot spot (0-4) whose cell is the pointer's (`wHsCursorX`, `wHsCursorY`); carry
+; clear when none.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate, Mode1A_State03_Browse
 ; Reads: wHsCursorX, wHsCursorY
@@ -10537,7 +10643,9 @@ jr_003_7556:
 
 ; ================================================================================================================
 ; HotSpotEd_PickerScroll
-; Hot-spot editor (mode $1A): Scrolls the value picker while Up / Down is held; Z/NZ.
+; Up / Down held scroll the picker field at HL with a 10-step animation (`wPickerScrollPhase`, `wPickerDir`); at
+; the end of a step the value moves by one, wrapping between $FF (OFF) and D - 1. Returns NZ while the phase
+; changed, for the caller's redraw.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State05_PickSound, Mode1A_State06_PickEffect, Mode1A_State07_PickJump
 ; Calls: HotSpotEd_PickerScrollStep

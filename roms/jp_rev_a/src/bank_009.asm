@@ -642,7 +642,9 @@ ScrollEngine_RowToOffset::
 
 ; ================================================================================================================
 ; CommentEditor_Far
-; The comment editor (bank 9): Photo comment / tag editor (4 substates); far call from the album.
+; The comment editor (bank 9, a far call from the album's photo options): the photo's comment card, and on Start a
+; panel with the character grid to write the 27-character comment (`wTagComment`, three lines of 9). Substates in
+; `wSubstate`: 0 build, 1 the card (Start: the panel, B: leave), 2 the panel (B: back to the card), 3 leave.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0C_CommentEdit, Mode0A_State0E_CommentEdit
 ; Reads: wSubstate
@@ -669,8 +671,9 @@ CommentEditor_SubstateTbl::
 
 ; ================================================================================================================
 ; CommentEditor_Sub0_Init
-; Comment editor substate 0: loads the editor with the card fields (sex, blood type, birth date, counters) and the
-; comment.
+; Comment editor substate 0: the window parked at WY $94; the cursors cleared; the owner loaded; the card drawn
+; (thumbnail, comment, owner name, sex, blood type, birth date, counters, total, copy badge, photo number); its
+; music; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: CommentCard_DrawBirthDate_Far, CommentCard_DrawBlood_Far, CommentCard_DrawComment_Far,
 ;     CommentCard_DrawCopyBadge_Far, CommentCard_DrawCounters_Far, CommentCard_DrawGender_Far,
@@ -737,7 +740,8 @@ CommentEditor_Sub0_Init::
 
 ; ================================================================================================================
 ; CommentEditor_Sub1_SlideIn
-; The comment editor (bank 9): Start slides the panel in.
+; Comment editor substate 1, the card: Start loads the grid page and slides the panel in (substate 2); B (kept in
+; `wAbResult`) leaves (substate 3).
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_LoadGridPage, CommentEditor_SlidePanelIn
 ; Reads: hKeysNew
@@ -772,7 +776,9 @@ jr_009_4398:
 
 ; ================================================================================================================
 ; CommentEditor_Sub2_Edit
-; The comment editor (bank 9): Character grid; cursor; delete and arrows.
+; Comment editor substate 2, the panel: the D-pad (`CommentEditor_ReadDirections`), A on the grid or a control
+; (`CommentEditor_DispatchControl`), the grid cursor, the caret and the blinking text cursor; B slides the panel
+; out (substate 1).
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_DispatchControl, CommentEditor_DrawCaret, CommentEditor_DrawGridCursor,
 ;     CommentEditor_DrawTextCursor, CommentEditor_ReadDirections, CommentEditor_SlidePanelOut, Oam_ClearShadow
@@ -802,7 +808,7 @@ CommentEditor_Sub2_Edit::
 
 ; ================================================================================================================
 ; CommentEditor_Sub3_Exit
-; Comment editor substate 3: closes.
+; Comment editor substate 3: screen off, the caller's next state.
 ; -- cross-references, generated from the code --
 ; Listed in: CommentEditor_SubstateTbl
 ; ================================================================================================================
@@ -816,7 +822,8 @@ CommentEditor_Sub3_Exit::
 
 ; ================================================================================================================
 ; CommentEditor_DispatchControl
-; The comment editor (bank 9): Cmt_ctrl: 0 grid; 1 delete; 2 left; 3 right.
+; Runs the A handler of `wCmtCtrl` through `CommentEditor_ControlJumpTbl`: 0 the grid (type), 1 delete, 2 caret
+; left, 3 caret right.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Reads: wCmtCtrl
@@ -852,7 +859,8 @@ CommentEditor_ControlJumpTbl::
 
 ; ================================================================================================================
 ; CommentEditor_CtrlGrid
-; The comment editor (bank 9): A types the character under the cursor.
+; A on the grid: the character code (cell + 1; 0 is the blank) goes into `wTagComment` at the caret, is drawn, and
+; the caret moves right.
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_DrawChar
 ; Reads: hKeysNew, wCmtCursor, wCmtGridCell
@@ -881,7 +889,8 @@ CommentEditor_CtrlGrid::
 
 ; ================================================================================================================
 ; CommentEditor_CtrlDelete
-; Comment editor: the delete key.
+; A on delete (with repeat): the character under the caret becomes blank (0) and is redrawn; the caret moves left
+; unless at 0.
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_DrawChar
 ; Reads: hKeysNewRepeat, wCmtCursor
@@ -916,7 +925,7 @@ CommentEditor_CtrlDelete::
 
 ; ================================================================================================================
 ; CommentEditor_CtrlRight
-; The comment editor (bank 9): Cursor limit $1A.
+; A on the right arrow (with repeat): the caret moves right (`CommentEditor_StepCursorRight`).
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNewRepeat
 ; Listed in: CommentEditor_ControlJumpTbl
@@ -930,8 +939,7 @@ CommentEditor_CtrlRight::
 
 ; ================================================================================================================
 ; CommentEditor_StepCursorRight
-; The comment editor (bank 9): Moves the text cursor $DA91 one place right (limit $1A, sfx $21); the second half
-; of CommentEditor_CtrlRight, also reached after a character was typed.
+; The caret `wCmtCursor` one character right, up to 26 ($1A, the last of 27), with a sound.
 ; -- cross-references, generated from the code --
 ; Jumped to from: CommentEditor_CtrlGrid
 ; Reads: wCmtCursor
@@ -953,7 +961,7 @@ CommentEditor_StepCursorRight::
 
 ; ================================================================================================================
 ; CommentEditor_CtrlLeft
-; Comment editor: moves the text cursor left.
+; A on the left arrow (with repeat): the caret one character left, down to 0.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNewRepeat, wCmtCursor
 ; Writes: wCmtCursor
@@ -999,7 +1007,8 @@ CommentEditor_DrawTextCursor::
 
 ; ================================================================================================================
 ; CommentEditor_DrawCaret
-; The comment editor (bank 9): Executed in the organic runs of the core emulator.
+; Draws the caret under character `wCmtCursor` of the comment (9 to a line: x = 8 column + $48, y from line),
+; shown 12 frames of 16.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Calls: Oam_AddMeta_B02_5272
@@ -1039,7 +1048,9 @@ jr_009_4482:
 
 ; ================================================================================================================
 ; CommentEditor_DrawGridCursor
-; Comment editor: the cursor on the character grid.
+; Draws the grid cursor, blinking every 8 frames: on a control (`wCmtCtrl` 1-3) or on the grid cell (5 columns,
+; two rows shown: the row on screen comes from `wCmtGridRow`), its position from
+; `CommentEditor_DrawGridCursor_Tbl44DB`.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Calls: Oam_AddMeta_B02_5272
@@ -1116,7 +1127,10 @@ CommentEditor_DrawGridCursor_Tbl44DB::
 
 ; ================================================================================================================
 ; CommentEditor_ReadDirections
-; The comment editor (bank 9): Moves the grid cursor; scrolls the grid page.
+; The D-pad in the panel (with repeat). On the grid (`wCmtGridCell`, 5 cells a row, 245 cells): Left / Right by
+; one (Left stops at column 0, Right on column 4 goes to the controls, delete), Up / Down by a row, scrolling the
+; two shown rows at the edges (`CommentEditor_GridRowUp`, `CommentEditor_GridRowDown`). On the controls: Up / Down
+; among delete, left, right; Left back to the grid.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Calls: CommentEditor_GridRowDown, CommentEditor_GridRowUp
@@ -1246,7 +1260,8 @@ jr_009_4582:
 
 ; ================================================================================================================
 ; CommentEditor_GridRowUp
-; Comment editor: the grid row up.
+; Up on the top shown row: the shown rows scroll up one (`wCmtGridRow` - 1, the page reloaded). C = the cursor's
+; row.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_ReadDirections
 ; Calls: CommentEditor_LoadGridPage
@@ -1272,7 +1287,8 @@ jr_009_459e:
 
 ; ================================================================================================================
 ; CommentEditor_GridRowDown
-; Comment editor: the grid row down.
+; Down on the bottom shown row: the shown rows scroll down one (`wCmtGridRow` + 1, the page reloaded). C = the
+; cursor's row.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_ReadDirections
 ; Calls: CommentEditor_LoadGridPage
@@ -10213,7 +10229,9 @@ jr_009_727c:
 
 ; ================================================================================================================
 ; ResultScreen_Far
-; The shared result / error screen (bank 9): Shared result / error screen (3 substates); Totaka tune 1 in 3.
+; The shared result / message screen (bank 9), a far call from many modes: a picture with its own music and the
+; message `wResultMsgId` in the strip; A or B closes it and the caller goes to its next state. Substates in
+; `wSubstate`: 0 build, 1 wait, 2 close.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State0A_RunResult, Mode0D_State0A_ResultScreen, Mode0E_State13_ResultScreen,
 ;     Mode13_State07_FarResultScreen, Mode14_State0B_ResultScreen, Mode17_State12_ResultScreen,
@@ -10241,7 +10259,9 @@ ResultScreen_SubstateTbl::
 
 ; ================================================================================================================
 ; ResultScreen_Substate0_Init
-; The result screen: loads its picture and message.
+; Result screen substate 0: picture k from `ResultScreen_PictureTbl` (tiles for `$9000`, `$8800`, `$8000`), the
+; map `Map_26_4EC0_ResultScreen_Substate0_Init`, the message tiles at `$8900`, a STAT split at line $54, then
+; picture k's music from `ResultScreen_Substate0_Init_Tbl733E`; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, ResultScreen_ChoosePicture, ResultScreen_LoadMessage, Snd_PlayFromList
 ; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex, wPaletteTarget
@@ -10343,7 +10363,8 @@ ResultScreen_Substate0_Init_Tbl733E::
 
 ; ================================================================================================================
 ; ResultScreen_ChoosePicture
-; The shared result / error screen (bank 9): Id $0E forces picture 3; else random of 3.
+; A = the picture: 3 (the equator, with Jambo Nintendo) for message $0E, else a random 0-2 (`Rng_Next` x 3 / 256),
+; so the Totaka tune of picture 1 comes one time in three.
 ; -- cross-references, generated from the code --
 ; Called by: ResultScreen_Substate0_Init
 ; Calls: Math_MulAL, Rng_Next
@@ -10370,7 +10391,7 @@ jr_009_7350:
 
 ; ================================================================================================================
 ; ResultScreen_Substate1_WaitKey
-; The result screen: waits for a key.
+; Result screen substate 1: waits for A or B.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Takes the address of: wSubstate
@@ -10390,7 +10411,7 @@ ResultScreen_Substate1_WaitKey::
 
 ; ================================================================================================================
 ; ResultScreen_Substate2_Exit
-; The result screen: closes.
+; Result screen substate 2: screen off, the STAT split off, the caller's next state.
 ; -- cross-references, generated from the code --
 ; Listed in: ResultScreen_SubstateTbl
 ; ================================================================================================================
@@ -10405,7 +10426,8 @@ ResultScreen_Substate2_Exit::
 
 ; ================================================================================================================
 ; ResultScreen_LoadMessage
-; The shared result / error screen (bank 9): Message table 09:739E; 3 bytes per entry.
+; Copies the 640-byte message strip of `wResultMsgId` (far pointer from `ResultScreen_MessageTbl`, 3 bytes an
+; entry) to `$8900`.
 ; -- cross-references, generated from the code --
 ; Called by: ResultScreen_Substate0_Init
 ; Calls: Mem_CopyFromBank
