@@ -565,9 +565,9 @@ bank,addr,size,kind,name
 08,4B84,9,r,Print_CursorSpriteTbl
 08,4B8D,1,x,Print_DrawDigitTiles
 08,4BFA,1,x,Print_DrawPageNumbers
-08,4C12,1,x,Print_DrawSelectionDigits
+08,4C12,1,x,Print_DrawSelectionMarks
 08,4C67,8,r,Print_SelectMarkTbl
-08,4C6F,4,r,Print_DrawSelectionDigits_PtrTbl4C6F
+08,4C6F,4,r,Print_DrawSelectionMarks_PtrTbl4C6F
 08,4CC5,8,r,Print_ShiftMaskTbl
 08,4D6A,1,x,Print_LoadSelectedDigit
 08,4D8F,1,x,Print_LoadDigitTile

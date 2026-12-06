@@ -4717,8 +4717,8 @@ Mode18_PanoramaPrint::
 ; C: 4 states
 Mode18_StateTable::
     dw Mode18_State00_Init
-    dw Mode18_State01_PickFirst
-    dw Mode18_State02_PickLast
+    dw Mode18_State01_Horizontal
+    dw Mode18_State02_Vertical
     dw Mode18_State03_PrintOrCancel
 
 
@@ -4728,7 +4728,7 @@ Mode18_StateTable::
 ; the SHUTTERBUG music, the four thumbnails, the number of slot 0's photo, the arrows; state 1 (horizontal) or 2
 ; (vertical).
 ; -- cross-references, generated from the code --
-; Calls: Mem_CopyFromBank, Mode18_DrawArrows, Mode18_DrawThumbFrame, Mode18_LoadAllThumbs, Pal_FadeIn
+; Calls: Mem_CopyFromBank, Mode18_DrawArrows, Mode18_DrawSlotNumber, Mode18_LoadAllThumbs, Pal_FadeIn
 ; Reads: wBurstPhotos, wOpt3ToggleB
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wSelCursorFrame, wSelCursorTick, wSelSlot
 ; Listed in: Mode18_StateTable
@@ -4762,7 +4762,7 @@ jr_006_59f7:
     play_music MUSIC_SHUTTERBUG                   ; $5A00
     call Mode18_LoadAllThumbs                     ; $5A07
     ld a, [wBurstPhotos]                          ; $5A0A
-    call Mode18_DrawThumbFrame                    ; $5A0D
+    call Mode18_DrawSlotNumber                    ; $5A0D
     call Mode18_DrawArrows                        ; $5A10
     call Pal_FadeIn                               ; $5A13
     ld a, [wOpt3ToggleB]                          ; $5A16
@@ -4774,15 +4774,15 @@ jr_006_59f7:
 
 
 jr_006_5a21:
-    set_state STATE_18_PICK_LAST                  ; $5A21
+    set_state STATE_18_VERTICAL                   ; $5A21
     ret                                           ; $5A26
 
 
 
 ; ================================================================================================================
-; Mode18_State01_PickFirst
-; Panorama print state 1, the horizontal panorama (the name is from an early reading: it does not pick a first
-; photo): Left / Right choose a slot, Up / Down change its photo (`Mode18_Pick1_Input`); A or B to state 3.
+; Mode18_State01_Horizontal
+; Panorama print state 1, the horizontal panorama: Left / Right choose a slot, Up / Down change its photo
+; (`Mode18_Pick1_Input`); A or B to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Mode18_DrawArrows, Mode18_Pick1_DrawCursor, Mode18_Pick1_Input, Snd_Sfx1
 ; Reads: hKeysNew
@@ -4790,7 +4790,7 @@ jr_006_5a21:
 ; Listed in: Mode18_StateTable
 ; ================================================================================================================
 ; C
-Mode18_State01_PickFirst::
+Mode18_State01_Horizontal::
     call Mode18_Pick1_Input                       ; $5A27
     call Mode18_Pick1_DrawCursor                  ; $5A2A
     call Mode18_DrawArrows                        ; $5A2D
@@ -4815,9 +4815,9 @@ Mode18_State01_PickFirst::
 
 
 ; ================================================================================================================
-; Mode18_State02_PickLast
-; Panorama print state 2, the vertical panorama (the name is from an early reading: it does not pick a last
-; photo): Up / Down choose a slot, Left / Right change its photo (`Mode18_Pick2_Input`); A or B to state 3.
+; Mode18_State02_Vertical
+; Panorama print state 2, the vertical panorama: Up / Down choose a slot, Left / Right change its photo
+; (`Mode18_Pick2_Input`); A or B to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Mode18_DrawArrows, Mode18_Pick2_DrawCursor, Mode18_Pick2_Input, Snd_Sfx1
 ; Reads: hKeysNew
@@ -4825,7 +4825,7 @@ Mode18_State01_PickFirst::
 ; Listed in: Mode18_StateTable
 ; ================================================================================================================
 ; C
-Mode18_State02_PickLast::
+Mode18_State02_Vertical::
     call Mode18_Pick2_Input                       ; $5A50
     call Mode18_Pick2_DrawCursor                  ; $5A53
     call Mode18_DrawArrows                        ; $5A56
@@ -5017,11 +5017,11 @@ jr_006_5b13:
 
 ; ================================================================================================================
 ; Mode18_Pick1_Input
-; Horizontal panorama keys (with auto-repeat): Left / Right the slot `wSelSlot` 0-3 (`Mode18_Pick1_Left`); if it
-; did not move, Up / Down the slot's photo (`Mode18_Pick1_Right`); on a change, its number and thumbnail.
+; Horizontal panorama keys (with auto-repeat): Left / Right the slot `wSelSlot` 0-3 (`Mode18_H_MoveSlot`); if it
+; did not move, Up / Down the slot's photo (`Mode18_H_ChangePhoto`); on a change, its number and thumbnail.
 ; -- cross-references, generated from the code --
-; Called by: Mode18_State01_PickFirst
-; Calls: Mode18_DrawThumbFrame, Mode18_LoadThumb, Mode18_Pick1_Left, Mode18_Pick1_Right
+; Called by: Mode18_State01_Horizontal
+; Calls: Mode18_DrawSlotNumber, Mode18_H_ChangePhoto, Mode18_H_MoveSlot, Mode18_LoadThumb
 ; Reads: hKeysNewRepeat, wStockPictureCount
 ; Takes the address of: wBurstPhotos, wSelSlot
 ; ================================================================================================================
@@ -5034,7 +5034,7 @@ Mode18_Pick1_Input::
     ld b, a                                       ; $5B35
     ld hl, wSelSlot                               ; $5B36
     ld a, [hl]                                    ; $5B39
-    call Mode18_Pick1_Left                        ; $5B3A
+    call Mode18_H_MoveSlot                        ; $5B3A
     cp [hl]                                       ; $5B3D
     ld [hl], a                                    ; $5B3E
     ld e, a                                       ; $5B3F
@@ -5044,28 +5044,27 @@ Mode18_Pick1_Input::
     ld a, [hl]                                    ; $5B46
     jr nz, jr_006_5b4e                            ; $5B47
 
-    call Mode18_Pick1_Right                       ; $5B49
+    call Mode18_H_ChangePhoto                     ; $5B49
     cp [hl]                                       ; $5B4C
     ld [hl], a                                    ; $5B4D
 
 jr_006_5b4e:
     ld c, e                                       ; $5B4E
-    call nz, Mode18_DrawThumbFrame                ; $5B4F
+    call nz, Mode18_DrawSlotNumber                ; $5B4F
     call nz, Mode18_LoadThumb                     ; $5B52
     ret                                           ; $5B55
 
 
 
 ; ================================================================================================================
-; Mode18_Pick1_Left
-; Left: slot - 1 (stops at 0), Right: slot + 1 (stops at 3), with a sound. In and out: A = slot. (The name is from
-; an early reading.)
+; Mode18_H_MoveSlot
+; Left: slot - 1 (stops at 0), Right: slot + 1 (stops at 3), with a sound. In and out: A = slot.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input
 ; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
-Mode18_Pick1_Left::
+Mode18_H_MoveSlot::
     bit 5, b                                      ; $5B56
     jr z, jr_006_5b65                             ; $5B58
 
@@ -5091,15 +5090,15 @@ jr_006_5b65:
 
 
 ; ================================================================================================================
-; Mode18_Pick1_Right
+; Mode18_H_ChangePhoto
 ; Down: the slot's photo - 1, Up: + 1, through $FF (empty), 0-29 and the stock pictures (C = 30 +
-; `wStockPictureCount`), wrapping. (The name is from an early reading.)
+; `wStockPictureCount`), wrapping.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input
 ; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
-Mode18_Pick1_Right::
+Mode18_H_ChangePhoto::
     bit 7, b                                      ; $5B74
     jr z, jr_006_5b86                             ; $5B76
 
@@ -5129,11 +5128,11 @@ jr_006_5b86:
 
 ; ================================================================================================================
 ; Mode18_Pick2_Input
-; Vertical panorama keys: Up / Down the slot (`Mode18_Pick2_Up`); if it did not move, Left / Right the slot's
-; photo (`Mode18_Pick2_Down`); on a change, its number and thumbnail.
+; Vertical panorama keys: Up / Down the slot (`Mode18_V_MoveSlot`); if it did not move, Left / Right the slot's
+; photo (`Mode18_V_ChangePhoto`); on a change, its number and thumbnail.
 ; -- cross-references, generated from the code --
-; Called by: Mode18_State02_PickLast
-; Calls: Mode18_DrawThumbFrame, Mode18_LoadThumb, Mode18_Pick2_Down, Mode18_Pick2_Up
+; Called by: Mode18_State02_Vertical
+; Calls: Mode18_DrawSlotNumber, Mode18_LoadThumb, Mode18_V_ChangePhoto, Mode18_V_MoveSlot
 ; Reads: hKeysNewRepeat, wStockPictureCount
 ; Takes the address of: wBurstPhotos, wSelSlot
 ; ================================================================================================================
@@ -5146,7 +5145,7 @@ Mode18_Pick2_Input::
     ld b, a                                       ; $5B9E
     ld hl, wSelSlot                               ; $5B9F
     ld a, [hl]                                    ; $5BA2
-    call Mode18_Pick2_Up                          ; $5BA3
+    call Mode18_V_MoveSlot                        ; $5BA3
     cp [hl]                                       ; $5BA6
     ld [hl], a                                    ; $5BA7
     ld e, a                                       ; $5BA8
@@ -5156,27 +5155,27 @@ Mode18_Pick2_Input::
     ld a, [hl]                                    ; $5BAF
     jr nz, jr_006_5bb7                            ; $5BB0
 
-    call Mode18_Pick2_Down                        ; $5BB2
+    call Mode18_V_ChangePhoto                     ; $5BB2
     cp [hl]                                       ; $5BB5
     ld [hl], a                                    ; $5BB6
 
 jr_006_5bb7:
     ld c, e                                       ; $5BB7
-    call nz, Mode18_DrawThumbFrame                ; $5BB8
+    call nz, Mode18_DrawSlotNumber                ; $5BB8
     call nz, Mode18_LoadThumb                     ; $5BBB
     ret                                           ; $5BBE
 
 
 
 ; ================================================================================================================
-; Mode18_Pick2_Up
+; Mode18_V_MoveSlot
 ; Up: slot - 1 (stops at 0), Down: slot + 1 (stops at 3), with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick2_Input
 ; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
-Mode18_Pick2_Up::
+Mode18_V_MoveSlot::
     bit 6, b                                      ; $5BBF
     jr z, jr_006_5bce                             ; $5BC1
 
@@ -5202,14 +5201,14 @@ jr_006_5bce:
 
 
 ; ================================================================================================================
-; Mode18_Pick2_Down
+; Mode18_V_ChangePhoto
 ; Left: the slot's photo - 1, Right: + 1, through $FF (empty), the album and the stock pictures, wrapping.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick2_Input
 ; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
-Mode18_Pick2_Down::
+Mode18_V_ChangePhoto::
     bit 5, b                                      ; $5BDD
     jr z, jr_006_5bef                             ; $5BDF
 
@@ -5241,7 +5240,7 @@ jr_006_5bef:
 ; Mode18_Pick1_DrawCursor
 ; The horizontal slot cursor at `Mode18_Pick1_SlotPosTbl` [slot], animated by `Mode18_Pick1_CursorAnimTbl`.
 ; -- cross-references, generated from the code --
-; Called by: Mode18_State01_PickFirst
+; Called by: Mode18_State01_Horizontal
 ; Calls: Oam_AddMeta_B02_5272
 ; Reads: wSelCursorFrame, wSelCursorTick, wSelSlot
 ; Writes: wSelCursorFrame, wSelCursorTick
@@ -5319,7 +5318,7 @@ Mode18_Pick1_CursorAnimTbl::
 ; Mode18_Pick2_DrawCursor
 ; The vertical slot cursor at `Mode18_Pick2_SlotPosTbl` [slot], animated by `Mode18_Pick2_CursorAnimTbl`.
 ; -- cross-references, generated from the code --
-; Called by: Mode18_State02_PickLast
+; Called by: Mode18_State02_Vertical
 ; Calls: Oam_AddMeta_B02_5272
 ; Reads: wSelCursorFrame, wSelCursorTick, wSelSlot
 ; Writes: wSelCursorFrame, wSelCursorTick
@@ -5400,7 +5399,7 @@ Mode18_Pick2_CursorAnimTbl::
 ; Mode18_DrawArrows
 ; The two arrow sprites: list $5A at Y $34, X $70 and $5B at Y $6C, X $70.
 ; -- cross-references, generated from the code --
-; Called by: Mode18_State00_Init, Mode18_State01_PickFirst, Mode18_State02_PickLast, Mode18_State03_PrintOrCancel
+; Called by: Mode18_State00_Init, Mode18_State01_Horizontal, Mode18_State02_Vertical, Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_5272
 ; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (16140 hits in 9 runs: 18:00 x28 18:01 x2096 18:02 x13800
@@ -5617,16 +5616,16 @@ Mode18_LoadThumb_Tbl5D54::
 
 
 ; ================================================================================================================
-; Mode18_DrawThumbFrame
-; Despite its name, the photo number of the slot (A): a stock picture mark (photos 30 and up, counted from 1
-; again) at $8C20, tens at $8C50, units at $8C60; for an empty slot ($FF) the three tiles blank.
+; Mode18_DrawSlotNumber
+; The photo number of the slot (A): a stock picture mark (photos 30 and up, counted from 1 again) at $8C20, tens
+; at $8C50, units at $8C60; for an empty slot ($FF) the three tiles blank.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input, Mode18_Pick2_Input, Mode18_State00_Init
 ; Calls: Mode18_LoadTileIndexed, Vram_CopyFromBank
 ; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (44 hits in 9 runs: 18:00 x28 18:01 x16;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
-Mode18_DrawThumbFrame::
+Mode18_DrawSlotNumber::
     push af                                       ; $5D6C
     push bc                                       ; $5D6D
     push hl                                       ; $5D6E
@@ -5687,7 +5686,7 @@ jr_006_5db5:
 ; Mode18_LoadTileIndexed
 ; Copies tile A of the table at HL (bank $11) to DE.
 ; -- cross-references, generated from the code --
-; Called by: Mode18_DrawThumbFrame
+; Called by: Mode18_DrawSlotNumber
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (78 hits in 3 runs: 18:00 x30 18:01 x48;

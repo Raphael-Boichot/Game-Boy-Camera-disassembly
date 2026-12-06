@@ -7,8 +7,11 @@ SECTION "ROM Bank $004", ROMX[$4000], BANK[$4]
 
 ; ================================================================================================================
 ; PhotoPicker_Far
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Photo grid shared by the modes (substate
-; table at 4004): far call with message strip / icon chosen in $D5D6 / $D5D7.
+; The album photo grid shared by the modes that pick a photo (print, PAINT, STAMP, delete, copy, hot spots...),
+; three substates: init, choose, finish; the message strip `wMsgStripSel` and icon `wIconSel` are set by the
+; caller. 8 photos a page, the 30 album photos in pages of 8, 8, 8, 6, then the Album B pages (positions 30 and
+; up, shifted by 2 so each starts a page) when the caller allows them (`wStockNavAllowed`). The link picker
+; `LinkPick_Far` is a near copy. Far-called: returns through `Far_Call_Return`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0A_State01_PickPhoto, Mode0C_State01_FarPhotoPicker, Mode10_State01_PickPhoto,
 ;     Mode11_State01_PickPhoto, Mode1A_State01_FarPhotoPicker, Mode1C_State01_PickPhoto
@@ -36,8 +39,10 @@ PhotoPicker_SubstateTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_Init
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the grid graphics (banks 13 / 24)
-; and the first page of thumbnails.
+; Grid init: clears the thumbnail tiles, the grid tiles and map (banks $13, $24), a black tile at $8FF0 and a
+; black window row, the split at line $0F with STAT handler 2, the music; `wPhotoIndex` set to 0 if it points into
+; Album B without permission; the page's thumbnails, the enlarged thumbnail if a photo is under the cursor, the
+; page tabs, the strip, the icon, the cursor; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_Zero, Pal_FadeIn, PhotoPicker_ClearThumbSlot, PhotoPicker_DrawCursor,
 ;     PhotoPicker_LoadBigThumb, PhotoPicker_LoadIcon, PhotoPicker_LoadMessageStrip (+ 3 more)
@@ -142,7 +147,8 @@ jr_004_40b9:
 
 ; ================================================================================================================
 ; PhotoPicker_Choose
-; Photo grid picker: moves the cursor; A or B ends the pick.
+; Grid, each frame: the wobble; A on a photo (or Album B picture) or B ends the pick (`wAbResult`: 1 A, 2 B; A and
+; B together count as A); else the D-pad (`PhotoPicker_MoveCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: PhotoPicker_DrawCursor, PhotoPicker_MoveCursor, PhotoPicker_NoPhotoHere, PhotoPicker_Wobble, Snd_Sfx1
 ; Reads: hKeysNew
@@ -193,8 +199,8 @@ jr_004_4104:
 
 ; ================================================================================================================
 ; PhotoPicker_Finish
-; The photo grid picker (bank 4, shared by the modes that pick a photo): B: fade out and next state; A: cursor
-; blink then fade out.
+; Grid end: after B, screen off, split off, the caller's next state; after A, the cursor animates through 4 frames
+; (9 frames each) first.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, PhotoPicker_DrawCursor, PhotoPicker_Wobble
 ; Reads: wAbResult
@@ -243,8 +249,7 @@ jr_004_412f:
 
 ; ================================================================================================================
 ; PhotoPicker_Wobble
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Background scroll wobble from the table
-; at 417D.
+; The grid's gentle shake: on 2 frames of every 4, the next of the 16 (SCX, SCY) pairs of `PhotoPicker_WobbleTbl`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State02_Browse, Mode0F_State03_Selected, Mode0F_State04_LeaveSelected,
 ;     Mode0F_State0C_CopyBrowse, PhotoPicker_Choose, PhotoPicker_Finish
@@ -298,8 +303,8 @@ PhotoPicker_WobbleTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_DrawCursor
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Cursor sprite on the current photo of the
-; page.
+; The cursor: sprite list $0F + `wCursorSpriteVar` at the position of the photo in its page
+; (`PhotoPicker_CursorPosTbl`; Album B positions shifted by 2).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State02_Browse, Mode0F_State03_Selected, Mode0F_State04_LeaveSelected,
 ;     Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll, Mode0F_State0C_CopyBrowse, Mode0F_State0E_CopyDo,
@@ -351,8 +356,9 @@ PhotoPicker_CursorPosTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_MoveCursor
-; The photo grid picker (bank 4, shared by the modes that pick a photo): D-pad moves inside the page; leaving the
-; page changes the page with a transition.
+; D-pad in the grid: the next position from `PhotoPicker_NeighborTbl` (row `wPhotoIndex`, column Left / Right / Up
+; / Down); $FF no move; a target in Album B only if allowed and below `wStockPictureCount`. Bit 7: a page turn,
+; bit 6 forward. The old thumbnail put back, the new one flashed enlarged for 4 frames, the page tabs.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State02_Browse, Mode0F_State0C_CopyBrowse, PhotoPicker_Choose
 ; Calls: Oam_ClearShadow, Oam_HideUnused, PhotoPicker_ClearThumbSlot, PhotoPicker_DrawCursor,
@@ -496,7 +502,7 @@ PhotoPicker_NeighborTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_ReadDirection
-; Photo grid picker: the direction pressed (1 = left ...).
+; A = 1 Left, 2 Right, 3 Up, 4 Down from `hKeysNewRepeat` (with the key sound), 0 and Z for none.
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_MoveCursor
 ; Reads: hKeysNewRepeat
@@ -542,8 +548,8 @@ jr_004_43ac:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadThumbToVram
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the thumbnail of the current photo
-; into its tile slot.
+; Puts back the thumbnail of `wPhotoIndex` (offset $E00 of its slot or of its ROM picture) into its tile slot
+; $9000 + position x $100.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State02_Browse, Mode0F_State0C_CopyBrowse, PhotoPicker_MoveCursor
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -579,7 +585,7 @@ jr_004_43c9:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadBigThumb
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the 16-tile thumbnail to $8700.
+; The thumbnail of `wPhotoIndex` to $8700, the tiles of the enlarged thumbnail sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State03_Selected, Mode0F_State09_EraseOne,
 ;     Mode0F_State0A_EraseAll, Mode0F_State0E_CopyDo, PhotoPicker_Init, PhotoPicker_MoveCursor
@@ -604,8 +610,7 @@ PhotoPicker_LoadBigThumb::
 
 ; ================================================================================================================
 ; PhotoPicker_ClearThumbSlot
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Clears the tile slot of the current
-; photo.
+; Blanks the tile slot of `wPhotoIndex` while the enlarged copy is shown.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State03_Selected, Mode0F_State09_EraseOne,
 ;     Mode0F_State0A_EraseAll, Mode0F_State0E_CopyDo, PhotoPicker_Init, PhotoPicker_MoveCursor
@@ -636,8 +641,8 @@ jr_004_43fc:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageThumbs
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the eight thumbnails of a page (own
-; photos.
+; The 8 tile slots of the page of photo A: `wPageIsStock` set for an Album B page; a photo or an Album B picture
+; (below 60): its thumbnail; an album position past the count: the empty-frame tiles; beyond: blank.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State00_Init, Mode0F_State01_ReInit, Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll,
 ;     Mode0F_State0E_CopyDo, PhotoPicker_Init, PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev
@@ -722,8 +727,7 @@ jr_004_446c:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadMessageStrip
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Message strip tiles chosen by
-; msg_strip_sel.
+; The message strip `wMsgStripSel` (`PhotoPicker_MessageStripTbl`) to $8800, $280 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_PressA, Mode0F_State00_Init, Mode0F_State01_ReInit, Mode0F_State02_Browse,
 ;     Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll, Mode0F_State0C_CopyBrowse, Mode0F_State0E_CopyDo (+ 1
@@ -785,7 +789,7 @@ PhotoPicker_MessageStripTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_LoadIcon
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Icon tiles chosen by icon_sel.
+; The icon `wIconSel` (`PhotoPicker_IconTbl`) to $8B00, $100 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_PressA, Mode0F_State00_Init, Mode0F_State01_ReInit, Mode0F_State0A_EraseAll, PhotoPicker_Init
 ; Calls: Vram_CopyFromBank
@@ -836,7 +840,7 @@ PhotoPicker_IconTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageTabs
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Page tab tiles of the current photo.
+; A = `wPhotoIndex`, then `PhotoPicker_LoadPageTabsFor`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State00_Init, Mode0F_State01_ReInit, Mode0F_State0A_EraseAll, PhotoPicker_Init,
 ;     PhotoPicker_MoveCursor
@@ -850,7 +854,8 @@ PhotoPicker_LoadPageTabs::
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageTabsFor
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Same for the photo in A.
+; Page tab tiles for the page of A at $8DE0-$8DFF: one from `Gfx_13_5830_PhotoPicker_LoadPageTabsFor` by page, one
+; from `Gfx_13_5800_Mode0F_State00_Init` by A AND $20 (album or Album B half).
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev
 ; Calls: Vram_CopyFromBank
@@ -893,7 +898,7 @@ jr_004_44fa:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageTabs2
-; Photo grid picker: the page tabs, for the turn to the previous page.
+; A = `wPhotoIndex`, then `PhotoPicker_LoadPageTabs2For`.
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_PageTransitionPrev
 ; Reads: wPhotoIndex
@@ -906,7 +911,7 @@ PhotoPicker_LoadPageTabs2::
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageTabs2For
-; Photo grid picker: the page tabs, for the turn to the next page.
+; The same two page tab tiles at $8EC0-$8EDF, the tabs shown during a page turn.
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_PageTransitionNext
 ; Calls: Vram_CopyFromBank
@@ -949,7 +954,8 @@ jr_004_4532:
 
 ; ================================================================================================================
 ; PhotoPicker_PageTransitionNext
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Tile-map transition to the next page.
+; Page forward: six frames of map rows at $9840 from the page-turn maps, the new page's thumbnails loaded between
+; the first two, the tabs before the last.
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_MoveCursor
 ; Calls: PhotoPicker_LoadPageTabs2For, PhotoPicker_LoadPageTabsFor, PhotoPicker_LoadPageThumbs, Vram_CopyFromBank
@@ -983,7 +989,7 @@ PhotoPicker_PageTransitionNext::
 
 ; ================================================================================================================
 ; PhotoPicker_PageTransitionPrev
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Tile-map transition to the previous page.
+; Page back: the same frames in the other order, the new page loaded before the last.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected, PhotoPicker_MoveCursor
 ; Calls: PhotoPicker_LoadPageTabs2, PhotoPicker_LoadPageTabsFor, PhotoPicker_LoadPageThumbs, Vram_CopyFromBank
@@ -1017,8 +1023,8 @@ PhotoPicker_PageTransitionPrev::
 
 ; ================================================================================================================
 ; PhotoPicker_NoPhotoHere
-; The photo grid picker (bank 4, shared by the modes that pick a photo): Carry when the cursor is on an empty
-; slot.
+; Carry when the cursor is on an album position with no photo (`wPhotoIndex` < 30 and >= `wPhotoCount`); Album B
+; positions never set it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State02_Browse, Mode0F_State03_Selected,
 ;     Mode0F_State0A_EraseAll, Mode0F_State0C_CopyBrowse, PhotoPicker_Choose, PhotoPicker_Init (+ 1 more)
@@ -1040,8 +1046,11 @@ PhotoPicker_NoPhotoHere::
 
 ; ================================================================================================================
 ; Mode0F_DeletePhoto
-; Mode $0F, DELETE: pick a photo in the grid and confirm with YES / NO, or erase all (docs §16.14); its states $0C
-; / $0E are the Copy item of the album editor. Dispatches on `wState`.
+; Mode $0F, the album's DELETE / COPY screen (EDIT menu): the photo grid of `PhotoPicker_Far`'s routines plus a
+; tab with two settings, DELETE (states 2-3, strip 2) and COPY (states $0C-$0D, strip 4). On the tab (states 3 /
+; $0D), A switches DELETE / COPY and the arrows go back into the grid; in the grid, A deletes (YES / NO) or copies
+; the photo. Select + Start + Up: erase all. Also entered from the album (`wCallerCode` 1 or 2) to delete one
+; photo with YES / NO. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -1079,7 +1088,8 @@ Mode0F_StateTable::
 
 ; ================================================================================================================
 ; Mode0F_State00_Init
-; Delete state 0: the first entry: the message strip, the icon and the photo grid.
+; Delete state 0 (from the EDIT menu): DELETE strip and icon, caller 0, no Album B, the photo index brought back
+; into the album; the grid screen and split (STAT handler 2); the cursor starts on the tab (state 3).
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_Zero, Pal_FadeIn, PhotoPicker_LoadIcon, PhotoPicker_LoadMessageStrip,
 ;     PhotoPicker_LoadPageTabs, PhotoPicker_LoadPageThumbs
@@ -1177,7 +1187,8 @@ jr_004_46e8:
 
 ; ================================================================================================================
 ; Mode0F_State01_ReInit
-; Delete state 1: redraws the grid after a fade (also states 8 and $0B).
+; Delete states 1, 8 and $0B: the grid screen again after the YES / NO screen, the enlarged thumbnail if a photo
+; is under the cursor; next state (2 from 1, 9 from 8, $0C from $0B).
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_Zero, Pal_FadeIn, PhotoPicker_ClearThumbSlot, PhotoPicker_LoadBigThumb,
 ;     PhotoPicker_LoadIcon, PhotoPicker_LoadMessageStrip, PhotoPicker_LoadPageTabs (+ 2 more)
@@ -1273,7 +1284,10 @@ jr_004_47db:
 
 ; ================================================================================================================
 ; Mode0F_State02_Browse
-; Delete state 2: the cursor moves over the grid; A picks the photo.
+; Delete state 2, the grid in DELETE: A on a photo: state 4 (an Album B picture or an empty place: the refusal
+; beep, and for Album B the strip $0B); B: state 4, back to the EDIT menu; Select + Start + Up held (with photos):
+; erase all (state $0A); Left on the first position of a page or Up on the third: the cursor to the tab (state 3);
+; else the D-pad.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Oam_HideUnused, PhotoPicker_DrawCursor, PhotoPicker_LoadMessageStrip,
 ;     PhotoPicker_LoadThumbToVram, PhotoPicker_MoveCursor, PhotoPicker_NoPhotoHere, PhotoPicker_Wobble
@@ -1407,8 +1421,10 @@ jr_004_48ad:
 
 ; ================================================================================================================
 ; Mode0F_State03_Selected
-; Delete state 3: a photo is picked: the arrows go to the neighbour page, A asks DELETE??, B back (also state
-; $0D).
+; Delete states 3 and $0D, the cursor on the tab (the name is older than this reading): Left goes to the previous
+; page's position 1, Right to the page's first position, Down to its third, back into the grid (state 2 or $0C); A
+; switches DELETE / COPY (`Mode0F_PressA`); B back to the EDIT menu; in state 3, Select + Start + Up held: erase
+; all.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0F_DrawBigCursor, Mode0F_PressA, Mode0F_TargetDown, Mode0F_TargetLeft, Mode0F_TargetRight,
 ;     Oam_ClearShadow, Oam_HideUnused, PhotoPicker_ClearThumbSlot (+ 5 more)
@@ -1536,7 +1552,7 @@ jr_004_496a:
 
 ; ================================================================================================================
 ; Mode0F_TargetLeft
-; Left in the picked state: the target is the previous page; carry when already on the first page.
+; Left from the tab: position 1 of the previous page, with a page turn (bit 7); carry on the first page (no move).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected
 ; Reads: wPhotoIndex
@@ -1579,7 +1595,7 @@ jr_004_4997:
 
 ; ================================================================================================================
 ; Mode0F_TargetRight
-; Right in the picked state: the target is the first photo of the page.
+; Right from the tab: the first position of the current page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected
 ; Reads: wPhotoIndex
@@ -1612,7 +1628,7 @@ jr_004_49b1:
 
 ; ================================================================================================================
 ; Mode0F_TargetDown
-; Down in the picked state: the target is the first photo of the page, | 2.
+; Down from the tab: the third position (the first of the second row) of the current page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected
 ; Reads: wPhotoIndex
@@ -1646,7 +1662,9 @@ jr_004_49d0:
 
 ; ================================================================================================================
 ; Mode0F_PressA
-; A in the picked state: the DELETE?? strip and icon.
+; A on the tab: the tab sprite pressed for 10 frames; in DELETE (state 3) switches to COPY (strip 4, icon 1, Album
+; B allowed, state $0D); in COPY switches back to DELETE (strip 2, icon 0, state 3) unless the cursor index is in
+; Album B.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected
 ; Calls: Mode0F_DrawBigCursor, Oam_HideUnused, PhotoPicker_LoadIcon, PhotoPicker_LoadMessageStrip, Wait_Frames
@@ -1712,7 +1730,8 @@ jr_004_4a19:
 
 ; ================================================================================================================
 ; Mode0F_State04_LeaveSelected
-; Delete state 4: B leaves to mode $05; A blinks the cursor and fades.
+; Delete state 4: after B, back to the EDIT menu (mode $05); after A, the cursor animation (4 frames of 9) and the
+; YES / NO screen next.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, PhotoPicker_DrawCursor, PhotoPicker_Wobble
 ; Reads: wAbResult
@@ -1764,7 +1783,8 @@ jr_004_4a7a:
 
 ; ================================================================================================================
 ; Mode0F_State05_ConfirmInit
-; Delete state 5: loads the DELETE?? YES / NO screen with the photo and its frame.
+; Delete state 5: the DELETE?? YES / NO screen: the photo with its hot spots and its border, the tile-data split
+; at line $54, the album music; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Border_LoadMap_LcdOff, Mem_CopyFromBank, Pal_FadeIn, Photo_LoadBorder_Far,
 ;     Photo_LoadHotspotsTranslated_Far, Photo_LoadToVram_Far
@@ -1827,7 +1847,7 @@ Mode0F_State05_ConfirmInit::
 
 ; ================================================================================================================
 ; Mode0F_State06_ConfirmChoose
-; Delete state 6: YES (A) or NO (B), with a jittering cursor.
+; Delete state 6: A (YES) or B (NO), with their sounds; `wAbResult` = the key.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0F_DrawYesNoJitter, Snd_Sfx1
 ; Reads: hKeysNew
@@ -1859,7 +1879,8 @@ Mode0F_State06_ConfirmChoose::
 
 ; ================================================================================================================
 ; Mode0F_DrawYesNoJitter
-; The YES / NO cursor sprite ($C5), shaking by one pixel.
+; The two sprites of the YES / NO screen ($C5 at Y $6B, X $50; $C9 at Y $30, X $4C), each moved by a random 0-1
+; pixel every second frame, in opposite directions.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State06_ConfirmChoose
 ; Calls: Oam_AddMeta_B02_52BD, Rng_Next
@@ -1907,8 +1928,9 @@ jr_004_4bdc:
 
 ; ================================================================================================================
 ; Mode0F_State07_ConfirmApply
-; Delete state 7: YES erases the photo and its references, counts it (owner statistics), then back to mode $09 or
-; $0A.
+; Delete state 7. From the grid (caller 0): screen off; NO: back to the grid (state 1); YES: the erase strip and
+; states 8 (redraw) then 9 (the animated erase). From the album (caller 1 or 2): YES erases at once (the jingle,
+; unlink, erase, the count); then back to the album editor (mode $09) or viewer (mode $0A).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncErased, Mode0F_EraseJingleTiles, Mode0F_LeaveScreen, Photo_Erase_Far,
 ;     Photo_Erase_UnlinkAll_Far
@@ -1978,7 +2000,7 @@ jr_004_4c6c:
 
 ; ================================================================================================================
 ; Mode0F_LeaveScreen
-; Fades out, turns the LCD off and clears the STAT mode-0 interrupt bits.
+; Screen off and the STAT split off.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State07_ConfirmApply
 ; ================================================================================================================
@@ -1992,7 +2014,8 @@ Mode0F_LeaveScreen::
 
 ; ================================================================================================================
 ; Mode0F_State09_EraseOne
-; Delete state 9: the erase animation of one photo, then the counters.
+; Delete state 9: the photo shatters (`EraseAnim_Run`), is unlinked and erased, the erased count + 1; the page's
+; thumbnails again, the cursor on the next photo (or the new last one), back to the grid (state 2).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncErased, EraseAnim_Run, Oam_ClearShadow, Oam_HideUnused, Photo_Erase_Far,
 ;     Photo_Erase_UnlinkAll_Far, PhotoPicker_ClearThumbSlot, PhotoPicker_DrawCursor (+ 4 more)
@@ -2076,7 +2099,9 @@ Unused_Mode0F_State09_EraseOne_Tbl4D09::
 
 ; ================================================================================================================
 ; Mode0F_State0A_EraseAll
-; Delete state $0A: erase all: A erases every photo (and forgets the animations), B cancels (docs §16.14).
+; Delete state $0A, erase all (Select + Start + Up, docs §16.14): page 1 shown, the prompt's tiles and its shaking
+; sprites (8 x 16 sprites on); B cancels; A shatters the 8 thumbnails of page 1, forgets every animation entry,
+; then erases photo 0 until none is left, counting each. Then the grid again (state 2).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncErased, Mode0F_DrawEraseAllJitter, Mode0F_EraseOneAnimated, Mode0F_ForgetAllAnimations,
 ;     Oam_ClearShadow, Oam_HideUnused, Photo_Erase_Far, PhotoPicker_ClearThumbSlot (+ 9 more)
@@ -2179,7 +2204,8 @@ jr_004_4dea:
 
 ; ================================================================================================================
 ; Mode0F_DrawEraseAllJitter
-; The two sprites of the erase-all prompt ($B4 / $B5), shaking by one pixel.
+; The erase-all prompt's two sprite lists ($B4, $B5 at Y $40, X $30), moved by a random 0-1 pixel every second
+; frame.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0A_EraseAll
 ; Calls: Oam_AddMeta_B02_52BD, Rng_Next
@@ -2216,7 +2242,7 @@ jr_004_4e0b:
 
 ; ================================================================================================================
 ; Mode0F_ForgetAllAnimations
-; Erase all: marks every entry of the saved animation $FE (blank) and stores it back (far calls to bank 2).
+; Erase all: every animation list entry below $80 becomes $FE (blank), then saved.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0A_EraseAll
 ; Calls: Settings_LoadAnimTranslated_Far, Settings_StoreAnimTranslated_Far
@@ -2250,7 +2276,9 @@ jr_004_4e3c:
 
 ; ================================================================================================================
 ; Mode0F_State0C_CopyBrowse
-; Album Copy: the grid with the copy counter.
+; Delete state $0C, the grid in COPY: the copied marker; a new photo under the cursor resets the copy count; A on
+; a photo (or an Album B picture): state $0E (album full: the refusal beep and strip $0D); B: state $0E (back to
+; the EDIT menu); Left / Up at the page's edge: the tab (state $0D); else the D-pad.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0F_DrawCopiedMarker, Oam_ClearShadow, Oam_HideUnused, PhotoPicker_DrawCursor,
 ;     PhotoPicker_LoadMessageStrip, PhotoPicker_LoadThumbToVram, PhotoPicker_MoveCursor, PhotoPicker_NoPhotoHere
@@ -2387,7 +2415,9 @@ jr_004_4f14:
 
 ; ================================================================================================================
 ; Mode0F_State0E_CopyDo
-; Album Copy: copies the picked photo into a free slot (far call to bank 2) and updates the count.
+; Delete state $0E: after B, the EDIT menu. After A: strip 5, the count of copies of this photo + 1 and its
+; digits, the picture loaded and saved as a copy right after it (`Photo_SaveCopy_Far`), the page's thumbnails
+; again, the copied marker; back to state $0C.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0F_DrawCopiedMarker, Mode0F_DrawCopyCount, Oam_HideUnused, Photo_LoadImage_Far, Photo_SaveCopy_Far,
 ;     PhotoPicker_ClearThumbSlot, PhotoPicker_DrawCursor, PhotoPicker_LoadBigThumb (+ 3 more)
@@ -2453,7 +2483,7 @@ jr_004_4f3a:
 
 ; ================================================================================================================
 ; Mode0F_DrawBigCursor
-; The big cursor sprite of the picked state.
+; The tab cursor: sprite list $0F + `wCursorSpriteVar` at Y $32, X $30.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_PressA, Mode0F_State03_Selected
 ; Calls: Oam_AddMeta_B01_4000
@@ -2471,7 +2501,8 @@ Mode0F_DrawBigCursor::
 
 ; ================================================================================================================
 ; Mode0F_DrawCopyCount
-; Album Copy: the number of copies of the photo, two digits as tile copies.
+; The number of copies made of this photo as two digit tiles ($8130 tens, $8140 units), and the copied marker
+; armed at the photo's position (38 frames).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0E_CopyDo
 ; Calls: Vram_CopyFromBank
@@ -2552,7 +2583,8 @@ Mode0F_CopiedMarkerPosTbl::
 
 ; ================================================================================================================
 ; Mode0F_DrawCopiedMarker
-; Album Copy: the sprite showing that a copy was made; counts its timer down.
+; While its timer runs, the copied marker (list $22) at the photo's position, rising by 2, 2 and 1 pixels as it
+; counts down.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0C_CopyBrowse, Mode0F_State0E_CopyDo
 ; Calls: Oam_AddMeta_B01_4000
@@ -2749,7 +2781,7 @@ jr_004_50c7:
 
 ; ================================================================================================================
 ; Counters_IncErased
-; The owner statistics counters (SRAM, docs §3): Counters block: erased photos + 1 (BCD) and store.
+; The owner statistics: photos erased + 1 (BCD, 2 bytes, saturating), saved.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State07_ConfirmApply, Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll
 ; Calls: Bcd_AddSaturate, Counters_Load_Far, Counters_Store_Far
@@ -2772,7 +2804,8 @@ Counters_IncErased::
 
 ; ================================================================================================================
 ; Mode0F_EraseOneAnimated
-; Erase all: loads the big thumbnail of photo A, then runs its erase animation.
+; Erase all: from position `wPhotoIndex` to 7, each photo of page 1 shatters in turn (`EraseAnim_Run`, the second
+; sound).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0A_EraseAll
 ; Calls: EraseAnim_Run, PhotoPicker_ClearThumbSlot, PhotoPicker_LoadBigThumb, PhotoPicker_NoPhotoHere

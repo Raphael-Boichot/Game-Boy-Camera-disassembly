@@ -1736,7 +1736,7 @@ jr_008_4a13:
 ; for selected, another for unselected), its selection cell and the count redrawn.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State02_Page2SelectPhotos
-; Calls: Print_DrawSelectedCount, Print_DrawSelectionDigits, Print_ToggleSelectBit
+; Calls: Print_DrawSelectedCount, Print_DrawSelectionMarks, Print_ToggleSelectBit
 ; Reads: hKeysNewSticky, wPrintCursor
 ; Takes the address of: wPhotoCount
 ; ================================================================================================================
@@ -1767,7 +1767,7 @@ jr_008_4a47:
 
 jr_008_4a4e:
     ld a, [wPrintCursor]                          ; $4A4E
-    call Print_DrawSelectionDigits                ; $4A51
+    call Print_DrawSelectionMarks                 ; $4A51
     call Print_DrawSelectedCount                  ; $4A54
     ret                                           ; $4A57
 
@@ -2250,10 +2250,10 @@ jr_008_4c3e:
 
 ; ================================================================================================================
 ; Print_DrawPageNumbers
-; Redraws the 15 selection cells of page 2 (`Print_DrawSelectionDigits` for photos 0-29).
+; Redraws the 15 selection cells of page 2 (`Print_DrawSelectionMarks` for photos 0-29).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State00_Init
-; Calls: Print_DrawSelectionDigits
+; Calls: Print_DrawSelectionMarks
 ; Reads: wPrintCursor
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
@@ -2272,7 +2272,7 @@ jr_008_4c4f:
 jr_008_4c51:
     push bc                                       ; $4C51
     ld a, c                                       ; $4C52
-    call Print_DrawSelectionDigits                ; $4C53
+    call Print_DrawSelectionMarks                 ; $4C53
     pop bc                                        ; $4C56
     inc c                                         ; $4C57
     dec b                                         ; $4C58
@@ -2283,10 +2283,10 @@ jr_008_4c51:
 
 
 ; ================================================================================================================
-; Print_DrawSelectionDigits
+; Print_DrawSelectionMarks
 ; The selection cell of photo A: one cell for each pair of photos (2k, 2k + 1) at map $9943 + k, two tiles one
 ; above the other: $56 neither selected, $52 the even one, $50 the odd one, $54 both (`Print_SelectMarkTbl` masks
-; the pair's two bits). The name says digits; it draws marks.
+; the pair's two bits).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_ToggleSelection, Print_DrawPageNumbers
 ; Calls: Vram_WriteByteSafe
@@ -2296,7 +2296,7 @@ jr_008_4c51:
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
-Print_DrawSelectionDigits::
+Print_DrawSelectionMarks::
     ldh [hScratchA], a                            ; $4C5C
     cp $1e                                        ; $4C5E
     jr c, jr_008_4c64                             ; $4C60
@@ -2345,7 +2345,7 @@ jr_008_4c95:
 
 jr_008_4c9d:
     ld b, $00                                     ; $4C9D
-    ld hl, Print_DrawSelectionDigits_PtrTbl4CB9   ; $4C9F
+    ld hl, Print_DrawSelectionMarks_PtrTbl4CB9    ; $4C9F
     add hl, bc                                    ; $4CA2
     ld a, [hl]                                    ; $4CA3
     pop hl                                        ; $4CA4
@@ -2363,7 +2363,7 @@ jr_008_4c9d:
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
 ; Shown on: mode $1E state $00, mode $1E state $02
-; Address taken by: Print_DrawSelectionDigits
+; Address taken by: Print_DrawSelectionMarks
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
@@ -2372,15 +2372,15 @@ Print_SelectMarkTbl::
 
 
 ; ================================================================================================================
-; Print_DrawSelectionDigits_PtrTbl4CB9
+; Print_DrawSelectionMarks_PtrTbl4CB9
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
 ; Shown on: mode $1E state $00, mode $1E state $02
-; Address taken by: Print_DrawSelectionDigits
+; Address taken by: Print_DrawSelectionMarks
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by Print_DrawSelectionDigits. L3 pass 2026-10-26: read in BGB in 1
-; replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
-Print_DrawSelectionDigits_PtrTbl4CB9::
+; C: auto: 4 bytes, word table; referenced by Print_DrawSelectionMarks. L3 pass 2026-10-26: read in BGB in 1 replay(s)
+; of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
+Print_DrawSelectionMarks_PtrTbl4CB9::
     dw $5256
     dw $5450
 

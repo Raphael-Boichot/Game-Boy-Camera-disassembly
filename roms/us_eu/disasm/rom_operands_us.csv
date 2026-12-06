@@ -1224,8 +1224,8 @@ bank,site,kind,operand,value,target,expression,evidence,read
 08,08:743B,num,bc,$0400,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 08,08:74F7,num,bc,$0900,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 08,08:7502,num,bc,$0500,,,"C: read as bytes (arithmetic, comparison) before any dereference",
-08,Print_DrawSelectionDigits_PtrTbl4CB9,?,dw,$5256,,,no reader that loads it as a word found,
-08,Print_DrawSelectionDigits_PtrTbl4CB9,?,dw,$5450,,,no reader that loads it as a word found,
+08,Print_DrawSelectionMarks_PtrTbl4CB9,?,dw,$5256,,,no reader that loads it as a word found,
+08,Print_DrawSelectionMarks_PtrTbl4CB9,?,dw,$5450,,,no reader that loads it as a word found,
 09,09:4037,ptr,hl,$4000,29:4000,Credits_ScrollRowTbl,"C: dereferenced at 00:1831 (bank 29 mapped); the listing had ScrollEngine_Step (bank 09), the wrong bank",no
 09,09:42CD,num,bc,$0800,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 09,09:42DB,num,bc,$0800,,,"C: read as bytes (arithmetic, comparison) before any dereference",

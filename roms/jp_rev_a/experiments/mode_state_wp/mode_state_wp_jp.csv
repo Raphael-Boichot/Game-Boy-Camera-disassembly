@@ -38,15 +38,15 @@ bank,addr,name,kind,name_mode,name_state,screens,hits,runs,verdict
 06,4C87,Mode16_DrawCaptionBlink,execute,16,,16:03 x3230 16:04 x957,4187,17,mode confirmed
 06,5ACE,Mode18_DrawPrintLabel,execute,18,,18:03 x56,56,3,mode confirmed
 06,5AD7,Mode18_DrawCancelLabel,execute,18,,18:03 x50,50,4,mode confirmed
-06,5B56,Mode18_Pick1_Left,execute,18,,18:01 x2096,2096,8,mode confirmed
-06,5B74,Mode18_Pick1_Right,execute,18,,18:01 x2096,2096,8,mode confirmed
-06,5BBF,Mode18_Pick2_Up,execute,18,,18:02 x13800,13800,3,mode confirmed
-06,5BDD,Mode18_Pick2_Down,execute,18,,18:02 x13800,13800,3,mode confirmed
+06,5B56,Mode18_H_MoveSlot,execute,18,,18:01 x2096,2096,8,mode confirmed
+06,5B74,Mode18_H_ChangePhoto,execute,18,,18:01 x2096,2096,8,mode confirmed
+06,5BBF,Mode18_V_MoveSlot,execute,18,,18:02 x13800,13800,3,mode confirmed
+06,5BDD,Mode18_V_ChangePhoto,execute,18,,18:02 x13800,13800,3,mode confirmed
 06,5BFF,Mode18_Pick1_DrawCursor,execute,18,,18:01 x1048,1048,8,mode confirmed
 06,5C45,Mode18_Pick2_DrawCursor,execute,18,,18:02 x6900,6900,3,mode confirmed
 06,5C8B,Mode18_DrawArrows,execute,18,,18:00 x28 18:01 x2096 18:02 x13800 18:03 x216,16140,9,mode confirmed
 06,5C9C,Mode18_LoadAllThumbs,execute,18,,18:00 x28,28,9,mode confirmed
-06,5D6C,Mode18_DrawThumbFrame,execute,18,,18:00 x28 18:01 x16,44,9,mode confirmed
+06,5D6C,Mode18_DrawSlotNumber,execute,18,,18:00 x28 18:01 x16,44,9,mode confirmed
 06,5DD7,Mode18_LoadTileIndexed,execute,18,,18:00 x30 18:01 x48,78,3,mode confirmed
 07,43D6,Mode0E_State04_PickDone,execute,0E,04,0E:04 x2,2,2,mode and state confirmed
 07,44BD,Mode0E_State05_AbortWait,execute,0E,05,0E:05 x624,624,2,mode and state confirmed

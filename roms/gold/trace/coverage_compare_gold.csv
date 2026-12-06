@@ -93,7 +93,7 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 07:69E6,SaveDialog_StoreEditedPhoto,100,100,98,2,0
 07:70F4,Mode0D_State08_PlayExit,35,35,29,6,0
 08:47ED,Mode1C_DrawPrintScreen,108,108,99,9,0
-08:4C5C,Print_DrawSelectionDigits,85,85,83,2,0
+08:4C5C,Print_DrawSelectionMarks,85,85,83,2,0
 09:4478,CommentEditor_DrawCaret,38,38,33,5,0
 09:45EF,CommentEditor_DrawChar,51,51,49,2,0
 09:47D5,CommentCard_DrawNumber_NonZero,8,8,0,8,0

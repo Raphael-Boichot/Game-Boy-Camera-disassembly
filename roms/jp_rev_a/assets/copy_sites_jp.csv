@@ -508,9 +508,9 @@ caller_bank,call_addr,caller_label,helper,src_bank,src,dst,length,complete
 06,5D15,jr_006_5d10,Vram_CopyFromBank,,,,0008,0
 06,5D2B,jr_006_5d26,Vram_CopyFromBank,,,,0008,0
 06,5D40,jr_006_5d3c,Vram_CopyFromBank,,,,0008,0
-06,5D7E,Mode18_DrawThumbFrame,Vram_CopyFromBank,11,7C40,8C20,0010,1
-06,5D8C,Mode18_DrawThumbFrame,Vram_CopyFromBank,11,7C40,8C50,0010,1
-06,5D9A,Mode18_DrawThumbFrame,Vram_CopyFromBank,11,7C40,8C60,0010,1
+06,5D7E,Mode18_DrawSlotNumber,Vram_CopyFromBank,11,7C40,8C20,0010,1
+06,5D8C,Mode18_DrawSlotNumber,Vram_CopyFromBank,11,7C40,8C50,0010,1
+06,5D9A,Mode18_DrawSlotNumber,Vram_CopyFromBank,11,7C40,8C60,0010,1
 06,5DE2,Mode18_LoadTileIndexed,Vram_CopyFromBank,11,,,0010,0
 06,5E97,jr_006_5e44,Mem_CopyFromBank,17,4980,8CC0,0260,1
 06,5EA5,jr_006_5e44,Mem_CopyFromBank,17,5440,8F20,00A0,1

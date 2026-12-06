@@ -96,7 +96,7 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 07:6297,SpaceFever_Boss_EndA,65,52,46,6,0
 07:69E6,SaveDialog_StoreEditedPhoto,100,100,90,10,0
 07:70F4,Mode0D_State08_PlayExit,35,29,35,0,6
-08:4C5C,Print_DrawSelectionDigits,85,85,83,2,0
+08:4C5C,Print_DrawSelectionMarks,85,85,83,2,0
 09:47D5,CommentCard_DrawNumber_NonZero,8,8,0,8,0
 09:47DD,CommentCard_DrawHalfByte,19,19,0,19,0
 09:47F0,CommentCard_DrawNibble,22,22,0,22,0

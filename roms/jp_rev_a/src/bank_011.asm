@@ -525,7 +525,7 @@ Gfx_11_7000_Compose_DrawJitter_Part7700::
 ; Copied by: Mode18_State00_Init (to $8800, $0800 bytes)
 ; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
 ;     state $02 (PANORAMA print - pick last)
-; Address taken by: Mode18_DrawThumbFrame, Mode18_LoadTileIndexed
+; Address taken by: Mode18_DrawSlotNumber, Mode18_LoadTileIndexed
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)
@@ -536,13 +536,13 @@ Gfx_11_7800_Mode18_State00_Init::
 ; Gfx_11_7C40_Mode18_DrawThumbFrame
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
-; Copied by: Mode18_DrawThumbFrame (to $8c20, $0010 bytes), Mode18_DrawThumbFrame (to $8c50, $0010 bytes),
-;     Mode18_DrawThumbFrame (to $8c60, $0010 bytes)
+; Copied by: Mode18_DrawSlotNumber (to $8c20, $0010 bytes), Mode18_DrawSlotNumber (to $8c50, $0010 bytes),
+;     Mode18_DrawSlotNumber (to $8c60, $0010 bytes)
 ; Shown on: mode $18 state $00 (PANORAMA print - init), mode $18 state $01 (PANORAMA print - pick first), mode $18
 ;     state $02 (PANORAMA print - pick last)
-; Address taken by: Mode18_DrawThumbFrame
+; Address taken by: Mode18_DrawSlotNumber
 ; ================================================================================================================
-; C: far pointer loaded by Mode18_DrawThumbFrame (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
+; C: far pointer loaded by Mode18_DrawSlotNumber (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_11_7C40_Mode18_DrawThumbFrame::
     INCBIN "data/bank_11/Gfx_11_7C40_Mode18_DrawThumbFrame.2bpp" ; $7C40, 192 bytes

@@ -2342,18 +2342,18 @@ bank,addr,name,conf,note,source
 06,598E,Mode18_PanoramaPrint,C,mode 18: PANORAMA print,hand+auto
 06,5992,Mode18_StateTable,C,4 states,hand+auto
 06,599A,Mode18_State00_Init,C,,hand+auto
-06,5A27,Mode18_State01_PickFirst,C,,hand+auto
-06,5A50,Mode18_State02_PickLast,C,,hand+auto
+06,5A27,Mode18_State01_Horizontal,C,,hand+auto
+06,5A50,Mode18_State02_Vertical,C,,hand+auto
 06,5A78,Mode18_State03_PrintOrCancel,C,A prints the strip; B cancels,hand+auto
 06,5ACE,Mode18_DrawPrintLabel,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (56 hits in 3 runs: 18:03 x56; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 06,5AD7,Mode18_DrawCancelLabel,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (50 hits in 4 runs: 18:03 x50; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 06,5AE0,Mode18_StartPrint,C,fills print_src_table and calls the print job,hand+auto
 06,5B2D,Mode18_Pick1_Input,C,,hand+auto
-06,5B56,Mode18_Pick1_Left,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
-06,5B74,Mode18_Pick1_Right,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
+06,5B56,Mode18_H_MoveSlot,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
+06,5B74,Mode18_H_ChangePhoto,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 06,5B96,Mode18_Pick2_Input,C,,hand+auto
-06,5BBF,Mode18_Pick2_Up,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
-06,5BDD,Mode18_Pick2_Down,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
+06,5BBF,Mode18_V_MoveSlot,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
+06,5BDD,Mode18_V_ChangePhoto,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 06,5BFF,Mode18_Pick1_DrawCursor,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (1048 hits in 8 runs: 18:01 x1048; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 06,5C36,Mode18_Pick1_SlotPosTbl,C,"4 x {y; x} of the slot cursor of the first panorama pick: one row, y = $18, x = $10 / $30 / $50 / $70, indexed by wSelSlot in Mode18_Pick1_DrawCursor (06:5C07) (read 2026-10-25)",hand+auto
 06,5C3E,Mode18_Pick1_CursorAnimTbl,C,"{OAM list id; ticks} x 3 = $54, $55, $56, 5 ticks each, then $FF (loop to frame 0): frame wSelCursorFrame, tick wSelCursorTick (06:5C16) (read 2026-10-25)",hand+auto
@@ -2365,7 +2365,7 @@ bank,addr,name,conf,note,source
 06,5CB2,Mode18_LoadThumb,C,,hand+auto
 06,5D44,Mode18_LoadThumb_Tbl5D44,C,"2 sets x 4 words ([$D5EA] x 8 + 2 x thumbnail): the VRAM destination of each thumbnail, $9200 $9300 $9400 $9500 / $9500 $8D00 $9600 $8E00; the sources are the records of Mode18_LoadThumb_Tbl5D54 (read 2026-10-19)",hand+auto
 06,5D54,Mode18_LoadThumb_Tbl5D54,C,2 sets x 4 records {lo; hi; bank} (index [$D5EA] x 4 + thumbnail): $C8 B copied to the matching word of Mode18_LoadThumb_Tbl5D44: 11:7200 7300 7400 7500 / 11:7500 7D00 7600 7E00 (the Gfx_11_*_Icon06_5D54 rows),hand+auto
-06,5D6C,Mode18_DrawThumbFrame,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (44 hits in 9 runs: 18:00 x28 18:01 x16; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
+06,5D6C,Mode18_DrawSlotNumber,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (44 hits in 9 runs: 18:00 x28 18:01 x16; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 06,5DD7,Mode18_LoadTileIndexed,C,BGB watchpoint pass 2026-10-25: ran only in mode 18 (78 hits in 3 runs: 18:00 x30 18:01 x48; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 06,5DE6,Mode14_ShootLiveView,C,mode 14: live view and shutter,hand+auto
 06,5DEA,Mode14_StateTable,C,13 states,hand+auto
@@ -2846,9 +2846,9 @@ bank,addr,name,conf,note,source
 08,4BAC,Print_DrawSelectedCount,C,two-digit count of selected photos,hand+auto
 08,4BC6,Print_CountSelectedBits,C,counts the bits of D808..D80F,hand+auto
 08,4BFA,Print_DrawPageNumbers,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-08,4C12,Print_DrawSelectionDigits,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)",hand+auto
+08,4C12,Print_DrawSelectionMarks,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 08,4C67,Print_SelectMarkTbl,C,"L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-08,4C6F,Print_DrawSelectionDigits_PtrTbl4C6F,C,"auto: 4 bytes, word table; referenced by Print_DrawSelectionDigits. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)",auto
+08,4C6F,Print_DrawSelectionMarks_PtrTbl4C6F,C,"auto: 4 bytes, word table; referenced by Print_DrawSelectionMarks. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)",auto
 08,4C73,Print_ToggleSelectBit,C,,hand+auto
 08,4C98,Print_TestSelectBit,C,,hand+auto
 08,4CC5,Print_ShiftMaskTbl,C,"$7F $3F .. $00. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1E)",hand+auto
@@ -3613,7 +3613,7 @@ bank,addr,name,conf,note,source
 11,7600,Gfx_11_7600_Icon06_5D54,C,"entry 6 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)",assets
 11,7700,Gfx_11_7000_Compose_DrawJitter_Part7700,C,"copied to VRAM/WRAM by Compose_DrawJitter (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)",assets
 11,7800,Gfx_11_7800_Mode18_State00_Init,C,"copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)",assets
-11,7C40,Gfx_11_7C40_Mode18_DrawThumbFrame,C,"far pointer loaded by Mode18_DrawThumbFrame (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)",assets
+11,7C40,Gfx_11_7C40_Mode18_DrawThumbFrame,C,"far pointer loaded by Mode18_DrawSlotNumber (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)",assets
 11,7D00,Gfx_11_7D00_Icon06_5D54,C,"entry 5 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)",assets
 11,7E00,Gfx_11_7E00_Icon06_5D54,C,"entry 7 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)",assets
 11,7F00,Gfx_11_7800_Compose_DrawJitter_Part7F00,C,"copied to VRAM/WRAM by Compose_DrawJitter (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)",assets

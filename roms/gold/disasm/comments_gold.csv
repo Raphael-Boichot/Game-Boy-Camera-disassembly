@@ -757,55 +757,55 @@ bank,addr,place,label,tag,text
 03,7DDB,header,EditMenu_DrawBlinker,C,EDIT menu: the blinking sprite.
 03,7DED,header,EditMenu_MoveCursor,C,EDIT menu: moves the cursor.
 03,7E1C,header,EditMenu_ResetIconAnim,C,EDIT menu: resets the icon animation.
-04,4000,header,PhotoPicker_Far,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Photo grid shared by the modes (substate table at 4004): far call with message strip / icon chosen in $D5D6 / $D5D7."
-04,400A,header,PhotoPicker_Init,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the grid graphics (banks 13 / 24) and the first page of thumbnails."
-04,40CF,header,PhotoPicker_Choose,C,Photo grid picker: moves the cursor; A or B ends the pick.
-04,410D,header,PhotoPicker_Finish,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): B: fade out and next state; A: cursor blink then fade out."
-04,415C,header,PhotoPicker_Wobble,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Background scroll wobble from the table at 417D."
-04,419D,header,PhotoPicker_DrawCursor,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Cursor sprite on the current photo of the page."
-04,41CD,header,PhotoPicker_MoveCursor,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): D-pad moves inside the page; leaving the page changes the page with a transition."
-04,4371,header,PhotoPicker_ReadDirection,C,Photo grid picker: the direction pressed (1 = left ...).
-04,43AE,header,PhotoPicker_LoadThumbToVram,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the thumbnail of the current photo into its tile slot."
-04,43D8,header,PhotoPicker_LoadBigThumb,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the 16-tile thumbnail to $8700."
-04,43F3,header,PhotoPicker_ClearThumbSlot,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Clears the tile slot of the current photo."
-04,440B,header,PhotoPicker_LoadPageThumbs,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the eight thumbnails of a page (own photos."
-04,4474,header,PhotoPicker_LoadMessageStrip,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Message strip tiles chosen by msg_strip_sel."
-04,44BD,header,PhotoPicker_LoadIcon,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Icon tiles chosen by icon_sel."
-04,44F1,header,PhotoPicker_LoadPageTabs,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Page tab tiles of the current photo."
-04,44F4,header,PhotoPicker_LoadPageTabsFor,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Same for the photo in A."
-04,4529,header,PhotoPicker_LoadPageTabs2,C,"Photo grid picker: the page tabs, for the turn to the previous page."
-04,452C,header,PhotoPicker_LoadPageTabs2For,C,"Photo grid picker: the page tabs, for the turn to the next page."
-04,4561,header,PhotoPicker_PageTransitionNext,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Tile-map transition to the next page."
-04,45CF,header,PhotoPicker_PageTransitionPrev,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Tile-map transition to the previous page."
-04,463D,header,PhotoPicker_NoPhotoHere,C,"The photo grid picker (bank 4, shared by the modes that pick a photo): Carry when the cursor is on an empty slot."
-04,4649,header,Mode0F_DeletePhoto,C,"Mode $0F, DELETE: pick a photo in the grid and confirm with YES / NO, or erase all (docs §16.14); its states $0C / $0E are the Copy item of the album editor. Dispatches on `wState`."
-04,466B,header,Mode0F_State00_Init,C,"Delete state 0: the first entry: the message strip, the icon and the photo grid."
-04,4730,header,Mode0F_State01_ReInit,C,Delete state 1: redraws the grid after a fade (also states 8 and $0B).
-04,47EC,header,Mode0F_State02_Browse,C,Delete state 2: the cursor moves over the grid; A picks the photo.
-04,48B1,header,Mode0F_State03_Selected,C,"Delete state 3: a photo is picked: the arrows go to the neighbour page, A asks DELETE??, B back (also state $0D)."
-04,4972,header,Mode0F_TargetLeft,C,Left in the picked state: the target is the previous page; carry when already on the first page.
-04,4999,header,Mode0F_TargetRight,C,Right in the picked state: the target is the first photo of the page.
-04,49B6,header,Mode0F_TargetDown,C,"Down in the picked state: the target is the first photo of the page, | 2."
-04,49D5,header,Mode0F_PressA,C,A in the picked state: the DELETE?? strip and icon.
-04,4A54,header,Mode0F_State04_LeaveSelected,C,Delete state 4: B leaves to mode $05; A blinks the cursor and fades.
-04,4AA5,header,Mode0F_State05_ConfirmInit,C,Delete state 5: loads the DELETE?? YES / NO screen with the photo and its frame.
-04,4BA8,header,Mode0F_State06_ConfirmChoose,C,"Delete state 6: YES (A) or NO (B), with a jittering cursor."
-04,4BCA,header,Mode0F_DrawYesNoJitter,C,"The YES / NO cursor sprite ($C5), shaking by one pixel."
-04,4C0B,header,Mode0F_State07_ConfirmApply,C,"Delete state 7: YES erases the photo and its references, counts it (owner statistics), then back to mode $09 or $0A."
-04,4C7C,header,Mode0F_LeaveScreen,C,"Fades out, turns the LCD off and clears the STAT mode-0 interrupt bits."
-04,4C8D,header,Mode0F_State09_EraseOne,C,"Delete state 9: the erase animation of one photo, then the counters."
-04,4D1B,header,Mode0F_State0A_EraseAll,C,"Delete state $0A: erase all: A erases every photo (and forgets the animations), B cancels (docs §16.14)."
-04,4DF9,header,Mode0F_DrawEraseAllJitter,C,"The two sprites of the erase-all prompt ($B4 / $B5), shaking by one pixel."
-04,4E26,header,Mode0F_ForgetAllAnimations,C,Erase all: marks every entry of the saved animation $FE (blank) and stores it back (far calls to bank 2).
-04,4E4B,header,Mode0F_State0C_CopyBrowse,C,Album Copy: the grid with the copy counter.
-04,4F18,header,Mode0F_State0E_CopyDo,C,Album Copy: copies the picked photo into a free slot (far call to bank 2) and updates the count.
-04,4FA3,header,Mode0F_DrawBigCursor,C,The big cursor sprite of the picked state.
-04,4FAF,header,Mode0F_DrawCopyCount,C,"Album Copy: the number of copies of the photo, two digits as tile copies."
-04,5019,header,Mode0F_DrawCopiedMarker,C,Album Copy: the sprite showing that a copy was made; counts its timer down.
+04,4000,header,PhotoPicker_Far,C,"The album photo grid shared by the modes that pick a photo (print, PAINT, STAMP, delete, copy, hot spots...), three substates: init, choose, finish; the message strip `wMsgStripSel` and icon `wIconSel` are set by the caller. 8 photos a page, the 30 album photos in pages of 8, 8, 8, 6, then the Album B pages (positions 30 and up, shifted by 2 so each starts a page) when the caller allows them (`wStockNavAllowed`). The link picker `LinkPick_Far` is a near copy. Far-called: returns through `Far_Call_Return`."
+04,400A,header,PhotoPicker_Init,C,"Grid init: clears the thumbnail tiles, the grid tiles and map (banks $13, $24), a black tile at $8FF0 and a black window row, the split at line $0F with STAT handler 2, the music; `wPhotoIndex` set to 0 if it points into Album B without permission; the page's thumbnails, the enlarged thumbnail if a photo is under the cursor, the page tabs, the strip, the icon, the cursor; fade in."
+04,40CF,header,PhotoPicker_Choose,C,"Grid, each frame: the wobble; A on a photo (or Album B picture) or B ends the pick (`wAbResult`: 1 A, 2 B; A and B together count as A); else the D-pad (`PhotoPicker_MoveCursor`)."
+04,410D,header,PhotoPicker_Finish,C,"Grid end: after B, screen off, split off, the caller's next state; after A, the cursor animates through 4 frames (9 frames each) first."
+04,415C,header,PhotoPicker_Wobble,C,"The grid's gentle shake: on 2 frames of every 4, the next of the 16 (SCX, SCY) pairs of `PhotoPicker_WobbleTbl`."
+04,419D,header,PhotoPicker_DrawCursor,C,The cursor: sprite list $0F + `wCursorSpriteVar` at the position of the photo in its page (`PhotoPicker_CursorPosTbl`; Album B positions shifted by 2).
+04,41CD,header,PhotoPicker_MoveCursor,C,"D-pad in the grid: the next position from `PhotoPicker_NeighborTbl` (row `wPhotoIndex`, column Left / Right / Up / Down); $FF no move; a target in Album B only if allowed and below `wStockPictureCount`. Bit 7: a page turn, bit 6 forward. The old thumbnail put back, the new one flashed enlarged for 4 frames, the page tabs."
+04,4371,header,PhotoPicker_ReadDirection,C,"A = 1 Left, 2 Right, 3 Up, 4 Down from `hKeysNewRepeat` (with the key sound), 0 and Z for none."
+04,43AE,header,PhotoPicker_LoadThumbToVram,C,Puts back the thumbnail of `wPhotoIndex` (offset $E00 of its slot or of its ROM picture) into its tile slot $9000 + position x $100.
+04,43D8,header,PhotoPicker_LoadBigThumb,C,"The thumbnail of `wPhotoIndex` to $8700, the tiles of the enlarged thumbnail sprite."
+04,43F3,header,PhotoPicker_ClearThumbSlot,C,Blanks the tile slot of `wPhotoIndex` while the enlarged copy is shown.
+04,440B,header,PhotoPicker_LoadPageThumbs,C,The 8 tile slots of the page of photo A: `wPageIsStock` set for an Album B page; a photo or an Album B picture (below 60): its thumbnail; an album position past the count: the empty-frame tiles; beyond: blank.
+04,4474,header,PhotoPicker_LoadMessageStrip,C,"The message strip `wMsgStripSel` (`PhotoPicker_MessageStripTbl`) to $8800, $280 bytes."
+04,44BD,header,PhotoPicker_LoadIcon,C,"The icon `wIconSel` (`PhotoPicker_IconTbl`) to $8B00, $100 bytes."
+04,44F1,header,PhotoPicker_LoadPageTabs,C,"A = `wPhotoIndex`, then `PhotoPicker_LoadPageTabsFor`."
+04,44F4,header,PhotoPicker_LoadPageTabsFor,C,"Page tab tiles for the page of A at $8DE0-$8DFF: one from `Gfx_13_5830_PhotoPicker_LoadPageTabsFor` by page, one from `Gfx_13_5800_Mode0F_State00_Init` by A AND $20 (album or Album B half)."
+04,4529,header,PhotoPicker_LoadPageTabs2,C,"A = `wPhotoIndex`, then `PhotoPicker_LoadPageTabs2For`."
+04,452C,header,PhotoPicker_LoadPageTabs2For,C,"The same two page tab tiles at $8EC0-$8EDF, the tabs shown during a page turn."
+04,4561,header,PhotoPicker_PageTransitionNext,C,"Page forward: six frames of map rows at $9840 from the page-turn maps, the new page's thumbnails loaded between the first two, the tabs before the last."
+04,45CF,header,PhotoPicker_PageTransitionPrev,C,"Page back: the same frames in the other order, the new page loaded before the last."
+04,463D,header,PhotoPicker_NoPhotoHere,C,Carry when the cursor is on an album position with no photo (`wPhotoIndex` < 30 and >= `wPhotoCount`); Album B positions never set it.
+04,4649,header,Mode0F_DeletePhoto,C,"Mode $0F, the album's DELETE / COPY screen (EDIT menu): the photo grid of `PhotoPicker_Far`'s routines plus a tab with two settings, DELETE (states 2-3, strip 2) and COPY (states $0C-$0D, strip 4). On the tab (states 3 / $0D), A switches DELETE / COPY and the arrows go back into the grid; in the grid, A deletes (YES / NO) or copies the photo. Select + Start + Up: erase all. Also entered from the album (`wCallerCode` 1 or 2) to delete one photo with YES / NO. Dispatches on `wState`."
+04,466B,header,Mode0F_State00_Init,C,"Delete state 0 (from the EDIT menu): DELETE strip and icon, caller 0, no Album B, the photo index brought back into the album; the grid screen and split (STAT handler 2); the cursor starts on the tab (state 3)."
+04,4730,header,Mode0F_State01_ReInit,C,"Delete states 1, 8 and $0B: the grid screen again after the YES / NO screen, the enlarged thumbnail if a photo is under the cursor; next state (2 from 1, 9 from 8, $0C from $0B)."
+04,47EC,header,Mode0F_State02_Browse,C,"Delete state 2, the grid in DELETE: A on a photo: state 4 (an Album B picture or an empty place: the refusal beep, and for Album B the strip $0B); B: state 4, back to the EDIT menu; Select + Start + Up held (with photos): erase all (state $0A); Left on the first position of a page or Up on the third: the cursor to the tab (state 3); else the D-pad."
+04,48B1,header,Mode0F_State03_Selected,C,"Delete states 3 and $0D, the cursor on the tab (the name is older than this reading): Left goes to the previous page's position 1, Right to the page's first position, Down to its third, back into the grid (state 2 or $0C); A switches DELETE / COPY (`Mode0F_PressA`); B back to the EDIT menu; in state 3, Select + Start + Up held: erase all."
+04,4972,header,Mode0F_TargetLeft,C,"Left from the tab: position 1 of the previous page, with a page turn (bit 7); carry on the first page (no move)."
+04,4999,header,Mode0F_TargetRight,C,Right from the tab: the first position of the current page.
+04,49B6,header,Mode0F_TargetDown,C,Down from the tab: the third position (the first of the second row) of the current page.
+04,49D5,header,Mode0F_PressA,C,"A on the tab: the tab sprite pressed for 10 frames; in DELETE (state 3) switches to COPY (strip 4, icon 1, Album B allowed, state $0D); in COPY switches back to DELETE (strip 2, icon 0, state 3) unless the cursor index is in Album B."
+04,4A54,header,Mode0F_State04_LeaveSelected,C,"Delete state 4: after B, back to the EDIT menu (mode $05); after A, the cursor animation (4 frames of 9) and the YES / NO screen next."
+04,4AA5,header,Mode0F_State05_ConfirmInit,C,"Delete state 5: the DELETE?? YES / NO screen: the photo with its hot spots and its border, the tile-data split at line $54, the album music; fade in."
+04,4BA8,header,Mode0F_State06_ConfirmChoose,C,"Delete state 6: A (YES) or B (NO), with their sounds; `wAbResult` = the key."
+04,4BCA,header,Mode0F_DrawYesNoJitter,C,"The two sprites of the YES / NO screen ($C5 at Y $6B, X $50; $C9 at Y $30, X $4C), each moved by a random 0-1 pixel every second frame, in opposite directions."
+04,4C0B,header,Mode0F_State07_ConfirmApply,C,"Delete state 7. From the grid (caller 0): screen off; NO: back to the grid (state 1); YES: the erase strip and states 8 (redraw) then 9 (the animated erase). From the album (caller 1 or 2): YES erases at once (the jingle, unlink, erase, the count); then back to the album editor (mode $09) or viewer (mode $0A)."
+04,4C7C,header,Mode0F_LeaveScreen,C,Screen off and the STAT split off.
+04,4C8D,header,Mode0F_State09_EraseOne,C,"Delete state 9: the photo shatters (`EraseAnim_Run`), is unlinked and erased, the erased count + 1; the page's thumbnails again, the cursor on the next photo (or the new last one), back to the grid (state 2)."
+04,4D1B,header,Mode0F_State0A_EraseAll,C,"Delete state $0A, erase all (Select + Start + Up, docs §16.14): page 1 shown, the prompt's tiles and its shaking sprites (8 x 16 sprites on); B cancels; A shatters the 8 thumbnails of page 1, forgets every animation entry, then erases photo 0 until none is left, counting each. Then the grid again (state 2)."
+04,4DF9,header,Mode0F_DrawEraseAllJitter,C,"The erase-all prompt's two sprite lists ($B4, $B5 at Y $40, X $30), moved by a random 0-1 pixel every second frame."
+04,4E26,header,Mode0F_ForgetAllAnimations,C,"Erase all: every animation list entry below $80 becomes $FE (blank), then saved."
+04,4E4B,header,Mode0F_State0C_CopyBrowse,C,"Delete state $0C, the grid in COPY: the copied marker; a new photo under the cursor resets the copy count; A on a photo (or an Album B picture): state $0E (album full: the refusal beep and strip $0D); B: state $0E (back to the EDIT menu); Left / Up at the page's edge: the tab (state $0D); else the D-pad."
+04,4F18,header,Mode0F_State0E_CopyDo,C,"Delete state $0E: after B, the EDIT menu. After A: strip 5, the count of copies of this photo + 1 and its digits, the picture loaded and saved as a copy right after it (`Photo_SaveCopy_Far`), the page's thumbnails again, the copied marker; back to state $0C."
+04,4FA3,header,Mode0F_DrawBigCursor,C,"The tab cursor: sprite list $0F + `wCursorSpriteVar` at Y $32, X $30."
+04,4FAF,header,Mode0F_DrawCopyCount,C,"The number of copies made of this photo as two digit tiles ($8130 tens, $8140 units), and the copied marker armed at the photo's position (38 frames)."
+04,5019,header,Mode0F_DrawCopiedMarker,C,"While its timer runs, the copied marker (list $22) at the photo's position, rising by 2, 2 and 1 pixels as it counts down."
 04,5044,header,Mode0F_EraseJingleTiles,C,Plays sound $45 and builds the four quadrant tiles of the erase animation.
 04,50AF,header,Mode0F_CopyPieceToVram,C,Copies one tile piece of the erase animation from a bank to VRAM (A bit 7 picks $9000 or $8800).
-04,50E5,header,Counters_IncErased,C,"The owner statistics counters (SRAM, docs §3): Counters block: erased photos + 1 (BCD) and store."
-04,5104,header,Mode0F_EraseOneAnimated,C,"Erase all: loads the big thumbnail of photo A, then runs its erase animation."
+04,50E5,header,Counters_IncErased,C,"The owner statistics: photos erased + 1 (BCD, 2 bytes, saturating), saved."
+04,5104,header,Mode0F_EraseOneAnimated,C,"Erase all: from position `wPhotoIndex` to 7, each photo of page 1 shatters in turn (`EraseAnim_Run`, the second sound)."
 04,5121,header,EraseAnim_Run,C,The erase animation: Photo shatters into 16 sprites that fly out and fall (del_* variables).
 04,522D,header,EraseAnim_Spin,C,The erase animation: Adds 2 to the 16 angles.
 04,525C,header,EraseAnim_Particle,C,The erase animation: X = cx + cos * radius; y = cy + sin * radius.
@@ -1415,24 +1415,24 @@ bank,addr,place,label,tag,text
 06,5921,header,Compose_DrawJitter,C,COMPOSE (mode $17): Executed in the organic runs of the core emulator.
 06,597D,header,Mode18_PanoramaPrint,C,"Mode $18, PANORAMA print (A PRINT / B CANCEL, docs §16): the four photos of a panorama (`wBurstPhotos`, filled by the SHUTTERBUG panorama capture) shown as thumbnails in a row (horizontal panorama, `wOpt3ToggleB` = 0, state 1) or a column (vertical, 1, state 2); each slot's photo can be changed; A prints the four as four pages. Dispatches on `wState`."
 06,5989,header,Mode18_State00_Init,C,"Panorama print state 0: tiles of bank $11, map of bank $16 (its top rows replaced for the vertical panorama), the SHUTTERBUG music, the four thumbnails, the number of slot 0's photo, the arrows; state 1 (horizontal) or 2 (vertical)."
-06,5A16,header,Mode18_State01_PickFirst,C,"Panorama print state 1, the horizontal panorama (the name is from an early reading: it does not pick a first photo): Left / Right choose a slot, Up / Down change its photo (`Mode18_Pick1_Input`); A or B to state 3."
-06,5A3F,header,Mode18_State02_PickLast,C,"Panorama print state 2, the vertical panorama (the name is from an early reading: it does not pick a last photo): Up / Down choose a slot, Left / Right change its photo (`Mode18_Pick2_Input`); A or B to state 3."
+06,5A16,header,Mode18_State01_Horizontal,C,"Panorama print state 1, the horizontal panorama: Left / Right choose a slot, Up / Down change its photo (`Mode18_Pick1_Input`); A or B to state 3."
+06,5A3F,header,Mode18_State02_Vertical,C,"Panorama print state 2, the vertical panorama: Up / Down choose a slot, Left / Right change its photo (`Mode18_Pick2_Input`); A or B to state 3."
 06,5A67,header,Mode18_State03_PrintOrCancel,C,"Panorama print state 3: A: the PRINT label blinks 12 frames, the print sources and layout (`Mode18_StartPrint`), mode $1D. B: the CANCEL label 12 frames, back to the SHUTTERBUG menu (mode $16)."
 06,5ABD,header,Mode18_DrawPrintLabel,C,"The PRINT label: list $5C at Y $62, X $16."
 06,5AC6,header,Mode18_DrawCancelLabel,C,"The CANCEL label: list $5D at Y $73, X $16."
 06,5ACF,header,Mode18_StartPrint,C,"The print job of the panorama: the SRAM address of each slot's photo into `wPrintSrcTable` entries 0-3 (an empty slot, $FF, gives bank $FF: a blank page); the page count = the slots up to the last non-empty one; layout 3 (rotated pages, horizontal panorama) or 2 (vertical), the same value as the return index; default margins."
-06,5B1C,header,Mode18_Pick1_Input,C,"Horizontal panorama keys (with auto-repeat): Left / Right the slot `wSelSlot` 0-3 (`Mode18_Pick1_Left`); if it did not move, Up / Down the slot's photo (`Mode18_Pick1_Right`); on a change, its number and thumbnail."
-06,5B45,header,Mode18_Pick1_Left,C,"Left: slot - 1 (stops at 0), Right: slot + 1 (stops at 3), with a sound. In and out: A = slot. (The name is from an early reading.)"
-06,5B63,header,Mode18_Pick1_Right,C,"Down: the slot's photo - 1, Up: + 1, through $FF (empty), 0-29 and the stock pictures (C = 30 + `wStockPictureCount`), wrapping. (The name is from an early reading.)"
-06,5B85,header,Mode18_Pick2_Input,C,"Vertical panorama keys: Up / Down the slot (`Mode18_Pick2_Up`); if it did not move, Left / Right the slot's photo (`Mode18_Pick2_Down`); on a change, its number and thumbnail."
-06,5BAE,header,Mode18_Pick2_Up,C,"Up: slot - 1 (stops at 0), Down: slot + 1 (stops at 3), with a sound."
-06,5BCC,header,Mode18_Pick2_Down,C,"Left: the slot's photo - 1, Right: + 1, through $FF (empty), the album and the stock pictures, wrapping."
+06,5B1C,header,Mode18_Pick1_Input,C,"Horizontal panorama keys (with auto-repeat): Left / Right the slot `wSelSlot` 0-3 (`Mode18_H_MoveSlot`); if it did not move, Up / Down the slot's photo (`Mode18_H_ChangePhoto`); on a change, its number and thumbnail."
+06,5B45,header,Mode18_H_MoveSlot,C,"Left: slot - 1 (stops at 0), Right: slot + 1 (stops at 3), with a sound. In and out: A = slot."
+06,5B63,header,Mode18_H_ChangePhoto,C,"Down: the slot's photo - 1, Up: + 1, through $FF (empty), 0-29 and the stock pictures (C = 30 + `wStockPictureCount`), wrapping."
+06,5B85,header,Mode18_Pick2_Input,C,"Vertical panorama keys: Up / Down the slot (`Mode18_V_MoveSlot`); if it did not move, Left / Right the slot's photo (`Mode18_V_ChangePhoto`); on a change, its number and thumbnail."
+06,5BAE,header,Mode18_V_MoveSlot,C,"Up: slot - 1 (stops at 0), Down: slot + 1 (stops at 3), with a sound."
+06,5BCC,header,Mode18_V_ChangePhoto,C,"Left: the slot's photo - 1, Right: + 1, through $FF (empty), the album and the stock pictures, wrapping."
 06,5BEE,header,Mode18_Pick1_DrawCursor,C,"The horizontal slot cursor at `Mode18_Pick1_SlotPosTbl` [slot], animated by `Mode18_Pick1_CursorAnimTbl`."
 06,5C34,header,Mode18_Pick2_DrawCursor,C,"The vertical slot cursor at `Mode18_Pick2_SlotPosTbl` [slot], animated by `Mode18_Pick2_CursorAnimTbl`."
 06,5C7A,header,Mode18_DrawArrows,C,"The two arrow sprites: list $5A at Y $34, X $70 and $5B at Y $6C, X $70."
 06,5C8B,header,Mode18_LoadAllThumbs,C,"The thumbnails of the four slots (`Mode18_LoadThumb`), skipping those with bit 7 set."
 06,5CA1,header,Mode18_LoadThumb,C,"The thumbnail of slot C, photo [HL], to its tile area for the orientation (Mode18_LoadThumb_Tbl5D44 (Japanese ROM)): from the photo's SRAM slot (offset $E00) or, for an empty slot ($FF), the placeholder of Mode18_LoadThumb_Tbl5D54 (Japanese ROM) ($C8 bytes, then three 8-byte copies)."
-06,5D5B,header,Mode18_DrawThumbFrame,C,"Despite its name, the photo number of the slot (A): a stock picture mark (photos 30 and up, counted from 1 again) at $8C20, tens at $8C50, units at $8C60; for an empty slot ($FF) the three tiles blank."
+06,5D5B,header,Mode18_DrawSlotNumber,C,"The photo number of the slot (A): a stock picture mark (photos 30 and up, counted from 1 again) at $8C20, tens at $8C50, units at $8C60; for an empty slot ($FF) the three tiles blank."
 06,5DC6,header,Mode18_LoadTileIndexed,C,Copies tile A of the table at HL (bank $11) to DE.
 06,5DD5,header,Mode14_ShootLiveView,C,"Mode $14, the shooting: the live view with BRIGHTNESS and CONTRAST, the shutter and its variants (self-timer, interval, lenses, montage, panorama, Game Face), the options page (dither, shutter sound, flip, palette), the save of the shot (docs §18.6, §18.7). Dispatches on `wState`."
 06,5DF3,header,Mode14_State00_Init,C,"Shooting state 0: sets up the live view, the sensor (`Cam_SetGainContrast`), the counters and the options."
@@ -1813,8 +1813,8 @@ bank,addr,place,label,tag,text
 08,4BED,header,Print_DrawMarginDigit,C,The margin digit at $88A0.
 08,4BF6,header,Print_DrawSelectedCount,C,The number of selected photos (`Print_CountSelectedBits`) as two digits at $88E0 (tens) and $8900 (units).
 08,4C10,header,Print_CountSelectedBits,C,A = the number of set bits in the 8 bytes of `wPrintSelectBitmap`.
-08,4C44,header,Print_DrawPageNumbers,C,Redraws the 15 selection cells of page 2 (`Print_DrawSelectionDigits` for photos 0-29).
-08,4C5C,header,Print_DrawSelectionDigits,C,"The selection cell of photo A: one cell for each pair of photos (2k, 2k + 1) at map $9943 + k, two tiles one above the other: $56 neither selected, $52 the even one, $50 the odd one, $54 both (`Print_SelectMarkTbl` masks the pair's two bits). The name says digits; it draws marks."
+08,4C44,header,Print_DrawPageNumbers,C,Redraws the 15 selection cells of page 2 (`Print_DrawSelectionMarks` for photos 0-29).
+08,4C5C,header,Print_DrawSelectionMarks,C,"The selection cell of photo A: one cell for each pair of photos (2k, 2k + 1) at map $9943 + k, two tiles one above the other: $56 neither selected, $52 the even one, $50 the odd one, $54 both (`Print_SelectMarkTbl` masks the pair's two bits)."
 08,4CBD,header,Print_ToggleSelectBit,C,Flips the bit of `wPrintCursor` in `wPrintSelectBitmap`; NZ if it was set (now unselected).
 08,4CE2,header,Print_TestSelectBit,C,"NZ if a photo after `wPrintJobIndex` is selected (`Print_ShiftMaskTbl` masks the later bits of its byte, then the next bytes whole); Z: this is the last one to print."
 08,4D17,header,Print_LoadCursorThumbnail,C,"The small thumbnail of the photo under the cursor from its SRAM slot (offset $E00) into the tiles at $8CA0; the idle counter restarts, so the enlarged one is rebuilt 10 frames later."

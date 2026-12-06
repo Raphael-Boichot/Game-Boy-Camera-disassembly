@@ -67,7 +67,7 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 07:673B,SpaceFever_BossHit,87,51,37,14,0
 07:6A12,SaveDialog_StoreEditedPhoto,100,90,100,0,10
 08:4BFA,Print_DrawPageNumbers,24,24,22,2,0
-08:4C12,Print_DrawSelectionDigits,85,85,83,2,0
+08:4C12,Print_DrawSelectionMarks,85,85,83,2,0
 08:4D6A,Print_LoadSelectedDigit,37,37,35,2,0
 08:52A0,WildFramePicker_DrawPageNumber,59,59,54,5,0
 09:46EA,CommentCard_DivMod10,10,10,5,5,0
