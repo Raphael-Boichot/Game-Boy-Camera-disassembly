@@ -2825,6 +2825,7 @@ Sfx1_34_SeqRegs::
 
 ; ================================================================================================================
 ; Sfx1_34_SeqIdx
+; Game Boy Camera Gold, code not carried from the Japanese layer: Step memory $DD08 -> block.
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx1_Init_34_SeqStep
 ; ================================================================================================================

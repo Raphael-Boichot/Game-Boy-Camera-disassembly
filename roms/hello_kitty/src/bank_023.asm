@@ -159,6 +159,7 @@ Gfx_23_7450_Mode0A_NameCard_State00::
 
 ; ================================================================================================================
 ; Gfx_23_7530_Mode02_TakePhotos_State00
+; Hello Kitty Pocket Camera: Read in the runs by Copy_DEtoHL; first read on the screen Mode02_TakePhotos_State00.
 ; -- cross-references, generated from the code --
 ; Address taken by: FrameRec_LoadDefault, FrameRec_LoadDefaultScreenOff, FrameRec_LoadTiles,
 ;     FrameRec_LoadTilesScreenOff
@@ -208,6 +209,8 @@ Gfx_23_7530_Mode02_TakePhotos_State00::
 
 ; ================================================================================================================
 ; Gfx_23_7950_Mode02_TakePhotos_State01
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode02_TakePhotos_State01 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode02_State09
 ; ================================================================================================================

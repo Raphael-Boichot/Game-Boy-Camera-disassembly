@@ -20,6 +20,8 @@ Font8x16Thin_Bank12::
 
 ; ================================================================================================================
 ; Gfx_12_5FE0_Mode0B_NameCardEdit_State08
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank, Copy_FarInverted; first read on the screen
+; Mode0B_NameCardEdit_State08 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Address taken by: NameCardEdit_LoadKanaPage
 ; ================================================================================================================

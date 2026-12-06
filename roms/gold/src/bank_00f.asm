@@ -83,6 +83,9 @@ Gfx_0F_5A00_UserMap_LoadPlanetTiles::
 
 ; ================================================================================================================
 ; Gfx_0F_5C0F_UserMap_LoadPlanetTiles
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles: BGB, menu walk node U02
+; (tools/jp/guide_nodes.py, the international ROM, same bytes here): its first 16 bytes are in VRAM tile data;
+; read by UserMap_LoadPlanetTiles.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -101,6 +104,10 @@ Gfx_0F_5C0F_UserMap_LoadPlanetTiles::
 
 ; ================================================================================================================
 ; Gfx_0F_5C80_UserMap_LoadPlanetTiles
+; Game Boy Camera Gold, code not carried from the Japanese layer: Far pointer loaded by UserMap_LoadPlanetTiles
+; (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 640 from the nearby ld bc.; C: the bytes changed but
+; UserMap_LoadPlanetTiles reads them in this build (coverage call site or loader layer): the name says who loads
+; the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

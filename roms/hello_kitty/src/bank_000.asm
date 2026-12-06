@@ -19,6 +19,8 @@ Snd_00_0000_Mode00_BootAndTitle_State00::
 
 ; ================================================================================================================
 ; Rst08_WaitVBlank
+; Hello Kitty Pocket Camera: Rst $08: with the screen on, halts until the VBlank flag hFF9C is set (same code as
+; the Japanese Rst08_WaitVBlank).
 ; -- cross-references, generated from the code --
 ; Takes the address of: hVBlankDone
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -35,6 +37,7 @@ Rst08_WaitVBlank::
 
 ; ================================================================================================================
 ; Rst10_WaitFlagSet
+; Hello Kitty Pocket Camera: Rst $10: clears [HL] and halts until it is set again.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -55,6 +58,7 @@ jr_000_0012:
 
 ; ================================================================================================================
 ; Rst18_JumpTable
+; Hello Kitty Pocket Camera: Rst $18: jumps to word A of the inline table after the call.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -141,6 +145,7 @@ RST_38::
 
 ; ================================================================================================================
 ; Vec_VBlank
+; Hello Kitty Pocket Camera: Interrupt vector: jp 00:1AE0.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -154,6 +159,7 @@ Vec_VBlank::
 
 ; ================================================================================================================
 ; Vec_Stat
+; Hello Kitty Pocket Camera: Interrupt vector: jp 00:18D3.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -167,6 +173,7 @@ Vec_Stat::
 
 ; ================================================================================================================
 ; Vec_Timer
+; Hello Kitty Pocket Camera: Interrupt vector: jp Link_TimerIrq.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -180,6 +187,7 @@ Vec_Timer::
 
 ; ================================================================================================================
 ; Vec_Serial
+; Hello Kitty Pocket Camera: Interrupt vector: jp 00:1BDA.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -193,6 +201,7 @@ Vec_Serial::
 
 ; ================================================================================================================
 ; Vec_Joypad
+; Hello Kitty Pocket Camera: Interrupt vector: jp 00:1BF4.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -207,6 +216,7 @@ Vec_Joypad::
 
 ; ================================================================================================================
 ; Entry
+; Hello Kitty Pocket Camera: Cartridge entry point: nop; jp $176A.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -341,6 +351,7 @@ HeaderGlobalChecksum::
 
 ; ================================================================================================================
 ; Call_HL
+; Hello Kitty Pocket Camera: Jp hl: a call to $0150 calls the routine at HL.
 ; -- cross-references, generated from the code --
 ; Called by: Obj_CallClearD882Bit4, Obj_CallSetD882Bit4, Object_RunAll, ScriptSlots_Run
 ; ================================================================================================================
@@ -352,6 +363,7 @@ Call_HL::
 
 ; ================================================================================================================
 ; Call_BC
+; Hello Kitty Pocket Camera: Push bc; ret: calls the routine at BC.
 ; -- cross-references, generated from the code --
 ; Called by: Object_CreateWithParam, Object_RunAll, ScriptSlots_Run
 ; ================================================================================================================
@@ -364,6 +376,7 @@ Call_BC::
 
 ; ================================================================================================================
 ; Call_DE
+; Hello Kitty Pocket Camera: Push de; ret: calls the routine at DE.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -376,6 +389,7 @@ Call_DE::
 
 ; ================================================================================================================
 ; Far_Jump
+; Hello Kitty Pocket Camera: One-way far jump: A = bank (hFF8B and $2100); jp hl.
 ; -- cross-references, generated from the code --
 ; Writes: hRomBankShadow
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -390,6 +404,7 @@ Far_Jump::
 
 ; ================================================================================================================
 ; Far_Call
+; Hello Kitty Pocket Camera: Far call: B = bank; pushes the caller's bank; the callee returns through jp $0173.
 ; -- cross-references, generated from the code --
 ; Called by: Album_ObjLoadSlot, Album_SlotOp6D18, Album_StorePhoto6D60, AlbumText_ObjCursorCallback,
 ;     AlbumText_ObjLoadGlyphPage, Bank05_FrameUpdate, Bank06_FrameCallback, Bank06_FrameUpdate (+ 189 more)
@@ -409,6 +424,7 @@ Far_Call::
 
 ; ================================================================================================================
 ; Far_CallKeepA
+; Hello Kitty Pocket Camera: Far call keeping A through hFF8A: B = bank; HL = target.
 ; -- cross-references, generated from the code --
 ; Called by: Album_ObjDrawIndex, Album_ObjDrawIndexB, Album_ObjLoadSlot, Album_SlotOp6D18, Album_StorePhoto6D60,
 ;     Call_002_7066, Cam_ApplyEffectOrFrame, CameraFrame_Type04 (+ 84 more)
@@ -430,6 +446,7 @@ Far_CallKeepA::
 
 ; ================================================================================================================
 ; Far_Return
+; Hello Kitty Pocket Camera: Pops the caller's bank; switches back; ret.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Album_LoadTilesBank0D, Album_LoadTilesBank15, Bank05_FrameUpdate, Bank06_FrameCallback,
 ;     Bank06_FrameUpdate, Cam_ApplyEffectOrFrame, Cam_BuildDitherMatrix_Far, Cam_CalibSanityCheck_Measure_Far (+
@@ -447,6 +464,7 @@ Far_Return::
 
 ; ================================================================================================================
 ; Far_ReturnSramBank
+; Hello Kitty Pocket Camera: Return restoring a bank read from the stack (SRAM routines).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_Calib_ValidityCheck_Far, Exchange_RequestPage, Kitts_Add, Kitts_CheckAfford, Kitts_Subtract,
 ;     Photo_FindSlot_Far, Photo_StoreCurrent, Puzzle15_IsSolved (+ 7 more)
@@ -470,6 +488,7 @@ Far_ReturnSramBank::
 
 ; ================================================================================================================
 ; JumpTable_ByA
+; Hello Kitty Pocket Camera: Jump to word A of the table at HL.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_BootAndTitle, Mode01_MainMenu, Mode02_TakePhotos, Mode03_ViewAlbum, Mode04_PlayMenu,
 ;     Mode05_StampWindow, Mode06_Printing, Mode07_Exchange (+ 22 more)
@@ -491,6 +510,7 @@ JumpTable_ByA::
 
 ; ================================================================================================================
 ; JumpTable_Inline
+; Hello Kitty Pocket Camera: Jump to word A of the table that follows the call.
 ; -- cross-references, generated from the code --
 ; Called by: KeyPrompt_Accept, Mode0E_State07, Mode0E_State11, Mode0E_State13, Mode0E_State20, Mode0F_State00,
 ;     Mode0F_State08, Obj_Sound (+ 6 more)
@@ -513,6 +533,7 @@ JumpTable_Inline::
 
 ; ================================================================================================================
 ; FarJumpTable_ByA
+; Hello Kitty Pocket Camera: Far call of record A of the {lo; hi; bank} table at HL through $015B.
 ; -- cross-references, generated from the code --
 ; Called by: Main_Loop
 ; Calls: Far_Call
@@ -539,6 +560,7 @@ FarJumpTable_ByA::
 
 ; ================================================================================================================
 ; Mode_Set
+; Hello Kitty Pocket Camera: Mode = A (hFF8D).
 ; -- cross-references, generated from the code --
 ; Called by: ModeState_Set, ModeState_SetInline
 ; Reads: hMode
@@ -558,6 +580,7 @@ Mode_Set::
 
 ; ================================================================================================================
 ; State_Set
+; Hello Kitty Pocket Camera: State = A (hFF8E).
 ; -- cross-references, generated from the code --
 ; Called by: ModeState_Set, ModeState_SetInline
 ; Reads: hState
@@ -577,6 +600,7 @@ State_Set::
 
 ; ================================================================================================================
 ; ModeState_Set
+; Hello Kitty Pocket Camera: Mode = B; state = C.
 ; -- cross-references, generated from the code --
 ; Called by: Bank06_FrameCallback, Mode00_State00, Mode00_State07, Mode01_State01, Mode01_State02, Mode01_State04,
 ;     Mode01_State05, Mode06_State1A (+ 27 more)
@@ -594,6 +618,7 @@ ModeState_Set::
 
 ; ================================================================================================================
 ; ModeState_SetInline
+; Hello Kitty Pocket Camera: Mode and state from the two bytes after the call.
 ; -- cross-references, generated from the code --
 ; Called by: Fade_GoTo, Fade_GoToB, Fade_GoToC, Mode0B_State01, Mode0B_State03, Mode0B_State07, Mode0B_State09,
 ;     Mode0B_State0B (+ 1 more)
@@ -615,6 +640,7 @@ ModeState_SetInline::
 
 ; ================================================================================================================
 ; Mem_ZeroInline
+; Hello Kitty Pocket Camera: Inline {address, length}: that many bytes set to 0.
 ; -- cross-references, generated from the code --
 ; Called by: Boot, Jump_000_1810, Mode02_State06, Mode09_State01, Mode09_State0C, Mode11_State0C,
 ;     Stamp_LoadSelected
@@ -655,6 +681,7 @@ jr_000_01fe:
 
 ; ================================================================================================================
 ; Copy_Inline
+; Hello Kitty Pocket Camera: Copy with inline {source; destination; count} after the call.
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State06, Mode11_State0C, Puzzle15_LoadPicture
 ; Reads: hCopy_Inline_FF9E, hCopy_Inline_FF9F
@@ -684,6 +711,7 @@ Copy_Inline::
 
 ; ================================================================================================================
 ; Copy_DEtoHL
+; Hello Kitty Pocket Camera: Copy BC bytes from DE to HL.
 ; -- cross-references, generated from the code --
 ; Called by: Copy_FarDEtoHL, Counters_Load, Counters_Store, Jump_002_6ae1, Jump_005_4c05, Jump_005_59e1,
 ;     Jump_007_5309, Mode02_State05 (+ 24 more)
@@ -706,6 +734,7 @@ Copy_DEtoHL::
 
 ; ================================================================================================================
 ; Mem_FillByte
+; Hello Kitty Pocket Camera: BC bytes of E at HL.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ClearCardPhotos, Sram_FormatCounters, Sram_FormatIdCard, Sram_FormatVector, Stamp_LoadMask
 ; ================================================================================================================
@@ -724,6 +753,7 @@ Mem_FillByte::
 
 ; ================================================================================================================
 ; Mem_FillWord
+; Hello Kitty Pocket Camera: BC bytes of the pattern E, D at HL (used by Sram_Format with DE = 0).
 ; -- cross-references, generated from the code --
 ; Called by: Call_006_6443, KittHost_InitScreen, Mode02_State00, Mode11_State00, Mode14_State00,
 ;     NameCard_ScriptFillD810, NameCard_ScriptFillD810_B, Sram_Format
@@ -746,6 +776,7 @@ Mem_FillWord::
 
 ; ================================================================================================================
 ; Copy_FarInline
+; Hello Kitty Pocket Camera: Copy with inline {source; bank; destination; count} after the call.
 ; -- cross-references, generated from the code --
 ; Called by: Exchange_InitScreen, KittHost_InitScreen, Mode00_State01, Mode00_State04, Mode00_State06,
 ;     Mode01_State00, Mode01_State03, Mode02_State00 (+ 43 more)
@@ -779,6 +810,7 @@ Copy_FarInline::
 
 ; ================================================================================================================
 ; Copy_FarDEtoHL
+; Hello Kitty Pocket Camera: Copy BC bytes from DE in bank A to HL.
 ; -- cross-references, generated from the code --
 ; Called by: Bcd_DrawDigit, Bcd_DrawDigitTall, Digits_CopyDA60, Exchange_RequestPage,
 ;     FrameRec_LoadDefaultScreenOff, FrameRec_LoadTilesScreenOff, IdCard_DrawBirthdayToPrintBuf,
@@ -805,6 +837,7 @@ Copy_FarDEtoHL::
 
 ; ================================================================================================================
 ; Copy_FarInverted
+; Hello Kitty Pocket Camera: Bank A: BC bytes from DE to HL, each complemented (xor $FF).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_006_45b7
 ; Reads: hBankTmp, hRomBankShadow
@@ -838,6 +871,7 @@ jr_000_0282:
 
 ; ================================================================================================================
 ; Copy_Unrolled
+; Hello Kitty Pocket Camera: Unrolled copy of $20 x 8 = $100 bytes from DE to HL.
 ; -- cross-references, generated from the code --
 ; Called by: Copy_FarUnrolled, Photos_LoadPage8
 ; ================================================================================================================
@@ -879,6 +913,7 @@ jr_000_0295:
 
 ; ================================================================================================================
 ; Copy_FarUnrolled
+; Hello Kitty Pocket Camera: Copy_Unrolled from bank A.
 ; -- cross-references, generated from the code --
 ; Called by: Photos_LoadPage8
 ; Calls: Copy_Unrolled
@@ -908,6 +943,7 @@ Copy_FarUnrolled::
 
 ; ================================================================================================================
 ; Lcd_SetupInline
+; Hello Kitty Pocket Camera: 11 inline bytes: LCDC; BGP; OBP0; OBP1; SCY; SCX; WY; WX; -; STAT; IE.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State00, Mode00_State01, Mode00_State04, Mode00_State06, Mode01_State00, Mode01_State03,
 ;     Mode02_State00, Mode02_State04 (+ 42 more)
@@ -948,6 +984,7 @@ Lcd_SetupInline::
 
 ; ================================================================================================================
 ; Lcd_SetupInlineNoIE
+; Hello Kitty Pocket Camera: 10 inline bytes: the same without IE.
 ; -- cross-references, generated from the code --
 ; Called by: Exchange_InitScreen, Mode06_State19, Mode06_State23, Mode08_State00, Mode09_State01, Mode09_State03,
 ;     Mode09_State0C
@@ -986,6 +1023,7 @@ Lcd_SetupInlineNoIE::
 
 ; ================================================================================================================
 ; Delay_Inline
+; Hello Kitty Pocket Camera: Inline word BC: Delay_Frames_Busy with that count.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State00, Sgb_InitDataSnd
 ; ================================================================================================================
@@ -1089,6 +1127,7 @@ Mem_Copy::
 
 ; ================================================================================================================
 ; Oam_ClearShadow
+; Hello Kitty Pocket Camera: Every OAM entry of the shadow $D600 hidden (y = $F0).
 ; -- cross-references, generated from the code --
 ; Called by: Exchange_InitScreen, KittHost_InitScreen, Mode01_State00, Mode01_State01, Mode01_State03,
 ;     Mode01_State04, Mode02_State00, Mode02_State04 (+ 52 more)
@@ -1117,6 +1156,7 @@ jr_000_03c6:
 
 ; ================================================================================================================
 ; Oam_HideUnused
+; Hello Kitty Pocket Camera: The OAM shadow entries from [$D880] on hidden (y = $F0).
 ; -- cross-references, generated from the code --
 ; Called by: Bank05_FrameUpdate, Bank06_FrameUpdate, Frame_UpdateAll, Puzzle15_FrameCallback,
 ;     Puzzle15_FrameCallback2
@@ -1493,6 +1533,7 @@ jr_000_056e:
 
 ; ================================================================================================================
 ; Vram_CopyBytesSafe
+; Hello Kitty Pocket Camera: Copies from DE to HL during HBlank (Vram_WaitHBlankLine, then mode 0/1).
 ; -- cross-references, generated from the code --
 ; Called by: Mode05_State03
 ; Calls: Vram_WaitHBlankLine
@@ -1543,6 +1584,7 @@ jr_000_0579:
 
 ; ================================================================================================================
 ; Vram_FillSafe
+; Hello Kitty Pocket Camera: Fills BC bytes with E at HL, 6 bytes per HBlank.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0B_State01, Mode0E_State02
 ; Calls: Vram_WaitHBlankLine
@@ -1689,6 +1731,7 @@ jr_000_0661:
 
 ; ================================================================================================================
 ; Vram_CopyHBlank
+; Hello Kitty Pocket Camera: Copy BC bytes from DE to VRAM at HL in H-blank steps (current bank).
 ; -- cross-references, generated from the code --
 ; Called by: Call_006_6443, Jump_006_45b7, Mode02_State01, Mode08_State01, Mode0B_State04, Mode0B_State05,
 ;     Mode0F_State0C, Mode11_State07 (+ 10 more)
@@ -1881,6 +1924,7 @@ jr_000_070c:
 
 ; ================================================================================================================
 ; Vram_CopyHBlankFar
+; Hello Kitty Pocket Camera: The same from bank A.
 ; -- cross-references, generated from the code --
 ; Called by: Album_LoadTilesBank0D, Album_LoadTilesBank15, Album_MenuItemGfx, Bcd_DrawDigitVram,
 ;     FrameRec_LoadDefault, FrameRec_LoadTiles, IdCard_DrawBirthday, IdCard_DrawBirthdayDigit (+ 58 more)
@@ -1912,6 +1956,8 @@ Vram_CopyHBlankFar::
 
 ; ================================================================================================================
 ; FrameRec_LoadTiles
+; Hello Kitty Pocket Camera: Frame A: the 6-byte record A of 05:69E7 (bank 5) and its tiles (frames $2C and $2F
+; have their own path); FramePick_Load.
 ; -- cross-references, generated from the code --
 ; Called by: FramePick_Load, FrameRec_LoadTilesAndMap
 ; Calls: Mul_8x8, Vram_CopyHBlankFar
@@ -1975,6 +2021,7 @@ jr_000_07c7:
 
 ; ================================================================================================================
 ; FrameRec_LoadMap
+; Hello Kitty Pocket Camera: Frame A: the map of record A of 05:69E7: into the BG map from $9842.
 ; -- cross-references, generated from the code --
 ; Called by: FramePick_LoadAndHide, FrameRec_LoadDefault, FrameRec_LoadTilesAndMap
 ; Calls: Map_Write5PlusA0Safe, Mul_8x8
@@ -2083,6 +2130,8 @@ jr_000_0843:
 
 ; ================================================================================================================
 ; FrameRec_LoadMapWin
+; Hello Kitty Pocket Camera: The map of record A of 05:69E7 into the window map from $9C42 (the window copy of
+; FrameRec_LoadMap).
 ; -- cross-references, generated from the code --
 ; Called by: Mode03_State10
 ; Calls: Map_Write5PlusA0Safe, Mul_8x8
@@ -2191,6 +2240,7 @@ jr_000_08d5:
 
 ; ================================================================================================================
 ; Map_Write5PlusA0Safe
+; Hello Kitty Pocket Camera: C groups of 5 bytes from DE, each + $A0, written at HL one group per HBlank.
 ; -- cross-references, generated from the code --
 ; Called by: FrameRec_LoadMap, FrameRec_LoadMapWin
 ; Calls: Vram_WaitHBlankLine
@@ -2244,6 +2294,7 @@ jr_000_0906:
 
 ; ================================================================================================================
 ; FrameRec_LoadDefault
+; Hello Kitty Pocket Camera: One tile of 23:7530 into $8FE0, then the map of frame $2F.
 ; -- cross-references, generated from the code --
 ; Called by: Album_ObjFollowDAA6, Mode02_State00, Mode02_State04, Mode02_State09, Mode02_State0B, Mode02_State0D,
 ;     Mode03_State04, Mode03_State05 (+ 18 more)
@@ -2264,6 +2315,7 @@ FrameRec_LoadDefault::
 
 ; ================================================================================================================
 ; FrameRec_LoadTilesAndMap
+; Hello Kitty Pocket Camera: FrameRec_LoadTiles then FrameRec_LoadMap with the same A.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State0F, TakePhotos_FrameCallback
 ; Calls: FrameRec_LoadMap, FrameRec_LoadTiles
@@ -2280,6 +2332,7 @@ FrameRec_LoadTilesAndMap::
 
 ; ================================================================================================================
 ; FrameRec_LoadTilesScreenOff
+; Hello Kitty Pocket Camera: FrameRec_LoadTiles with plain copies (screen off).
 ; -- cross-references, generated from the code --
 ; Called by: FrameRec_LoadDefaultScreenOff
 ; Calls: Copy_FarDEtoHL, Mul_8x8
@@ -2342,6 +2395,7 @@ jr_000_098c:
 
 ; ================================================================================================================
 ; FrameRec_LoadMapScreenOff
+; Hello Kitty Pocket Camera: FrameRec_LoadMap with plain copies (screen off).
 ; -- cross-references, generated from the code --
 ; Called by: FrameRec_LoadDefaultScreenOff
 ; Calls: Map_WritePairsPlusA0, Mul_8x8
@@ -2428,6 +2482,7 @@ jr_000_09e5:
 
 ; ================================================================================================================
 ; Map_WritePairsPlusA0
+; Hello Kitty Pocket Camera: 08F2 with plain writes (screen off).
 ; -- cross-references, generated from the code --
 ; Called by: FrameRec_LoadMapScreenOff
 ; ================================================================================================================
@@ -2468,6 +2523,7 @@ Map_WritePairsPlusA0::
 
 ; ================================================================================================================
 ; FrameRec_LoadDefaultScreenOff
+; Hello Kitty Pocket Camera: FrameRec_LoadDefault with plain copies.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0C
 ; Calls: Copy_FarDEtoHL, FrameRec_LoadMapScreenOff, FrameRec_LoadTilesScreenOff
@@ -2493,6 +2549,8 @@ FrameRec_LoadDefaultScreenOff::
 
 ; ================================================================================================================
 ; FrameRec_SetRecords
+; Hello Kitty Pocket Camera: The 6-byte record A of 05:69E7: bytes 0-2 into $D396-$D398, bytes 3-5 into
+; $D386-$D388 (screen off variant, no drawing).
 ; -- cross-references, generated from the code --
 ; Called by: TakePhotos_DrawRowsLeftBg, TakePhotos_DrawRowsLeftWin, TakePhotos_DrawRowsRightBg,
 ;     TakePhotos_DrawRowsRightWin
@@ -2535,6 +2593,7 @@ FrameRec_SetRecords::
 
 ; ================================================================================================================
 ; MapRows_Copy14
+; Hello Kitty Pocket Camera: 14-byte rows from the records of [$D386] (bank [$D388]) into the map at HL.
 ; -- cross-references, generated from the code --
 ; Called by: TakePhotos_DrawRowsLeftBg, TakePhotos_DrawRowsLeftWin, TakePhotos_DrawRowsRightBg,
 ;     TakePhotos_DrawRowsRightWin
@@ -2591,6 +2650,7 @@ jr_000_0a9b:
 
 ; ================================================================================================================
 ; MapRows_Copy7
+; Hello Kitty Pocket Camera: 7-byte rows from the records of [$D386] into the map at HL.
 ; -- cross-references, generated from the code --
 ; Called by: TakePhotos_DrawRowsLeftBg, TakePhotos_DrawRowsRightBg
 ; ================================================================================================================
@@ -2602,6 +2662,7 @@ MapRows_Copy7::
 
 ; ================================================================================================================
 ; MapRows_Copy13
+; Hello Kitty Pocket Camera: 13-byte rows from the records of [$D386] into the map at HL.
 ; -- cross-references, generated from the code --
 ; Called by: TakePhotos_DrawRowsLeftWin, TakePhotos_DrawRowsRightWin
 ; Calls: Vram_WaitHBlankLine
@@ -2675,6 +2736,7 @@ jr_000_0af0:
 
 ; ================================================================================================================
 ; Mode_SaveReturnD8F2
+; Hello Kitty Pocket Camera: $D8F2-$D8F3 = B, C (a mode and state to return to).
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State00, Mode03_State00, Mode03_State01, Mode04_State00, Mode06_State00, Mode07_State00,
 ;     Mode0A_State02, Mode11_State00
@@ -2692,6 +2754,7 @@ Mode_SaveReturnD8F2::
 
 ; ================================================================================================================
 ; Message_Show
+; Hello Kitty Pocket Camera: $D8EC = A, then a fade to mode $14 state $00 (the message screen).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_001_690c, Jump_005_7263, Jump_005_75ab, Jump_006_666c, Jump_006_670e, Mode04_State01,
 ;     Mode07_State02, Mode09_State05 (+ 2 more)
@@ -2710,6 +2773,7 @@ Message_Show::
 
 ; ================================================================================================================
 ; Mode_SaveReturnD93D
+; Hello Kitty Pocket Camera: $D93D-$D93E = B, C (a mode and state to return to).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_005_4c05, Jump_007_5309, Mode06_State00, Mode0A_State02
 ; Writes: wReturnMode, wReturnState
@@ -2726,6 +2790,8 @@ Mode_SaveReturnD93D::
 
 ; ================================================================================================================
 ; Fade_GoTo
+; Hello Kitty Pocket Camera: Fade object 02:7ECA with the parameters B (mode) and C (state), then mode $1E (the
+; fade screen); Fade_SetModeFromObject sets B / C at its end.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State01, Mode00_State03, Mode00_State04, Mode00_State06, Mode01_State00, Mode01_State03,
 ;     Mode02_State00, Mode02_State04 (+ 48 more)
@@ -2746,6 +2812,7 @@ Fade_GoTo::
 
 ; ================================================================================================================
 ; Fade_GoToB
+; Hello Kitty Pocket Camera: The same with the fade object 02:7F91.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_001_68fd, Jump_001_6bcc, Jump_001_6c0c, Jump_001_6c1b, Jump_005_4c05, Jump_005_7269,
 ;     Jump_005_75ab, Jump_006_66eb (+ 71 more)
@@ -2765,6 +2832,7 @@ Fade_GoToB::
 
 ; ================================================================================================================
 ; Fade_GoToC
+; Hello Kitty Pocket Camera: The same with the fade object 02:7EE8 (not run in the core).
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State08, Mode09_State09
 ; Calls: ModeState_SetInline, Object_CreateWithParam
@@ -2787,6 +2855,7 @@ Fade_GoToC::
 
 ; ================================================================================================================
 ; Copy_Unrolled_B
+; Hello Kitty Pocket Camera: Unrolled copy of $20 x 4 = $80 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Copy_PictureHalfRows
 ; ================================================================================================================
@@ -2816,6 +2885,8 @@ jr_000_0b6b:
 
 ; ================================================================================================================
 ; Copy_PictureHalfRows
+; Hello Kitty Pocket Camera: Bank A: seven blocks of $80 bytes from DE to HL, $100 apart (half-width picture rows
+; into a 16-tile-wide buffer).
 ; -- cross-references, generated from the code --
 ; Called by: FrameCorner_Draw
 ; Calls: Copy_Unrolled_B
@@ -2858,6 +2929,8 @@ Copy_PictureHalfRows::
 
 ; ================================================================================================================
 ; Map_CopyColumnToD810
+; Hello Kitty Pocket Camera: 13 rows of 4 bytes of the map record at HL (bank, column A / 8, rows $20 apart) into
+; $D810.
 ; -- cross-references, generated from the code --
 ; Called by: NameCard_ScriptDrawStep, NameCard_ScriptDrawStepLeft
 ; Reads: hRomBankShadow
@@ -2932,6 +3005,7 @@ Src_00_0BF9_NameCard_LoadBackgroundTiles::
 
 ; ================================================================================================================
 ; Mul_8x8
+; Hello Kitty Pocket Camera: HL = A x C (B = 0).
 ; -- cross-references, generated from the code --
 ; Called by: Digit_TileAddr7C40, FrameAnim_KeyAddrA, FrameAnim_KeyAddrB, FrameAnim_KeyAddrC, FrameAnim_KeyAddrD,
 ;     FrameCorner_Draw, FrameRec_LoadMap, FrameRec_LoadMapScreenOff (+ 20 more)
@@ -2943,6 +3017,7 @@ Mul_8x8::
 
 ; ================================================================================================================
 ; Mul_8x16
+; Hello Kitty Pocket Camera: HL = A x BC (shift and add).
 ; -- cross-references, generated from the code --
 ; Called by: NameCardEdit_LoadDigitPage, NameCardEdit_LoadKanaPage, Printing_ObjPosDelta, Printing_ObjPosFromDAD6,
 ;     Stamp_LoadGfx, Stamp_LoadMask, Stamp_LoadPageTiles, TakePhotos_ObjPosDelta (+ 3 more)
@@ -2979,6 +3054,7 @@ jr_000_0c2f:
 
 ; ================================================================================================================
 ; Bin_ToBcd
+; Hello Kitty Pocket Camera: A to BCD: B = hundreds, C = tens and units.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State23, Number_DrawTwoDigits, Photo_DrawNumber, PrintGame_DrawAppleCount
 ; ================================================================================================================
@@ -3014,6 +3090,7 @@ jr_000_0ca9:
 
 ; ================================================================================================================
 ; Bcd_Add
+; Hello Kitty Pocket Camera: C bytes of BCD at HL + DE (daa), low byte first; carry out.
 ; -- cross-references, generated from the code --
 ; Called by: Counters_AddErased, Counters_AddExchanged, Counters_AddPrinted, Counters_AddTaken, Kitts_Add,
 ;     Mode0F_State0F, RecordBook_GetExchangedX11, RecordBook_GetPrintedX6 (+ 1 more)
@@ -3059,6 +3136,7 @@ jr_000_0cce:
 
 ; ================================================================================================================
 ; Bcd_Sub
+; Hello Kitty Pocket Camera: C bytes of BCD at HL - DE (daa), low byte first; carry when negative.
 ; -- cross-references, generated from the code --
 ; Called by: Kitts_CheckAfford, Kitts_Subtract
 ; ================================================================================================================
@@ -3103,6 +3181,7 @@ jr_000_0ced:
 
 ; ================================================================================================================
 ; Main_Loop
+; Hello Kitty Pocket Camera: Calls the mode routine of ModeTable through $01A0 every frame.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Boot, Jump_000_1810
 ; Calls: FarJumpTable_ByA, Prn_EngineStop
@@ -3174,6 +3253,7 @@ FarJumpTable_ByA_Tbl0D5A::
 
 ; ================================================================================================================
 ; Mode1E_ScreenFade
+; Hello Kitty Pocket Camera: ModeTable entry $1E: BGB screen 1E:00 (the screen fading between modes).
 ; -- cross-references, generated from the code --
 ; Listed in: FarJumpTable_ByA_Tbl0D5A
 ; ================================================================================================================
@@ -3285,6 +3365,7 @@ Prn_EngineStop::
 
 ; ================================================================================================================
 ; Prn_ClearTxFlags
+; Hello Kitty Pocket Camera: Same code as the Japanese Prn_ClearTxFlags (00:1927).
 ; -- cross-references, generated from the code --
 ; Called by: Prn_EngineStop
 ; Writes: wPrnIrqSeen, wPrnTxBusy, wPrnTxPhase
@@ -5161,6 +5242,7 @@ OamDma_InstallRoutine_Tbl1676::
 
 ; ================================================================================================================
 ; Keys_SetRepeatInline
+; Hello Kitty Pocket Camera: Inline 2 bytes: the key repeat delays $D8D6-$D8D7.
 ; -- cross-references, generated from the code --
 ; Called by: Boot, Jump_000_1810, Mode01_State00, Mode01_State01, Mode01_State03, Mode01_State04, Mode02_State00,
 ;     Mode02_State04 (+ 12 more)
@@ -5180,6 +5262,7 @@ Keys_SetRepeatInline::
 
 ; ================================================================================================================
 ; Joy_Read
+; Hello Kitty Pocket Camera: Reads the joypad (P1) into $D8D8, the old keys into $D8DB, new keys and repeats.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1ae0
 ; Reads: wKeyRepeatDelay, wKeyRepeatPeriod, wKeysHeld
@@ -5248,6 +5331,7 @@ jr_000_16d5:
 
 ; ================================================================================================================
 ; VramQueue_Run
+; Hello Kitty Pocket Camera: Runs the queue of copies at $D700 (records: address, bank, ...).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1ae0
 ; Reads: wVramQueueCount
@@ -5342,6 +5426,7 @@ jr_000_1763:
 
 ; ================================================================================================================
 ; Boot
+; Hello Kitty Pocket Camera: The entry jumps here.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Entry
 ; Calls: Far_Call, Keys_SetRepeatInline, Mem_ZeroInline, OamDma_InstallRoutine, Rng_Init, Serial_SetFarCallback,
@@ -5529,6 +5614,7 @@ jr_000_1820:
 
 ; ================================================================================================================
 ; Lcdc_SetCallbackNext
+; Hello Kitty Pocket Camera: Stores the LCDC-interrupt callback (DE) for the next frame (hFFA6/A7).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_18c6, Stat_TileToggleAt4F, Stat_TileToggleAt6F, Stat_TileToggleAt7F
 ; Jumped to from: Stat_SetIdle, Stat_SetTileToggleAt17, Stat_SetTileToggleAt27, Stat_SetTileToggleAt37,
@@ -5547,6 +5633,7 @@ Lcdc_SetCallbackNext::
 
 ; ================================================================================================================
 ; Lcdc_SetCallback
+; Hello Kitty Pocket Camera: Stores the LCDC-interrupt callback (DE) in hFFA4/A5.
 ; -- cross-references, generated from the code --
 ; Called by: Stat_TileToggleB, Stat_TileToggleC, Stat_TileToggleD
 ; Jumped to from: Jump_000_18c6
@@ -5616,6 +5703,7 @@ Jump_000_18de:
 
 ; ================================================================================================================
 ; Stat_Idle
+; Hello Kitty Pocket Camera: STAT callback that does nothing (jp 00:18DE).
 ; -- cross-references, generated from the code --
 ; Address taken by: Jump_000_18c6, Stat_SetIdle
 ; ================================================================================================================
@@ -5627,6 +5715,7 @@ Stat_Idle::
 
 ; ================================================================================================================
 ; Stat_SetIdle
+; Hello Kitty Pocket Camera: $D88A = $FF and the STAT callback 00:18E7.
 ; -- cross-references, generated from the code --
 ; Called by: Boot, Jump_000_1810, Mode00_State00, Mode1D_State00, Mode1D_State02
 ; Writes: wLycShadow
@@ -5642,6 +5731,8 @@ Stat_SetIdle::
 
 ; ================================================================================================================
 ; Stat_TileToggle
+; Hello Kitty Pocket Camera: STAT callback: from line hFFA8 switches the tile data area at a line (same code as
+; the Japanese Stat_01_TileDataToggle).
 ; -- cross-references, generated from the code --
 ; Reads: hLcdcShadow
 ; Takes the address of: hSplit1Latch
@@ -5681,6 +5772,7 @@ jr_000_190a:
 
 ; ================================================================================================================
 ; Stat_SetTileToggleAt4F
+; Hello Kitty Pocket Camera: Line $4F, callback Stat_TileToggle.
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State00, Mode02_State04, Mode02_State0D, Mode03_State04, Mode03_State06, Mode03_State0C,
 ;     Mode03_State10, Mode06_State00 (+ 8 more)
@@ -5697,6 +5789,7 @@ Stat_SetTileToggleAt4F::
 
 ; ================================================================================================================
 ; Stat_SetTileToggleAt4F_B
+; Hello Kitty Pocket Camera: The same through 00:18C6.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0C
 ; Writes: wLycShadow
@@ -5712,6 +5805,7 @@ Stat_SetTileToggleAt4F_B::
 
 ; ================================================================================================================
 ; Stat_TileToggleB
+; Hello Kitty Pocket Camera: STAT callback like Stat_TileToggle (another register pattern).
 ; -- cross-references, generated from the code --
 ; Calls: Lcdc_SetCallback
 ; Reads: hLcdcShadow
@@ -5753,6 +5847,7 @@ jr_000_1943:
 
 ; ================================================================================================================
 ; Stat_TileToggleAt7F
+; Hello Kitty Pocket Camera: STAT callback: the switch at line $7F.
 ; -- cross-references, generated from the code --
 ; Calls: Lcdc_SetCallbackNext
 ; Reads: wMode14_State01_D801
@@ -5789,6 +5884,7 @@ jr_000_196e:
 
 ; ================================================================================================================
 ; Stat_SetTileToggleBAt4F
+; Hello Kitty Pocket Camera: Line $4F, callback Stat_TileToggleB.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State00
 ; Writes: wLycShadow
@@ -5804,6 +5900,7 @@ Stat_SetTileToggleBAt4F::
 
 ; ================================================================================================================
 ; Stat_TileToggleC
+; Hello Kitty Pocket Camera: STAT callback like Stat_TileToggle (another register pattern).
 ; -- cross-references, generated from the code --
 ; Calls: Lcdc_SetCallback
 ; Reads: wDoodleFromShutterbug
@@ -5844,6 +5941,7 @@ jr_000_19a1:
 
 ; ================================================================================================================
 ; Stat_TileToggleAt4F
+; Hello Kitty Pocket Camera: STAT callback: the switch at line $4F.
 ; -- cross-references, generated from the code --
 ; Calls: Lcdc_SetCallbackNext
 ; Reads: hLcdcShadow
@@ -5881,6 +5979,7 @@ jr_000_19cb:
 
 ; ================================================================================================================
 ; Stat_SetTileToggleCAt1F
+; Hello Kitty Pocket Camera: Line $1F, callback Stat_TileToggleC.
 ; -- cross-references, generated from the code --
 ; Called by: Mode05_State00, Mode19_State00, Mode1A_State00, Mode1C_State00
 ; Writes: wLycShadow
@@ -5896,6 +5995,7 @@ Stat_SetTileToggleCAt1F::
 
 ; ================================================================================================================
 ; Stat_TileToggleD
+; Hello Kitty Pocket Camera: STAT callback like Stat_TileToggle (another register pattern).
 ; -- cross-references, generated from the code --
 ; Calls: Lcdc_SetCallback
 ; Reads: wDoodleFromShutterbug
@@ -5936,6 +6036,7 @@ jr_000_19ff:
 
 ; ================================================================================================================
 ; Stat_TileToggleAt6F
+; Hello Kitty Pocket Camera: STAT callback: the switch at line $6F.
 ; -- cross-references, generated from the code --
 ; Calls: Lcdc_SetCallbackNext
 ; Reads: wScxShadow
@@ -5972,6 +6073,7 @@ jr_000_1a29:
 
 ; ================================================================================================================
 ; Stat_SetTileToggleDAt07
+; Hello Kitty Pocket Camera: Line $07, callback Stat_TileToggleD.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0A_State00
 ; Writes: wLycShadow
@@ -5987,6 +6089,7 @@ Stat_SetTileToggleDAt07::
 
 ; ================================================================================================================
 ; Stat_TileToggleE
+; Hello Kitty Pocket Camera: STAT callback like Stat_TileToggle (another register pattern).
 ; -- cross-references, generated from the code --
 ; Reads: hLcdcShadow
 ; Takes the address of: hSplit1Latch
@@ -6023,6 +6126,7 @@ jr_000_1a5c:
 
 ; ================================================================================================================
 ; Stat_SetTileToggleEAt4F
+; Hello Kitty Pocket Camera: Line $4F, callback Stat_TileToggleE.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State00
 ; Writes: wLycShadow
@@ -6038,6 +6142,7 @@ Stat_SetTileToggleEAt4F::
 
 ; ================================================================================================================
 ; Stat_SetTileToggleAt17
+; Hello Kitty Pocket Camera: Line $17, callback Stat_TileToggle.
 ; -- cross-references, generated from the code --
 ; Writes: wLycShadow
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6053,6 +6158,7 @@ Stat_SetTileToggleAt17::
 
 ; ================================================================================================================
 ; Stat_SetTileToggleAt27
+; Hello Kitty Pocket Camera: Line $27, callback Stat_TileToggle.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State02, PrintFrame_Show, Printing_ObjCall1A80
 ; Writes: wLycShadow
@@ -6068,6 +6174,7 @@ Stat_SetTileToggleAt27::
 
 ; ================================================================================================================
 ; Stat_SetTileToggleAt37
+; Hello Kitty Pocket Camera: Line $37, callback Stat_TileToggle.
 ; -- cross-references, generated from the code --
 ; Writes: wLycShadow
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6083,6 +6190,7 @@ Stat_SetTileToggleAt37::
 
 ; ================================================================================================================
 ; Stat_SetTileToggleAt47
+; Hello Kitty Pocket Camera: Line $47, callback Stat_TileToggle.
 ; -- cross-references, generated from the code --
 ; Called by: Mode03_State00, Mode03_State01, Mode03_State0A, NameCardEdit_RedrawScreen
 ; Writes: wLycShadow
@@ -6098,6 +6206,7 @@ Stat_SetTileToggleAt47::
 
 ; ================================================================================================================
 ; Stat_SetTileToggleAt57
+; Hello Kitty Pocket Camera: Line $57, callback Stat_TileToggle.
 ; -- cross-references, generated from the code --
 ; Writes: wLycShadow
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6113,6 +6222,7 @@ Stat_SetTileToggleAt57::
 
 ; ================================================================================================================
 ; Stat_SetTileToggleAt67
+; Hello Kitty Pocket Camera: Line $67, callback Stat_TileToggle.
 ; -- cross-references, generated from the code --
 ; Writes: wLycShadow
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6128,6 +6238,7 @@ Stat_SetTileToggleAt67::
 
 ; ================================================================================================================
 ; Serial_SetFarCallback
+; Hello Kitty Pocket Camera: 3 inline bytes: a far callback {lo; hi; bank} stored in hFF97-99.
 ; -- cross-references, generated from the code --
 ; Called by: Bank06_FrameCallback, Boot, Exchange_InitScreen, Jump_000_1810, Jump_005_4c05, Jump_005_5159,
 ;     Jump_006_4e3d, Jump_007_54f9 (+ 76 more)
@@ -6148,6 +6259,7 @@ Serial_SetFarCallback::
 
 ; ================================================================================================================
 ; Far_ReturnJump
+; Hello Kitty Pocket Camera: Returns from a far call: restores the caller bank and jumps back.
 ; -- cross-references, generated from the code --
 ; Listed in: Boot, Jump_000_1810, Jump_005_4c05, Jump_006_4e3d, Mode00_State00, Mode12_State02
 ; ================================================================================================================
@@ -6159,6 +6271,7 @@ Far_ReturnJump::
 
 ; ================================================================================================================
 ; Frame_UpdateAll
+; Hello Kitty Pocket Camera: Object_RunAll, ScriptSlots_Run, Objects_DrawAll, Oam_HideUnused.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Oam_HideUnused, Objects_DrawAll
 ; Address taken by: SlideShow_FrameCallback, StrawberryCh_FrameCallbackA, StrawberryCh_LockedCallback,
@@ -6436,6 +6549,7 @@ Gfx_00_1C40_Mode03_ViewAlbum_State13::
 
 ; ================================================================================================================
 ; Script_SetD8E0FF
+; Hello Kitty Pocket Camera: $D8E0 = $FF (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: wMode07_StateTable_D8E0
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6451,6 +6565,7 @@ Script_SetD8E0FF::
 
 ; ================================================================================================================
 ; Script_ClearD882Bit3Wait
+; Hello Kitty Pocket Camera: $D882 bit 3 cleared, waits 1 frame.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wLcdcShadow
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6469,6 +6584,7 @@ Script_ClearD882Bit3Wait::
 
 ; ================================================================================================================
 ; Script_SetD882Bit3Wait
+; Hello Kitty Pocket Camera: $D882 bit 3 set, waits 1 frame.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wLcdcShadow
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6500,6 +6616,7 @@ ObjScript_00_1CAB_Mode03_ViewAlbum_State12::
 
 ; ================================================================================================================
 ; Obj_Menu07Cursor
+; Hello Kitty Pocket Camera: Menu07_CursorCallback.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6527,6 +6644,7 @@ Gfx_00_1CBA_Mode12_SlideShow_State01::
 
 ; ================================================================================================================
 ; SlideShow_ObjSaveD907
+; Hello Kitty Pocket Camera: HFFD8 = $D907 (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wMenu07_CursorUpdate_D907
 ; Writes: hExchange_ObjFollowD9FD_FFD8
@@ -6543,6 +6661,7 @@ SlideShow_ObjSaveD907::
 
 ; ================================================================================================================
 ; SlideShow_ObjFollowD907
+; Hello Kitty Pocket Camera: Restarts the script 00:1CD4 when $D907 changes.
 ; -- cross-references, generated from the code --
 ; Reads: wMenu07_CursorUpdate_D907
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
@@ -6575,6 +6694,7 @@ Gfx_00_1D5C_Mode12_SlideShow_State00::
 
 ; ================================================================================================================
 ; SlideShow_ObjSaveD908
+; Hello Kitty Pocket Camera: HFFD8 = $D908 (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wMenu07_CursorUpdate_D908
 ; Writes: hExchange_ObjFollowD9FD_FFD8
@@ -6591,6 +6711,7 @@ SlideShow_ObjSaveD908::
 
 ; ================================================================================================================
 ; SlideShow_ObjFollowD908
+; Hello Kitty Pocket Camera: Restarts the script 00:1D62 when $D908 changes.
 ; -- cross-references, generated from the code --
 ; Reads: wMenu07_CursorUpdate_D908
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
@@ -6681,6 +6802,9 @@ Call_000_1dd8:
 
 ; ================================================================================================================
 ; Gfx_00_1DE8_SlideShow_ObjFollowD908
+; Hello Kitty Pocket Camera: Named by the code of SlideShow_ObjFollowD908 (00:1E15); read in the runs by
+; Copy_DEtoHL; first read on the screen Mode09_ExchangeCommunicating_State06 ; kind T_UI from the evidence of
+; tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2
 ; Writes: hCopyReqSrcDstCnt, wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -6706,6 +6830,8 @@ Gfx_00_1DE8_SlideShow_ObjFollowD908::
 
 ; ================================================================================================================
 ; Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A
+; Hello Kitty Pocket Camera: Read in the runs by Copy_DEtoHL; first read on the screen
+; Mode09_ExchangeCommunicating_State0A ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_1dd8
 ; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -6728,6 +6854,9 @@ Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A::
 
 ; ================================================================================================================
 ; ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03
+; Hello Kitty Pocket Camera: Named by the code of Mode09_State03, Exchange_InitScreen (06:6898 06:6A41); read in
+; the runs by SlideShow_ObjFollowD908, Object_RunAll, Copy_DEtoHL; first read on the screen
+; Mode09_ExchangeCommunicating_State0F.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_1dd8
 ; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -6752,6 +6881,9 @@ ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03::
 
 ; ================================================================================================================
 ; ObjScript_00_1E44_Mode09_ExchangeCommunicating_State03
+; Hello Kitty Pocket Camera: Named by the code of Mode09_State03, Exchange_InitScreen (06:689E 06:6A47); read in
+; the runs by SlideShow_ObjFollowD908, Object_RunAll, Object_CreateWithParam; first read on the screen
+; Mode09_ExchangeCommunicating_State0A.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_1db1, Call_000_2205
 ; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -6814,6 +6946,7 @@ ObjScript_00_1EB4_Mode09_ExchangeCommunicating_State03::
 
 ; ================================================================================================================
 ; ObjCmd_Sound
+; Hello Kitty Pocket Camera: {id, channel 0-3}: the sound into $D060 / $D068 / $D070 / $D078.
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_Inline
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6844,6 +6977,7 @@ ObjCmd_Sound_JumpTbl1EC1::
 
 ; ================================================================================================================
 ; ObjCmd_SoundCh0
+; Hello Kitty Pocket Camera: Channel 0 of ObjCmd_Sound: $D060.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: ObjCmd_Sound_JumpTbl1EC1
@@ -6857,6 +6991,7 @@ ObjCmd_SoundCh0::
 
 ; ================================================================================================================
 ; ObjCmd_SoundCh1
+; Hello Kitty Pocket Camera: Channel 1 of ObjCmd_Sound: $D068.
 ; -- cross-references, generated from the code --
 ; Writes: wSndMusicReq
 ; Listed in: ObjCmd_Sound_JumpTbl1EC1
@@ -6870,6 +7005,7 @@ ObjCmd_SoundCh1::
 
 ; ================================================================================================================
 ; ObjCmd_SoundCh2
+; Hello Kitty Pocket Camera: Channel 2 of ObjCmd_Sound: $D070.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx3
 ; Listed in: ObjCmd_Sound_JumpTbl1EC1
@@ -6883,6 +7019,7 @@ ObjCmd_SoundCh2::
 
 ; ================================================================================================================
 ; ObjCmd_SoundCh3
+; Hello Kitty Pocket Camera: Channel 3 of ObjCmd_Sound: $D078.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx4
 ; Listed in: ObjCmd_Sound_JumpTbl1EC1
@@ -6903,6 +7040,7 @@ jr_000_1edf:
 
 ; ================================================================================================================
 ; ObjCmd_SetDC61
+; Hello Kitty Pocket Camera: $DC61-$DC62 = the next word.
 ; -- cross-references, generated from the code --
 ; Writes: wObjCmd_SetDC61, wObjCmd_SetDC61_DC62
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6920,6 +7058,7 @@ ObjCmd_SetDC61::
 
 ; ================================================================================================================
 ; ObjCmd_SetDC63
+; Hello Kitty Pocket Camera: $DC63-$DC64 = the next word.
 ; -- cross-references, generated from the code --
 ; Writes: wObjCmd_SetDC63, wObjCmd_SetDC63_DC64
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6937,6 +7076,7 @@ ObjCmd_SetDC63::
 
 ; ================================================================================================================
 ; ObjCmd_SetDC65
+; Hello Kitty Pocket Camera: $DC65-$DC66 = the next word.
 ; -- cross-references, generated from the code --
 ; Writes: wObjCmd_SetDC65, wObjCmd_SetDC65_DC66
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6954,6 +7094,7 @@ ObjCmd_SetDC65::
 
 ; ================================================================================================================
 ; ObjCmd_End
+; Hello Kitty Pocket Camera: HFFC3-hFFC4 = 0 (the slot is free), stops.
 ; -- cross-references, generated from the code --
 ; Writes: hObjCmd_End_FFC3, hObjCmd_End_FFC4
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6970,6 +7111,7 @@ ObjCmd_End::
 
 ; ================================================================================================================
 ; ObjCmd_Halt
+; Hello Kitty Pocket Camera: Stays on this command ($7FFF frames, HL back by 2).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -6985,6 +7127,7 @@ ObjCmd_Halt::
 
 ; ================================================================================================================
 ; ObjCmd_Wait
+; Hello Kitty Pocket Camera: BC = the next word (frames to wait).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -7001,6 +7144,7 @@ ObjCmd_Wait::
 
 ; ================================================================================================================
 ; ObjCmd_SetCallback
+; Hello Kitty Pocket Camera: HFFC7-hFFC8 = the next word (the per-frame callback).
 ; -- cross-references, generated from the code --
 ; Writes: hObjCmd_SetCallback_FFC7, hObjCmd_SetCallback_FFC8
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7018,6 +7162,7 @@ ObjCmd_SetCallback::
 
 ; ================================================================================================================
 ; ObjCmd_Jump
+; Hello Kitty Pocket Camera: HL = the next word.
 ; -- cross-references, generated from the code --
 ; Jumped to from: ObjCmd_Loop
 ; ================================================================================================================
@@ -7035,6 +7180,7 @@ ObjCmd_Jump::
 
 ; ================================================================================================================
 ; ObjCmd_SetLoop
+; Hello Kitty Pocket Camera: HFFD7 = the next byte.
 ; -- cross-references, generated from the code --
 ; Writes: hObjCmd_Loop_FFD7
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7050,6 +7196,7 @@ ObjCmd_SetLoop::
 
 ; ================================================================================================================
 ; ObjCmd_Loop
+; Hello Kitty Pocket Camera: HFFD7 - 1; jumps to the next word while not 0.
 ; -- cross-references, generated from the code --
 ; Reads: hObjCmd_Loop_FFD7
 ; Writes: hObjCmd_Loop_FFD7
@@ -7073,6 +7220,7 @@ ObjCmd_Loop::
 
 ; ================================================================================================================
 ; ObjCmd_SetPos
+; Hello Kitty Pocket Camera: HFFD2 / hFFD4 = the next two bytes, fractions hFFD1 / hFFD3 = 0.
 ; -- cross-references, generated from the code --
 ; Writes: hMode07_StateTable_FFD1, hMode07_StateTable_FFD2, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7093,6 +7241,7 @@ ObjCmd_SetPos::
 
 ; ================================================================================================================
 ; ObjCmd_SetPosRel
+; Hello Kitty Pocket Camera: HFFD2 / hFFD4 = hFFD8 / hFFD9 + the next two bytes.
 ; -- cross-references, generated from the code --
 ; Reads: hExchange_ObjFollowD9FD_FFD8, hScratch_CursorUpdate_FFD9
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
@@ -7117,6 +7266,7 @@ ObjCmd_SetPosRel::
 
 ; ================================================================================================================
 ; ObjCmd_SetFrac
+; Hello Kitty Pocket Camera: HFFD1 / hFFD3 = the next two bytes.
 ; -- cross-references, generated from the code --
 ; Writes: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7134,6 +7284,7 @@ ObjCmd_SetFrac::
 
 ; ================================================================================================================
 ; ObjCmd_SetSpeed
+; Hello Kitty Pocket Camera: HFFCB-hFFCC = the next word (speed).
 ; -- cross-references, generated from the code --
 ; Writes: hCopyReqSrcDstCnt
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7151,6 +7302,7 @@ ObjCmd_SetSpeed::
 
 ; ================================================================================================================
 ; ObjCmd_SetD8
+; Hello Kitty Pocket Camera: HFFD8 = the next byte.
 ; -- cross-references, generated from the code --
 ; Writes: hExchange_ObjFollowD9FD_FFD8
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7168,6 +7320,7 @@ ObjCmd_SetD8::
 
 ; ================================================================================================================
 ; ObjCmd_SetSprite
+; Hello Kitty Pocket Camera: HFFCD-hFFCE = the next word (the sprite layout).
 ; -- cross-references, generated from the code --
 ; Writes: hCopyReqSrcDstCnt
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7188,6 +7341,7 @@ ObjCmd_SetSprite::
 
 ; ================================================================================================================
 ; ObjCmd_JumpIfBits
+; Hello Kitty Pocket Camera: {address, mask, target}: jumps when [address] & mask is not 0.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -7206,6 +7360,7 @@ ObjCmd_JumpIfBits::
 
 ; ================================================================================================================
 ; ObjCmd_JumpIfNoBits
+; Hello Kitty Pocket Camera: {address, mask, target}: jumps when [address] & mask is 0.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -7242,6 +7397,7 @@ jr_000_1fb4:
 
 ; ================================================================================================================
 ; ObjCmd_CopyAtLine20
+; Hello Kitty Pocket Camera: Waits for line $20, then a copy from the record that follows.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyHBlankFar
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7294,6 +7450,8 @@ jr_000_1ff6:
 
 ; ================================================================================================================
 ; ObjCmd_JumpRandom
+; Hello Kitty Pocket Camera: Object script command {n, n words}: Rng_Scaled picks one of the n words and the
+; script jumps there; first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Calls: Rng_Scaled
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7320,6 +7478,8 @@ ObjCmd_JumpRandom::
 
 ; ================================================================================================================
 ; ObjCmd_JumpByByte
+; Hello Kitty Pocket Camera: Reads the byte at the address of the next word and jumps through the word table that
+; follows.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -7349,6 +7509,8 @@ ObjCmd_JumpByByte::
 
 ; ================================================================================================================
 ; ObjCmd_CreateObject
+; Hello Kitty Pocket Camera: Object script command {descriptor}: Object_Create with DE = the word that follows;
+; first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Calls: Object_Create
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7373,6 +7535,7 @@ ObjCmd_CreateObject::
 
 ; ================================================================================================================
 ; ObjCmd_StartSlotScript
+; Hello Kitty Pocket Camera: ScriptSlots_Add with the next word.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7395,6 +7558,7 @@ ObjCmd_StartSlotScript::
 
 ; ================================================================================================================
 ; Object_Create
+; Hello Kitty Pocket Camera: Object creation with BC = 0; falls into Object_CreateWithParam.
 ; -- cross-references, generated from the code --
 ; Called by: Exchange_InitScreen, Jump_005_5159, Jump_005_7269, Mode01_State00, Mode01_State01, Mode01_State03,
 ;     Mode01_State04, Mode01_State05 (+ 47 more)
@@ -7406,6 +7570,7 @@ Object_Create::
 
 ; ================================================================================================================
 ; Object_CreateWithParam
+; Hello Kitty Pocket Camera: DE = descriptor in bank 2; BC = parameter; fills a 23-byte slot at $DAEE.
 ; -- cross-references, generated from the code --
 ; Called by: Fade_GoTo, Fade_GoToB, Fade_GoToC, KeyPrompt_LoadSounds, KeyPrompt_LoadSoundsB, KittHost_PayPuzzle,
 ;     KittHost_PayScratch, Mode00_State07 (+ 36 more)
@@ -7522,6 +7687,7 @@ jr_000_2087:
 
 ; ================================================================================================================
 ; Objects_Freeze
+; Hello Kitty Pocket Camera: $DC60 = $FF (Object_RunAll does nothing).
 ; -- cross-references, generated from the code --
 ; Called by: Objects_ClearAll
 ; Writes: wObjects_Freeze_DC60
@@ -7536,6 +7702,7 @@ Objects_Freeze::
 
 ; ================================================================================================================
 ; Objects_Unfreeze
+; Hello Kitty Pocket Camera: Lets the objects run again after a freeze.
 ; -- cross-references, generated from the code --
 ; Called by: Objects_ClearAll
 ; Writes: wObjects_Freeze_DC60
@@ -7550,6 +7717,8 @@ Objects_Unfreeze::
 
 ; ================================================================================================================
 ; Object_RunAll
+; Hello Kitty Pocket Camera: The per-frame pass over the object slots (far-called from 00:1ACA; runs the slot
+; routines at 00:2113 and 00:212F).
 ; -- cross-references, generated from the code --
 ; Calls: Call_BC, Call_HL, Obj_ApplySpeed, Obj_LoadSlotToHram, Obj_SaveSlotFromHram
 ; Reads: hObjCmd_SetCallback_FFC7, hObjCmd_SetCallback_FFC8, hObject_RunAll_FFC5, hObject_RunAll_FFC6,
@@ -7669,6 +7838,7 @@ jr_000_2153:
 
 ; ================================================================================================================
 ; Obj_LoadSlotToHram
+; Hello Kitty Pocket Camera: The 23 bytes of the slot at HL into hFFC3-hFFD9.
 ; -- cross-references, generated from the code --
 ; Called by: Object_RunAll
 ; ================================================================================================================
@@ -7690,6 +7860,7 @@ jr_000_2169:
 
 ; ================================================================================================================
 ; Obj_SaveSlotFromHram
+; Hello Kitty Pocket Camera: HFFC3-hFFD9 into the 23 bytes at HL.
 ; -- cross-references, generated from the code --
 ; Called by: Object_RunAll
 ; ================================================================================================================
@@ -7711,6 +7882,7 @@ jr_000_2174:
 
 ; ================================================================================================================
 ; Obj_ApplySpeed
+; Hello Kitty Pocket Camera: Position (hFFD1-hFFD4) + speed (hFFCB-hFFCC).
 ; -- cross-references, generated from the code --
 ; Called by: Object_RunAll
 ; Reads: hCopyReqSrcDstCnt, hMode07_StateTable_FFD1, hMode07_StateTable_FFD2, hMode07_StateTable_FFD3,
@@ -7745,6 +7917,8 @@ Obj_ApplySpeed::
 
 ; ================================================================================================================
 ; Obj_DrawSprite
+; Hello Kitty Pocket Camera: Bank A: the OAM entries of the sprite layout at HL at the object position, into the
+; OAM shadow from [$D880].
 ; -- cross-references, generated from the code --
 ; Called by: Objects_DrawAll
 ; Reads: wOamUsedEnd
@@ -7784,6 +7958,7 @@ jr_000_21a7:
 
 ; ================================================================================================================
 ; Objects_DrawAll
+; Hello Kitty Pocket Camera: Draws the sprite of every visible slot of $DAEE (each frame after Object_RunAll).
 ; -- cross-references, generated from the code --
 ; Called by: Bank05_FrameUpdate, Bank06_FrameUpdate, Frame_UpdateAll, Puzzle15_FrameCallback,
 ;     Puzzle15_FrameCallback2
@@ -7888,6 +8063,7 @@ Jump_000_2205:
 
 ; ================================================================================================================
 ; Obj_End
+; Hello Kitty Pocket Camera: Obj_ClearCallback and the end script 02:7FC0.
 ; -- cross-references, generated from the code --
 ; Called by: KeyPrompt_Wait, NameCardEdit_ObjSlideOut, PrintGame_ObjFall, Printing_ObjPosDelta,
 ;     StrawberryCh_HintTick
@@ -7907,6 +8083,7 @@ Obj_End::
 
 ; ================================================================================================================
 ; Obj_ClearCallback
+; Hello Kitty Pocket Camera: HFFC7-hFFC8 = Obj_NullCallback.
 ; -- cross-references, generated from the code --
 ; Called by: Album_CursorUpdate, AlbumText_ObjSlideIn, AlbumText_ObjSlideOut, Jump_002_5480, Jump_007_47fe,
 ;     NameCardEdit_ObjSlideIn, Obj_End, Obj_EndOnD8E0Bit0 (+ 5 more)
@@ -7926,6 +8103,7 @@ Obj_ClearCallback::
 
 ; ================================================================================================================
 ; Obj_SetCallback
+; Hello Kitty Pocket Camera: HFFC7-hFFC8 = DE.
 ; -- cross-references, generated from the code --
 ; Called by: Exchange_ObjFollowD9FD, Jump_002_57f2, Jump_002_6ae1, Puzzle15_ObjMoving, Puzzle15_ObjWaitMove,
 ;     Scratch_ObjCountdown, Scratch_ObjTick
@@ -7945,6 +8123,7 @@ Obj_SetCallback::
 
 ; ================================================================================================================
 ; Obj_HideSprite
+; Hello Kitty Pocket Camera: HFFCF-hFFD0 = 0.
 ; -- cross-references, generated from the code --
 ; Called by: AlbumText_CursorUpdate, NameCardEdit_PhotoCursorUpdate, TakePhotos_FrameCursorTick
 ; Jumped to from: KeyPrompt_Wait, Stamp_CursorUpdate, Stamp_ObjStepNot0
@@ -7964,6 +8143,7 @@ Obj_HideSprite::
 
 ; ================================================================================================================
 ; Obj_Sound
+; Hello Kitty Pocket Camera: {id, channel 0-3} at HL: the sound into $D060 / $D068 / $D070 / $D078.
 ; -- cross-references, generated from the code --
 ; Called by: Album_CursorUpdate, Jump_002_5480, Jump_002_57e4, Jump_002_57f2, Jump_007_47bf, Jump_007_47fe,
 ;     KittHost_YesNoCursor, PlayMenu_CursorUpdate (+ 1 more)
@@ -7995,6 +8175,7 @@ Obj_Sound_JumpTbl2243::
 
 ; ================================================================================================================
 ; Obj_SoundCh0
+; Hello Kitty Pocket Camera: Channel 0 of Obj_Sound: $D060.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Obj_Sound_JumpTbl2243
@@ -8008,6 +8189,7 @@ Obj_SoundCh0::
 
 ; ================================================================================================================
 ; Obj_SoundCh1
+; Hello Kitty Pocket Camera: Channel 1 of Obj_Sound: $D068.
 ; -- cross-references, generated from the code --
 ; Writes: wSndMusicReq
 ; Listed in: Obj_Sound_JumpTbl2243
@@ -8021,6 +8203,7 @@ Obj_SoundCh1::
 
 ; ================================================================================================================
 ; Obj_SoundCh2
+; Hello Kitty Pocket Camera: Channel 2 of Obj_Sound: $D070.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx3
 ; Listed in: Obj_Sound_JumpTbl2243
@@ -8034,6 +8217,7 @@ Obj_SoundCh2::
 
 ; ================================================================================================================
 ; Obj_SoundCh3
+; Hello Kitty Pocket Camera: Channel 3 of Obj_Sound: $D078.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx4
 ; Listed in: Obj_Sound_JumpTbl2243
@@ -8051,6 +8235,7 @@ jr_000_2261:
 
 ; ================================================================================================================
 ; ScriptSlot_StartScript
+; Hello Kitty Pocket Camera: The slot script hFFDC-hFFDD = DE, hFFE1 = 0, hFFE0 = 1.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Menu_ScriptOnItemChange
 ; Writes: hScriptSlot_StartScript_FFE1, hScriptSlots_Run_FFDC, hScriptSlots_Run_FFDD, hScriptSlots_Run_FFE0
@@ -8071,6 +8256,7 @@ ScriptSlot_StartScript::
 
 ; ================================================================================================================
 ; ScriptSlots_Tick
+; Hello Kitty Pocket Camera: Goes over the 6 script slots of $DC67.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1ae0
 ; Calls: Map_CopyRect
@@ -8129,6 +8315,8 @@ jr_000_229e:
 
 ; ================================================================================================================
 ; Map_CopyRect
+; Hello Kitty Pocket Camera: Bank A: C rows of B bytes from DE into the map at HL (the rest of each 32-byte row
+; skipped).
 ; -- cross-references, generated from the code --
 ; Called by: ScriptSlots_Tick
 ; Reads: hCopy_Inline_FF9E, hCopy_Inline_FF9F
@@ -8290,6 +8478,7 @@ Mode1D_SplitNibbles::
 
 ; ================================================================================================================
 ; Obj_AToDE
+; Hello Kitty Pocket Camera: Object helper: A to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; ================================================================================================================
@@ -8573,6 +8762,8 @@ jr_000_2442:
 
 ; ================================================================================================================
 ; Print_StreamFromD3F4
+; Hello Kitty Pocket Camera: 2 rows of 20 bytes of the stream [$D3F4] (bank [$D3F6]): each byte picks 16 bytes of
+; $C000 for Mode1D_CopyDescriptors into $D100; the pointer advanced; runs while printing (mode $06).
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State1C, Mode06_State1D, Mode06_State1E
 ; Calls: Mode1D_CopyDescriptors
@@ -8642,6 +8833,9 @@ jr_000_2469:
 
 ; ================================================================================================================
 ; Photo_LoadEmptyPicture
+; Hello Kitty Pocket Camera: Record A of 00:249D (A = 1 at every call: 11:7000) loaded as $800 bytes of tiles at
+; $9000 and $600 at $8000: the picture shown for a slot without a photo (called when Photo_FindSlotA returns
+; carry).
 ; -- cross-references, generated from the code --
 ; Called by: Mode03_State04, Mode03_State05, Mode03_State06, Mode05_State00, Mode09_State01, Mode12_State03
 ; Calls: Vram_CopyHBlank
@@ -8689,6 +8883,7 @@ Photo_LoadEmptyPicture::
 
 ; ================================================================================================================
 ; Img_ExpandThumb
+; Hello Kitty Pocket Camera: Expands a stored picture into the buffer at HL ($C000) (7 x 2 x 8 loops).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_LoadEmptyThumb, Photo_LoadThumbToVram
 ; ================================================================================================================
@@ -8823,6 +9018,8 @@ jr_000_2524:
 
 ; ================================================================================================================
 ; Photo_LoadEmptyThumb
+; Hello Kitty Pocket Camera: The same record expanded by Img_ExpandThumb into $C000 and $380 bytes into $9000: the
+; thumbnail of a slot without a photo.
 ; -- cross-references, generated from the code --
 ; Called by: Album_ObjLoadSlot, Mode03_State00, Mode03_State01
 ; Calls: Img_ExpandThumb, Vram_CopyHBlank
@@ -9320,6 +9517,7 @@ Thumb_CopyBadgeTbl::
 
 ; ================================================================================================================
 ; Photo_MakeThumbnail
+; Hello Kitty Pocket Camera: $CE00 cleared, Img_ReduceToThumbnail of the picture into $CE00.
 ; -- cross-references, generated from the code --
 ; Called by: Album_StorePhoto6D60, Mode05_State03, TakePhotos_StorePhoto
 ; Calls: Call_000_01fe, Img_ReduceToThumbnail, Thumb_DrawCopyBadge, Thumb_DrawFrame
@@ -9588,6 +9786,7 @@ jr_000_2bae:
 
 ; ================================================================================================================
 ; Stamp_BlitFromD9F3
+; Hello Kitty Pocket Camera: Reads the stamp source [$D9F3] in bank [$D9F5] (part of Stamp_BlitOnPhoto).
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_BlitOnPhoto
 ; Reads: hRomBankShadow, wBlit_BuildPatchList_D9E6, wBlit_MaskPass_SrcA_D9F3, wBlit_MaskPass_SrcA_D9F4,
@@ -9796,6 +9995,8 @@ Snd_Tick_Tramp::
 
 ; ================================================================================================================
 ; Src_00_2E00_Mode05_StampWindow_State06
+; Hello Kitty Pocket Camera: Read in the runs by Copy_DEtoHL, Snd_Tick_Tramp; first read on the screen
+; Mode05_StampWindow_State06.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

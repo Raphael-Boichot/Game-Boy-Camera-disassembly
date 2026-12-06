@@ -67,6 +67,8 @@ Border18_Tiles::
 
 ; ================================================================================================================
 ; Border18_Map
+; Game Boy Camera Gold, code not carried from the Japanese layer: Entry 18 of Border_SrcTbl (08:511F); C: entry 18
+; of Border_SrcTbl points here.
 ; -- cross-references, generated from the code --
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================

@@ -79,6 +79,8 @@ Sheet_MenusShootMenu_1C_4670::
 
 ; ================================================================================================================
 ; Gfx_1C_4E39_Mode01_State03
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles: BGB, menu walk node H00
+; (tools/jp/guide_nodes.py, intl ROM): its first 16 bytes are in VRAM tile data; read by Mode01_State03.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -115,6 +117,10 @@ Gfx_1C_4F00_Mode01_State03::
 
 ; ================================================================================================================
 ; Gfx_1C_4F60_Mode1A_State02_Setup
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode1A_State02_Setup | also inside record 2 of page 1 of Parlor_PageTbl (1C:4800 +$0800 -> $8800, C).; C: the
+; bytes changed but Mode1A_State02_Setup reads them in this build (coverage call site or loader layer): the name
+; says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

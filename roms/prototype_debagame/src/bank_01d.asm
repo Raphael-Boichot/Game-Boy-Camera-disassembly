@@ -2216,6 +2216,11 @@ Leftover_1D_637D_TYUUKAN_PAT_Variant::
 
 ; ================================================================================================================
 ; Leftover_1D_638D_StreamA0
+; DEBAGAME prototype: Leftover (download stream): 208 bytes; A0 header (checksum verified: load 05:3855, 435 data
+; bytes) 7; A0 data 201 (05:3855-391D)): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is
+; $00), loading an older build's bank 0 ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); the same image as the
+; type-1 stream of bank $20, byte for byte where both load the same address; nothing in this build reads it
+; (tools/proto_leftover_streams.py, assets/download_streams_proto.csv). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -2421,6 +2426,11 @@ Leftover_1D_7B7B_Gfx_01_4001_FNTOOE1_Part53E3::
 
 ; ================================================================================================================
 ; Leftover_1D_7F75_StreamA0
+; DEBAGAME prototype: Leftover (download stream): 8 bytes; A0 checksum 1; A0 header (checksum verified: load
+; 06:57DD, 36 data bytes) 7): records A0 NL NH D0 BB LL LH + data + checksum (the sum of the record is $00),
+; loading an older build's bank 0 ($05:$197F-$3FFF) then bank 1 ($06:$4000-$7FFF); the same image as the type-1
+; stream of bank $20, byte for byte where both load the same address; nothing in this build reads it
+; (tools/proto_leftover_streams.py, assets/download_streams_proto.csv). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

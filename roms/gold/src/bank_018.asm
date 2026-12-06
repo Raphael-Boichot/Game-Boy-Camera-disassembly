@@ -288,6 +288,10 @@ Gfx_18_7E80_Mode0F_State05_ConfirmInit::
 
 ; ================================================================================================================
 ; Gfx_18_7F60_Mode1C_State02_ShowPrintScreen
+; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode1C_State02_ShowPrintScreen, Mode1C_DrawPrintScreen .; C: the bytes changed but
+; Mode1C_State02_ShowPrintScreen reads them in this build (coverage call site or loader layer): the name says who
+; loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

@@ -102,6 +102,8 @@ Leftover_34_5C01_Unused_TCRF_FaceDrawing3_FACE7_Gfx::
 
 ; ================================================================================================================
 ; Leftover_34_6A01_Unused_TCRF_FaceDrawing4_FACE8_Gfx
+; DEBAGAME prototype: Leftover: an exact copy of Unused_TCRF_FaceDrawing4_FACE8_Gfx (06:6A01, 3584 bytes) that
+; nothing in this build reads, runs or explains (never read nor run in the L2 runs). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

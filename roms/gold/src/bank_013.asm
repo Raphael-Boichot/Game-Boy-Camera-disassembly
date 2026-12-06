@@ -211,6 +211,8 @@ Gfx_13_6D00_Icon04_44DC::
 
 ; ================================================================================================================
 ; Gfx_13_6E00_Icon04_44DC
+; Game Boy Camera Gold, code not carried from the Japanese layer: Entry 6 of the {lo,hi,bank} table 04:44DC, 256
+; bytes each (constant pitch); C: entry 6 of this build's table points here.
 ; -- cross-references, generated from the code --
 ; Listed in: LinkPick_LoadIcon_Gfx4FB3, PhotoPicker_IconTbl
 ; ================================================================================================================

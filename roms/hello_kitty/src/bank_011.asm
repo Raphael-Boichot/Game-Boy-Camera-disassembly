@@ -7,6 +7,8 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
 
 ; ================================================================================================================
 ; Gfx_11_4000_Mode0B_NameCardEdit_State08
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank, Copy_FarInverted; first read on the screen
+; Mode0B_NameCardEdit_State08 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -521,6 +523,10 @@ Src_11_5FE0_Mode0B_NameCardEdit_State10::
 
 ; ================================================================================================================
 ; Unused_Photo_EmptyPicture0_Gfx
+; Hello Kitty Pocket Camera: Record 0 of the table 00:249D that Photo_LoadEmptyPicture (00:24A6) reads ({$6000,
+; $11}: $800 bytes of tiles for $9000, then $600 for $8000): a full picture, Hello Kitty in a frame with the
+; HelloKitty logo; never requested: all six calls (05:6045, 05:6C0C, 05:738E, 05:73FF, 06:67CA, 07:4A44) pass A =
+; 1 (owner 2026-11-12: full images); unused, not documented by TCRF. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -794,6 +800,11 @@ Unused_Photo_EmptyPicture0_Gfx::
 
 ; ================================================================================================================
 ; Gfx_11_7000_Photo_LoadEmptyPicture
+; Hello Kitty Pocket Camera: Record 1 of the table 00:249D ({$7000, $11}), loaded by Photo_LoadEmptyPicture
+; (00:24A6) as $800 bytes of tiles at $9000 and $600 at $8000: the picture shown for a photo slot without a photo
+; (Kitty with a teddy bear, しゃしんがない 'no photo'); every caller asks for it when Photo_FindSlotA (01:4D81) returns
+; carry: the stamp window (Mode05_State00), the album (Mode03_State04, 05, 06), Mode09_State01 ([$D9FB]) and the
+; slide show (Mode12_State03); no recorded run took that branch (, owner 2026-11-12).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

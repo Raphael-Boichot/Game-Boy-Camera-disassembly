@@ -91,6 +91,9 @@ BitDouble_Table::
 
 ; ================================================================================================================
 ; HalfBits_Table
+; DEBAGAME prototype: 256-byte table: entry n packs bits 1, 3, 5 and 7 of n into bits 0-3 (00 00 01 01 00 00 01 01
+; 02 02 03 03 ...), checked on all 256 bytes (roadmap step 12, 2026-11-15); read by ImageCopy_Mode08 in the L2
+; runs: every other pixel kept, a 1/2 reduction.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -121,6 +124,10 @@ HalfBits_Table::
 
 ; ================================================================================================================
 ; Leftover_04_4BF0_PcRam
+; DEBAGAME prototype: Leftover PC memory: 13327 bytes (04:4BF0-7FFE), a leftover run that holds 2 strings of the
+; development PC's RAM (msime95.ini / C:\WINDOWS\SYSTEM\KERNEL32.DLL ...); nothing in this build reads, runs or
+; explains it; only those proofs are proven, the rest of the run is taken as the same memory (owner 2026-11-23:
+; any sign of PC memory makes the run PC memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

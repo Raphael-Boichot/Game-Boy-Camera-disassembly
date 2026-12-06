@@ -1106,6 +1106,9 @@ jr_000_0428:
 
 ; ================================================================================================================
 ; Vram_WaitHBlankInBand
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Waits until LY is in $10-$8D
+; (else for the next frame's band), then for mode 0, then a $15-loop delay: an HBlank inside the middle of the
+; screen; new in this build (no JP counterpart), called by Vram_CopyFromBank4_Padded.
 ; -- cross-references, generated from the code --
 ; Called by: Vram_CopyFromBank4_Padded
 ; ================================================================================================================
@@ -1593,6 +1596,10 @@ jr_000_05a4:
 
 ; ================================================================================================================
 ; Vram_CopyFromBank4_Padded
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Banked copy to VRAM, 4 bytes per
+; HBlank, BC bytes: HL < $8000 maps the ROM bank A (restored at the end), HL >= $8000 writes A to the SRAM bank
+; register $4000; waits with Vram_WaitHBlankInBand and pads every 4-byte burst with NOPs; a 2-byte tail. New in
+; this build (no JP counterpart); called by the animation editor in bank 03 (wPhotoImage, 16 bytes).
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_CopyTile, HotSpot_CopyTileFrom, HotSpot_MoveTileInVram, HotSpotFx_02_FadeThroughBlack,
 ;     HotSpotFx_03_Negative, HotSpotFx_04_WhiteFlash, HotSpotFx_07_Wave, HotSpotFx_08_to_0F_PageFlip (+ 1 more)
@@ -4605,6 +4612,9 @@ jr_000_1138:
 
 ; ================================================================================================================
 ; DjSnd_AdvancePlaySteps
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Adds wPerfStepIncrement to the
+; play steps of sound 1, sound 2 and noise, wrapping each at its loop length (wLoopLengths, wNoiseGateLoop); new
+; in this build, called from DjSnd_Tick.
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_Tick
 ; Reads: wLoopLengths, wNoiseGateLoop, wNoisePlayStep, wSound1PlayStep, wSound2PlayStep

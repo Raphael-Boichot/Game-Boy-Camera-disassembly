@@ -43,6 +43,8 @@ Leftover_23_4100_PcRam::
 
 ; ================================================================================================================
 ; Leftover_23_4104_AsmSource
+; DEBAGAME prototype: Leftover text: 252 bytes of the developers' assembler source in clear (0 listing lines, 6
+; assembler lines) that nothing in this build reads (never read nor run in the L2 runs). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -211,6 +213,9 @@ Leftover_23_536B_Gfx_03_5A41_CONF2_Part6E23::
 
 ; ================================================================================================================
 ; Leftover_23_5765_LoadRecord
+; DEBAGAME prototype: Leftover load-record header, 6 bytes: 01 03 1D 72 24 00 = type 1, bank $03, load address
+; $721D, $0024 (36) data bytes after it (equal to this build's bytes there); a record of a build's image as a
+; download stream, in a chain of 22 records (owner 2026-11-22: part of the surrounding assets). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

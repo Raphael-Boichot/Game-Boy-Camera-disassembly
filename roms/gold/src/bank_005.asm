@@ -1894,6 +1894,8 @@ DjEd_ResetCursors::
 
 ; ================================================================================================================
 ; DjEd_StepAndDrawPlayCursor
+; Game Boy Camera Gold, code not carried from the Japanese layer: Calls DjEd_ApplyStepIncrement, then falls into
+; DjEd_DrawPlayCursor; new in this build (3 callers).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_DrawPlayCursor, DjS2_DrawValueRow, DjS2_WaveRedrawTick
 ; Calls: DjEd_ApplyStepIncrement
@@ -4275,6 +4277,9 @@ jr_005_54df:
 
 ; ================================================================================================================
 ; DjPerf_Input_Tbl54F7
+; Game Boy Camera Gold, code not carried from the Japanese layer: Auto: 18 bytes, bytes; referenced by
+; DjPerf_Input.; read in the organic runs of the core emulator ; C: the Japanese bytes with relocated pointers
+; only (every differing byte is in a word that maps through the byte map).
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_StepDownUp, DjPerf_DrawTempo
 ; Reads: hKeysNewRepeat, hKeysReleased, wPerformerScriptId, wTempo
@@ -7800,6 +7805,8 @@ DjEd_SetFieldCursor_Tbl6257::
 
 ; ================================================================================================================
 ; DjEd_ApplyStepIncrement
+; Game Boy Camera Gold, code not carried from the Japanese layer: A = step: unless wTickFlag, subtracts
+; wPerfStepIncrement, wrapping below 0 to C; new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: DjEd_StepAndDrawPlayCursor
 ; Reads: wTickFlag
@@ -14435,6 +14442,9 @@ jr_005_7f44:
 
 ; ================================================================================================================
 ; Ball_PickGfxBank_Tbl7F4E
+; Game Boy Camera Gold, code not carried from the Japanese layer: Auto: 3 bytes, bytes; referenced by
+; Ball_PickGfxBank.; L3 owner: named after its reader Ball_PickGfxBank, which reads it here; bytes equal to us_eu
+; 05:7F4E.
 ; -- cross-references, generated from the code --
 ; Address taken by: Ball_PickGfxBank
 ; ================================================================================================================

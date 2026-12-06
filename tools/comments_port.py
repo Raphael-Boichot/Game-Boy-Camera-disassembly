@@ -58,4 +58,4 @@ own = os.path.join(D, 'disasm', 'comments_%s_own.csv' % tag)
 if os.path.exists(own): out += [x for x in csv.reader(open(own, encoding='utf-8'))][1:]
 w = csv.writer(open(OUT or os.path.join(D, 'disasm', 'comments_%s.csv' % tag), 'w', encoding='utf-8', newline=''), lineterminator='\n')
 w.writerow(['bank', 'addr', 'place', 'label', 'tag', 'text']); w.writerows(out)
-print('comments_port %s: %d rows (%d headers) carried from the Japanese layer' % (tag, len(out), sum(x[2] == 'header' for x in out)))
+print('comments_port %s: %d rows (%d headers), own rows included' % (tag, len(out), sum(x[2] == 'header' for x in out)))

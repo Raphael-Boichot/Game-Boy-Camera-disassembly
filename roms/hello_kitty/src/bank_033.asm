@@ -18,6 +18,8 @@ Frame_33_4000_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Gfx_33_5CBA_Mode10_ScratchCard_State02
+; Hello Kitty Pocket Camera: Read in the runs by Copy_DEtoHL; first read on the screen Mode10_ScratchCard_State02
+; ; kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of Data_33_4000 after a leftover stretch.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -277,6 +279,9 @@ Map_33_7030_Mode11_StrawberryChannel_State02::
 
 ; ================================================================================================================
 ; Gfx_33_7210_Mode02_TakePhotos_State01
+; Hello Kitty Pocket Camera: Read in the runs by Map_Write5PlusA0Safe, Vram_CopyHBlank, FrameRec_LoadMap; first
+; read on the screen Mode02_TakePhotos_State01 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py; the
+; rest of Data_33_6E50 after a leftover stretch.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

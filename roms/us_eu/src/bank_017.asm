@@ -285,6 +285,10 @@ Gfx_17_4B90_Mode0E_State04_PickDone::
 
 ; ================================================================================================================
 ; Gfx_17_4BE0_Shoot_DrawTimerMinutes
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
+; Shoot_DrawTimerMinutes (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 16 from the nearby ld bc.;
+; read in the organic runs of the core emulator ; C: the bytes changed but Shoot_DrawTimerMinutes reads them in
+; this build (coverage call site or loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -326,6 +330,8 @@ Gfx_17_5000_Mode14_State04_OptionsPage::
 
 ; ================================================================================================================
 ; Gfx_17_5200_Mode14_State04_OptionsPage
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
+; Mode14_State04_OptionsPage (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -464,6 +470,10 @@ Src_17_7900_Mode13_State00_Init::
 
 ; ================================================================================================================
 ; Gfx_17_7940_AnimTitleTickTiles
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: 28 tiles of a vertical tick (a
+; rule) and blanks; the Japanese bytes here are letter tiles of the animation title (sheet "Menus - Animation
+; Title"), replaced in this build; read by Mode13_State00_Init (coverage); drawn in
+; roms/jp_rev_a/experiments/l3_by_eye/sheets_jp_vs_intl.png.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

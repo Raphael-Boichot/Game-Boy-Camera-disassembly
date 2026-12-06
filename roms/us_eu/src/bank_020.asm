@@ -169,6 +169,8 @@ Gfx_20_66C0_Kb_Page0_Press_ToPage1::
 
 ; ================================================================================================================
 ; Gfx_20_67C0_Mode08_State06_EditorInit
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode08_State06_EditorInit.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -262,6 +264,9 @@ Gfx_20_7180_Mode15_DrawTwoDigits::
 
 ; ================================================================================================================
 ; Gfx_20_72C0_Mode15_State01_TimerInit
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode15_State01_TimerInit, Mode15_State05_IntervalInit .; C: the bytes changed but Mode15_State01_TimerInit reads
+; them in this build (coverage call site or loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

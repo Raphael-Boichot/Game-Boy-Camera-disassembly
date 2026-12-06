@@ -71,6 +71,10 @@ Gfx_3F_7100_Mode19_State01_TitleFirst::
 
 ; ================================================================================================================
 ; Map_3F_7280_Mode19_State00_CopyrightScreens
+; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode19_State00_CopyrightScreens, Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu .; C: the bytes changed
+; but Mode19_State00_CopyrightScreens reads them in this build (coverage call site or loader layer): the name says
+; who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -117,6 +121,9 @@ Map_3F_7280_Mode19_State00_CopyrightScreens::
 
 ; ================================================================================================================
 ; Gfx_3F_7700_Mode0C_State02_Setup
+; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by Mode0C_State02_Setup .;
+; read in the organic runs of the core emulator ; C: the bytes changed but Mode0C_State02_Setup reads them in this
+; build (coverage call site or loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -162,6 +169,9 @@ Gfx_3F_7700_Mode0C_State02_Setup::
 
 ; ================================================================================================================
 ; Map_3F_7D00_Mode0C_State02_Setup
+; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by Mode0C_State02_Setup .;
+; read in the organic runs of the core emulator ; C: the bytes changed but Mode0C_State02_Setup reads them in this
+; build (coverage call site or loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

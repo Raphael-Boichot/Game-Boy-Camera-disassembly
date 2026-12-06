@@ -18,6 +18,8 @@ Gfx_0C_4000_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Leftover_0C_7880
+; Hello Kitty Pocket Camera: Leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code
+; names (owner rule 2026-11-11). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -37,6 +39,8 @@ Leftover_0C_7880::
 
 ; ================================================================================================================
 ; Gfx_0C_7920_Mode02_TakePhotos_State06
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen
+; Mode02_TakePhotos_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Address taken by: Bcd_DrawDigitTall, Photo_DrawNumber
 ; ================================================================================================================
@@ -131,6 +135,8 @@ Gfx_0C_7B40_Mode03_ViewAlbum_State0B::
 
 ; ================================================================================================================
 ; Leftover_0C_7B51
+; Hello Kitty Pocket Camera: Leftover: 239 bytes (0C:7B51-7C3F) that no run reads or executes and that no code
+; names (owner rule 2026-11-11). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

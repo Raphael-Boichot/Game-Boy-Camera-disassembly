@@ -7,6 +7,9 @@ SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
 
 ; ================================================================================================================
 ; Gfx_10_4000_Mode0B_NameCardEdit_State04
+; Hello Kitty Pocket Camera: Named by the code of Mode0B_State04, Mode02_State01, Mode0F_State0C (05:4AC4 06:52FF
+; 06:5342); read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01 ; kind T_UI
+; from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -351,6 +354,8 @@ Gfx_10_4000_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; Gfx_10_5500_Mode02_TakePhotos_State06
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode02_TakePhotos_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -374,6 +379,8 @@ Gfx_10_5500_Mode02_TakePhotos_State06::
 
 ; ================================================================================================================
 ; Gfx_10_5600_Mode03_ViewAlbum_State11
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode03_ViewAlbum_State11 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -397,6 +404,8 @@ Gfx_10_5600_Mode03_ViewAlbum_State11::
 
 ; ================================================================================================================
 ; Gfx_10_5700_Mode02_TakePhotos_State06
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode02_TakePhotos_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -420,6 +429,8 @@ Gfx_10_5700_Mode02_TakePhotos_State06::
 
 ; ================================================================================================================
 ; Src_10_5800_Mode09_ExchangeCommunicating_State04
+; Hello Kitty Pocket Camera: Read in the runs by Copy_DEtoHL; first read on the screen
+; Mode09_ExchangeCommunicating_State04.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -454,6 +465,8 @@ Gfx_10_5900_Mode0A_NameCard_State02::
 
 ; ================================================================================================================
 ; Leftover_10_5A03
+; Hello Kitty Pocket Camera: Leftover: 253 bytes (10:5A03-5AFF) that no run reads or executes and that no code
+; names (owner rule 2026-11-11). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -478,6 +491,8 @@ Leftover_10_5A03::
 
 ; ================================================================================================================
 ; Gfx_10_5B00_Mode03_ViewAlbum_State09
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode03_ViewAlbum_State09 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -501,6 +516,8 @@ Gfx_10_5B00_Mode03_ViewAlbum_State09::
 
 ; ================================================================================================================
 ; Gfx_10_5C00_Mode06_Printing_State0A
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State0A
+; ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

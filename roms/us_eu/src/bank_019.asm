@@ -7,6 +7,9 @@ SECTION "ROM Bank $019", ROMX[$4000], BANK[$19]
 
 ; ================================================================================================================
 ; Gfx_19_4000_Mode0E_State00_Init
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode0E_State00_Init .; C: the bytes changed but Mode0E_State00_Init reads them in this build (coverage call site
+; or loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1703,6 +1706,8 @@ Gfx_19_7310_Run_PodiumSetup_Part7338::
 
 ; ================================================================================================================
 ; Gfx_19_7310_Run_PodiumSetup_Part7340
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Run_PodiumSetup.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1753,6 +1758,10 @@ Gfx_19_7560_Mode0F_State0A_EraseAll::
 
 ; ================================================================================================================
 ; Gfx_19_77E0_Mode0F_State0A_EraseAll
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
+; Mode0F_State0A_EraseAll (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1536 from the nearby ld bc.;
+; C from the code: tiles loaded by Mode0F_State0A_EraseAll (04:4D4A); L3 same: the readers here
+; (Mode0F_State0A_EraseAll) are the readers of the same name in the Japanese listing.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

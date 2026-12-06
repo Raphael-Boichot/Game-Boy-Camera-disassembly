@@ -19,6 +19,9 @@ Gfx_38_4000_Mode11_StrawberryChannel_State04::
 
 ; ================================================================================================================
 ; Frame_38_4E00_Mode02_TakePhotos_State01
+; Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B; first read on the screen
+; Mode02_TakePhotos_State01 ; kind T_FRM from the evidence of tools/kitty_layout_kinds.py; the rest of
+; Data_38_4000 after a leftover stretch.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

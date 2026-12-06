@@ -351,6 +351,10 @@ Map_26_7980_Mode04_State00_Init::
 
 ; ================================================================================================================
 ; Gfx_26_7BC0_Album_LoadNumeralTileB
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Numeral table:
+; Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same
+; layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here is paired by
+; the port with a Japanese operand pointing to the Japanese block.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTileB
 ; ================================================================================================================

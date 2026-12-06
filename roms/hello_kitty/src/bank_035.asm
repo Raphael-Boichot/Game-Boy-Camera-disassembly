@@ -18,6 +18,9 @@ Frame_35_4000_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Gfx_35_6A00_Mode11_StrawberryChannel_State07
+; Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B, MapRows_Copy13, Map_Write5PlusA0Safe; first read
+; on the screen Mode11_StrawberryChannel_State07 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py; the
+; rest of Data_35_4000 after a leftover stretch.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
@@ -333,6 +336,8 @@ Src_35_7BB8_Mode06_Printing_State0D::
 
 ; ================================================================================================================
 ; Leftover_35_7DDD
+; Hello Kitty Pocket Camera: Leftover: 131 bytes (35:7DDD-7E5F) that no run reads or executes and that no code
+; names (owner rule 2026-11-11). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -361,6 +366,8 @@ Gfx_35_7E60_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Leftover_35_7EED
+; Hello Kitty Pocket Camera: Leftover: 131 bytes (35:7EED-7F6F) that no run reads or executes and that no code
+; names (owner rule 2026-11-11). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

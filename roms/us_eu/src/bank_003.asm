@@ -6155,6 +6155,10 @@ Mode13_State00_Init::
 
 ; ================================================================================================================
 ; Mode13_State01_MusicSelect
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Select cycles the music (0..31);
+; the list is 03:61FD, its n-th entry = BGM n (I: the jofamo article calls the 4th entry, song $13, 'BGM 04');
+; only the international ROM requests song $13 outside this screen and the hot-spot picker (RUN title, BGB, README
+; 16.27).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B02_6F16, Player_ShowMusicNumber, Snd_PlayFromList, Snd_Sfx1
 ; Reads: hKeysNew, hKeysNewRepeat, wPlayerMusic
@@ -10340,6 +10344,9 @@ jr_003_745f:
 
 ; ================================================================================================================
 ; HotSpotEd_ShowSoundTile
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Draws the sound tile of the
+; selected hot spot at VRAM $8D30 (special case for sound $1F and the picker scroll phase); new code inside
+; HotSpotEd_ShowSound in this build.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideIn
 ; Calls: HotSpotEd_ShowNumber

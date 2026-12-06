@@ -35,6 +35,7 @@ Gfx_1B_4800_Mode1C_State08_PrintJob::
 
 ; ================================================================================================================
 ; Gfx_1B_5000_CommentEditor_Sub0_Init
+; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by CommentEditor_Sub0_Init.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -103,6 +104,10 @@ Gfx_1B_6E80_Run_DrawTimerDigitB::
 
 ; ================================================================================================================
 ; Gfx_1B_6FC0_Mode21_State05_ReadySteadyGo
+; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode21_State05_ReadySteadyGo .; read in the organic runs of the core emulator ; C: the bytes changed but
+; Mode21_State05_ReadySteadyGo reads them in this build (coverage call site or loader layer): the name says who
+; loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -140,6 +145,9 @@ Gfx_1B_7100_Mode1D_State06_LoadWaitScreen::
 
 ; ================================================================================================================
 ; Gfx_1B_7900_Mode1D_State06_LoadWaitScreen
+; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode1D_State06_LoadWaitScreen .; C: the bytes changed but Mode1D_State06_LoadWaitScreen reads them in this build
+; (coverage call site or loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

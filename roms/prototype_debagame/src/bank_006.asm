@@ -54,6 +54,9 @@ Unused_TCRF_FaceDrawing3_FACE7_Gfx::
 
 ; ================================================================================================================
 ; Unused_TCRF_FaceDrawing4_FACE8_Gfx
+; DEBAGAME prototype: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: face drawing 4 of 4 (FACE8), a
+; 128 x 112 picture (3,584 B); pixel match against the TCRF image, 0 differing tiles; never read nor run in the L2
+; runs ; no type row, copy site or pointer of this build reaches it.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

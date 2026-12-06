@@ -16045,6 +16045,8 @@ OamList_B02_6F16_76::
 
 ; ================================================================================================================
 ; OamList_B02_6F16_77
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: OAM list 77 of the table 6E4B; C:
+; entry of the same word table as the Japanese name (structure).
 ; -- cross-references, generated from the code --
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================

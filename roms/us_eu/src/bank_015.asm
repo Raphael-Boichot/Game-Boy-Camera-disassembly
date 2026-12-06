@@ -337,6 +337,10 @@ Gfx_15_7400_Mode0E_State06_ExchangeSetup::
 
 ; ================================================================================================================
 ; Gfx_15_7B00_Mode0E_State0A_ExchangeSetupB
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: The blocks on both sides are T_UI
+; (layout kinds) and the reader is Mode0E_State0A_ExchangeSetupB: taken as part of the same asset; not seen in the
+; BGB menu walk; L3 shared: read here by Mode0E_State0A_ExchangeSetupB (132), Mode0E_State06_ExchangeSetup (68);
+; the name gives one consumer (read sites of the interrupt-safe coverage replay, bytes read per routine).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

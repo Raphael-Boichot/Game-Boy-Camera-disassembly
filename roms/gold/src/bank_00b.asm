@@ -218,6 +218,8 @@ Sgb_DataSndPackets::
 
 ; ================================================================================================================
 ; Sgb_MaskEnPackets
+; Game Boy Camera Gold, code not carried from the Japanese layer: MASK_EN freeze $B9 $01 (6A66) and cancel $B9 $00
+; (6A76).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sgb_MaskCancel, Sgb_MaskFreeze
 ; ================================================================================================================

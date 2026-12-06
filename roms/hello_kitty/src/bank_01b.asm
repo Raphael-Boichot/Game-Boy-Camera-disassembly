@@ -20,6 +20,10 @@ Frame_1B_4000_Mode06_Printing_State02::
 
 ; ================================================================================================================
 ; Frame_1B_5180_WildFrameSides
+; Hello Kitty Pocket Camera: The last $380 bytes (56 tiles) of print frame block 0 of table 01:687D: the left and
+; right borders of a wild frame, read only when a wild frame is printed (BGB 2026-11-12: with the six blocks
+; filled with $FF, each of the six wild frames prints black side borders beside the photo); PrintFrame_LoadTiles
+; copies the first $1180 bytes only.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -90,6 +94,8 @@ Frame_1B_5180_WildFrameSides::
 
 ; ================================================================================================================
 ; Gfx_1B_5800_Mode0B_NameCardEdit_State04
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode0B_NameCardEdit_State04 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State03
 ; ================================================================================================================
@@ -117,6 +123,8 @@ Gfx_1B_5800_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; Gfx_1B_5900_Mode0B_NameCardEdit_State08
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode0B_NameCardEdit_State08 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State07
 ; ================================================================================================================
@@ -144,6 +152,8 @@ Gfx_1B_5900_Mode0B_NameCardEdit_State08::
 
 ; ================================================================================================================
 ; Gfx_1B_5A00_Mode0B_NameCardEdit_State0C
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode0B_NameCardEdit_State0C ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State0B
 ; ================================================================================================================
@@ -171,6 +181,8 @@ Gfx_1B_5A00_Mode0B_NameCardEdit_State0C::
 
 ; ================================================================================================================
 ; Gfx_1B_5B00_Mode0B_NameCardEdit_State0A
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode0B_NameCardEdit_State0A ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State09
 ; ================================================================================================================
@@ -198,6 +210,8 @@ Gfx_1B_5B00_Mode0B_NameCardEdit_State0A::
 
 ; ================================================================================================================
 ; Gfx_1B_5C00_Mode0B_NameCardEdit_State0E
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode0B_NameCardEdit_State0E ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State0D
 ; ================================================================================================================
@@ -225,6 +239,8 @@ Gfx_1B_5C00_Mode0B_NameCardEdit_State0E::
 
 ; ================================================================================================================
 ; Gfx_1B_5D00_Mode0B_NameCardEdit_State10
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
+; Mode0B_NameCardEdit_State10 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Listed in: Menu06_CursorUpdate_Tbl4781, Mode14_StateTable
 ; ================================================================================================================
@@ -457,6 +473,8 @@ Gfx_1B_6A00_Mode00_BootAndTitle_State08::
 
 ; ================================================================================================================
 ; Leftover_1B_6AA2
+; Hello Kitty Pocket Camera: Leftover: 94 bytes (1B:6AA2-6AFF) that no run reads or executes and that no code
+; names (owner rule 2026-11-11). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -486,6 +504,8 @@ Gfx_1B_6B00_Mode00_BootAndTitle_State00::
 
 ; ================================================================================================================
 ; Leftover_1B_6BA2
+; Hello Kitty Pocket Camera: Leftover: 94 bytes (1B:6BA2-6BFF) that no run reads or executes and that no code
+; names (owner rule 2026-11-11). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -636,6 +656,8 @@ Map_1B_7A00_Mode0E_KittGamesHost_State14::
 
 ; ================================================================================================================
 ; Leftover_1B_7CA0
+; Hello Kitty Pocket Camera: Leftover: 592 bytes (1B:7CA0-7EEF) that no run reads or executes and that no code
+; names (owner rule 2026-11-11). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -670,6 +692,8 @@ Leftover_1B_7CA0::
 
 ; ================================================================================================================
 ; Gfx_1B_7EF0_Mode06_Printing_State0D
+; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State0D
+; ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode06_State0C
 ; ================================================================================================================

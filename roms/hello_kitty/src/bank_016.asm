@@ -7,6 +7,8 @@ SECTION "ROM Bank $016", ROMX[$4000], BANK[$16]
 
 ; ================================================================================================================
 ; Leftover_16_4000_Tiles
+; Hello Kitty Pocket Camera: Leftover: 6144 bytes (16:4000-57FF) 384 2bpp tiles, mostly blank, with parts of
+; frames and of kana glyphs (seen as tiles); nothing points at them, never read. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

@@ -7,6 +7,8 @@ SECTION "ROM Bank $009", ROMX[$4000], BANK[$9]
 
 ; ================================================================================================================
 ; Font16x16_Bank09
+; Hello Kitty Pocket Camera: The 16x16 font: 245 glyphs of 64 B (four tiles in reading order), hiragana first
+; (rendered); read by 05:6424 and 05:65E0, in mode $03 states $0A-$0B in the core runs.
 ; -- cross-references, generated from the code --
 ; Address taken by: Text_BigGlyphAddr, Text_LoadBigGlyphPage
 ; ================================================================================================================

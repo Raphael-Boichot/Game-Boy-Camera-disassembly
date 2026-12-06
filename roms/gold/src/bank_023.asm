@@ -69,6 +69,12 @@ Map_23_49E0_Mode13_State00_Init::
 
 ; ================================================================================================================
 ; Map_23_4B00_FillRows_Unref
+; Game Boy Camera Gold, code not carried from the Japanese layer: 448 bytes = 14 map rows of $BF and $00, right
+; after the map 23:48C0 that mode $13 copies to $9800; in this build no code copies 23:4B00 (the Japanese
+; Mode13_State02_Start did, to $9920); nothing in the code points to it (no instruction operand with its address
+; after a load of its bank, no table word, no copy whose range covers it; 2026-11-02); was
+; Map_23_4B00_Mode13_State02_Start; evidence I (2026-11-02): the name says it is unused / never loaded; that
+; something is never used rests on the absence of evidence (the Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -112,6 +118,9 @@ Gfx_23_50C0_Mode16_State08_StartShoot::
 
 ; ================================================================================================================
 ; Gfx_23_5350_Mode16_State08_StartShoot
+; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by Mode16_State08_StartShoot
+; .; read in the organic runs of the core emulator ; C: the bytes changed but Mode16_State08_StartShoot reads them
+; in this build (coverage call site or loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -182,6 +191,10 @@ Map_23_5CC0_Mode0E_ExchangeAlt_Unref::
 
 ; ================================================================================================================
 ; Gfx_23_60C0_Mode1A_State09_ExitDialog
+; Game Boy Camera Gold, code not carried from the Japanese layer: Far pointer loaded by Mode1A_State09_ExitDialog
+; (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the nearby ld bc.; C: the bytes changed but
+; Mode1A_State09_ExitDialog reads them in this build (coverage call site or loader layer): the name says who loads
+; the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

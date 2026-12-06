@@ -55,6 +55,10 @@ Leftover_2B_4104_AsmSource::
 
 ; ================================================================================================================
 ; Leftover_2B_4200_PcRam
+; DEBAGAME prototype: Leftover PC memory: 15871 bytes (2B:4200-7FFE), a leftover run that holds 2 strings of the
+; development PC's RAM (WINDOWS VMM 4.0 / PIFMGR.DLL ...); nothing in this build reads, runs or explains it; only
+; those proofs are proven, the rest of the run is taken as the same memory (owner 2026-11-23: any sign of PC
+; memory makes the run PC memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

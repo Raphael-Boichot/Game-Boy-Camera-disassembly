@@ -179,6 +179,9 @@ Gfx_21_5790_CommentCard_DrawCopyBadge_Far::
 
 ; ================================================================================================================
 ; Gfx_21_5870_CommentCard_DrawCopyBadge_Far
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
+; CommentCard_DrawCopyBadge_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 224 from the nearby ld
+; bc.; C from the code: badge tiles loaded by CommentCard_DrawCopyBadge_Far (09:4755).
 ; -- cross-references, generated from the code --
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
@@ -270,6 +273,11 @@ Gfx_21_6566_Parlor_Page2::
 
 ; ================================================================================================================
 ; Gfx_21_65C0_SaveDialog_Substate0_Init
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
+; SaveDialog_Substate0_Init (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264 from the nearby ld bc
+; | also inside record 2 of page 2 of Parlor_PageTbl (21:6200 +$0800 -> $8800, C).; C: the bytes changed but
+; SaveDialog_Substate0_Init reads them in this build (coverage call site or loader layer): the name says who loads
+; the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -361,6 +369,10 @@ Gfx_21_65C0_SaveDialog_Substate0_Init::
 
 ; ================================================================================================================
 ; Gfx_21_6AC7_Unref
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tile data with no direct pointer
+; in the code (unreferenced); classified from its content - see sym_unconclusive. Owner (review page, 2026-10-13):
+; graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never loaded; that something is never
+; used rests on the absence of evidence (the Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -451,6 +463,10 @@ Src_21_7BB0_BorderPicker_AnimateIcon::
 
 ; ================================================================================================================
 ; Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Frames 1-4 of the 5-frame icon
+; animation (1 tile = 16 bytes each at $7BB0 + 16 x frame): BorderPicker_AnimateIcon (08:4EBB) and
+; WildFramePicker_AnimateIcon (08:5262) copy 16 bytes with Mem_CopyFromBank (copy site 08:4ECF) to a Vq_Push
+; packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is Src_21_7BB0.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

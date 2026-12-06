@@ -3673,6 +3673,11 @@ Leftover_20_7831_TYUUKAN_PAT_Variant::
 
 ; ================================================================================================================
 ; Leftover_20_7841_Stream1
+; DEBAGAME prototype: Leftover (download stream): 206 bytes; type-1 header (load 00:3855, 435 data bytes) 5;
+; type-1 data 201 (00:3855-391D)): records 01 BB LL LH NL NH + data, each loading the next address of the same
+; bank (the bank-$20 chain: the older build of table $2A (its BGP_DEF_SET at old $0426, LINE_CHECK, SCREEN_CHECK
+; at the addresses of that table), its bank 0 as the A0 stream of banks $1D-$1E carries it); nothing in this build
+; reads it (tools/proto_leftover_streams.py, assets/download_streams_proto.csv). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

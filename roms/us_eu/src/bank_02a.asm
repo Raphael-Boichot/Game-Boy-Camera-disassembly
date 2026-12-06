@@ -7,6 +7,10 @@ SECTION "ROM Bank $02a", ROMX[$4000], BANK[$2a]
 
 ; ================================================================================================================
 ; Sheet_MiscellaneousStampsJpn_2A_4000
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Spriter's Resource sheet
+; "Miscellaneous - Stamps (JPN)", 226 tiles | start of the 256-slot glyph font table: slot k at $4000 + 32 k, read
+; by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5424 / 09:4802); the $6000 table is the
+; small-kana one.
 ; -- cross-references, generated from the code --
 ; Address taken by: CommentCard_DrawComment_Far, CommentEditor_DrawChar, CommentEditor_LoadGridPage,
 ;     Kb_LoadGlyphList, Kb_WriteNameChar, OwnerCard_LoadNameGlyphsB
@@ -99,6 +103,10 @@ Sheet_MiscellaneousStampsJpn_2A_4000::
 
 ; ================================================================================================================
 ; Gfx_2A_44D4_FontSlot26
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: 6 bytes inside slot $26 of the
+; glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic
+; coverage runs, by no Kb_LoadGlyphList list (A, B, C) names it: it is read through Glyph_LoadFromCharCode
+; (09:4802, char code = slot + 1); content pixel data (the Spriters sheet match stops short of it).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -137,6 +145,10 @@ Sheet_MiscellaneousStampsJpn_2A_4504::
 
 ; ================================================================================================================
 ; Gfx_2A_4A23_FontSlot51
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: 23 bytes inside slot $51 of the
+; glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic
+; coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 / 5417); content pixel data (the
+; Spriters sheet match stops short of it).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -153,6 +165,10 @@ Gfx_2A_4A23_FontSlot51::
 
 ; ================================================================================================================
 ; Gfx_2A_4A4E_FontSlot52
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: 12 bytes inside slot $52 of the
+; glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic
+; coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 / 5417); content pixel data (the
+; Spriters sheet match stops short of it).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -276,6 +292,10 @@ Font_2A_53FA_Glyphs_y_z_Part::
 
 ; ================================================================================================================
 ; Font_2A_5401_Glyphs_z_MidDot
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Glyph font 2A:4000 (32 B = an 8 x
+; 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on
+; roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: z and the start of a middle dot (the Japanese
+; name described the katakana slot).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -295,6 +315,10 @@ Font_2A_5401_Glyphs_z_MidDot::
 
 ; ================================================================================================================
 ; Font_2A_5430_Glyphs_MidDot_Tilde
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Glyph font 2A:4000 (32 B = an 8 x
+; 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on
+; roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: middle dot, start of ~ (the Japanese name
+; described the katakana slot).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -315,6 +339,10 @@ Font_2A_5430_Glyphs_MidDot_Tilde::
 
 ; ================================================================================================================
 ; Font_2A_5452_Glyphs_Tilde_Phone
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Glyph font 2A:4000 (32 B = an 8 x
+; 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on
+; roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: ~ and the start of a telephone icon (the
+; Japanese name described the katakana slot).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -343,6 +371,10 @@ Font_2A_5452_Glyphs_Tilde_Phone::
 
 ; ================================================================================================================
 ; Font_2A_5470_Glyphs_Phone_Blank
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Glyph font 2A:4000 (32 B = an 8 x
+; 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on
+; roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: the telephone icon, start of a blank glyph (the
+; Japanese name described the katakana slot).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -361,6 +393,10 @@ Font_2A_5470_Glyphs_Phone_Blank::
 
 ; ================================================================================================================
 ; Font_2A_5492_Glyphs_Blank_aAcute
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Glyph font 2A:4000 (32 B = an 8 x
+; 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on
+; roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: a blank glyph, start of á (the Japanese name
+; described the katakana slot).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -409,6 +445,10 @@ Font_2A_54D0_Glyphs_aCirc_aGrave::
 
 ; ================================================================================================================
 ; Font_2A_54F0_Glyphs_aGrave_aUmlaut
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Glyph font 2A:4000 (32 B = an 8 x
+; 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on
+; roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: à, start of ä (the Japanese name described the
+; katakana slot).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -480,6 +520,10 @@ Gfx_2A_587A_Kb_LoadGlyphList::
 
 ; ================================================================================================================
 ; Font_2A_5898_Glyphs_Colon_Tilde_Quote
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Glyph font 2A:4000 (32 B = an 8 x
+; 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on
+; roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: end of :, a second ~, start of " (the Japanese
+; name described the katakana slot).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -496,6 +540,8 @@ Font_2A_5898_Glyphs_Colon_Tilde_Quote::
 
 ; ================================================================================================================
 ; Gfx_2A_58C2_Kb_LoadGlyphList
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles: BGB, menu walk node U11
+; (tools/jp/guide_nodes.py, intl ROM): its first 16 bytes are in VRAM tile data; read by Kb_LoadGlyphList.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -510,6 +556,10 @@ Gfx_2A_58C2_Kb_LoadGlyphList::
 
 ; ================================================================================================================
 ; Font_2A_58D6_Glyphs_Quote_At
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Glyph font 2A:4000 (32 B = an 8 x
+; 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on
+; roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: ", start of @ (the Japanese name described the
+; katakana slot).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -536,6 +586,10 @@ Gfx_2A_58E4_Kb_LoadGlyphList::
 
 ; ================================================================================================================
 ; Font_2A_58F6_Glyph_At_Part
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Glyph font 2A:4000 (32 B = an 8 x
+; 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on
+; roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: end of @ (the Japanese name described the
+; katakana slot).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -599,6 +653,10 @@ Sheet_MiscellaneousStampsJpn_2A_5A86::
 
 ; ================================================================================================================
 ; Font_2A_5DBE_GlyphsEEtoF3
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the small kana / ASCII
+; font (voiced and semi-voiced kana variants among them). glyph bytes of the name / comment font: code c is at
+; 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README 16.27), codes $EE, $EF, $F0, $F1,
+; $F2, $F3 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -622,6 +680,10 @@ Font_2A_5DBE_GlyphsEEtoF3::
 
 ; ================================================================================================================
 ; Font_2A_5E62_GlyphF4
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the small kana / ASCII
+; font (voiced and semi-voiced kana variants among them). glyph bytes of the name / comment font: code c is at
+; 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README 16.27), codes $F4 of
+; roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -637,6 +699,10 @@ Font_2A_5E62_GlyphF4::
 
 ; ================================================================================================================
 ; Font_2A_5E84_GlyphF5
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the small kana / ASCII
+; font (voiced and semi-voiced kana variants among them). glyph bytes of the name / comment font: code c is at
+; 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README 16.27), codes $F5 of
+; roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

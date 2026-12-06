@@ -11133,6 +11133,9 @@ Album_LoadNumeralTileB::
 
 ; ================================================================================================================
 ; StockFace_GetGfxPart_Far
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: A = face set (0-8), C = part
+; (0-2): returns A = bank, HL = address of that part from StockFace_GfxTbl; far-called by the Ball and Run!
+; graphics loaders (Ball_LoadCharacterGfx, Run_LoadCharacterGraphicsA..).
 ; -- cross-references, generated from the code --
 ; Called by: Ball_LoadCharacterGfx, Ball_LoadGfx8D80, DjEd_LoadPerformerTiles8D80, DjEd_LoadPerformerTiles9480,
 ;     DjTitle_LoadPerformerGfx, Run_LoadCharacterGraphicsA, Run_LoadCharacterGraphicsB, Run_LoadCharacterGraphicsC
@@ -11168,6 +11171,9 @@ StockFace_GetGfxPart_Far::
 
 ; ================================================================================================================
 ; StockFace_GfxTbl
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: 9 offsets, then per face set 3 x
+; {lo,hi,bank}: the three expressions ($380 bytes each) of the 8 stock faces in ROM, and set 8 = the Game Face in
+; WRAM ($C000/$C380/$C700).
 ; -- cross-references, generated from the code --
 ; Address taken by: StockFace_GetGfxPart_Far
 ; ================================================================================================================

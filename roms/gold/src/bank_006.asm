@@ -6320,6 +6320,9 @@ Shoot_DrawBrightnessMark::
 
 ; ================================================================================================================
 ; Shoot_BrightnessMarkAddr
+; Game Boy Camera Gold, code not carried from the Japanese layer: From wCamContrastRow: (row - 1) x 200 + 16;
+; called by Mode14_State01_LiveView; 18 of its 19 instructions are the Japanese ones (code_map same / operand);
+; same bytes at the same address in the international ROM.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Math_MulAL, Oam_AddMeta_B01_5D2B
@@ -10438,6 +10441,8 @@ Shoot_PlayShutterSound::
 
 ; ================================================================================================================
 ; Shoot_PlayShutterSound_Tbl7849
+; Game Boy Camera Gold, code not carried from the Japanese layer: Auto: 8 bytes, bytes; referenced by
+; Shoot_PlayShutterSound.; C: the 8 bytes of the Japanese type row are equal here (the change is after the block).
 ; -- cross-references, generated from the code --
 ; Address taken by: Shoot_PlayShutterSound
 ; ================================================================================================================

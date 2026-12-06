@@ -166,6 +166,9 @@ Leftover_21_5019_Gfx_01_4001_FNTOOE1_Part53E3::
 
 ; ================================================================================================================
 ; Leftover_21_5413_LoadRecord
+; DEBAGAME prototype: Leftover load-record header, 6 bytes: 01 01 DD 57 24 00 = type 1, bank $01, load address
+; $57DD, $0024 (36) data bytes after it (equal to this build's bytes there); a record of a build's image as a
+; download stream, in a chain of 21 records (owner 2026-11-22: part of the surrounding assets). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

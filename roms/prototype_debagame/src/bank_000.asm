@@ -130,6 +130,7 @@ RST_38::
 
 ; ================================================================================================================
 ; Vec_VBlank
+; DEBAGAME prototype: Interrupt vector $40: jp VBLANK handler 00:01E3.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -152,6 +153,7 @@ VecFill_00_0043::
 
 ; ================================================================================================================
 ; Vec_LcdStat
+; DEBAGAME prototype: Interrupt vector $48: jp HBLK 00:1250.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -175,6 +177,8 @@ VecFill_00_004B::
 
 ; ================================================================================================================
 ; Vec_Timer
+; DEBAGAME prototype: Interrupt vector $50: jp TIMER_INT 00:1266 (never enabled by a constant write to IE:
+; observed_proto.md).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -198,6 +202,7 @@ VecFill_00_0053::
 
 ; ================================================================================================================
 ; Vec_Serial
+; DEBAGAME prototype: Interrupt vector $58: jp SIO_INT 00:034B.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -221,6 +226,7 @@ VecFill_00_005B::
 
 ; ================================================================================================================
 ; Vec_Joypad
+; DEBAGAME prototype: Interrupt vector $60 (joypad): reti.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -393,6 +399,7 @@ Vec_Joypad::
 
 ; ================================================================================================================
 ; Entry
+; DEBAGAME prototype: Cartridge entry point: nop; jp $0150.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -527,6 +534,8 @@ HeaderGlobalChecksum::
 
 ; ================================================================================================================
 ; RESET
+; DEBAGAME prototype: The boot code: Entry (00:0100), rst $00, rst $08 and the A+B+Select+Start reset (00:01C7)
+; jump here; RESET at $0150 in both old symbol tables (the Japanese ROM calls its own Boot_ColdStart).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Entry, RST_08
 ; Calls: INKEY, MAIN_SUB, VRAM_CLR
@@ -678,6 +687,8 @@ jr_000_01f6:
 
 ; ================================================================================================================
 ; MAIN_SUB
+; DEBAGAME prototype: Developers' name: same code as MAIN_SUB in the old build of table 2A at old 0204 and 35 at
+; old 0204 (124 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: RESET
 ; Calls: BANK_TEST, EMI_MAIN, GAME_INIT, GAME_TITL, MAIN_MENU, PIC_SAVE, PROTECT_TEST, Seq06_MovieMain (+ 6 more)
@@ -815,6 +826,8 @@ jr_000_0279:
 
 ; ================================================================================================================
 ; VBLANK_SUB
+; DEBAGAME prototype: Developers' name: same code as VBLANK_SUB in the old build of table 2A at old 0280 and 35 at
+; old 0280 (63 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_01e3
 ; Calls: Config_PutItem, OamDma_Run, VB_MOVIE, VB_PROTECT, VB_SRAM_AGING, VB_SRAM_MENU
@@ -888,6 +901,9 @@ jr_000_02b8:
 
 ; ================================================================================================================
 ; DATA_MOV
+; DEBAGAME prototype: Developers' name: same code as DATA_MOV in the old build of table 2A at old 02BF and 35 at
+; old 02BF (9 bytes, exact match) (roadmap step 12, 2026-11-15): copies BC bytes from HL to DE (ld a,[hl+] / ld
+; [de],a / inc de / dec bc until BC = 0): a data move.
 ; -- cross-references, generated from the code --
 ; Called by: CB2, Config_PutC0FDFlag, MAKE_CONFIG, MAKE_EMI, MAKE_GALLERY, MAKE_MENU, MAKE_MOVIE, MK_PIC_SAVE (+
 ;     11 more)
@@ -910,6 +926,9 @@ DATA_MOV::
 
 ; ================================================================================================================
 ; DMACLR
+; DEBAGAME prototype: Developers' name: same code as DMACLR in the old build of table 2A at old 02C8 and 35 at old
+; 05CF (11 bytes, exact match) (roadmap step 12, 2026-11-15): xor a, then $A0 bytes of zeros at wOBJRAM (the OAM
+; shadow, 40 sprites): a DMA buffer clear.
 ; -- cross-references, generated from the code --
 ; Called by: BankTest_InitScreen, GAME_INIT, MAKE_CONFIG, MAKE_EMI, MAKE_GALLERY, MAKE_MENU, MAKE_MOVIE,
 ;     MK_PIC_SAVE (+ 6 more)
@@ -934,6 +953,8 @@ jr_000_02c8:
 
 ; ================================================================================================================
 ; LCDCOFF
+; DEBAGAME prototype: Developers' name: same code as LCDCOFF in the old build of table 2A at old 02D3 and 35 at
+; old 05DA (25 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: AGING_ERROR, BANK_TEST, BankTest_InitScreen, DUMP_1MEN, GAME_INIT, MAKE_CONFIG, MAKE_EMI,
 ;     MAKE_GALLERY (+ 8 more)
@@ -964,6 +985,8 @@ jr_000_02d5:
 
 ; ================================================================================================================
 ; INKEY
+; DEBAGAME prototype: Developers' name: same code as INKEY in the old build of table 2A at old 02EC and 35 at old
+; 05F3 (49 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: RESET
 ; Reads: hCNT1
@@ -1032,6 +1055,8 @@ CLRCHR_SET::
 
 ; ================================================================================================================
 ; VRAM_CLR
+; DEBAGAME prototype: Developers' name: same code as VRAM_CLR in the old build of table 2A at old 0341 and 35 at
+; old 0648 (16 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: BankTest_InitScreen, GAME_INIT, MAKE_CONFIG, MAKE_EMI, MAKE_GALLERY, MAKE_MENU, MAKE_MOVIE,
 ;     MK_PROTECT (+ 5 more)
@@ -1057,6 +1082,8 @@ jr_000_0343:
 
 ; ================================================================================================================
 ; SIO_INT
+; DEBAGAME prototype: Developers' name: same code as SIO_INT in the old build of table 2A at old 0351 (65 bytes,
+; masked match).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Vec_Serial
 ; Reads: wN_COM_FLG
@@ -1124,6 +1151,8 @@ Jump_000_0387:
 
 ; ================================================================================================================
 ; GAME_INIT
+; DEBAGAME prototype: Developers' name: same code as GAME_INIT in the old build of table 2A at old 0392 and 35 at
+; old 0658 (31 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: BGP_DEF_SET, DMACLR, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, SET_DITH_MATRIX, TITL_GAMEN, VRAM_CLR
@@ -1197,6 +1226,9 @@ jr_000_0398:
 
 ; ================================================================================================================
 ; OBJP_DEF_SET
+; DEBAGAME prototype: Developers' name: same code as OBJP_DEF_SET in the old build of table 2A at old 0419 and 35
+; at old 0713 (13 bytes, exact match) (roadmap step 12, 2026-11-15): writes $E4 to OBP0 and OBP1 and to their
+; shadows hOBP0W / hOBP1W: the default object palettes.
 ; -- cross-references, generated from the code --
 ; Called by: GAME_INIT, MAKE_CONFIG, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_DATA, MK_SRAM_DUMP,
 ;     MK_SRAM_MENU (+ 2 more)
@@ -1218,6 +1250,9 @@ OBJP_DEF_SET::
 
 ; ================================================================================================================
 ; BGP_DEF_SET
+; DEBAGAME prototype: Developers' name: in table $2A BGP_DEF_SET stands at old $0426, 2 bytes before BGP_SET (old
+; $0428), as here (00:0420 / 00:0422); ld a,$E4; then BGP_SET writes it to BGP and to its shadow (the hand name
+; was Bgp_SetDefault until 2026-11-29).
 ; -- cross-references, generated from the code --
 ; Called by: GAME_INIT, MAKE_CONFIG, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_DATA, MK_SRAM_DUMP,
 ;     MK_SRAM_MENU (+ 2 more)
@@ -1231,6 +1266,8 @@ BGP_DEF_SET::
 
 ; ================================================================================================================
 ; BGP_SET
+; DEBAGAME prototype: Developers' name: same code as BGP_SET in the old build of table 2A at old 0428 and 35 at
+; old 0722 (5 bytes, exact match) (roadmap step 12, 2026-11-15): writes A to BGP and to its shadow hBGPW.
 ; -- cross-references, generated from the code --
 ; Writes: hBGPW
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -1258,6 +1295,9 @@ BGP_CHG::
 
 ; ================================================================================================================
 ; SCYX_SET0
+; DEBAGAME prototype: Developers' name: same code as SCYX_SET0 in the old build of table 2A at old 0434 and 35 at
+; old 072E (15 bytes, exact match) (roadmap step 12, 2026-11-15): writes 0 to SCY and SCX and to their shadows
+; (hSCYW, hSCYD, hSCXW).
 ; -- cross-references, generated from the code --
 ; Called by: GAME_INIT, MAKE_CONFIG, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_DATA, MK_SRAM_DUMP,
 ;     MK_SRAM_MENU (+ 2 more)
@@ -1319,6 +1359,8 @@ MEN_FADE_CLR::
 
 ; ================================================================================================================
 ; MenFade_Start
+; DEBAGAME prototype: (roadmap step 12, 2026-11-15): writes 1 to wMEN_FADE_F ($C0A1, MEN_FADE_F in both old symbol
+; tables), which MEN_FADE_END clears: the start of the menu fade.
 ; -- cross-references, generated from the code --
 ; Called by: GAME_TITL
 ; Writes: wMEN_FADE_F
@@ -1334,6 +1376,8 @@ MenFade_Start::
 
 ; ================================================================================================================
 ; MEN_FADE
+; DEBAGAME prototype: Developers' name: same code as MEN_FADE in the old build of table 2A at old 0466 and 35 at
+; old 0760 (54 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: GAME_TITL
 ; Calls: MEN_FADE_DEC
@@ -1386,6 +1430,9 @@ jr_000_0472:
 
 ; ================================================================================================================
 ; MEN_FADE_END
+; DEBAGAME prototype: Developers' name: same code as MEN_FADE_END in the old build of table 2A at old 049C and 35
+; at old 0796 (10 bytes, exact match) (roadmap step 12, 2026-11-15): clears wMEN_FADE_F (the flag MenFade_Start
+; sets) and sets wMEN_CHG_F to 1: the end of the menu fade.
 ; -- cross-references, generated from the code --
 ; Jumped to from: MEN_FADE
 ; Writes: wMEN_CHG_F, wMEN_FADE_F
@@ -1404,6 +1451,8 @@ MEN_FADE_END::
 
 ; ================================================================================================================
 ; MEN_FADE_DEC
+; DEBAGAME prototype: Developers' name: same code as MEN_FADE_DEC in the old build of table 2A at old 04A6 and 35
+; at old 07A0 (26 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: MEN_FADE
 ; ================================================================================================================
@@ -1438,6 +1487,8 @@ jr_000_04ab:
 
 ; ================================================================================================================
 ; TITL_GAMEN
+; DEBAGAME prototype: Developers' name: same code as TITL_GAMEN in the old build of table 2A at old 04C0 and 35 at
+; old 07BA (37 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: GAME_INIT
 ; Calls: DATA_MOV
@@ -1476,6 +1527,8 @@ TITLE_OBJ::
 
 ; ================================================================================================================
 ; GAME_TITL
+; DEBAGAME prototype: Developers' name: same code as GAME_TITL in the old build of table 2A at old 04F5 and 35 at
+; old 07EF (84 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: MAKE_MENU, MEN_FADE, MenFade_Start
@@ -1536,6 +1589,8 @@ jr_000_0543:
 
 ; ================================================================================================================
 ; MAKE_MENU
+; DEBAGAME prototype: Developers' name: same code as MAKE_MENU in the old build of table 2A at old 054A and 35 at
+; old 0844 (43 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: BANK_TEST, EMI_MAIN, GAME_TITL, PROTECT_TEST, Seq06_MovieMain, Seq0D_GalleryMain, SRAM_MENU
 ; Calls: DATA_MOV, DMACLR, LCDCOFF, VRAM_CLR
@@ -1565,6 +1620,8 @@ MAKE_MENU::
 
 ; ================================================================================================================
 ; WANKO
+; DEBAGAME prototype: Developers' name: same code as WANKO in the old build of table 2A at old 0575 and 35 at old
+; 086F (58 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Calls: BGP_DEF_SET, OBJP_DEF_SET, SCYX_SET0
 ; Reads: hR0, wINF_CUR
@@ -1618,6 +1675,9 @@ jr_000_0583:
 
 ; ================================================================================================================
 ; MKMENU_END
+; DEBAGAME prototype: Developers' name: same code as MKMENU_END in the old build of table 2A at old 05AF and 35 at
+; old 08A9 (12 bytes, exact match) (roadmap step 12, 2026-11-15): sets wGAME_SEQ to SEQ_MAIN_MENU and restores the
+; ROM bank pushed by the menu (hBANK_BUF, $2100): the end of a menu.
 ; -- cross-references, generated from the code --
 ; Writes: hBANK_BUF, wGAME_SEQ
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -1637,6 +1697,8 @@ MKMENU_END::
 
 ; ================================================================================================================
 ; MAIN_MENU
+; DEBAGAME prototype: Developers' name: same code as MAIN_MENU in the old build of table 2A at old 05BB and 35 at
+; old 08B5 (166 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: BankTest_InitScreen, DOG_ANIME, MAKE_EMI, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_MENU
@@ -1777,6 +1839,8 @@ jr_000_065a:
 
 ; ================================================================================================================
 ; DOG_ANIME
+; DEBAGAME prototype: Developers' name: same code as DOG_ANIME in the old build of table 2A at old 0661 and 35 at
+; old 095B (70 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_MENU
 ; Reads: hOBJ_CT, hOBJ_CT2
@@ -1860,6 +1924,8 @@ Unreached_00_06A1::
 
 ; ================================================================================================================
 ; BankTest_InitScreen
+; DEBAGAME prototype: (roadmap step 12, 2026-11-15): calls LCDCOFF, VRAM_CLR and DMACLR, then goes on into the
+; BANK screen setup; one caller (call z at 00:0611).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_MENU
 ; Calls: DMACLR, LCDCOFF, VRAM_CLR
@@ -1874,6 +1940,8 @@ BankTest_InitScreen::
 
 ; ================================================================================================================
 ; CB2
+; DEBAGAME prototype: Developers' name: same code as CB2 in the old build of table 2A at old 06B3 and 35 at old
+; 09AD (53 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Calls: DATA_MOV
 ; Reads: hBANK_BUF
@@ -1911,6 +1979,8 @@ CB2::
 
 ; ================================================================================================================
 ; BANK_TEST
+; DEBAGAME prototype: Developers' name: same code as BANK_TEST in the old build of table 2A at old 06E8 and 35 at
+; old 09E2 (85 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: LCDCOFF, MAKE_MENU
@@ -1981,6 +2051,8 @@ jr_000_0726:
 
 ; ================================================================================================================
 ; TEST4M
+; DEBAGAME prototype: Developers' name: same code as TEST4M in the old build of table 2A at old 073D and 35 at old
+; 0A37 (72 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Jumped to from: BANK_TEST
 ; Calls: LCDCOFF
@@ -2041,6 +2113,8 @@ jr_000_077b:
 
 ; ================================================================================================================
 ; MK_SRAM_MENU
+; DEBAGAME prototype: Developers' name: same code as MK_SRAM_MENU in the old build of table 2A at old 0786 and 35
+; at old 0A80 (105 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_MENU, SRAM_DATA_SEL, SRAM_DUMP
 ; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
@@ -2112,6 +2186,8 @@ jr_000_07ba:
 
 ; ================================================================================================================
 ; SRAM_MENU
+; DEBAGAME prototype: Developers' name: same code as SRAM_MENU in the old build of table 2A at old 07EF and 35 at
+; old 0AE9 (122 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: KAO_ANIME, MAKE_MENU, MK_SRAM_DATA, MK_SRAM_DUMP, SRAM_VERIFY, SRAM_WRITE
@@ -2215,6 +2291,8 @@ jr_000_0862:
 
 ; ================================================================================================================
 ; VB_SRAM_MENU
+; DEBAGAME prototype: Developers' name: same code as VB_SRAM_MENU in the old build of table 2A at old 0869 and 35
+; at old 0B63 (78 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: VBLANK_SUB
 ; Reads: wOK_FLAG
@@ -2273,6 +2351,8 @@ jr_000_08b1:
 
 ; ================================================================================================================
 ; SRAM_VERIFY
+; DEBAGAME prototype: Developers' name: same code as SRAM_VERIFY in the old build of table 2A at old 08B8 and 35
+; at old 0BB2 (72 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: SRAM_MENU
 ; Reads: hVBFLG
@@ -2346,6 +2426,8 @@ jr_000_08f4:
 
 ; ================================================================================================================
 ; SRAM_WRITE
+; DEBAGAME prototype: Developers' name: same code as SRAM_WRITE in the old build of table 2A at old 0900 and 35 at
+; old 0BFA (56 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: SRAM_MENU
 ; Reads: hVBFLG
@@ -2406,6 +2488,8 @@ jr_000_092c:
 
 ; ================================================================================================================
 ; MK_SRAM_DATA
+; DEBAGAME prototype: Developers' name: same code as MK_SRAM_DATA in the old build of table 2A at old 0938 and 35
+; at old 0C32 (93 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: SRAM_AGING, SRAM_MENU
 ; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
@@ -2465,6 +2549,8 @@ MK_SRAM_DATA::
 
 ; ================================================================================================================
 ; SRAM_DATA_SEL
+; DEBAGAME prototype: Developers' name: same code as SRAM_DATA_SEL in the old build of table 2A at old 0995 and 35
+; at old 0C8F (86 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: KAO_ANIME, MK_SRAM_AGING, MK_SRAM_MENU
@@ -2540,6 +2626,8 @@ jr_000_09e4:
 
 ; ================================================================================================================
 ; KAO_ANIME
+; DEBAGAME prototype: Developers' name: same code as KAO_ANIME in the old build of table 2A at old 09EB and 35 at
+; old 0CE5 (132 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: PROTECT_TEST, SRAM_DATA_SEL, SRAM_MENU
 ; Reads: hOBJ_CT2
@@ -2654,6 +2742,8 @@ jr_000_0a68:
 
 ; ================================================================================================================
 ; MK_SRAM_AGING
+; DEBAGAME prototype: Developers' name: same code as MK_SRAM_AGING in the old build of table 2A at old 0A6F and 35
+; at old 0D69 (95 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: SRAM_DATA_SEL
 ; Calls: DATA_MOV, DMACLR, LCDCOFF, VRAM_CLR
@@ -2721,6 +2811,9 @@ jr_000_0ac6:
 
 ; ================================================================================================================
 ; PAT_SET
+; DEBAGAME prototype: Developers' name: same code as PAT_SET in the old build of table 2A at old 0ACE and 35 at
+; old 0DC8 (10 bytes, exact match) (roadmap step 12, 2026-11-15): copies 11 bytes from HL to BC; its callers at
+; 00:0A9D-0AC1 pass PAT_DEC, PAT_0F, PAT_5A, PAT_00 and PAT_FF: it sets the aging pattern names.
 ; -- cross-references, generated from the code --
 ; Jumped to from: MK_SRAM_AGING
 ; ================================================================================================================
@@ -2742,6 +2835,8 @@ jr_000_0aca:
 
 ; ================================================================================================================
 ; PAT_END
+; DEBAGAME prototype: Developers' name: same code as PAT_END in the old build of table 2A at old 0AD8 and 35 at
+; old 0DD2 (56 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Jumped to from: MK_SRAM_AGING
 ; Calls: BGP_DEF_SET, OBJP_DEF_SET, SCYX_SET0
@@ -2851,6 +2946,8 @@ PAT_FF::
 
 ; ================================================================================================================
 ; SRAM_AGING
+; DEBAGAME prototype: Developers' name: same code as SRAM_AGING in the old build of table 2A at old 0B47 and 35 at
+; old 0E41 (148 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: AGE_DEC, Aging_FillSram, MK_SRAM_DATA
@@ -2976,6 +3073,8 @@ jr_000_0bd4:
 
 ; ================================================================================================================
 ; AGE_DEC
+; DEBAGAME prototype: Developers' name: same code as AGE_DEC in the old build of table 2A at old 0BDB and 35 at
+; old 0ED5 (123 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: SRAM_AGING
 ; Writes: wE_ADDR_H, wE_ADDR_L, wE_BANK, wE_DATA, wR_DATA
@@ -3092,6 +3191,8 @@ jr_000_0c40:
 
 ; ================================================================================================================
 ; Aging_FillSram
+; DEBAGAME prototype: For SRAM bank D: writes the pattern B,B,C,C over $A000-$BFFF (ld [$4000],d; ld [hl+],a ...);
+; called by SRAM_AGING four times.
 ; -- cross-references, generated from the code --
 ; Called by: SRAM_AGING
 ; Writes: wE_ADDR_H, wE_ADDR_L, wE_BANK, wE_DATA, wR_DATA
@@ -3210,6 +3311,8 @@ Unreached_00_0CC0::
 
 ; ================================================================================================================
 ; AGING_ERROR
+; DEBAGAME prototype: Developers' name: same code as AGING_ERROR in the old build of table 2A at old 0CC7 and 35
+; at old 0FC1 (55 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Jumped to from: AGE_DEC, Aging_FillSram
 ; Calls: LCDCOFF, PUT_BYTE
@@ -3250,6 +3353,8 @@ AGING_ERROR::
 
 ; ================================================================================================================
 ; PUT_BYTE
+; DEBAGAME prototype: Developers' name: same code as PUT_BYTE in the old build of table 2A at old 0CFE and 35 at
+; old 0FF8 (19 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: AGING_ERROR, DUMP_1MEN
 ; ================================================================================================================
@@ -3273,6 +3378,8 @@ PUT_BYTE::
 
 ; ================================================================================================================
 ; VB_SRAM_AGING
+; DEBAGAME prototype: Developers' name: same code as VB_SRAM_AGING in the old build of table 2A at old 0D11 and 35
+; at old 100B (48 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: VBLANK_SUB
 ; Reads: wAGE_CNT_H, wAGE_CNT_L
@@ -3309,6 +3416,8 @@ VB_SRAM_AGING::
 
 ; ================================================================================================================
 ; MK_SRAM_DUMP
+; DEBAGAME prototype: Developers' name: same code as MK_SRAM_DUMP in the old build of table 2A at old 0D41 and 35
+; at old 103B (71 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: SRAM_MENU
 ; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, DUMP_1MEN, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
@@ -3351,6 +3460,8 @@ MK_SRAM_DUMP::
 
 ; ================================================================================================================
 ; SRAM_DUMP
+; DEBAGAME prototype: Developers' name: same code as SRAM_DUMP in the old build of table 2A at old 0D88 and 35 at
+; old 1082 (167 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: DUMP_1MEN, MK_SRAM_MENU
@@ -3506,6 +3617,8 @@ jr_000_0e28:
 
 ; ================================================================================================================
 ; PUT_BYTE2
+; DEBAGAME prototype: Developers' name: same code as PUT_BYTE2 in the old build of table 2A at old 0E2F and 35 at
+; old 1129 (19 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: DUMP_1MEN
 ; ================================================================================================================
@@ -3529,6 +3642,8 @@ PUT_BYTE2::
 
 ; ================================================================================================================
 ; PUT_BYTE3
+; DEBAGAME prototype: Developers' name: same code as PUT_BYTE3 in the old build of table 2A at old 0E42 and 35 at
+; old 113C (19 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: DUMP_1MEN
 ; ================================================================================================================
@@ -3552,6 +3667,8 @@ PUT_BYTE3::
 
 ; ================================================================================================================
 ; DUMP_1MEN
+; DEBAGAME prototype: Developers' name: same code as DUMP_1MEN in the old build of table 2A at old 0E55 and 35 at
+; old 114F (80 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_0e15, MK_SRAM_DUMP, SRAM_DUMP
 ; Calls: LCDCOFF, PUT_BYTE, PUT_BYTE2, PUT_BYTE3
@@ -3619,6 +3736,8 @@ jr_000_0e7b:
 
 ; ================================================================================================================
 ; MAKE_MOVIE
+; DEBAGAME prototype: Developers' name: same code as MAKE_MOVIE in the old build of table 2A at old 0EA5 (107
+; bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1c9b, MAIN_MENU, PIC_SAVE, Seq09_ConfigMain
 ; Calls: AKARUSA_HYOUJI, BGP_DEF_SET, BUNKATU_HYOUJI, CONTRAST_HYOUJI, DATA_MOV, DMACLR, LCDCOFF, Obj_PutHexDigits
@@ -3677,6 +3796,8 @@ MAKE_MOVIE::
 
 ; ================================================================================================================
 ; PARA_SET
+; DEBAGAME prototype: Developers' name: same code as PARA_SET in the old build of table 2A at old 0F10 (102 bytes,
+; masked match).
 ; -- cross-references, generated from the code --
 ; Calls: GET_A_IMMAGE, ParaSet_ByMode, Sensor_FillDitherFlat, SET_DITH_MATRIX
 ; Reads: wB_CNTR0, wB_MODE, wCONTRAST, wDITHER
@@ -3739,6 +3860,8 @@ jr_000_0f3f:
 
 ; ================================================================================================================
 ; Seq06_MovieMain
+; DEBAGAME prototype: GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06,
+; port/menu_paths_proto.csv).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: BUNKATU_HYOUJI, MAKE_CONFIG, MAKE_MENU, Obj_PutHexDigits
@@ -3877,6 +4000,7 @@ Leftover_00_0FF2_MOVIE_MODE_VariantPart4F83::
 
 ; ================================================================================================================
 ; Seq06_MovieMain_Part101F
+; DEBAGAME prototype: Continuation of Seq06_MovieMain after a data label or a never-traced byte.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Jump_000_0fba
 ; Calls: CONTRAST_HYOUJI, SET_DITH_MATRIX
@@ -3983,6 +4107,8 @@ jr_000_1077:
 
 ; ================================================================================================================
 ; GET_A_IMMAGE
+; DEBAGAME prototype: Developers' name: same code as GET_A_IMMAGE in the old build of table 2A at old 109A (49
+; bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1077, PARA_SET
 ; Calls: Akarusa_Apply, CHANGE_PALETTE, ImageCopy_Dispatch, WAIT_DONE_VBLNK
@@ -4018,6 +4144,8 @@ jr_000_109a:
 
 ; ================================================================================================================
 ; CHANGE_PALETTE
+; DEBAGAME prototype: Developers' name: same code as CHANGE_PALETTE in the old build of table 2A at old 10CB (97
+; bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: GET_A_IMMAGE
 ; Takes the address of: wB_ADR
@@ -4148,6 +4276,8 @@ PUT_BYTE_OBJ::
 
 ; ================================================================================================================
 ; AKARUSA_HYOUJI
+; DEBAGAME prototype: Developers' name: same code as AKARUSA_HYOUJI in the old build of table 2A at old 114F (31
+; bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1055, Jump_000_1066, MAKE_MOVIE
 ; Takes the address of: wAKARUSA_HYOUJI_C01C
@@ -4181,6 +4311,8 @@ AKARUSA_HYOUJI::
 
 ; ================================================================================================================
 ; CONTRAST_HYOUJI
+; DEBAGAME prototype: Developers' name: same code as CONTRAST_HYOUJI in the old build of table 2A at old 116E (34
+; bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: MAKE_MOVIE, Seq06_MovieMain_Part101F
 ; Takes the address of: wCONTRAST_HYOUJI_C024, wCONTRAST_HYOUJI_C044
@@ -4215,6 +4347,8 @@ CONTRAST_HYOUJI::
 
 ; ================================================================================================================
 ; BUNKATU_HYOUJI
+; DEBAGAME prototype: Developers' name: same code as BUNKATU_HYOUJI in the old build of table 2A at old 1190 (34
+; bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: MAKE_MOVIE, Seq06_MovieMain
 ; Takes the address of: wBUNKATU_HYOUJI_C028, wBUNKATU_HYOUJI_C048
@@ -4249,6 +4383,9 @@ BUNKATU_HYOUJI::
 
 ; ================================================================================================================
 ; Obj_PutHexDigits
+; DEBAGAME prototype: (roadmap step 12, 2026-11-15): writes two OAM entries from $C02C (Y $10, X $30, then X + 8)
+; whose tiles are the high and low nibbles of A: the hex digits drawn as sprites ("3A" top left of
+; screens/screen_06_00.png, MOVIE TEST).
 ; -- cross-references, generated from the code --
 ; Called by: MAKE_MOVIE, Seq06_MovieMain
 ; Reads: wTEST1, wTEST2
@@ -4339,6 +4476,8 @@ Unreached_00_1207::
 
 ; ================================================================================================================
 ; H_BLANK_TX
+; DEBAGAME prototype: Developers' name: same code as H_BLANK_TX in the old build of table 2A at old 120E and 35 at
+; old 1857 (72 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_0fba
 ; Reads: hR0, wIMMAGE_ADD_H, wIMMAGE_ADD_L, wVRAM_ADD_H, wVRAM_ADD_L
@@ -4405,6 +4544,9 @@ jr_000_1232:
 
 ; ================================================================================================================
 ; HBLK
+; DEBAGAME prototype: Developers' name: same code as HBLK in the old build of table 2A at old 1256 and 35 at old
+; 189F (14 bytes, exact match) (roadmap step 12, 2026-11-15): the LCD STAT handler (vector $48 jumps here): writes
+; B, C, D, E at HL, sets wHBLANK_F, reti.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Vec_LcdStat
 ; Writes: wHBLANK_F
@@ -4429,6 +4571,9 @@ HBLK::
 
 ; ================================================================================================================
 ; WAIT_DONE_VBLNK
+; DEBAGAME prototype: Developers' name: same code as WAIT_DONE_VBLNK in the old build of table 2A at old 1264 and
+; 35 at old 18AD (8 bytes, masked match) (roadmap step 12, 2026-11-15): loops until LY is 0: waits for the end of
+; VBlank.
 ; -- cross-references, generated from the code --
 ; Called by: GET_A_IMMAGE, Jump_000_1077
 ; ================================================================================================================
@@ -4445,6 +4590,9 @@ WAIT_DONE_VBLNK::
 
 ; ================================================================================================================
 ; TIMER_INT
+; DEBAGAME prototype: Developers' name: same code as TIMER_INT in the old build of table 2A at old 126C and 35 at
+; old 18B5 (5 bytes, exact match) (roadmap step 12, 2026-11-15): the timer handler (vector $50 jumps here):
+; increments wTIME_CT, reti.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Vec_Timer
 ; Takes the address of: wTIME_CT
@@ -4461,6 +4609,9 @@ TIMER_INT::
 
 ; ================================================================================================================
 ; VB_MOVIE
+; DEBAGAME prototype: Developers' name: same code as VB_MOVIE in the old build of table 2A at old 1271 and 35 at
+; old 18BA (10 bytes, exact match) (roadmap step 12, 2026-11-15): calls the OAM DMA routine in HRAM ($FFB6,
+; DMADATA) and tests wDRAWING_F: VBlank work.
 ; -- cross-references, generated from the code --
 ; Called by: VBLANK_SUB
 ; Reads: wDRAWING_F
@@ -4480,6 +4631,8 @@ VB_MOVIE::
 
 ; ================================================================================================================
 ; MAKE_CONFIG
+; DEBAGAME prototype: Developers' name: same code as MAKE_CONFIG in the old build of table 2A at old 127B (135
+; bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Seq06_MovieMain
 ; Calls: BGP_DEF_SET, CONF_SET_OBJ, Config_PutC0FDFlag, Config_PutHexC0F9, DATA_MOV, DMACLR, LCDCOFF, OBJP_DEF_SET
@@ -4550,6 +4703,8 @@ MAKE_CONFIG::
 
 ; ================================================================================================================
 ; Seq09_ConfigMain
+; DEBAGAME prototype: GAME_SEQ $09 handler of MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST ->
+; GAME_SEQ $09, port/menu_paths_proto.csv).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: MAKE_MOVIE
@@ -5008,6 +5163,8 @@ jr_000_1521:
 
 ; ================================================================================================================
 ; Config_PutItem
+; DEBAGAME prototype: (roadmap step 12, 2026-11-15): dispatches on hR0 ($FF88) to the PUT_ routines of the
+; settings screen (1: PUT_DITH_PAT; 2: PUT_MODE, PUT_VREF; 3: PUT_EDGE, PUT_VREF; 4: PUT_VREF ...).
 ; -- cross-references, generated from the code --
 ; Called by: VBLANK_SUB
 ; Calls: PUT_DITH_PAT
@@ -5037,6 +5194,7 @@ Unreached_00_1533::
 
 ; ================================================================================================================
 ; Config_PutItem_Part1535
+; DEBAGAME prototype: Continuation of Config_PutItem after a data label or a never-traced byte.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Config_PutItem
 ; Calls: Config_PutC0FDFlag, Config_PutHexC0F9, PUT_CHG_T, PUT_EDGE, PUT_MODE, PUT_OFS, PUT_PALETTE, PUT_VREF
@@ -5112,6 +5270,8 @@ jr_000_1589:
 
 ; ================================================================================================================
 ; CONF_SET_OBJ
+; DEBAGAME prototype: Developers' name: same code as CONF_SET_OBJ in the old build of table 2A at old 1569 (173
+; bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_13d3, Jump_000_1461, MAKE_CONFIG
 ; Calls: ParaSet_ByMode
@@ -5228,6 +5388,7 @@ CONF_SET_OBJ::
 
 ; ================================================================================================================
 ; Stub_Ret_163A
+; DEBAGAME prototype: A lone ret (the byte before PUT_MODE), called twice.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_13d3, Jump_000_1461
 ; ================================================================================================================
@@ -5239,6 +5400,8 @@ Stub_Ret_163A::
 
 ; ================================================================================================================
 ; PUT_MODE
+; DEBAGAME prototype: Developers' name: same code as PUT_MODE in the old build of table 2A at old 1617 (37 bytes,
+; masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Calls: DATA_MOV
@@ -5272,6 +5435,8 @@ jr_000_164d:
 
 ; ================================================================================================================
 ; PUT_EDGE
+; DEBAGAME prototype: Developers' name: same code as PUT_EDGE in the old build of table 2A at old 163C (39 bytes,
+; masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Calls: DATA_MOV
@@ -5306,6 +5471,8 @@ jr_000_1674:
 
 ; ================================================================================================================
 ; PUT_VREF
+; DEBAGAME prototype: Developers' name: same code as PUT_VREF in the old build of table 2A at old 1663 (37 bytes,
+; masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Calls: DATA_MOV
@@ -5339,6 +5506,8 @@ jr_000_1699:
 
 ; ================================================================================================================
 ; Config_PutC0FDFlag
+; DEBAGAME prototype: (roadmap step 12, 2026-11-15): prints one of two entries of ZERO0 ($1911, step $1C) chosen
+; by bit 7 of wB_CNTR5 ($C0FD).
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Calls: DATA_MOV
@@ -5380,6 +5549,9 @@ jr_000_16c5:
 
 ; ================================================================================================================
 ; PUT_PALETTE
+; DEBAGAME prototype: Developers' name: same code as PUT_PALETTE in the old build of table 2A at old 16AA (14
+; bytes, exact match) (roadmap step 12, 2026-11-15): writes wPALETTE + $80 and + $90 to the BG map at $9A06 /
+; $9A26: the palette setting shown as two tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Reads: wPALETTE
@@ -5399,6 +5571,8 @@ PUT_PALETTE::
 
 ; ================================================================================================================
 ; PUT_CHG_T
+; DEBAGAME prototype: Developers' name: same code as PUT_CHG_T in the old build of table 2A at old 16B8 and 35 at
+; old 1F60 (65 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Reads: wB_CNTR2, wB_CNTR3
@@ -5438,6 +5612,8 @@ PUT_CHG_T::
 
 ; ================================================================================================================
 ; PUT_OFS
+; DEBAGAME prototype: Developers' name: same code as PUT_OFS in the old build of table 2A at old 16F9 and 35 at
+; old 1FA1 (54 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Reads: wB_CNTR5
@@ -5478,6 +5654,7 @@ jr_000_1734:
 
 ; ================================================================================================================
 ; Config_PutHexC0F9
+; DEBAGAME prototype: Writes the two nibbles of $C0F9 as tiles $80+n to BG $9946 / $9966.
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Reads: wB_CNTR1
@@ -5503,6 +5680,8 @@ Config_PutHexC0F9::
 
 ; ================================================================================================================
 ; PUT_DITH_PAT
+; DEBAGAME prototype: Developers' name: same code as PUT_DITH_PAT in the old build of table 2A at old 1750 and 35
+; at old 1FF8 (35 bytes, masked match); other names on this address: PUT_REV, PUT_ZERO.
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem, MAKE_CONFIG
 ; Calls: DATA_MOV
@@ -5649,6 +5828,8 @@ CONF_OBJ_PAT::
 
 ; ================================================================================================================
 ; MK_PROTECT
+; DEBAGAME prototype: Developers' name: same code as MK_PROTECT in the old build of table 2A at old 197F and 35 at
+; old 257B (96 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_MENU
 ; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
@@ -5709,6 +5890,8 @@ MK_PROTECT::
 
 ; ================================================================================================================
 ; PROTECT_TEST
+; DEBAGAME prototype: Developers' name: same code as PROTECT_TEST in the old build of table 2A at old 19DF and 35
+; at old 25DB (112 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: KAO_ANIME, MAKE_MENU, OFF_TEST, ON_TEST, PROT_TEST
@@ -5805,6 +5988,8 @@ jr_000_1a7c:
 
 ; ================================================================================================================
 ; PROT_TEST
+; DEBAGAME prototype: Developers' name: same code as PROT_TEST in the old build of table 2A at old 1A4F and 35 at
+; old 264B (58 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: PROTECT_TEST
 ; Writes: wOK_FLAG
@@ -5862,6 +6047,8 @@ jr_000_1ab0:
 
 ; ================================================================================================================
 ; OFF_TEST
+; DEBAGAME prototype: Developers' name: same code as OFF_TEST in the old build of table 2A at old 1A89 and 35 at
+; old 2685 (63 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: PROTECT_TEST
 ; Writes: wOK_FLAG
@@ -5921,6 +6108,8 @@ jr_000_1aef:
 
 ; ================================================================================================================
 ; ON_TEST
+; DEBAGAME prototype: Developers' name: same code as ON_TEST in the old build of table 2A at old 1AC8 and 35 at
+; old 26C4 (63 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: PROTECT_TEST
 ; Writes: wOK_FLAG
@@ -5980,6 +6169,8 @@ jr_000_1b2e:
 
 ; ================================================================================================================
 ; VB_PROTECT
+; DEBAGAME prototype: Developers' name: same code as VB_PROTECT in the old build of table 2A at old 1B07 and 35 at
+; old 2703 (125 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: VBLANK_SUB
 ; Reads: wOK_FLAG
@@ -6067,6 +6258,8 @@ jr_000_1bb1:
 
 ; ================================================================================================================
 ; MK_PIC_SAVE
+; DEBAGAME prototype: Developers' name: same code as MK_PIC_SAVE in the old build of table 2A at old 1B84 and 35
+; at old 2780 (24 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Jump_000_0fba
 ; Calls: DATA_MOV, DMACLR
@@ -6089,6 +6282,8 @@ MK_PIC_SAVE::
 
 ; ================================================================================================================
 ; PIC_SAVE
+; DEBAGAME prototype: Developers' name: same code as PIC_SAVE in the old build of table 2A at old 1B9C and 35 at
+; old 2798 (220 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: DATA_MOV, DMACLR, MAKE_MOVIE, PICT_SAVE_GO, PUT_BYTE_OBJ2
@@ -6269,6 +6464,8 @@ Jump_000_1c9b:
 
 ; ================================================================================================================
 ; PICT_SAVE_GO
+; DEBAGAME prototype: Developers' name: same code as PICT_SAVE_GO in the old build of table 2A at old 1C78 and 35
+; at old 2874 (38 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: PIC_SAVE
 ; Calls: Copy_Pages
@@ -6301,6 +6498,8 @@ jr_000_1cb9:
 
 ; ================================================================================================================
 ; PUT_BYTE_OBJ2
+; DEBAGAME prototype: Developers' name: same code as PUT_BYTE_OBJ2 in the old build of table 2A at old 1C9E and 35
+; at old 289A (49 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: PIC_SAVE
 ; Reads: hR0, hR1
@@ -6421,6 +6620,8 @@ SAVESIMASITA::
 
 ; ================================================================================================================
 ; MAKE_GALLERY
+; DEBAGAME prototype: Developers' name: same code as MAKE_GALLERY in the old build of table 2A at old 1D33 and 35
+; at old 292F (124 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_MENU
 ; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, GALLERY_OBJ_SET, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
@@ -6492,6 +6693,8 @@ jr_000_1da2:
 
 ; ================================================================================================================
 ; Seq0D_GalleryMain
+; DEBAGAME prototype: GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D,
+; port/menu_paths_proto.csv).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: GALLERY_OBJ_SET, MAKE_MENU
@@ -6601,6 +6804,9 @@ jr_000_1e4b:
 
 ; ================================================================================================================
 ; PUT_PICTURE
+; DEBAGAME prototype: Developers' name: same code as PUT_PICTURE in the old build of table 2A at old 1E32 and 35
+; at old 2A2E (15 bytes, masked match) (roadmap step 12, 2026-11-15): while wVRAM_ADD_H is below $96 calls
+; H_BLANK_TX2 (the H-blank picture transfer), then clears wPP_FLAG: puts the picture into VRAM.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Seq0D_GalleryMain
 ; Calls: H_BLANK_TX2
@@ -6628,6 +6834,8 @@ jr_000_1e68:
 
 ; ================================================================================================================
 ; H_BLANK_TX2
+; DEBAGAME prototype: Developers' name: same code as H_BLANK_TX2 in the old build of table 2A at old 1E42 and 35
+; at old 2A3E (84 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: PUT_PICTURE
 ; Writes: hR0
@@ -6706,6 +6914,8 @@ jr_000_1e9d:
 
 ; ================================================================================================================
 ; GALLERY_OBJ_SET
+; DEBAGAME prototype: Developers' name: same code as GALLERY_OBJ_SET in the old build of table 2A at old 1E96 and
+; 35 at old 2A92 (53 bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: MAKE_GALLERY, Seq0D_GalleryMain
 ; Reads: hR0, hR1, wPICT_NUM
@@ -6765,6 +6975,7 @@ jr_000_1ed6:
 
 ; ================================================================================================================
 ; OamDma_Run
+; DEBAGAME prototype: Call $FFB6 (the OAM DMA stub Data_00_0317 copied to HRAM); ret.
 ; -- cross-references, generated from the code --
 ; Called by: VBLANK_SUB
 ; ================================================================================================================
@@ -6805,6 +7016,8 @@ Leftover_00_1EFA_VB_GALLERY_Part4996::
 
 ; ================================================================================================================
 ; ImageCopy_Mode00
+; DEBAGAME prototype: Entry 0 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_Pages
 ; Takes the address of: wB_ADR
@@ -6822,6 +7035,8 @@ ImageCopy_Mode00::
 
 ; ================================================================================================================
 ; ImageCopy_Mode01
+; DEBAGAME prototype: Entry 1 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wImageCopy_Mode01_D080
@@ -7046,6 +7261,8 @@ jr_000_20d0:
 
 ; ================================================================================================================
 ; ImageCopy_Mode02
+; DEBAGAME prototype: Entry 2 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -7283,6 +7500,8 @@ Unreached_00_21BF::
 
 ; ================================================================================================================
 ; ImageCopy_Mode03
+; DEBAGAME prototype: Entry 3 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wImageCopy_Mode03_D60E, wImageCopy_Mode03_D700
@@ -7436,6 +7655,8 @@ jr_000_223c:
 
 ; ================================================================================================================
 ; ImageCopy_Mode04
+; DEBAGAME prototype: Entry 4 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR, wImageCopy_Mode04_DD0E
@@ -7589,6 +7810,8 @@ jr_000_22c7:
 
 ; ================================================================================================================
 ; ImageCopy_Mode05
+; DEBAGAME prototype: Entry 5 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -7743,6 +7966,8 @@ jr_000_2353:
 
 ; ================================================================================================================
 ; ImageCopy_Mode06
+; DEBAGAME prototype: Entry 6 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -8020,6 +8245,8 @@ jr_000_2493:
 
 ; ================================================================================================================
 ; ImageCopy_Mode07
+; DEBAGAME prototype: Entry 7 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -8396,6 +8623,8 @@ jr_000_2637:
 
 ; ================================================================================================================
 ; ImageCopy_Mode08
+; DEBAGAME prototype: Entry 8 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -9033,6 +9262,8 @@ jr_000_2931:
 
 ; ================================================================================================================
 ; ImageCopy_Mode09
+; DEBAGAME prototype: Entry 9 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wB_ADR
 ; Listed in: ImageCopy_ModeTable
@@ -9046,6 +9277,8 @@ ImageCopy_Mode09::
 
 ; ================================================================================================================
 ; ImageCopy_Mode10
+; DEBAGAME prototype: Entry 10 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wImageCopy_Mode01_D080
 ; Listed in: ImageCopy_ModeTable
@@ -9059,6 +9292,8 @@ ImageCopy_Mode10::
 
 ; ================================================================================================================
 ; ImageCopy_Mode11
+; DEBAGAME prototype: Entry 11 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wImageCopy_Mode03_D700
 ; Listed in: ImageCopy_ModeTable
@@ -9072,6 +9307,8 @@ ImageCopy_Mode11::
 
 ; ================================================================================================================
 ; ImageCopy_Mode12
+; DEBAGAME prototype: Entry 12 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wImageCopy_Mode12_D780
 ; Listed in: ImageCopy_ModeTable
@@ -9085,6 +9322,8 @@ ImageCopy_Mode12::
 
 ; ================================================================================================================
 ; ImageCopy_Mode13
+; DEBAGAME prototype: Entry 13 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -9148,6 +9387,8 @@ jr_000_29a2:
 
 ; ================================================================================================================
 ; ImageCopy_Mode14
+; DEBAGAME prototype: Entry 14 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wImageCopy_Mode01_D080
@@ -9210,6 +9451,8 @@ jr_000_29fb:
 
 ; ================================================================================================================
 ; ImageCopy_Mode15
+; DEBAGAME prototype: Entry 15 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_Pages
 ; Takes the address of: wB_ADR
@@ -9227,6 +9470,8 @@ ImageCopy_Mode15::
 
 ; ================================================================================================================
 ; ImageCopy_Mode16
+; DEBAGAME prototype: Entry 16 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_Pages
 ; Takes the address of: wImageCopy_Mode03_D700
@@ -9244,6 +9489,8 @@ ImageCopy_Mode16::
 
 ; ================================================================================================================
 ; ImageCopy_Mode17
+; DEBAGAME prototype: Entry 17 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wB_ADR
 ; Listed in: ImageCopy_ModeTable
@@ -9257,6 +9504,8 @@ ImageCopy_Mode17::
 
 ; ================================================================================================================
 ; ImageCopy_Mode18
+; DEBAGAME prototype: Entry 18 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wImageCopy_Mode01_D080
 ; Listed in: ImageCopy_ModeTable
@@ -9270,6 +9519,8 @@ ImageCopy_Mode18::
 
 ; ================================================================================================================
 ; ImageCopy_Mode19
+; DEBAGAME prototype: Entry 19 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_Pages
 ; Takes the address of: wB_ADR
@@ -9287,6 +9538,8 @@ ImageCopy_Mode19::
 
 ; ================================================================================================================
 ; ImageCopy_Mode20
+; DEBAGAME prototype: Entry 20 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_Pages
 ; Takes the address of: wImageCopy_Mode20_DA00
@@ -9304,6 +9557,8 @@ ImageCopy_Mode20::
 
 ; ================================================================================================================
 ; ImageCopy_Mode21
+; DEBAGAME prototype: Entry 21 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_Pages
 ; Takes the address of: wB_ADR
@@ -9321,6 +9576,8 @@ ImageCopy_Mode21::
 
 ; ================================================================================================================
 ; ImageCopy_Mode22
+; DEBAGAME prototype: Entry 22 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_Pages
 ; Takes the address of: wImageCopy_Mode22_D400
@@ -9338,6 +9595,8 @@ ImageCopy_Mode22::
 
 ; ================================================================================================================
 ; ImageCopy_Mode23
+; DEBAGAME prototype: Entry 23 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
+; WRAM ($D000-$DFFF).
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wImageCopy_Mode23_D340
@@ -9401,6 +9660,7 @@ jr_000_2aa7:
 
 ; ================================================================================================================
 ; ImageCopy_Mode24_None
+; DEBAGAME prototype: Entry 24 of ImageCopy_ModeTable: a lone ret (no copy).
 ; -- cross-references, generated from the code --
 ; Listed in: ImageCopy_ModeTable
 ; ================================================================================================================
@@ -9412,6 +9672,7 @@ ImageCopy_Mode24_None::
 
 ; ================================================================================================================
 ; ImageCopy_Mode25_None
+; DEBAGAME prototype: Entry 25 of ImageCopy_ModeTable: a lone ret (no copy).
 ; -- cross-references, generated from the code --
 ; Listed in: ImageCopy_ModeTable
 ; ================================================================================================================
@@ -9423,6 +9684,7 @@ ImageCopy_Mode25_None::
 
 ; ================================================================================================================
 ; ImageCopy_Mode26_None
+; DEBAGAME prototype: Entry 26 of ImageCopy_ModeTable: a lone ret (no copy).
 ; -- cross-references, generated from the code --
 ; Listed in: ImageCopy_ModeTable
 ; ================================================================================================================
@@ -9434,6 +9696,7 @@ ImageCopy_Mode26_None::
 
 ; ================================================================================================================
 ; ImageCopy_Mode27_None
+; DEBAGAME prototype: Entry 27 of ImageCopy_ModeTable: a lone ret (no copy).
 ; -- cross-references, generated from the code --
 ; Listed in: ImageCopy_ModeTable
 ; ================================================================================================================
@@ -9445,6 +9708,7 @@ ImageCopy_Mode27_None::
 
 ; ================================================================================================================
 ; ImageCopy_Mode28_None
+; DEBAGAME prototype: Entry 28 of ImageCopy_ModeTable: a lone ret (no copy).
 ; -- cross-references, generated from the code --
 ; Listed in: ImageCopy_ModeTable
 ; ================================================================================================================
@@ -9456,6 +9720,7 @@ ImageCopy_Mode28_None::
 
 ; ================================================================================================================
 ; ImageCopy_Mode29_None
+; DEBAGAME prototype: Entry 29 of ImageCopy_ModeTable: a lone ret (no copy).
 ; -- cross-references, generated from the code --
 ; Listed in: ImageCopy_ModeTable
 ; ================================================================================================================
@@ -9467,6 +9732,7 @@ ImageCopy_Mode29_None::
 
 ; ================================================================================================================
 ; ImageCopy_Mode30_None
+; DEBAGAME prototype: Entry 30 of ImageCopy_ModeTable: a lone ret (no copy).
 ; -- cross-references, generated from the code --
 ; Listed in: ImageCopy_ModeTable
 ; ================================================================================================================
@@ -9478,6 +9744,7 @@ ImageCopy_Mode30_None::
 
 ; ================================================================================================================
 ; ImageCopy_Mode31_None
+; DEBAGAME prototype: Entry 31 of ImageCopy_ModeTable: a lone ret (no copy).
 ; -- cross-references, generated from the code --
 ; Listed in: ImageCopy_ModeTable
 ; ================================================================================================================
@@ -9489,6 +9756,7 @@ ImageCopy_Mode31_None::
 
 ; ================================================================================================================
 ; ImageCopy_Common2AC0
+; DEBAGAME prototype: Shared tail of the image-copy modes 9-12 (each sets DE and jumps here: jp $2AC0).
 ; -- cross-references, generated from the code --
 ; Jumped to from: ImageCopy_Mode09, ImageCopy_Mode10, ImageCopy_Mode11, ImageCopy_Mode12
 ; Writes: hR0
@@ -9832,6 +10100,7 @@ Unreached_00_2C4A::
 
 ; ================================================================================================================
 ; ImageCopy_Common2C4B
+; DEBAGAME prototype: Shared tail of the image-copy modes 17 and 18 (each sets DE and jumps here: jp $2C4B).
 ; -- cross-references, generated from the code --
 ; Jumped to from: ImageCopy_Mode17, ImageCopy_Mode18
 ; Writes: hR0
@@ -10387,6 +10656,8 @@ jr_000_2ee4:
 
 ; ================================================================================================================
 ; Copy_Pages
+; DEBAGAME prototype: Unrolled copy: B pages of 256 bytes from HL to DE (ld a,[hl+]; ld [de],a; inc e; ... inc d;
+; dec b; jp nz).
 ; -- cross-references, generated from the code --
 ; Called by: ImageCopy_Mode00, ImageCopy_Mode15, ImageCopy_Mode16, ImageCopy_Mode19, ImageCopy_Mode20,
 ;     ImageCopy_Mode21, ImageCopy_Mode22, MAKE_EMI (+ 1 more)
@@ -10408,6 +10679,8 @@ Copy_Pages::
 
 ; ================================================================================================================
 ; MAKE_EMI
+; DEBAGAME prototype: Developers' name: same code as MAKE_EMI in the old build of table 2A at old 29ED (115 bytes,
+; masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_MENU
 ; Calls: Copy_Pages, DATA_MOV, DMACLR, LCDCOFF, VRAM_CLR
@@ -10472,6 +10745,8 @@ MAKE_EMI::
 
 ; ================================================================================================================
 ; EMI_MAIN
+; DEBAGAME prototype: Developers' name: same code as EMI_MAIN in the old build of table 2A at old 2A60 (39 bytes,
+; masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: MAKE_MENU, N_KEY_INPUT, N_OBJ_HYOUJI
@@ -10509,6 +10784,8 @@ jr_000_327d:
 
 ; ================================================================================================================
 ; N_TU_SIN
+; DEBAGAME prototype: Developers' name: same code as N_TU_SIN in the old build of table 2A at old 2A87 (19 bytes,
+; masked match).
 ; -- cross-references, generated from the code --
 ; Jumped to from: EMI_MAIN
 ; Calls: N_OBJ_HYOUJI2
@@ -10533,6 +10810,8 @@ N_TU_SIN::
 
 ; ================================================================================================================
 ; N_KEY_INPUT
+; DEBAGAME prototype: Developers' name: same code as N_KEY_INPUT in the old build of table 2A at old 2A9A (16
+; bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: EMI_MAIN
 ; Reads: hTRG1
@@ -10557,6 +10836,9 @@ jr_000_32af:
 
 ; ================================================================================================================
 ; N_OBJ_HYOUJI
+; DEBAGAME prototype: Developers' name: same code as N_OBJ_HYOUJI in the old build of table 2A at old 2AAA (14
+; bytes, exact match) (roadmap step 12, 2026-11-15): writes OAM entry 0 (Y $54, X $50, tile 0, attributes 0): puts
+; one sprite on screen (hyouji: display).
 ; -- cross-references, generated from the code --
 ; Called by: EMI_MAIN
 ; Takes the address of: wOBJRAM
@@ -10579,6 +10861,8 @@ N_OBJ_HYOUJI::
 
 ; ================================================================================================================
 ; N_OBJ_HYOUJI2
+; DEBAGAME prototype: Developers' name: same code as N_OBJ_HYOUJI2 in the old build of table 2A at old 2AB8 (29
+; bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: N_TU_SIN
 ; Reads: wR_DATA
@@ -10607,6 +10891,10 @@ N_OBJ_HYOUJI2::
 
 ; ================================================================================================================
 ; Akarusa_Apply
+; DEBAGAME prototype: (roadmap step 12, 2026-11-15): stores A in wAKARUSA ($C164, AKARUSA in table $2A:
+; brightness), returns in mode 6, else selects SRAM bank 0 and ROM bank 4, runs SCREEN_CHECK on the picture at
+; $A000 and compares the dark-pixel count with wAKARUSA, with the exposure wB_CNTR2 / wB_CNTR3 at hand: the
+; brightness step.
 ; -- cross-references, generated from the code --
 ; Called by: GET_A_IMMAGE
 ; Calls: SCREEN_CHECK
@@ -10769,6 +11057,8 @@ LINE_CHECK::
 
 ; ================================================================================================================
 ; SCREEN_CHECK
+; DEBAGAME prototype: Developers' name: same code as SCREEN_CHECK in the old build of table 2A at old 314B (84
+; bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: Akarusa_Apply
 ; Calls: BIT_COUNT
@@ -10831,6 +11121,11 @@ jr_000_33de:
 
 ; ================================================================================================================
 ; BIT_COUNT
+; DEBAGAME prototype: C: positional (roadmap step 12, 2026-11-15): in table $2A BIT_COUNT (old 319F) lies between
+; SCREEN_CHECK (old 314B -> 33DA) and SET_DITH_MATRIX (old 31B8 -> 3447), both matched by their code with the same
+; shift +$28F, and 319F + $28F = 342E: adds popcount(byte) + 2 x popcount(next byte) through BitCount_Table
+; (04:4100) into BC, eight times per call from SCREEN_CHECK: the dark pixels of 2bpp rows (the routine the source
+; text left in the ROM describes, docs §18.14).
 ; -- cross-references, generated from the code --
 ; Called by: SCREEN_CHECK
 ; ================================================================================================================
@@ -10863,6 +11158,8 @@ BIT_COUNT::
 
 ; ================================================================================================================
 ; SET_DITH_MATRIX
+; DEBAGAME prototype: Developers' name: same code as SET_DITH_MATRIX in the old build of table 2A at old 31B8 (374
+; bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: GAME_INIT, PARA_SET, Seq06_MovieMain_Part101F
 ; Reads: wB_TH000, wB_TH001, wB_TH002, wB_TH010, wB_TH011, wB_TH012, wB_TH020, wB_TH021 (+ 48 more)
@@ -11112,6 +11409,9 @@ jr_000_34d6:
 
 ; ================================================================================================================
 ; ParaSet_ByMode
+; DEBAGAME prototype: (roadmap step 12, 2026-11-15): dispatches on the low nibble of A (cp 0, 1, 2, 3 ...) to per-
+; mode camera register settings; called by PARA_SET (00:0F0D), Seq09_ConfigMain (00:1409, 00:1498) and
+; CONF_SET_OBJ (00:159C).
 ; -- cross-references, generated from the code --
 ; Called by: CONF_SET_OBJ, Jump_000_13d3, Jump_000_1461, PARA_SET
 ; ================================================================================================================
@@ -11155,6 +11455,7 @@ Unreached_00_35DE::
 
 ; ================================================================================================================
 ; ParaSet_ByMode_Part35DF
+; DEBAGAME prototype: Continuation of ParaSet_ByMode after a data label or a never-traced byte.
 ; -- cross-references, generated from the code --
 ; Jumped to from: ParaSet_ByMode
 ; Reads: wB_CNTR5
@@ -11402,6 +11703,8 @@ Jump_000_370c:
 
 ; ================================================================================================================
 ; Sensor_FillDitherFlat
+; DEBAGAME prototype: SRAM bank $10 (camera registers): writes $80, or $55 when the mode in $C0F2 is 6, to the 48
+; dither registers from $A006.
 ; -- cross-references, generated from the code --
 ; Called by: PARA_SET
 ; Calls: CHECK_BLACK, OFFSET_DOWN
@@ -11494,6 +11797,8 @@ jr_000_37ab:
 
 ; ================================================================================================================
 ; CHECK_BLACK
+; DEBAGAME prototype: Developers' name: same code as CHECK_BLACK in the old build of table 2A at old 3478 (32
+; bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: Sensor_FillDitherFlat
 ; ================================================================================================================
@@ -11528,6 +11833,8 @@ jr_000_37d1:
 
 ; ================================================================================================================
 ; OFFSET_DOWN
+; DEBAGAME prototype: Developers' name: same code as OFFSET_DOWN in the old build of table 2A at old 3498 (52
+; bytes, exact match).
 ; -- cross-references, generated from the code --
 ; Called by: Sensor_FillDitherFlat
 ; Reads: wB_CNTR5
@@ -11578,6 +11885,8 @@ jr_000_37fd:
 
 ; ================================================================================================================
 ; ImageCopy_Dispatch
+; DEBAGAME prototype: A (BUNKATU_MODE $C167, from GET_A_IMMAGE 00:10A7) and $1F, x2: jp through
+; ImageCopy_ModeTable to one of 32 SRAM-to-WRAM copies.
 ; -- cross-references, generated from the code --
 ; Called by: GET_A_IMMAGE
 ; ================================================================================================================
@@ -11749,6 +12058,8 @@ CONCENT_PAT::
 
 ; ================================================================================================================
 ; CHG_TIME_TBL_U
+; DEBAGAME prototype: Developers' name: the same bytes as the data label CHG_TIME_TBL_U in the old build of table
+; 2A at old 38B6 (169 bytes, data match).
 ; -- cross-references, generated from the code --
 ; Address taken by: Akarusa_Apply
 ; ================================================================================================================

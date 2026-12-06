@@ -7,6 +7,7 @@ SECTION "ROM Bank $039", ROMX[$4000], BANK[$39]
 
 ; ================================================================================================================
 ; BankNumber_39_4000
+; DEBAGAME prototype: The bank number, compared by the ROM self-test 00:06F5 (BANK_TEST).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -20,6 +21,9 @@ BankNumber_39_4000::
 
 ; ================================================================================================================
 ; Leftover_39_407A_StreamA0
+; DEBAGAME prototype: Leftover (download stream): 8 bytes; the checksum of the record before (1 byte); A0 header
+; (record not verified: load 00:4FE8, 1018 data bytes) 7); the record is not verified: bytes after it were written
+; over (tools/proto_leftover_streams.py, assets/download_streams_proto.csv). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

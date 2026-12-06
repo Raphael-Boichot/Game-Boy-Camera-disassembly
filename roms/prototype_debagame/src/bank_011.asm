@@ -18,6 +18,12 @@ BankNumber_11_4000::
 
 ; ================================================================================================================
 ; Leftover_11_4001_PcRam
+; DEBAGAME prototype: Leftover PC memory: 2364 bytes (11:4001-493C), a leftover run that holds 28 names of the old
+; symbol tables as length-prefixed strings (LOOP_COUNT / LOOP_COUNT2 / MABIKI2 / MABIKI_BYTE), records of a symbol
+; list held in memory; 34 records of the linker's symbol list as held in memory
+; (disasm/leftover_symtab_mem_proto.csv; 34 in the whole leftover run); nothing in this build reads, runs or
+; explains it; only those proofs are proven, the rest of the run is taken as the same memory (owner 2026-11-23:
+; any sign of PC memory makes the run PC memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

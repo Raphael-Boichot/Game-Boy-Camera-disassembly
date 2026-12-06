@@ -18,6 +18,9 @@ BankNumber_3F_4000::
 
 ; ================================================================================================================
 ; Leftover_3F_4001_PcRam
+; DEBAGAME prototype: Leftover PC memory: 16382 bytes (3F:4001-7FFE), a leftover run that shares a 16-byte piece
+; (at 3F:4001) with the PC memory at 3D:4001 (Leftover_3D_4001_PcRam); nothing in this build reads, runs or
+; explains it (owner 2026-11-23: a similarity with PC memory elsewhere makes the run PC memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

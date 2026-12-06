@@ -7,6 +7,8 @@ SECTION "ROM Bank $030", ROMX[$4000], BANK[$30]
 
 ; ================================================================================================================
 ; Frame_30_4000_Mode02_TakePhotos_State01
+; Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B; first read on the screen
+; Mode02_TakePhotos_State01 ; kind T_FRM from the evidence of tools/kitty_layout_kinds.py.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

@@ -242,6 +242,11 @@ jr_007_416f:
 
 ; ================================================================================================================
 ; Mode0E_AbortReasonMsgTbl
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: 4 bytes: wLnkAbortReason 1-4 ->
+; message id wResultMsgId of the result / error screen = $09, $09, $0A, $0B (album full; peer album full; peer has
+; no photo; own album empty), then state $12; Mode0E_State01_Handshake (07:4178), README 14 (read 2026-10-25); C:
+; the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte
+; map).
 ; -- cross-references, generated from the code --
 ; Calls: Link_AnimateLamps, Link_AnimateStep3, Link_DrawAnimators, Oam_HideUnused
 ; Reads: wLnkInitiator, wLnkRoleRx

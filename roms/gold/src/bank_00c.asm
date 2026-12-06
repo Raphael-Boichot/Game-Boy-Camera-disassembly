@@ -404,6 +404,8 @@ Gfx_0C_6730_Mode12_State17_ExitDialogOpen::
 
 ; ================================================================================================================
 ; Gfx_0C_68D0_AnimEdLabelStrips
+; Game Boy Camera Gold, code not carried from the Japanese layer: Animation-editor label strips: read by
+; Mode12_State17_ExitDialogOpen (960 bytes; mode $12 is the animation editor) and AnimEd_LoadMenuTiles (198).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -472,6 +474,10 @@ Gfx_0C_6C30_Mode12_State1D_SortDialogOpen::
 
 ; ================================================================================================================
 ; Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen
+; Game Boy Camera Gold, code not carried from the Japanese layer: Far pointer loaded by
+; Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 656 from the nearby ld
+; bc.; C: the bytes changed but Mode12_State1D_SortDialogOpen reads them in this build (coverage call site or
+; loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -603,6 +609,10 @@ Gfx_0C_7C00_Album_LoadSliderScreen::
 
 ; ================================================================================================================
 ; Gfx_0C_7E00_Album_LoadNumeralTile
+; Game Boy Camera Gold, code not carried from the Japanese layer: Numeral table: Album_LoadNumeralTile (04:6F80)
+; copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap a / sla c / rl b); entries 0-9 are the digits
+; (rendered); the types extent to 7F80 is 12 entries, entries 10-11 are not explained; the second half was
+; Gfx_0C_7E20_Album_LoadNumeralTile_Aux.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTile
 ; ================================================================================================================

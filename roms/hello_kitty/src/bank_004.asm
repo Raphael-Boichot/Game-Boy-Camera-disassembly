@@ -7,6 +7,10 @@ SECTION "ROM Bank $004", ROMX[$4000], BANK[$4]
 
 ; ================================================================================================================
 ; Cam_PopcountTable256
+; Hello Kitty Pocket Camera: The same 1536 bytes as the Japanese Cam_PopcountTable256 (0A:7300); named by the code
+; of Cam_CalibVector_VerifyChecksum, Cam_Calib_BootMeasureSeq, Cam_CountBrightSamples (04:4A43 04:4AB6 04:4C3F);
+; read in the runs by Fx06_StretchH2x, Cam_PopcountSampleLoop_inner, Fx02_MirrorLtoR; first read on the screen
+; Mode02_TakePhotos_State01.
 ; -- cross-references, generated from the code --
 ; Address taken by: Cam_MainDispatch_Band3, Cam_PopcountSampleLoop_inner
 ; ================================================================================================================
@@ -257,6 +261,7 @@ Leftover_04_49A0_Cam_DitherRamp_ParamsUnused::
 
 ; ================================================================================================================
 ; Cam_CalibSanityCheck_Measure_Far
+; Hello Kitty Pocket Camera: Far wrapper of Cam_CalibSanityCheck_Measure.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_CalibSanityCheck_Measure
 ; Address taken by: Mode0D_State01
@@ -272,6 +277,8 @@ Cam_CalibSanityCheck_Measure_Far::
 
 ; ================================================================================================================
 ; Cam_BuildDitherMatrix_Far
+; Hello Kitty Pocket Camera: Far wrapper of 04:4CF8; renamed with 04:4CF8 (owner 2026-11-23); was
+; Cam_LoadRegisterSet_Far.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_BuildDitherMatrix
 ; Address taken by: Mode02_State00, Mode02_State01, Mode02_State0A, Mode0B_State03, Mode0B_State04,
@@ -286,6 +293,7 @@ Cam_BuildDitherMatrix_Far::
 
 ; ================================================================================================================
 ; Cam_PopcountLevelByIndex
+; Hello Kitty Pocket Camera: Level A - 1 of the table 04:4A07 ($0C, $18 ... $48) passed to 04:4A3E.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_MainDispatch
 ; Address taken by: Mode02_State01, Mode02_State0A, Mode0B_State04, Mode0F_State0C
@@ -322,6 +330,8 @@ Cam_PopcountLevelByIndex_Tbl4A0D::
 
 ; ================================================================================================================
 ; Cam_ApplyEffectOrFrame
+; Hello Kitty Pocket Camera: A bit 7 set: CameraFrame_RunType (bank 7, the camera frames); else Cam_DispatchEffect
+; (the image effects).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Address taken by: Mode02_State01, Mode0F_State0C
@@ -340,6 +350,7 @@ Cam_ApplyEffectOrFrame::
 
 ; ================================================================================================================
 ; Cam_DispatchEffect_Far
+; Hello Kitty Pocket Camera: Far wrapper of Cam_DispatchEffect.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_ApplyEffectOrFrame
 ; Calls: Cam_DispatchEffect
@@ -355,6 +366,7 @@ Cam_DispatchEffect_Far::
 
 ; ================================================================================================================
 ; Cam_Calib_ValidityCheck_Far
+; Hello Kitty Pocket Camera: Far wrapper of Cam_Calib_ValidityCheck (keeps the SRAM bank).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_Calib_ValidityCheck
 ; Address taken by: Mode00_State03
@@ -368,6 +380,7 @@ Cam_Calib_ValidityCheck_Far::
 
 ; ================================================================================================================
 ; Cam_FullCalibration_Far
+; Hello Kitty Pocket Camera: Far wrapper of Cam_FullCalibration.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_FullCalibration
 ; Address taken by: Mode0D_State04
@@ -381,6 +394,7 @@ Cam_FullCalibration_Far::
 
 ; ================================================================================================================
 ; Cam_LiveInit_Far
+; Hello Kitty Pocket Camera: Far wrapper of Cam_LiveInit.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_LiveInit
 ; Address taken by: Mode00_State03
@@ -1497,6 +1511,8 @@ jr_004_504d:
 
 ; ================================================================================================================
 ; Cam_CalibVector_VerifyChecksum
+; Hello Kitty Pocket Camera: SRAM bank 2: checksum of the 12 bytes from $AFF2 (sum + $0D, xor + $23) compared with
+; the two bytes after them.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_Calib_ValidityCheck
 ; Calls: Cam_Calib_CopyFromSram, Cam_Calib_CopyToSram
@@ -2501,6 +2517,8 @@ jr_004_567f:
 
 ; ================================================================================================================
 ; Cam_CountBrightSamples
+; Hello Kitty Pocket Camera: SRAM bank 0: counts the bits 6-3 set over the samples at [hFFB5-hFFB6]; runs at boot
+; (the camera checks).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_ExposureBandSelect, Cam_ORegister_SAR_Search, Cam_ORegister_SAR_Tail, Cam_ThresholdConverge,
 ;     Cam_ThresholdConverge_Up
@@ -4116,6 +4134,8 @@ jr_004_619d:
 
 ; ================================================================================================================
 ; Fx08_Reduce2xTile2x2
+; Hello Kitty Pocket Camera: Entry $08 of the effect table 04:5E8A, the same entry as the Japanese 0A:573C
+; Fx08_Reduce2xTile2x2 (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
@@ -4348,6 +4368,8 @@ jr_004_629a:
 
 ; ================================================================================================================
 ; Fx09_Reduce2xQuadTL
+; Hello Kitty Pocket Camera: Entry $09 of the effect table 04:5E8A, the same entry as the Japanese 0A:583B
+; Fx09_Reduce2xQuadTL (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4361,6 +4383,8 @@ Fx09_Reduce2xQuadTL::
 
 ; ================================================================================================================
 ; Fx0A_Reduce2xQuadTR
+; Hello Kitty Pocket Camera: Entry $0A of the effect table 04:5E8A, the same entry as the Japanese 0A:5841
+; Fx0A_Reduce2xQuadTR (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4374,6 +4398,8 @@ Fx0A_Reduce2xQuadTR::
 
 ; ================================================================================================================
 ; Fx0B_Reduce2xQuadBL
+; Hello Kitty Pocket Camera: Entry $0B of the effect table 04:5E8A, the same entry as the Japanese 0A:5847
+; Fx0B_Reduce2xQuadBL (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4387,6 +4413,8 @@ Fx0B_Reduce2xQuadBL::
 
 ; ================================================================================================================
 ; Fx0C_Reduce2xQuadBR
+; Hello Kitty Pocket Camera: Entry $0C of the effect table 04:5E8A, the same entry as the Japanese 0A:584D
+; Fx0C_Reduce2xQuadBR (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4827,6 +4855,8 @@ jr_004_64ea:
 
 ; ================================================================================================================
 ; Fx19_Nop
+; Hello Kitty Pocket Camera: Entry $19 of the effect table 04:5E8A, the same entry as the Japanese 0A:5AB6
+; Fx19_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4839,6 +4869,8 @@ Fx19_Nop::
 
 ; ================================================================================================================
 ; Fx1A_Nop
+; Hello Kitty Pocket Camera: Entry $1A of the effect table 04:5E8A, the same entry as the Japanese 0A:5AB7
+; Fx1A_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4851,6 +4883,8 @@ Fx1A_Nop::
 
 ; ================================================================================================================
 ; Fx1B_Nop
+; Hello Kitty Pocket Camera: Entry $1B of the effect table 04:5E8A, the same entry as the Japanese 0A:5AB8
+; Fx1B_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4863,6 +4897,8 @@ Fx1B_Nop::
 
 ; ================================================================================================================
 ; Fx1C_Nop
+; Hello Kitty Pocket Camera: Entry $1C of the effect table 04:5E8A, the same entry as the Japanese 0A:5AB9
+; Fx1C_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4875,6 +4911,8 @@ Fx1C_Nop::
 
 ; ================================================================================================================
 ; Fx1D_Nop
+; Hello Kitty Pocket Camera: Entry $1D of the effect table 04:5E8A, the same entry as the Japanese 0A:5ABA
+; Fx1D_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4887,6 +4925,8 @@ Fx1D_Nop::
 
 ; ================================================================================================================
 ; Fx1E_Nop
+; Hello Kitty Pocket Camera: Entry $1E of the effect table 04:5E8A, the same entry as the Japanese 0A:5ABB
+; Fx1E_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4899,6 +4939,8 @@ Fx1E_Nop::
 
 ; ================================================================================================================
 ; Fx1F_Nop
+; Hello Kitty Pocket Camera: Entry $1F of the effect table 04:5E8A, the same entry as the Japanese 0A:5ABC
+; Fx1F_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -4911,6 +4953,8 @@ Fx1F_Nop::
 
 ; ================================================================================================================
 ; Fx20_FlipH
+; Hello Kitty Pocket Camera: Entry $20 of the effect table 04:5E8A, the same entry as the Japanese 0A:5ABD
+; Fx20_FlipH (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
@@ -5553,6 +5597,8 @@ jr_004_6788:
 
 ; ================================================================================================================
 ; Fx28_Reduce2xTile2x2_FlipH
+; Hello Kitty Pocket Camera: Entry $28 of the effect table 04:5E8A, the same entry as the Japanese 0A:5D27
+; Fx28_Reduce2xTile2x2_FlipH (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
@@ -5786,6 +5832,8 @@ jr_004_6889:
 
 ; ================================================================================================================
 ; Fx29_Reduce2xQuadTL_FlipH
+; Hello Kitty Pocket Camera: Entry $29 of the effect table 04:5E8A, the same entry as the Japanese 0A:5E28
+; Fx29_Reduce2xQuadTL_FlipH (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -5799,6 +5847,8 @@ Fx29_Reduce2xQuadTL_FlipH::
 
 ; ================================================================================================================
 ; Fx2A_Reduce2xQuadTR_FlipH
+; Hello Kitty Pocket Camera: Entry $2A of the effect table 04:5E8A, the same entry as the Japanese 0A:5E2E
+; Fx2A_Reduce2xQuadTR_FlipH (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -5812,6 +5862,8 @@ Fx2A_Reduce2xQuadTR_FlipH::
 
 ; ================================================================================================================
 ; Fx2B_Reduce2xQuadBL_FlipH
+; Hello Kitty Pocket Camera: Entry $2B of the effect table 04:5E8A, the same entry as the Japanese 0A:5E34
+; Fx2B_Reduce2xQuadBL_FlipH (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -5825,6 +5877,8 @@ Fx2B_Reduce2xQuadBL_FlipH::
 
 ; ================================================================================================================
 ; Fx2C_Reduce2xQuadBR_FlipH
+; Hello Kitty Pocket Camera: Entry $2C of the effect table 04:5E8A, the same entry as the Japanese 0A:5E3A
+; Fx2C_Reduce2xQuadBR_FlipH (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -6762,6 +6816,8 @@ jr_004_6c0d:
 
 ; ================================================================================================================
 ; Fx39_Nop
+; Hello Kitty Pocket Camera: Entry $39 of the effect table 04:5E8A, the same entry as the Japanese 0A:61AB
+; Fx39_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -6774,6 +6830,8 @@ Fx39_Nop::
 
 ; ================================================================================================================
 ; Fx3A_Nop
+; Hello Kitty Pocket Camera: Entry $3A of the effect table 04:5E8A, the same entry as the Japanese 0A:61AC
+; Fx3A_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -6786,6 +6844,8 @@ Fx3A_Nop::
 
 ; ================================================================================================================
 ; Fx3B_Nop
+; Hello Kitty Pocket Camera: Entry $3B of the effect table 04:5E8A, the same entry as the Japanese 0A:61AD
+; Fx3B_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -6798,6 +6858,8 @@ Fx3B_Nop::
 
 ; ================================================================================================================
 ; Fx3C_Nop
+; Hello Kitty Pocket Camera: Entry $3C of the effect table 04:5E8A, the same entry as the Japanese 0A:61AE
+; Fx3C_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -6810,6 +6872,8 @@ Fx3C_Nop::
 
 ; ================================================================================================================
 ; Fx3D_Nop
+; Hello Kitty Pocket Camera: Entry $3D of the effect table 04:5E8A, the same entry as the Japanese 0A:61AF
+; Fx3D_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -6822,6 +6886,8 @@ Fx3D_Nop::
 
 ; ================================================================================================================
 ; Fx3E_Nop
+; Hello Kitty Pocket Camera: Entry $3E of the effect table 04:5E8A, the same entry as the Japanese 0A:61B0
+; Fx3E_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -6834,6 +6900,8 @@ Fx3E_Nop::
 
 ; ================================================================================================================
 ; Fx3F_Nop
+; Hello Kitty Pocket Camera: Entry $3F of the effect table 04:5E8A, the same entry as the Japanese 0A:61B1
+; Fx3F_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -7465,6 +7533,8 @@ jr_004_6e72:
 
 ; ================================================================================================================
 ; Fx48_Reduce2xTile2x2_FlipV
+; Hello Kitty Pocket Camera: Entry $48 of the effect table 04:5E8A, the same entry as the Japanese 0A:6411
+; Fx48_Reduce2xTile2x2_FlipV (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
@@ -7702,6 +7772,8 @@ jr_004_6f77:
 
 ; ================================================================================================================
 ; Fx49_Reduce2xQuadTL_FlipV
+; Hello Kitty Pocket Camera: Entry $49 of the effect table 04:5E8A, the same entry as the Japanese 0A:6516
+; Fx49_Reduce2xQuadTL_FlipV (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -7715,6 +7787,8 @@ Fx49_Reduce2xQuadTL_FlipV::
 
 ; ================================================================================================================
 ; Fx4A_Reduce2xQuadTR_FlipV
+; Hello Kitty Pocket Camera: Entry $4A of the effect table 04:5E8A, the same entry as the Japanese 0A:651C
+; Fx4A_Reduce2xQuadTR_FlipV (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -7728,6 +7802,8 @@ Fx4A_Reduce2xQuadTR_FlipV::
 
 ; ================================================================================================================
 ; Fx4B_Reduce2xQuadBL_FlipV
+; Hello Kitty Pocket Camera: Entry $4B of the effect table 04:5E8A, the same entry as the Japanese 0A:6522
+; Fx4B_Reduce2xQuadBL_FlipV (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -7741,6 +7817,8 @@ Fx4B_Reduce2xQuadBL_FlipV::
 
 ; ================================================================================================================
 ; Fx4C_Reduce2xQuadBR_FlipV
+; Hello Kitty Pocket Camera: Entry $4C of the effect table 04:5E8A, the same entry as the Japanese 0A:6528
+; Fx4C_Reduce2xQuadBR_FlipV (the two tables pair one to one); same code shape.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -8632,6 +8710,8 @@ jr_004_72c2:
 
 ; ================================================================================================================
 ; Fx59_Nop
+; Hello Kitty Pocket Camera: Entry $59 of the effect table 04:5E8A, the same entry as the Japanese 0A:685F
+; Fx59_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -8644,6 +8724,8 @@ Fx59_Nop::
 
 ; ================================================================================================================
 ; Fx5A_Nop
+; Hello Kitty Pocket Camera: Entry $5A of the effect table 04:5E8A, the same entry as the Japanese 0A:6860
+; Fx5A_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -8656,6 +8738,8 @@ Fx5A_Nop::
 
 ; ================================================================================================================
 ; Fx5B_Nop
+; Hello Kitty Pocket Camera: Entry $5B of the effect table 04:5E8A, the same entry as the Japanese 0A:6861
+; Fx5B_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -8668,6 +8752,8 @@ Fx5B_Nop::
 
 ; ================================================================================================================
 ; Fx5C_Nop
+; Hello Kitty Pocket Camera: Entry $5C of the effect table 04:5E8A, the same entry as the Japanese 0A:6862
+; Fx5C_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -8680,6 +8766,8 @@ Fx5C_Nop::
 
 ; ================================================================================================================
 ; Fx5D_Nop
+; Hello Kitty Pocket Camera: Entry $5D of the effect table 04:5E8A, the same entry as the Japanese 0A:6863
+; Fx5D_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -8692,6 +8780,8 @@ Fx5D_Nop::
 
 ; ================================================================================================================
 ; Fx5E_Nop
+; Hello Kitty Pocket Camera: Entry $5E of the effect table 04:5E8A, the same entry as the Japanese 0A:6864
+; Fx5E_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================
@@ -8704,6 +8794,8 @@ Fx5E_Nop::
 
 ; ================================================================================================================
 ; Fx5F_Nop
+; Hello Kitty Pocket Camera: Entry $5F of the effect table 04:5E8A, the same entry as the Japanese 0A:6865
+; Fx5F_Nop (the two tables pair one to one); ret.
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_DispatchEffect_JumpTbl5E8A
 ; ================================================================================================================

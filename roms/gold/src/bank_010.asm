@@ -138,6 +138,9 @@ Gfx_10_7280_Mode1F_State00_TitleInit::
 
 ; ================================================================================================================
 ; Gfx_10_7400_DjTitle_LoadNumeralTile
+; Game Boy Camera Gold, code not carried from the Japanese layer: Numeral table: DjTitle_LoadNumeralTile (05:423A)
+; copies 32 bytes from $7400 + A x 32; 10 entries = 7400-7540 (the next asset starts there); were
+; Gfx_10_7420_..._Aux, TileGap_10_74A0 and Gfx_10_74A3_Unref.
 ; -- cross-references, generated from the code --
 ; Address taken by: DjTitle_LoadNumeralTile
 ; ================================================================================================================
@@ -195,6 +198,11 @@ DjPrintFont_10_78A8_Slots2Ato2B::
 
 ; ================================================================================================================
 ; Gfx_10_78B8_DjPrintFont_Tiles2Bto2C
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles 2B-2C of the printer text font: slot k =
+; 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE,
+; calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the
+; computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an
+; organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -223,6 +231,11 @@ DjPrintFont_10_78E8_Slots2Eto30::
 
 ; ================================================================================================================
 ; Gfx_10_7908_DjPrintFont_Tiles30to3F
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles 30-3F of the printer text font: slot k =
+; 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE,
+; calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the
+; computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an
+; organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -288,6 +301,11 @@ Unused_TCRF_SoundPrintModulationIcon_TopRow_Gfx::
 
 ; ================================================================================================================
 ; Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles 4A-4C of the printer text font: slot k =
+; 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE,
+; calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the
+; computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an
+; organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -329,6 +347,11 @@ Unused_TCRF_SoundPrintModulationIcon_BottomRow_Gfx::
 
 ; ================================================================================================================
 ; Gfx_10_7BA0_DjPrintFont_Tiles5Ato5B
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles 5A-5B of the printer text font: slot k =
+; 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE,
+; calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the
+; computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an
+; organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -393,6 +416,11 @@ DjPrintFont_10_7D51_Slot75::
 
 ; ================================================================================================================
 ; Gfx_10_7D52_DjPrintFont_Tiles75to8B
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles 75-8B of the printer text font: slot k =
+; 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE,
+; calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the
+; computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an
+; organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -430,6 +458,11 @@ Gfx_10_7D52_DjPrintFont_Tiles75to8B::
 
 ; ================================================================================================================
 ; Gfx_10_7F00_DjPrintFont_Tiles90to9B
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles 90-9B of the printer text font: slot k =
+; 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE,
+; calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the
+; computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an
+; organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

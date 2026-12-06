@@ -215,6 +215,9 @@ Gfx_12_7000_Mode03_State00_Init::
 
 ; ================================================================================================================
 ; Gfx_12_7800_Mode03_State00_Init
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode03_State00_Init .; C: the bytes changed but Mode03_State00_Init reads them in this build (coverage call site
+; or loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

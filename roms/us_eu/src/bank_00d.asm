@@ -90,6 +90,8 @@ Gfx_0D_5A80_Strip06_4B06::
 
 ; ================================================================================================================
 ; Gfx_0D_5D00_MsgStrip
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Entry 13 of the {lo,hi,bank}
+; table 04:4493, 640 bytes each (constant pitch); C: entry 13 of this build's table points here.
 ; -- cross-references, generated from the code --
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl, ResultScreen_MessageTbl
 ; ================================================================================================================

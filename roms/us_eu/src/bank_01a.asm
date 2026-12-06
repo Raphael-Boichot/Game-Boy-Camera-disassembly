@@ -69,6 +69,10 @@ TileGap_1A_5160::
 
 ; ================================================================================================================
 ; Gfx_1A_5182_Unref
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tile data with no direct pointer
+; in the code (unreferenced); classified from its content - see sym_unconclusive. Owner (review page, 2026-10-13):
+; graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never loaded; that something is never
+; used rests on the absence of evidence (the Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -115,6 +119,8 @@ Gfx_1A_5A00_Mode08_State03_CardInit::
 
 ; ================================================================================================================
 ; Gfx_1A_6200_Mode08_State03_CardInit
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
+; Mode08_State03_CardInit.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -225,6 +231,11 @@ Gfx_1A_7600_Album_ShowPageScreenB_Cont::
 
 ; ================================================================================================================
 ; Unused_TCRF_PhotoOption_BCancel_Gfx
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: TCRF unused graphic "B CANCEL"
+; (circled B + the word CANCEL, 6 tiles): exact match of the TCRF image (2x upscale, 0 differing pixels of 384);
+; never on screen in any replay and never read in an organic run (README 16.24); evidence I (2026-11-02): the name
+; says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese
+; convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -245,6 +256,10 @@ Unused_TCRF_PhotoOption_BCancel_Gfx::
 
 ; ================================================================================================================
 ; Gfx_1A_7E00_Unref
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tile data with no direct pointer
+; in the code (unreferenced); classified from its content - see sym_unconclusive. Owner (review page, 2026-10-13):
+; graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never loaded; that something is never
+; used rests on the absence of evidence (the Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

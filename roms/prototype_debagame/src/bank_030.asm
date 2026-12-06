@@ -43,6 +43,8 @@ Leftover_30_4100_PcRam::
 
 ; ================================================================================================================
 ; Leftover_30_4104_AsmSource
+; DEBAGAME prototype: Leftover text: 252 bytes of the developers' assembler source in clear (0 listing lines, 14
+; assembler lines) that nothing in this build reads (never read nor run in the L2 runs). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

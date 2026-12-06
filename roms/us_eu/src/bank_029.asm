@@ -552,6 +552,10 @@ DjPresetTune3_29_7D0B::
 
 ; ================================================================================================================
 ; DjPresetTune2_29_7D64
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Entry 2 of
+; DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and played through
+; Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3 ...), here
+; they moved to the end of the bank, after the stock faces.
 ; -- cross-references, generated from the code --
 ; Listed in: DjEd_SetFieldCursor_Tbl6257
 ; ================================================================================================================

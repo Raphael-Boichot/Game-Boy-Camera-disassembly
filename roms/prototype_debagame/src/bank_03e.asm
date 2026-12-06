@@ -18,6 +18,10 @@ BankNumber_3E_4000::
 
 ; ================================================================================================================
 ; Leftover_3E_4001_PcRam
+; DEBAGAME prototype: Leftover PC memory: 16382 bytes (3E:4001-7FFE), a leftover run that holds bytes that read as
+; 16-bit x86 code (10 near calls and 5 RET / RETF in a linear decode; no 512-byte block of the retail ROMs reaches
+; 8 and 4); nothing in this build reads, runs or explains it; only those proofs are proven, the rest of the run is
+; taken as the same memory (owner 2026-11-23: any sign of PC memory makes the run PC memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

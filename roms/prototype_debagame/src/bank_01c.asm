@@ -18,6 +18,10 @@ BankNumber_1C_4000::
 
 ; ================================================================================================================
 ; Leftover_1C_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_VariantPart7001
+; DEBAGAME prototype: Leftover: an edited version of tile rows 6-7 of face photo 10 (512 bytes; 05:7001-7200),
+; placed 3 tiles to the left (its tile c is column c + 3 of the photo; 82 % of the pixels equal there, every tile
+; retouched: the eye and the glasses), its last 3 columns a hand-drawn mark; nothing in this build reads it
+; (assets/reconstructed/FacePhoto10_variant_1C.png; owner 2026-11-12). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -64,6 +68,9 @@ Leftover_1C_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_VariantPart7001::
 
 ; ================================================================================================================
 ; Leftover_1C_5000_PcRam
+; DEBAGAME prototype: Leftover PC memory: 5 bytes; the 32-bit value $008E6008 and $F0 at 1C:5000; bank $1B holds
+; $008E2008 and bank $1C $008E6008 at the same offset $1000, $4000 apart as the two banks are: probably two
+; addresses of the PC tool's 16 KB bank buffers (the owner's PC-memory principle). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

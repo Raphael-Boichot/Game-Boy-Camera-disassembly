@@ -33,6 +33,8 @@ StampCat14_Symbols_Gfx::
 
 ; ================================================================================================================
 ; StampCat10_11_Digits_Gfx
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Stamp categories 10 and 11 (same
+; graphics, different mask fill): digits 0-9 and kanji numerals, 20 items x $40 B.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

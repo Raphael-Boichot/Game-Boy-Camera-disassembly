@@ -7,6 +7,7 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 ; ================================================================================================================
 ; Mode15_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $15 (word 0 of Mode15_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_CreateWithParam,
 ;     Serial_SetFarCallback
@@ -44,6 +45,7 @@ Mode15_State00::
 
 ; ================================================================================================================
 ; Mode15_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $15 (word 1 of Mode15_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -66,6 +68,7 @@ jr_006_4048:
 
 ; ================================================================================================================
 ; Mode15_FadeOut15
+; Hello Kitty Pocket Camera: ModeTable entry $15: forced: goes to the fade (mode 1E) at once. (I)
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -94,6 +97,7 @@ Mode15_StateTable::
 
 ; ================================================================================================================
 ; Mode16_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $16 (word 0 of Mode16_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_CreateWithParam,
 ;     Serial_SetFarCallback
@@ -132,6 +136,7 @@ Mode16_State00::
 
 ; ================================================================================================================
 ; Mode16_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $16 (word 1 of Mode16_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -154,6 +159,7 @@ jr_006_40a6:
 
 ; ================================================================================================================
 ; Mode16_FadeOut16
+; Hello Kitty Pocket Camera: ModeTable entry $16: forced: goes to the fade (mode 1E) at once. (I)
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -182,6 +188,7 @@ Mode16_StateTable::
 
 ; ================================================================================================================
 ; Mode17_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $17 (word 0 of Mode17_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Serial_SetFarCallback
 ; Listed in: Mode17_StateTable
@@ -223,6 +230,7 @@ Mode17_State00::
 
 ; ================================================================================================================
 ; Mode17_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $17 (word 1 of Mode17_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -245,6 +253,7 @@ jr_006_410c:
 
 ; ================================================================================================================
 ; Mode17_PrintError
+; Hello Kitty Pocket Camera: ModeTable entry $17: forced BGB screen (print error). (I)
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -273,6 +282,10 @@ Mode17_StateTable::
 
 ; ================================================================================================================
 ; Unused_Mode18_State00
+; Hello Kitty Pocket Camera: State $00 of mode $18: loads Gfx_14_5800_PompompurinPicture and
+; Map_2E_7800_PompompurinPicture, palette, then state $01 (06:415E, the only B = $18 of the ROM); unused: no code
+; outside mode $18 sets mode $18 (all 195 mode-change calls checked) and the Play menu table 02:5AB7 has four
+; items. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Serial_SetFarCallback,
 ;     Stat_SetTileToggleAt4F
@@ -318,6 +331,8 @@ Unused_Mode18_State00::
 
 ; ================================================================================================================
 ; Unused_Mode18_State01
+; Hello Kitty Pocket Camera: State $01 of mode $18: Select (new key bit 2) fades to mode $04 state $00, the Play
+; menu; unused like 06:411C. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -340,6 +355,8 @@ jr_006_4175:
 
 ; ================================================================================================================
 ; Unused_Mode18_PompompurinPicture
+; Hello Kitty Pocket Camera: ModeTable entry $18 (the Pompompurin picture, BGB screen only when forced); unused:
+; see 06:411C. (I)
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -368,6 +385,7 @@ Mode18_StateTable::
 
 ; ================================================================================================================
 ; Mode19_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $19 (word 0 of Mode19_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
 ;     Oam_ClearShadow (+ 3 more)
@@ -424,6 +442,7 @@ Mode19_State00::
 
 ; ================================================================================================================
 ; Mode19_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $19 (word 1 of Mode19_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -446,6 +465,7 @@ jr_006_41fd:
 
 ; ================================================================================================================
 ; Mode19_EmptyFrame19
+; Hello Kitty Pocket Camera: ModeTable entry $19: forced BGB screen (an empty photo frame). (I)
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -486,6 +506,7 @@ Mode14_State01_Tbl420D::
 
 ; ================================================================================================================
 ; Mode14_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $14 (word 0 of Mode14_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Mem_FillWord,
 ;     Oam_ClearShadow (+ 3 more)
@@ -593,6 +614,7 @@ Mode14_State00::
 
 ; ================================================================================================================
 ; Mode14_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $14 (word 1 of Mode14_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew, wMessage_Show_D8EC, wMode14_State01_D801, wMode14_State01_D8ED, wReturnModeB, wReturnStateB
@@ -763,6 +785,8 @@ Jump_006_461c:
 
 ; ================================================================================================================
 ; Mode14_MessageScreen
+; Hello Kitty Pocket Camera: ModeTable entry $14: BGB screen 14:01 (print error; the same screen says there is no
+; photo to give).
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -797,6 +821,8 @@ dw Mode14_State01
 
 ; ================================================================================================================
 ; NameCardEdit_CursorPlace
+; Hello Kitty Pocket Camera: The item record [$D8F4] (8 bytes at hFFD1-hFFD3) gives the cursor position hFFD2 /
+; hFFD4, then a 4-byte record of 06:4640 by item; runs in the name card editor (mode $0B state $10).
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyHBlankFar
 ; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wMenu07_CursorUpdate_D8F4
@@ -851,6 +877,7 @@ NameCardEdit_CursorPlace::
 
 ; ================================================================================================================
 ; Menu06_CursorCallback
+; Hello Kitty Pocket Camera: 06:46A3 then Far_Return.
 ; -- cross-references, generated from the code --
 ; Calls: Menu06_CursorUpdate
 ; Address taken by: NameCard_ObjCursorCallback
@@ -864,6 +891,8 @@ Menu06_CursorCallback::
 
 ; ================================================================================================================
 ; Menu06_CursorUpdate
+; Hello Kitty Pocket Camera: Menu cursor object: the D-pad picks the next item from the 8-byte item records (as
+; the Play menu cursor 02:4CFD), A ($D8D9 bit 0) selects.
 ; -- cross-references, generated from the code --
 ; Called by: Menu06_CursorCallback
 ; Calls: Call_000_2205, Vram_CopyHBlankFar
@@ -1045,6 +1074,7 @@ Menu06_CursorUpdate_Tbl4781::
 
 ; ================================================================================================================
 ; NameCardEdit_PhotoCursorCallback
+; Hello Kitty Pocket Camera: 06:47CB then Far_Return.
 ; -- cross-references, generated from the code --
 ; Calls: NameCardEdit_PhotoCursorUpdate
 ; Address taken by: NameCardEdit_ObjPhotoCursor
@@ -1058,6 +1088,8 @@ NameCardEdit_PhotoCursorCallback::
 
 ; ================================================================================================================
 ; NameCardEdit_PhotoCursorUpdate
+; Hello Kitty Pocket Camera: Object callback in the photo choice of the name card (mode $0B state $04): position
+; from [$DC5E] and $D984, steps by $D994.
 ; -- cross-references, generated from the code --
 ; Called by: NameCardEdit_PhotoCursorCallback
 ; Calls: Call_000_2205, Far_Call, Obj_HideSprite
@@ -1474,6 +1506,8 @@ NameCardEdit_PhotoCursorUpdate_Tbl49D2::
 
 ; ================================================================================================================
 ; Obj_KeyMaskStep
+; Hello Kitty Pocket Camera: Object callback: for step [$D97D] takes {frame, key mask} from 06:4B87 and ANDs the
+; mask into the keys $D8D8; runs in the name card editor (mode $0B).
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, Obj_ClearCallback
 ; Reads: hMode07_StateTable_FFD2, wKeysHeld, wKeysNew, wKeysNewRepeat, wNameCardEdit_PhotoCursorUpdate_D97D
@@ -1548,6 +1582,7 @@ ObjScript_06_4B88_Mode0B_NameCardEdit_State08::
 
 ; ================================================================================================================
 ; Digit_TileAddr7C40
+; Hello Kitty Pocket Camera: DE = $7C40 + 16 x A (the digit tiles of bank $0C).
 ; -- cross-references, generated from the code --
 ; Called by: IdCard_DrawIdNumber
 ; Calls: Mul_8x8
@@ -1566,6 +1601,8 @@ Digit_TileAddr7C40::
 
 ; ================================================================================================================
 ; IdCard_DrawIdNumber
+; Hello Kitty Pocket Camera: The 8 digits of the ID number $DADB-$DADE into tiles $8AF0, or 8 blank tiles
+; (0C:7CE0) while it is 0; mode $0A.
 ; -- cross-references, generated from the code --
 ; Calls: Digit_TileAddr7C40, Vram_CopyHBlankFar
 ; Takes the address of: wIdCard
@@ -1646,6 +1683,7 @@ jr_006_4c01:
 
 ; ================================================================================================================
 ; IdCard_NameGlyphAddr
+; Hello Kitty Pocket Camera: DE = $4000 + 32 x A: an 8x16 glyph of bank $11.
 ; -- cross-references, generated from the code --
 ; Called by: IdCard_DrawName, IdCard_DrawNameChar, IdCard_DrawNameToPrintBuf
 ; Calls: Mul_8x8
@@ -1664,6 +1702,8 @@ IdCard_NameGlyphAddr::
 
 ; ================================================================================================================
 ; IdCard_DrawName
+; Hello Kitty Pocket Camera: The 9 characters at $DADF as 8x16 glyphs of bank $11 into tiles $8DE0
+; (Vram_CopyHBlankFar).
 ; -- cross-references, generated from the code --
 ; Calls: IdCard_NameGlyphAddr, Vram_CopyHBlankFar
 ; Takes the address of: wIdCard
@@ -1699,6 +1739,8 @@ jr_006_4c49:
 
 ; ================================================================================================================
 ; IdCard_DrawNameToPrintBuf
+; Hello Kitty Pocket Camera: The same into the print buffer $CDE0 (Copy_FarDEtoHL); first run while printing, mode
+; $06 state $16.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, IdCard_NameGlyphAddr
 ; Takes the address of: wIdCard
@@ -1734,6 +1776,8 @@ jr_006_4c6c:
 
 ; ================================================================================================================
 ; IdCard_DrawNameChar
+; Hello Kitty Pocket Camera: The character [$D97F] of the name into its tile $8DE0 + 32 x [$D97F] while it is
+; typed.
 ; -- cross-references, generated from the code --
 ; Calls: IdCard_NameGlyphAddr, Mul_8x8, Vram_CopyHBlankFar
 ; Reads: wNameCardEdit_PhotoCursorUpdate_D97F
@@ -1764,6 +1808,7 @@ IdCard_DrawNameChar::
 
 ; ================================================================================================================
 ; IdCard_DigitGlyphAddr
+; Hello Kitty Pocket Camera: DE = $6E50 + 32 x A (digit glyphs of bank $33).
 ; -- cross-references, generated from the code --
 ; Called by: IdCard_DrawBirthday, IdCard_DrawBirthdayDigit, IdCard_DrawBirthdayToPrintBuf
 ; Calls: Mul_8x8
@@ -1782,6 +1827,8 @@ IdCard_DigitGlyphAddr::
 
 ; ================================================================================================================
 ; IdCard_DrawBirthday
+; Hello Kitty Pocket Camera: The 4 BCD bytes at $DAE9 as digit glyphs of bank $33 into tiles $8F00 (0 drawn as
+; glyph $0A); the birthday (I).
 ; -- cross-references, generated from the code --
 ; Calls: IdCard_DigitGlyphAddr, Vram_CopyHBlankFar
 ; Takes the address of: wIdCard
@@ -1846,6 +1893,7 @@ jr_006_4ce9:
 
 ; ================================================================================================================
 ; IdCard_DrawBirthdayToPrintBuf
+; Hello Kitty Pocket Camera: The same into the print buffer $CF00; mode $06 state $16.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, IdCard_DigitGlyphAddr
 ; Takes the address of: wIdCard
@@ -1910,6 +1958,7 @@ jr_006_4d32:
 
 ; ================================================================================================================
 ; IdCard_DrawBirthdayDigit
+; Hello Kitty Pocket Camera: The digit [$D97F] of $DAE9 while it is typed (mode $0B state $0C).
 ; -- cross-references, generated from the code --
 ; Calls: IdCard_DigitGlyphAddr, Mul_8x8, Vram_CopyHBlankFar
 ; Reads: wNameCardEdit_PhotoCursorUpdate_D97F
@@ -1956,6 +2005,8 @@ jr_006_4d67:
 
 ; ================================================================================================================
 ; IdCard_DrawBloodType
+; Hello Kitty Pocket Camera: Glyph ($DAE8 & 3) of 30:7FA0 into $8B70 (0 drawn as glyph 2); the blood type (I);
+; runs in the name card editor (mode $0B).
 ; -- cross-references, generated from the code --
 ; Calls: Mul_8x8, Vram_CopyHBlankFar
 ; Reads: wIdCard
@@ -1989,6 +2040,7 @@ jr_006_4d8d:
 
 ; ================================================================================================================
 ; IdCard_DrawBloodTypeToPrintBuf
+; Hello Kitty Pocket Camera: The same into the print buffer $CB70.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, Mul_8x8
 ; Reads: wIdCard
@@ -2022,6 +2074,8 @@ jr_006_4db2:
 
 ; ================================================================================================================
 ; IdCard_DrawSex
+; Hello Kitty Pocket Camera: Glyph (($DAE8 >> 2) & 7) of 1D:7F40 into $8B90 (0 drawn as glyph 4); boy / girl (I);
+; runs in the name card editor (mode $0B).
 ; -- cross-references, generated from the code --
 ; Calls: Mul_8x8, Vram_CopyHBlankFar
 ; Reads: wIdCard
@@ -2057,6 +2111,7 @@ jr_006_4ddb:
 
 ; ================================================================================================================
 ; IdCard_DrawSexToPrintBuf
+; Hello Kitty Pocket Camera: The same into the print buffer $CB90.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, Mul_8x8
 ; Reads: wIdCard
@@ -2092,6 +2147,8 @@ jr_006_4e04:
 
 ; ================================================================================================================
 ; NameCardEdit_FieldAction
+; Hello Kitty Pocket Camera: Dispatch on the field being edited [$D97E] (0-4) and the position [$D97F]; mode $0B
+; state $05.
 ; -- cross-references, generated from the code --
 ; Reads: wNameCardEdit_PhotoCursorUpdate_D97E
 ; Address taken by: Jump_006_491d
@@ -2301,6 +2358,8 @@ jr_006_4ee3:
 
 ; ================================================================================================================
 ; IdCard_ZeroDigitsToBlank
+; Hello Kitty Pocket Camera: In the 8 bytes from $DAE9 every 0 nibble becomes $B (the blank digit), by 06:4F15 /
+; 06:4F1C.
 ; -- cross-references, generated from the code --
 ; Calls: Digit_HighZeroToBlank, Digit_LowZeroToBlank
 ; Takes the address of: wIdCard
@@ -2330,6 +2389,7 @@ jr_006_4f00:
 
 ; ================================================================================================================
 ; Digit_HighZeroToBlank
+; Hello Kitty Pocket Camera: [HL] high nibble = $B.
 ; -- cross-references, generated from the code --
 ; Called by: IdCard_ZeroDigitsToBlank
 ; ================================================================================================================
@@ -2345,6 +2405,7 @@ Digit_HighZeroToBlank::
 
 ; ================================================================================================================
 ; Digit_LowZeroToBlank
+; Hello Kitty Pocket Camera: [HL] low nibble = $B.
 ; -- cross-references, generated from the code --
 ; Called by: IdCard_ZeroDigitsToBlank
 ; ================================================================================================================
@@ -2360,6 +2421,7 @@ Digit_LowZeroToBlank::
 
 ; ================================================================================================================
 ; NameCardEdit_LoadKanaPage
+; Hello Kitty Pocket Camera: 10 glyphs (320 B) of bank $12 from $6000 + $A0 x [$D982] into tiles $8000.
 ; -- cross-references, generated from the code --
 ; Calls: Mul_8x16, Vram_CopyHBlankFar
 ; Reads: wNameCardEdit_PhotoCursorUpdate_D982
@@ -2384,6 +2446,7 @@ NameCardEdit_LoadKanaPage::
 
 ; ================================================================================================================
 ; NameCardEdit_LoadDigitPage
+; Hello Kitty Pocket Camera: 10 glyphs of bank $33 from $6E50 + $A0 x [$D982] into tiles $8000.
 ; -- cross-references, generated from the code --
 ; Calls: Mul_8x16, Vram_CopyHBlankFar
 ; Reads: wNameCardEdit_PhotoCursorUpdate_D982
@@ -2408,6 +2471,7 @@ NameCardEdit_LoadDigitPage::
 
 ; ================================================================================================================
 ; NameCardEdit_LoadBloodGlyphs
+; Hello Kitty Pocket Camera: 3 glyphs of 30:7FA0 into $8000.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyHBlankFar
 ; Address taken by: NameCardEdit_LoadFieldGlyphs
@@ -2425,6 +2489,7 @@ NameCardEdit_LoadBloodGlyphs::
 
 ; ================================================================================================================
 ; NameCardEdit_LoadSexGlyphs
+; Hello Kitty Pocket Camera: 5 glyphs of 1D:7F40 into $8000.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyHBlankFar
 ; Address taken by: NameCardEdit_LoadFieldGlyphs
@@ -2442,6 +2507,8 @@ NameCardEdit_LoadSexGlyphs::
 
 ; ================================================================================================================
 ; NameCardEdit_LoadFieldGlyphs
+; Hello Kitty Pocket Camera: The glyph page of field [$D97E]: kana (06:4F23), digits (06:4F40), blood type
+; (06:4F5D), boy / girl (06:4F6E).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Reads: wNameCardEdit_PhotoCursorUpdate_D97E
@@ -2500,6 +2567,8 @@ jr_006_4fba:
 
 ; ================================================================================================================
 ; NameCardEdit_ShrinkPhoto
+; Hello Kitty Pocket Camera: Reads SRAM bank 0 from $A030, packs pairs of pixels (2:1) into $C000 (7 x 2 x 5
+; tiles); the photo of the card (mode $0B state $04).
 ; -- cross-references, generated from the code --
 ; Reads: hSram_Format_FF8C
 ; Writes: hSram_Format_FF8C
@@ -2662,6 +2731,8 @@ jr_006_5019:
 
 ; ================================================================================================================
 ; NameCardEdit_RedrawScreen
+; Hello Kitty Pocket Camera: Screen off, clears the objects and script slots, loads the tiles and maps of the
+; editor again; first run in mode $0B state $0F.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0B_State00, Mode0B_State0F
 ; Calls: Copy_FarInline, Far_Call, Keys_SetRepeatInline, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow,
@@ -2738,6 +2809,7 @@ NameCardEdit_RedrawScreen::
 
 ; ================================================================================================================
 ; Mode0B_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $0B (word 0 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoTo, NameCardEdit_RedrawScreen, Object_Create
 ; Listed in: Mode0B_StateTable
@@ -2758,6 +2830,7 @@ Mode0B_State00::
 
 ; ================================================================================================================
 ; Mode0B_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $0B (word 1 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call, ModeState_SetInline, Object_Create, Object_CreateWithParam, Vram_CopyHBlankFar,
 ;     Vram_FillSafe
@@ -2879,6 +2952,7 @@ Mode0B_State01_Tbl51DA::
 
 ; ================================================================================================================
 ; Mode0B_State02
+; Hello Kitty Pocket Camera: Handler of state $02 of mode $0B (word 2 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call, ModeState_Set
 ; Reads: hMenuState, wKeysNew, wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0, wStamp_ObjSlideIn_D994
@@ -2944,6 +3018,7 @@ jr_006_5236:
 
 ; ================================================================================================================
 ; Bank06_FrameUpdate
+; Hello Kitty Pocket Camera: Object_RunAll, 00:21BE, 00:03D5, Far_Return (as Bank05_FrameUpdate).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Oam_HideUnused, Objects_DrawAll
 ; Address taken by: Bank06_FrameCallback
@@ -2962,6 +3037,7 @@ Bank06_FrameUpdate::
 
 ; ================================================================================================================
 ; Bank06_FrameCallback
+; Hello Kitty Pocket Camera: Bank06_FrameUpdate then a callback change when $D8E0 bit 0 is set.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, ModeState_Set, Serial_SetFarCallback
 ; Reads: wMode07_StateTable_D8E0
@@ -2994,6 +3070,7 @@ jr_006_5267:
 
 ; ================================================================================================================
 ; Mode0B_State03
+; Hello Kitty Pocket Camera: Handler of state $03 of mode $0B (word 3 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA, ModeState_SetInline, Object_Create, Serial_SetFarCallback, Vram_CopyHBlankFar
 ; Reads: wCamContrastRow, wCamGainSel
@@ -3066,6 +3143,7 @@ Mode0B_State03::
 
 ; ================================================================================================================
 ; Mode0B_State04
+; Hello Kitty Pocket Camera: Handler of state $04 of mode $0B (word 4 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_DEtoHL, Far_Call, Far_CallKeepA, Vram_CopyHBlank
 ; Reads: hSram_Format_FF8C, wCamA000Shadow, wCamBrightnessSetpoint, wCamContrastRow, wCamGainSel
@@ -3139,6 +3217,7 @@ jr_006_5345:
 
 ; ================================================================================================================
 ; Mode0B_State05
+; Hello Kitty Pocket Camera: Handler of state $05 of mode $0B (word 5 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_DEtoHL, Serial_SetFarCallback, Vram_CopyHBlank
 ; Reads: wNameCardEdit_FieldAction_D980
@@ -3206,6 +3285,7 @@ jr_006_53cc:
 
 ; ================================================================================================================
 ; Mode0B_State06
+; Hello Kitty Pocket Camera: Handler of state $06 of mode $0B (word 6 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, ModeState_Set
 ; Takes the address of: wMode06_State0A_D896
@@ -3233,6 +3313,7 @@ Mode0B_State06::
 
 ; ================================================================================================================
 ; Mode0B_State08
+; Hello Kitty Pocket Camera: Handler of state $08 of mode $0B (word 8 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set
 ; Reads: hMenuState, wMode07_StateTable_D8E0
@@ -3258,6 +3339,7 @@ jr_006_5405:
 
 ; ================================================================================================================
 ; Mode0B_State07
+; Hello Kitty Pocket Camera: Handler of state $07 of mode $0B (word 7 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_SetInline, Object_Create, Vram_CopyHBlankFar
 ; Reads: wMode0B_State07_D987, wNameCardEdit_RedrawScreen_D988
@@ -3309,6 +3391,7 @@ Mode0B_State07::
 
 ; ================================================================================================================
 ; Mode0B_State09
+; Hello Kitty Pocket Camera: Handler of state $09 of mode $0B (word 9 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_SetInline, Object_Create, Vram_CopyHBlankFar
 ; Writes: wNameCardEdit_PhotoCursorUpdate_D97F, wNameCardEdit_PhotoCursorUpdate_D982,
@@ -3358,6 +3441,7 @@ Mode0B_State09::
 
 ; ================================================================================================================
 ; Mode0B_State0B
+; Hello Kitty Pocket Camera: Handler of state $0B of mode $0B (word 11 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_SetInline, Object_Create, Vram_CopyHBlankFar
 ; Reads: wMode0B_State0B_D989, wNameCardEdit_RedrawScreen_D98A
@@ -3409,6 +3493,7 @@ Mode0B_State0B::
 
 ; ================================================================================================================
 ; Mode0B_State0D
+; Hello Kitty Pocket Camera: Handler of state $0D of mode $0B (word 13 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_SetInline, Object_Create, Vram_CopyHBlankFar
 ; Writes: wNameCardEdit_PhotoCursorUpdate_D97F, wNameCardEdit_PhotoCursorUpdate_D982,
@@ -3458,6 +3543,7 @@ Mode0B_State0D::
 
 ; ================================================================================================================
 ; Mode0B_State0F
+; Hello Kitty Pocket Camera: Handler of state $0F of mode $0B (word 15 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoTo, NameCardEdit_RedrawScreen, Object_Create, Object_CreateWithParam
 ; Writes: wMenu07_CursorUpdate_D8F4, wNameCardEdit_PhotoCursorUpdate_D97D
@@ -3486,6 +3572,7 @@ Mode0B_State0F::
 
 ; ================================================================================================================
 ; Mode0B_State10
+; Hello Kitty Pocket Camera: Handler of state $10 of mode $0B (word 16 of Mode0B_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, ModeState_Set, Rng_Next
 ; Reads: hMenuState, wKeysNew, wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0
@@ -3544,6 +3631,7 @@ jr_006_55c5:
 
 ; ================================================================================================================
 ; Mode0B_NameCardEdit
+; Hello Kitty Pocket Camera: ModeTable entry $0B: BGB screens 0B:04 / 08 / 0A / 0C / 0E / 10 (photos.
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -3587,6 +3675,8 @@ Mode0B_StateTable::
 
 ; ================================================================================================================
 ; NameCard_LoadBackgroundTiles
+; Hello Kitty Pocket Camera: $680 bytes of tiles into $9000 from the 6-byte record A of 00:0BF9 (address, bank);
+; mode $0A state $00.
 ; -- cross-references, generated from the code --
 ; Calls: Mul_8x8, Vram_CopyHBlankFar
 ; Address taken by: Mode0A_State00, NameCard_ScriptStartLeft, NameCard_ScriptStartRight
@@ -3614,6 +3704,7 @@ NameCard_LoadBackgroundTiles::
 
 ; ================================================================================================================
 ; Mode0A_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $0A (word 0 of Mode0A_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, Keys_SetRepeatInline, Lcd_Off, Lcd_SetupInline,
 ;     Oam_ClearShadow (+ 4 more)
@@ -3711,6 +3802,7 @@ Mode0A_State00::
 
 ; ================================================================================================================
 ; Mode0A_State03
+; Hello Kitty Pocket Camera: Handler of state $03 of mode $0A (word 3 of Mode0A_StateTable).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode0A_StateTable
 ; ================================================================================================================
@@ -3722,6 +3814,7 @@ Mode0A_State03::
 
 ; ================================================================================================================
 ; Mode0A_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $0A (word 1 of Mode0A_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call, Far_CallKeepA, ModeState_Set
 ; Reads: wCardBackgroundSel, wKeysNew
@@ -3840,6 +3933,7 @@ jr_006_5784:
 
 ; ================================================================================================================
 ; Mode0A_State02
+; Hello Kitty Pocket Camera: Handler of state $02 of mode $0A (word 2 of Mode0A_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call, Mode_SaveReturnD8F2, Mode_SaveReturnD93D, ModeState_Set, Object_Create
 ; Reads: wCardBackgroundSel, wMode06_State0A_D8DF
@@ -3922,6 +4016,8 @@ jr_006_57fe:
 
 ; ================================================================================================================
 ; Mode0A_NameCard
+; Hello Kitty Pocket Camera: ModeTable entry $0A: BGB screens 0A:01 (the finished card) and 0A:02 (change / print
+; / cancel).
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -3952,6 +4048,8 @@ Mode0A_StateTable::
 
 ; ================================================================================================================
 ; Bcd_DrawNumberTall
+; Hello Kitty Pocket Camera: C bytes of BCD from [HL] downwards as 8x16 digits of 0C:7D00 into DE, leading zeros
+; blank ($D938 = a non-zero digit seen); screen off.
 ; -- cross-references, generated from the code --
 ; Called by: RecordBook_DrawCounters
 ; Calls: Bcd_DrawDigitTall
@@ -3995,6 +4093,7 @@ jr_006_5819:
 
 ; ================================================================================================================
 ; Bcd_DrawDigitTall
+; Hello Kitty Pocket Camera: One digit of 06:5812.
 ; -- cross-references, generated from the code --
 ; Called by: Bcd_DrawNumberTall
 ; Calls: Copy_FarDEtoHL
@@ -4048,6 +4147,7 @@ jr_006_5864:
 
 ; ================================================================================================================
 ; Bcd_DrawNumber
+; Hello Kitty Pocket Camera: The same with 8x8 digits of 0C:7C40 (Copy_FarDEtoHL; screen off).
 ; -- cross-references, generated from the code --
 ; Called by: Kitts_DrawAt9420, RecordBook_DrawCounters
 ; Calls: Bcd_DrawDigit
@@ -4090,6 +4190,7 @@ jr_006_58d1:
 
 ; ================================================================================================================
 ; Bcd_DrawDigit
+; Hello Kitty Pocket Camera: One digit of 06:58CA.
 ; -- cross-references, generated from the code --
 ; Called by: Bcd_DrawNumber
 ; Calls: Copy_FarDEtoHL
@@ -4134,6 +4235,7 @@ jr_006_5918:
 
 ; ================================================================================================================
 ; Bcd_DrawNumberVram
+; Hello Kitty Pocket Camera: The same through Vram_CopyHBlankFar (screen on).
 ; -- cross-references, generated from the code --
 ; Called by: Kitts_DrawAt8F20, Kitts_DrawAt9420Vram
 ; Calls: Bcd_DrawDigitVram
@@ -4176,6 +4278,7 @@ jr_006_5929:
 
 ; ================================================================================================================
 ; Bcd_DrawDigitVram
+; Hello Kitty Pocket Camera: One digit of 06:5922.
 ; -- cross-references, generated from the code --
 ; Called by: Bcd_DrawNumberVram
 ; Calls: Vram_CopyHBlankFar
@@ -4220,6 +4323,8 @@ jr_006_5970:
 
 ; ================================================================================================================
 ; RecordBook_DrawCounters
+; Hello Kitty Pocket Camera: The counters as tall digits: taken $DAC9 into $9300, thrown away into $9380,
+; exchanged into $9400, received into $9480, ...; mode $0C.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_DrawNumber, Bcd_DrawNumberTall
 ; Takes the address of: wCountErased, wCountExchanged, wCountPrinted, wCountReceivedBoy, wCountReceivedGirl,
@@ -4270,6 +4375,7 @@ RecordBook_DrawCounters::
 
 ; ================================================================================================================
 ; Kitts_DrawAt8F20
+; Hello Kitty Pocket Camera: The Kitts ($DAD3-$DAD5) by Bcd_DrawNumberVram into $8F20.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_DrawNumberVram
 ; Takes the address of: wKitts
@@ -4287,6 +4393,7 @@ Kitts_DrawAt8F20::
 
 ; ================================================================================================================
 ; Kitts_DrawAt9420
+; Hello Kitty Pocket Camera: The Kitts by Bcd_DrawNumber into $9420 (screen off).
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_DrawNumber
 ; Takes the address of: wKitts
@@ -4304,6 +4411,7 @@ Kitts_DrawAt9420::
 
 ; ================================================================================================================
 ; Kitts_DrawAt9420Vram
+; Hello Kitty Pocket Camera: The Kitts by Bcd_DrawNumberVram into $9420.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_DrawNumberVram
 ; Takes the address of: wKitts
@@ -4321,6 +4429,8 @@ Kitts_DrawAt9420Vram::
 
 ; ================================================================================================================
 ; Counters_AddTaken
+; Hello Kitty Pocket Camera: Counters loaded (01:4E97), photos taken $DAC9 + 1 in BCD ($0CB4), saved (01:4EB6);
+; first run in mode $02 state $06.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_Add, Far_Call
 ; Takes the address of: wCountTaken
@@ -4345,6 +4455,7 @@ Counters_AddTaken::
 
 ; ================================================================================================================
 ; Counters_AddErased
+; Hello Kitty Pocket Camera: The same for photos thrown away $DACB (mode $03 state $0E).
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_Add, Far_Call
 ; Takes the address of: wCountErased
@@ -4368,6 +4479,7 @@ Counters_AddErased::
 
 ; ================================================================================================================
 ; Counters_AddExchanged
+; Hello Kitty Pocket Camera: The same for photos exchanged $DACD.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_Add, Far_Call
 ; Takes the address of: wCountExchanged
@@ -4396,6 +4508,7 @@ Counters_AddExchanged::
 
 ; ================================================================================================================
 ; Counters_AddPrinted
+; Hello Kitty Pocket Camera: The same for photos printed $DACF.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_Add, Far_Call
 ; Takes the address of: wCountPrinted
@@ -4422,6 +4535,7 @@ Counters_AddPrinted::
 
 ; ================================================================================================================
 ; Kitts_Add
+; Hello Kitty Pocket Camera: The Kitts $DAD3 (3 bytes BCD) + DE ($0CB4), saved; carry returned.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_Add, Far_Call
 ; Takes the address of: wKitts
@@ -4449,6 +4563,7 @@ Kitts_Add::
 
 ; ================================================================================================================
 ; Kitts_Subtract
+; Hello Kitty Pocket Camera: The Kitts - DE by 00:0CD3 (the BCD subtraction beside $0CB4), saved; carry returned.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_Sub, Far_Call
 ; Takes the address of: wKitts
@@ -4476,6 +4591,8 @@ Kitts_Subtract::
 
 ; ================================================================================================================
 ; Kitts_CheckAfford
+; Hello Kitty Pocket Camera: A copy of the Kitts in $D949 minus DE (00:0CD3), nothing saved: the carry says
+; whether DE Kitts can be paid.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_Sub, Far_Call
 ; Reads: wKitts
@@ -4529,6 +4646,7 @@ Kitts_CheckAfford::
 
 ; ================================================================================================================
 ; Mode0C_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $0C (word 0 of Mode0C_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Keys_SetRepeatInline, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow,
 ;     Object_Create (+ 1 more)
@@ -4605,6 +4723,7 @@ Mode0C_State00::
 
 ; ================================================================================================================
 ; Mode0C_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $0C (word 1 of Mode0C_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -4634,6 +4753,7 @@ jr_006_5d8b:
 
 ; ================================================================================================================
 ; Mode0C_RecordBook
+; Hello Kitty Pocket Camera: ModeTable entry $0C: BGB screen 0C:01 (photo counters and Kitts).
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -4685,6 +4805,8 @@ KeyPrompt_LoadSounds_Tbl5DFA::
 
 ; ================================================================================================================
 ; KeyPrompt_LoadSounds
+; Hello Kitty Pocket Camera: The three key-prompt sound pairs $D8E6-$D8EB from record A of the pointer table
+; 06:5F7F (read by KeyPrompt_*); runs in the camera (mode $02).
 ; -- cross-references, generated from the code --
 ; Calls: Object_CreateWithParam, Vram_CopyHBlankFar
 ; Writes: hFrame_UpdateAll_FF9A, wKeyPrompt_TickA_D8E1, wKeysNew, wMode06_State0A_D8DF
@@ -4780,6 +4902,9 @@ jr_006_5fef:
 
 ; ================================================================================================================
 ; KeyPrompt_LoadSoundsB
+; Hello Kitty Pocket Camera: KeyPrompt_LoadSounds again (the same code), called only from Mode09_State0C with A =
+; $0A (06:6B76): the giving unit asked for a photo by a leading receiver; run in the linked cores
+; (tools/kitty_core_link.py, recv_leads, 2026-11-22).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, Object_CreateWithParam
 ; Writes: hFrame_UpdateAll_FF9A, wKeyPrompt_TickA_D8E1, wKeysNew, wMode06_State0A_D8DF
@@ -4912,6 +5037,7 @@ jr_006_6064:
 
 ; ================================================================================================================
 ; Link_CountdownDA00
+; Hello Kitty Pocket Camera: $DA00-$DA01 - 1; Z when it reaches 0.
 ; -- cross-references, generated from the code --
 ; Called by: Exchange_RequestPage, Mode09_State05, Mode09_State0B, Mode09_State0E
 ; Takes the address of: wMode09_State0A_DA00
@@ -4935,6 +5061,8 @@ jr_006_6083:
 
 ; ================================================================================================================
 ; Counters_AddReceived
+; Hello Kitty Pocket Camera: Received boy $DAD1 and girl $DAD2 + 1 in BCD (at most 99) by the bits 0 / 1 of
+; [$CFFF], counters loaded and saved.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State06, Mode09_State0F
 ; Calls: Far_Call
@@ -4982,6 +5110,7 @@ jr_006_60ae:
 
 ; ================================================================================================================
 ; Exchange_RequestPage
+; Hello Kitty Pocket Camera: Runs in mode $08 state $01 in the linked exchange (BGB 2026-11-08, two units).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, Far_CallKeepA, Link_CountdownDA00, Link_QueuePageRequest
 ; Reads: wExchange_RequestPage_D9FF, wLnkHalfDone, wMode07_State02_D9FD
@@ -5091,6 +5220,8 @@ PhotoTrain_LoadPageMap_Tbl6129::
 
 ; ================================================================================================================
 ; PhotoTrain_LoadPageMap
+; Hello Kitty Pocket Camera: The map of page A (pointer table 06:6129, bank $16) into HL ($9800 in mode $08 state
+; $00); runs in the linked exchange (BGB 2026-11-08).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL
 ; Address taken by: Mode08_State00
@@ -5121,6 +5252,8 @@ PhotoTrain_LoadPageMap::
 
 ; ================================================================================================================
 ; PhotoTrain_FillEmptyTiles
+; Hello Kitty Pocket Camera: 8 x the same 256 bytes of 17:7800 (the empty-slot picture) into $9000-$97FF; mode $08
+; state $00, runs in the linked exchange (BGB 2026-11-08).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL
 ; Address taken by: Mode08_State00
@@ -5150,6 +5283,7 @@ jr_006_616d:
 
 ; ================================================================================================================
 ; Mode07_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $07 (word 0 of Mode07_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Mode_SaveReturnD8F2, Oam_ClearShadow,
 ;     Object_Create (+ 2 more)
@@ -5230,6 +5364,7 @@ Mode07_State00::
 
 ; ================================================================================================================
 ; Mode07_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $07 (word 1 of Mode07_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Link_Init
 ; Reads: wAlbum_SlotOp6D18_D932
@@ -5261,6 +5396,7 @@ jr_006_6252:
 
 ; ================================================================================================================
 ; Mode07_State02
+; Hello Kitty Pocket Camera: Handler of state $02 of mode $07 (word 2 of Mode07_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Link_SendHello29, Link_Stop, Link_UpdateInfoByte, Message_Show, ModeState_Set
 ; Reads: wFadeRunning, wKeysNew, wLnkAbortReason, wLnkRoleRx, wMode07_State02_D9FD
@@ -5393,6 +5529,7 @@ Mode07_State02_Tbl62E9::
 
 ; ================================================================================================================
 ; Mode07_State03
+; Hello Kitty Pocket Camera: Handler of state $03 of mode $07 (word 3 of Mode07_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set
 ; Writes: wMode07_StateTable_D8E0
@@ -5411,6 +5548,7 @@ Mode07_State03::
 
 ; ================================================================================================================
 ; Mode07_State04
+; Hello Kitty Pocket Camera: Handler of state $04 of mode $07 (word 4 of Mode07_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wLnkInitiator, wMode07_StateTable_D8E0
@@ -5446,6 +5584,7 @@ jr_006_6317:
 
 ; ================================================================================================================
 ; Mode07_Exchange
+; Hello Kitty Pocket Camera: ModeTable entry $07: BGB screen 07:02 (give / receive).
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -5462,6 +5601,7 @@ Mode07_Exchange::
 
 ; ================================================================================================================
 ; Mode07_StateTable
+; Hello Kitty Pocket Camera: State table of mode $07, read by $0189 with hFF8E.
 ; -- cross-references, generated from the code --
 ; Calls: Call_006_6443
 ; Address taken by: Mode07_Exchange, ObjScript_02_7C68_Mode07_Exchange_State02,
@@ -5765,6 +5905,7 @@ Jump_006_6573:
 
 ; ================================================================================================================
 ; Mode08_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $08 (word 0 of Mode08_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, Lcd_SetupInlineNoIE, Oam_ClearShadow,
 ;     Serial_SetFarCallback
@@ -5846,6 +5987,7 @@ jr_006_65ff:
 
 ; ================================================================================================================
 ; Mode08_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $08 (word 1 of Mode08_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA, ModeState_Set, Object_Create, Vram_CopyHBlank
 ; Reads: wMode07_StateTable_D9FC
@@ -5889,6 +6031,7 @@ Jump_006_666c:
 
 ; ================================================================================================================
 ; Mode08_State02
+; Hello Kitty Pocket Camera: Handler of state $02 of mode $08 (word 2 of Mode08_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Link_QueueCommand, ModeState_Set
 ; Reads: wKeysNew, wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0
@@ -5947,6 +6090,7 @@ jr_006_66c2:
 
 ; ================================================================================================================
 ; Mode08_State04
+; Hello Kitty Pocket Camera: Handler of state $04 of mode $08 (word 4 of Mode08_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set
 ; Writes: wMode07_StateTable_D8E0
@@ -5965,6 +6109,7 @@ Mode08_State04::
 
 ; ================================================================================================================
 ; Mode08_State05
+; Hello Kitty Pocket Camera: Handler of state $05 of mode $08 (word 5 of Mode08_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMenu07_CursorUpdate_D8F4, wMode07_State02_D9FD, wMode07_StateTable_D8E0
@@ -6010,6 +6155,7 @@ jr_006_66f3:
 
 ; ================================================================================================================
 ; Mode08_State03
+; Hello Kitty Pocket Camera: Handler of state $03 of mode $08 (word 3 of Mode08_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA, ModeState_Set
 ; Reads: wMode07_StateTable_D9FC
@@ -6050,6 +6196,8 @@ Jump_006_670e:
 
 ; ================================================================================================================
 ; Mode08_ExchangePhotoTrain
+; Hello Kitty Pocket Camera: ModeTable entry $08: BGB linked exchange (two units): the giving unit chooses its
+; photo on the photo train (states $00-$05).
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -6083,6 +6231,7 @@ Mode08_StateTable::
 
 ; ================================================================================================================
 ; Mode09_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $09 (word 0 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Delay_Inline, Link_Stop, ModeState_Set
 ; Writes: wLnkConnected
@@ -6108,6 +6257,7 @@ Mode09_State00::
 
 ; ================================================================================================================
 ; Mode09_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $09 (word 1 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_DEtoHL, Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault,
 ;     Lcd_SetupInlineNoIE, Link_SumSlotBuffer (+ 5 more)
@@ -6208,6 +6358,7 @@ jr_006_67d2:
 
 ; ================================================================================================================
 ; Mode09_State02
+; Hello Kitty Pocket Camera: Handler of state $02 of mode $09 (word 2 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMode06_State0A_D8DF
@@ -6243,6 +6394,7 @@ jr_006_6826:
 
 ; ================================================================================================================
 ; Mode09_State03
+; Hello Kitty Pocket Camera: Handler of state $03 of mode $09 (word 3 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_SetupInlineNoIE, Link_QueueCommand, Oam_ClearShadow,
 ;     Object_Create, Serial_SetFarCallback
@@ -6335,6 +6487,7 @@ jr_006_68c0:
 
 ; ================================================================================================================
 ; Mode09_State04
+; Hello Kitty Pocket Camera: Handler of state $04 of mode $09 (word 4 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wLnkHalfDone, wLnkIndex
@@ -6378,6 +6531,7 @@ jr_006_68ec:
 
 ; ================================================================================================================
 ; Mode09_State05
+; Hello Kitty Pocket Camera: Handler of state $05 of mode $09 (word 5 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Link_CountdownDA00, Message_Show
 ; Reads: wLnkEnded
@@ -6415,6 +6569,7 @@ jr_006_6909:
 
 ; ================================================================================================================
 ; Mode09_State06
+; Hello Kitty Pocket Camera: Handler of state $06 of mode $09 (word 6 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: CardStats_IncDA64, Copy_DEtoHL, Counters_AddReceived, Far_Call, Far_CallKeepA, Link_SumSlotBuffer,
 ;     ModeState_Set
@@ -6516,6 +6671,8 @@ jr_006_69cd:
 
 ; ================================================================================================================
 ; Exchange_InitScreen
+; Hello Kitty Pocket Camera: Runs in mode $09 state $08 on the receiving unit of the linked exchange (BGB
+; 2026-11-08).
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State08, Mode09_State09
 ; Calls: Copy_FarInline, Far_Call, Lcd_SetupInlineNoIE, Oam_ClearShadow, Object_Create, Serial_SetFarCallback
@@ -6581,6 +6738,7 @@ jr_006_69e7:
 
 ; ================================================================================================================
 ; Mode09_State08
+; Hello Kitty Pocket Camera: Handler of state $08 of mode $09 (word 8 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Exchange_InitScreen, Fade_GoToC
 ; Listed in: Mode09_StateTable
@@ -6597,6 +6755,7 @@ Mode09_State08::
 
 ; ================================================================================================================
 ; Mode09_State0A
+; Hello Kitty Pocket Camera: Handler of state $0A of mode $09 (word 10 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_CallKeepA, ModeState_Set
 ; Reads: wLnkCmdRx, wMode07_State02_D9FD
@@ -6670,6 +6829,7 @@ jr_006_6ab3:
 
 ; ================================================================================================================
 ; Mode09_State0B
+; Hello Kitty Pocket Camera: Handler of state $0B of mode $09 (word 11 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Link_CountdownDA00, Message_Show
 ; Reads: wLnkHalfDone
@@ -6701,6 +6861,7 @@ jr_006_6aca:
 
 ; ================================================================================================================
 ; Mode09_State0C
+; Hello Kitty Pocket Camera: Handler of state $0C of mode $09 (word 12 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_01fe, Copy_DEtoHL, Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA,
 ;     FrameRec_LoadDefaultScreenOff, Lcd_SetupInlineNoIE (+ 4 more)
@@ -6805,6 +6966,7 @@ jr_006_6b53:
 
 ; ================================================================================================================
 ; Mode09_State0D
+; Hello Kitty Pocket Camera: Handler of state $0D of mode $09 (word 13 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMode06_State0A_D8DF
@@ -6843,6 +7005,7 @@ jr_006_6bc2:
 
 ; ================================================================================================================
 ; Mode09_State09
+; Hello Kitty Pocket Camera: Handler of state $09 of mode $09 (word 9 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Exchange_InitScreen, Fade_GoToC
 ; Writes: wLnkReadyTx
@@ -6862,6 +7025,7 @@ Mode09_State09::
 
 ; ================================================================================================================
 ; Mode09_State0E
+; Hello Kitty Pocket Camera: Handler of state $0E of mode $09 (word 14 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Link_CountdownDA00, Message_Show
 ; Reads: wLnkEnded
@@ -6899,6 +7063,7 @@ jr_006_6be2:
 
 ; ================================================================================================================
 ; Mode09_State0F
+; Hello Kitty Pocket Camera: Handler of state $0F of mode $09 (word 15 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: CardStats_IncDA64, Copy_DEtoHL, Counters_AddReceived, Far_Call, Far_CallKeepA, ModeState_Set
 ; Reads: wMode07_State02_D9FD, wMode07_StateTable_D9FB
@@ -6998,6 +7163,7 @@ jr_006_6ca3:
 
 ; ================================================================================================================
 ; Mode09_State07
+; Hello Kitty Pocket Camera: Handler of state $07 of mode $09 (word 7 of Mode09_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -7022,6 +7188,9 @@ jr_006_6cba:
 
 ; ================================================================================================================
 ; CardStats_IncDA64
+; Hello Kitty Pocket Camera: $DA64 / $DA65 + 1 (at most 99) by the bits 0 / 1 of $DAE8, then $DA66 + 1; called by
+; the receiving branch of mode $09 states $06 / $0F; the receiving unit of the linked BGB exchange (2026-11-08)
+; ran state $0F and got the photo.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State06, Mode09_State0F
 ; Calls: Call_000_01fe
@@ -7074,6 +7243,7 @@ jr_006_6ce1:
 
 ; ================================================================================================================
 ; Mode09_ExchangeCommunicating
+; Hello Kitty Pocket Camera: ModeTable entry $09: BGB linked exchange (two units): giving states $01-$05.
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -7117,6 +7287,7 @@ Mode09_StateTable::
 
 ; ================================================================================================================
 ; Mode1D_State00
+; Hello Kitty Pocket Camera: Handler of state $00 of mode $1D (word 0 of Mode1D_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Far_Call, Lcd_SetupInline, Serial_SetFarCallback, Stat_SetIdle
 ; Writes: hState
@@ -7154,6 +7325,7 @@ Mode1D_State00::
 
 ; ================================================================================================================
 ; Mode1D_State01
+; Hello Kitty Pocket Camera: Handler of state $01 of mode $1D (word 1 of Mode1D_StateTable).
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNew
 ; Writes: wLcdcShadow
@@ -7180,6 +7352,7 @@ jr_006_6d5c:
 
 ; ================================================================================================================
 ; Mode1D_State02
+; Hello Kitty Pocket Camera: Handler of state $02 of mode $1D (word 2 of Mode1D_StateTable).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Lcd_SetupInline, Stat_SetIdle
 ; Writes: hState
@@ -7210,6 +7383,7 @@ Mode1D_State02::
 
 ; ================================================================================================================
 ; Mode1D_State03
+; Hello Kitty Pocket Camera: Handler of state $03 of mode $1D (word 3 of Mode1D_StateTable).
 ; -- cross-references, generated from the code --
 ; Writes: wOamUsedEnd
 ; Takes the address of: wDoodleFromShutterbug
@@ -7227,6 +7401,7 @@ Mode1D_State03::
 
 ; ================================================================================================================
 ; Mode1D_BackToMainMenu1D
+; Hello Kitty Pocket Camera: ModeTable entry $1D: forced: returns to mode 01 at once (no screen of its own). (I)
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_ByA
 ; Reads: hState
@@ -7243,6 +7418,7 @@ Mode1D_BackToMainMenu1D::
 
 ; ================================================================================================================
 ; Mode1D_StateTable
+; Hello Kitty Pocket Camera: State table of mode $1D, read by $0189 with hFF8E.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode1D_BackToMainMenu1D
 ; ================================================================================================================
