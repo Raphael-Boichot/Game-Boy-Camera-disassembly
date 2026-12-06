@@ -1538,7 +1538,7 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 04,466b,Mode0F_State00_Init,04:466b,Mode0F_State00_Init,code,
 04,4730,Mode0F_State01_ReInit,04:4730,Mode0F_State01_ReInit,code,
 04,47ec,Mode0F_State02_Browse,04:47ec,Mode0F_State02_Browse,code,
-04,48b1,Mode0F_State03_Selected,04:48b1,Mode0F_State03_Selected,code,
+04,48b1,Mode0F_State03_OnTab,04:48b1,Mode0F_State03_OnTab,code,
 04,4972,Mode0F_TargetLeft,04:4972,Mode0F_TargetLeft,code,
 04,4999,Mode0F_TargetRight,04:4999,Mode0F_TargetRight,code,
 04,49b6,Mode0F_TargetDown,04:49b6,Mode0F_TargetDown,code,

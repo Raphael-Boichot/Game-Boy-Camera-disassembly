@@ -251,8 +251,8 @@ jr_004_412f:
 ; PhotoPicker_Wobble
 ; The grid's gentle shake: on 2 frames of every 4, the next of the 16 (SCX, SCY) pairs of `PhotoPicker_WobbleTbl`.
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_State02_Browse, Mode0F_State03_Selected, Mode0F_State04_LeaveSelected,
-;     Mode0F_State0C_CopyBrowse, PhotoPicker_Choose, PhotoPicker_Finish
+; Called by: Mode0F_State02_Browse, Mode0F_State03_OnTab, Mode0F_State04_LeaveSelected, Mode0F_State0C_CopyBrowse,
+;     PhotoPicker_Choose, PhotoPicker_Finish
 ; Reads: hFrameCounter, wScrollWobblePhase
 ; Writes: hScxShadow, hScyShadow, wScrollWobblePhase
 ; ================================================================================================================
@@ -304,9 +304,8 @@ PhotoPicker_WobbleTbl::
 ; The cursor: sprite list $0F + `wCursorSpriteVar` at the position of the photo in its page
 ; (`PhotoPicker_CursorPosTbl`; Album B positions shifted by 2).
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_State02_Browse, Mode0F_State03_Selected, Mode0F_State04_LeaveSelected,
-;     Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll, Mode0F_State0C_CopyBrowse, Mode0F_State0E_CopyDo,
-;     PhotoPicker_Choose (+ 3 more)
+; Called by: Mode0F_State02_Browse, Mode0F_State03_OnTab, Mode0F_State04_LeaveSelected, Mode0F_State09_EraseOne,
+;     Mode0F_State0A_EraseAll, Mode0F_State0C_CopyBrowse, Mode0F_State0E_CopyDo, PhotoPicker_Choose (+ 3 more)
 ; Calls: Oam_AddMeta_B01_4000
 ; Reads: wCursorSpriteVar, wPhotoIndex
 ; ================================================================================================================
@@ -582,7 +581,7 @@ jr_004_43c9:
 ; PhotoPicker_LoadBigThumb
 ; The thumbnail of `wPhotoIndex` to $8700, the tiles of the enlarged thumbnail sprite.
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State03_Selected, Mode0F_State09_EraseOne,
+; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State03_OnTab, Mode0F_State09_EraseOne,
 ;     Mode0F_State0A_EraseAll, Mode0F_State0E_CopyDo, PhotoPicker_Init, PhotoPicker_MoveCursor
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
 ; Reads: wPhotoIndex
@@ -607,7 +606,7 @@ PhotoPicker_LoadBigThumb::
 ; PhotoPicker_ClearThumbSlot
 ; Blanks the tile slot of `wPhotoIndex` while the enlarged copy is shown.
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State03_Selected, Mode0F_State09_EraseOne,
+; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State03_OnTab, Mode0F_State09_EraseOne,
 ;     Mode0F_State0A_EraseAll, Mode0F_State0E_CopyDo, PhotoPicker_Init, PhotoPicker_MoveCursor
 ; Calls: Vram_ClearSafe
 ; Reads: wPhotoIndex
@@ -983,7 +982,7 @@ PhotoPicker_PageTransitionNext::
 ; PhotoPicker_PageTransitionPrev
 ; Page back: the same frames in the other order, the new page loaded before the last.
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_State03_Selected, PhotoPicker_MoveCursor
+; Called by: Mode0F_State03_OnTab, PhotoPicker_MoveCursor
 ; Calls: PhotoPicker_LoadPageTabs2, PhotoPicker_LoadPageTabsFor, PhotoPicker_LoadPageThumbs, Vram_CopyFromBank
 ; Reads: wPickerCursorTarget
 ; ================================================================================================================
@@ -1018,7 +1017,7 @@ PhotoPicker_PageTransitionPrev::
 ; Carry when the cursor is on an album position with no photo (`wPhotoIndex` < 30 and >= `wPhotoCount`); Album B
 ; positions never set it.
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State02_Browse, Mode0F_State03_Selected,
+; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State02_Browse, Mode0F_State03_OnTab,
 ;     Mode0F_State0A_EraseAll, Mode0F_State0C_CopyBrowse, PhotoPicker_Choose, PhotoPicker_Init (+ 1 more)
 ; Reads: wPhotoIndex
 ; Takes the address of: wPhotoCount
@@ -1064,7 +1063,7 @@ Mode0F_StateTable::
     dw Mode0F_State00_Init
     dw Mode0F_State01_ReInit
     dw Mode0F_State02_Browse
-    dw Mode0F_State03_Selected
+    dw Mode0F_State03_OnTab
     dw Mode0F_State04_LeaveSelected
     dw Mode0F_State05_ConfirmInit
     dw Mode0F_State06_ConfirmChoose
@@ -1074,7 +1073,7 @@ Mode0F_StateTable::
     dw Mode0F_State0A_EraseAll
     dw Mode0F_State01_ReInit
     dw Mode0F_State0C_CopyBrowse
-    dw Mode0F_State03_Selected
+    dw Mode0F_State03_OnTab
     dw Mode0F_State0E_CopyDo
 
 
@@ -1172,7 +1171,7 @@ jr_004_46e8:
     call PhotoPicker_LoadMessageStrip             ; $4721
     call PhotoPicker_LoadIcon                     ; $4724
     call Pal_FadeIn                               ; $4727
-    set_state STATE_0F_SELECTED                   ; $472A
+    set_state STATE_0F_ON_TAB                     ; $472A
     ret                                           ; $472F
 
 
@@ -1412,11 +1411,10 @@ jr_004_48ad:
 
 
 ; ================================================================================================================
-; Mode0F_State03_Selected
-; Delete states 3 and $0D, the cursor on the tab (the name is older than this reading): Left goes to the previous
-; page's position 1, Right to the page's first position, Down to its third, back into the grid (state 2 or $0C); A
-; switches DELETE / COPY (`Mode0F_PressA`); B back to the EDIT menu; in state 3, Select + Start + Up held: erase
-; all.
+; Mode0F_State03_OnTab
+; Delete states 3 and $0D, the cursor on the tab: Left goes to the previous page's position 1, Right to the page's
+; first position, Down to its third, back into the grid (state 2 or $0C); A switches DELETE / COPY
+; (`Mode0F_PressA`); B back to the EDIT menu; in state 3, Select + Start + Up held: erase all.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0F_DrawBigCursor, Mode0F_PressA, Mode0F_TargetDown, Mode0F_TargetLeft, Mode0F_TargetRight,
 ;     Oam_ClearShadow, Oam_HideUnused, PhotoPicker_ClearThumbSlot (+ 5 more)
@@ -1426,7 +1424,7 @@ jr_004_48ad:
 ; Listed in: Mode0F_StateTable
 ; ================================================================================================================
 ; C: photo picked: arrows go to the neighbour page; A asks DELETE??; B back (states 03 / 0D)
-Mode0F_State03_Selected::
+Mode0F_State03_OnTab::
     call PhotoPicker_Wobble                       ; $48B1
     call Mode0F_DrawBigCursor                     ; $48B4
     ldh a, [hKeysNewRepeat]                       ; $48B7
@@ -1546,7 +1544,7 @@ jr_004_496a:
 ; Mode0F_TargetLeft
 ; Left from the tab: position 1 of the previous page, with a page turn (bit 7); carry on the first page (no move).
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_State03_Selected
+; Called by: Mode0F_State03_OnTab
 ; Reads: wPhotoIndex
 ; Writes: wPickerCursorTarget
 ; ================================================================================================================
@@ -1589,7 +1587,7 @@ jr_004_4997:
 ; Mode0F_TargetRight
 ; Right from the tab: the first position of the current page.
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_State03_Selected
+; Called by: Mode0F_State03_OnTab
 ; Reads: wPhotoIndex
 ; Writes: wPickerCursorTarget
 ; ================================================================================================================
@@ -1622,7 +1620,7 @@ jr_004_49b1:
 ; Mode0F_TargetDown
 ; Down from the tab: the third position (the first of the second row) of the current page.
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_State03_Selected
+; Called by: Mode0F_State03_OnTab
 ; Reads: wPhotoIndex
 ; Writes: wPickerCursorTarget
 ; ================================================================================================================
@@ -1658,7 +1656,7 @@ jr_004_49d0:
 ; B allowed, state $0D); in COPY switches back to DELETE (strip 2, icon 0, state 3) unless the cursor index is in
 ; Album B.
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_State03_Selected
+; Called by: Mode0F_State03_OnTab
 ; Calls: Mode0F_DrawBigCursor, Oam_HideUnused, PhotoPicker_LoadIcon, PhotoPicker_LoadMessageStrip, Wait_Frames
 ; Reads: wPhotoIndex, wState
 ; Writes: wCursorSpriteVar, wIconSel, wMsgStripSel, wStockNavAllowed
@@ -1685,7 +1683,7 @@ Mode0F_PressA::
     ld [wStockNavAllowed], a                      ; $4A02
     call PhotoPicker_LoadMessageStrip             ; $4A05
     call PhotoPicker_LoadIcon                     ; $4A08
-    set_state STATE_0F_COPY_SELECTED              ; $4A0B
+    set_state STATE_0F_COPY_ON_TAB                ; $4A0B
     ld a, $0f                                     ; $4A10
     ld [wCursorSpriteVar], a                      ; $4A12
     call Mode0F_DrawBigCursor                     ; $4A15
@@ -1712,7 +1710,7 @@ jr_004_4a19:
     ld [wStockNavAllowed], a                      ; $4A3D
     call PhotoPicker_LoadMessageStrip             ; $4A40
     call PhotoPicker_LoadIcon                     ; $4A43
-    set_state STATE_0F_SELECTED                   ; $4A46
+    set_state STATE_0F_ON_TAB                     ; $4A46
     ld a, $0f                                     ; $4A4B
     ld [wCursorSpriteVar], a                      ; $4A4D
     call Mode0F_DrawBigCursor                     ; $4A50
@@ -2477,7 +2475,7 @@ jr_004_4f3a:
 ; Mode0F_DrawBigCursor
 ; The tab cursor: sprite list $0F + `wCursorSpriteVar` at Y $32, X $30.
 ; -- cross-references, generated from the code --
-; Called by: Mode0F_PressA, Mode0F_State03_Selected
+; Called by: Mode0F_PressA, Mode0F_State03_OnTab
 ; Calls: Oam_AddMeta_B01_4000
 ; Reads: wCursorSpriteVar
 ; ================================================================================================================

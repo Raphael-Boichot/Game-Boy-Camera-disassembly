@@ -39,7 +39,7 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 03:66D1,HotSpotFx_02_FadeThroughBlack,249,193,249,0,56
 03:6F77,Mode1A_State0B_Unused,1,1,0,1,0
 03:7533,HotSpotEd_ShowJumpThumb,110,110,106,4,0
-04:48B1,Mode0F_State03_Selected,193,175,170,5,0
+04:48B1,Mode0F_State03_OnTab,193,175,170,5,0
 04:4972,Mode0F_TargetLeft,39,37,39,0,2
 04:4D1B,Mode0F_State0A_EraseAll,222,180,222,0,42
 04:4E26,Mode0F_ForgetAllAnimations,37,37,36,1,0

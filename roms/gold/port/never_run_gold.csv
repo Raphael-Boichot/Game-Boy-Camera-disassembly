@@ -102,7 +102,7 @@ bank,start,end,bytes,class,owner
 03,6528,6537,16,JP_EQUIV,HotSpot_LoadTargetPhoto
 03,79EA,79EE,5,JP_EQUIV,Mode0B_State02_Dispatch
 04,4865,4876,18,JP_EQUIV,Mode0F_State02_Browse
-04,491E,492F,18,JP_EQUIV,Mode0F_State03_Selected
+04,491E,492F,18,JP_EQUIV,Mode0F_State03_OnTab
 04,498E,498F,2,JP_EQUIV,Mode0F_TargetLeft
 04,4D83,4D90,14,JP_EQUIV,Mode0F_State0A_EraseAll
 04,4DC9,4DE4,28,JP_EQUIV,Mode0F_State0A_EraseAll

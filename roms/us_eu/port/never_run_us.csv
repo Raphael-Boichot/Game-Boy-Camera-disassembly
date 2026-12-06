@@ -88,7 +88,7 @@ bank,start,end,bytes,class,owner
 03,7546,7549,4,JP_EQUIV,HotSpotEd_ShowJumpThumb
 03,79EA,79EE,5,JP_EQUIV,Mode0B_State02_Dispatch
 04,4865,4876,18,JP_EQUIV,Mode0F_State02_Browse
-04,491E,492F,18,JP_EQUIV,Mode0F_State03_Selected
+04,491E,492F,18,JP_EQUIV,Mode0F_State03_OnTab
 04,498E,498F,2,JP_EQUIV,Mode0F_TargetLeft
 04,4E3B,4E3B,1,JP_EQUIV,Mode0F_ForgetAllAnimations
 04,4FB8,4FBC,5,JP_EQUIV,Mode0F_DrawCopyCount

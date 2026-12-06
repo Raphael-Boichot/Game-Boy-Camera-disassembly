@@ -1545,7 +1545,7 @@ bank,addr,name,conf,note,source
 04,466b,Mode0F_State00_Init,C,first entry: sets strip / icon and the photo grid,port JP 04:466B
 04,4730,Mode0F_State01_ReInit,C,redraws the grid after a fade (states 01 / 08 / 0B),port JP 04:4730
 04,47ec,Mode0F_State02_Browse,C,cursor moves over the grid; A picks the photo,port JP 04:47EC
-04,48b1,Mode0F_State03_Selected,C,photo picked: arrows go to the neighbour page; A asks DELETE??; B back (states 03 / 0D),port JP 04:48B1
+04,48b1,Mode0F_State03_OnTab,C,photo picked: arrows go to the neighbour page; A asks DELETE??; B back (states 03 / 0D),port JP 04:48B1
 04,4972,Mode0F_TargetLeft,C,Left key: page start - 8 | 1 with bit 7 set; carry when already on the first page,port JP 04:4972
 04,4999,Mode0F_TargetRight,C,Right key: target = first photo of the page,port JP 04:4999
 04,49b6,Mode0F_TargetDown,C,Down key: target = first photo of the page | 2,port JP 04:49B6

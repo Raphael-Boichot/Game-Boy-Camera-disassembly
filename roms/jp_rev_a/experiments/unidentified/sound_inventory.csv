@@ -127,7 +127,7 @@ sfx1,35,Effect ch1 (pulse),Jump,classified,1F:4B64,1,Run_PlayerJump,"Hot-spot ed
 sfx1,36,Effect ch1 (pulse),PageStep,classified,1F:4B3D,9,AnimEd_SpawnSpark; Mode09_State03_PageLeft; Mode09_State04_PageRight; Mode09_State05_PageUp; Mode09_State06_PageDown; Mode0A_State05_PageLeft; Mode0A_State06_PageRight; Mode0A_State07_PageUp; Mode0A_S,,,
 sfx1,37,Effect ch1 (pulse),CopyBrowse,classified,1F:4AEE,1,Mode0F_State0C_CopyBrowse,,,
 sfx1,38,Effect ch1 (pulse),Move,classified,1F:4AC7,19,BorderPicker_ReadKeys; CommentEditor_CtrlDelete; Kb_Page0_Press; Mode12_State0B_RangeSelect; Mode1B_ReadChoice; Mode1F_State01_MenuSource; Mode1F_State02_MenuSong; Mode1F_State03_MenuPerformer; PenMen,"Hot-spot editor sound list #17 (03:7615, HotSpotEd_SoundList)",,
-sfx1,39,Effect ch1 (pulse),MenuChoose,classified,1F:4B17,7,Ball_MenuInput; Mode01_State01_MenuPageA; Mode01_State04_MenuPageB; Mode01_State07_MenuPageC; Mode0F_State03_Selected; Mode17_State01_LayoutChoose; Mode1E_ToggleSelection,,,
+sfx1,39,Effect ch1 (pulse),MenuChoose,classified,1F:4B17,7,Ball_MenuInput; Mode01_State01_MenuPageA; Mode01_State04_MenuPageB; Mode01_State07_MenuPageC; Mode0F_State03_OnTab; Mode17_State01_LayoutChoose; Mode1E_ToggleSelection,,,
 sfx1,3A,Effect ch1 (pulse),LayoutKey,classified,1F:4C3B,3,LinkPick_Substate1_Browse; Mode0F_State02_Browse; PhotoPicker_Choose,,,19
 sfx1,3B,Effect ch1 (pulse),EraseAnim,classified,1F:437C,1,EraseAnim_Run,,,
 sfx1,3C,Effect ch1 (pulse),StopMusic,classified,1F:4554,1,Mode07_State02_Play,,,3D 3E

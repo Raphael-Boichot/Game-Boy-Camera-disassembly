@@ -514,7 +514,7 @@ jp_bank,jp_addr,jp_name,jp_tag,bytes,instructions,kitty,hits,kind
 04,466B,Mode0F_State00_Init,C,197,86,,0,
 04,4730,Mode0F_State01_ReInit,C,188,82,,0,
 04,47EC,Mode0F_State02_Browse,C,197,98,,0,
-04,48B1,Mode0F_State03_Selected,C,193,92,,0,
+04,48B1,Mode0F_State03_OnTab,C,193,92,,0,
 04,4972,Mode0F_TargetLeft,C,39,23,,0,
 04,4999,Mode0F_TargetRight,C,29,17,,0,
 04,49B6,Mode0F_TargetDown,C,31,18,,0,

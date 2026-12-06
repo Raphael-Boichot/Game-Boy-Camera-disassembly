@@ -361,7 +361,7 @@ DEF STATE_0E_ABORT             EQU $14 ; C state_0e: Mode0E_State14_Abort (07:48
 DEF STATE_0F_INIT              EQU $00 ; C state_0f: Mode0F_State00_Init (04:466B)
 DEF STATE_0F_RE_INIT           EQU $01 ; C state_0f: Mode0F_State01_ReInit (04:4730)
 DEF STATE_0F_BROWSE            EQU $02 ; C state_0f: Mode0F_State02_Browse (04:47EC)
-DEF STATE_0F_SELECTED          EQU $03 ; C state_0f: Mode0F_State03_Selected (04:48B1)
+DEF STATE_0F_ON_TAB            EQU $03 ; C state_0f: Mode0F_State03_OnTab (04:48B1)
 DEF STATE_0F_LEAVE_SELECTED    EQU $04 ; C state_0f: Mode0F_State04_LeaveSelected (04:4A54)
 DEF STATE_0F_CONFIRM_INIT      EQU $05 ; C state_0f: Mode0F_State05_ConfirmInit (04:4AA5)
 DEF STATE_0F_CONFIRM_CHOOSE    EQU $06 ; C state_0f: Mode0F_State06_ConfirmChoose (04:4BA8)
@@ -369,7 +369,7 @@ DEF STATE_0F_CONFIRM_APPLY     EQU $07 ; C state_0f: Mode0F_State07_ConfirmApply
 DEF STATE_0F_ERASE_ONE         EQU $09 ; C state_0f: Mode0F_State09_EraseOne (04:4C8D)
 DEF STATE_0F_ERASE_ALL         EQU $0a ; C state_0f: Mode0F_State0A_EraseAll (04:4D1B)
 DEF STATE_0F_COPY_BROWSE       EQU $0c ; C state_0f: Mode0F_State0C_CopyBrowse (04:4E4B)
-DEF STATE_0F_COPY_SELECTED     EQU $0d ; C state_0f: the Selected view of the copy browser: runs state 03's handler Mode0F_State03_Selected (04
+DEF STATE_0F_COPY_ON_TAB       EQU $0d ; C state_0f: the Selected view of the copy browser: runs state 03's handler Mode0F_State03_OnTab (04:48
 DEF STATE_0F_COPY_DO           EQU $0e ; C state_0f: Mode0F_State0E_CopyDo (04:4F18)
 DEF STATE_10_INIT              EQU $00 ; C state_10: Mode10_State00_Init (04:600F)
 DEF STATE_10_PICK_PHOTO        EQU $01 ; C state_10: Mode10_State01_PickPhoto (04:6028)

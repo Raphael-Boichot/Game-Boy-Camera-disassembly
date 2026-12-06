@@ -313,17 +313,18 @@ bank,addr,place,label,tag,text
 00,26DB,step,Img_ReduceToThumbnail,C,Pack the sums into the two bit planes of thumbnail rows.
 00,271D,header,Img_PairLookup,C,"The shades of one 8-pixel row (two bit-plane bytes at DE, DE += 2): A high nibble = sum of the left 4 pixels' shades, low nibble = the right 4 (`Img_PairLookupTbl`: popcount of each nibble of a byte; plane 1 counts twice)."
 00,2733,header,Img_PackQuadBits,C,"Packs 4 pairs of block sums at HL (4 bytes apart) into one thumbnail row: each sum + D (first) or + E (second), bits 4-5 of the result into the planes B and C (an offset $08 rounds, $80 or 0 truncates)."
-00,2758,header,Img_ReduceTo64x56,C,Image processing: Photo -> 64x56 preview at $C000.
+00,2758,header,Img_ReduceTo64x56,C,"Photo -> the 64 x 56 preview (8 x 7 tiles) at BC, 2 x 2 photo pixels per preview pixel (`Img_CombineNibbleMap`, `Img_QuantizeBlockDither`). In: HL = a 3-byte source descriptor (address, bank: ROM below $A000, else SRAM). Stops with carry when a key other than A or Start is held between two rows of tiles (the caller retries later); else carry clear. Used by the multi-print screen and the animation editor's preview."
 00,277C,header,Img_ReduceTo64x56_RowLoop,C,"Image processing: Row-group loop top of the 64x56 reducer (B = 2, C = 8 reloaded)."
 00,277F,header,Img_ReduceTo64x56_ColLoop,C,"Image processing: Column loop top of the 64x56 reducer (C = 8 reloaded, B counts down)."
-00,2836,header,Img_ReduceQuadrantTo4x4Tiles,C,Image processing: Quadrant -> 4x4 tile grid at $C000-$C0FF.
+00,2810,step,Img_ReduceTo64x56_ColLoop,C,"A key held (not A or Start): give up, carry set."
+00,2836,header,Img_ReduceQuadrantTo4x4Tiles,C,"A 64 x 64 quadrant of a photo -> 4 x 4 tiles (32 x 32 pixels) at BC, 2 x 2 pixels per pixel, rounded (`Img_QuantizeBlockRound`). In: HL = a 3-byte source descriptor, as `Img_ReduceTo64x56`."
 00,285A,header,Img_ReduceQuadrantTo4x4Tiles_RowLoop,C,"Image processing: Row-group loop top of the quadrant reducer (B = 2, C = 4 reloaded)."
 00,285D,header,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,"Image processing: Column loop top of the quadrant reducer (C = 4 reloaded, B counts down)."
-00,28F6,header,Img_ReduceHalfTo224Wide,C,Image processing: 2:1 reduction to $C000-$C1BF (6 callers in bank 06).
+00,28F6,header,Img_ReduceHalfTo224Wide,C,"A photo halved, 2 x 2 pixels per pixel rounded (`Img_QuantizeBlockRound`), into the $1C0 bytes at BC. In: HL = a 3-byte source descriptor (address, bank: ROM below $A000, else SRAM). Its 6 callers are in bank 6 (COMPOSE, mode $17)."
 00,291A,header,Img_ReduceHalfTo224Wide_RowLoop,C,"Image processing: Row-group loop top of the half-size reducer (B = 2, C = 8)."
-00,299E,header,Img_CombineNibbleMap,C,Image processing: Maps the nibbles of two bytes through the 16-entry table at 00:36F0 -> $D000 / $D001.
-00,29DA,header,Img_QuantizeBlockRound,C,Image processing: Adds 2 and keeps 2-bit level planes of an 8x2 block.
-00,2A27,header,Img_QuantizeBlockDither,C,Image processing: Same with the dither offsets D / E.
+00,299E,header,Img_CombineNibbleMap,C,"The shade sums of the 4 pixel pairs of one 8-pixel row (two bit-plane bytes at DE, DE += 2), through `Img_NibbleMapTbl` ($36F0: 2 bits of a nibble -> their count, one count per nibble half): `wReducerResult` = pairs 1-2 (high / low nibble), `wReducerResult` + 1 = pairs 3-4; plane 1 counts twice. Each sum is 0-6."
+00,29DA,header,Img_QuantizeBlockRound,C,"Packs 8 block sums (2 rows of 4, 16 bytes apart) into one tile row: each (sum + 2) / 4, bits 0-1 of the result into the planes C and B: 2 x 2 blocks (sums 0-12) to a shade 0-3, rounded."
+00,2A27,header,Img_QuantizeBlockDither,C,"As `Img_QuantizeBlockRound` with the offsets D and E in turn instead of 2 (callers: 0 / $20, which do not round, and 0 / 2): a fixed pattern of rounded and truncated pixels."
 00,2A71,header,Thumb_DrawFrame,C,Draws the thumbnail frame and its bottom line (pixel row 27).
 00,2AFB,header,Thumb_DrawCopyBadge,C,"Draws the copy badge on a thumbnail: six records of a row offset, an OR mask and an XOR mask."
 00,2B25,header,Snd_Init_Tramp,C,"Sound (bank 0, the requests to the driver of bank $1F): Calls 1F:7FF6 (sound init) from bank 0."
@@ -785,7 +786,7 @@ bank,addr,place,label,tag,text
 04,466B,header,Mode0F_State00_Init,C,"Delete state 0 (from the EDIT menu): DELETE strip and icon, caller 0, no Album B, the photo index brought back into the album; the grid screen and split (STAT handler 2); the cursor starts on the tab (state 3)."
 04,4730,header,Mode0F_State01_ReInit,C,"Delete states 1, 8 and $0B: the grid screen again after the YES / NO screen, the enlarged thumbnail if a photo is under the cursor; next state (2 from 1, 9 from 8, $0C from $0B)."
 04,47EC,header,Mode0F_State02_Browse,C,"Delete state 2, the grid in DELETE: A on a photo: state 4 (an Album B picture or an empty place: the refusal beep, and for Album B the strip $0B); B: state 4, back to the EDIT menu; Select + Start + Up held (with photos): erase all (state $0A); Left on the first position of a page or Up on the third: the cursor to the tab (state 3); else the D-pad."
-04,48B1,header,Mode0F_State03_Selected,C,"Delete states 3 and $0D, the cursor on the tab (the name is older than this reading): Left goes to the previous page's position 1, Right to the page's first position, Down to its third, back into the grid (state 2 or $0C); A switches DELETE / COPY (`Mode0F_PressA`); B back to the EDIT menu; in state 3, Select + Start + Up held: erase all."
+04,48B1,header,Mode0F_State03_OnTab,C,"Delete states 3 and $0D, the cursor on the tab: Left goes to the previous page's position 1, Right to the page's first position, Down to its third, back into the grid (state 2 or $0C); A switches DELETE / COPY (`Mode0F_PressA`); B back to the EDIT menu; in state 3, Select + Start + Up held: erase all."
 04,4972,header,Mode0F_TargetLeft,C,"Left from the tab: position 1 of the previous page, with a page turn (bit 7); carry on the first page (no move)."
 04,4999,header,Mode0F_TargetRight,C,Right from the tab: the first position of the current page.
 04,49B6,header,Mode0F_TargetDown,C,Down from the tab: the third position (the first of the second row) of the current page.

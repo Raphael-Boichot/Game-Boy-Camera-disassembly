@@ -2008,3 +2008,4 @@ bank,addr,old_name,new_name,old_conf,new_conf,reason
 06,5D6C,Mode18_DrawThumbFrame,Mode18_DrawSlotNumber,C,C,"owner 2026-12-06 (commenting pass): states 1 / 2 are the horizontal / vertical panorama, the pick routines move the slot or change its photo, and the 'frame' routine draws the slot's photo number"
 08,4C12,Print_DrawSelectionDigits,Print_DrawSelectionMarks,C,C,"owner 2026-12-06 (commenting pass): it draws selection marks, one cell per pair of photos, not digits"
 08,4C6F,Print_DrawSelectionDigits_PtrTbl4C6F,Print_DrawSelectionMarks_PtrTbl4C6F,C,C,"owner 2026-12-06 (commenting pass): it draws selection marks, one cell per pair of photos, not digits"
+04,48B1,Mode0F_State03_Selected,Mode0F_State03_OnTab,C,C,"owner 2026-12-06 (commenting pass): states 3 / $0D are the cursor on the DELETE / COPY tab, not a picked photo (constants STATE_0F_SELECTED / STATE_0F_COPY_SELECTED -> STATE_0F_ON_TAB / STATE_0F_COPY_ON_TAB)"

@@ -572,8 +572,8 @@ R,wPickerCursorTarget,D5D9,04,45B9,PhotoPicker_PageTransitionNext,S,66,33,11:01 
 R,wPickerCursorTarget,D5D9,04,45CF,PhotoPicker_PageTransitionPrev,S,1,1,0F:03,89,
 R,wPickerCursorTarget,D5D9,04,45E4,PhotoPicker_PageTransitionPrev,S,1,1,0F:03,89,
 R,wPickerCursorTarget,D5D9,04,4626,PhotoPicker_PageTransitionPrev,S,1,1,0F:03,89,
-R,wPickerCursorTarget,D5D9,04,4937,Mode0F_State03_Selected,ptr,8,5,0F:03 0F:0D,12 02 00 10 89,
-R,wPickerCursorTarget,D5D9,04,493E,Mode0F_State03_Selected,S,8,5,0F:03 0F:0D,12 02 00 10 89,
+R,wPickerCursorTarget,D5D9,04,4937,Mode0F_State03_OnTab,ptr,8,5,0F:03 0F:0D,12 02 00 10 89,
+R,wPickerCursorTarget,D5D9,04,493E,Mode0F_State03_OnTab,S,8,5,0F:03 0F:0D,12 02 00 10 89,
 W,wPickerCursorTarget,D5D9,00,0440,Mem_Zero,init,228,228,00:00,0F,00
 W,wPickerCursorTarget,D5D9,04,41E8,PhotoPicker_MoveCursor,S,286,52,11:01 0A:01 0F:02 0F:0C 0C:01 1C:01,00 01 09 C8 D0 08 0B 03 13 06 +4,01 09 C8 D0 13 08 0B 03 00 06 +4
 W,wPickerCursorTarget,D5D9,04,4992,Mode0F_TargetLeft,S,1,1,0F:03,12,89

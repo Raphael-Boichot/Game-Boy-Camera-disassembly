@@ -1537,7 +1537,7 @@
 04:466b Mode0F_State00_Init
 04:4730 Mode0F_State01_ReInit
 04:47ec Mode0F_State02_Browse
-04:48b1 Mode0F_State03_Selected
+04:48b1 Mode0F_State03_OnTab
 04:4972 Mode0F_TargetLeft
 04:4999 Mode0F_TargetRight
 04:49b6 Mode0F_TargetDown

@@ -9387,7 +9387,10 @@ jr_000_2738:
 
 ; ================================================================================================================
 ; Img_ReduceTo64x56
-; Image processing: Photo -> 64x56 preview at $C000.
+; Photo -> the 64 x 56 preview (8 x 7 tiles) at BC, 2 x 2 photo pixels per preview pixel (`Img_CombineNibbleMap`,
+; `Img_QuantizeBlockDither`). In: HL = a 3-byte source descriptor (address, bank: ROM below $A000, else SRAM).
+; Stops with carry when a key other than A or Start is held between two rows of tiles (the caller retries later);
+; else carry clear. Used by the multi-print screen and the animation editor's preview.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_PreviewTick, Print_IdleThumbnailRefresh
 ; Reads: hBankTmp, hRomBankShadow
@@ -9553,6 +9556,8 @@ jr_000_2790:
     ld bc, $0070                                  ; $280B
     add hl, bc                                    ; $280E
     pop bc                                        ; $280F
+
+    ; A key held (not A or Start): give up, carry set.
     ldh a, [hKeysHeld]                            ; $2810
     and PADF_B | PADF_SELECT | PADF_START | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $2812
     jr nz, jr_000_2828                            ; $2814
@@ -9594,7 +9599,8 @@ jr_000_2831:
 
 ; ================================================================================================================
 ; Img_ReduceQuadrantTo4x4Tiles
-; Image processing: Quadrant -> 4x4 tile grid at $C000-$C0FF.
+; A 64 x 64 quadrant of a photo -> 4 x 4 tiles (32 x 32 pixels) at BC, 2 x 2 pixels per pixel, rounded
+; (`Img_QuantizeBlockRound`). In: HL = a 3-byte source descriptor, as `Img_ReduceTo64x56`.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_LoadQuad0, Compose_LoadQuad1, Compose_LoadQuad2, Compose_LoadQuad3
 ; Reads: hBankTmp, hRomBankShadow
@@ -9780,7 +9786,9 @@ jr_000_28f2:
 
 ; ================================================================================================================
 ; Img_ReduceHalfTo224Wide
-; Image processing: 2:1 reduction to $C000-$C1BF (6 callers in bank 06).
+; A photo halved, 2 x 2 pixels per pixel rounded (`Img_QuantizeBlockRound`), into the $1C0 bytes at BC. In: HL = a
+; 3-byte source descriptor (address, bank: ROM below $A000, else SRAM). Its 6 callers are in bank 6 (COMPOSE, mode
+; $17).
 ; -- cross-references, generated from the code --
 ; Called by: Compose_LoadHalf0, Compose_LoadHalf1
 ; Reads: hBankTmp, hRomBankShadow
@@ -9943,7 +9951,9 @@ jr_000_299a:
 
 ; ================================================================================================================
 ; Img_CombineNibbleMap
-; Image processing: Maps the nibbles of two bytes through the 16-entry table at 00:36F0 -> $D000 / $D001.
+; The shade sums of the 4 pixel pairs of one 8-pixel row (two bit-plane bytes at DE, DE += 2), through
+; `Img_NibbleMapTbl` ($36F0: 2 bits of a nibble -> their count, one count per nibble half): `wReducerResult` =
+; pairs 1-2 (high / low nibble), `wReducerResult` + 1 = pairs 3-4; plane 1 counts twice. Each sum is 0-6.
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceHalfTo224Wide_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop, Img_ReduceTo64x56_ColLoop
 ; Writes: wReducerResult
@@ -9995,7 +10005,8 @@ Img_CombineNibbleMap::
 
 ; ================================================================================================================
 ; Img_QuantizeBlockRound
-; Image processing: Adds 2 and keeps 2-bit level planes of an 8x2 block.
+; Packs 8 block sums (2 rows of 4, 16 bytes apart) into one tile row: each (sum + 2) / 4, bits 0-1 of the result
+; into the planes C and B: 2 x 2 blocks (sums 0-12) to a shade 0-3, rounded.
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceHalfTo224Wide_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop
 ; ================================================================================================================
@@ -10053,7 +10064,8 @@ jr_000_29e3:
 
 ; ================================================================================================================
 ; Img_QuantizeBlockDither
-; Image processing: Same with the dither offsets D / E.
+; As `Img_QuantizeBlockRound` with the offsets D and E in turn instead of 2 (callers: 0 / $20, which do not round,
+; and 0 / 2): a fixed pattern of rounded and truncated pixels.
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceTo64x56_ColLoop
 ; ================================================================================================================
