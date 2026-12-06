@@ -1941,8 +1941,10 @@ jr_007_4bb0:
 
 ; ================================================================================================================
 ; LinkPick_Far
-; The photo pick dialog of the exchange, three substates: init, browse, exit. On a receiver it browses the peer's
-; album page by page over the cable (docs §14.10).
+; The photo picker of the exchange (`Mode0E_State03_PickPhoto`), three substates: init, browse, exit. A sender
+; picks from its own album; a receiver browses the peer's album, each page of 8 thumbnails asked for over the
+; cable (docs §14.10). 30 positions in 4 pages (8, 8, 8, 6); a far-called routine, it returns through
+; `Far_Call_Return`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State03_PickPhoto
 ; Reads: wSubstate
@@ -1969,7 +1971,10 @@ LinkPick_SubstateTbl::
 
 ; ================================================================================================================
 ; LinkPick_Substate0_Init
-; Pick dialog: loads the thumbnails of the first page, the message strip, the icon and the cursor.
+; Picker init: clears the thumbnail tiles ($9000), loads the picker tiles and map (shared with the album picker of
+; mode $0F), a black tile at $8FF0 and a black map row at $9BE0, the number of choosable photos, music, fade in;
+; then the page of `wPhotoIndex` (reset to 0 if past 29): asked for or loaded, its thumbnails, the cursor (the
+; enlarged thumbnail flashed if a photo is there), the message strip and icon.
 ; -- cross-references, generated from the code --
 ; Calls: LinkPick_ClearThumbSlot, LinkPick_DrawCursor, LinkPick_LoadBigThumb, LinkPick_LoadIcon,
 ;     LinkPick_LoadMessageStrip, LinkPick_LoadPageThumbs, LinkPick_LoadPhotoIndex, LinkPick_NoPhotoHere (+ 7 more)
@@ -2077,7 +2082,8 @@ jr_007_4c8d:
 
 ; ================================================================================================================
 ; LinkPick_SetBrowseLimit
-; Pick dialog: the number of photos that can be chosen.
+; `wLinkPickCount`: the own photo count on a sender (`wLnkOwnCount` without bit 7), the peer's count on a
+; receiver.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate0_Init
 ; Reads: wLnkOwnCount, wLnkPeerCount, wLnkRoleRx
@@ -2104,7 +2110,9 @@ jr_007_4cb2:
 
 ; ================================================================================================================
 ; LinkPick_Substate1_Browse
-; Pick dialog: moves the cursor; A asks for the photo (command $40 + slot), B cancels ($EF).
+; Picker browse, each frame: after a B, waits for the cancel to cross (the peer's command byte $EF), then exits
+; with `wAbResult` 2. B: sends the cancel ($EF as the command). A on a photo: exits with `wAbResult` 1. Else the
+; D-pad (`LinkPick_Navigate`).
 ; -- cross-references, generated from the code --
 ; Calls: Link_QueueCommand, LinkPick_DrawCursor, LinkPick_Navigate, LinkPick_NoPhotoHere
 ; Reads: hKeysNew, wLinkCancelLatch, wLnkCmdRx
@@ -2169,7 +2177,8 @@ jr_007_4d12:
 
 ; ================================================================================================================
 ; LinkPick_Substate2_Exit
-; Pick dialog: closes it.
+; Picker exit: after A, the cursor sprite animated through 4 frames of 9 frames each; then screen off and the next
+; state of mode $0E (4, `Mode0E_State04_PickDone`, which reads `wAbResult`).
 ; -- cross-references, generated from the code --
 ; Calls: LinkPick_DrawCursor, Oam_HideUnused
 ; Reads: wAbResult
@@ -2215,7 +2224,8 @@ jr_007_4d33:
 
 ; ================================================================================================================
 ; LinkPick_DrawCursor
-; Pick dialog: the cursor sprite.
+; The cursor: sprite list $0F + `wCursorSpriteVar` of `OamPtrTbl_B01_4000` at the position of `wPhotoIndex` AND 7
+; in LinkPick_DrawCursor_Tbl4DB0 (Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init, LinkPick_Substate1_Browse, LinkPick_Substate2_Exit
 ; Calls: Oam_AddMeta_B01_4000
@@ -2254,8 +2264,10 @@ LinkPick_DrawCursor_Tbl4D6D::
 
 ; ================================================================================================================
 ; LinkPick_Navigate
-; Pick dialog: the D-pad moves in the page; past its edge, the page turns (the next eight thumbnails, asked for
-; over the cable on a receiver).
+; D-pad in the picker: the next position from LinkPick_Navigate_Tbl4E5D (Japanese ROM) (row `wPhotoIndex`, column
+; Left / Right / Up / Down); $FF: no move. Bit 7 set: a page turn, bit 6 forward (`LinkPick_PageTurnNext`) or back
+; (`LinkPick_PageTurnPrev`), the new page asked for first on a receiver. The thumbnail under the old position is
+; put back, the one under the new position flashed enlarged (4 frames), unless there is no photo there.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate1_Browse
 ; Calls: LinkPick_ClearThumbSlot, LinkPick_DrawCursor, LinkPick_LoadBigThumb, LinkPick_LoadPhotoIndex,
@@ -2375,7 +2387,7 @@ LinkPick_Navigate_Tbl4E1A::
 
 ; ================================================================================================================
 ; LinkPick_ReadDirection
-; Pick dialog: reads the direction pressed.
+; A = 1 Left, 2 Right, 3 Up, 4 Down from `hKeysNewRepeat` (with the key sound), 0 and Z for none.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate
 ; Reads: hKeysNewRepeat
@@ -2421,7 +2433,8 @@ jr_007_4ecd:
 
 ; ================================================================================================================
 ; LinkPick_LoadThumbOfCursor
-; Pick dialog: the thumbnail of the photo under the cursor.
+; Puts back the thumbnail of `wPhotoIndex` from the buffer (`LinkPick_ThumbBufferAddress`) into its tile slot
+; $9000 + (index AND 7) x $100.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
@@ -2447,7 +2460,7 @@ LinkPick_LoadThumbOfCursor::
 
 ; ================================================================================================================
 ; LinkPick_LoadBigThumb
-; Pick dialog: the big thumbnail.
+; Copies the thumbnail of `wPhotoIndex` to $8700, the tiles of the enlarged thumbnail sprite.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
@@ -2467,7 +2480,7 @@ LinkPick_LoadBigThumb::
 
 ; ================================================================================================================
 ; LinkPick_ClearThumbSlot
-; Pick dialog: blanks a thumbnail slot.
+; Blanks the tile slot of `wPhotoIndex` ($9000 + (index AND 7) x $100) while the enlarged copy is shown.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
 ; Calls: Vram_FillViaVBlank
@@ -2490,7 +2503,8 @@ LinkPick_ClearThumbSlot::
 
 ; ================================================================================================================
 ; LinkPick_LoadPageThumbs
-; Pick dialog: loads the eight thumbnails of a page; positions past the album's end are drawn blank.
+; The 8 tile slots of the page of A (A AND $18): a choosable photo's thumbnail from the buffer; a position past
+; the count but below 30, the empty-frame tiles (`Src_13_6400_PhotoPicker_LoadPageThumbs`); 30 and 31, blank.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev, LinkPick_Substate0_Init
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank, Vram_FillViaVBlank
@@ -2547,7 +2561,8 @@ jr_007_4f40:
 
 ; ================================================================================================================
 ; LinkPick_LoadMessageStrip
-; Pick dialog: the message strip.
+; The message strip `wMsgStripSel` (entry of LinkPick_LoadMessageStrip_Gfx4FAA (Japanese ROM)) to $8800, $280
+; bytes.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate0_Init
 ; Calls: Vram_CopyFromBank
@@ -2605,7 +2620,7 @@ LinkPick_LoadMessageStrip_Gfx4F67::
 
 ; ================================================================================================================
 ; LinkPick_LoadIcon
-; Pick dialog: the icon.
+; The icon `wIconSel` (entry of LinkPick_LoadIcon_Gfx4FF6 (Japanese ROM)) to $8B00, $100 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate0_Init
 ; Calls: Vram_CopyFromBank
@@ -2657,7 +2672,7 @@ LinkPick_LoadIcon_Gfx4FB3::
 
 ; ================================================================================================================
 ; LinkPick_LoadPhotoIndex
-; Pick dialog: the photo index under the cursor.
+; A = `wPhotoIndex`, then `LinkPick_PageTilesRight`: the page tabs for the current page.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
 ; Reads: wPhotoIndex
@@ -2670,7 +2685,8 @@ LinkPick_LoadPhotoIndex::
 
 ; ================================================================================================================
 ; LinkPick_PageTilesRight
-; Pick dialog: the page-turn tiles, right.
+; Page tab tiles for the page of A at $8DE0-$8DFF: one from `Gfx_13_5830_PhotoPicker_LoadPageTabsFor` by A AND
+; $18, one from `Gfx_13_5800_Mode0F_State00_Init` by A AND $20.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
 ; Calls: Vram_CopyFromBank
@@ -2720,7 +2736,7 @@ Unused_LinkPick_LoadPhotoIndexB::
 
 ; ================================================================================================================
 ; LinkPick_PageTilesLeft
-; Pick dialog: the page-turn tiles, left.
+; The same two page tab tiles at $8EC0-$8EDF, the tabs shown during a page turn.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
 ; Calls: Vram_CopyFromBank
@@ -2756,7 +2772,8 @@ LinkPick_PageTilesLeft::
 
 ; ================================================================================================================
 ; LinkPick_PageTurnNext
-; Pick dialog: turns to the next page.
+; Page forward: six frames of map rows ($9840, $200 bytes each) from the album picker's page-turn maps, the new
+; page asked for (receiver) and its thumbnails loaded between the first two, the tabs updated before the last.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate
 ; Calls: LinkPick_LoadPageThumbs, LinkPick_PageTilesLeft, LinkPick_PageTilesRight, LinkPick_RequestRemotePage,
@@ -2792,7 +2809,7 @@ LinkPick_PageTurnNext::
 
 ; ================================================================================================================
 ; LinkPick_PageTurnPrev
-; Pick dialog: turns to the previous page.
+; Page back: the same frames in the other order, the new page asked for and loaded before the last.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate
 ; Calls: LinkPick_LoadPageThumbs, LinkPick_PageTilesLeft, LinkPick_PageTilesRight, LinkPick_RequestRemotePage,
@@ -2828,7 +2845,7 @@ LinkPick_PageTurnPrev::
 
 ; ================================================================================================================
 ; LinkPick_NoPhotoHere
-; Carry when the photo index is past the number of photos that can be chosen.
+; Carry when `wPhotoIndex` >= `wLinkPickCount` (no photo at the cursor).
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init, LinkPick_Substate1_Browse
 ; Reads: wPhotoIndex
@@ -2846,7 +2863,8 @@ LinkPick_NoPhotoHere::
 
 ; ================================================================================================================
 ; LinkPick_ThumbBufferAddress
-; H = $C0 + (A & 7): the buffer page of thumbnail A.
+; HL = $C000 + (A AND 7) x $100, A = 0 (WRAM): the thumbnail of A in the buffer of the current page, which the
+; link fills on a receiver.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_LoadBigThumb, LinkPick_LoadPageThumbs, LinkPick_LoadThumbOfCursor
 ; ================================================================================================================
@@ -2864,8 +2882,10 @@ LinkPick_ThumbBufferAddress::
 
 ; ================================================================================================================
 ; LinkPick_RequestRemotePage
-; On a receiver: asks the peer for a page of thumbnails ($80 + page) and waits for it with the 180-frame deadline
-; (docs §14.10: on real cameras the pages arrive 2.2-5.8 frames before it).
+; The page of photo A: a sender loads it from its own album (`Album_LoadThumbPage_Far`); a receiver asks the peer
+; ($80 + A / 8, `Link_QueuePageRequest`) and waits frame by frame for `wLnkHalfDone` with a deadline of 180 frames
+; (docs §14.10: real cameras answer 2.2-5.8 frames before it); at the deadline, state $12 (result screen; no
+; message is set here).
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev, LinkPick_Substate0_Init
 ; Calls: Album_LoadThumbPage_Far, Link_QueuePageRequest, Link_TimeoutTick

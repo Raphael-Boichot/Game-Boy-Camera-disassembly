@@ -221,7 +221,8 @@ jr_001_4767:
 
 ; ================================================================================================================
 ; Sram_ComputeImageChecksums
-; SRAM (docs §3): Sum and xor of the 3584-byte image at $C000 -> tag_image_check $DA8F / $DA90.
+; The photo checksum of the tag (F34-F35, docs §3): the 8-bit sum, then the 8-bit XOR, of the $E00 bytes of the
+; image at `wPhotoImage`, into `wTagImageCheck` and `wTagImageCheck` + 1 (16 bytes per loop pass, 224 passes).
 ; -- cross-references, generated from the code --
 ; Writes: wTagImageCheck
 ; Takes the address of: wPhotoImage
@@ -1326,7 +1327,8 @@ Photo_FindSlotA::
 
 ; ================================================================================================================
 ; Photo_FindSlot_Far
-; Photos in SRAM (docs §3): A = photo slot id; returns its rank in the vector or carry.
+; A = photo number (or $FF for a free slot): the slot (0-29) whose vector entry holds it, from `wPhotoVectorRam`;
+; carry if none.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Photo_FindSlotA
 ; Takes the address of: wPhotoVectorRam

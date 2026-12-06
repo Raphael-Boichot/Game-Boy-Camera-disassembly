@@ -401,7 +401,7 @@ bank,addr,place,label,tag,text
 00,35D5,header,Mode1D_DrawTvAnimation,C,"The transfer screen's figures: 15 sprite lists at the positions of `Mode1D_TvAnimTbl` (Y, X); each shows list $F7 or $F8 of `OamPtrTbl_B01_4000`, switching every 16 frames, the 9th piece 4 frames out of step with the others."
 00,3624,header,Mode1D_AdvanceProgress,C,"While a band's payload is being sent (header sent, payload not yet), adds the page's step to `wPrintProgressAcc`; cell min(high byte / 8, 15) of the bar is queued for VRAM (`Print_ProgressPackets`, 5-byte streams, through `Vq_Push`)."
 00,365C,header,Print_CountPrintedPhoto,C,"After a print: adds 1 to the printed-photos counter of the owner statistics (BCD, saturating), through the far counter helpers (docs §3)."
-02,4005,header,Sram_ComputeImageChecksums,C,SRAM (docs §3): Sum and xor of the 3584-byte image at $C000 -> tag_image_check $DA8F / $DA90.
+02,4005,header,Sram_ComputeImageChecksums,C,"The photo checksum of the tag (F34-F35, docs §3): the 8-bit sum, then the 8-bit XOR, of the $E00 bytes of the image at `wPhotoImage`, into `wTagImageCheck` and `wTagImageCheck` + 1 (16 bytes per loop pass, 224 passes)."
 02,405E,header,Sram_CheckTagMagic,C,SRAM (docs §3): Z if one of the two copies (AF55 / AFB1) of the tag block carries Magic.
 02,4068,header,Sram_CompareMagicAt,C,SRAM (docs §3): Compares 5 bytes at HL+DE with the Magic string.
 02,407A,header,Sram_CheckSettingsMagic,C,SRAM (docs §3): Z if one of the two copies (B0D2 / B1AB) carries Magic.
@@ -429,33 +429,49 @@ bank,addr,place,label,tag,text
 02,42F9,header,Sram_RepairVector_MainToEcho,C,SRAM (docs §3): Copies the photo vector $B1B2 over its echo $B1D7 ($25 bytes).
 02,4308,header,Sram_RepairOwner_EchoToMain,C,SRAM (docs §3): Copies the owner echo $AFD1 over $AFB8 ($19 bytes).
 02,4310,header,Sram_RepairOwner_MainToEcho,C,SRAM (docs §3): Copies the owner block $AFB8 over its echo $AFD1 ($19 bytes).
-02,431F,header,Sram_Checksum,C,The checksum of an SRAM block (HL = data): the sum and xor used by the SRAM blocks (docs §3).
-02,432F,header,Sram_WriteChecksum,C,SRAM (docs §3): Computes the checksum of BC bytes at HL and stores (sum+$4E.
-02,433B,header,Sram_ValidateTagSlot,C,SRAM (docs §3): Validates the pair of tag blocks of one photo slot; repairs from the good copy or formats.
+02,431F,header,Sram_Checksum,C,"The checksum of BC bytes at HL: D = 8-bit sum, E = 8-bit XOR; HL ends after the data, on the checksum's place."
+02,432F,header,Sram_WriteChecksum,C,"Writes the checksum of the BC bytes at HL right after them: sum + $4E, then XOR XOR $54 (the seed 2F 15 of Boichot's notes is the same rule, docs §3)."
+02,433B,header,Sram_ValidateTagSlot,C,"Boot check of photo slot 30 - B (0-29): RAM bank slot / 2 + 1, offset $1000 for an odd slot. No Magic in either tag copy, or both checksums bad: the slot is cleared and marked free in the vector. One copy bad: rebuilt from the good one."
+02,433B,step,Sram_ValidateTagSlot,C,RAM bank and offset of the slot.
+02,435B,step,Sram_ValidateTagSlot,C,"Main copy bad: the echo, if good, is copied over it; else format."
+02,4376,step,Sram_ValidateTagSlot,C,Main good: a bad echo is rebuilt from it.
 02,4380,header,Sram_ValidateSettings,C,SRAM (docs §3): Validates both copies of the settings block.
 02,43A8,header,Sram_ValidateVector,C,SRAM (docs §3): Validates both copies of the photo vector.
 02,43D0,header,Sram_ValidateOwner,C,SRAM (docs §3): Validates both copies of the owner block.
 02,43F9,header,Sram_StorePhotoVector,C,SRAM (docs §3): Writes photo_vector_ram to both vector copies.
 02,4406,header,Sram_StorePhotoVectorCopy,C,SRAM (docs §3): One copy with checksum.
-02,442C,header,Sram_ValidateAll_Far,C,SRAM (docs §3): Boot check: owner.
-02,444D,header,Photo_FindSlot_Far,C,Photos in SRAM (docs §3): A = photo slot id; returns its rank in the vector or carry.
-02,4466,header,Photo_RenumberVector,C,Photos in SRAM (docs §3): Renumbers the slots 0..n-1 in photo_vector_ram and stores photo_count.
-02,44B5,header,Sram_FormatAll_Far,C,SRAM (docs §3): Formats every block of the save (far call from bank 09).
-02,44FB,header,Photo_Erase_Far,C,Photos in SRAM (docs §3): A = photo number: marks the slot free.
-02,452A,header,Photo_Erase_UnlinkAll_Far,C,Photos in SRAM (docs §3): Erases a photo then removes every reference to it from the hot spots and the animation list.; executed in the organic runs of the core emulator.
-02,45A1,header,Photo_SaveCopy_Far,C,Photos in SRAM (docs §3): Saves the working image into a free slot with the copy flag set (copy badge); needs photo_count < 30.; executed in the organic runs of the core emulator.
-02,462F,header,Photo_SaveReceived_Far,C,Photos in SRAM (docs §3): Link receive: stores the received photo and bumps the gender counters F12 / F13 of its tag.
-02,46E9,header,Sram_ZeroTagBytes,C,SRAM (docs §3): Zeroes C bytes at HL.; C from the code: zeroes C bytes at HL (called from Photo_SaveShot_Far on its jr_002_4684 path).
-02,46F0,header,Photo_SaveShot_Far,C,Photos in SRAM (docs §3): Stores a new shot: checksums.
+02,442C,header,Sram_ValidateAll_Far,C,"The boot integrity pass (docs §3): SRAM on; the owner block, the photo vector, the 30 photo slots, the settings block, each checked and repaired or reset (only the bad block); SRAM off."
+02,444D,header,Photo_FindSlot_Far,C,"A = photo number (or $FF for a free slot): the slot (0-29) whose vector entry holds it, from `wPhotoVectorRam`; carry if none."
+02,4466,header,Photo_RenumberVector,C,"Reads the SRAM vector into `wPhotoVectorRam` and renumbers the photos 0, 1, 2... in their current order, closing the gaps left by erased ones (only the RAM copy changes); `wPhotoCount` = the entries other than $FF."
+02,4479,step,Photo_RenumberVector,C,Copy the vector from SRAM.
+02,447F,step,Photo_RenumberVector,C,For e = 0-29: the slot holding number e gets the next number d.
+02,4499,step,Photo_RenumberVector,C,Count the used slots.
+02,44B5,header,Sram_FormatAll_Far,C,"Erase all (docs §3): owner block, vector (all $FF), each of the 30 slots cleared and marked free, settings defaults; the exchange buffer, the Game Face area and the calibration record are left as they are."
+02,44FB,header,Photo_Erase_Far,C,"Erases photo A: its vector entry becomes $FF in RAM and in both SRAM copies, then the vector is renumbered. The slot's data stay in SRAM (docs §3: the un-erase trick)."
+02,452A,header,Photo_Erase_UnlinkAll_Far,C,"Before photo A is erased: in every photo's hot spots, a jump target equal to its slot becomes $FF (off); in the animation list `wAnimList` (47 entries) the slot becomes $FE; both saved. The erase itself is `Photo_Erase_Far`, called next."
+02,453D,step,Photo_Erase_UnlinkAll_Far,C,"Each photo, from the last: the 5 hot spots (enabled flag, jump target at +$19)."
+02,4577,step,Photo_Erase_UnlinkAll_Far,C,The animation list.
+02,45A1,header,Photo_SaveCopy_Far,C,"Saves the image in `wPhotoImage` (with its tag) as a copy of photo C, if the album has room: the copy badge drawn on the thumbnail, the copy flag F33 set in both tag copies, the checksums, the $FB8 bytes into the first free slot; numbered C + 1, the photos after C moved up by one (a C of 30 or more: at the end)."
+02,45C3,step,Photo_SaveCopy_Far,C,"Copy badge on the thumbnail, copy flag in both tag copies, their checksums."
+02,45E3,step,Photo_SaveCopy_Far,C,Write the slot.
+02,4604,step,Photo_SaveCopy_Far,C,"The copy's number: after its source, the later photos shifted."
+02,462F,header,Photo_SaveReceived_Far,C,"Saves the photo received by cable (in `wPhotoImage`) into the first free slot, as the last photo: in both tag copies, F12 + 1 if this camera's owner is male, F13 + 1 if female, F14 + 1 (binary, each capped at 99), the hot-spot fields F36-F53 cleared, Magic and checksum rewritten (docs §14.6)."
+02,4659,step,Photo_SaveReceived_Far,C,"Both tag copies (offset 0, then $5C)."
+02,46BC,step,Photo_SaveReceived_Far,C,Write the slot; its number is the photo count.
+02,46E9,header,Sram_ZeroTagBytes,C,"Writes C zero bytes at HL (DE is also incremented, unused)."
+02,46F0,header,Photo_SaveShot_Far,C,"Saves a new shot from `wPhotoImage` into the first free slot, as the last photo, if the album has room: image checksums, the thumbnail (`Img_ReduceToThumbnail`, then its frame), in both tag copies the owner's ID, name, sex and birth date (18 bytes), the rest cleared ($43 bytes), the image checksum, Magic and checksum; then the vector."
+02,471D,step,Photo_SaveShot_Far,C,The thumbnail.
+02,4737,step,Photo_SaveShot_Far,C,Both tag copies.
+02,4782,step,Photo_SaveShot_Far,C,Write the $FB8 bytes of the slot.
 02,47B6,header,Mem_CopyShort,C,Copies C bytes from DE to HL.
-02,47BD,header,Mem_ZeroShort,C,Writes C zero bytes at HL.
-02,47C4,header,Photo_StoreImage_Far,C,Photos in SRAM (docs §3): Rewrites the image + thumbnail of an existing slot.
-02,4832,header,Photo_StoreHotspots_Far,C,Photos in SRAM (docs §3): Writes the 30-byte hot-spot block D643 into both tag copies.
-02,488F,header,Photo_StoreHotspotsTranslated_Far,C,Photos in SRAM (docs §3): As above but translates the five target photo numbers through the vector.
-02,48F7,header,Photo_StoreBorder_Far,C,Photos in SRAM (docs §3): Writes the border number D7C1 into both tag copies.
-02,494B,header,Photo_StoreTagFields_Far,C,Photos in SRAM (docs §3): Copies the $36 owner / tag fields from DA5B into both tag copies.
-02,49A8,header,Settings_Store_Far,C,Writes the animation list and the settings block to SRAM with its checksum (docs §3).
-02,4A07,header,Settings_StoreAnimTranslated_Far,C,"As `Settings_Store_Far`, the 47 animation entries translated from photo numbers to slot indices."
+02,47BD,header,Mem_ZeroShort,C,"Writes C zero bytes at HL (DE is also incremented, unused)."
+02,47C4,header,Photo_StoreImage_Far,C,"Rewrites photo A's image and thumbnail after an edit (PAINT, STAMP...): a new thumbnail with its frame (and the copy badge if the loaded tag's copy flag F33 is set), then the first $F00 bytes of the slot (image $E00 + thumbnail $100; the tag is left as it is). A of 30 or more: nothing."
+02,4832,header,Photo_StoreHotspots_Far,C,"Writes the 30 bytes of `wHotspotBlock` to the hot-spot fields F36-F53 of photo A's two tag copies, with their checksums."
+02,488F,header,Photo_StoreHotspotsTranslated_Far,C,"As `Photo_StoreHotspots_Far`, the five jump targets (the last 5 bytes) passed through `Vec_GetPhotoVectorByteFar` (photo number to the stored form)."
+02,48F7,header,Photo_StoreBorder_Far,C,"Writes `wBorderNumber` to F54 of photo A's two tag copies, with their checksums."
+02,494B,header,Photo_StoreTagFields_Far,C,"Writes the $36 bytes F00-F35 from `wTagOwnerId` to photo A's two tag copies, with their checksums."
+02,49A8,header,Settings_Store_Far,C,"Writes the animation settings to both settings copies (bank 0, $B000 and $B0D9): the list `wAnimList` (48 bytes), the timings `wAnimTiming` (47), the speed and the border ($B05F-$B060), then the checksum."
+02,4A07,header,Settings_StoreAnimTranslated_Far,C,"As `Settings_Store_Far`, the 47 list entries passed through `Vec_GetPhotoVectorByteFar` (photo numbers to the stored form), the 48th as it is."
 02,4A6B,header,Dj_StoreTune_Far,C,D.J. editor (mode $1F): Packs the D.J. tune from $D93D.. into the settings block (B061..) of both copies.
 02,4A7B,header,Dj_StoreTune_Far_TuneLoop,C,"D.J. editor (mode $1F): Per-tune loop top: packs duty / length, envelope, modulation, notes and stereo codes of one tune from the editor shadows into the SRAM image."
 02,4B1E,header,Dj_PackDutyLength,C,"D.J. editor (mode $1F): Packs duty (2 bits) and length (4 bits) into one byte.; C from the code: packs (duty & 3) << 4 | (length & $0F) into one byte, called by Dj_StoreTune_Far_TuneLoop (storing a D.J. tune to SRAM)."
@@ -468,14 +484,15 @@ bank,addr,place,label,tag,text
 02,4BB2,header,Counters_Store_Far,C,"The owner statistics counters (SRAM, docs §3): Stores the counters block DA96.. ($16 bytes) into both settings copies with checksum."
 02,4BF4,header,Owner_Store_Far,C,"Stores the owner block ($12 bytes: id, name, sex, birth date, blood type) in both SRAM copies with checksums (docs §3)."
 02,4C37,header,GameFace_Store_Far,C,Stores the $E00-byte Game Face picture at SRAM $B1FC and sets its flag ($B0D1).
-02,4C80,header,Photo_LoadImage_Far,C,Photos in SRAM (docs §3): A = photo number: copies its image to $C000; numbers >= $1E are built-in images from bank $36 / table 02:5218.
-02,4D01,header,AlbumB_CheckGate,C,"Album B: whether photo A is unlocked, from the counter and score thresholds of a table (docs §16.12)."
-02,4DD7,header,Photo_LoadHotspots_Far,C,Photos in SRAM (docs §3): Hot-spot block of a photo (30 bytes) -> $D643.
-02,4E26,header,Photo_LoadHotspotsTranslated_Far,C,"Loads the hot spots of a photo, their JUMP targets translated from slots to photo numbers."
-02,4E80,header,Photo_LoadBorder_Far,C,Photos in SRAM (docs §3): Border number of a photo -> $D7C1 ($12 for built-in images).
-02,4EAE,header,Photo_LoadTagFields_Far,C,Photos in SRAM (docs §3): $36 tag fields of a photo -> tag_owner_id $DA5B.
-02,4EFD,header,Settings_LoadAnim_Far,C,"Loads the animation list, timing, speed and border from the settings block to WRAM."
-02,4F37,header,Settings_LoadAnimTranslated_Far,C,"As `Settings_LoadAnim_Far`, the entries translated from slots to photo numbers."
+02,4C80,header,Photo_LoadImage_Far,C,"Loads picture A ($FB8 bytes: image, thumbnail, tag) into `wPhotoImage`. A below the photo count: its SRAM slot. A from the count to 29: the empty-picture placeholder `AlbumB_UnusedSlotB_Tiles`. A of 30 and up: Album B picture A - 30 from `AlbumB_SlotTbl` in ROM; pictures 16-23 only when unlocked (`AlbumB_CheckGate`), else the locked placeholder `AlbumB_UnusedSlotA_Tiles`."
+02,4CC7,step,Photo_LoadImage_Far,C,Album B: pictures 16-23 are gated.
+02,4D01,header,AlbumB_CheckGate,C,"Whether Album B picture A (16-23) is unlocked: builds a mask from the statistics and best scores (BCD, docs §3): bit 0 photos taken >= 60, bit 1 printed >= 30, bit 2 transferred >= 15, bit 3 / 4 the BALL best score's second byte >= $07 / $10, bit 5 / 6 Space Fever II >= 3,000 / 5,000, bit 7 RUN! RUN! RUN!'s second byte >= $82; NZ when the bit of picture A (AlbumB_CheckGate_Tbl4D80 (Japanese ROM), one bit each) is set. A is kept."
+02,4DD7,header,Photo_LoadHotspots_Far,C,"The 30 hot-spot bytes (F36-F53) of picture A into `wHotspotBlock`: from its SRAM slot, or for A >= 30 from the Album B picture in ROM."
+02,4E26,header,Photo_LoadHotspotsTranslated_Far,C,"As `Photo_LoadHotspots_Far`, the five jump targets passed through `Vec_GetPhotoVectorByte` (the stored form back to photo numbers); Album B pictures are copied as they are."
+02,4E80,header,Photo_LoadBorder_Far,C,The border F54 of photo A into `wBorderNumber`; $12 (the plain frame) for A >= 30.
+02,4EAE,header,Photo_LoadTagFields_Far,C,"The tag bytes F00-F35 ($36) of picture A into `wTagOwnerId`: from its SRAM slot, or from the Album B picture in ROM."
+02,4EFD,header,Settings_LoadAnim_Far,C,"The animation settings from the settings block ($B000, SRAM must be on): the list (48 bytes) into `wAnimList` with a 0 guard after it, the 47 timings with a $FFFF guard, the speed and the border."
+02,4F37,header,Settings_LoadAnimTranslated_Far,C,"As `Settings_LoadAnim_Far`, the 47 list entries passed through `Vec_GetPhotoVectorByte` (stored form to photo numbers), the 48th as it is."
 02,4F76,header,Dj_LoadTune_FromDE_Far,C,D.J. editor (mode $1F): HL = DE then loads the D.J. tune.; executed in the organic runs of the core emulator.
 02,4F7A,header,Dj_LoadTune_Far,C,D.J. editor (mode $1F): Unpacks the D.J. tune from the settings block B061.. into $D93D.
 02,4FFF,header,Dj_UnpackDutyLength,C,D.J. editor (mode $1F): Inverse of 4B1E.; executed in the organic runs of the core emulator.
@@ -485,15 +502,15 @@ bank,addr,place,label,tag,text
 02,5041,header,Dj_UnpackStereoCodes,C,D.J. editor (mode $1F): Inverse of 4B64.; executed in the organic runs of the core emulator.
 02,5065,header,Dj_UnpackWave,C,D.J. editor (mode $1F): Inverse of 4B8B.; executed in the organic runs of the core emulator.
 02,5077,header,Dj_UnpackNoiseBits,C,D.J. editor (mode $1F): Inverse of 4B9E.; executed in the organic runs of the core emulator.
-02,508E,header,Counters_Load_Far,C,"The owner statistics counters (SRAM, docs §3): Counters block B0BB.. -> DA96."
-02,50A3,header,Owner_Load_Far,C,Loads the owner block (SRAM $AFB8) into WRAM.
-02,50B9,header,GameFace_Load_Far,C,Reads the Game Face flag ($B0D1) and loads the Game Face picture.
-02,50DB,header,GameFace_LoadTiles_Far,C,Loads the Game Face picture into VRAM in four chunks of 7 rows of 128 bytes.
-02,5107,header,GameFace_CopyChunk,C,"Copies 7 rows of 128 bytes, skipping 128 bytes between rows."
-02,511C,header,Album_LoadThumbPage_Far,C,"The album (modes $09, $0A): Loads the eight thumbnails of a page (AE00 area of the slots)."
-02,515F,header,Photo_LoadToVram_Far,C,Photos in SRAM (docs §3): Loads a photo image and copies its tiles to VRAM (safe copy when the LCD is on).
-02,51CA,header,Photo_GetSramAddress_Far,C,Photos in SRAM (docs §3): A = photo number; returns the SRAM bank / address of its image (bank $36 for built-in images).
-02,521B,header,Owner_GenerateId_Far,C,"When the owner id is all zero, fills it with random BCD digits and stores it."
+02,508E,header,Counters_Load_Far,C,"The 22 bytes of statistics and best scores ($B0BB-$B0D0 of the settings block, docs §3) into `wCntTaken` and the bytes after it."
+02,50A3,header,Owner_Load_Far,C,"The owner block ($AFB8, RAM bank 1, $12 bytes: ID, name, sex and blood type, birth date) into `wOwnerId`."
+02,50B9,header,GameFace_Load_Far,C,"The Game Face flag ($B0D1) into `wGamefacePresent`; if set, the $E00-byte picture from $B1FC into `wPhotoImage`."
+02,50DB,header,GameFace_LoadTiles_Far,C,"If the Game Face flag is set, its picture into `wPhotoImage` in the order of the four chunks ($B1FC, $B27C, $B8FC, $B97C), each 7 rows of 128 bytes taken every 256 bytes."
+02,5107,header,GameFace_CopyChunk,C,"Copies 7 runs of 128 bytes from HL to DE, HL skipping 128 bytes after each run."
+02,511C,header,Album_LoadThumbPage_Far,C,"The 8 thumbnails of the page of photo A (A AND $18) into `wPhotoImage` ($100 bytes each), from offset $E00 of each photo's slot. A position with no photo copies slot 0's thumbnail (the callers draw such positions themselves). Used by the album and, for the link, to fill the page buffer the peer reads."
+02,515F,header,Photo_LoadToVram_Far,C,"Loads picture A (`Photo_LoadImage_Far`) and copies its image to the photo tiles: $800 bytes to $9000, $100 to $8800, $500 to $8000 (in HBlank when the LCD is on)."
+02,51CA,header,Photo_GetSramAddress_Far,C,"Where picture A is: A = the bank, BC = the address, carry clear. A photo: its RAM bank (slot / 2 + 1) and $A000 or $B000. A from the count to 29: the empty placeholder in ROM. A >= 30: the Album B picture in ROM (the locked placeholder for pictures 16-23 still locked). Used by the print job and the thumbnail loaders."
+02,521B,header,Owner_GenerateId_Far,C,"At start-up: if the owner ID (4 bytes) is all zero, draws 8 digits, each (random AND 15 + the previous digit) mod 10, stored as digit + 1 in a nibble (docs §3), and saves the owner block."
 03,4000,header,Mode12_AnimationEditor,C,"Mode $12, the animation editor (EDIT > ANIMATION): a list of 47 entries, each a photo number shown for a time, with a speed, loop ranges, a border, the tools LOOP / SORT / PACK / TEST / CLEAR and the SAVE / exit / CLEAR / SORT dialogs. Dispatches on `wState`."
 03,404A,header,Mode12_State00_Init,C,"Animation editor state 0: loads the editor graphics, the saved list and the timing markers."
 03,40C4,header,Mode12_State01_Browse,C,Animation editor state 1: the D-pad moves the entry cursor; A selects the entry's value.
@@ -1396,27 +1413,27 @@ bank,addr,place,label,tag,text
 06,58AF,header,Compose_SplitQuadrant,C,COMPOSE (mode $17): Executed in the organic runs of the core emulator.
 06,58E0,header,Compose_DrawFreeCount,C,COMPOSE (mode $17): Photo_count + 1 as digits.; executed in the organic runs of the core emulator.
 06,5921,header,Compose_DrawJitter,C,COMPOSE (mode $17): Executed in the organic runs of the core emulator.
-06,597D,header,Mode18_PanoramaPrint,C,"Mode $18, the panorama print: pick the first and last photo of the strip, then print it as one long picture. Dispatches on `wState`."
-06,5989,header,Mode18_State00_Init,C,Panorama print state 0: loads the screen and all thumbnails.
-06,5A16,header,Mode18_State01_PickFirst,C,Panorama print state 1: picks the first photo.
-06,5A3F,header,Mode18_State02_PickLast,C,Panorama print state 2: picks the last photo.
-06,5A67,header,Mode18_State03_PrintOrCancel,C,"Panorama print state 3: A prints the strip, B cancels."
-06,5ABD,header,Mode18_DrawPrintLabel,C,The PRINT label sprite.
-06,5AC6,header,Mode18_DrawCancelLabel,C,The CANCEL label sprite.
-06,5ACF,header,Mode18_StartPrint,C,"Fills the print source table with the photos of the strip and the layout, then starts the print job (mode $1D)."
-06,5B1C,header,Mode18_Pick1_Input,C,The keys of the first pick.
-06,5B45,header,Mode18_Pick1_Left,C,First pick: Left.
-06,5B63,header,Mode18_Pick1_Right,C,First pick: Right.
-06,5B85,header,Mode18_Pick2_Input,C,The keys of the last pick.
-06,5BAE,header,Mode18_Pick2_Up,C,Last pick: Up.
-06,5BCC,header,Mode18_Pick2_Down,C,Last pick: Down.
-06,5BEE,header,Mode18_Pick1_DrawCursor,C,First pick: the cursor.
-06,5C34,header,Mode18_Pick2_DrawCursor,C,Last pick: the cursor.
-06,5C7A,header,Mode18_DrawArrows,C,The arrow sprites.
-06,5C8B,header,Mode18_LoadAllThumbs,C,Loads every thumbnail of the screen.
-06,5CA1,header,Mode18_LoadThumb,C,Loads one thumbnail from SRAM to VRAM.
-06,5D5B,header,Mode18_DrawThumbFrame,C,Draws the frame around a thumbnail.
-06,5DC6,header,Mode18_LoadTileIndexed,C,Copies one indexed tile to VRAM.
+06,597D,header,Mode18_PanoramaPrint,C,"Mode $18, PANORAMA print (A PRINT / B CANCEL, docs §16): the four photos of a panorama (`wBurstPhotos`, filled by the SHUTTERBUG panorama capture) shown as thumbnails in a row (horizontal panorama, `wOpt3ToggleB` = 0, state 1) or a column (vertical, 1, state 2); each slot's photo can be changed; A prints the four as four pages. Dispatches on `wState`."
+06,5989,header,Mode18_State00_Init,C,"Panorama print state 0: tiles of bank $11, map of bank $16 (its top rows replaced for the vertical panorama), the SHUTTERBUG music, the four thumbnails, the number of slot 0's photo, the arrows; state 1 (horizontal) or 2 (vertical)."
+06,5A16,header,Mode18_State01_PickFirst,C,"Panorama print state 1, the horizontal panorama (the name is from an early reading: it does not pick a first photo): Left / Right choose a slot, Up / Down change its photo (`Mode18_Pick1_Input`); A or B to state 3."
+06,5A3F,header,Mode18_State02_PickLast,C,"Panorama print state 2, the vertical panorama (the name is from an early reading: it does not pick a last photo): Up / Down choose a slot, Left / Right change its photo (`Mode18_Pick2_Input`); A or B to state 3."
+06,5A67,header,Mode18_State03_PrintOrCancel,C,"Panorama print state 3: A: the PRINT label blinks 12 frames, the print sources and layout (`Mode18_StartPrint`), mode $1D. B: the CANCEL label 12 frames, back to the SHUTTERBUG menu (mode $16)."
+06,5ABD,header,Mode18_DrawPrintLabel,C,"The PRINT label: list $5C at Y $62, X $16."
+06,5AC6,header,Mode18_DrawCancelLabel,C,"The CANCEL label: list $5D at Y $73, X $16."
+06,5ACF,header,Mode18_StartPrint,C,"The print job of the panorama: the SRAM address of each slot's photo into `wPrintSrcTable` entries 0-3 (an empty slot, $FF, gives bank $FF: a blank page); the page count = the slots up to the last non-empty one; layout 3 (rotated pages, horizontal panorama) or 2 (vertical), the same value as the return index; default margins."
+06,5B1C,header,Mode18_Pick1_Input,C,"Horizontal panorama keys (with auto-repeat): Left / Right the slot `wSelSlot` 0-3 (`Mode18_Pick1_Left`); if it did not move, Up / Down the slot's photo (`Mode18_Pick1_Right`); on a change, its number and thumbnail."
+06,5B45,header,Mode18_Pick1_Left,C,"Left: slot - 1 (stops at 0), Right: slot + 1 (stops at 3), with a sound. In and out: A = slot. (The name is from an early reading.)"
+06,5B63,header,Mode18_Pick1_Right,C,"Down: the slot's photo - 1, Up: + 1, through $FF (empty), 0-29 and the stock pictures (C = 30 + `wStockPictureCount`), wrapping. (The name is from an early reading.)"
+06,5B85,header,Mode18_Pick2_Input,C,"Vertical panorama keys: Up / Down the slot (`Mode18_Pick2_Up`); if it did not move, Left / Right the slot's photo (`Mode18_Pick2_Down`); on a change, its number and thumbnail."
+06,5BAE,header,Mode18_Pick2_Up,C,"Up: slot - 1 (stops at 0), Down: slot + 1 (stops at 3), with a sound."
+06,5BCC,header,Mode18_Pick2_Down,C,"Left: the slot's photo - 1, Right: + 1, through $FF (empty), the album and the stock pictures, wrapping."
+06,5BEE,header,Mode18_Pick1_DrawCursor,C,"The horizontal slot cursor at `Mode18_Pick1_SlotPosTbl` [slot], animated by `Mode18_Pick1_CursorAnimTbl`."
+06,5C34,header,Mode18_Pick2_DrawCursor,C,"The vertical slot cursor at `Mode18_Pick2_SlotPosTbl` [slot], animated by `Mode18_Pick2_CursorAnimTbl`."
+06,5C7A,header,Mode18_DrawArrows,C,"The two arrow sprites: list $5A at Y $34, X $70 and $5B at Y $6C, X $70."
+06,5C8B,header,Mode18_LoadAllThumbs,C,"The thumbnails of the four slots (`Mode18_LoadThumb`), skipping those with bit 7 set."
+06,5CA1,header,Mode18_LoadThumb,C,"The thumbnail of slot C, photo [HL], to its tile area for the orientation (Mode18_LoadThumb_Tbl5D44 (Japanese ROM)): from the photo's SRAM slot (offset $E00) or, for an empty slot ($FF), the placeholder of Mode18_LoadThumb_Tbl5D54 (Japanese ROM) ($C8 bytes, then three 8-byte copies)."
+06,5D5B,header,Mode18_DrawThumbFrame,C,"Despite its name, the photo number of the slot (A): a stock picture mark (photos 30 and up, counted from 1 again) at $8C20, tens at $8C50, units at $8C60; for an empty slot ($FF) the three tiles blank."
+06,5DC6,header,Mode18_LoadTileIndexed,C,Copies tile A of the table at HL (bank $11) to DE.
 06,5DD5,header,Mode14_ShootLiveView,C,"Mode $14, the shooting: the live view with BRIGHTNESS and CONTRAST, the shutter and its variants (self-timer, interval, lenses, montage, panorama, Game Face), the options page (dither, shutter sound, flip, palette), the save of the shot (docs §18.6, §18.7). Dispatches on `wState`."
 06,5DF3,header,Mode14_State00_Init,C,"Shooting state 0: sets up the live view, the sensor (`Cam_SetGainContrast`), the counters and the options."
 06,5F7A,header,Cam_SetGainContrast,C,"Builds the dither matrix for the current band and CONTRAST row through the far stub of bank $0A (`Cam_FarStub_BuildDitherMatrix`). In: A, the band id and the row. Called by `Mode14_State00_Init`."
@@ -1552,29 +1569,29 @@ bank,addr,place,label,tag,text
 07,4B9A,header,Unused_Link_WriteHexByte,C,Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`).
 07,4BA1,header,Unused_Link_WriteHexNibble,C,Never run: writes one hex digit.
 07,4BA7,header,Unused_Link_SumSlotBuffer,I,"Never called: an 8-bit sum and an 8-bit XOR of the $1000 bytes of `wPhotoImage`, into `wUnusedLinkBufSum` and `wUnusedLinkBufXor` (shown by `Unused_Link_LoadTiles`): a check of a transferred photo, left from development."
-07,4BC5,header,LinkPick_Far,C,"The photo pick dialog of the exchange, three substates: init, browse, exit. On a receiver it browses the peer's album page by page over the cable (docs §14.10)."
-07,4BCF,header,LinkPick_Substate0_Init,C,"Pick dialog: loads the thumbnails of the first page, the message strip, the icon and the cursor."
-07,4CA3,header,LinkPick_SetBrowseLimit,C,Pick dialog: the number of photos that can be chosen.
-07,4CB9,header,LinkPick_Substate1_Browse,C,"Pick dialog: moves the cursor; A asks for the photo (command $40 + slot), B cancels ($EF)."
-07,4D1B,header,LinkPick_Substate2_Exit,C,Pick dialog: closes it.
-07,4D53,header,LinkPick_DrawCursor,C,Pick dialog: the cursor sprite.
-07,4D7D,header,LinkPick_Navigate,C,"Pick dialog: the D-pad moves in the page; past its edge, the page turns (the next eight thumbnails, asked for over the cable on a receiver)."
-07,4E92,header,LinkPick_ReadDirection,C,Pick dialog: reads the direction pressed.
-07,4ECF,header,LinkPick_LoadThumbOfCursor,C,Pick dialog: the thumbnail of the photo under the cursor.
-07,4EE8,header,LinkPick_LoadBigThumb,C,Pick dialog: the big thumbnail.
-07,4EF8,header,LinkPick_ClearThumbSlot,C,Pick dialog: blanks a thumbnail slot.
-07,4F0A,header,LinkPick_LoadPageThumbs,C,Pick dialog: loads the eight thumbnails of a page; positions past the album's end are drawn blank.
-07,4F48,header,LinkPick_LoadMessageStrip,C,Pick dialog: the message strip.
-07,4F94,header,LinkPick_LoadIcon,C,Pick dialog: the icon.
-07,4FC8,header,LinkPick_LoadPhotoIndex,C,Pick dialog: the photo index under the cursor.
-07,4FCB,header,LinkPick_PageTilesRight,C,"Pick dialog: the page-turn tiles, right."
+07,4BC5,header,LinkPick_Far,C,"The photo picker of the exchange (`Mode0E_State03_PickPhoto`), three substates: init, browse, exit. A sender picks from its own album; a receiver browses the peer's album, each page of 8 thumbnails asked for over the cable (docs §14.10). 30 positions in 4 pages (8, 8, 8, 6); a far-called routine, it returns through `Far_Call_Return`."
+07,4BCF,header,LinkPick_Substate0_Init,C,"Picker init: clears the thumbnail tiles ($9000), loads the picker tiles and map (shared with the album picker of mode $0F), a black tile at $8FF0 and a black map row at $9BE0, the number of choosable photos, music, fade in; then the page of `wPhotoIndex` (reset to 0 if past 29): asked for or loaded, its thumbnails, the cursor (the enlarged thumbnail flashed if a photo is there), the message strip and icon."
+07,4CA3,header,LinkPick_SetBrowseLimit,C,"`wLinkPickCount`: the own photo count on a sender (`wLnkOwnCount` without bit 7), the peer's count on a receiver."
+07,4CB9,header,LinkPick_Substate1_Browse,C,"Picker browse, each frame: after a B, waits for the cancel to cross (the peer's command byte $EF), then exits with `wAbResult` 2. B: sends the cancel ($EF as the command). A on a photo: exits with `wAbResult` 1. Else the D-pad (`LinkPick_Navigate`)."
+07,4D1B,header,LinkPick_Substate2_Exit,C,"Picker exit: after A, the cursor sprite animated through 4 frames of 9 frames each; then screen off and the next state of mode $0E (4, `Mode0E_State04_PickDone`, which reads `wAbResult`)."
+07,4D53,header,LinkPick_DrawCursor,C,The cursor: sprite list $0F + `wCursorSpriteVar` of `OamPtrTbl_B01_4000` at the position of `wPhotoIndex` AND 7 in LinkPick_DrawCursor_Tbl4DB0 (Japanese ROM).
+07,4D7D,header,LinkPick_Navigate,C,"D-pad in the picker: the next position from LinkPick_Navigate_Tbl4E5D (Japanese ROM) (row `wPhotoIndex`, column Left / Right / Up / Down); $FF: no move. Bit 7 set: a page turn, bit 6 forward (`LinkPick_PageTurnNext`) or back (`LinkPick_PageTurnPrev`), the new page asked for first on a receiver. The thumbnail under the old position is put back, the one under the new position flashed enlarged (4 frames), unless there is no photo there."
+07,4E92,header,LinkPick_ReadDirection,C,"A = 1 Left, 2 Right, 3 Up, 4 Down from `hKeysNewRepeat` (with the key sound), 0 and Z for none."
+07,4ECF,header,LinkPick_LoadThumbOfCursor,C,Puts back the thumbnail of `wPhotoIndex` from the buffer (`LinkPick_ThumbBufferAddress`) into its tile slot $9000 + (index AND 7) x $100.
+07,4EE8,header,LinkPick_LoadBigThumb,C,"Copies the thumbnail of `wPhotoIndex` to $8700, the tiles of the enlarged thumbnail sprite."
+07,4EF8,header,LinkPick_ClearThumbSlot,C,Blanks the tile slot of `wPhotoIndex` ($9000 + (index AND 7) x $100) while the enlarged copy is shown.
+07,4F0A,header,LinkPick_LoadPageThumbs,C,"The 8 tile slots of the page of A (A AND $18): a choosable photo's thumbnail from the buffer; a position past the count but below 30, the empty-frame tiles (`Src_13_6400_PhotoPicker_LoadPageThumbs`); 30 and 31, blank."
+07,4F48,header,LinkPick_LoadMessageStrip,C,"The message strip `wMsgStripSel` (entry of LinkPick_LoadMessageStrip_Gfx4FAA (Japanese ROM)) to $8800, $280 bytes."
+07,4F94,header,LinkPick_LoadIcon,C,"The icon `wIconSel` (entry of LinkPick_LoadIcon_Gfx4FF6 (Japanese ROM)) to $8B00, $100 bytes."
+07,4FC8,header,LinkPick_LoadPhotoIndex,C,"A = `wPhotoIndex`, then `LinkPick_PageTilesRight`: the page tabs for the current page."
+07,4FCB,header,LinkPick_PageTilesRight,C,"Page tab tiles for the page of A at $8DE0-$8DFF: one from `Gfx_13_5830_PhotoPicker_LoadPageTabsFor` by A AND $18, one from `Gfx_13_5800_Mode0F_State00_Init` by A AND $20."
 07,4FFA,header,Unused_LinkPick_LoadPhotoIndexB,I,"Never run (no caller in the code; kept as code, tagged unused): Entry of arbitrary address (README 16.14)."
-07,4FFD,header,LinkPick_PageTilesLeft,C,"Pick dialog: the page-turn tiles, left."
-07,502C,header,LinkPick_PageTurnNext,C,Pick dialog: turns to the next page.
-07,50A0,header,LinkPick_PageTurnPrev,C,Pick dialog: turns to the previous page.
-07,5114,header,LinkPick_NoPhotoHere,C,Carry when the photo index is past the number of photos that can be chosen.
-07,511D,header,LinkPick_ThumbBufferAddress,C,H = $C0 + (A & 7): the buffer page of thumbnail A.
-07,5126,header,LinkPick_RequestRemotePage,C,On a receiver: asks the peer for a page of thumbnails ($80 + page) and waits for it with the 180-frame deadline (docs §14.10: on real cameras the pages arrive 2.2-5.8 frames before it).
+07,4FFD,header,LinkPick_PageTilesLeft,C,"The same two page tab tiles at $8EC0-$8EDF, the tabs shown during a page turn."
+07,502C,header,LinkPick_PageTurnNext,C,"Page forward: six frames of map rows ($9840, $200 bytes each) from the album picker's page-turn maps, the new page asked for (receiver) and its thumbnails loaded between the first two, the tabs updated before the last."
+07,50A0,header,LinkPick_PageTurnPrev,C,"Page back: the same frames in the other order, the new page asked for and loaded before the last."
+07,5114,header,LinkPick_NoPhotoHere,C,Carry when `wPhotoIndex` >= `wLinkPickCount` (no photo at the cursor).
+07,511D,header,LinkPick_ThumbBufferAddress,C,"HL = $C000 + (A AND 7) x $100, A = 0 (WRAM): the thumbnail of A in the buffer of the current page, which the link fills on a receiver."
+07,5126,header,LinkPick_RequestRemotePage,C,"The page of photo A: a sender loads it from its own album (`Album_LoadThumbPage_Far`); a receiver asks the peer ($80 + A / 8, `Link_QueuePageRequest`) and waits frame by frame for `wLnkHalfDone` with a deadline of 180 frames (docs §14.10: real cameras answer 2.2-5.8 frames before it); at the deadline, state $12 (result screen; no message is set here)."
 07,516E,header,Mode02_ViewMenu,C,"Mode $02, the VIEW menu: Left / Right choose the album grid (mode $0A) or the SHOW menu (mode $0B), over the animated face picture (docs, the View menu frames). Dispatches on `wState`."
 07,5178,header,Mode02_State00_Init,C,"VIEW menu state 0: loads the menu (tiles of bank $13, map of bank $26)."
 07,51FA,header,Mode02_State01_Choose,C,"VIEW menu state 1: the choice, with the animated background."
@@ -1749,94 +1766,94 @@ bank,addr,place,label,tag,text
 07,7CD4,header,MainMenu_SlideWait,C,The shared wait of the slides: one step takes 4 frames from its start stamp.
 07,7CEB,header,MainMenu_SlideWaitLoop,C,"One frame of the wait: hides the unused sprites, waits for VBlank, counts down."
 08,4000,header,Mode1B_PrintMenu,C,"Mode $1B, the PRINT menu: Left one photo (mode $1C), Right several (mode $1E). Dispatches on `wState`."
-08,400A,header,Mode1B_State00_Init,C,PRINT menu state 0: loads the menu.
-08,405B,header,Mode1B_State01_Choose,C,PRINT menu state 1: the choice.
-08,406E,header,Mode1B_State02_Leave,C,PRINT menu state 2: B back to the LINK menu (mode $06); A to the chosen mode.
-08,40B3,header,Mode1B_DrawCursor,C,PRINT menu: the cursor sprite.
-08,40DC,header,Mode1B_ReadChoice,C,PRINT menu: Left / Right toggle the choice.
+08,400A,header,Mode1B_State00_Init,C,"PRINT menu state 0: tiles of bank $18, map of bank $25, OBP1 $C6, LCD on, fade in."
+08,405B,header,Mode1B_State01_Choose,C,PRINT menu state 1: Left / Right move the choice; A or B ends the state (`wAbResult` = the key).
+08,406E,header,Mode1B_State02_Leave,C,"PRINT menu state 2: B back to the LINK menu (mode $06); A to `Mode1B_TargetModeTbl` [choice] (mode $1C one photo, $1E several), the 8 bytes of the selection bitmap `wPrintSelectBitmap` cleared; $FF in the table would return to state 1."
+08,40B3,header,Mode1B_DrawCursor,C,"The cursor (sprite list $F6 of `OamPtrTbl_B01_4000`) at the choice's position, drawn 2 lines higher on the frame Up is pressed, 2 lower for Down."
+08,40DC,header,Mode1B_ReadChoice,C,"Left: choice 0, Right: choice 1 (`wYesnoH8`), with a sound on a change."
 08,40F8,header,Mode1C_PrintPhotoPicker,C,"Mode $1C, printing one photo: pick it, then the print screen with the layout, the density, the border or wild frame, and the job (also the comment card). Dispatches on `wState`."
-08,411A,header,Mode1C_State00_Init,C,Print-one state 0: clears the print flags and the picker strip.
-08,413E,header,Mode1C_State01_PickPhoto,C,Print-one state 1: the photo grid (far call).
-08,4149,header,Mode1C_State02_ShowPrintScreen,C,"Print-one state 2: loads the photo, its border and the layout (also after the border and wild-frame pickers)."
-08,4291,header,Mode1C_State03_PrintMain,C,"Print-one state 3: Select opens the options, Start toggles the extra copy, A / B leave."
-08,42E3,header,Mode1C_DrawJitterSprite,C,"The print screen's sprite, with a random 1-pixel jitter."
-08,4329,header,Mode1C_State04_OptionsMenu,C,"Print-one state 4: the options; Up the density, Down the second option; B / Select back."
-08,43E1,header,Mode1C_State05_OptionDensity,C,"Print-one state 5: Left / Right set the print density (the exposure byte of PRINT, saved in the counters)."
-08,4441,header,Mode1C_ReadDensityKeys,C,"The density keys: capped at $7F, with sound $22."
-08,4467,header,Mode1C_DrawDensityMarker,C,The density marker sprite.
-08,4489,header,Mode1C_State06_OptionToggle,C,Print-one state 6: Left / Right toggle the second option.
-08,4508,header,Mode1C_LoadToggleTiles,C,The tiles of the toggle option.
-08,452C,header,Mode1C_ReadToggleKeys,C,The keys of the toggle option.
-08,4545,header,Mode1C_DrawToggleArrow,C,The arrow of the toggle option.
-08,458D,header,Mode1C_State07_Leave,C,"Print-one state 7: A to the job, B back."
-08,45E0,header,Mode1C_State08_PrintJob,C,"Print-one state 8: builds the print job (the photo, its border or wild frame, the layout, the margins) and starts it (mode $1D)."
-08,46A3,header,Mode1C_State08_PrintJob_CommentCard,C,"The comment-card print job, when the card flag is set (layout routines in bank 9)."
-08,477F,header,Mode1C_State09_FadeToBorderPicker,C,Print-one state 9: fades out to the border picker.
-08,4798,header,Mode1C_State0A_BorderPicker,C,Print-one state $0A: the border picker (far call).
-08,47A3,header,Mode1C_State0B_AfterBorder,C,"Print-one state $0B: stores the border, back to state 2."
-08,47BC,header,Mode1C_State0C_FadeToWildPicker,C,Print-one state $0C: fades out to the wild-frame picker.
-08,47D5,header,Mode1C_State0D_WildFramePicker,C,Print-one state $0D: the wild-frame picker (far call).
-08,47E0,header,Mode1C_State0E_AfterWildFrame,C,"Print-one state $0E: keeps the wild frame, back to state 2."
-08,47ED,header,Mode1C_DrawPrintScreen,C,Draws the print screen: the map 27:4472 and the border tiles.
-08,4859,header,Mode1C_DrawOptionScreen,C,Draws the options screen.
+08,411A,header,Mode1C_State00_Init,C,"Print-one state 0: message strip 9 and icon 3 for the album picker, substate 0, caller 0 (from the PRINT menu), no wild frame, border not yet checked, no comment card, page turns allowed."
+08,413E,header,Mode1C_State01_PickPhoto,C,"Print-one state 1: the album photo picker (`PhotoPicker_Far`, bank 4), which moves to state 2."
+08,4149,header,Mode1C_State02_ShowPrintScreen,C,"Print-one state 2 (also re-entered after the border and wild-frame pickers): B in the picker goes back to the PRINT menu. Else the print screen: the counters loaded (for the density), the tiles of the screen and dialog, the photo (`wPhotoIndex` kept in `wCopyPhotoIdxB`) in its frame: the border stored with the photo (border $12, an invalid number, shown as border 0) or the chosen wild frame; scrolled 16 lines, tile split at line $54, the album music; state 3."
+08,4291,header,Mode1C_State03_PrintMain,C,"Print-one state 3: the dialog sprite; Select (no D-pad held) opens the options (EXPOSURE / FRAMES, state 4); Start switches the comment card on or off (`wPrintExtraFlag`, docs §17.4, shown by the speech-bubble sprite $CA); A prints, B goes back (state 7)."
+08,42E3,header,Mode1C_DrawJitterSprite,C,"The print dialog's two sprite lists ($5F, $60, random 0-1 pixel jitter every second frame, as `Link_DrawAbortJitter`) and the comment-card marker $CA when it is on."
+08,4329,header,Mode1C_State04_OptionsMenu,C,"Print-one state 4, the options: two blinking arrows (every 16 frames); B or Select closes them (state 3). Up: the screen slides 16 frames (`Slide_ScyDeltaTbl`, the split line following it) to the density slider (state 5); Down: the other way to the frame choice NORMAL / WILD (state 6)."
+08,43E1,header,Mode1C_State05_OptionDensity,C,"Print-one state 5, the density (EXPOSURE: `wPrintIntensity`, the exposure byte of PRINT): Left / Right held move it; A, B or Down slide back and save it with the counters (`Counters_Store_Far`); A returns to the print screen (state 3), B / Down to the options (state 4)."
+08,4441,header,Mode1C_ReadDensityKeys,C,"Left held: density - 1 (down to 0), Right held: + 1 (up to $7F), one step a frame; a sound on each new or repeated press."
+08,4467,header,Mode1C_DrawDensityMarker,C,"The slider marker at X = $23 + density x $B7 / 256 (rounded), Y $0B; list $C7 while Left or Right is held, else $C6."
+08,4489,header,Mode1C_State06_OptionToggle,C,"Print-one state 6, FRAMES: Left NORMAL (the border), Right WILD (`wChoiceCursorA`). A: the arrow animation, then the slide back and the border picker (state 9) or the wild-frame picker (state $0C); B or Up: the slide back to the options (state 4)."
+08,4508,header,Mode1C_LoadToggleTiles,C,The pressed tiles of the chosen button: NORMAL at $8DF0 or WILD at $8EF0 ($C0 bytes each).
+08,452C,header,Mode1C_ReadToggleKeys,C,"Left: 0 (NORMAL), Right: 1 (WILD) into `wChoiceCursorA`, with a sound."
+08,4545,header,Mode1C_DrawToggleArrow,C,"The arrow over the chosen button (`Mode1C_ToggleArrowPosTbl`), animated by `Mode1C_ToggleArrowAnimTbl`: frame 0 at rest; after A the frames advance on their tick counts; frame 5 draws nothing."
+08,458D,header,Mode1C_State07_Leave,C,"Print-one state 7: A: job counters reset, first photo, state 8 (the job). B: back by `wCallerCode`: 0 the album picker (state 0), 1 the album editor (mode 9), else the album viewer (mode $0A)."
+08,45E0,header,Mode1C_State08_PrintJob,C,"Print-one state 8, run again after each job: the first time, the print sources (the photo's SRAM address, then the border's or the wild frame's tiles) and the job: layout 0 (border) or 1 (wild frame), return index 0 or 1, margins: with the comment card $10 (no feed after), else the default; then mode $1D. The second time, the comment card job if it is on (`Mode1C_State08_PrintJob_CommentCard`); otherwise, or after an abort, back to the print screen (state 2)."
+08,46A3,header,Mode1C_State08_PrintJob_CommentCard,C,"The comment card (docs §17.4): the photo's tag fields, the card's tiles from bank $1B, its thumbnail and the nine fields drawn into VRAM by the routines of bank 9 (comment, owner, sex, blood type, birth date, counters, total, copy badge, photo number), then the VRAM tiles copied to `wPrintReadback` ($C000, the print source), layout 4, margins $13; mode $1D."
+08,477F,header,Mode1C_State09_FadeToBorderPicker,C,"Print-one state 9: screen off, STAT split off, substate 0; the border picker next."
+08,4798,header,Mode1C_State0A_BorderPicker,C,Print-one state $0A: the border picker (`BorderPicker_Far`).
+08,47A3,header,Mode1C_State0B_AfterBorder,C,"Print-one state $0B: stores the chosen border with the photo (`Photo_StoreBorder_Far`), wild frame off, and the print screen again (`Mode1C_State02_ShowPrintScreen`)."
+08,47BC,header,Mode1C_State0C_FadeToWildPicker,C,"Print-one state $0C: screen off, STAT split off, substate 0; the wild-frame picker next."
+08,47D5,header,Mode1C_State0D_WildFramePicker,C,Print-one state $0D: the wild-frame picker (`WildFramePicker_Far`).
+08,47E0,header,Mode1C_State0E_AfterWildFrame,C,"Print-one state $0E: wild frame on (`wPrintLayoutFlag`), the print screen again."
+08,47ED,header,Mode1C_DrawPrintScreen,C,"Back from the options (states 4, 5): the map Map_27_4472_Mode1C_DrawOptionScreen (Japanese ROM) to $9800, the tiles at $8F00, and the frame again (the photo's border, or the wild frame)."
+08,4859,header,Mode1C_DrawOptionScreen,C,"Opening the options (state 3): the map Map_27_4472_Mode1C_DrawOptionScreen (Japanese ROM), the option tiles at $8B00 and $87E0, then the print screen's map `Map_24_6BA0_Mode1C_State02_ShowPrintScreen` over the same $2C0 bytes at $9800 (the last copy is the one that stays)."
 08,48D1,header,Mode1E_PrintOption,C,"Mode $1E, the multi-photo print of the PRINT menu (docs §17): page 1 the margin, page 2 the selection of photos (a 30-photo bitmap), page 3 the confirmation, then one print job per selected photo. Dispatches on `wState`."
-08,48E1,header,Mode1E_State00_Init,C,"Multi-print state 0: loads the screen and its counters, draws the margin, the page numbers, the selection count and the thumbnail under the cursor, and fades in."
-08,495D,header,Mode1E_State01_Page1Margin,C,"Multi-print page 1: the margin, 0-9 lines, with the keys; A / B to move between pages."
-08,49A2,header,Mode1E_ReadMarginKeys,C,Multi-print page 1: Up / Down change the margin and redraw its digit.
-08,49C9,header,Mode1E_State02_Page2SelectPhotos,C,Multi-print page 2: moves the cursor over the 30 photos and toggles their selection bits ($D808-$D80F) with A.
-08,4A23,header,Mode1E_ToggleSelection,C,Toggles the selection of the photo under the cursor and redraws the count and its digits.
-08,4A58,header,Mode1E_MoveCursor,C,Moves the cursor of page 2 and loads the thumbnail and the digit of the photo under it.
-08,4A82,header,Mode1E_State03_Page3Confirm,C,"Multi-print page 3: the confirmation page; A goes on to the job, B back."
-08,4AC8,header,Mode1E_State04_Leave,C,Starts the job: clears the job index and the abort flag and goes to the job state.
-08,4AF1,header,Mode1E_State05_PrintJob,C,"Multi-print job: for each selected photo, loads it from SRAM, fills the print source with the photo and its frame, and starts a print job (mode $1D) with the chosen margin."
-08,4B9A,header,Print_DrawPageArrow,C,PRINT menu (mode $1E): draws the page arrow sprite.
-08,4BA4,header,Print_DrawPageIcon,C,PRINT menu (mode $1E): draws the page icon sprite.
-08,4BAD,header,Print_DrawBlinkingCursor,C,"PRINT menu: draws the cursor sprite, blinking (shown 6 frames of 10)."
-08,4BD7,header,Print_DrawDigitTiles,C,PRINT menu: copies the two tiles of digit A (from bank $20) to VRAM.
-08,4BED,header,Print_DrawMarginDigit,C,PRINT menu: draws the margin setting's digit.
-08,4BF6,header,Print_DrawSelectedCount,C,PRINT menu: draws the two-digit count of the selected photos.
-08,4C10,header,Print_CountSelectedBits,C,Counts the set bits of the 64-bit selection mask ($D808-$D80F): the number of selected photos.
-08,4C44,header,Print_DrawPageNumbers,C,PRINT menu: draws the numbers of the photos on the current page.
-08,4C5C,header,Print_DrawSelectionDigits,C,PRINT menu: writes the digits of the selection count into VRAM (safe writes).
-08,4CBD,header,Print_ToggleSelectBit,C,PRINT menu: toggles the selection bit of the photo under the cursor.
-08,4CE2,header,Print_TestSelectBit,C,Tests the selection bit of a photo (for the print job: which photos to print).
-08,4D17,header,Print_LoadCursorThumbnail,C,PRINT menu: loads the thumbnail of the photo under the cursor (its SRAM address through the far helper) into VRAM tiles at $8CA0.
-08,4D60,header,Print_IdleThumbnailRefresh,C,"PRINT menu: after 10 frames without keys, rebuilds the big thumbnail of the photo under the cursor (reduced to 64 x 56)."
-08,4DB4,header,Print_LoadSelectedDigit,C,PRINT menu: loads the digit tile of the selection marker.
-08,4DD9,header,Print_LoadDigitTile,C,PRINT menu: copies one digit tile to VRAM.
-08,4DEB,header,Print_DrawCursorMarker,C,PRINT menu: the blinking marker sprite ($AE) on the photo under the cursor.
-08,4E03,header,Print_DrawSelectedMarker,C,PRINT menu: the marker sprite ($B2) on a selected photo.
-08,4E3C,header,BorderPicker_Far,C,The border picker (bank 8): Print border (frame) chooser; 3 substates.
-08,4E46,header,BorderPicker_Substate0_Init,C,"The border picker: loads the screen, the current border and its icon."
-08,4EDE,header,BorderPicker_Substate1_Browse,C,The border picker: browses the borders page by page; A / B end.
-08,4EF8,header,BorderPicker_Substate2_Exit,C,The border picker: closes.
-08,4F05,header,BorderPicker_AnimateIcon,C,The border picker (bank 8): 16-byte tile packet from 21:7BB0 to the VRAM queue.
-08,4F43,header,BorderPicker_DrawNumber,C,The border picker (bank 8): D7C1+1 as two digits; sprites $26 / $27.
-08,4F8F,header,BorderPicker_ReadKeys,C,The border picker (bank 8): Left/Right with repeat; sound $38.
-08,4FBF,header,BorderPicker_SlideToPrevious,C,The border picker: slides to the previous border.
-08,5023,header,BorderPicker_SlideToNext,C,The border picker (bank 8): Page slide.; executed in the organic runs of the core emulator.
-08,5081,header,Border_LoadMap_LcdOff,C,Borders (photo frames): Far: border tilemap with the LCD off.
-08,50C9,header,Border_LoadMap_Safe,C,Borders (photo frames): Far: border tilemap during VBlank.
-08,5111,header,Border_LoadMapRect,C,Loads a rectangle of a border's map into VRAM during display.
-08,5140,header,Border_FillPrintSource,C,Borders (photo frames): Far: print_src_table2 from Border_SrcTbl.
-08,51DB,header,WildFramePicker_Far,C,The wild-frame picker (bank 8): Wild-frame page chooser (6 pages; 8 with the CoroCoro flag); 3 substates.
-08,51E5,header,WildFramePicker_Substate0_Init,C,The wild-frame picker: loads the screen.
-08,5273,header,Wild_FillBytes4,C,Wild frames: Fills 4*B bytes with A.
-08,527B,header,WildFramePicker_Substate1_Browse,C,The wild-frame picker: browses the frames; A / B end.
-08,5295,header,WildFramePicker_Substate2_Exit,C,The wild-frame picker: closes.
-08,52AC,header,WildFramePicker_AnimateIcon,C,The wild-frame picker (bank 8): Same as BorderPicker_AnimateIcon.
-08,52EA,header,WildFramePicker_DrawPageNumber,C,The wild-frame picker: the page number.
-08,5325,header,WildFramePicker_ReadKeys,C,The wild-frame picker (bank 8): Pages 6 or 8 (D582).
-08,535F,header,WildFramePicker_SlideRight,C,The wild-frame picker (bank 8): Executed in the organic runs of the core emulator.
-08,53AF,header,WildFramePicker_SlideLeft,C,The wild-frame picker (bank 8): Executed in the organic runs of the core emulator.
-08,53FF,header,Wild_WaitLY39,C,Wild frames: Waits for LY >= $39.; executed in the organic runs of the core emulator.
-08,5406,header,WildFramePicker_LoadPage,C,The wild-frame picker (bank 8): Tiles and map of the current page.
-08,5449,header,Wild_CopyBlockAdvance,C,Wild frames: Vram_CopyFromBank then bank++ on address wrap.
-08,5457,header,WildFrame_LoadForPrintJob,C,Wild frames: Far: called from the print job (08:4675).
-08,5486,header,WildFrame_LoadForPrintScreen,C,Wild frames: Far: called from state 2 (08:4254).
-08,54BD,header,Wild_MemCopyAdvance,C,Wild frames: a banked copy that advances the pointers.
-08,54CB,header,WildFrame_LoadForOptionScreen,C,Wild frames: Far: called from 08:4847.; executed in the organic runs of the core emulator.
-08,5502,header,Wild_VramCopyAdvance,C,Wild frames: Executed in the organic runs of the core emulator.
+08,48E1,header,Mode1E_State00_Init,C,"Multi-print state 0: cursor on photo 0, the counters loaded, the screen (tiles of bank $18, map of bank $26), its music; the thumbnail and number of the photo under the cursor, the margin digit, the selected count, the 15 selection cells, the page sprites; fade in."
+08,495D,header,Mode1E_State01_Page1Margin,C,"Multi-print page 1, the margin: Left / Right set it (`Mode1E_ReadMarginKeys`); A or Down to page 2; B leaves (state 4, back to the PRINT menu)."
+08,49A2,header,Mode1E_ReadMarginKeys,C,"Left: margin - 1 (down to 0), Right: + 1 (up to 9), `wPrintMarginLines` (the feed after each photo but the last, in the low nibble of PRINT's margin byte); redraws its digit on a change."
+08,49C9,header,Mode1E_State02_Page2SelectPhotos,C,"Multi-print page 2: Left / Right move over the 30 photos, A selects or unselects (`wPrintSelectBitmap`), the markers blink; Down to page 3, Up to page 1, B leaves."
+08,4A23,header,Mode1E_ToggleSelection,C,"A (sticky) on page 2: past the album's last photo, the refusal sound; else the photo's bit flipped (one sound for selected, another for unselected), its selection cell and the count redrawn."
+08,4A58,header,Mode1E_MoveCursor,C,"Left / Right (with auto-repeat, sticky): the cursor `wPrintCursor` 0-29; on a move, the photo's thumbnail and number."
+08,4A82,header,Mode1E_State03_Page3Confirm,C,"Multi-print page 3, the confirmation: A or B goes to state 4 (A prints, B leaves); Up back to page 2."
+08,4AC8,header,Mode1E_State04_Leave,C,"Multi-print state 4: screen off; after A, job index 0, no abort, first photo, state 5; after B, the PRINT menu (mode $1B)."
+08,4AF1,header,Mode1E_State05_PrintJob,C,"Multi-print state 5, run again after each job: scans the selection bits from `wPrintJobIndex` (up to 60, although only bits 0-29 can be set); for a selected photo: its SRAM address and its stored border as the print source, layout 0, return index 4, one page, margins: feed 1 before only for the first photo, the chosen margin after, 3 after the last selected one (`Print_TestSelectBit`); then mode $1D. At the end (or after an abort) back to state 0."
+08,4B9A,header,Print_DrawPageArrow,C,"The page arrow: sprite list $AC + E at Y $40, X $1C (E = 1 on page 1)."
+08,4BA4,header,Print_DrawPageIcon,C,"The page icon: sprite list $AF at Y $46, X $50."
+08,4BAD,header,Print_DrawBlinkingCursor,C,"The page cursor, shown 6 frames of 10: entry C of `Print_CursorSpriteTbl` (Y, X, sprite list), X + B (page 2: B = 4 x the photo number)."
+08,4BD7,header,Print_DrawDigitTiles,C,Copies the two tiles (32 bytes) of digit A from `Gfx_20_7180_Mode15_DrawTwoDigits` to DE.
+08,4BED,header,Print_DrawMarginDigit,C,The margin digit at $88A0.
+08,4BF6,header,Print_DrawSelectedCount,C,The number of selected photos (`Print_CountSelectedBits`) as two digits at $88E0 (tens) and $8900 (units).
+08,4C10,header,Print_CountSelectedBits,C,A = the number of set bits in the 8 bytes of `wPrintSelectBitmap`.
+08,4C44,header,Print_DrawPageNumbers,C,Redraws the 15 selection cells of page 2 (`Print_DrawSelectionDigits` for photos 0-29).
+08,4C5C,header,Print_DrawSelectionDigits,C,"The selection cell of photo A: one cell for each pair of photos (2k, 2k + 1) at map $9943 + k, two tiles one above the other: $56 neither selected, $52 the even one, $50 the odd one, $54 both (`Print_SelectMarkTbl` masks the pair's two bits). The name says digits; it draws marks."
+08,4CBD,header,Print_ToggleSelectBit,C,Flips the bit of `wPrintCursor` in `wPrintSelectBitmap`; NZ if it was set (now unselected).
+08,4CE2,header,Print_TestSelectBit,C,"NZ if a photo after `wPrintJobIndex` is selected (`Print_ShiftMaskTbl` masks the later bits of its byte, then the next bytes whole); Z: this is the last one to print."
+08,4D17,header,Print_LoadCursorThumbnail,C,"The small thumbnail of the photo under the cursor from its SRAM slot (offset $E00) into the tiles at $8CA0; the idle counter restarts, so the enlarged one is rebuilt 10 frames later."
+08,4D60,header,Print_IdleThumbnailRefresh,C,"After 10 frames with no key held (A and Start not counted), reduces the photo under the cursor to 64 x 56 (`Img_ReduceTo64x56`, into `wPrintReadback`) and copies it to $8C00 ($380 bytes). The reduction stops when a key is pressed (carry): the counter restarts and the keys it caught (the sticky copies) are handed to the mode."
+08,4DB4,header,Print_LoadSelectedDigit,C,The photo number (1-30) under the cursor as two digit tiles at $88C0 and $88D0; both marker blinks restart.
+08,4DD9,header,Print_LoadDigitTile,C,"Copies the tile of digit A (16 bytes, from `Gfx_18_5C70_Mode1E_State00_Init`) to DE."
+08,4DEB,header,Print_DrawCursorMarker,C,"The marker $AE at Y $46, X $50, shown 30 frames of 64."
+08,4E03,header,Print_DrawSelectedMarker,C,"When the photo under the cursor is selected, the marker $B2 at Y $20, X $4F, shown 30 frames of 64."
+08,4E3C,header,BorderPicker_Far,C,"The border picker (NORMAL frames), three substates: init, browse, exit; used by the print screen (mode $1C), the album's frame editing (modes $09 and $0A) and the animation editor (mode $12, where the label sprite differs). Far-called: returns through `Far_Call_Return`."
+08,4E46,header,BorderPicker_Substate0_Init,C,"Border picker init: the icon tiles at $8400; both BG maps filled with the 18-row pattern of `BorderPicker_FillPatternTbl` then $FF; the current border `wBorderNumber` drawn (`Border_LoadMap_LcdOff`); LCD on, the icon, fade in."
+08,4EDE,header,BorderPicker_Substate1_Browse,C,"Border picker browse: Left / Right change the border with a slide, the icon and number are drawn; A or B ends (`wAbResult` = the key)."
+08,4EF8,header,BorderPicker_Substate2_Exit,C,"Border picker exit: screen off, the caller's next state."
+08,4F05,header,BorderPicker_AnimateIcon,C,"The animated icon: frame `wSpriteAnimFrame` (0-4, one per call) of `Src_21_7BB0_BorderPicker_AnimateIcon`, 16 bytes, queued for tile $8FE0 as a one-record VRAM stream in `wPrintAnimPacket` (`Vq_Push`)."
+08,4F43,header,BorderPicker_DrawNumber,C,"The label (list $26, or $27 in the animation editor) at Y $48, X $50; the border number + 1 as two digit sprites ($28 + digit) at Y $59, X $5A and $62; the arrows ($32 / $33, switching every 4 frames)."
+08,4F8F,header,BorderPicker_ReadKeys,C,"Left / Right (with auto-repeat): the border number - 1 or + 1 over 0-17 with wrap-around ($12, the plain frame, cannot be chosen), and the slide."
+08,4FBF,header,BorderPicker_SlideToPrevious,C,"Slide to the previous border: the current one copied into the window (`Border_LoadMapRect`, tiles at $9000, map $9C00) and the window shown over the screen, the new one drawn in the background, then 7 frames of `BorderPicker_SlideTblA` (SCX, LCDC bits to flip, WX) move them."
+08,5023,header,BorderPicker_SlideToNext,C,"Slide to the next border: the new one in the window, slid in over 7 frames of `BorderPicker_SlideTblB`; then drawn in the background and the last record's values applied (window off)."
+08,5081,header,Border_LoadMap_LcdOff,C,"Draws border `wBorderNumber` with the LCD off: its $600 bytes of tiles to $8900, its frame map (`Border_CopyFrameAddTile_LcdOff`, tile numbers + $90) at the map cell of the scroll position."
+08,50C9,header,Border_LoadMap_Safe,C,"As `Border_LoadMap_LcdOff`, with the screen on (copies in HBlank)."
+08,5111,header,Border_LoadMapRect,C,"Border A for the window of a slide: tiles to $9000, its frame map to $9C00 (tile numbers + 0)."
+08,5140,header,Border_FillPrintSource,C,"The print sources of border `wBorderNumber`: its map into `wPrintSrcTable2` entry 1, its tiles into `wPrintSrcTable` entry 1 (the photo is entry 0)."
+08,51DB,header,WildFramePicker_Far,C,"The wild-frame picker, three substates: init, browse, exit; 6 frames, 8 when the CoroCoro tag was found at power-on (`wCoroFlag`, docs §16)."
+08,51E5,header,WildFramePicker_Substate0_Init,C,"Wild-frame picker init: icon tiles, the picker map in both BG maps, the window map's top rows blacked ($FF, a row of $FE, $FF), a split at line $38 (STAT handler 1), LCD on, the icon, the current frame (`WildFramePicker_LoadPage`), fade in."
+08,5273,header,Wild_FillBytes4,C,Writes A to 4 x B bytes from HL.
+08,527B,header,WildFramePicker_Substate1_Browse,C,Wild-frame picker browse: Left / Right change the frame with a slide; A or B ends.
+08,5295,header,WildFramePicker_Substate2_Exit,C,"Wild-frame picker exit: screen off, split off, the caller's next state."
+08,52AC,header,WildFramePicker_AnimateIcon,C,The same animated icon as `BorderPicker_AnimateIcon`.
+08,52EA,header,WildFramePicker_DrawPageNumber,C,"The label (list $34) at Y $33, X $50; the frame number + 1 as two digit sprites at Y $44, X $62 and $6A; the arrows at Y $33, X $58."
+08,5325,header,WildFramePicker_ReadKeys,C,"Left / Right (with auto-repeat): the frame `wPageIndex8` - 1 or + 1, wrapping over 6 frames (8 with `wCoroFlag` = 1), and the slide."
+08,535F,header,WildFramePicker_SlideRight,C,"Slide for Left: 10 frames of `WildFramePicker_SlideTblA` (SCX, LCDC bits, WX; each set below line $39, `Wild_WaitLY39`), the new frame loaded at the fourth."
+08,53AF,header,WildFramePicker_SlideLeft,C,Slide for Right: the same with `WildFramePicker_SlideTblB`.
+08,53FF,header,Wild_WaitLY39,C,"Waits until LY >= $39, below the split, so the scroll change does not tear the top band."
+08,5406,header,WildFramePicker_LoadPage,C,"Frame `wPageIndex8` from `WildFrame_PageSrcTbl`, 6 KiB, into VRAM: $640 bytes to $9000, $1C0 to $8000, $240 to $81C0, $5C0 to $8800, $180 to $8DC0 (`Wild_CopyBlockAdvance` crosses ROM banks)."
+08,5449,header,Wild_CopyBlockAdvance,C,"`Vram_CopyFromBank`, then if the source passed $7FFF: back to $4000 of the next bank."
+08,5457,header,WildFrame_LoadForPrintJob,C,The print sources of wild frame `wPageIndex8`: its three 2 KiB parts into `wPrintSrcTable` entries 1-3 (crossing banks as needed).
+08,5486,header,WildFrame_LoadForPrintScreen,C,"The print screen's reduced view of the wild frame (LCD off): $440 + $C0 bytes from offset $3C0 of the frame to $8900, the map Map_26_60C0_WildFrame_LoadForPrintScreen (Japanese ROM) at $9840."
+08,54BD,header,Wild_MemCopyAdvance,C,"`Mem_CopyFromBank`, then if the source passed $7FFF: back to $4000 of the next bank."
+08,54CB,header,WildFrame_LoadForOptionScreen,C,As `WildFrame_LoadForPrintScreen` with the screen on (HBlank copies).
+08,5502,header,Wild_VramCopyAdvance,C,"`Vram_CopyFromBank`, then if the source passed $7FFF: back to $4000 of the next bank."
 08,7288,header,Mode19_TitleScreens,C,The title scenes (mode $19): Mode 19: copyright; title scene.
 08,7299,header,Mode19_State00_CopyrightScreens,C,The title scenes (mode $19): 2nd copyright screen if the CoroCoro tag matches.
 08,730E,header,Title_CheckCoroTag,C,The title scenes (mode $19): SRAM $BFFD-$BFFF vs 56 56 53: carry when >= 2 bytes match.

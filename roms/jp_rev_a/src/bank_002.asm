@@ -7,6 +7,8 @@ SECTION "ROM Bank $002", ROMX[$4000], BANK[$2]
 
 ; ================================================================================================================
 ; Sram_MagicString
+; The 5 bytes "Magic" that mark a valid SRAM block (tag, settings, vector, owner), written and compared by the
+; routines below (docs §3).
 ; -- cross-references, generated from the code --
 ; Data: 1 bytes
 ; Shown on: mode $0E state $09 (Link-cable exchange - exchange done a), mode $0E state $11 (Link-cable exchange -
@@ -22,7 +24,8 @@ Sram_MagicString::
 
 ; ================================================================================================================
 ; Sram_ComputeImageChecksums
-; SRAM (docs §3): Sum and xor of the 3584-byte image at $C000 -> tag_image_check $DA8F / $DA90.
+; The photo checksum of the tag (F34-F35, docs §3): the 8-bit sum, then the 8-bit XOR, of the $E00 bytes of the
+; image at `wPhotoImage`, into `wTagImageCheck` and `wTagImageCheck` + 1 (16 bytes per loop pass, 224 passes).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far
 ; Writes: wTagImageCheck
@@ -928,7 +931,7 @@ jr_002_4318:
 
 ; ================================================================================================================
 ; Sram_Checksum
-; The checksum of an SRAM block (HL = data): the sum and xor used by the SRAM blocks (docs §3).
+; The checksum of BC bytes at HL: D = 8-bit sum, E = 8-bit XOR; HL ends after the data, on the checksum's place.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_StorePhotoVectorCopy, Sram_VerifyOwnerChecksum, Sram_VerifySettingsChecksum,
 ;     Sram_VerifyTagChecksum, Sram_VerifyVectorChecksum, Sram_WriteChecksum
@@ -956,7 +959,8 @@ jr_002_4322:
 
 ; ================================================================================================================
 ; Sram_WriteChecksum
-; SRAM (docs §3): Computes the checksum of BC bytes at HL and stores (sum+$4E.
+; Writes the checksum of the BC bytes at HL right after them: sum + $4E, then XOR XOR $54 (the seed 2F 15 of
+; Boichot's notes is the same rule, docs §3).
 ; -- cross-references, generated from the code --
 ; Called by: Counters_Store_Far, Dj_StoreTune_Far_TuneLoop, GameFace_Store_Far, Owner_Store_Far,
 ;     Photo_SaveCopy_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far, Photo_StoreBorder_Far (+ 10 more)
@@ -977,13 +981,16 @@ Sram_WriteChecksum::
 
 ; ================================================================================================================
 ; Sram_ValidateTagSlot
-; SRAM (docs §3): Validates the pair of tag blocks of one photo slot; repairs from the good copy or formats.
+; Boot check of photo slot 30 - B (0-29): RAM bank slot / 2 + 1, offset $1000 for an odd slot. No Magic in either
+; tag copy, or both checksums bad: the slot is cleared and marked free in the vector. One copy bad: rebuilt from
+; the good one.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateAll_Far
 ; Calls: Sram_CheckTagMagic, Sram_FormatPhotoBank, Sram_VerifyTagChecksum
 ; ================================================================================================================
 ; C: validates the pair of tag blocks of one photo slot; repairs from the good copy or formats
 Sram_ValidateTagSlot::
+    ; RAM bank and offset of the slot.
     ld a, b                                       ; $433B
     cpl                                           ; $433C
     add $1f                                       ; $433D
@@ -1002,6 +1009,7 @@ Sram_ValidateTagSlot::
     jp Sram_FreeSlotInVector                      ; $4358
 
 
+    ; Main copy bad: the echo, if good, is copied over it; else format.
 jr_002_435b:
     ld hl, $af00                                  ; $435B
     call Sram_VerifyTagChecksum                   ; $435E
@@ -1017,6 +1025,7 @@ jr_002_435b:
     jp Sram_FreeSlotInVector                      ; $4373
 
 
+    ; Main good: a bad echo is rebuilt from it.
 jr_002_4376:
     ld hl, $af5c                                  ; $4376
     call Sram_VerifyTagChecksum                   ; $4379
@@ -1188,7 +1197,8 @@ jr_002_4410:
 
 ; ================================================================================================================
 ; Sram_ValidateAll_Far
-; SRAM (docs §3): Boot check: owner.
+; The boot integrity pass (docs §3): SRAM on; the owner block, the photo vector, the 30 photo slots, the settings
+; block, each checked and repaired or reset (only the bad block); SRAM off.
 ; -- cross-references, generated from the code --
 ; Called by: Boot_EraseAllPrompt_Far, Boot_EraseAllPrompt_Far_Validate
 ; Calls: Sram_ValidateOwner, Sram_ValidateSettings, Sram_ValidateTagSlot, Sram_ValidateVector
@@ -1219,7 +1229,8 @@ jr_002_443b:
 
 ; ================================================================================================================
 ; Photo_FindSlot_Far
-; Photos in SRAM (docs §3): A = photo slot id; returns its rank in the vector or carry.
+; A = photo number (or $FF for a free slot): the slot (0-29) whose vector entry holds it, from `wPhotoVectorRam`;
+; carry if none.
 ; -- cross-references, generated from the code --
 ; Called by: Album_LoadThumbPage_Far, Photo_Erase_Far, Photo_Erase_UnlinkAll_Far, Photo_GetSramAddress_Far,
 ;     Photo_LoadBorder_Far, Photo_LoadHotspots_Far, Photo_LoadHotspotsTranslated_Far, Photo_LoadImage_Far (+ 10
@@ -1255,7 +1266,8 @@ jr_002_445e:
 
 ; ================================================================================================================
 ; Photo_RenumberVector
-; Photos in SRAM (docs §3): Renumbers the slots 0..n-1 in photo_vector_ram and stores photo_count.
+; Reads the SRAM vector into `wPhotoVectorRam` and renumbers the photos 0, 1, 2... in their current order, closing
+; the gaps left by erased ones (only the RAM copy changes); `wPhotoCount` = the entries other than $FF.
 ; -- cross-references, generated from the code --
 ; Called by: Boot_EraseAllPrompt_Far, Boot_EraseAllPrompt_Far_Validate
 ; Jumped to from: Photo_Erase_Far, Photo_SaveCopy_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far
@@ -1274,6 +1286,7 @@ Photo_RenumberVector::
     ld de, wPhotoVectorRam                        ; $4474
     ld b, $1e                                     ; $4477
 
+    ; Copy the vector from SRAM.
 jr_002_4479:
     ld a, [hl+]                                   ; $4479
     ld [de], a                                    ; $447A
@@ -1281,6 +1294,7 @@ jr_002_4479:
     dec b                                         ; $447C
     jr nz, jr_002_4479                            ; $447D
 
+    ; For e = 0-29: the slot holding number e gets the next number d.
     ld b, $1e                                     ; $447F
     ld de, $0000                                  ; $4481
 
@@ -1307,6 +1321,7 @@ jr_002_4495:
     dec b                                         ; $4496
     jr nz, jr_002_4484                            ; $4497
 
+    ; Count the used slots.
     ld bc, $1e00                                  ; $4499
     ld hl, wPhotoVectorRam                        ; $449C
 
@@ -1333,7 +1348,8 @@ jr_002_44a5:
 
 ; ================================================================================================================
 ; Sram_FormatAll_Far
-; SRAM (docs §3): Formats every block of the save (far call from bank 09).
+; Erase all (docs §3): owner block, vector (all $FF), each of the 30 slots cleared and marked free, settings
+; defaults; the exchange buffer, the Game Face area and the calibration record are left as they are.
 ; -- cross-references, generated from the code --
 ; Called by: Boot_EraseAllPrompt_Far
 ; Calls: Sram_FormatOwnerBlocks, Sram_FormatPhotoBank, Sram_FormatSettingsBlocks, Sram_FormatVectorBlocks,
@@ -1383,7 +1399,8 @@ jr_002_44cd:
 
 ; ================================================================================================================
 ; Photo_Erase_Far
-; Photos in SRAM (docs §3): A = photo number: marks the slot free.
+; Erases photo A: its vector entry becomes $FF in RAM and in both SRAM copies, then the vector is renumbered. The
+; slot's data stay in SRAM (docs §3: the un-erase trick).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB, Mode0F_State07_ConfirmApply,
 ;     Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll
@@ -1421,8 +1438,9 @@ Photo_Erase_Far::
 
 ; ================================================================================================================
 ; Photo_Erase_UnlinkAll_Far
-; Photos in SRAM (docs §3): Erases a photo then removes every reference to it from the hot spots and the animation
-; list.; executed in the organic runs of the core emulator.
+; Before photo A is erased: in every photo's hot spots, a jump target equal to its slot becomes $FF (off); in the
+; animation list `wAnimList` (47 entries) the slot becomes $FE; both saved. The erase itself is `Photo_Erase_Far`,
+; called next.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB, Mode0F_State07_ConfirmApply,
 ;     Mode0F_State09_EraseOne
@@ -1444,6 +1462,7 @@ Photo_Erase_UnlinkAll_Far::
     ld a, [wPhotoCount]                           ; $4539
     dec a                                         ; $453C
 
+    ; Each photo, from the last: the 5 hot spots (enabled flag, jump target at +$19).
 jr_002_453d:
     ldh [hScratchB], a                            ; $453D
     ldh [hFarcallAArg], a                         ; $453F
@@ -1480,6 +1499,7 @@ jr_002_455f:
     bit 7, a                                      ; $4573
     jr z, jr_002_453d                             ; $4575
 
+    ; The animation list.
     ldh [hFarcallAArg], a                         ; $4577
     farcall Settings_LoadAnim_Far                 ; $4579
     ld hl, wAnimList                              ; $4581
@@ -1508,8 +1528,9 @@ jr_002_4590:
 
 ; ================================================================================================================
 ; Photo_SaveCopy_Far
-; Photos in SRAM (docs §3): Saves the working image into a free slot with the copy flag set (copy badge); needs
-; photo_count < 30.; executed in the organic runs of the core emulator.
+; Saves the image in `wPhotoImage` (with its tag) as a copy of photo C, if the album has room: the copy badge
+; drawn on the thumbnail, the copy flag F33 set in both tag copies, the checksums, the $FB8 bytes into the first
+; free slot; numbered C + 1, the photos after C moved up by one (a C of 30 or more: at the end).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0E_CopyDo
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum, Thumb_DrawCopyBadge
@@ -1538,6 +1559,8 @@ Photo_SaveCopy_Far::
     push bc                                       ; $45C0
     push hl                                       ; $45C1
     push af                                       ; $45C2
+
+    ; Copy badge on the thumbnail, copy flag in both tag copies, their checksums.
     ld d, HIGH(wThumbnail)                        ; $45C3
     call Thumb_DrawCopyBadge                      ; $45C5
     ld a, $01                                     ; $45C8
@@ -1550,6 +1573,8 @@ Photo_SaveCopy_Far::
     ld bc, $005a                                  ; $45DC
     call Sram_WriteChecksum                       ; $45DF
     pop af                                        ; $45E2
+
+    ; Write the slot.
     srl a                                         ; $45E3
     inc a                                         ; $45E5
     ld [rRAMB], a                                 ; $45E6
@@ -1572,6 +1597,8 @@ jr_002_45fa:
 
     pop hl                                        ; $4602
     pop bc                                        ; $4603
+
+    ; The copy's number: after its source, the later photos shifted.
     ld a, c                                       ; $4604
     cp $1e                                        ; $4605
     jr nc, jr_002_461f                            ; $4607
@@ -1614,8 +1641,9 @@ jr_002_4622:
 
 ; ================================================================================================================
 ; Photo_SaveReceived_Far
-; Photos in SRAM (docs §3): Link receive: stores the received photo and bumps the gender counters F12 / F13 of its
-; tag.
+; Saves the photo received by cable (in `wPhotoImage`) into the first free slot, as the last photo: in both tag
+; copies, F12 + 1 if this camera's owner is male, F13 + 1 if female, F14 + 1 (binary, each capped at 99), the hot-
+; spot fields F36-F53 cleared, Magic and checksum rewritten (docs §14.6).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Owner_Load_Far, Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum, Sram_ZeroTagBytes
@@ -1642,6 +1670,8 @@ Photo_SaveReceived_Far::
     pop af                                        ; $4656
     push hl                                       ; $4657
     push af                                       ; $4658
+
+    ; Both tag copies (offset 0, then $5C).
     ld de, $0000                                  ; $4659
     ld b, $02                                     ; $465C
 
@@ -1718,6 +1748,8 @@ jr_002_469b:
     srl a                                         ; $46B6
     inc a                                         ; $46B8
     ld [rRAMB], a                                 ; $46B9
+
+    ; Write the slot; its number is the photo count.
     ld de, $0000                                  ; $46BC
     rl d                                          ; $46BF
     swap d                                        ; $46C1
@@ -1762,8 +1794,7 @@ Unused_Photo_SaveReceived_Far_Stray46E6::
 
 ; ================================================================================================================
 ; Sram_ZeroTagBytes
-; SRAM (docs §3): Zeroes C bytes at HL.; C from the code: zeroes C bytes at HL (called from Photo_SaveShot_Far on
-; its jr_002_4684 path).
+; Writes C zero bytes at HL (DE is also incremented, unused).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveReceived_Far
 ; ================================================================================================================
@@ -1784,7 +1815,10 @@ jr_002_46ea:
 
 ; ================================================================================================================
 ; Photo_SaveShot_Far
-; Photos in SRAM (docs §3): Stores a new shot: checksums.
+; Saves a new shot from `wPhotoImage` into the first free slot, as the last photo, if the album has room: image
+; checksums, the thumbnail (`Img_ReduceToThumbnail`, then its frame), in both tag copies the owner's ID, name, sex
+; and birth date (18 bytes), the rest cleared ($43 bytes), the image checksum, Magic and checksum; then the
+; vector.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State03_Shot, Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result,
 ;     Shoot_ShutterVariant0, Shoot_ShutterVariant1, Shoot_ShutterVariant2
@@ -1814,6 +1848,8 @@ Photo_SaveShot_Far::
     pop af                                        ; $471A
     push hl                                       ; $471B
     push af                                       ; $471C
+
+    ; The thumbnail.
     ld hl, wThumbnail                             ; $471D
     ld bc, $0100                                  ; $4720
     call Mem_Zero                                 ; $4723
@@ -1823,6 +1859,8 @@ Photo_SaveShot_Far::
     ld hl, wThumbnail                             ; $472F
     ld a, $03                                     ; $4732
     call Thumb_DrawFrame                          ; $4734
+
+    ; Both tag copies.
     ld de, $0000                                  ; $4737
     ld b, $02                                     ; $473A
 
@@ -1870,6 +1908,7 @@ jr_002_4768:
     dec b                                         ; $477F
     jr nz, jr_002_473c                            ; $4780
 
+    ; Write the $FB8 bytes of the slot.
     pop af                                        ; $4782
     srl a                                         ; $4783
     inc a                                         ; $4785
@@ -1938,7 +1977,7 @@ Mem_CopyShort::
 
 ; ================================================================================================================
 ; Mem_ZeroShort
-; Writes C zero bytes at HL.
+; Writes C zero bytes at HL (DE is also incremented, unused).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far
 ; ================================================================================================================
@@ -1959,7 +1998,9 @@ jr_002_47be:
 
 ; ================================================================================================================
 ; Photo_StoreImage_Far
-; Photos in SRAM (docs §3): Rewrites the image + thumbnail of an existing slot.
+; Rewrites photo A's image and thumbnail after an edit (PAINT, STAMP...): a new thumbnail with its frame (and the
+; copy badge if the loaded tag's copy flag F33 is set), then the first $F00 bytes of the slot (image $E00 +
+; thumbnail $100; the tag is left as it is). A of 30 or more: nothing.
 ; -- cross-references, generated from the code --
 ; Called by: SaveDialog_StoreEditedPhoto
 ; Calls: Img_ReduceToThumbnail, Mem_Zero, Photo_FindSlot_Far, Sram_StorePhotoVector, Thumb_DrawCopyBadge,
@@ -2044,7 +2085,8 @@ Photo_StoreImage_Far_Tbl482F::
 
 ; ================================================================================================================
 ; Photo_StoreHotspots_Far
-; Photos in SRAM (docs §3): Writes the 30-byte hot-spot block D643 into both tag copies.
+; Writes the 30 bytes of `wHotspotBlock` to the hot-spot fields F36-F53 of photo A's two tag copies, with their
+; checksums.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_Erase_UnlinkAll_Far
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum
@@ -2117,7 +2159,8 @@ jr_002_4880:
 
 ; ================================================================================================================
 ; Photo_StoreHotspotsTranslated_Far
-; Photos in SRAM (docs §3): As above but translates the five target photo numbers through the vector.
+; As `Photo_StoreHotspots_Far`, the five jump targets (the last 5 bytes) passed through
+; `Vec_GetPhotoVectorByteFar` (photo number to the stored form).
 ; -- cross-references, generated from the code --
 ; Called by: SaveDialog_StoreEditedPhoto
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum, Vec_GetPhotoVectorByteFar
@@ -2200,7 +2243,7 @@ jr_002_48e8:
 
 ; ================================================================================================================
 ; Photo_StoreBorder_Far
-; Photos in SRAM (docs §3): Writes the border number D7C1 into both tag copies.
+; Writes `wBorderNumber` to F54 of photo A's two tag copies, with their checksums.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0A_FrameSave, Mode0A_State0C_FrameSave, Mode1C_State0B_AfterBorder
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum
@@ -2263,7 +2306,7 @@ jr_002_493c:
 
 ; ================================================================================================================
 ; Photo_StoreTagFields_Far
-; Photos in SRAM (docs §3): Copies the $36 owner / tag fields from DA5B into both tag copies.
+; Writes the $36 bytes F00-F35 from `wTagOwnerId` to photo A's two tag copies, with their checksums.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0D_CommentSave, Mode0A_State0F_CommentSave
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum
@@ -2336,7 +2379,8 @@ jr_002_4999:
 
 ; ================================================================================================================
 ; Settings_Store_Far
-; Writes the animation list and the settings block to SRAM with its checksum (docs §3).
+; Writes the animation settings to both settings copies (bank 0, $B000 and $B0D9): the list `wAnimList` (48
+; bytes), the timings `wAnimTiming` (47), the speed and the border ($B05F-$B060), then the checksum.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_Erase_UnlinkAll_Far
 ; Calls: Sram_WriteChecksum
@@ -2418,7 +2462,8 @@ jr_002_49fb:
 
 ; ================================================================================================================
 ; Settings_StoreAnimTranslated_Far
-; As `Settings_Store_Far`, the 47 animation entries translated from photo numbers to slot indices.
+; As `Settings_Store_Far`, the 47 list entries passed through `Vec_GetPhotoVectorByteFar` (photo numbers to the
+; stored form), the 48th as it is.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_ForgetAllAnimations, Mode12_State16_SaveDialogClose
 ; Calls: Sram_WriteChecksum, Vec_GetPhotoVectorByteFar
@@ -3026,8 +3071,10 @@ jr_002_4c74:
 
 ; ================================================================================================================
 ; Photo_LoadImage_Far
-; Photos in SRAM (docs §3): A = photo number: copies its image to $C000; numbers >= $1E are built-in images from
-; bank $36 / table 02:5218.
+; Loads picture A ($FB8 bytes: image, thumbnail, tag) into `wPhotoImage`. A below the photo count: its SRAM slot.
+; A from the count to 29: the empty-picture placeholder `AlbumB_UnusedSlotB_Tiles`. A of 30 and up: Album B
+; picture A - 30 from `AlbumB_SlotTbl` in ROM; pictures 16-23 only when unlocked (`AlbumB_CheckGate`), else the
+; locked placeholder `AlbumB_UnusedSlotA_Tiles`.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_LoadTargetPhoto, HotSpotFx_02_FadeThroughBlack, Mode0C_State02_Setup,
 ;     Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode0F_State0E_CopyDo, Photo_LoadToVram_Far
@@ -3074,6 +3121,7 @@ jr_002_4cb6:
     jp Far_Call_Return                            ; $4CC4
 
 
+    ; Album B: pictures 16-23 are gated.
 jr_002_4cc7:
     sub $1e                                       ; $4CC7
     cp $10                                        ; $4CC9
@@ -3113,7 +3161,10 @@ jr_002_4ce7:
 
 ; ================================================================================================================
 ; AlbumB_CheckGate
-; Album B: whether photo A is unlocked, from the counter and score thresholds of a table (docs §16.12).
+; Whether Album B picture A (16-23) is unlocked: builds a mask from the statistics and best scores (BCD, docs §3):
+; bit 0 photos taken >= 60, bit 1 printed >= 30, bit 2 transferred >= 15, bit 3 / 4 the BALL best score's second
+; byte >= $07 / $10, bit 5 / 6 Space Fever II >= 3,000 / 5,000, bit 7 RUN! RUN! RUN!'s second byte >= $82; NZ when
+; the bit of picture A (`AlbumB_CheckGate_Tbl4D80`, one bit each) is set. A is kept.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_GetSramAddress_Far, Photo_LoadImage_Far
 ; Calls: Counters_Load_Far
@@ -3220,6 +3271,7 @@ jr_002_4d70:
 
 ; ================================================================================================================
 ; AlbumB_CheckGate_Tbl4D80
+; The unlock bit of Album B pictures 16-23: $01, $02 ... $80.
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
 ; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $01 (Album viewer with
@@ -3236,7 +3288,8 @@ AlbumB_CheckGate_Tbl4D80::
 
 ; ================================================================================================================
 ; Photo_LoadHotspots_Far
-; Photos in SRAM (docs §3): Hot-spot block of a photo (30 bytes) -> $D643.
+; The 30 hot-spot bytes (F36-F53) of picture A into `wHotspotBlock`: from its SRAM slot, or for A >= 30 from the
+; Album B picture in ROM.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_Erase_UnlinkAll_Far
 ; Calls: Mem_CopyFromBank, Photo_FindSlot_Far
@@ -3296,7 +3349,8 @@ jr_002_4db5:
 
 ; ================================================================================================================
 ; Photo_LoadHotspotsTranslated_Far
-; Loads the hot spots of a photo, their JUMP targets translated from slots to photo numbers.
+; As `Photo_LoadHotspots_Far`, the five jump targets passed through `Vec_GetPhotoVectorByte` (the stored form back
+; to photo numbers); Album B pictures are copied as they are.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State02_Setup, Mode0C_State04_Activate, Mode0F_State05_ConfirmInit, Mode1A_State02_Setup
 ; Calls: Mem_CopyFromBank, Photo_FindSlot_Far, Vec_GetPhotoVectorByte
@@ -3366,7 +3420,7 @@ jr_002_4e0f:
 
 ; ================================================================================================================
 ; Photo_LoadBorder_Far
-; Photos in SRAM (docs §3): Border number of a photo -> $D7C1 ($12 for built-in images).
+; The border F54 of photo A into `wBorderNumber`; $12 (the plain frame) for A >= 30.
 ; -- cross-references, generated from the code --
 ; Called by: Album_LoadSliderScreen, Mode09_State08_FrameInit, Mode0A_State02_Setup, Mode0A_State03_SliderBrowse,
 ;     Mode0F_State05_ConfirmInit, Mode1C_DrawPrintScreen, Mode1C_State02_ShowPrintScreen, Mode1E_State05_PrintJob
@@ -3402,7 +3456,8 @@ jr_002_4e57:
 
 ; ================================================================================================================
 ; Photo_LoadTagFields_Far
-; Photos in SRAM (docs §3): $36 tag fields of a photo -> tag_owner_id $DA5B.
+; The tag bytes F00-F35 ($36) of picture A into `wTagOwnerId`: from its SRAM slot, or from the Album B picture in
+; ROM.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0B_CommentInit, Mode0A_State0D_CommentInit, Mode1C_State08_PrintJob_CommentCard,
 ;     SlidePlay_ShowNext
@@ -3463,7 +3518,8 @@ jr_002_4e8c:
 
 ; ================================================================================================================
 ; Settings_LoadAnim_Far
-; Loads the animation list, timing, speed and border from the settings block to WRAM.
+; The animation settings from the settings block ($B000, SRAM must be on): the list (48 bytes) into `wAnimList`
+; with a 0 guard after it, the 47 timings with a $FFFF guard, the speed and the border.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_Erase_UnlinkAll_Far
 ; Writes: wAnimBorder, wAnimListGuard, wAnimSpeed, wAnimTimingGuardHi, wAnimTimingGuardLo
@@ -3511,7 +3567,8 @@ jr_002_4ecc:
 
 ; ================================================================================================================
 ; Settings_LoadAnimTranslated_Far
-; As `Settings_LoadAnim_Far`, the entries translated from slots to photo numbers.
+; As `Settings_LoadAnim_Far`, the 47 list entries passed through `Vec_GetPhotoVectorByte` (stored form to photo
+; numbers), the 48th as it is.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_ForgetAllAnimations, Mode12_State00_Init, Mode13_State03_PlayPrepare
 ; Calls: Vec_GetPhotoVectorByte
@@ -3857,7 +3914,8 @@ jr_002_5035:
 
 ; ================================================================================================================
 ; Counters_Load_Far
-; The owner statistics counters (SRAM, docs §3): Counters block B0BB.. -> DA96.
+; The 22 bytes of statistics and best scores ($B0BB-$B0D0 of the settings block, docs §3) into `wCntTaken` and the
+; bytes after it.
 ; -- cross-references, generated from the code --
 ; Called by: AlbumB_CheckGate, Counters_IncErased, Counters_IncReceivedBySender, Counters_IncTransferred,
 ;     Mode07_State00_Init, Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit, Mode08_State12_CreditsEntry (+ 7
@@ -3885,7 +3943,7 @@ jr_002_504b:
 
 ; ================================================================================================================
 ; Owner_Load_Far
-; Loads the owner block (SRAM $AFB8) into WRAM.
+; The owner block ($AFB8, RAM bank 1, $12 bytes: ID, name, sex and blood type, birth date) into `wOwnerId`.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode08_State02_PlanetOpen, Mode08_State03_CardInit, Mode0E_State04_PickDone,
 ;     Mode0E_State0D_PickSecond, Owner_GenerateId_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far
@@ -3912,7 +3970,7 @@ jr_002_5061:
 
 ; ================================================================================================================
 ; GameFace_Load_Far
-; Reads the Game Face flag ($B0D1) and loads the Game Face picture.
+; The Game Face flag ($B0D1) into `wGamefacePresent`; if set, the $E00-byte picture from $B1FC into `wPhotoImage`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State02_Setup, Mode11_State02_Setup, Mode16_State06_GameFaceMenu, Mode16_State08_StartShoot
 ; Writes: wGamefacePresent
@@ -3946,7 +4004,8 @@ jr_002_5081:
 
 ; ================================================================================================================
 ; GameFace_LoadTiles_Far
-; Loads the Game Face picture into VRAM in four chunks of 7 rows of 128 bytes.
+; If the Game Face flag is set, its picture into `wPhotoImage` in the order of the four chunks ($B1FC, $B27C,
+; $B8FC, $B97C), each 7 rows of 128 bytes taken every 256 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State00_Init, Mode1F_State00_TitleInit, Mode1F_State04_PerformanceSetup,
 ;     Mode20_State00_MenuInit, Mode20_State02_GameSetup, Mode21_State00_Init, Mode21_State02_RaceSceneInit
@@ -3978,7 +4037,7 @@ GameFace_LoadTiles_Far::
 
 ; ================================================================================================================
 ; GameFace_CopyChunk
-; Copies 7 rows of 128 bytes, skipping 128 bytes between rows.
+; Copies 7 runs of 128 bytes from HL to DE, HL skipping 128 bytes after each run.
 ; -- cross-references, generated from the code --
 ; Called by: GameFace_LoadTiles_Far
 ; ================================================================================================================
@@ -4014,7 +4073,9 @@ jr_002_50c9:
 
 ; ================================================================================================================
 ; Album_LoadThumbPage_Far
-; The album (modes $09, $0A): Loads the eight thumbnails of a page (AE00 area of the slots).
+; The 8 thumbnails of the page of photo A (A AND $18) into `wPhotoImage` ($100 bytes each), from offset $E00 of
+; each photo's slot. A position with no photo copies slot 0's thumbnail (the callers draw such positions
+; themselves). Used by the album and, for the link, to fill the page buffer the peer reads.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_RequestRemotePage, Mode0E_State0B_ExchangeBarsB
 ; Calls: Photo_FindSlot_Far
@@ -4078,7 +4139,8 @@ jr_002_50f9:
 
 ; ================================================================================================================
 ; Photo_LoadToVram_Far
-; Photos in SRAM (docs §3): Loads a photo image and copies its tiles to VRAM (safe copy when the LCD is on).
+; Loads picture A (`Photo_LoadImage_Far`) and copies its image to the photo tiles: $800 bytes to $9000, $100 to
+; $8800, $500 to $8000 (in HBlank when the LCD is on).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_LoadEntryPhoto, Mode09_State00_Init, Mode09_State01_SliderBrowse, Mode0A_State02_Setup,
 ;     Mode0A_State03_SliderBrowse, Mode0D_State06_PlayInit, Mode0F_State05_ConfirmInit, Mode10_State02_Setup (+ 4
@@ -4135,8 +4197,9 @@ jr_002_514e:
 
 ; ================================================================================================================
 ; Photo_GetSramAddress_Far
-; Photos in SRAM (docs §3): A = photo number; returns the SRAM bank / address of its image (bank $36 for built-in
-; images).
+; Where picture A is: A = the bank, BC = the address, carry clear. A photo: its RAM bank (slot / 2 + 1) and $A000
+; or $B000. A from the count to 29: the empty placeholder in ROM. A >= 30: the Album B picture in ROM (the locked
+; placeholder for pictures 16-23 still locked). Used by the print job and the thumbnail loaders.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_LoadEntryThumb, AnimEd_PreviewTick, Compose_FusionReduceLeft, Compose_LoadHalf0,
 ;     Compose_LoadHalf1, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1 (+ 15 more)
@@ -4206,7 +4269,8 @@ jr_002_51bc:
 
 ; ================================================================================================================
 ; Owner_GenerateId_Far
-; When the owner id is all zero, fills it with random BCD digits and stores it.
+; At start-up: if the owner ID (4 bytes) is all zero, draws 8 digits, each (random AND 15 + the previous digit)
+; mod 10, stored as digit + 1 in a nibble (docs §3), and saves the owner block.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State00_Init
 ; Calls: Owner_Load_Far, Owner_Store_Far, Rng_Next
@@ -4268,6 +4332,8 @@ jr_002_5208:
 
 ; ================================================================================================================
 ; AlbumB_SlotTbl
+; The 30 Album B pictures (address and bank, `dwb`), $1000 bytes apart from bank $36 to $3D, each laid out like a
+; photo slot (image, thumbnail, tag).
 ; -- cross-references, generated from the code --
 ; Data: 90 bytes
 ; Shown on: mode $09 state $00 (Album viewer with the edit pages - init), mode $09 state $01 (Album viewer with

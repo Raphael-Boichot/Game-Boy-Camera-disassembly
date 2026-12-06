@@ -4703,7 +4703,9 @@ jr_006_5933:
 
 ; ================================================================================================================
 ; Mode18_PanoramaPrint
-; Mode $18, the panorama print: pick the first and last photo of the strip, then print it as one long picture.
+; Mode $18, PANORAMA print (A PRINT / B CANCEL, docs §16): the four photos of a panorama (`wBurstPhotos`, filled
+; by the SHUTTERBUG panorama capture) shown as thumbnails in a row (horizontal panorama, `wOpt3ToggleB` = 0, state
+; 1) or a column (vertical, 1, state 2); each slot's photo can be changed; A prints the four as four pages.
 ; Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
@@ -4732,7 +4734,9 @@ Mode18_StateTable::
 
 ; ================================================================================================================
 ; Mode18_State00_Init
-; Panorama print state 0: loads the screen and all thumbnails.
+; Panorama print state 0: tiles of bank $11, map of bank $16 (its top rows replaced for the vertical panorama),
+; the SHUTTERBUG music, the four thumbnails, the number of slot 0's photo, the arrows; state 1 (horizontal) or 2
+; (vertical).
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mode18_DrawArrows, Mode18_DrawThumbFrame, Mode18_LoadAllThumbs, Pal_FadeIn
 ; Reads: wBurstPhotos, wOpt3ToggleB
@@ -4787,7 +4791,8 @@ jr_006_5a10:
 
 ; ================================================================================================================
 ; Mode18_State01_PickFirst
-; Panorama print state 1: picks the first photo.
+; Panorama print state 1, the horizontal panorama (the name is from an early reading: it does not pick a first
+; photo): Left / Right choose a slot, Up / Down change its photo (`Mode18_Pick1_Input`); A or B to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Mode18_DrawArrows, Mode18_Pick1_DrawCursor, Mode18_Pick1_Input, Snd_Sfx1
 ; Reads: hKeysNew
@@ -4821,7 +4826,8 @@ Mode18_State01_PickFirst::
 
 ; ================================================================================================================
 ; Mode18_State02_PickLast
-; Panorama print state 2: picks the last photo.
+; Panorama print state 2, the vertical panorama (the name is from an early reading: it does not pick a last
+; photo): Up / Down choose a slot, Left / Right change its photo (`Mode18_Pick2_Input`); A or B to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Mode18_DrawArrows, Mode18_Pick2_DrawCursor, Mode18_Pick2_Input, Snd_Sfx1
 ; Reads: hKeysNew
@@ -4855,7 +4861,8 @@ Mode18_State02_PickLast::
 
 ; ================================================================================================================
 ; Mode18_State03_PrintOrCancel
-; Panorama print state 3: A prints the strip, B cancels.
+; Panorama print state 3: A: the PRINT label blinks 12 frames, the print sources and layout (`Mode18_StartPrint`),
+; mode $1D. B: the CANCEL label 12 frames, back to the SHUTTERBUG menu (mode $16).
 ; -- cross-references, generated from the code --
 ; Calls: Mode18_DrawArrows, Mode18_DrawCancelLabel, Mode18_DrawPrintLabel, Mode18_StartPrint, Oam_HideUnused
 ; Reads: hFrameCounter, wAbResult
@@ -4915,7 +4922,7 @@ jr_006_5a99:
 
 ; ================================================================================================================
 ; Mode18_DrawPrintLabel
-; The PRINT label sprite.
+; The PRINT label: list $5C at Y $62, X $16.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_52BD
@@ -4932,7 +4939,7 @@ Mode18_DrawPrintLabel::
 
 ; ================================================================================================================
 ; Mode18_DrawCancelLabel
-; The CANCEL label sprite.
+; The CANCEL label: list $5D at Y $73, X $16.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_52BD
@@ -4949,7 +4956,9 @@ Mode18_DrawCancelLabel::
 
 ; ================================================================================================================
 ; Mode18_StartPrint
-; Fills the print source table with the photos of the strip and the layout, then starts the print job (mode $1D).
+; The print job of the panorama: the SRAM address of each slot's photo into `wPrintSrcTable` entries 0-3 (an empty
+; slot, $FF, gives bank $FF: a blank page); the page count = the slots up to the last non-empty one; layout 3
+; (rotated pages, horizontal panorama) or 2 (vertical), the same value as the return index; default margins.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State03_PrintOrCancel
 ; Calls: Photo_GetSramAddress_Far
@@ -5018,7 +5027,8 @@ jr_006_5b02:
 
 ; ================================================================================================================
 ; Mode18_Pick1_Input
-; The keys of the first pick.
+; Horizontal panorama keys (with auto-repeat): Left / Right the slot `wSelSlot` 0-3 (`Mode18_Pick1_Left`); if it
+; did not move, Up / Down the slot's photo (`Mode18_Pick1_Right`); on a change, its number and thumbnail.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State01_PickFirst
 ; Calls: Mode18_DrawThumbFrame, Mode18_LoadThumb, Mode18_Pick1_Left, Mode18_Pick1_Right
@@ -5058,7 +5068,8 @@ jr_006_5b3d:
 
 ; ================================================================================================================
 ; Mode18_Pick1_Left
-; First pick: Left.
+; Left: slot - 1 (stops at 0), Right: slot + 1 (stops at 3), with a sound. In and out: A = slot. (The name is from
+; an early reading.)
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input
 ; ================================================================================================================
@@ -5091,7 +5102,8 @@ jr_006_5b54:
 
 ; ================================================================================================================
 ; Mode18_Pick1_Right
-; First pick: Right.
+; Down: the slot's photo - 1, Up: + 1, through $FF (empty), 0-29 and the stock pictures (C = 30 +
+; `wStockPictureCount`), wrapping. (The name is from an early reading.)
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input
 ; ================================================================================================================
@@ -5127,7 +5139,8 @@ jr_006_5b75:
 
 ; ================================================================================================================
 ; Mode18_Pick2_Input
-; The keys of the last pick.
+; Vertical panorama keys: Up / Down the slot (`Mode18_Pick2_Up`); if it did not move, Left / Right the slot's
+; photo (`Mode18_Pick2_Down`); on a change, its number and thumbnail.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State02_PickLast
 ; Calls: Mode18_DrawThumbFrame, Mode18_LoadThumb, Mode18_Pick2_Down, Mode18_Pick2_Up
@@ -5167,7 +5180,7 @@ jr_006_5ba6:
 
 ; ================================================================================================================
 ; Mode18_Pick2_Up
-; Last pick: Up.
+; Up: slot - 1 (stops at 0), Down: slot + 1 (stops at 3), with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick2_Input
 ; ================================================================================================================
@@ -5200,7 +5213,7 @@ jr_006_5bbd:
 
 ; ================================================================================================================
 ; Mode18_Pick2_Down
-; Last pick: Down.
+; Left: the slot's photo - 1, Right: + 1, through $FF (empty), the album and the stock pictures, wrapping.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick2_Input
 ; ================================================================================================================
@@ -5236,7 +5249,7 @@ jr_006_5bde:
 
 ; ================================================================================================================
 ; Mode18_Pick1_DrawCursor
-; First pick: the cursor.
+; The horizontal slot cursor at `Mode18_Pick1_SlotPosTbl` [slot], animated by `Mode18_Pick1_CursorAnimTbl`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State01_PickFirst
 ; Calls: Oam_AddMeta_B02_52BD
@@ -5314,7 +5327,7 @@ Mode18_Pick1_CursorAnimTbl::
 
 ; ================================================================================================================
 ; Mode18_Pick2_DrawCursor
-; Last pick: the cursor.
+; The vertical slot cursor at `Mode18_Pick2_SlotPosTbl` [slot], animated by `Mode18_Pick2_CursorAnimTbl`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State02_PickLast
 ; Calls: Oam_AddMeta_B02_52BD
@@ -5395,7 +5408,7 @@ Mode18_Pick2_CursorAnimTbl::
 
 ; ================================================================================================================
 ; Mode18_DrawArrows
-; The arrow sprites.
+; The two arrow sprites: list $5A at Y $34, X $70 and $5B at Y $6C, X $70.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State00_Init, Mode18_State01_PickFirst, Mode18_State02_PickLast, Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_52BD
@@ -5415,7 +5428,7 @@ Mode18_DrawArrows::
 
 ; ================================================================================================================
 ; Mode18_LoadAllThumbs
-; Loads every thumbnail of the screen.
+; The thumbnails of the four slots (`Mode18_LoadThumb`), skipping those with bit 7 set.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State00_Init
 ; Calls: Mode18_LoadThumb
@@ -5446,7 +5459,9 @@ jr_006_5c90:
 
 ; ================================================================================================================
 ; Mode18_LoadThumb
-; Loads one thumbnail from SRAM to VRAM.
+; The thumbnail of slot C, photo [HL], to its tile area for the orientation (Mode18_LoadThumb_Tbl5D44 (Japanese
+; ROM)): from the photo's SRAM slot (offset $E00) or, for an empty slot ($FF), the placeholder of
+; Mode18_LoadThumb_Tbl5D54 (Japanese ROM) ($C8 bytes, then three 8-byte copies).
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_LoadAllThumbs, Mode18_Pick1_Input, Mode18_Pick2_Input
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -5613,7 +5628,8 @@ Mode18_LoadThumb_Tbl5D43::
 
 ; ================================================================================================================
 ; Mode18_DrawThumbFrame
-; Draws the frame around a thumbnail.
+; Despite its name, the photo number of the slot (A): a stock picture mark (photos 30 and up, counted from 1
+; again) at $8C20, tens at $8C50, units at $8C60; for an empty slot ($FF) the three tiles blank.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input, Mode18_Pick2_Input, Mode18_State00_Init
 ; Calls: Mode18_LoadTileIndexed, Vram_CopyFromBank
@@ -5679,7 +5695,7 @@ jr_006_5da4:
 
 ; ================================================================================================================
 ; Mode18_LoadTileIndexed
-; Copies one indexed tile to VRAM.
+; Copies tile A of the table at HL (bank $11) to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_DrawThumbFrame
 ; Calls: Vram_CopyFromBank

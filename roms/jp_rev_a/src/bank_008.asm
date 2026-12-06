@@ -33,7 +33,7 @@ Mode1B_StateTable::
 
 ; ================================================================================================================
 ; Mode1B_State00_Init
-; PRINT menu state 0: loads the menu.
+; PRINT menu state 0: tiles of bank $18, map of bank $25, OBP1 $C6, LCD on, fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
@@ -63,7 +63,7 @@ Mode1B_State00_Init::
 
 ; ================================================================================================================
 ; Mode1B_State01_Choose
-; PRINT menu state 1: the choice.
+; PRINT menu state 1: Left / Right move the choice; A or B ends the state (`wAbResult` = the key).
 ; -- cross-references, generated from the code --
 ; Calls: Mode1B_DrawCursor, Mode1B_ReadChoice
 ; Reads: hKeysNew
@@ -86,7 +86,9 @@ Mode1B_State01_Choose::
 
 ; ================================================================================================================
 ; Mode1B_State02_Leave
-; PRINT menu state 2: B back to the LINK menu (mode $06); A to the chosen mode.
+; PRINT menu state 2: B back to the LINK menu (mode $06); A to `Mode1B_TargetModeTbl` [choice] (mode $1C one
+; photo, $1E several), the 8 bytes of the selection bitmap `wPrintSelectBitmap` cleared; $FF in the table would
+; return to state 1.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult, wYesnoH8
 ; Writes: wMode, wState
@@ -140,6 +142,7 @@ jr_008_40a6:
 
 ; ================================================================================================================
 ; Mode1B_TargetModeTbl
+; The mode of each choice: $1C (print one photo), $1E (print several).
 ; -- cross-references, generated from the code --
 ; Data: 2 bytes
 ; Shown on: mode $1B state $02 (Printer menu - leave)
@@ -152,7 +155,8 @@ Mode1B_TargetModeTbl::
 
 ; ================================================================================================================
 ; Mode1B_DrawCursor
-; PRINT menu: the cursor sprite.
+; The cursor (sprite list $F6 of `OamPtrTbl_B01_4000`) at the choice's position, drawn 2 lines higher on the frame
+; Up is pressed, 2 lower for Down.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1B_State01_Choose
 ; Calls: Oam_AddMeta_B01_4000
@@ -193,6 +197,7 @@ jr_008_40d2:
 
 ; ================================================================================================================
 ; Mode1B_CursorPosTbl
+; Cursor positions (Y, X): ($30, $08) and ($30, $39).
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
 ; Shown on: mode $1B state $01 (Printer menu - choose)
@@ -205,7 +210,7 @@ Mode1B_CursorPosTbl::
 
 ; ================================================================================================================
 ; Mode1B_ReadChoice
-; PRINT menu: Left / Right toggle the choice.
+; Left: choice 0, Right: choice 1 (`wYesnoH8`), with a sound on a change.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1B_State01_Choose
 ; Reads: hKeysNew
@@ -278,7 +283,8 @@ Mode1C_StateTable::
 
 ; ================================================================================================================
 ; Mode1C_State00_Init
-; Print-one state 0: clears the print flags and the picker strip.
+; Print-one state 0: message strip 9 and icon 3 for the album picker, substate 0, caller 0 (from the PRINT menu),
+; no wild frame, border not yet checked, no comment card, page turns allowed.
 ; -- cross-references, generated from the code --
 ; Writes: wBorderNormalised, wCallerCode, wIconSel, wMsgStripSel, wPrintExtraFlag, wPrintLayoutFlag,
 ;     wStockNavAllowed, wSubstate
@@ -305,7 +311,7 @@ Mode1C_State00_Init::
 
 ; ================================================================================================================
 ; Mode1C_State01_PickPhoto
-; Print-one state 1: the photo grid (far call).
+; Print-one state 1: the album photo picker (`PhotoPicker_Far`, bank 4), which moves to state 2.
 ; -- cross-references, generated from the code --
 ; Calls: PhotoPicker_Far
 ; Writes: hFarcallAArg
@@ -321,7 +327,11 @@ Mode1C_State01_PickPhoto::
 
 ; ================================================================================================================
 ; Mode1C_State02_ShowPrintScreen
-; Print-one state 2: loads the photo, its border and the layout (also after the border and wild-frame pickers).
+; Print-one state 2 (also re-entered after the border and wild-frame pickers): B in the picker goes back to the
+; PRINT menu. Else the print screen: the counters loaded (for the density), the tiles of the screen and dialog,
+; the photo (`wPhotoIndex` kept in `wCopyPhotoIdxB`) in its frame: the border stored with the photo (border $12,
+; an invalid number, shown as border 0) or the chosen wild frame; scrolled 16 lines, tile split at line $54, the
+; album music; state 3.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode1C_State0B_AfterBorder, Mode1C_State0E_AfterWildFrame
 ; Calls: Border_LoadMap_LcdOff, Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn,
@@ -429,7 +439,9 @@ jr_008_4257:
 
 ; ================================================================================================================
 ; Mode1C_State03_PrintMain
-; Print-one state 3: Select opens the options, Start toggles the extra copy, A / B leave.
+; Print-one state 3: the dialog sprite; Select (no D-pad held) opens the options (EXPOSURE / FRAMES, state 4);
+; Start switches the comment card on or off (`wPrintExtraFlag`, docs §17.4, shown by the speech-bubble sprite
+; $CA); A prints, B goes back (state 7).
 ; -- cross-references, generated from the code --
 ; Calls: Mode1C_DrawJitterSprite, Mode1C_DrawOptionScreen, Snd_Sfx1
 ; Reads: hKeysHeld, hKeysNew, wPrintExtraFlag
@@ -488,7 +500,8 @@ jr_008_42c5:
 
 ; ================================================================================================================
 ; Mode1C_DrawJitterSprite
-; The print screen's sprite, with a random 1-pixel jitter.
+; The print dialog's two sprite lists ($5F, $60, random 0-1 pixel jitter every second frame, as
+; `Link_DrawAbortJitter`) and the comment-card marker $CA when it is on.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State03_PrintMain
 ; Calls: Oam_AddMeta_B02_5272, Rng_Next
@@ -538,7 +551,9 @@ jr_008_42f5:
 
 ; ================================================================================================================
 ; Mode1C_State04_OptionsMenu
-; Print-one state 4: the options; Up the density, Down the second option; B / Select back.
+; Print-one state 4, the options: two blinking arrows (every 16 frames); B or Select closes them (state 3). Up:
+; the screen slides 16 frames (`Slide_ScyDeltaTbl`, the split line following it) to the density slider (state 5);
+; Down: the other way to the frame choice NORMAL / WILD (state 6).
 ; -- cross-references, generated from the code --
 ; Calls: Mode1C_DrawPrintScreen, Oam_AddMeta_B01_4000, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, hKeysNewRepeat, hScyShadow, wBlinkCounter
@@ -645,7 +660,9 @@ jr_008_43c8:
 
 ; ================================================================================================================
 ; Mode1C_State05_OptionDensity
-; Print-one state 5: Left / Right set the print density (the exposure byte of PRINT, saved in the counters).
+; Print-one state 5, the density (EXPOSURE: `wPrintIntensity`, the exposure byte of PRINT): Left / Right held move
+; it; A, B or Down slide back and save it with the counters (`Counters_Store_Far`); A returns to the print screen
+; (state 3), B / Down to the options (state 4).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Store_Far, Mode1C_DrawDensityMarker, Mode1C_DrawPrintScreen, Mode1C_ReadDensityKeys,
 ;     Oam_ClearShadow, Snd_Sfx1
@@ -716,7 +733,8 @@ jr_008_4438:
 
 ; ================================================================================================================
 ; Mode1C_ReadDensityKeys
-; The density keys: capped at $7F, with sound $22.
+; Left held: density - 1 (down to 0), Right held: + 1 (up to $7F), one step a frame; a sound on each new or
+; repeated press.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State05_OptionDensity
 ; Reads: hKeysNewRepeat, wPrintIntensity
@@ -758,7 +776,8 @@ jr_008_4457:
 
 ; ================================================================================================================
 ; Mode1C_DrawDensityMarker
-; The density marker sprite.
+; The slider marker at X = $23 + density x $B7 / 256 (rounded), Y $0B; list $C7 while Left or Right is held, else
+; $C6.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State05_OptionDensity
 ; Calls: Math_MulAL, Oam_AddMeta_B02_5272
@@ -793,7 +812,9 @@ jr_008_4485:
 
 ; ================================================================================================================
 ; Mode1C_State06_OptionToggle
-; Print-one state 6: Left / Right toggle the second option.
+; Print-one state 6, FRAMES: Left NORMAL (the border), Right WILD (`wChoiceCursorA`). A: the arrow animation, then
+; the slide back and the border picker (state 9) or the wild-frame picker (state $0C); B or Up: the slide back to
+; the options (state 4).
 ; -- cross-references, generated from the code --
 ; Calls: Mode1C_DrawToggleArrow, Mode1C_LoadToggleTiles, Mode1C_ReadToggleKeys, Oam_ClearShadow, Oam_HideUnused,
 ;     Snd_Sfx1
@@ -891,7 +912,7 @@ jr_008_4502:
 
 ; ================================================================================================================
 ; Mode1C_LoadToggleTiles
-; The tiles of the toggle option.
+; The pressed tiles of the chosen button: NORMAL at $8DF0 or WILD at $8EF0 ($C0 bytes each).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State06_OptionToggle
 ; Calls: Vram_CopyFromBank
@@ -916,7 +937,7 @@ jr_008_451d:
 
 ; ================================================================================================================
 ; Mode1C_ReadToggleKeys
-; The keys of the toggle option.
+; Left: 0 (NORMAL), Right: 1 (WILD) into `wChoiceCursorA`, with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State06_OptionToggle
 ; Reads: hKeysNew
@@ -946,7 +967,8 @@ jr_008_453a:
 
 ; ================================================================================================================
 ; Mode1C_DrawToggleArrow
-; The arrow of the toggle option.
+; The arrow over the chosen button (`Mode1C_ToggleArrowPosTbl`), animated by `Mode1C_ToggleArrowAnimTbl`: frame 0
+; at rest; after A the frames advance on their tick counts; frame 5 draws nothing.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State06_OptionToggle
 ; Calls: Oam_AddMeta_B01_4000
@@ -1003,6 +1025,7 @@ jr_008_4579:
 
 ; ================================================================================================================
 ; Mode1C_ToggleArrowPosTbl
+; Arrow positions (Y, X): NORMAL ($80, $28), WILD ($80, $78).
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
 ; Shown on: mode $1C state $06 (Print one photo - option toggle)
@@ -1030,7 +1053,8 @@ Mode1C_ToggleArrowAnimTbl::
 
 ; ================================================================================================================
 ; Mode1C_State07_Leave
-; Print-one state 7: A to the job, B back.
+; Print-one state 7: A: job counters reset, first photo, state 8 (the job). B: back by `wCallerCode`: 0 the album
+; picker (state 0), 1 the album editor (mode 9), else the album viewer (mode $0A).
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult, wCallerCode
 ; Writes: wAbResult, wMode, wPrintAbortFlag, wPrintFirstPhotoFlag, wPrintJobIndex
@@ -1084,8 +1108,11 @@ jr_008_45d0:
 
 ; ================================================================================================================
 ; Mode1C_State08_PrintJob
-; Print-one state 8: builds the print job (the photo, its border or wild frame, the layout, the margins) and
-; starts it (mode $1D).
+; Print-one state 8, run again after each job: the first time, the print sources (the photo's SRAM address, then
+; the border's or the wild frame's tiles) and the job: layout 0 (border) or 1 (wild frame), return index 0 or 1,
+; margins: with the comment card $10 (no feed after), else the default; then mode $1D. The second time, the
+; comment card job if it is on (`Mode1C_State08_PrintJob_CommentCard`); otherwise, or after an abort, back to the
+; print screen (state 2).
 ; -- cross-references, generated from the code --
 ; Calls: Border_FillPrintSource, Photo_GetSramAddress_Far, WildFrame_LoadForPrintJob
 ; Reads: wCopyPhotoIdxB, wPrintAbortFlag, wPrintExtraFlag, wPrintJobIndex, wPrintLayoutFlag
@@ -1194,7 +1221,10 @@ jr_008_4698:
 
 ; ================================================================================================================
 ; Mode1C_State08_PrintJob_CommentCard
-; The comment-card print job, when the card flag is set (layout routines in bank 9).
+; The comment card (docs §17.4): the photo's tag fields, the card's tiles from bank $1B, its thumbnail and the
+; nine fields drawn into VRAM by the routines of bank 9 (comment, owner, sex, blood type, birth date, counters,
+; total, copy badge, photo number), then the VRAM tiles copied to `wPrintReadback` ($C000, the print source),
+; layout 4, margins $13; mode $1D.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode1C_State08_PrintJob
 ; Calls: CommentCard_DrawBirthDate_Far, CommentCard_DrawBlood_Far, CommentCard_DrawComment_Far,
@@ -1269,7 +1299,7 @@ Mode1C_State08_PrintJob_CommentCard::
 
 ; ================================================================================================================
 ; Mode1C_State09_FadeToBorderPicker
-; Print-one state 9: fades out to the border picker.
+; Print-one state 9: screen off, STAT split off, substate 0; the border picker next.
 ; -- cross-references, generated from the code --
 ; Writes: wSubstate
 ; Listed in: Mode1C_StateTable
@@ -1287,7 +1317,7 @@ Mode1C_State09_FadeToBorderPicker::
 
 ; ================================================================================================================
 ; Mode1C_State0A_BorderPicker
-; Print-one state $0A: the border picker (far call).
+; Print-one state $0A: the border picker (`BorderPicker_Far`).
 ; -- cross-references, generated from the code --
 ; Calls: BorderPicker_Far
 ; Writes: hFarcallAArg
@@ -1303,7 +1333,8 @@ Mode1C_State0A_BorderPicker::
 
 ; ================================================================================================================
 ; Mode1C_State0B_AfterBorder
-; Print-one state $0B: stores the border, back to state 2.
+; Print-one state $0B: stores the chosen border with the photo (`Photo_StoreBorder_Far`), wild frame off, and the
+; print screen again (`Mode1C_State02_ShowPrintScreen`).
 ; -- cross-references, generated from the code --
 ; Calls: Photo_StoreBorder_Far
 ; Reads: wCopyPhotoIdxB
@@ -1325,7 +1356,7 @@ Mode1C_State0B_AfterBorder::
 
 ; ================================================================================================================
 ; Mode1C_State0C_FadeToWildPicker
-; Print-one state $0C: fades out to the wild-frame picker.
+; Print-one state $0C: screen off, STAT split off, substate 0; the wild-frame picker next.
 ; -- cross-references, generated from the code --
 ; Writes: wSubstate
 ; Listed in: Mode1C_StateTable
@@ -1343,7 +1374,7 @@ Mode1C_State0C_FadeToWildPicker::
 
 ; ================================================================================================================
 ; Mode1C_State0D_WildFramePicker
-; Print-one state $0D: the wild-frame picker (far call).
+; Print-one state $0D: the wild-frame picker (`WildFramePicker_Far`).
 ; -- cross-references, generated from the code --
 ; Calls: WildFramePicker_Far
 ; Writes: hFarcallAArg
@@ -1359,7 +1390,7 @@ Mode1C_State0D_WildFramePicker::
 
 ; ================================================================================================================
 ; Mode1C_State0E_AfterWildFrame
-; Print-one state $0E: keeps the wild frame, back to state 2.
+; Print-one state $0E: wild frame on (`wPrintLayoutFlag`), the print screen again.
 ; -- cross-references, generated from the code --
 ; Writes: wAbResult, wPrintLayoutFlag
 ; Listed in: Mode1C_StateTable
@@ -1376,7 +1407,8 @@ Mode1C_State0E_AfterWildFrame::
 
 ; ================================================================================================================
 ; Mode1C_DrawPrintScreen
-; Draws the print screen: the map 27:4472 and the border tiles.
+; Back from the options (states 4, 5): the map `Map_27_4472_Mode1C_DrawOptionScreen` to $9800, the tiles at $8F00,
+; and the frame again (the photo's border, or the wild frame).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State04_OptionsMenu, Mode1C_State05_OptionDensity
 ; Calls: Border_LoadMap_Safe, Oam_ClearShadow, Photo_LoadBorder_Far, Vram_CopyFromBank,
@@ -1425,7 +1457,9 @@ jr_008_4840:
 
 ; ================================================================================================================
 ; Mode1C_DrawOptionScreen
-; Draws the options screen.
+; Opening the options (state 3): the map `Map_27_4472_Mode1C_DrawOptionScreen`, the option tiles at $8B00 and
+; $87E0, then the print screen's map `Map_24_6BA0_Mode1C_State02_ShowPrintScreen` over the same $2C0 bytes at
+; $9800 (the last copy is the one that stays).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State03_PrintMain
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
@@ -1474,8 +1508,9 @@ Mode1E_StateTable::
 
 ; ================================================================================================================
 ; Mode1E_State00_Init
-; Multi-print state 0: loads the screen and its counters, draws the margin, the page numbers, the selection count
-; and the thumbnail under the cursor, and fades in.
+; Multi-print state 0: cursor on photo 0, the counters loaded, the screen (tiles of bank $18, map of bank $26),
+; its music; the thumbnail and number of the photo under the cursor, the margin digit, the selected count, the 15
+; selection cells, the page sprites; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, Mem_CopyFromBank, Pal_FadeIn, Print_DrawMarginDigit, Print_DrawPageArrow,
 ;     Print_DrawPageIcon, Print_DrawPageNumbers, Print_DrawSelectedCount (+ 2 more)
@@ -1518,7 +1553,8 @@ Mode1E_State00_Init::
 
 ; ================================================================================================================
 ; Mode1E_State01_Page1Margin
-; Multi-print page 1: the margin, 0-9 lines, with the keys; A / B to move between pages.
+; Multi-print page 1, the margin: Left / Right set it (`Mode1E_ReadMarginKeys`); A or Down to page 2; B leaves
+; (state 4, back to the PRINT menu).
 ; -- cross-references, generated from the code --
 ; Calls: Mode1E_ReadMarginKeys, Print_DrawBlinkingCursor, Print_DrawPageArrow, Print_DrawPageIcon,
 ;     Print_IdleThumbnailRefresh, Snd_Sfx1
@@ -1567,7 +1603,8 @@ jr_008_4948:
 
 ; ================================================================================================================
 ; Mode1E_ReadMarginKeys
-; Multi-print page 1: Up / Down change the margin and redraw its digit.
+; Left: margin - 1 (down to 0), Right: + 1 (up to 9), `wPrintMarginLines` (the feed after each photo but the last,
+; in the low nibble of PRINT's margin byte); redraws its digit on a change.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State01_Page1Margin
 ; Calls: Print_DrawMarginDigit
@@ -1611,7 +1648,8 @@ jr_008_496e:
 
 ; ================================================================================================================
 ; Mode1E_State02_Page2SelectPhotos
-; Multi-print page 2: moves the cursor over the 30 photos and toggles their selection bits ($D808-$D80F) with A.
+; Multi-print page 2: Left / Right move over the 30 photos, A selects or unselects (`wPrintSelectBitmap`), the
+; markers blink; Down to page 3, Up to page 1, B leaves.
 ; -- cross-references, generated from the code --
 ; Calls: Mode1E_MoveCursor, Mode1E_ToggleSelection, Print_DrawBlinkingCursor, Print_DrawCursorMarker,
 ;     Print_DrawPageArrow, Print_DrawPageIcon, Print_DrawSelectedMarker, Print_IdleThumbnailRefresh
@@ -1669,7 +1707,8 @@ jr_008_49c9:
 
 ; ================================================================================================================
 ; Mode1E_ToggleSelection
-; Toggles the selection of the photo under the cursor and redraws the count and its digits.
+; A (sticky) on page 2: past the album's last photo, the refusal sound; else the photo's bit flipped (one sound
+; for selected, another for unselected), its selection cell and the count redrawn.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State02_Page2SelectPhotos
 ; Calls: Print_DrawSelectedCount, Print_DrawSelectionDigits, Print_ToggleSelectBit
@@ -1711,7 +1750,8 @@ jr_008_4a04:
 
 ; ================================================================================================================
 ; Mode1E_MoveCursor
-; Moves the cursor of page 2 and loads the thumbnail and the digit of the photo under it.
+; Left / Right (with auto-repeat, sticky): the cursor `wPrintCursor` 0-29; on a move, the photo's thumbnail and
+; number.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State02_Page2SelectPhotos
 ; Calls: Print_LoadCursorThumbnail, Print_LoadSelectedDigit
@@ -1756,7 +1796,7 @@ jr_008_4a24:
 
 ; ================================================================================================================
 ; Mode1E_State03_Page3Confirm
-; Multi-print page 3: the confirmation page; A goes on to the job, B back.
+; Multi-print page 3, the confirmation: A or B goes to state 4 (A prints, B leaves); Up back to page 2.
 ; -- cross-references, generated from the code --
 ; Calls: Print_DrawBlinkingCursor, Print_DrawPageArrow, Print_DrawPageIcon, Print_IdleThumbnailRefresh
 ; Reads: hKeysNew
@@ -1806,7 +1846,8 @@ jr_008_4a6f:
 
 ; ================================================================================================================
 ; Mode1E_State04_Leave
-; Starts the job: clears the job index and the abort flag and goes to the job state.
+; Multi-print state 4: screen off; after A, job index 0, no abort, first photo, state 5; after B, the PRINT menu
+; (mode $1B).
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Writes: wMode, wPrintAbortFlag, wPrintFirstPhotoFlag, wPrintJobIndex
@@ -1838,8 +1879,11 @@ jr_008_4a9c:
 
 ; ================================================================================================================
 ; Mode1E_State05_PrintJob
-; Multi-print job: for each selected photo, loads it from SRAM, fills the print source with the photo and its
-; frame, and starts a print job (mode $1D) with the chosen margin.
+; Multi-print state 5, run again after each job: scans the selection bits from `wPrintJobIndex` (up to 60,
+; although only bits 0-29 can be set); for a selected photo: its SRAM address and its stored border as the print
+; source, layout 0, return index 4, one page, margins: feed 1 before only for the first photo, the chosen margin
+; after, 3 after the last selected one (`Print_TestSelectBit`); then mode $1D. At the end (or after an abort) back
+; to state 0.
 ; -- cross-references, generated from the code --
 ; Calls: Border_FillPrintSource, Photo_GetSramAddress_Far, Photo_LoadBorder_Far, Print_TestSelectBit
 ; Reads: wPrintAbortFlag, wPrintFirstPhotoFlag, wPrintJobIndex, wPrintMarginLines
@@ -1939,6 +1983,7 @@ jr_008_4b43:
 
 ; ================================================================================================================
 ; Print_BitMaskTbl
+; Bit of a photo in its byte of the selection bitmap: $80 for photo 8n, down to $01 for 8n + 7.
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
 ; Shown on: mode $1E state $02 (Multi-photo print - page2 select photos), mode $1E state $05 (Multi-photo print -
@@ -1952,7 +1997,7 @@ Print_BitMaskTbl::
 
 ; ================================================================================================================
 ; Print_DrawPageArrow
-; PRINT menu (mode $1E): draws the page arrow sprite.
+; The page arrow: sprite list $AC + E at Y $40, X $1C (E = 1 on page 1).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State00_Init, Mode1E_State01_Page1Margin, Mode1E_State02_Page2SelectPhotos,
 ;     Mode1E_State03_Page3Confirm
@@ -1971,7 +2016,7 @@ Print_DrawPageArrow::
 
 ; ================================================================================================================
 ; Print_DrawPageIcon
-; PRINT menu (mode $1E): draws the page icon sprite.
+; The page icon: sprite list $AF at Y $46, X $50.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State00_Init, Mode1E_State01_Page1Margin, Mode1E_State02_Page2SelectPhotos,
 ;     Mode1E_State03_Page3Confirm
@@ -1989,7 +2034,8 @@ Print_DrawPageIcon::
 
 ; ================================================================================================================
 ; Print_DrawBlinkingCursor
-; PRINT menu: draws the cursor sprite, blinking (shown 6 frames of 10).
+; The page cursor, shown 6 frames of 10: entry C of `Print_CursorSpriteTbl` (Y, X, sprite list), X + B (page 2: B
+; = 4 x the photo number).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State01_Page1Margin, Mode1E_State02_Page2SelectPhotos, Mode1E_State03_Page3Confirm
 ; Calls: Oam_AddMeta_B02_5272
@@ -2028,6 +2074,8 @@ jr_008_4b6c:
 
 ; ================================================================================================================
 ; Print_CursorSpriteTbl
+; 3 entries (Y, X, list) of the page cursor: page 1 ($40, $19, $B0), page 2 ($60, $1A, $B0), page 3 ($74, $65,
+; $B1).
 ; -- cross-references, generated from the code --
 ; Data: 9 bytes
 ; Shown on: mode $1E state $01 (Multi-photo print - page1 margin), mode $1E state $02 (Multi-photo print - page2
@@ -2042,7 +2090,7 @@ Print_CursorSpriteTbl::
 
 ; ================================================================================================================
 ; Print_DrawDigitTiles
-; PRINT menu: copies the two tiles of digit A (from bank $20) to VRAM.
+; Copies the two tiles (32 bytes) of digit A from `Gfx_20_7180_Mode15_DrawTwoDigits` to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Print_DrawSelectedCount
 ; Jumped to from: Print_DrawMarginDigit, Print_DrawSelectedCount
@@ -2067,7 +2115,7 @@ Print_DrawDigitTiles::
 
 ; ================================================================================================================
 ; Print_DrawMarginDigit
-; PRINT menu: draws the margin setting's digit.
+; The margin digit at $88A0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_ReadMarginKeys, Mode1E_State00_Init
 ; Reads: wPrintMarginLines
@@ -2082,7 +2130,7 @@ Print_DrawMarginDigit::
 
 ; ================================================================================================================
 ; Print_DrawSelectedCount
-; PRINT menu: draws the two-digit count of the selected photos.
+; The number of selected photos (`Print_CountSelectedBits`) as two digits at $88E0 (tens) and $8900 (units).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State00_Init, Mode1E_ToggleSelection
 ; Calls: Print_CountSelectedBits, Print_DrawDigitTiles
@@ -2112,7 +2160,7 @@ jr_008_4bba:
 
 ; ================================================================================================================
 ; Print_CountSelectedBits
-; Counts the set bits of the 64-bit selection mask ($D808-$D80F): the number of selected photos.
+; A = the number of set bits in the 8 bytes of `wPrintSelectBitmap`.
 ; -- cross-references, generated from the code --
 ; Called by: Print_DrawSelectedCount
 ; Takes the address of: wPrintSelectBitmap
@@ -2182,7 +2230,7 @@ jr_008_4bf4:
 
 ; ================================================================================================================
 ; Print_DrawPageNumbers
-; PRINT menu: draws the numbers of the photos on the current page.
+; Redraws the 15 selection cells of page 2 (`Print_DrawSelectionDigits` for photos 0-29).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State00_Init
 ; Calls: Print_DrawSelectionDigits
@@ -2216,7 +2264,9 @@ jr_008_4c07:
 
 ; ================================================================================================================
 ; Print_DrawSelectionDigits
-; PRINT menu: writes the digits of the selection count into VRAM (safe writes).
+; The selection cell of photo A: one cell for each pair of photos (2k, 2k + 1) at map $9943 + k, two tiles one
+; above the other: $56 neither selected, $52 the even one, $50 the odd one, $54 both (`Print_SelectMarkTbl` masks
+; the pair's two bits). The name says digits; it draws marks.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_ToggleSelection, Print_DrawPageNumbers
 ; Calls: Vram_WriteByteSafe
@@ -2290,6 +2340,7 @@ jr_008_4c53:
 
 ; ================================================================================================================
 ; Print_SelectMarkTbl
+; Mask of the pair of a photo in its bitmap byte: $C0, $C0, $30, $30, $0C, $0C, $03, $03.
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
 ; Shown on: mode $1E state $00 (Multi-photo print - init), mode $1E state $02 (Multi-photo print - page2 select
@@ -2304,6 +2355,8 @@ Print_SelectMarkTbl::
 
 ; ================================================================================================================
 ; Print_DrawSelectionDigits_PtrTbl4C6F
+; The 4 top tiles of a selection cell by the pair's state: $56 none, $52 even, $50 odd, $54 both (the bottom tile
+; is the next one).
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
 ; Shown on: mode $1E state $00 (Multi-photo print - init), mode $1E state $02 (Multi-photo print - page2 select
@@ -2319,7 +2372,7 @@ Print_DrawSelectionDigits_PtrTbl4C6F::
 
 ; ================================================================================================================
 ; Print_ToggleSelectBit
-; PRINT menu: toggles the selection bit of the photo under the cursor.
+; Flips the bit of `wPrintCursor` in `wPrintSelectBitmap`; NZ if it was set (now unselected).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_ToggleSelection
 ; Reads: wPrintCursor
@@ -2355,7 +2408,8 @@ Print_ToggleSelectBit::
 
 ; ================================================================================================================
 ; Print_TestSelectBit
-; Tests the selection bit of a photo (for the print job: which photos to print).
+; NZ if a photo after `wPrintJobIndex` is selected (`Print_ShiftMaskTbl` masks the later bits of its byte, then
+; the next bytes whole); Z: this is the last one to print.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State05_PrintJob
 ; Reads: wPrintJobIndex
@@ -2400,6 +2454,7 @@ jr_008_4cb9:
 
 ; ================================================================================================================
 ; Print_ShiftMaskTbl
+; The bits after photo 8n + i in its byte: $7F, $3F ... $00.
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
 ; Shown on: mode $1E state $05 (Multi-photo print - print job)
@@ -2413,8 +2468,8 @@ Print_ShiftMaskTbl::
 
 ; ================================================================================================================
 ; Print_LoadCursorThumbnail
-; PRINT menu: loads the thumbnail of the photo under the cursor (its SRAM address through the far helper) into
-; VRAM tiles at $8CA0.
+; The small thumbnail of the photo under the cursor from its SRAM slot (offset $E00) into the tiles at $8CA0; the
+; idle counter restarts, so the enlarged one is rebuilt 10 frames later.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_MoveCursor, Mode1E_State00_Init
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -2479,8 +2534,9 @@ jr_008_4d0c:
 
 ; ================================================================================================================
 ; Print_IdleThumbnailRefresh
-; PRINT menu: after 10 frames without keys, rebuilds the big thumbnail of the photo under the cursor (reduced to
-; 64 x 56).
+; After 10 frames with no key held (A and Start not counted), reduces the photo under the cursor to 64 x 56
+; (`Img_ReduceTo64x56`, into `wPrintReadback`) and copies it to $8C00 ($380 bytes). The reduction stops when a key
+; is pressed (carry): the counter restarts and the keys it caught (the sticky copies) are handed to the mode.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State01_Page1Margin, Mode1E_State02_Page2SelectPhotos, Mode1E_State03_Page3Confirm
 ; Calls: Img_ReduceTo64x56, Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -2545,7 +2601,7 @@ jr_008_4d5b:
 
 ; ================================================================================================================
 ; Print_LoadSelectedDigit
-; PRINT menu: loads the digit tile of the selection marker.
+; The photo number (1-30) under the cursor as two digit tiles at $88C0 and $88D0; both marker blinks restart.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_MoveCursor, Mode1E_State00_Init
 ; Calls: Print_LoadDigitTile
@@ -2586,7 +2642,7 @@ jr_008_4d86:
 
 ; ================================================================================================================
 ; Print_LoadDigitTile
-; PRINT menu: copies one digit tile to VRAM.
+; Copies the tile of digit A (16 bytes, from `Gfx_18_5C70_Mode1E_State00_Init`) to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Print_LoadSelectedDigit
 ; Calls: Vram_CopyFromBank
@@ -2608,7 +2664,7 @@ Print_LoadDigitTile::
 
 ; ================================================================================================================
 ; Print_DrawCursorMarker
-; PRINT menu: the blinking marker sprite ($AE) on the photo under the cursor.
+; The marker $AE at Y $46, X $50, shown 30 frames of 64.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State02_Page2SelectPhotos
 ; Calls: Oam_AddMeta_B02_5272
@@ -2638,7 +2694,7 @@ jr_008_4daa:
 
 ; ================================================================================================================
 ; Print_DrawSelectedMarker
-; PRINT menu: the marker sprite ($B2) on a selected photo.
+; When the photo under the cursor is selected, the marker $B2 at Y $20, X $4F, shown 30 frames of 64.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1E_State02_Page2SelectPhotos
 ; Calls: Oam_AddMeta_B02_5272
@@ -2689,7 +2745,9 @@ jr_008_4de3:
 
 ; ================================================================================================================
 ; BorderPicker_Far
-; The border picker (bank 8): Print border (frame) chooser; 3 substates.
+; The border picker (NORMAL frames), three substates: init, browse, exit; used by the print screen (mode $1C), the
+; album's frame editing (modes $09 and $0A) and the animation editor (mode $12, where the label sprite differs).
+; Far-called: returns through `Far_Call_Return`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State09_FrameEdit, Mode0A_State0B_FrameEdit, Mode12_State21_FarBorderPicker,
 ;     Mode1C_State0A_BorderPicker
@@ -2716,7 +2774,9 @@ BorderPicker_SubstateTbl::
 
 ; ================================================================================================================
 ; BorderPicker_Substate0_Init
-; The border picker: loads the screen, the current border and its icon.
+; Border picker init: the icon tiles at $8400; both BG maps filled with the 18-row pattern of
+; `BorderPicker_FillPatternTbl` then $FF; the current border `wBorderNumber` drawn (`Border_LoadMap_LcdOff`); LCD
+; on, the icon, fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Border_LoadMap_LcdOff, BorderPicker_AnimateIcon, Mem_CopyFromBank, Pal_FadeIn
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wSpriteAnimFrame, wSpriteAnimTick
@@ -2790,6 +2850,7 @@ jr_008_4e4a:
 
 ; ================================================================================================================
 ; BorderPicker_FillPatternTbl
+; One 32-byte map row: 20 x $FE (the visible width) then 12 x $FF.
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
 ; Address taken by: BorderPicker_Substate0_Init
@@ -2802,7 +2863,8 @@ BorderPicker_FillPatternTbl::
 
 ; ================================================================================================================
 ; BorderPicker_Substate1_Browse
-; The border picker: browses the borders page by page; A / B end.
+; Border picker browse: Left / Right change the border with a slide, the icon and number are drawn; A or B ends
+; (`wAbResult` = the key).
 ; -- cross-references, generated from the code --
 ; Calls: BorderPicker_AnimateIcon, BorderPicker_DrawNumber, BorderPicker_ReadKeys
 ; Reads: hKeysNew
@@ -2828,7 +2890,7 @@ BorderPicker_Substate1_Browse::
 
 ; ================================================================================================================
 ; BorderPicker_Substate2_Exit
-; The border picker: closes.
+; Border picker exit: screen off, the caller's next state.
 ; -- cross-references, generated from the code --
 ; Listed in: BorderPicker_SubstateTbl
 ; ================================================================================================================
@@ -2842,7 +2904,8 @@ BorderPicker_Substate2_Exit::
 
 ; ================================================================================================================
 ; BorderPicker_AnimateIcon
-; The border picker (bank 8): 16-byte tile packet from 21:7BB0 to the VRAM queue.
+; The animated icon: frame `wSpriteAnimFrame` (0-4, one per call) of `Src_21_7BB0_BorderPicker_AnimateIcon`, 16
+; bytes, queued for tile $8FE0 as a one-record VRAM stream in `wPrintAnimPacket` (`Vq_Push`).
 ; -- cross-references, generated from the code --
 ; Called by: BorderPicker_SlideToNext, BorderPicker_SlideToPrevious, BorderPicker_Substate0_Init,
 ;     BorderPicker_Substate1_Browse
@@ -2889,7 +2952,8 @@ jr_008_4ef5:
 
 ; ================================================================================================================
 ; BorderPicker_DrawNumber
-; The border picker (bank 8): D7C1+1 as two digits; sprites $26 / $27.
+; The label (list $26, or $27 in the animation editor) at Y $48, X $50; the border number + 1 as two digit sprites
+; ($28 + digit) at Y $59, X $5A and $62; the arrows ($32 / $33, switching every 4 frames).
 ; -- cross-references, generated from the code --
 ; Called by: BorderPicker_SlideToNext, BorderPicker_SlideToPrevious, BorderPicker_Substate1_Browse
 ; Calls: Oam_AddMeta_B01_5D47
@@ -2947,7 +3011,8 @@ jr_008_4f21:
 
 ; ================================================================================================================
 ; BorderPicker_ReadKeys
-; The border picker (bank 8): Left/Right with repeat; sound $38.
+; Left / Right (with auto-repeat): the border number - 1 or + 1 over 0-17 with wrap-around ($12, the plain frame,
+; cannot be chosen), and the slide.
 ; -- cross-references, generated from the code --
 ; Called by: BorderPicker_Substate1_Browse
 ; Calls: BorderPicker_SlideToNext, BorderPicker_SlideToPrevious
@@ -2992,7 +3057,9 @@ jr_008_4f71:
 
 ; ================================================================================================================
 ; BorderPicker_SlideToPrevious
-; The border picker: slides to the previous border.
+; Slide to the previous border: the current one copied into the window (`Border_LoadMapRect`, tiles at $9000, map
+; $9C00) and the window shown over the screen, the new one drawn in the background, then 7 frames of
+; `BorderPicker_SlideTblA` (SCX, LCDC bits to flip, WX) move them.
 ; -- cross-references, generated from the code --
 ; Called by: BorderPicker_ReadKeys
 ; Calls: Border_LoadMap_Safe, Border_LoadMapRect, BorderPicker_AnimateIcon, BorderPicker_DrawNumber,
@@ -3063,7 +3130,8 @@ BorderPicker_SlideTblA::
 
 ; ================================================================================================================
 ; BorderPicker_SlideToNext
-; The border picker (bank 8): Page slide.; executed in the organic runs of the core emulator.
+; Slide to the next border: the new one in the window, slid in over 7 frames of `BorderPicker_SlideTblB`; then
+; drawn in the background and the last record's values applied (window off).
 ; -- cross-references, generated from the code --
 ; Called by: BorderPicker_ReadKeys
 ; Calls: Border_LoadMap_Safe, Border_LoadMapRect, BorderPicker_AnimateIcon, BorderPicker_DrawNumber,
@@ -3137,7 +3205,8 @@ BorderPicker_SlideTblB::
 
 ; ================================================================================================================
 ; Border_LoadMap_LcdOff
-; Borders (photo frames): Far: border tilemap with the LCD off.
+; Draws border `wBorderNumber` with the LCD off: its $600 bytes of tiles to $8900, its frame map
+; (`Border_CopyFrameAddTile_LcdOff`, tile numbers + $90) at the map cell of the scroll position.
 ; -- cross-references, generated from the code --
 ; Called by: BorderPicker_Substate0_Init, Mode0A_State02_Setup, Mode0F_State05_ConfirmInit,
 ;     Mode12_State11_TestStart, Mode13_State03_PlayPrepare, Mode1C_State02_ShowPrintScreen
@@ -3196,7 +3265,7 @@ Border_LoadMap_LcdOff::
 
 ; ================================================================================================================
 ; Border_LoadMap_Safe
-; Borders (photo frames): Far: border tilemap during VBlank.
+; As `Border_LoadMap_LcdOff`, with the screen on (copies in HBlank).
 ; -- cross-references, generated from the code --
 ; Called by: Album_LoadSliderScreen, BorderPicker_SlideToNext, BorderPicker_SlideToPrevious,
 ;     Mode0A_State03_SliderBrowse, Mode1C_DrawPrintScreen
@@ -3255,7 +3324,7 @@ Border_LoadMap_Safe::
 
 ; ================================================================================================================
 ; Border_LoadMapRect
-; Loads a rectangle of a border's map into VRAM during display.
+; Border A for the window of a slide: tiles to $9000, its frame map to $9C00 (tile numbers + 0).
 ; -- cross-references, generated from the code --
 ; Called by: BorderPicker_SlideToNext, BorderPicker_SlideToPrevious
 ; Calls: Border_CopyFrameAddTile_Safe, Vram_CopyFromBank
@@ -3298,7 +3367,8 @@ Border_LoadMapRect::
 
 ; ================================================================================================================
 ; Border_FillPrintSource
-; Borders (photo frames): Far: print_src_table2 from Border_SrcTbl.
+; The print sources of border `wBorderNumber`: its map into `wPrintSrcTable2` entry 1, its tiles into
+; `wPrintSrcTable` entry 1 (the photo is entry 0).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State08_PrintJob, Mode1E_State05_PrintJob
 ; Reads: wBorderNumber
@@ -3339,6 +3409,8 @@ Border_FillPrintSource::
 
 ; ================================================================================================================
 ; Border_SrcTbl
+; The 19 borders, 6 bytes each: tiles (address, bank), map (address, bank); entries 0-17 are the choosable ones,
+; 18 the plain frame.
 ; -- cross-references, generated from the code --
 ; Data: 114 bytes
 ; Shown on: mode $0A state $02 (VIEW album - setup), mode $0A state $03 (VIEW album - slider browse), mode $0A
@@ -3391,7 +3463,8 @@ Border_SrcTbl::
 
 ; ================================================================================================================
 ; WildFramePicker_Far
-; The wild-frame picker (bank 8): Wild-frame page chooser (6 pages; 8 with the CoroCoro flag); 3 substates.
+; The wild-frame picker, three substates: init, browse, exit; 6 frames, 8 when the CoroCoro tag was found at
+; power-on (`wCoroFlag`, docs §16).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State0D_WildFramePicker
 ; Reads: wSubstate
@@ -3417,7 +3490,9 @@ WildFramePicker_SubstateTbl::
 
 ; ================================================================================================================
 ; WildFramePicker_Substate0_Init
-; The wild-frame picker: loads the screen.
+; Wild-frame picker init: icon tiles, the picker map in both BG maps, the window map's top rows blacked ($FF, a
+; row of $FE, $FF), a split at line $38 (STAT handler 1), LCD on, the icon, the current frame
+; (`WildFramePicker_LoadPage`), fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, Wild_FillBytes4, WildFramePicker_AnimateIcon, WildFramePicker_LoadPage
 ; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex, wPaletteTarget,
@@ -3474,7 +3549,7 @@ WildFramePicker_Substate0_Init::
 
 ; ================================================================================================================
 ; Wild_FillBytes4
-; Wild frames: Fills 4*B bytes with A.
+; Writes A to 4 x B bytes from HL.
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_Substate0_Init
 ; ================================================================================================================
@@ -3494,7 +3569,7 @@ Wild_FillBytes4::
 
 ; ================================================================================================================
 ; WildFramePicker_Substate1_Browse
-; The wild-frame picker: browses the frames; A / B end.
+; Wild-frame picker browse: Left / Right change the frame with a slide; A or B ends.
 ; -- cross-references, generated from the code --
 ; Calls: WildFramePicker_AnimateIcon, WildFramePicker_DrawPageNumber, WildFramePicker_ReadKeys
 ; Reads: hKeysNew
@@ -3520,7 +3595,7 @@ WildFramePicker_Substate1_Browse::
 
 ; ================================================================================================================
 ; WildFramePicker_Substate2_Exit
-; The wild-frame picker: closes.
+; Wild-frame picker exit: screen off, split off, the caller's next state.
 ; -- cross-references, generated from the code --
 ; Listed in: WildFramePicker_SubstateTbl
 ; ================================================================================================================
@@ -3535,7 +3610,7 @@ WildFramePicker_Substate2_Exit::
 
 ; ================================================================================================================
 ; WildFramePicker_AnimateIcon
-; The wild-frame picker (bank 8): Same as BorderPicker_AnimateIcon.
+; The same animated icon as `BorderPicker_AnimateIcon`.
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_SlideLeft, WildFramePicker_SlideRight, WildFramePicker_Substate0_Init,
 ;     WildFramePicker_Substate1_Browse
@@ -3582,7 +3657,8 @@ jr_008_529c:
 
 ; ================================================================================================================
 ; WildFramePicker_DrawPageNumber
-; The wild-frame picker: the page number.
+; The label (list $34) at Y $33, X $50; the frame number + 1 as two digit sprites at Y $44, X $62 and $6A; the
+; arrows at Y $33, X $58.
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_SlideLeft, WildFramePicker_SlideRight, WildFramePicker_Substate1_Browse
 ; Calls: Oam_AddMeta_B01_5D47
@@ -3628,7 +3704,8 @@ jr_008_52b7:
 
 ; ================================================================================================================
 ; WildFramePicker_ReadKeys
-; The wild-frame picker (bank 8): Pages 6 or 8 (D582).
+; Left / Right (with auto-repeat): the frame `wPageIndex8` - 1 or + 1, wrapping over 6 frames (8 with `wCoroFlag`
+; = 1), and the slide.
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_Substate1_Browse
 ; Calls: WildFramePicker_SlideLeft, WildFramePicker_SlideRight
@@ -3682,7 +3759,8 @@ jr_008_5311:
 
 ; ================================================================================================================
 ; WildFramePicker_SlideRight
-; The wild-frame picker (bank 8): Executed in the organic runs of the core emulator.
+; Slide for Left: 10 frames of `WildFramePicker_SlideTblA` (SCX, LCDC bits, WX; each set below line $39,
+; `Wild_WaitLY39`), the new frame loaded at the fourth.
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_ReadKeys
 ; Calls: Oam_HideUnused, Wild_WaitLY39, WildFramePicker_AnimateIcon, WildFramePicker_DrawPageNumber,
@@ -3742,7 +3820,7 @@ WildFramePicker_SlideTblA::
 
 ; ================================================================================================================
 ; WildFramePicker_SlideLeft
-; The wild-frame picker (bank 8): Executed in the organic runs of the core emulator.
+; Slide for Right: the same with `WildFramePicker_SlideTblB`.
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_ReadKeys
 ; Calls: Oam_HideUnused, Wild_WaitLY39, WildFramePicker_AnimateIcon, WildFramePicker_DrawPageNumber,
@@ -3802,7 +3880,7 @@ WildFramePicker_SlideTblB::
 
 ; ================================================================================================================
 ; Wild_WaitLY39
-; Wild frames: Waits for LY >= $39.; executed in the organic runs of the core emulator.
+; Waits until LY >= $39, below the split, so the scroll change does not tear the top band.
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_SlideLeft, WildFramePicker_SlideRight
 ; ================================================================================================================
@@ -3819,7 +3897,8 @@ Wild_WaitLY39::
 
 ; ================================================================================================================
 ; WildFramePicker_LoadPage
-; The wild-frame picker (bank 8): Tiles and map of the current page.
+; Frame `wPageIndex8` from `WildFrame_PageSrcTbl`, 6 KiB, into VRAM: $640 bytes to $9000, $1C0 to $8000, $240 to
+; $81C0, $5C0 to $8800, $180 to $8DC0 (`Wild_CopyBlockAdvance` crosses ROM banks).
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_SlideLeft, WildFramePicker_SlideRight, WildFramePicker_Substate0_Init
 ; Calls: Wild_CopyBlockAdvance
@@ -3863,7 +3942,7 @@ WildFramePicker_LoadPage::
 
 ; ================================================================================================================
 ; Wild_CopyBlockAdvance
-; Wild frames: Vram_CopyFromBank then bank++ on address wrap.
+; `Vram_CopyFromBank`, then if the source passed $7FFF: back to $4000 of the next bank.
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_LoadPage
 ; Calls: Vram_CopyFromBank
@@ -3886,7 +3965,8 @@ Wild_CopyBlockAdvance::
 
 ; ================================================================================================================
 ; WildFrame_LoadForPrintJob
-; Wild frames: Far: called from the print job (08:4675).
+; The print sources of wild frame `wPageIndex8`: its three 2 KiB parts into `wPrintSrcTable` entries 1-3 (crossing
+; banks as needed).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State08_PrintJob
 ; Reads: wPageIndex8
@@ -3936,7 +4016,8 @@ jr_008_5436:
 
 ; ================================================================================================================
 ; WildFrame_LoadForPrintScreen
-; Wild frames: Far: called from state 2 (08:4254).
+; The print screen's reduced view of the wild frame (LCD off): $440 + $C0 bytes from offset $3C0 of the frame to
+; $8900, the map `Map_26_60C0_WildFrame_LoadForPrintScreen` at $9840.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State02_ShowPrintScreen
 ; Calls: Mem_CopyFromBank, Wild_MemCopyAdvance
@@ -3972,7 +4053,7 @@ WildFrame_LoadForPrintScreen::
 
 ; ================================================================================================================
 ; Wild_MemCopyAdvance
-; Wild frames: a banked copy that advances the pointers.
+; `Mem_CopyFromBank`, then if the source passed $7FFF: back to $4000 of the next bank.
 ; -- cross-references, generated from the code --
 ; Called by: WildFrame_LoadForPrintScreen
 ; Calls: Mem_CopyFromBank
@@ -3995,7 +4076,7 @@ Wild_MemCopyAdvance::
 
 ; ================================================================================================================
 ; WildFrame_LoadForOptionScreen
-; Wild frames: Far: called from 08:4847.; executed in the organic runs of the core emulator.
+; As `WildFrame_LoadForPrintScreen` with the screen on (HBlank copies).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_DrawPrintScreen
 ; Calls: Vram_CopyFromBank, Wild_VramCopyAdvance
@@ -4031,7 +4112,7 @@ WildFrame_LoadForOptionScreen::
 
 ; ================================================================================================================
 ; Wild_VramCopyAdvance
-; Wild frames: Executed in the organic runs of the core emulator.
+; `Vram_CopyFromBank`, then if the source passed $7FFF: back to $4000 of the next bank.
 ; -- cross-references, generated from the code --
 ; Called by: WildFrame_LoadForOptionScreen
 ; Calls: Vram_CopyFromBank
