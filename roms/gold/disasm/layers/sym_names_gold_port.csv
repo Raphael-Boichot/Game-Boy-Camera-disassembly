@@ -2515,7 +2515,7 @@ bank,addr,name,conf,note,source
 07,4b80,Unused_Link_LoadTiles,I,UNREFERENCED,port JP 07:4BC3
 07,4b9a,Unused_Link_WriteHexByte,I,UNREFERENCED,port JP 07:4BDD
 07,4ba1,Unused_Link_WriteHexNibble,I,UNREFERENCED,port JP 07:4BE4
-07,4ba7,Unused_Link_SumSlotBuffer,I,UNREFERENCED: 16-bit sum of the $1000 byte buffer,port JP 07:4BEA
+07,4ba7,Unused_Link_SumSlotBuffer,I,UNREFERENCED: 8-bit sum and XOR of the $1000-byte buffer,port JP 07:4BEA
 07,4bc5,LinkPick_Far,C,photo choose dialog (3 substates),port JP 07:4C08
 07,4bc9,LinkPick_SubstateTbl,I,,port JP 07:4C0C; content differs: 4 of 6 bytes
 07,4bcf,LinkPick_Substate0_Init,C,,port JP 07:4C12

@@ -53,8 +53,9 @@ Mode0E_StateTable::
 
 ; ================================================================================================================
 ; Mode0E_State00_Init
-; Exchange state 0: loads the SEND / RECEIVE screen and its animators and selects the link handler of the serial
-; interrupt.
+; Exchange state 0 (also the return point after each transfer): loads the SEND / RECEIVE screen (tiles of bank
+; $19, map of bank $23), the animators set for the side chosen last time (`wSavedDc52`: 0 SEND, 1 RECEIVE), the
+; link handler of the serial interrupt (`hSerialHandlerIndex` 1), the link set-up still to do, LCD on, fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Link_DrawAnimators, Mem_CopyFromBank, Oam_ClearShadow, Pal_AllWhite, Pal_FadeIn,
 ;     Vram_CopyFromBank
@@ -125,7 +126,8 @@ jr_007_40e3:
 
 ; ================================================================================================================
 ; Mode0E_LeaveToLinkMenu
-; The shared leave / abort tail of mode $0E: stops the link and returns to the LINK menu (mode $06).
+; Leaves mode $0E: one frame at a time until `Link_Stop` succeeds (no exchange under way), not connected, back to
+; the LINK menu (mode $06, state 0).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0E_State04_PickDone, Mode0E_State0B_ExchangeBarsB, Mode0E_State14_Abort
 ; Calls: Delay_Frames_Busy, Link_Stop
@@ -150,8 +152,11 @@ Mode0E_LeaveToLinkMenu::
 
 ; ================================================================================================================
 ; Mode0E_State01_Handshake
-; Exchange state 1: Left / Right choose SEND or RECEIVE; A sends the hello; the roles are settled from the hello
-; and info bytes (docs §14.3), or the exchange ends with a reason.
+; Exchange state 1, each frame: Left / Right choose SEND or RECEIVE; on the first frame `Link_Init` (interrupts
+; off meanwhile) and the own photo count and album-full flag (30 photos) for the info byte. Connected: the roles
+; are known (`Link_Irq_InfoStage`), a short lamp animation (40 frames), then state 2 on the initiator, state $0A
+; on the responder. Not connected: A sends HELLO (bit 7 of the info byte = RECEIVE chosen); B leaves to the LINK
+; menu (when no exchange is under way); a refusal (`wLnkAbortReason`) goes to the result screen with its message.
 ; -- cross-references, generated from the code --
 ; Calls: Link_ChooseSendReceive, Link_DrawAnimators, Link_DrawPressAText, Link_Init, Link_SendHello29, Link_Stop,
 ;     Link_UpdateInfoByte
@@ -164,6 +169,8 @@ Mode0E_LeaveToLinkMenu::
 Mode0E_State01_Handshake::
     call Link_ChooseSendReceive                   ; $4108
     call Link_DrawAnimators                       ; $410B
+
+    ; First frame: start listening, own count and album-full flag.
     ld a, [wLinkSetupDone]                        ; $410E
     and a                                         ; $4111
     jr nz, jr_007_4130                            ; $4112
@@ -187,6 +194,8 @@ jr_007_4130:
     jr nz, jr_007_418a                            ; $4133
 
     call Link_DrawPressAText                      ; $4135
+
+    ; A: HELLO, as the initiator; bit 7 of the info byte says RECEIVE.
     ldh a, [hKeysNew]                             ; $4138
     cp PADF_A                                     ; $413A
     jr nz, jr_007_4151                            ; $413C
@@ -222,6 +231,7 @@ jr_007_4151:
     ret                                           ; $416E
 
 
+    ; A refusal after INFO: its message, the result screen.
 jr_007_416f:
     ld a, [wLnkAbortReason]                       ; $416F
     and a                                         ; $4172
@@ -241,8 +251,9 @@ jr_007_416f:
 
 ; ================================================================================================================
 ; Mode0E_AbortReasonMsgTbl
-; The abort reason 1-4 to the message of the result screen ($09 album full, $09 peer album full, $0A peer has no
-; photo, $0B own album empty), followed by the animation code of the handshake screen.
+; `wLnkAbortReason` 1-4 -> message of the result screen: $09, $09 (this album full; the peer's album full), $0A
+; (the peer has no photo), $0B (this album empty) (docs §14.3). The code of `Mode0E_State01_Handshake` goes on
+; after it.
 ; -- cross-references, generated from the code --
 ; Calls: Link_AnimateLamps, Link_AnimateStep3, Link_DrawAnimators, Oam_HideUnused
 ; Reads: wLnkInitiator, wLnkRoleRx
@@ -304,7 +315,8 @@ Unused_Mode0E_GotoState12::
 
 ; ================================================================================================================
 ; Link_AnimateLamps
-; The lamp animation of the SEND / RECEIVE screen.
+; Connected: sets the animators of the chosen side to their "go" frames ($08 / $15 for SEND, $06 / $12 for
+; RECEIVE).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_AbortReasonMsgTbl
 ; Reads: wSavedDc52
@@ -341,7 +353,8 @@ jr_007_41e6:
 
 ; ================================================================================================================
 ; Link_DrawPressAText
-; The blinking PRESS A text.
+; The blinking PRESS A: every 16 frames the map rows $9820-$98BF switch between the PRESS A strip
+; (`Map_23_7A60_Link_DrawPressAText`) and the strip of the chosen side.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State01_Handshake
 ; Calls: Vram_CopyFromBank
@@ -375,7 +388,8 @@ jr_007_4222:
 
 ; ================================================================================================================
 ; Link_AnimateStep3
-; The third animator of the SEND / RECEIVE screen.
+; During the lamp animation: the strip of the chosen side, or the PRESS A strip once its animator has reached its
+; last frame.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_AbortReasonMsgTbl
 ; Calls: Vram_CopyFromBank
@@ -413,7 +427,8 @@ jr_007_4263:
 
 ; ================================================================================================================
 ; Link_ChooseSendReceive
-; Left selects SEND, Right RECEIVE (the flag at $D5F5), with their tile animations.
+; Left: SEND (`wSavedDc52` = 0), Right: RECEIVE (1); on a change, a sound, the animators of the new side and its
+; map strip.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State01_Handshake
 ; Calls: Vram_CopyFromBank
@@ -472,7 +487,8 @@ jr_007_42b0:
 
 ; ================================================================================================================
 ; Link_DrawAnimators
-; Draws the four animator sprites of the screen.
+; Draws the four animators of the SEND / RECEIVE screen (two at Y $53 X $33, two at Y $52 X $6D) with
+; `Link_DrawAnimatorSlot`, keeping each one's frame and tick.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_AbortReasonMsgTbl, Mode0E_State00_Init, Mode0E_State01_Handshake
 ; Calls: Link_DrawAnimatorSlot
@@ -527,7 +543,9 @@ Link_DrawAnimators::
 
 ; ================================================================================================================
 ; Link_DrawAnimatorSlot
-; Draws one animator sprite.
+; One animator: E = frame, D = tick. Frame record (3 bytes of `Link_DrawAnimatorSlot_Tbl4354`): up to two sprite
+; lists of `OamPtrTbl_B01_5D47` (0 = none) and the frame's duration; then the next record, or after a $FF byte the
+; frame it names (a loop).
 ; -- cross-references, generated from the code --
 ; Called by: Link_DrawAnimators
 ; Calls: Oam_AddMeta_B01_5D47
@@ -591,7 +609,8 @@ Link_DrawAnimatorSlot_Tbl4354::
 
 ; ================================================================================================================
 ; Mode0E_State02_MessageStrip
-; Exchange state 2: the message strip of the unit's role.
+; Exchange state 2 (initiator): the message strip and icon of the photo picker by role ($0A SEND, $0E RECEIVE;
+; icon 4), substate 0, then the picker.
 ; -- cross-references, generated from the code --
 ; Reads: wSavedDc52
 ; Writes: wAbResult, wIconSel, wMsgStripSel, wSubstate
@@ -628,7 +647,8 @@ jr_007_43b5:
 
 ; ================================================================================================================
 ; Mode0E_State03_PickPhoto
-; Exchange state 3: the photo pick dialog (`LinkPick_Far`).
+; Exchange state 3: the photo picker (`LinkPick_Far`): its own album to send, or the peer's thumbnails to receive
+; (docs §14.10).
 ; -- cross-references, generated from the code --
 ; Calls: LinkPick_Far
 ; Writes: hFarcallAArg
@@ -644,8 +664,10 @@ Mode0E_State03_PickPhoto::
 
 ; ================================================================================================================
 ; Mode0E_State04_PickDone
-; Exchange state 4: after the pick, loads the chosen photo into the link buffer and builds the confirmation
-; screen.
+; Exchange state 4: B in the picker (`wAbResult` 2) leaves; a receiver goes straight to state 6. A sender: the
+; link buffer cleared, the picked photo and the owner's sex and blood type (`wLinkPeerGenderBlood`, sent with the
+; photo) loaded, the photo shown with the confirmation dialog (tile-data split at line $54, STAT handler 1), fade
+; in.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow, Owner_Load_Far, Pal_FadeIn, Photo_LoadImage_Far
 ; Reads: wAbResult, wOwnerGenderBlood, wPhotoIndex, wSavedDc52
@@ -717,7 +739,8 @@ Mode0E_State04_PickDone::
 
 ; ================================================================================================================
 ; Mode0E_State05_InitiatorConfirmSend
-; Exchange state 5: the sending initiator's confirmation dialog (docs §14.3).
+; Exchange state 5 (initiator that sends): the dialog; A: on to the transfer (state 6); B: back to the picker
+; (state 2).
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawAbortJitter
 ; Reads: hKeysNew
@@ -751,8 +774,9 @@ jr_007_44db:
 
 ; ================================================================================================================
 ; Mode0E_State06_ExchangeSetup
-; Exchange state 6: the transfer screen (the ukiyo-e stand-by picture, the bars, the lamps) and the command of the
-; first direction.
+; Exchange state 6 (initiator): the transfer screen (tiles of bank $15, maps of bank $24, the window below the
+; screen), its music, the deadline `wLinkTimeout` = 512 frames; the command for photo `wPhotoIndex`
+; (`Link_QueueCommand`). Sender: ready at once, state 8. Receiver: state 7.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0E_State04_PickDone
 ; Calls: Link_QueueCommand, Mem_CopyFromBank, Pal_FadeIn
@@ -811,7 +835,9 @@ jr_007_458a:
 
 ; ================================================================================================================
 ; Mode0E_State07_ExchangeBarsA
-; Exchange state 7: the transfer bars, first direction, while the data moves.
+; Exchange state 7 (initiator that receives): bars and lamps; when a thumbnail page has arrived (`wLnkHalfDone`),
+; back to the picker (state 2) after 20 frames; when the data of a photo has started (low byte of the index
+; 4-$7F), state 8.
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawLamps, Link_DrawProgressBars, Wait_Frames
 ; Reads: wLnkHalfDone, wLnkIndex
@@ -853,8 +879,8 @@ jr_007_45c4:
 
 ; ================================================================================================================
 ; Mode0E_State08_ExchangeWaitA
-; Exchange state 8: waits for the first direction to end, with the 180-frame watchdog (`Link_TimeoutTick`); a
-; timeout is a link error.
+; Exchange state 8: bars, lamps and the deadline (`Link_TimeoutTick`: at 0, message $0C, the result screen); the
+; link ended (`wLnkEnded`): state 9.
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawLamps, Link_DrawProgressBars, Link_TimeoutTick
 ; Reads: wLnkEnded
@@ -890,8 +916,10 @@ jr_007_45f3:
 
 ; ================================================================================================================
 ; Mode0E_State09_ExchangeDoneA
-; Exchange state 9: counts the transfer in the owner statistics (and the sender's sex,
-; `Counters_IncReceivedBySender`) and shows the received picture.
+; Exchange state 9 (initiator, the photo has crossed): the transferred count + 1 on both sides. Receiver: the
+; received-by-sex count, the photo saved (`Photo_SaveReceived_Far`), its end screen (`Link_ShowScreenB`). Sender:
+; the sent photo leaves the album (its links and its vector entry erased, docs §14.6), its end screen
+; (`Link_ShowScreenA`). Then state 0.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncReceivedBySender, Counters_IncTransferred, Link_ShowScreenA, Link_ShowScreenB,
 ;     Photo_Erase_Far, Photo_Erase_UnlinkAll_Far, Photo_SaveReceived_Far
@@ -930,7 +958,8 @@ jr_007_4622:
 
 ; ================================================================================================================
 ; Mode0E_State0A_ExchangeSetupB
-; Exchange state $0A: the transfer screen for the second direction.
+; Exchange state $0A (responder; also called by state $0F): the transfer screen as in state 6, with its music,
+; then wait for the command.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State0F_Ready
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
@@ -966,8 +995,10 @@ Mode0E_State0A_ExchangeSetupB::
 
 ; ================================================================================================================
 ; Mode0E_State0B_ExchangeBarsB
-; Exchange state $0B: the transfer bars, second direction; on the sending responder also serves the thumbnail
-; pages the receiver asks for.
+; Exchange state $0B (responder): bars and lamps; waits for the initiator's command. $EF: leave. $80 + page: the
+; thumbnail page (page AND 3, 8 thumbnails) into the link buffer, ready, deadline 180 frames, state $0C. $40 +
+; photo: deadline 512 frames; a sender shows the asked photo for confirmation (state $0D), a receiver waits (state
+; $10).
 ; -- cross-references, generated from the code --
 ; Calls: Album_LoadThumbPage_Far, Link_DrawLamps, Link_DrawProgressBars
 ; Reads: wLnkCmdRx, wSavedDc52
@@ -1038,7 +1069,8 @@ jr_007_4725:
 
 ; ================================================================================================================
 ; Mode0E_State0C_ExchangeWaitB
-; Exchange state $0C: waits for the second direction to end, with the watchdog.
+; Exchange state $0C (responder that sends, a thumbnail page): bars, lamps, the deadline; when the page has gone
+; (`wLnkHalfDone`), back to state $0B for the next command.
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawLamps, Link_DrawProgressBars, Link_TimeoutTick
 ; Reads: wLnkHalfDone
@@ -1077,7 +1109,8 @@ jr_007_474f:
 
 ; ================================================================================================================
 ; Mode0E_State0D_PickSecond
-; Exchange state $0D: the responder that sends prepares the asked photo and its confirmation screen.
+; Exchange state $0D (responder that sends): loads the photo the initiator asked for, with the owner's sex and
+; blood type, into the link buffer and shows it with the confirmation dialog, as state 4 does.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow, Owner_Load_Far, Pal_FadeIn, Photo_LoadImage_Far
 ; Reads: wOwnerGenderBlood, wPhotoIndex
@@ -1142,8 +1175,8 @@ Mode0E_State0D_PickSecond::
 
 ; ================================================================================================================
 ; Mode0E_State0E_ResponderConfirmSend
-; Exchange state $0E: the sending responder's dialog: A sends the photo (state $0F), B refuses ($EF in the SYNC
-; loop) and goes back to waiting (docs §14.3, §14.7).
+; Exchange state $0E (responder that sends): the dialog; A: state $0F (ready); B: $EF as the SYNC byte, the
+; refusal (the initiator goes back to its picker, docs §14.7), back to state $0A.
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawAbortJitter
 ; Reads: hKeysNew
@@ -1180,7 +1213,8 @@ jr_007_484f:
 
 ; ================================================================================================================
 ; Mode0E_State0F_Ready
-; Exchange state $0F: marks the photo ready to send after the A of the dialog.
+; Exchange state $0F: the transfer screen again (`Mode0E_State0A_ExchangeSetupB`, which moves to state $10) and
+; ready (`wLnkReadyTx` = 1): the photo is sent.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0E_State0A_ExchangeSetupB
 ; Writes: wLnkReadyTx
@@ -1199,7 +1233,7 @@ Mode0E_State0F_Ready::
 
 ; ================================================================================================================
 ; Mode0E_State10_ExchangeWaitC
-; Exchange state $10: waits for the transfer, with the watchdog.
+; Exchange state $10 (responder): bars, lamps, the deadline (message $0C at 0); the link ended: state $11.
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawLamps, Link_DrawProgressBars, Link_TimeoutTick
 ; Reads: wLnkEnded
@@ -1235,7 +1269,8 @@ jr_007_4897:
 
 ; ================================================================================================================
 ; Mode0E_State11_ExchangeDoneB
-; Exchange state $11: counts the transfer (and the sender's sex) and shows the received picture.
+; Exchange state $11 (responder, the photo has crossed): as state 9: counts, then the received photo saved or the
+; sent one taken out of the album, the end screen, state 0.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncReceivedBySender, Counters_IncTransferred, Link_ShowScreenA, Link_ShowScreenB,
 ;     Photo_Erase_Far, Photo_Erase_UnlinkAll_Far, Photo_SaveReceived_Far
@@ -1274,7 +1309,7 @@ jr_007_48c6:
 
 ; ================================================================================================================
 ; Mode0E_State12_ResultPrepare
-; Exchange state $12: prepares the result screen.
+; Exchange state $12: screen off, substate 0 for the result screen.
 ; -- cross-references, generated from the code --
 ; Writes: wSubstate
 ; Listed in: Mode0E_StateTable
@@ -1291,7 +1326,8 @@ Mode0E_State12_ResultPrepare::
 
 ; ================================================================================================================
 ; Mode0E_State13_ResultScreen
-; Exchange state $13: the shared result / error screen (far call to bank 9).
+; Exchange state $13: the shared result screen (`ResultScreen_Far`, bank 9) with `wResultMsgId` (refusals $09-$0B,
+; deadline $0C).
 ; -- cross-references, generated from the code --
 ; Calls: ResultScreen_Far
 ; Writes: hFarcallAArg
@@ -1319,7 +1355,9 @@ Mode0E_State14_Abort::
 
 ; ================================================================================================================
 ; Link_DrawLamps
-; Draws the lamps of the transfer screen from their script at 07:499E.
+; The three lamps of the transfer screen (sprite lists $A5, $A6, $A7 at Y $8C, X $35, $65, $95): step
+; `wLinkLampScript` of `Link_LampScriptTbl` (flags: bit 2 lamp 1, bit 1 lamp 2, bit 0 lamp 3 flickering), held for
+; its duration in frames; a $FF where the next step would start goes back to step 0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State07_ExchangeBarsA, Mode0E_State08_ExchangeWaitA, Mode0E_State0B_ExchangeBarsB,
 ;     Mode0E_State0C_ExchangeWaitB, Mode0E_State10_ExchangeWaitC
@@ -1373,7 +1411,8 @@ jr_007_4943:
 
 ; ================================================================================================================
 ; Link_FlickerLamp3
-; Random flicker of the third lamp.
+; Lamp 3: while its flag is on, a level rises by 9 a frame and the lamp is drawn when it passes a threshold that
+; falls by a random 10-13 each time (and rises by 8 a frame while not drawn): an irregular flicker.
 ; -- cross-references, generated from the code --
 ; Called by: Link_DrawLamps
 ; Calls: Oam_AddMeta_B02_5272, Rng_Next
@@ -1452,6 +1491,8 @@ jr_007_4997:
 
 ; ================================================================================================================
 ; Link_LampScriptTbl
+; Lamp steps of `Link_DrawLamps`: 2 bytes each, lamp flags and duration in frames; $FF ends the script, which
+; starts again.
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
 ; Shown on: mode $0E state $07 (Link-cable exchange - exchange bars a), mode $0E state $08 (Link-cable exchange -
@@ -1468,7 +1509,9 @@ Link_LampScriptTbl::
 
 ; ================================================================================================================
 ; Link_DrawProgressBars
-; Draws the two progress bars that cross the transfer screen.
+; The two bars of the transfer screen: X moves 1 pixel a frame (left to right, or back for `wLinkBarDir` 1), two
+; sprite lists ($A8 / $A9) at Y $24 and $54, the second mirrored; a 56-frame cycle, with BGP inverted and the
+; window at Y $50 except for 8 frames of each cycle in direction 0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State07_ExchangeBarsA, Mode0E_State08_ExchangeWaitA, Mode0E_State0B_ExchangeBarsB,
 ;     Mode0E_State0C_ExchangeWaitB, Mode0E_State10_ExchangeWaitC
@@ -1539,8 +1582,8 @@ jr_007_49ef:
 
 ; ================================================================================================================
 ; Counters_IncReceivedBySender
-; The owner statistics counters (SRAM, docs §3): Received photos: counter chosen by the sender gender bit (CFFF
-; bit 0).
+; The owner statistics (SRAM, docs §3): + 1 (BCD, stops at 99) to the photos received from a male owner if bit 0
+; of the sender's sex and blood byte `wLinkPeerGenderBlood` is set, to those from a female owner if bit 1 is set.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Counters_Load_Far, Counters_Store_Far
@@ -1587,7 +1630,8 @@ jr_007_4a41:
 
 ; ================================================================================================================
 ; Unused_Link_DrawPhotoNumber
-; Never run (no caller): draws a photo number on a link screen.
+; Never called: draws `wPhotoIndex` + 1 as two digits (tiles of `Gfx_17_4800_Compose_DrawFreeCount` at $8700 /
+; $8720). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; Reads: wPhotoIndex
@@ -1637,7 +1681,8 @@ jr_007_4a5c:
 
 ; ================================================================================================================
 ; Link_DrawAbortJitter
-; The confirmation dialog's sprite, with a random jitter.
+; The confirmation dialog's two sprite lists ($5F, $60 at X $79, Y $7C and $8D), each moved by a random 0-1 pixel
+; every second frame.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State05_InitiatorConfirmSend, Mode0E_State0E_ResponderConfirmSend
 ; Calls: Oam_AddMeta_B02_5272, Rng_Next
@@ -1683,7 +1728,8 @@ jr_007_4aa0:
 
 ; ================================================================================================================
 ; Link_TimeoutTick
-; The watchdog of the waiting states: counts `wLinkTimeout` down; Z when it reaches 0 (a link error).
+; The deadline of the waiting states (docs §14.7: a deadline, not re-armed by progress): `wLinkTimeout` - 1, Z
+; when it reaches 0; returns through `Far_Call_Return`.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_RequestRemotePage, Mode0E_State08_ExchangeWaitA, Mode0E_State0C_ExchangeWaitB,
 ;     Mode0E_State10_ExchangeWaitC
@@ -1708,7 +1754,8 @@ jr_007_4ad5:
 
 ; ================================================================================================================
 ; Counters_IncTransferred
-; The owner statistics counters (SRAM, docs §3): Transferred photos + 1.
+; The owner statistics (SRAM, docs §3): photos transferred + 1 (BCD, 2 bytes, saturating); both the sender and the
+; receiver count.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Bcd_AddSaturate, Counters_Load_Far, Counters_Store_Far
@@ -1731,7 +1778,8 @@ Counters_IncTransferred::
 
 ; ================================================================================================================
 ; Link_ShowScreenA
-; Shows the received picture (screen A) after a transfer.
+; The sender's end screen after a photo has gone (tiles of bank $1C, map `Map_26_5340_Link_ShowScreenA`), until a
+; key is pressed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
@@ -1770,7 +1818,8 @@ jr_007_4b51:
 
 ; ================================================================================================================
 ; Link_ShowScreenB
-; Shows the received picture (screen B) after a transfer.
+; The receiver's end screen after a photo has arrived (the same tiles, map `Map_26_6540_Link_ShowScreenB`), until
+; a key is pressed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
@@ -1857,14 +1906,14 @@ Unused_Link_WriteHexNibble::
 
 ; ================================================================================================================
 ; Unused_Link_SumSlotBuffer
-; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit sum of the $1000 byte
-; buffer. (I)
+; Never called: an 8-bit sum and an 8-bit XOR of the $1000 bytes of `wPhotoImage`, into `wUnusedLinkBufSum` and
+; `wUnusedLinkBufXor` (shown by `Unused_Link_LoadTiles`): a check of a transferred photo, left from development. (I)
 ; -- cross-references, generated from the code --
 ; Writes: wUnusedLinkBufSum, wUnusedLinkBufXor
 ; Takes the address of: wPhotoImage
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED: 16-bit sum of the $1000 byte buffer
+; I: UNREFERENCED: 8-bit sum and XOR of the $1000-byte buffer
 Unused_Link_SumSlotBuffer::
     ld hl, wPhotoImage                            ; $4BEA
     ld bc, $1000                                  ; $4BED

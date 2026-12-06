@@ -3281,8 +3281,9 @@ Mode1E_ScreenFade::
 
 ; ================================================================================================================
 ; Prn_SerialIrq
-; The printer side of the serial interrupt (docs §17): notes that a serial byte has completed (`wPrnIrqSeen`) and
-; runs one step of the packet engine. The prototype's printer library names it SIOINT.
+; The printer side of the serial interrupt (docs §17): when the transfer has ended (SC bit 7 clear), notes it in
+; `wPrnIrqSeen` and runs one step of the packet engine (`Prn_SerialStep`), which starts the next byte. SIOINT in
+; the prototype's printer library.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1bda
 ; Calls: Prn_SerialStep
@@ -3313,8 +3314,10 @@ jr_000_0d78:
 
 ; ================================================================================================================
 ; Prn_VBlankPoll
-; Called from the VBlank handler: every 6th frame it queues an INQUIRY (status) packet, the busy poll seen every
-; 100.5 ms on real hardware (docs §17.11). SIOWATCHDOG in the prototype's library.
+; Called from the VBlank handler when wPrnPollEnable (Japanese ROM) is set: with the printer idle (`wPrnState` 1,
+; a status received, no packet in flight), every 6th frame it clears `wPrnBusySeen` and sends an INQUIRY packet;
+; with the packet's own length this gives the 100.5 ms poll of the real capture (docs §17.11). SIOWATCHDOG in the
+; prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1ae0, Jump_000_1b8f
 ; Calls: Prn_SendInquiry
@@ -3354,8 +3357,8 @@ Prn_VBlankPoll::
 
 ; ================================================================================================================
 ; Prn_EngineStop
-; Stops the printer engine: clears the serial state, the engine phase and the status (used to start clean and to
-; abort a job). SIOINITIALIZE in the prototype's library.
+; Stops the printer engine: serial port off, state 0, status and device byte $FF (no printer known), transmit
+; flags and packet state cleared. SIOINITIALIZE in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_001_68fd, Jump_001_690c, Main_Loop, Mode06_State28
 ; Calls: Prn_ClearTxFlags
@@ -3394,8 +3397,8 @@ Prn_ClearTxFlags::
 
 ; ================================================================================================================
 ; Prn_ResetPacketState
-; Clears the per-packet state: abort and busy flags, checksum, indices, data pointers. CLEARFLAGS in the
-; prototype's library.
+; Clears the per-packet state: sync, header and payload done, checksum index and sum, trailer count, byte index,
+; the abort flag and `wPrnBusySeen`. CLEARFLAGS in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_QueuePacket, Prn_SendPacketByte
 ; Writes: wPrnAbort, wPrnBusySeen, wPrnChecksum, wPrnChkIdx, wPrnDataDone, wPrnHdrDone, wPrnSyncDone, wPrnTrailCnt
@@ -3421,7 +3424,9 @@ Prn_ResetPacketState::
 
 ; ================================================================================================================
 ; Prn_SendInit
-; Queues and sends the INITIALIZE packet when the engine is free; A returns the engine's state. CONNECTPRN in the
+; Sends INITIALIZE when the engine is free: a packet in flight, or a previous INIT, must first be finished
+; (`Prn_CheckTxDone`; its carry means send again). Returns A: $F0 sending, else what `Prn_CheckTxDone` returned.
+; `Prn_StartTransmit` sends INIT only in state 0, i.e. while no printer has answered. CONNECTPRN in the
 ; prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State1A
@@ -3453,8 +3458,10 @@ jr_000_0df9:
 
 ; ================================================================================================================
 ; Prn_CheckTxDone
-; Completion test shared by the packet senders: whether the previous packet has finished and what the printer
-; answered (A = the result for the caller's state machine). CHECKENDOFTRANS in the prototype's library.
+; Whether the last packet has ended and what the printer said. Phase not 2: A = $F0 (still sending), carry clear.
+; Ended: poll counter and last type cleared, state 1; then status $FF: state 0, A = $FF; bit 0 (checksum error) or
+; bit 1 (busy): carry set, the caller sends the packet again; bit 4 (packet error): state 0, A = status; else A =
+; status. CHECKENDOFTRANS in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SendInit, Prn_SendInquiry, Prn_SendPrint
 ; Reads: wPrnStatus, wPrnTxPhase
@@ -3475,12 +3482,14 @@ Prn_CheckTxDone::
     cp $ff                                        ; $0E14
     jr z, jr_000_0e37                             ; $0E16
 
+    ; Checksum error or busy: send again (carry).
     bit 0, a                                      ; $0E18
     jr nz, jr_000_0e30                            ; $0E1A
 
     bit 1, a                                      ; $0E1C
     jr nz, jr_000_0e30                            ; $0E1E
 
+    ; Packet error: back to state 0.
     bit 4, a                                      ; $0E20
     jr z, jr_000_0e3c                             ; $0E22
 
@@ -3516,7 +3525,8 @@ jr_000_0e3e:
 
 ; ================================================================================================================
 ; Prn_SendPrint
-; Queues and sends the PRINT packet (copies, margins, palette, exposure: docs §17) when the engine is free.
+; Sends PRINT (sheets, margins, palette, exposure: `Prn_QueuePrint`) when the printer is ready (state 1 or 2) and
+; not busy: A = $FF in state 0 (no printer), $F0 while busy or sending; a previous PRINT must have ended first.
 ; INSTRUCTPRN in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State22
@@ -3573,8 +3583,13 @@ jr_000_0e6f:
 
 ; ================================================================================================================
 ; Prn_SendData
-; Sends the image as DATA packets of 640 bytes (one band of 160 x 16 pixels), chunk by chunk, then the empty DATA
-; packet; handles retries and the packet-error abort. In: HL = the band data.
+; Sends the image as DATA packets, one call per frame of the print job. First call (no packet in flight): A =
+; number of bands, HL = the first band; the counter `wPrnChunkCnt` = bands + 1, the first band queued ($280 bytes,
+; or with compression on the length from `wPrinterLenTable`). Later calls, after each DATA has ended: status bit 4
+; aborts (`wPrnAbort`); bit 1 (busy) sends the same band again from the same pointer; bit 0 (checksum error) moves
+; on without counting the band (docs §17.10: the error arrives one packet late); otherwise the band is counted.
+; When only the last count is left, the empty DATA packet if wPrnLastChunk (Japanese ROM) is set. Returns A = $F0
+; while sending, else the status. In state 0 returns the status at once. (DATA packets are sent in state 1 or 3.)
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State1F
 ; Reads: wPrnChunkCnt, wPrnCompEnable, wPrnState, wPrnStatus, wPrnTxBusy
@@ -3601,6 +3616,7 @@ Prn_SendData::
     ret                                           ; $0E91
 
 
+    ; First call: counter, band pointer, compression flag and length of the first band.
 jr_000_0e92:
     ld a, [wPrnTxBusy]                            ; $0E92
     and a                                         ; $0E95
@@ -3778,7 +3794,8 @@ Jump_000_0f60:
 
 ; ================================================================================================================
 ; Prn_SendData_Abort
-; Status bit 4 (packet error): sets the abort flag and clears the has-data and busy flags.
+; Status bit 4 (packet error): sets `wPrnAbort`; then (also the normal end) clears `wPrnHasData` and `wPrnTxBusy`
+; and returns the status.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Jump_000_0edb
 ; Writes: wPrnAbort, wPrnHasData, wPrnTxBusy
@@ -3834,7 +3851,8 @@ Jump_000_0f7c:
 
 ; ================================================================================================================
 ; Prn_SendInquiry
-; Queues and sends the INQUIRY (status) packet when the engine is free. NULTRANSPRN in the prototype's library.
+; Sends INQUIRY (the status poll) when the printer is in state 1 or 3 and the previous packet has ended: A = $FF
+; in state 0, $F0 while sending or in another state. NULTRANSPRN in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_VBlankPoll
 ; Calls: Prn_CheckTxDone, Prn_QueueInquiry
@@ -3877,8 +3895,9 @@ jr_000_0fdb:
 
 ; ================================================================================================================
 ; Prn_QueuePacket
-; Prepares a packet of type A: header pointer and length, source, then clears the per-packet state. INITDATATRANS
-; in the prototype's library.
+; Prepares a packet: A = type (1 INIT, 2 PRINT, 3 DATA, 4 BREAK, 5 INQUIRY, 6 empty DATA) into `wPrnPktType`, D =
+; 1 if a payload follows the header, HL = header, BC = its length (both kept to restart a packet); phase 0 and the
+; packet state cleared. INITDATATRANS in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_QueueData, Prn_QueuePrint
 ; Jumped to from: Prn_QueueDataEnd, Prn_QueueInit, Prn_QueueInquiry
@@ -3911,6 +3930,7 @@ Prn_QueuePacket::
 
 ; ================================================================================================================
 ; Prn_SyncBytes
+; The two sync bytes $88 $33 that start every packet.
 ; -- cross-references, generated from the code --
 ; Data: 38 bytes
 ; Shown on: mode $06 state $1A, mode $06 state $1F (Printing: please wait (A spin / B cancel)), mode $06 state $22
@@ -3927,7 +3947,7 @@ Prn_SyncBytes::
 
 ; ================================================================================================================
 ; Prn_QueueInit
-; Prepares the INITIALIZE packet. PREPAREPACKET1 in the prototype's library.
+; Prepares INITIALIZE (type 1, 8 bytes of Prn_PktInit (Japanese ROM)). PREPAREPACKET1 in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SendInit
 ; ================================================================================================================
@@ -3944,8 +3964,9 @@ Prn_QueueInit::
 
 ; ================================================================================================================
 ; Prn_QueuePrint
-; Builds the 4-byte PRINT payload (copies, margins, palette, exposure) in the packet buffer with its checksum and
-; prepares the packet. PREPAREPACKET2 in the prototype's library.
+; Builds the 12-byte PRINT packet in `wPrnPktBuf` (type 2): header, then `wPrnSheets`, `wPrnMargin`,
+; `wPrnPalette`, `wPrintIntensity`, the checksum (from 6, the header's sum), two 0 trailer bytes. PREPAREPACKET2
+; in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SendPrint
 ; Calls: Mem_Copy, Prn_AddToChecksumDE, Prn_QueuePacket
@@ -3990,7 +4011,7 @@ Prn_QueuePrint::
 
 ; ================================================================================================================
 ; Prn_AddToChecksumDE
-; DE += A: adds one byte to a 16-bit checksum.
+; DE += A, one byte into a 16-bit checksum.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_QueuePrint
 ; ================================================================================================================
@@ -4007,7 +4028,9 @@ Prn_AddToChecksumDE::
 
 ; ================================================================================================================
 ; Prn_QueueData
-; Prepares a DATA packet: length and pointer of the chunk. PREPAREPACKET3 in the prototype's library.
+; Prepares a DATA packet (type 3, with payload): payload pointer HL and length BC kept, the 4-byte header in
+; `wPrnPktBuf`: command $04, the band's compression flag `wPrnBandCompFlag`, the length. PREPAREPACKET3 in the
+; prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_0edb
 ; Calls: Prn_QueuePacket
@@ -4048,7 +4071,7 @@ Prn_QueueData::
 
 ; ================================================================================================================
 ; Prn_QueueInquiry
-; Prepares the INQUIRY packet. PREPAREPACKET5 in the prototype's library.
+; Prepares INQUIRY (type 5, Prn_PktInquiry (Japanese ROM)). PREPAREPACKET5 in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SendInquiry
 ; ================================================================================================================
@@ -4065,7 +4088,8 @@ Prn_QueueInquiry::
 
 ; ================================================================================================================
 ; Prn_QueueDataEnd
-; Prepares the empty DATA packet that ends the image. PREPAREPACKET6 in the prototype's library.
+; Prepares the empty DATA packet (type 6, Prn_PktDataEnd (Japanese ROM); flagged with payload, but
+; `Prn_SendPacketByte` treats type 6 as a packet without one). PREPAREPACKET6 in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_0f7c
 ; ================================================================================================================
@@ -4084,8 +4108,9 @@ Prn_QueueDataEnd::
 
 ; ================================================================================================================
 ; Prn_StartTransmit
-; Starts sending the queued packet: sets the engine phase and the busy flag and sends the first sync byte.
-; STARTSTRINGTRANS in the prototype's library.
+; Starts the queued packet: in state 1 the state becomes the packet type (INIT refused: carry); in state 0 only
+; INIT is sent (others: carry); then phase 0, `wPrnTxBusy` set, the first sync byte sent with the internal clock.
+; Returns A = $F0. STARTSTRINGTRANS in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Jump_000_0edb, Jump_000_0f7c, Prn_SendInit, Prn_SendInquiry, Prn_SendPrint
 ; Reads: wPrnPktType, wPrnState
@@ -4136,9 +4161,10 @@ jr_000_1115:
 
 ; ================================================================================================================
 ; Prn_SerialStep
-; One step of the printer packet engine, run for each completed serial byte: according to the engine's phase,
-; sends the next sync byte, header or data byte, checksum byte or trailer byte, or reads the printer's reply (docs
-; §17). SIOPROC in the prototype's library.
+; One step of the packet engine, run at the end of each serial byte (`Prn_SerialIrq`): with the abort flag set,
+; nothing; in state 7 (the last byte sent) read the status (`Prn_ReceiveStatus`); else send the next byte: the
+; second sync byte, a header or payload byte, a checksum byte, or a trailer byte. Every byte is sent with the
+; internal clock (SC = $81). SIOPROC in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SerialIrq
 ; Calls: Prn_SendChecksumByte, Prn_SendPacketByte, Prn_SendSyncByte, Prn_SendTrailerByte
@@ -4193,7 +4219,8 @@ jr_000_1168:
 
 ; ================================================================================================================
 ; Prn_SendSyncByte
-; Sends the two sync bytes $88 $33 that start every packet. PREAMBLETRANS in the prototype's library.
+; Sends sync byte `wPrnTxIdx` of `Prn_SyncBytes` ($88, $33); after the second, clears the index and sets
+; `wPrnSyncDone`. PREAMBLETRANS in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SerialStep
 ; Reads: wPrnTxIdx
@@ -4228,9 +4255,13 @@ Prn_SendSyncByte::
 
 ; ================================================================================================================
 ; Prn_SendPacketByte
-; Sends the next byte of the header (command, compression, length) or of the payload, adding it to the running
-; checksum; at the end of a chunk restarts on the header (retry) or moves to the checksum. TRANSMIT in the
-; prototype's library.
+; Sends byte `wPrnTxIdx` of the current source (`wPrnSrcPtr`) and adds it to the 16-bit `wPrnChecksum`; keeps the
+; byte received for the previous one in `wPrnPrevRx`. At the end of the source (`wPrnTargetLen`): after the header
+; of a DATA packet it switches the source to the payload (`wPrnDataPtr`, `wPrnDataLen`); after the payload it puts
+; the header back (`Prn_RestoreHeaderPtr`) and the checksum follows. A packet without payload (INIT, PRINT,
+; INQUIRY, empty DATA: their 8 or 12 bytes already hold the checksum and the two trailer bytes) ends here: the
+; reply to the second-last byte goes to `wPrnDevId`, state 7, so the next interrupt reads the status. TRANSMIT in
+; the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SerialStep
 ; Calls: Prn_ResetPacketState, Prn_RestoreHeaderPtr
@@ -4344,8 +4375,8 @@ jr_000_1224:
 
 ; ================================================================================================================
 ; Prn_RestoreHeaderPtr
-; Restores the source pointer and the length of the packet after its header, so a retry sends the same payload
-; again. FORRETRY_DATATRANS in the prototype's library.
+; Puts the packet's header pointer and length back as the current source (`wPrnSrcPtr`, `wPrnTargetLen`), so the
+; next packet built from it, or a retry, starts at the header. FORRETRY_DATATRANS in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SendPacketByte
 ; Reads: wPrnHdrLen, wPrnHdrPtr
@@ -4367,8 +4398,8 @@ Prn_RestoreHeaderPtr::
 
 ; ================================================================================================================
 ; Prn_SendChecksumByte
-; Sends the two checksum bytes (low byte first), the sum of the header and payload bytes. TRANSCHECKSUM in the
-; prototype's library.
+; Sends checksum byte A (0 = low, 1 = high) of `wPrnChecksum`, the sum of the header and payload bytes, and moves
+; `wPrnChkIdx` on. TRANSCHECKSUM in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SerialStep
 ; Takes the address of: wPrnChecksum, wPrnChkIdx
@@ -4393,8 +4424,9 @@ Prn_SendChecksumByte::
 
 ; ================================================================================================================
 ; Prn_SendTrailerByte
-; Sends the two dummy bytes after the checksum, during which the printer answers $81 and its status byte.
-; TRANSDUMMY in the prototype's library.
+; Sends a 0 trailer byte and keeps the byte the printer returned for the previous one in `wPrnDevId` (for the
+; second trailer: $81, the printer's device byte); after the second, state 7: the reply to it is the status, read
+; by `Prn_ReceiveStatus`. TRANSDUMMY in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SerialStep
 ; Writes: wPrnDevId
@@ -4422,9 +4454,10 @@ Prn_SendTrailerByte::
 
 ; ================================================================================================================
 ; Prn_ReceiveStatus
-; End of a packet: keeps the printer's device byte and status byte, sets busy / error flags for the job state
-; machine (`wPrinterPrevStatus`, `wPrnBusySeen`), and ends or retries the packet. GETPRINTERSTATUS in the
-; prototype's library.
+; End of a packet: keeps the packet type in `wPrnLastType` and the previous status in `wPrinterPrevStatus`, reads
+; the status byte. $FF (no printer): state 0. Bit 1 (busy): `wPrnBusySeen`. Bit 4 (packet error): state 0, else
+; state 1 (printer ready). Phase 2 (packet done) in every case; the busy flag `wPrnTxBusy` is cleared except after
+; a DATA packet, which `Prn_SendData` ends. GETPRINTERSTATUS in the prototype's library.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Prn_SerialStep
 ; Reads: wPrnHasData, wPrnPktType, wPrnStatus
@@ -4441,6 +4474,7 @@ Prn_ReceiveStatus::
 
     ld [wPrinterPrevStatus], a                    ; $128B
 
+    ; The status byte (the reply to the second trailer byte).
 jr_000_128e:
     ldh a, [rSB]                                  ; $128E
     ld [wPrnStatus], a                            ; $1290
@@ -4453,6 +4487,7 @@ jr_000_128e:
     ld a, $02                                     ; $129F
     jr jr_000_12bb                                ; $12A1
 
+    ; Bit 1, the printer is printing.
 jr_000_12a3:
     bit 1, a                                      ; $12A3
     jr z, jr_000_12ac                             ; $12A5
@@ -4460,6 +4495,7 @@ jr_000_12a3:
     ld a, $01                                     ; $12A7
     ld [wPrnBusySeen], a                          ; $12A9
 
+    ; Bit 4, packet error: state 0; else state 1.
 jr_000_12ac:
     bit 4, a                                      ; $12AC
     ld a, $00                                     ; $12AE
@@ -4495,8 +4531,11 @@ jr_000_12c8:
 
 ; ================================================================================================================
 ; Link_SerialIrq
-; The serial interrupt handler of the camera-to-camera link (docs §14.3): one byte has been exchanged; dispatches
-; on the link stage (hello, info, command, data) and on whether the units are connected.
+; The serial interrupt of the camera-to-camera link (docs §14.3), one call per byte exchanged. Not connected,
+; stage 0: the HELLO byte. The initiator (sent $29) becomes connected-to-be on the reply $12 (or $55, which sets
+; `wLnkFlag55`; no code sends it); the idle responder takes $29 if it is not itself an initiator. Any other byte:
+; back to responder, $12 in SB, external clock. Either way the next byte is the info byte `wLnkInfoTx`. Stage 1:
+; `Link_Irq_InfoStage`; connected: `Link_Irq_Connected`.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1bda
 ; Reads: wLnkConnected, wLnkInfoTx, wLnkInitiator, wLnkStage
@@ -4516,6 +4555,7 @@ Link_SerialIrq::
     and a                                         ; $12D7
     jr nz, Link_Irq_InfoStage                     ; $12D8
 
+    ; HELLO received: $12 (or $55) from a responder, $29 from an initiator.
     ldh a, [rSB]                                  ; $12DA
     cp $12                                        ; $12DC
     jr z, jr_000_1305                             ; $12DE
@@ -4530,6 +4570,7 @@ Link_SerialIrq::
     and a                                         ; $12EB
     jr z, jr_000_130d                             ; $12EC
 
+    ; Anything else (no partner, $FF; a partner not on the link screen, $00): wait as responder.
 jr_000_12ee:
     xor a                                         ; $12EE
     ld [wLnkTurn], a                              ; $12EF
@@ -4550,6 +4591,7 @@ jr_000_1305:
     ld [wLnkInitiator], a                         ; $1307
     ld [wLnkTurn], a                              ; $130A
 
+    ; Stage 1: the info bytes next.
 jr_000_130d:
     ld a, $01                                     ; $130D
     ld [wLnkStage], a                             ; $130F
@@ -4561,8 +4603,10 @@ jr_000_130d:
 
 ; ================================================================================================================
 ; Link_Irq_InfoStage
-; Link interrupt, the byte after the hello: reads the peer's info byte (photo count, receive bit, album full) and
-; decides the roles, or ends the exchange with an abort reason (album full, no photo).
+; The INFO byte of the peer (bit 7 wants to receive, bit 6 album full, bits 0-5 photo count): decides the roles
+; (the initiator receives if its own bit 7 is set; the responder receives if the peer's bit 7 is clear) and
+; refuses with `wLnkAbortReason`: 1 receiver with a full album, 2 sender whose peer is full, 3 receiver whose peer
+; has no photo, 4 sender with no photo. Else connected; the data index $FFFF, a 0 byte ready, the turn passed.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Link_SerialIrq
 ; Reads: wLnkInfoRx, wLnkInfoTx, wLnkInitiator, wLnkOwnCount, wLnkPeerCount, wLnkTurn
@@ -4576,6 +4620,8 @@ Link_Irq_InfoStage::
     ld [wLnkPeerCount], a                         ; $1321
     ld a, $01                                     ; $1324
     ld [wLnkRoleRx], a                            ; $1326
+
+    ; This unit receives: the peer must have photos, and its own album must not be full.
     ld a, [wLnkInitiator]                         ; $1329
     and a                                         ; $132C
     jr nz, jr_000_133c                            ; $132D
@@ -4614,6 +4660,7 @@ jr_000_135a:
     jp Jump_000_14cf                              ; $135F
 
 
+    ; This unit sends: it must have photos, and the peer must not be full.
 jr_000_1362:
     xor a                                         ; $1362
     ld [wLnkRoleRx], a                            ; $1363
@@ -4636,6 +4683,7 @@ jr_000_137c:
     jp Jump_000_14cf                              ; $1381
 
 
+    ; Connected.
 jr_000_1384:
     ld a, $01                                     ; $1384
     ld [wLnkConnected], a                         ; $1386
@@ -4656,8 +4704,11 @@ jr_000_1384:
 
 ; ================================================================================================================
 ; Link_Irq_Connected
-; Link interrupt, connected: the prelude, command and SYNC bytes, and the hand-over to the bulk data phase (docs
-; §14.3).
+; Connected, the byte after the PRELUDE (stage 1 -> 2 sends the command `wLnkCmdTx`), the COMMAND byte (stage 3:
+; read the peer's, $EF or our own cancel ends the link; else the size, $10 pages of 256 bytes for a photo or 8 for
+; a thumbnail page from bit 7, and the slot from bits 0-5 of the byte received), and the SYNC loop (stage 4, kept
+; at 4: each side sends `wLnkReadyTx` until it has seen, or sent, a non-zero byte; $EF cancels). Stage 0: the data
+; (`Link_Irq_BulkData`).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Link_SerialIrq
 ; Reads: wLnkCancelSent, wLnkCmdRx, wLnkCmdTx, wLnkInitiator, wLnkReadySent, wLnkReadyTx, wLnkStage
@@ -4677,6 +4728,7 @@ Link_Irq_Connected::
     cp $04                                        ; $13B5
     jr z, jr_000_13cc                             ; $13B7
 
+    ; Stage 2: our command byte; $EF also marks the cancel as sent.
     ld a, [wLnkCmdTx]                             ; $13B9
     cp $ef                                        ; $13BC
     jr nz, jr_000_13c3                            ; $13BE
@@ -4690,6 +4742,7 @@ jr_000_13c3:
     jp Link_Irq_StartTimer                        ; $13C9
 
 
+    ; Stage 4: SYNC. A non-zero byte seen or sent: on to the data (stage 0), or the end if it was $EF.
 jr_000_13cc:
     dec a                                         ; $13CC
     ld [wLnkStage], a                             ; $13CD
@@ -4728,6 +4781,7 @@ jr_000_13f9:
     jp Link_Irq_StartTimer                        ; $13FE
 
 
+    ; Stage 3: the peer's command byte.
 jr_000_1401:
     ldh a, [rSB]                                  ; $1401
     ld [wLnkCmdRx], a                             ; $1403
@@ -4744,6 +4798,8 @@ jr_000_1401:
     jp Link_Irq_Abort_ClearState                  ; $1418
 
 
+    ; The size from bit 7 of the initiator's command (our own on the initiator, the byte received on the responder);
+    ; the slot from bits 0-5 of the byte received.
 jr_000_141b:
     xor a                                         ; $141B
     ldh [rSB], a                                  ; $141C
@@ -4796,8 +4852,10 @@ jr_000_145f:
 
 ; ================================================================================================================
 ; Link_Irq_BulkData
-; Link interrupt, data phase: stores each received byte at the buffer address + index and counts the 4,096 (photo)
-; or 2,048 (thumbnail page) bytes.
+; The data phase, one byte each way per exchange: the received byte goes to `wLnkRxBase` + index (not for index
+; $FFFF, the first exchange), the next byte of `wLnkTxBase` + index goes out. When the high byte of the index
+; reaches `wLnkPages`: after a photo ($10 pages, 4,096 bytes) the link ends (Link_Irq_Abort (Japanese ROM), which
+; also tears down); after a thumbnail page (8, 2,048 bytes) back to the PRELUDE (`Link_Irq_HalfDone`).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Link_Irq_Connected
 ; Reads: wLnkIndex, wLnkPages, wLnkRxBase, wLnkTxBase
@@ -4846,7 +4904,8 @@ jr_000_1480:
 
 ; ================================================================================================================
 ; Link_Irq_HalfDone
-; Link interrupt: one direction of the data is complete; re-arms the command stage.
+; A thumbnail page has been exchanged: command and size cleared, index $FFFF, `wLnkHalfDone` set, stage 1 (next
+; request on the same connection), external clock, the turn back to the initiator.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Link_Irq_Connected
 ; Reads: wLnkInitiator
@@ -4886,8 +4945,8 @@ jr_000_14cf:
 
 ; ================================================================================================================
 ; Link_Irq_Abort_ClearState
-; Clears the link state bytes and the serial registers, sets the data index to $FFFF and masks the serial and
-; timer interrupts.
+; Tears the link down: the link state bytes to 0 (A), SB and SC to 0, the data index $FFFF, the serial and timer
+; interrupts masked, `wLnkEnded` set.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Link_Irq_Connected
 ; Writes: wLnkCancelSent, wLnkCmdArmed, wLnkCmdTx, wLnkConnected, wLnkEnded, wLnkFlag55, wLnkIndex, wLnkInitiator
@@ -4924,7 +4983,9 @@ Link_Irq_Abort_ClearState::
 
 ; ================================================================================================================
 ; Link_Irq_StartTimer
-; Re-arms the timer that starts the next byte (the pause between bytes, docs §14.10).
+; After each byte: ready on the external clock (SC = $80), then pass the turn; on our turn the timer runs (TAC =
+; $06, 65,536 Hz, from TIMA = $EE: 18 ticks, about 0.27 ms) and `Link_TimerIrq` starts the next byte on our clock.
+; The peer's turn: wait for its clock.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Link_Irq_BulkData, Link_Irq_Connected, Link_SerialIrq
 ; Reads: wLnkTurn
@@ -4962,7 +5023,8 @@ jr_000_152b:
 
 ; ================================================================================================================
 ; Link_TimerIrq
-; The timer interrupt of the link: starts the next serial transfer as the clock unit.
+; The link's timer interrupt: timer stopped (TAC = $02), TIMA back to $EE, the next byte started with the internal
+; clock (SC = $81).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Vec_Timer
 ; ================================================================================================================
@@ -4983,7 +5045,8 @@ Link_TimerIrq::
 
 ; ================================================================================================================
 ; Link_Init
-; Resets the link variables and enables the serial and timer interrupts.
+; Starts the link screen's listening: SB = $12 on the external clock (the idle responder), every link variable 0,
+; receive buffer $C000, send buffer `wLinkBuffer`, timer reload $EE stopped, serial and timer interrupts on.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State01
 ; Writes: wLnkAbortReason, wLnkAlbumFull, wLnkCancelSent, wLnkCmdArmed, wLnkCmdRx, wLnkCmdTx, wLnkConnected,
@@ -5045,7 +5108,8 @@ Link_Init::
 
 ; ================================================================================================================
 ; Link_Stop
-; Tears the link down: disables the serial and timer interrupts once the stage is back to 0.
+; Leaving the link screen: SB = 0; if no exchange is under way (stage 0), SC = 0 and the serial and timer
+; interrupts off, A = 0; else returns with A = the stage.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02, Mode09_State00
 ; Reads: wLnkStage
@@ -5071,7 +5135,8 @@ Link_Stop::
 
 ; ================================================================================================================
 ; Link_SendHello29
-; Sends the hello byte $29 as the initiator (the unit that pressed A first).
+; A pressed on the link screen (stage 0 only): the info byte = own photo count, + $40 if the album is full; then
+; HELLO $29 on the internal clock, as the initiator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02
 ; Reads: wLnkAlbumFull, wLnkOwnCount, wLnkStage
@@ -5105,7 +5170,9 @@ jr_000_15da:
 
 ; ================================================================================================================
 ; Link_QueueCommand
-; Queues the command byte: $40 + slot to ask for a photo, or $EF to refuse / cancel.
+; Initiator, connected, on its turn, no command pending: starts a request for photo `wLnkSlot` (command $40 +
+; slot; a $EF already in `wLnkCmdTx`, the cancel, is kept): the PRELUDE byte goes out at once on the internal
+; clock.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State02, Mode09_State03
 ; Reads: wLnkCmdArmed, wLnkCmdTx, wLnkInitiator, wLnkSlot, wLnkTurn
@@ -5151,8 +5218,8 @@ jr_000_1619:
 
 ; ================================================================================================================
 ; Link_QueuePageRequest
-; Queues the command byte $80 + page: ask the peer for a page of eight thumbnails (receive by browsing, docs
-; §14.10).
+; Initiator, no command pending: asks for thumbnail page `wLnkSlot` (command $80 + page, 2,048 bytes; receive by
+; browsing, docs §14.10), the PRELUDE byte at once.
 ; -- cross-references, generated from the code --
 ; Called by: Exchange_RequestPage
 ; Reads: wLnkCmdArmed, wLnkInitiator, wLnkSlot
@@ -5188,7 +5255,8 @@ Link_QueuePageRequest::
 
 ; ================================================================================================================
 ; Link_UpdateInfoByte
-; ORs the own photo count and the album-full bit into the info byte to send.
+; ORs the own photo count and the album-full bit ($40) into `wLnkInfoTx`; returns A = `wLnkConnected` with the
+; flags set.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02
 ; Reads: wLnkAlbumFull, wLnkConnected, wLnkInfoTx, wLnkOwnCount
@@ -8374,8 +8442,11 @@ jr_000_22c3:
 
 ; ================================================================================================================
 ; Mode1D_RenderBand
-; Renders one band of the page from its descriptors (photo rows, frame rows, text, blanks) into the band buffer at
-; $CF00.
+; Renders one band, 160 x 16 pixels = 40 tiles = 640 bytes, into $CF00 from the 40 two-byte records of
+; `wPrintBandDesc`. Byte 0: the tile number (its offset x 16), or with flag bit 5 a byte offset. Byte 1, flags:
+; bits 0-1 the source (a 4-byte entry of `wPrintSrcTable`: address, bank); bit 7 last band; bit 6 a blank tile;
+; bit 5 indirect, the tile number read from the source and looked up in `wPrintSrcTable2`; bit 4 the tile turned a
+; quarter turn (`Mode1D_InterleaveTileRows`); bit 3 last page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State1B
 ; Calls: Mode1D_CopyDescriptors, Mode1D_FillBlank, Mode1D_InterleaveTileRows, Mode1D_ReadByteFromBank,
@@ -8393,6 +8464,8 @@ jr_000_22cf:
     push bc                                       ; $22CF
     push hl                                       ; $22D0
     push de                                       ; $22D1
+
+    ; Offset in the source: tile x 16, or the byte itself (indirect).
     ld a, [hl+]                                   ; $22D2
     bit 5, [hl]                                   ; $22D3
     call z, Mode1D_SplitNibbles                   ; $22D5
@@ -8413,6 +8486,7 @@ jr_000_22cf:
     ld [wPrintLastBand], a                        ; $22EE
     pop af                                        ; $22F1
 
+    ; Bit 6: a blank tile.
 jr_000_22f2:
     bit 6, b                                      ; $22F2
     jr z, jr_000_22fd                             ; $22F4
@@ -8421,6 +8495,7 @@ jr_000_22f2:
     call Mode1D_FillBlank                         ; $22F8
     jr jr_000_2324                                ; $22FB
 
+    ; Bit 5: read the tile number at the offset, then its tile in the second source.
 jr_000_22fd:
     bit 5, b                                      ; $22FD
     jr z, jr_000_2314                             ; $22FF
@@ -8437,6 +8512,7 @@ jr_000_22fd:
     add hl, de                                    ; $2312
     pop de                                        ; $2313
 
+    ; Copy the 16 bytes of the tile, turned (bit 4) or as they are.
 jr_000_2314:
     bit 4, b                                      ; $2314
     jr z, jr_000_231f                             ; $2316
@@ -8470,7 +8546,8 @@ jr_000_232d:
 
 ; ================================================================================================================
 ; Mode1D_SplitNibbles
-; A -> D = its high nibble, E = its low nibble << 4.
+; A -> DE = A x 16 (D = high nibble, E = low nibble << 4): a tile number to its byte offset. Keeps A and the
+; flags.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; ================================================================================================================
@@ -8508,7 +8585,7 @@ Obj_AToDE::
 
 ; ================================================================================================================
 ; Mode1D_ReadSrcEntry
-; Selects the 4-byte entry A & 3 of a source table; returns its address in DE.
+; Entry A AND 3 of the 4-byte table at HL: DE = its address, A = its bank.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; ================================================================================================================
@@ -8531,7 +8608,7 @@ Mode1D_ReadSrcEntry::
 
 ; ================================================================================================================
 ; Mode1D_ReadByteFromBank
-; Reads the byte at HL of ROM bank A into C, then restores the bank.
+; C = the byte at HL in bank A: a ROM bank below $8000, else a RAM bank (SRAM, the photos).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; Reads: hBankTmp, hRomBankShadow
@@ -8570,7 +8647,8 @@ jr_000_236f:
 
 ; ================================================================================================================
 ; Mode1D_CopyDescriptors
-; Copies C records of 4 bytes from ROM bank A at HL to DE (the band descriptors of a layout).
+; Copies C records of 4 bytes from HL in bank A (ROM below $8000, else SRAM bank A) to DE; bank $FF writes zeros
+; instead (`Mode1D_FillBlank`). Used for the layout script and for tile data.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State1B, Mode1D_RenderBand, Print_StreamFromD3F4
 ; Reads: hBankTmp, hRomBankShadow
@@ -8628,8 +8706,9 @@ jr_000_2397:
 
 ; ================================================================================================================
 ; Mode1D_InterleaveTileRows
-; Interleaves the bit planes of a row of 8 x 8 tiles into the band buffer; only for descriptors with flag bit 4
-; (the rotated four-photo layout).
+; Like `Mode1D_CopyDescriptors` (C / 4 tiles from bank A at HL to DE), but each 8 x 8 tile turned a quarter turn:
+; bit 7-k of source row i becomes bit i of row k, in both bit planes. Only the records with flag bit 4 use it,
+; which only the rotated four-photo layout Print_Layout3_FourPhotosRotated (Japanese ROM) has.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; Reads: hBankTmp, hRomBankShadow
@@ -8748,7 +8827,7 @@ jr_000_2435:
 
 ; ================================================================================================================
 ; Mode1D_FillBlank
-; Fills the band buffer with zero bytes (a blank band).
+; Writes C x 4 zero bytes at DE (a blank tile for C = 4).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; Jumped to from: Mode1D_CopyDescriptors, Mode1D_InterleaveTileRows

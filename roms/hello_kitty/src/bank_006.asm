@@ -5000,8 +5000,9 @@ jr_006_6052:
 
 ; ================================================================================================================
 ; Link_SumSlotBuffer
-; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit sum of the $1000 byte
-; buffer. (I)
+; Never called: an 8-bit sum and an 8-bit XOR of the $1000 bytes of `wPhotoImage`, into `wUnusedLinkBufSum` and
+; `wUnusedLinkBufXor` (shown by Unused_Link_LoadTiles (Japanese ROM)): a check of a transferred photo, left from
+; development. (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01, Mode09_State06
 ; Writes: wUnusedLinkBufSum, wUnusedLinkBufXor

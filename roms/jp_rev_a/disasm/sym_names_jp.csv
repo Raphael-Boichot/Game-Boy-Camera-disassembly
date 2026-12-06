@@ -2520,7 +2520,7 @@ bank,addr,name,conf,note,source
 07,4BC3,Unused_Link_LoadTiles,I,UNREFERENCED,hand+auto
 07,4BDD,Unused_Link_WriteHexByte,I,UNREFERENCED,hand+auto
 07,4BE4,Unused_Link_WriteHexNibble,I,UNREFERENCED,hand+auto
-07,4BEA,Unused_Link_SumSlotBuffer,I,UNREFERENCED: 16-bit sum of the $1000 byte buffer,hand+auto
+07,4BEA,Unused_Link_SumSlotBuffer,I,UNREFERENCED: 8-bit sum and XOR of the $1000-byte buffer,hand+auto
 07,4C08,LinkPick_Far,C,photo choose dialog (3 substates),hand+auto
 07,4C0C,LinkPick_SubstateTbl,C,,hand+auto
 07,4C12,LinkPick_Substate0_Init,C,,hand+auto
