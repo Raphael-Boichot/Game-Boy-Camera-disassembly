@@ -886,26 +886,26 @@ bank,addr,place,label,tag,text
 04,5B4D,header,Stamp_DrawPaletteCursor,C,STAMP tool (mode $11): Blinking cursor on the category or on the stamp.
 04,5BA1,header,Stamp_PaletteInput,C,STAMP tool (mode $11): D-pad moves in the grid or changes page; A / B changes the focus.
 04,5C36,header,Stamp_PageStrideCall,C,STAMP tool (mode $11): Jumps through the 17-entry table at 560B.
-04,5C47,header,Mode11_State04_Place,C,STAMP state 4: the cursor moves the stamp; A stamps (held A mirrors); Start back to the palette; B asks to save.
-04,5CC1,header,Mode11_State05_Leave,C,STAMP state 5: keeps the palette position and returns to the caller or to mode $04.
+04,5C47,header,Mode11_State04_Place,C,"STAMP state 4, the stamp on the picture: the D-pad moves it (`Stamp_MoveCursor`); A held mirrors it after a while (`Stamp_HoldAMirror`), releasing A stamps it (`Stamp_Commit`); Start, or pushing against an edge of the screen for 10 frames, brings the palette back (state 3); B leaves, through the save dialog when something was stamped (state 6, this state kept to come back to)."
+04,5CC1,header,Mode11_State05_Leave,C,"STAMP state 5: keeps the page and stamp of the current category, then: back to DOODLE (mode $04) when opened from MAGIC's Game Face row; otherwise by `wCallerCode`: 0 the STAMP photo grid again (state 0), 1 the album's edit menu (mode $09), 2 the album viewer (mode $0A, `wAbResult` 1)."
 04,5D23,header,Mode11_State06_SaveInit,C,STAMP state 6: the save dialog for the target photo.
 04,5D37,header,Mode11_State07_SaveDialog,C,STAMP state 7: the save dialog (far call to bank 7).
 04,5D42,header,Mode11_State08_SaveResult,C,"STAMP state 8: YES, saved, back to the palette or the placement; NO, leave."
 04,5D80,header,Stamp_DrawCursor,C,STAMP tool (mode $11): Cursor metasprite $41 at (x + 16.
 04,5D92,header,Stamp_MoveCursor,C,STAMP tool (mode $11): D-pad movement with edge detection and velocity.
-04,5E3B,header,Stamp_HoldAMirror,C,STAMP tool (mode $11): A held: every 100 frames mirrors the stamp horizontally.
+04,5E3B,header,Stamp_HoldAMirror,C,"A held: `wStampRotateTimer` counts down (180 frames after a stamp, then 100 between flips); at 0 the stamp is mirrored left-right (its two tile buffers, graphics and mask) and its sprite tiles reloaded."
 04,5E85,header,Stamp_MirrorBuffer,C,STAMP tool (mode $11): Bit-reverses the rows of a 2 bpp buffer.
 04,5EF8,header,Stamp_MirrorGfxBuffer,C,STAMP tool (mode $11): Same for the graphics layer.
 04,5F6B,header,Stamp_MirrorMaskBuffer,C,STAMP tool (mode $11): Same for the mask layer.
-04,5FE2,header,Stamp_Commit,C,STAMP tool (mode $11): A released: blits the stamp into the picture and sets dirty_flag.
+04,5FE2,header,Stamp_Commit,C,"A released: the stamp is blitted into the picture at the cursor (+16, +16) with the category's blit routine (`Stamp_Commit_Tbl569D`, `Blit_SpriteToBg`), its sound, `wDirtyFlag` set, and the mirror timer reset to 180 frames."
 04,6015,header,Stamp_PaletteSlideIn,C,STAMP tool (mode $11): Sound $12 and window slide with Slide_WyDeltaTbl.
 04,6030,header,Stamp_PaletteSlideOut,C,STAMP tool (mode $11): Sound $13 and window slide back.
 04,604B,header,Mode10_Paint,C,"Mode $10, the PAINT tool: pick a photo, then draw with a pen whose size, pattern and speed are set in a menu; save at the end. Dispatches on `wState`."
 04,6065,header,Mode10_State00_Init,C,"PAINT state 0: the caller, the message strip and icon of the photo picker."
 04,607E,header,Mode10_State01_PickPhoto,C,PAINT state 1: the photo grid (far call).
 04,6089,header,Mode10_State02_Setup,C,PAINT state 2: loads the paint screen and the photo.
-04,618D,header,Mode10_State03_Draw,C,PAINT state 3: the pen moves; A draws; Start opens the pen menu.
-04,61DE,header,Mode10_State04_MenuSize,C,"PAINT state 4: pen menu, the size."
+04,618D,header,Mode10_State03_Draw,C,"PAINT state 3: the pen moves (`Pen_Update`) and draws while A is held (`Pen_Draw`); Start, or pushing against an edge of the screen for 10 frames, opens the pen menu; B leaves, through the save dialog when something was drawn (state 8)."
+04,61DE,header,Mode10_State04_MenuSize,C,"PAINT state 4, the pen menu on its SIZE row: `PenMenu_Input` moves; A on an item (not on the row tabs) sets `wPenSize`, redraws the page, 20 frames, and closes the menu; B closes it unchanged. States 5 (pattern, `wPenPattern`) and 6 (speed, `wPenSpeed`) are the same."
 04,6213,header,Mode10_State05_MenuPattern,C,"PAINT state 5: pen menu, the pattern."
 04,6248,header,Mode10_State06_MenuSpeed,C,"PAINT state 6: pen menu, the speed."
 04,627D,header,PenMenu_Input,C,PAINT pen menu (mode $10): D-pad changes the item or the row.
@@ -918,7 +918,7 @@ bank,addr,place,label,tag,text
 04,6412,header,Unused_LoadTilemap25_4B00,I,"Never run (no caller in the code; kept as code, tagged unused): Dead code: copies the tilemap 25:4B00 to $9800 (UNREFERENCED, README 16.15)."
 04,6421,header,Pen_DrawCursor,C,"PAINT tool: the pen cursor sprite by pen size, blinking every 16 frames."
 04,6454,header,Pen_Update,C,"PAINT tool: moves the cursor with an acceleration ramp, counting the edges, at the pen speed."
-04,65FE,header,Pen_Draw,C,"PAINT tool: while A is held, blits the pen pattern into the picture; a sound every 32 frames."
+04,65FE,header,Pen_Draw,C,"While A is held: blits the pen at the cursor (+ the size's offset from `Pen_Draw_Tbl6648`, + 16) with the pattern and size picked from `Pen_Draw_Tbl6650` (16 small pens from `TileSet_27_4AB0`, 4 large masks); `wDirtyFlag` set; the A sound every 32 frames."
 04,66BC,header,PenMenu_SlideOpen,C,PAINT pen menu (mode $10): Sound $12 and window slide.
 04,66DB,header,PenMenu_SlideClose,C,PAINT pen menu (mode $10): Build the panel then sound $13 and slide back.
 04,66F9,header,PenMenu_Build,C,PAINT pen menu (mode $10): Loads the panel graphics and builds the page of the current row.

@@ -4963,7 +4963,10 @@ Stamp_PageStrideCall::
 
 ; ================================================================================================================
 ; Mode11_State04_Place
-; STAMP state 4: the cursor moves the stamp; A stamps (held A mirrors); Start back to the palette; B asks to save.
+; STAMP state 4, the stamp on the picture: the D-pad moves it (`Stamp_MoveCursor`); A held mirrors it after a
+; while (`Stamp_HoldAMirror`), releasing A stamps it (`Stamp_Commit`); Start, or pushing against an edge of the
+; screen for 10 frames, brings the palette back (state 3); B leaves, through the save dialog when something was
+; stamped (state 6, this state kept to come back to).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Stamp_Commit, Stamp_DrawCursor, Stamp_HoldAMirror, Stamp_LoadCategoryIcons,
 ;     Stamp_LoadPageGfx, Stamp_MoveCursor, Stamp_PaletteSlideOut (+ 1 more)
@@ -5042,7 +5045,9 @@ jr_004_5c54:
 
 ; ================================================================================================================
 ; Mode11_State05_Leave
-; STAMP state 5: keeps the palette position and returns to the caller or to mode $04.
+; STAMP state 5: keeps the page and stamp of the current category, then: back to DOODLE (mode $04) when opened
+; from MAGIC's Game Face row; otherwise by `wCallerCode`: 0 the STAMP photo grid again (state 0), 1 the album's
+; edit menu (mode $09), 2 the album viewer (mode $0A, `wAbResult` 1).
 ; -- cross-references, generated from the code --
 ; Reads: wCallerCode, wCategoryIndex, wDoodleFromShutterbug, wStampItem, wStampPage
 ; Writes: wAbResult, wMode
@@ -5353,7 +5358,8 @@ jr_004_5dd7:
 
 ; ================================================================================================================
 ; Stamp_HoldAMirror
-; STAMP tool (mode $11): A held: every 100 frames mirrors the stamp horizontally.
+; A held: `wStampRotateTimer` counts down (180 frames after a stamp, then 100 between flips); at 0 the stamp is
+; mirrored left-right (its two tile buffers, graphics and mask) and its sprite tiles reloaded.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place
 ; Calls: Oam_ClearShadow, Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer, Vram_CopyFromBank
@@ -5730,7 +5736,9 @@ jr_004_5f86:
 
 ; ================================================================================================================
 ; Stamp_Commit
-; STAMP tool (mode $11): A released: blits the stamp into the picture and sets dirty_flag.
+; A released: the stamp is blitted into the picture at the cursor (+16, +16) with the category's blit routine
+; (Stamp_Commit_Tbl569D (Japanese ROM), `Blit_SpriteToBg`), its sound, `wDirtyFlag` set, and the mirror timer
+; reset to 180 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place
 ; Calls: Blit_SpriteToBg
@@ -6008,7 +6016,9 @@ jr_004_6107:
 
 ; ================================================================================================================
 ; Mode10_State03_Draw
-; PAINT state 3: the pen moves; A draws; Start opens the pen menu.
+; PAINT state 3: the pen moves (`Pen_Update`) and draws while A is held (`Pen_Draw`); Start, or pushing against an
+; edge of the screen for 10 frames, opens the pen menu; B leaves, through the save dialog when something was drawn
+; (state 8).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Pen_Draw, Pen_DrawCursor, Pen_Update, PenMenu_SlideClose
 ; Reads: hKeysHeld, hKeysNew, wDirtyFlag, wEdgeCount, wEdgeDir
@@ -6072,7 +6082,9 @@ jr_004_6182:
 
 ; ================================================================================================================
 ; Mode10_State04_MenuSize
-; PAINT state 4: pen menu, the size.
+; PAINT state 4, the pen menu on its SIZE row: `PenMenu_Input` moves; A on an item (not on the row tabs) sets
+; `wPenSize`, redraws the page, 20 frames, and closes the menu; B closes it unchanged. States 5 (pattern,
+; `wPenPattern`) and 6 (speed, `wPenSpeed`) are the same.
 ; -- cross-references, generated from the code --
 ; Calls: PenMenu_BuildSize, PenMenu_DrawCursor, PenMenu_Input, PenMenu_SlideOpen, Wait_Frames
 ; Reads: hKeysNew, wPenMenuFocus, wPenMenuItem
@@ -6882,7 +6894,9 @@ Pen_Update_Tbl6538::
 
 ; ================================================================================================================
 ; Pen_Draw
-; PAINT tool: while A is held, blits the pen pattern into the picture; a sound every 32 frames.
+; While A is held: blits the pen at the cursor (+ the size's offset from Pen_Draw_Tbl6648 (Japanese ROM), + 16)
+; with the pattern and size picked from Pen_Draw_Tbl6650 (Japanese ROM) (16 small pens from TileSet_27_4AB0
+; (Japanese ROM), 4 large masks); `wDirtyFlag` set; the A sound every 32 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State03_Draw
 ; Calls: Blit_SpriteToBg
