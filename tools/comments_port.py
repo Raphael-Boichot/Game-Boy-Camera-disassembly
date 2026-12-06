@@ -7,7 +7,8 @@ us / gold: every row of roms/jp_rev_a/disasm/comments_jp.csv whose address the i
 (roms/<folder>/port/code_map_<tag>.csv: bank, jp, other, kind) carries to an instruction of the build; a header row also needs the
 label at the mapped address to exist in the build's symbol file (it takes that label). kitty: header rows only, through
 roms/hello_kitty/disasm/jp_counterparts_kitty.csv (relation same / near: the Kitty routine is a copy or a near copy of the Japanese
-one; `near` rows say so in the text). A backquoted name the build does not have loses its backquotes and gets "(Japanese ROM)".
+one; `near` rows say so in the text); the step and trailing rows too for a `same` routine whose instructions are the same (basis
+code exact, or code masked without the rows that quote a 4-digit address). A backquoted name the build does not have loses its backquotes and gets "(Japanese ROM)".
 Writes roms/<folder>/disasm/comments_<tag>.csv (generated: edit the Japanese layer, or add rows after the generated ones in
 comments_<tag>_own.csv, which this tool appends unchanged).
 """
@@ -48,12 +49,24 @@ if tag in ('us', 'gold'):
         out.append(['%02X' % b, '%04X' % o, r['place'], lab, r['tag'], fix(r['text'])])
 else:
     hdr = {r['label']: r for r in jp if r['place'] == 'header'}
+    body = {}
+    for r in jp:
+        if r['place'] != 'header': body.setdefault(r['label'], []).append(r)
     for r in csv.DictReader(open(os.path.join(D, 'disasm', 'jp_counterparts_kitty.csv'), encoding='utf-8')):
         if r['relation'] not in ('same', 'near') or r['jp_name'] not in hdr: continue
         h = hdr[r['jp_name']]
         t = fix(h['text']) + (' // (Text of the Japanese counterpart `%s`, a near copy of this routine: check the differences.)' % r['jp_name'] if r['relation'] == 'near' else '')
         t = t.replace('`%s`' % r['jp_name'], r['jp_name']) if r['jp_name'] not in names else t
         out.append([r['bank'].upper(), r['addr'].upper(), 'header', r['name'], h['tag'], t])
+        # step and trailing rows: only into a copy with the same instructions (basis "code exact" or "code masked", so every
+        # instruction sits at the same offset from the label); in a masked copy the 16-bit operands differ, so a row quoting a
+        # 4-digit address is left out
+        exact, masked = r['basis'].startswith('code exact'), r['basis'].startswith('code masked')
+        if r['relation'] != 'same' or not (exact or masked): continue
+        delta = int(r['addr'], 16) - int(h['addr'], 16)
+        for s in body.get(r['jp_name'], []):
+            if masked and re.search(r'\$[0-9A-Fa-f]{4}\b', s['text']): continue
+            out.append([r['bank'].upper(), '%04X' % (int(s['addr'], 16) + delta), s['place'], r['name'], s['tag'], fix(s['text'])])
 own = os.path.join(D, 'disasm', 'comments_%s_own.csv' % tag)
 if os.path.exists(own): out += [x for x in csv.reader(open(own, encoding='utf-8'))][1:]
 w = csv.writer(open(OUT or os.path.join(D, 'disasm', 'comments_%s.csv' % tag), 'w', encoding='utf-8', newline=''), lineterminator='\n')

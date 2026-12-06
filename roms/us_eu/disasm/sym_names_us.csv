@@ -198,8 +198,8 @@ bank,addr,name,conf,note,source
 00,2598,Oam_AddMeta_B01_5D2B,C,same with the table 01:5D47 (246 entries),port JP 00:2496
 00,25b1,Oam_AddMeta_B01_4000,C,same with the table 01:4000 (249 entries),port JP 00:24AF
 00,25c8,Oam_AddMeta_Common,C,shared tail: copies 4-byte records (Y+C,port JP 00:24C6
-00,25f3,Oam_AddMetaTile_B02_6F16_Dead,I,variant of the adder that also adds B to the tile number; unreferenced; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label Oam_AddMetaTile_B02_6E4B_Dead (00:24F1) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence 2026-11-02
-00,260c,Oam_AddMetaTile_B02_52BD,C,variant that also adds B to the tile number (one caller 09:5046),port JP 00:250A
+00,25f3,Oam_AddMetaTile_B02_6F16_Dead,I,variant of the adder that also adds D to the tile number; unreferenced; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label Oam_AddMetaTile_B02_6E4B_Dead (00:24F1) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence 2026-11-02
+00,260c,Oam_AddMetaTile_B02_52BD,C,variant that also adds D to the tile number (one caller 09:5046),port JP 00:250A
 00,2625,Oam_AddMetaTile_B01_5D2B_Dead,I,variant with tile offset; unreferenced; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label Oam_AddMetaTile_B01_5D47_Dead (00:2523) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence 2026-11-02
 00,263e,Oam_AddMetaTile_B01_4000_Dead,I,variant with tile offset; unreferenced; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label Oam_AddMetaTile_B01_4000_Dead (00:253C) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence 2026-11-02
 00,2685,Img_ReduceToThumbnail,C,photo -> 32x28 thumbnail (4x4 blocks with the quantizer); callers 02:472C / 02:47ED,port JP 00:2583

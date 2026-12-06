@@ -192,8 +192,8 @@ bank,addr,name,conf,note,source
 00,2496,Oam_AddMeta_B01_5D47,C,same with the table 01:5D47 (246 entries),hand+auto
 00,24AF,Oam_AddMeta_B01_4000,C,same with the table 01:4000 (249 entries),hand+auto
 00,24C6,Oam_AddMeta_Common,C,shared tail: copies 4-byte records (Y+C,hand+auto
-00,24F1,Oam_AddMetaTile_B02_6E4B_Dead,I,variant of the adder that also adds B to the tile number; unreferenced,hand+auto
-00,250A,Oam_AddMetaTile_B02_5272,C,variant that also adds B to the tile number (one caller 09:5046),hand+auto
+00,24F1,Oam_AddMetaTile_B02_6E4B_Dead,I,variant of the adder that also adds D to the tile number; unreferenced,hand+auto
+00,250A,Oam_AddMetaTile_B02_5272,C,variant that also adds D to the tile number (one caller 09:5046),hand+auto
 00,2523,Oam_AddMetaTile_B01_5D47_Dead,I,variant with tile offset; unreferenced,hand+auto
 00,253C,Oam_AddMetaTile_B01_4000_Dead,I,variant with tile offset; unreferenced,hand+auto
 00,2583,Img_ReduceToThumbnail,C,photo -> 32x28 thumbnail (4x4 blocks with the quantizer); callers 02:472C / 02:47ED,hand+auto

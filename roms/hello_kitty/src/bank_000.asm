@@ -1045,7 +1045,7 @@ Delay_Inline::
 ; ================================================================================================================
 ; C: same code as the Japanese Delay_Frames_Busy (00:08E8, 17 bytes, exact match)
 Delay_Frames_Busy::
-    ld de, $06d6                                  ; $0364
+    ld de, $06d6                                  ; $0364  $06D6 loops of the inner wait, about one frame
 
 jr_000_0367:
     nop                                           ; $0367
@@ -1186,7 +1186,10 @@ jr_000_03dd:
 
 ; ================================================================================================================
 ; Rng_Next
-; The next byte of the random generator: a 55-byte subtractive generator, refilled every 55 calls.
+; The next random byte: a subtractive generator after Knuth (TAOCP 3.2.2, the ran3 of Numerical Recipes): a table
+; of 55 values below `wRngModulus` (255, set at boot), read in order and refilled by `Rng_Refill` every 55 calls.
+; The refill is flawed (see `Rng_Refill`): the numbers repeat every 55 calls except in two places (docs/16
+; §16.24). Out: A. Keeps BC, DE, HL.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_005_5159, KittHost_Text10, KittHost_Text1C, Mode00_State05, Mode00_State07, Mode00_State08,
 ;     Mode03_State0E, Mode0B_State10 (+ 12 more)
@@ -1204,7 +1207,7 @@ Rng_Next::
     ld c, a                                       ; $03F0
     ld b, $00                                     ; $03F1
     inc a                                         ; $03F3
-    cp $37                                        ; $03F4
+    cp $37                                        ; $03F4  55 values used: refill the table
     jr nz, jr_000_03ff                            ; $03F6
 
     call Rng_Refill                               ; $03F8
@@ -1225,7 +1228,8 @@ jr_000_03ff:
 
 ; ================================================================================================================
 ; Rng_Init
-; Seeds the generator's table from the seed byte in SRAM ($AFFF) and stores a new seed back.
+; Seeds the generator's table from the seed byte in SRAM ($AFFF), as in Knuth's ran3, and stores a new seed back.
+; In: `wRngModulus` set (255).
 ; -- cross-references, generated from the code --
 ; Called by: Boot, Jump_000_1810
 ; Calls: Rng_Next, Rng_Refill
@@ -1252,6 +1256,9 @@ jr_000_0417:
 jr_000_041d:
     ld [wRngSeedTmp], a                           ; $041D
     ld [wRngTable + $36], a                       ; $0420
+
+    ; Knuth's initialisation: entries `Rng_InitOrder` get 1, then each next value is the previous one subtracted from
+    ; the one before (mod m); then three refills (which, with the flawed `Rng_Refill`, mix only two entries).
     ld e, $01                                     ; $0423
     ld hl, Rng_InitOrder                          ; $0425
     ld a, $36                                     ; $0428
@@ -1301,6 +1308,7 @@ jr_000_043c:
 
 ; ================================================================================================================
 ; Rng_InitOrder
+; The 54 table positions of Knuth's initialisation, 21 i mod 55 - 1 (i = 1..54). Read by `Rng_Init`.
 ; -- cross-references, generated from the code --
 ; Data: 54 bytes
 ; Shown on: mode $0B state $03
@@ -1317,7 +1325,9 @@ Rng_InitOrder::
 
 ; ================================================================================================================
 ; Rng_Refill
-; One pass of the subtractive recurrence over the 55-byte table.
+; Meant as one pass of Knuth's recurrence a[k] = a[k] - a[k + 31] (mod m) over the 55-byte table, in two runs (24,
+; then 31 entries) so the indices wrap. Flaw: neither loop advances BC or HL, so only entries 0 (24 times) and $18
+; (31 times) change; the other 53 keep their seeded values (docs/16 §16.24, docs/02).
 ; -- cross-references, generated from the code --
 ; Called by: Rng_Init, Rng_Next
 ; Reads: wRngModulus
@@ -1325,6 +1335,7 @@ Rng_InitOrder::
 ; ================================================================================================================
 ; C: same code as the Japanese Rng_Refill (00:09AD, 39 bytes, masked match)
 Rng_Refill::
+    ; Run 1: a[0] -= a[31], 24 times (BC and HL are never incremented).
     ld a, [wRngModulus]                           ; $049E
     ld d, a                                       ; $04A1
     ld bc, wRngTable                              ; $04A2
@@ -1343,6 +1354,7 @@ jr_000_04af:
     dec e                                         ; $04B0
     jr nz, jr_000_04aa                            ; $04B1
 
+    ; Run 2: a[$18] -= a[0], 31 times.
     ld bc, wRngTable + $18                        ; $04B3
     ld hl, wRngTable                              ; $04B6
     ld e, $1f                                     ; $04B9
@@ -1365,7 +1377,7 @@ jr_000_04c0:
 
 ; ================================================================================================================
 ; Math_MulAL
-; HL = A x L (8 x 8 bits, shift and add).
+; HL = A x L, unsigned 8 x 8 bits, by shift and add (unrolled over the 8 bits of A). Keeps BC.
 ; -- cross-references, generated from the code --
 ; Called by: Rng_Scaled
 ; ================================================================================================================
@@ -1456,12 +1468,12 @@ Rng_Scaled::
     push hl                                       ; $0513
     ld c, a                                       ; $0514
     ld b, $00                                     ; $0515
-    ld hl, Rng_Scaled + $1A                       ; $0517
+    ld hl, Rng_Scaled + $1A                       ; $0517  L = 8 n from the table
     add hl, bc                                    ; $051A
     ld l, [hl]                                    ; $051B
     call Rng_Next                                 ; $051C
     call Math_MulAL                               ; $051F
-    srl h                                         ; $0522
+    srl h                                         ; $0522  H / 8: (random x 8 n / 256) / 8 = random x n / 256
     srl h                                         ; $0524
     srl h                                         ; $0526
     ld a, h                                       ; $0528
@@ -1496,6 +1508,8 @@ Rng_Scaled_Tbl052D::
 ; ================================================================================================================
 ; C: same code as the Japanese Vram_WaitHBlankLine (00:0406, 35 bytes, exact match)
 Vram_WaitHBlankLine::
+    ; Already on a visible line 1-$8D: return at once (the caller syncs to STAT itself); else wait until LY is in
+    ; 1-$8D, then for the HBlank, then a delay.
     ldh a, [rLY]                                  ; $054C
     cp $01                                        ; $054E
     jr c, jr_000_0556                             ; $0550
@@ -9563,7 +9577,10 @@ Photo_MakeThumbnail_Tbl2AB6::
 
 ; ================================================================================================================
 ; Blit_MaskPass_SrcB
-; Blitter: Mask pass using source B as the explicit 1-bit mask.
+; The AND masks from the 1-bit mask (source B): each mask byte, rotated by x mod 8, goes left part into this
+; tile's record and right part into the next one's; the first record of a row starts with the complement of the
+; left mask (keep the pixels left of x), the last one gets the complement of the right mask (keep those right of
+; the edge).
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_BlitOnPhoto
 ; Reads: hRomBankShadow, wBlit_BuildPatchList_D9E6, wBlit_BuildPatchList_D9E7, wBlit_MaskPass_SrcB_D9E8,
@@ -9673,7 +9690,8 @@ jr_000_2b2d:
 
 ; ================================================================================================================
 ; Blit_MaskPass_SrcA
-; Blitter: Mask pass deriving the mask from source A (OR of both planes).
+; Like `Blit_MaskPass_SrcB`, with the mask made from the picture (source A): NOT (plane 0 OR plane 1), so colour 0
+; pixels keep the background.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_BlitOnPhoto
 ; Reads: hRomBankShadow, wBlit_BuildPatchList_D9E6, wBlit_BuildPatchList_D9E7, wBlit_MaskPass_SrcA_D9F3,

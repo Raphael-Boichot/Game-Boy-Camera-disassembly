@@ -662,7 +662,8 @@ Pal_08_6A26_Sgb_InitDataSnd_Palettes::
 
 ; ================================================================================================================
 ; Sgb_Delay
-; Super Game Boy: the wait between two packets.
+; Super Game Boy: a busy wait between two packets, 7,000 passes of 40 clock cycles: 280,000 cycles, about 4
+; frames.
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_Detect, Sgb_SendPacket
 ; ================================================================================================================
@@ -705,7 +706,10 @@ Sgb_SendPacketInline::
 
 ; ================================================================================================================
 ; Sgb_SendPacket
-; Super Game Boy: A = bank; HL = packets (16 bytes each.
+; Super Game Boy: sends the command at HL in ROM bank A through the joypad port. The low 3 bits of its first byte
+; give the number of 16-byte packets (0: nothing sent); each packet is a reset pulse (P14 and P15 low), 128 bits
+; lowest first (P14 low for a 0, P15 low for a 1, both high between), a stop bit 0, and `Sgb_Delay` between
+; packets (Pan Docs "SGB Command Packet").
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_Detect, Sgb_FreezeScreen, Sgb_UnfreezeScreen, Sgb_VramTransferInline
 ; Calls: Sgb_Delay

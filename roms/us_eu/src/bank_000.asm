@@ -43,9 +43,10 @@ Unused_Rst00_Tail::
 ; C: returns if LCD off; clears vblank_tick then halts until the VBlank handler bumps it (one frame)
 Rst08_WaitVBlank::
     ldh a, [rLCDC]                                ; $0008
-    bit 7, a                                      ; $000A
-    ret z                                         ; $000C
+    bit 7, a                                      ; $000A  LCDC bit 7: the LCD is on
+    ret z                                         ; $000C  LCD off: no VBlank will come, return at once
 
+    ; Falls into rst $10 with HL = the VBlank tick: wait for the VBlank handler to set it.
     ld hl, hVblankTick                            ; $000D
 
 
@@ -60,6 +61,7 @@ Rst10_WaitFlagSet::
     xor a                                         ; $0010
     ld [hl], a                                    ; $0011
 
+    ; Halt until an interrupt, then test the flag; any interrupt wakes the CPU, so loop until this one has set it.
 jr_000_0012:
     halt                                          ; $0012
     ld a, [hl]                                    ; $0013
@@ -79,8 +81,8 @@ jr_000_0012:
 ; ================================================================================================================
 ; C: A = index; inline word table follows the rst; pops return address as table base
 Rst18_JumpTable::
-    sla a                                         ; $0018
-    pop hl                                        ; $001A
+    sla a                                         ; $0018  word index (index < 128)
+    pop hl                                        ; $001A  HL = the return address = the table after the rst
     push de                                       ; $001B
     ld e, a                                       ; $001C
     ld d, $00                                     ; $001D
@@ -95,6 +97,7 @@ Rst18_JumpTable::
 ; ================================================================================================================
 ; C: load word at HL and jp (shared tail)
 Rst18_JumpTable_Fetch::
+    ; Read the word and jump to it; DE is preserved.
     ld e, [hl]                                    ; $0020
     inc hl                                        ; $0021
     ld d, [hl]                                    ; $0022
@@ -396,8 +399,10 @@ HeaderGlobalChecksum::
 
 ; ================================================================================================================
 ; Boot_ColdStart
-; The cold start: screen off, memory and VRAM cleared, OAM DMA routine installed, random generator seeded, sound
-; initialised, the erase-all prompt when its keys are held, then the jump to `Main_Entry`.
+; The power-on start (from `Boot`): blanks the screen, clears WRAM and HRAM, sets the mappers, installs the OAM
+; DMA routine, clears the maps and the queues, starts the sound engine, probes the Super Game Boy, seeds the
+; random generator, runs the Start + Select erase prompt (`Boot_EraseAllPrompt_Far`, `hFarcallAArg` = 0: prompt
+; allowed) and jumps to `Main_Entry`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Boot
 ; Calls: Boot_EraseAllPrompt_Far, Delay_Frames_Busy, Far_Jump, Lcd_Off, Mem_Zero, Oam_ClearShadow,
@@ -408,10 +413,14 @@ HeaderGlobalChecksum::
 ; ================================================================================================================
 ; C
 Boot_ColdStart::
+    ; SP in HRAM while WRAM is cleared; interrupts off.
     ld sp, hBootSp                                ; $0150
     di                                            ; $0153
     xor a                                         ; $0154
     ldh [rIF], a                                  ; $0155
+
+    ; LCD on if it was off, 2 frames, wait for VBlank (LY >= $91), then LCDC = on with BG and sprites off and all
+    ; palettes 0, 2 more frames, then the LCD off.
     ldh a, [rLCDC]                                ; $0157
     bit 7, a                                      ; $0159
     jr nz, jr_000_0161                            ; $015B
@@ -437,6 +446,8 @@ jr_000_0167:
     ld bc, $0002                                  ; $0178
     call Delay_Frames_Busy                        ; $017B
     call Lcd_Off                                  ; $017E
+
+    ; Clear $C000-$DFFE ($1FFF bytes: $DFFF, the top of the stack, is left), RAM off, ROM bank 1, RAM bank 0.
     ld hl, _RAM                                   ; $0181
     ld bc, $1fff                                  ; $0184
     call Mem_Zero                                 ; $0187
@@ -448,6 +459,8 @@ jr_000_0167:
     ld [rRAMB], a                                 ; $0196
     ld a, $01                                     ; $0199
     ldh [hRomBankShadow], a                       ; $019B
+
+    ; Stack at `wStackTop`; clear HRAM $FF80-$FFFD and copy the OAM DMA routine there.
     ld sp, wStackTop                              ; $019D
     ld hl, hOamDmaRoutine                         ; $01A0
     ld bc, $007e                                  ; $01A3
@@ -456,6 +469,9 @@ jr_000_0167:
     call Oam_ClearShadow                          ; $01AC
     call Vram_ClearBgMap0                         ; $01AF
     call Vram_ClearBgMap1                         ; $01B2
+
+    ; Empty VRAM queue, STAT and serial handlers 0 (none), no copy/fill request, no printer poll, soft reset off, no
+    ; SGB mask.
     xor a                                         ; $01B5
     ld [wVqWriteIdx], a                           ; $01B6
     ld [wVqReadIdx], a                            ; $01B9
@@ -467,6 +483,8 @@ jr_000_0167:
     ld [wPrnPollEnable], a                        ; $01C7
     ld [wSoftResetEnable], a                      ; $01CA
     ldh [hSgbMaskActive], a                       ; $01CD
+
+    ; The 10 register shadows from `hLcdcShadow`: all 0 (LCD off), but WY = $8F and WX = $A6, the window off screen.
     ld hl, hLcdcShadow                            ; $01CF
     xor a                                         ; $01D2
     ld [hl+], a                                   ; $01D3
@@ -482,17 +500,23 @@ jr_000_0167:
     ld a, $a6                                     ; $01DE
     ld [hl+], a                                   ; $01E0
     call Snd_Init_Tramp                           ; $01E1
+
+    ; SGB present: bit 7 of `Sgb_Probe`'s result into `hSgbPresent`, then the SGB start-up packets.
     call Sgb_Probe                                ; $01E4
     rl a                                          ; $01E7
     and $01                                       ; $01E9
     ldh [hSgbPresent], a                          ; $01EB
     call Sgb_SendInitSequence                     ; $01ED
+
+    ; VBlank interrupt on; random generator with modulus 255.
     ld a, IEF_VBLANK                              ; $01F0
     ldh [rIE], a                                  ; $01F2
     ei                                            ; $01F4
     ld a, $ff                                     ; $01F5
     ld [wRngModulus], a                           ; $01F7
     call Rng_Init                                 ; $01FA
+
+    ; Erase prompt (allowed: A = 0), then `Main_Entry` in bank 0's caller convention (`Far_Jump`, A = bank).
     xor a                                         ; $01FD
     ldh [hFarcallAArg], a                         ; $01FE
     farcall Boot_EraseAllPrompt_Far               ; $0200
@@ -503,7 +527,9 @@ jr_000_0167:
 
 ; ================================================================================================================
 ; Boot_SoftReset
-; The soft reset (A + B + Start + Select): the same start-up as the cold start, without the power-on parts.
+; The soft reset (A + B + Start + Select, when `wSoftResetEnable` is set; reached from `Irq_VBlank`): the cold
+; start without the screen and HRAM steps and without the SGB probe (`hSgbPresent` is kept); clears all of WRAM,
+; and passes `hFarcallAArg` = 1 so the erase prompt is skipped.
 ; -- cross-references, generated from the code --
 ; Calls: Boot_EraseAllPrompt_Far, Delay_Frames_Busy, Far_Jump, Lcd_Off, Mem_Zero, Oam_ClearShadow,
 ;     OamDma_InstallRoutine, Rng_Init (+ 3 more)
@@ -514,6 +540,7 @@ jr_000_0167:
 ; ================================================================================================================
 ; C: A+B+Start+Select reset path
 Boot_SoftReset::
+    ; Palette shadows to white and 2 frames for VBlank to show it, then interrupts off and the LCD off.
     ld sp, hBootSp                                ; $0210
     xor a                                         ; $0213
     ldh [hBgpShadow], a                           ; $0214
@@ -534,6 +561,8 @@ Boot_SoftReset::
     ld [rRAMB], a                                 ; $0236
     ld a, $01                                     ; $0239
     ldh [hRomBankShadow], a                       ; $023B
+
+    ; Clear all of $C000-$DFFF (the stack is in HRAM here).
     ld hl, _RAM                                   ; $023D
     ld bc, $2000                                  ; $0240
     call Mem_Zero                                 ; $0243
@@ -573,6 +602,8 @@ Boot_SoftReset::
     ld a, $ff                                     ; $0287
     ld [wRngModulus], a                           ; $0289
     call Rng_Init                                 ; $028C
+
+    ; No erase prompt on a soft reset (A = 1).
     ld a, $01                                     ; $028F
     ldh [hFarcallAArg], a                         ; $0291
     farcall Boot_EraseAllPrompt_Far               ; $0293
@@ -598,11 +629,19 @@ Irq_VBlank::
     push bc                                       ; $02A4
     push de                                       ; $02A5
     push hl                                       ; $02A6
+
+    ; OAM DMA from the HRAM routine (the sprites of the shadow), then interrupts back on: the rest may be interrupted
+    ; by the STAT splits and the serial byte.
     call $ff80                                    ; $02A7
     ei                                            ; $02AA
+
+    ; The VRAM work posted by the game: the queued blocks, the word-copy request, the zero-fill request.
     call Vq_Process                               ; $02AB
     call Irq_VBlank_CopyRequest                   ; $02AE
     call Irq_VBlank_FillRequest                   ; $02B1
+
+    ; The LCD shadows to the registers, in the order of $FF40-$FF4B: LCDC, STAT, SCY, SCX, (LY skipped) LYC, (DMA
+    ; skipped) BGP, OBP0, OBP1, WY, WX.
     ld hl, hLcdcShadow                            ; $02B4
     ld c, $40                                     ; $02B7
     ld a, [hl+]                                   ; $02B9
@@ -636,6 +675,9 @@ Irq_VBlank::
     inc c                                         ; $02D5
     ld a, [hl+]                                   ; $02D6
     ldh [c], a                                    ; $02D7
+
+    ; Latch the values the STAT handlers of this frame use (split lines, band scrolls), so the game can change them
+    ; mid-frame.
     ldh a, [hLycShadowSplit1]                     ; $02D8
     ldh [hSplit1Latch], a                         ; $02DA
     ldh a, [hSplit2Line]                          ; $02DC
@@ -648,6 +690,8 @@ Irq_VBlank::
     ldh [hScxBand2Latch], a                       ; $02EA
     ldh a, [hScyBand2]                            ; $02EC
     ldh [hScyBand2Latch], a                       ; $02EE
+
+    ; The joypad; then the soft reset: when enabled, A + B + Select + Start held with one of them newly pressed.
     call Joy_Read                                 ; $02F0
     ld a, [wSoftResetEnable]                      ; $02F3
     and a                                         ; $02F6
@@ -661,6 +705,7 @@ Irq_VBlank::
     and PADF_BUTTONS                              ; $0301
     jr z, jr_000_031c                             ; $0303
 
+    ; Soft reset: palettes black, SRAM off, serial and interrupts off, sound off, then 'return' into `Boot_SoftReset`.
     xor a                                         ; $0305
     ldh [rBGP], a                                 ; $0306
     ldh [rOBP0], a                                ; $0308
@@ -675,6 +720,8 @@ Irq_VBlank::
     reti                                          ; $031B
 
 
+    ; Frame counters: `hFrameCounter` + 1 only when the tick was 0 (the main loop had cleared it while waiting: a
+    ; frame of the game loop); `hVblankCounter` + 1 every VBlank.
 jr_000_031c:
     ld hl, hVblankTick                            ; $031C
     ld a, [hl]                                    ; $031F
@@ -688,6 +735,8 @@ jr_000_031c:
 jr_000_0328:
     ld hl, hVblankCounter                         ; $0328
     inc [hl]                                      ; $032B
+
+    ; The printer's status poll when a print is running, then the sound tick (bank $1F).
     ld a, [wPrnPollEnable]                        ; $032C
     and a                                         ; $032F
     call nz, Prn_VBlankPoll                       ; $0330
@@ -713,6 +762,8 @@ Irq_Stat::
     push bc                                       ; $033C
     push de                                       ; $033D
     push hl                                       ; $033E
+
+    ; Jump to handler `hStatHandlerIndex` of the table below; the handlers end at `Irq_Stat_Exit`.
     ldh a, [hStatHandlerIndex]                    ; $033F
     sla a                                         ; $0341
     ld c, a                                       ; $0343
@@ -791,6 +842,8 @@ Irq_Serial::
     push bc                                       ; $0369
     push de                                       ; $036A
     push hl                                       ; $036B
+
+    ; Push the common exit, then 'return' into handler `hSerialHandlerIndex`: 0 the printer, 1 the camera link.
     ld hl, Irq_Serial_Exit                        ; $036C
     push hl                                       ; $036F
     ldh a, [hSerialHandlerIndex]                  ; $0370
@@ -859,6 +912,7 @@ Irq_Joypad::
 ; ================================================================================================================
 ; C: A = index; inline table of {addr
 Call_InlineTable3::
+    ; Entry A of the 3-byte table that follows the call: offset 3A from the return address (A < 86).
     ld e, a                                       ; $038A
     add a                                         ; $038B
     add e                                         ; $038C
@@ -870,6 +924,9 @@ Call_InlineTable3::
     inc hl                                        ; $0393
     ld d, [hl]                                    ; $0394
     inc hl                                        ; $0395
+
+    ; Save the current ROM bank, map the entry's bank, push `Call_InlineTable3_Return`, jump to the entry: the
+    ; handler's `ret` comes back through the bank restore.
     ldh a, [hRomBankShadow]                       ; $0396
     push af                                       ; $0398
     ld a, [hl]                                    ; $0399
@@ -912,8 +969,10 @@ Call_InlineTable3_Return::
 Lcd_Off::
     ldh a, [rLCDC]                                ; $03AD
     bit 7, a                                      ; $03AF
-    ret z                                         ; $03B1
+    ret z                                         ; $03B1  already off
 
+    ; Mask VBlank and STAT while waiting (IE bits 0-1), wait for line $91 (inside VBlank: the LCD may only be turned
+    ; off then), clear LCDC bit 7, restore IE.
     ldh a, [rIE]                                  ; $03B2
     push af                                       ; $03B4
     and $fc                                       ; $03B5
@@ -956,8 +1015,7 @@ Lcd_On::
 
 ; ================================================================================================================
 ; Unused_Irq_DisableVBlank
-; Never run (no caller in the code; kept as code, tagged unused): Unreferenced. Dead-code root: nothing calls it;
-; assembled as code tagged unused (owner decision 2026-10-26, README 13.6). (I)
+; Clears the VBlank enable bit of IE. No caller (C, the trace); kept as code, tagged unused.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -974,8 +1032,7 @@ Unused_Irq_DisableVBlank::
 
 ; ================================================================================================================
 ; Unused_Irq_EnableVBlank
-; Never run (no caller in the code; kept as code, tagged unused): Unreferenced. Dead-code root: nothing calls it;
-; assembled as code tagged unused (owner decision 2026-10-26, README 13.6). (I)
+; Sets the VBlank enable bit of IE. No caller; kept as code, tagged unused.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -998,7 +1055,7 @@ Unused_Irq_EnableVBlank::
 ; ================================================================================================================
 ; C: copies 10 bytes from OamDma_RomImage to HRAM $FF80
 OamDma_InstallRoutine::
-    ld c, $80                                     ; $03E2
+    ld c, $80                                     ; $03E2  to HRAM $FF80: the CPU may only run from HRAM during the DMA
     ld b, $0a                                     ; $03E4
     ld hl, OamDma_RomImage                        ; $03E6
 
@@ -1021,9 +1078,9 @@ jr_000_03e9:
 ; ================================================================================================================
 ; C: the code copied to HRAM: ld a
 OamDma_RomImage::
-    ld a, $d4                                     ; $03F0
+    ld a, $d4                                     ; $03F0  source page $D4: the OAM shadow is $D400-$D49F
     ldh [rDMA], a                                 ; $03F2
-    ld a, $28                                     ; $03F4
+    ld a, $28                                     ; $03F4  wait 40 loops (160 M-cycles) for the 160-byte DMA
 
 jr_000_03f6:
     dec a                                         ; $03F6
@@ -1043,11 +1100,11 @@ jr_000_03f6:
 ; ================================================================================================================
 ; C: waits STAT mode 0 then a short delay
 Vram_WaitHBlank::
-    ldh a, [rSTAT]                                ; $03FA
+    ldh a, [rSTAT]                                ; $03FA  STAT mode 0 = HBlank
     and $03                                       ; $03FC
     jr nz, Vram_WaitHBlank                        ; $03FE
 
-    ld a, $0a                                     ; $0400
+    ld a, $0a                                     ; $0400  a short delay after the start of the HBlank
 
 jr_000_0402:
     dec a                                         ; $0402
@@ -1069,6 +1126,8 @@ jr_000_0402:
 ; 203 replay(s) of the organic corpus, modes 00 01 02 03 06 07 08 09 0A 0E 0F 10 11 12 14 15 16 17 18 19 1A 1B 1C 1E
 ; 20 (roms/jp_rev_a/experiments/l3_names/)
 Vram_WaitHBlankLine::
+    ; Already on a visible line 1-$8D: return at once (the caller syncs to STAT itself); else wait until LY is in
+    ; 1-$8D, then for the HBlank, then a delay.
     ldh a, [rLY]                                  ; $0406
     cp $01                                        ; $0408
     jr c, jr_000_0410                             ; $040A
@@ -1166,7 +1225,7 @@ Mem_FillBc1::
 jr_000_044d:
     ld [hl+], a                                   ; $044D
     dec bc                                        ; $044E
-    bit 7, b                                      ; $044F
+    bit 7, b                                      ; $044F  stops when BC goes negative: BC + 1 bytes in all
     jr z, jr_000_044d                             ; $0451
 
     ret                                           ; $0453
@@ -1182,7 +1241,7 @@ jr_000_044d:
 ; ================================================================================================================
 ; C: fills BC/2 words at HL with DE
 Mem_FillWords::
-    srl b                                         ; $0454
+    srl b                                         ; $0454  BC bytes -> BC / 2 words
     rr c                                          ; $0456
 
 jr_000_0458:
@@ -1252,6 +1311,8 @@ Mem_Copy::
 ; ================================================================================================================
 ; C: A = ROM bank (HL<$8000) or SRAM bank (HL>=$8000); HL -> DE BC bytes
 Mem_CopyFromBank::
+    ; HL < $8000: a ROM source; save the ROM bank, map bank A, carry set (restore at the end). HL >= $8000: an SRAM
+    ; source, map RAM bank A, carry clear (no restore).
     bit 7, h                                      ; $0473
     jr nz, jr_000_0486                            ; $0475
 
@@ -1271,6 +1332,7 @@ jr_000_0486:
 jr_000_048a:
     push af                                       ; $048A
 
+    ; Copy BC bytes, then restore the ROM bank when one was mapped.
 jr_000_048b:
     ld a, [hl+]                                   ; $048B
     ld [de], a                                    ; $048C
@@ -1302,7 +1364,7 @@ jr_000_048b:
 Vram_CopyFromBankAuto::
     push hl                                       ; $049C
     ld hl, $ff40                                  ; $049D
-    bit 7, [hl]                                   ; $04A0
+    bit 7, [hl]                                   ; $04A0  LCDC bit 7: LCD on or off
     pop hl                                        ; $04A2
     jp z, Mem_CopyFromBank                        ; $04A3
 
@@ -1312,9 +1374,10 @@ Vram_CopyFromBankAuto::
 
 ; ================================================================================================================
 ; Border_CopyFrameAddTile_LcdOff
-; Borders (photo frames): Copies a 20-tile-wide screen map (HL source, bank in A or SRAM bit; DE = VRAM $98xx)
-; adding C to every tile number, 32-tile row stride in VRAM; no STAT wait (LCD off); callers 08:5079 (border
-; picker, C = $90).
+; Copies a border (photo frame) map into a 20 x 18 screen map, adding C to every tile id, with plain writes (LCD
+; off): the two top rows and the two bottom rows across the 20 columns, then the two left and the two right
+; columns of rows 2-15; the inside (the photo) is left alone. In: A = the source bank (ROM, or SRAM when HL >=
+; $8000), HL = the 112-byte frame map, DE = the screen map, C = the tile offset.
 ; -- cross-references, generated from the code --
 ; Called by: Border_LoadMap_LcdOff
 ; Reads: hBankTmp, hRomBankShadow
@@ -1342,6 +1405,8 @@ jr_000_04bc:
 jr_000_04c0:
     push af                                       ; $04C0
     push de                                       ; $04C1
+
+    ; Two blocks of two rows of 20 tiles: rows 0-1, then (+14 rows) rows 16-17.
     ld b, $02                                     ; $04C2
 
 jr_000_04c4:
@@ -1382,6 +1447,8 @@ jr_000_04d9:
     dec b                                         ; $04E5
     jr nz, jr_000_04c4                            ; $04E6
 
+    ; The sides: from row 2, 14 rows of two tiles at columns 0-1 and two at columns 18-19 (E bit 4 set jumps 16
+    ; columns).
     pop de                                        ; $04E8
     ld a, e                                       ; $04E9
     add $40                                       ; $04EA
@@ -1433,8 +1500,8 @@ jr_000_050a:
 
 ; ================================================================================================================
 ; Border_CopyFrameAddTile_Safe
-; Borders (photo frames): Same copy as Border_CopyFrameAddTile_LcdOff with STAT waits (LCD on); callers 08:50C1
-; and 08:50F2 (border picker).
+; As `Border_CopyFrameAddTile_LcdOff`, with the LCD on: every pair of tile writes waits for an HBlank
+; (`Vram_WaitHBlankLine`).
 ; -- cross-references, generated from the code --
 ; Called by: Border_LoadMap_Safe, Border_LoadMapRect
 ; Calls: Vram_WaitHBlankLine
@@ -1574,8 +1641,7 @@ jr_000_0593:
 
 ; ================================================================================================================
 ; Unused_Delay_Short
-; Never run (no caller in the code; kept as code, tagged unused): Unreferenced. Dead-code root: nothing calls it;
-; assembled as code tagged unused (owner decision 2026-10-26, README 13.6). (I)
+; A two-loop delay. No caller; kept as code, tagged unused.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1729,6 +1795,7 @@ jr_000_0606:
 ; C: 4 bytes per HBlank window. L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07 10
 ; 20 (roms/jp_rev_a/experiments/l3_names/)
 Vram_CopyFromBank_4::
+    ; Map the source bank as `Mem_CopyFromBank` does (ROM: restore at the end; SRAM when HL >= $8000).
     bit 7, h                                      ; $061B
     jr nz, jr_000_062e                            ; $061D
 
@@ -1749,6 +1816,7 @@ jr_000_0632:
     push af                                       ; $0632
     call Vram_WaitHBlank                          ; $0633
 
+    ; One HBlank window: 4 bytes, then padding so the window is not overrun; BC counts down by 4.
 jr_000_0636:
     call Vram_WaitHBlankLine                      ; $0636
 
@@ -1789,6 +1857,9 @@ jr_000_0639:
     nop                                           ; $065C
     nop                                           ; $065D
     nop                                           ; $065E
+
+    ; Loop while 4 or more bytes are left; a remainder of 2 gets one more window (lengths are even: tiles and map
+    ; rows).
     ld a, b                                       ; $065F
     and a                                         ; $0660
     jr nz, jr_000_0636                            ; $0661
@@ -1847,6 +1918,7 @@ jr_000_0678:
 ; ================================================================================================================
 ; C: bank-aware VRAM copy during display: 6 bytes per HBlank window
 Vram_CopyFromBank::
+    ; Map the source bank; swap HL and DE so HL is the VRAM destination for `ld [hl+], a`.
     bit 7, h                                      ; $068D
     jr nz, jr_000_06a0                            ; $068F
 
@@ -1878,6 +1950,8 @@ jr_000_06ac:
     nop                                           ; $06AF
     nop                                           ; $06B0
 
+    ; One HBlank window: the first two bytes are read before the wait (B, C), then 6 bytes written; BC counts down by
+    ; 6.
 jr_000_06b1:
     push bc                                       ; $06B1
     ld a, [de]                                    ; $06B2
@@ -1916,6 +1990,9 @@ jr_000_06bb:
     dec bc                                        ; $06D5
     dec bc                                        ; $06D6
     dec bc                                        ; $06D7
+
+    ; Loop while 6 or more bytes are left; a remainder of 4 or 2 gets one shorter window. Other remainders (odd
+    ; lengths) are dropped: callers copy tiles and map rows.
     ld a, b                                       ; $06D8
     and a                                         ; $06D9
     jr nz, jr_000_06ac                            ; $06DA
@@ -1930,6 +2007,7 @@ jr_000_06bb:
     cp $02                                        ; $06E5
     jr z, jr_000_0718                             ; $06E7
 
+    ; Swap back, restore the ROM bank when one was mapped.
     push hl                                       ; $06E9
     push de                                       ; $06EA
     pop hl                                        ; $06EB
@@ -2006,9 +2084,8 @@ jr_000_071b:
 
 ; ================================================================================================================
 ; Unused_Vram_CopyFromBank_8
-; Never run (no caller in the code; kept as code, tagged unused): Unreferenced; 8 bytes per window with page-
-; wrapping source. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6). (I)
+; An 8-bytes-per-HBlank variant of `Vram_CopyFromBank`, BC in bytes (divided by 8). No caller; kept as code,
+; tagged unused. It steps the source with `inc e` inside each group of 8, so it needs a source aligned on 8 bytes.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; Reads: hBankTmp, hRomBankShadow
@@ -2131,7 +2208,7 @@ jr_000_079a:
     ld [hl+], a                                   ; $07A6
     ld [hl+], a                                   ; $07A7
     ld [hl+], a                                   ; $07A8
-    dec bc                                        ; $07A9
+    dec bc                                        ; $07A9  8 bytes per HBlank window: BC must be a multiple of 8, or the count wraps and the loop does not end
     dec bc                                        ; $07AA
     dec bc                                        ; $07AB
     dec bc                                        ; $07AC
@@ -2176,7 +2253,7 @@ jr_000_07bc:
     ld [hl+], a                                   ; $07C9
     ld [hl+], a                                   ; $07CA
     ld [hl+], a                                   ; $07CB
-    dec bc                                        ; $07CC
+    dec bc                                        ; $07CC  8 bytes per window: BC must be a multiple of 8
     dec bc                                        ; $07CD
     dec bc                                        ; $07CE
     dec bc                                        ; $07CF
@@ -2218,8 +2295,7 @@ jr_000_07dd:
 
 ; ================================================================================================================
 ; Unused_Vram_OrByteSafe
-; Never run (no caller in the code; kept as code, tagged unused): Unreferenced. Dead-code root: nothing calls it;
-; assembled as code tagged unused (owner decision 2026-10-26, README 13.6). (I)
+; ORs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2246,8 +2322,7 @@ jr_000_07ed:
 
 ; ================================================================================================================
 ; Unused_Vram_AndByteSafe
-; Never run (no caller in the code; kept as code, tagged unused): Unreferenced. Dead-code root: nothing calls it;
-; assembled as code tagged unused (owner decision 2026-10-26, README 13.6). (I)
+; ANDs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2274,8 +2349,7 @@ jr_000_07fe:
 
 ; ================================================================================================================
 ; Unused_Vram_ReadByteSafe
-; Never run (no caller in the code; kept as code, tagged unused): Unreferenced. Dead-code root: nothing calls it;
-; assembled as code tagged unused (owner decision 2026-10-26, README 13.6). (I)
+; Reads the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2299,9 +2373,9 @@ jr_000_080e:
 
 ; ================================================================================================================
 ; Unused_Vram_CopyViaVBlank
-; Never run (no caller in the code; kept as code, tagged unused): Unreferenced; posts the word-copy request in
-; chunks and waits for each. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision
-; 2026-10-26, README 13.6). (I)
+; Copies BC bytes from HL (bank A) to DE through the VBlank copy request ($20 words per frame, fewer for the last
+; chunk), waiting one frame per chunk. No caller; kept as code, tagged unused. The request it posts is the one
+; `Irq_VBlank_CopyRequest` serves.
 ; -- cross-references, generated from the code --
 ; Reads: hBankTmp, hCopyReqFlag, hCopyReqSrcDstCnt, hRomBankShadow
 ; Writes: hBankTmp, hCopyReqFlag, hCopyReqSrcDstCnt, hRomBankShadow
@@ -2331,6 +2405,7 @@ jr_000_0829:
 jr_000_082d:
     push af                                       ; $082D
 
+    ; Post the request: source, destination, word count ($20, or the rest / 2 when fewer than $40 bytes are left).
 jr_000_082e:
     ld a, h                                       ; $082E
     ldh [hCopyReqSrcDstCnt], a                    ; $082F
@@ -2353,6 +2428,7 @@ jr_000_082e:
     srl a                                         ; $0847
     ldh [hCopyReqSrcDstCnt + $4], a               ; $0849
 
+    ; Raise the flag and wait for VBlank to serve it, then advance both pointers by the bytes copied.
 jr_000_084b:
     ld a, $01                                     ; $084B
     ldh [hCopyReqFlag], a                         ; $084D
@@ -2423,6 +2499,7 @@ Irq_VBlank_CopyRequest::
     and a                                         ; $0883
     ret z                                         ; $0884
 
+    ; Source, destination and word count from the request, copy, clear the flag (the poster waits for it).
     ldh a, [hCopyReqSrcDstCnt]                    ; $0885
     ld h, a                                       ; $0887
     ldh a, [hCopyReqSrcDstCnt + $1]               ; $0888
@@ -2480,6 +2557,8 @@ jr_000_08b4:
 jr_000_08b8:
     push af                                       ; $08B8
 
+    ; Post a zero-fill of $20 words (or the rest / 2), wait for VBlank to serve it, advance; until BC bytes are done.
+    ; The bank mapped first does not matter for a fill (kept from the copy routine it was made from) (I).
 jr_000_08b9:
     ld a, h                                       ; $08B9
     ldh [hFillReqDst], a                          ; $08BA
@@ -2591,7 +2670,7 @@ Vram_ClearBgMap0::
 
 jr_000_0919:
     ld [hl+], a                                   ; $0919
-    bit 2, h                                      ; $091A
+    bit 2, h                                      ; $091A  stops when HL reaches $9C00
     jr z, jr_000_0919                             ; $091C
 
     ret                                           ; $091E
@@ -2611,7 +2690,7 @@ Vram_ClearBgMap1::
 
 jr_000_0924:
     ld [hl+], a                                   ; $0924
-    bit 5, h                                      ; $0925
+    bit 5, h                                      ; $0925  stops when HL reaches $A000
     jr z, jr_000_0924                             ; $0927
 
     ret                                           ; $0929
@@ -2631,7 +2710,7 @@ jr_000_0924:
 Oam_ClearShadow::
     ld hl, wOamShadow                             ; $092A
     ld b, $a0                                     ; $092D
-    ld a, $f0                                     ; $092F
+    ld a, $f0                                     ; $092F  Y = $F0: below the screen, the sprite is hidden
 
 jr_000_0931:
     ld [hl+], a                                   ; $0931
@@ -2662,6 +2741,7 @@ Oam_HideUnused::
     cp $a0                                        ; $093B
     jr nc, jr_000_094c                            ; $093D
 
+    ; From the cursor to the end of the 160 bytes: Y = $F0; then the cursor back to 0 for the next frame's sprites.
     ld l, a                                       ; $093F
     ld h, HIGH(wOamShadow)                        ; $0940
     cpl                                           ; $0942
@@ -2706,6 +2786,8 @@ Far_Jump::
 ; ================================================================================================================
 ; C: A = bank; HL = routine; $FF9E passed as A
 Far_Call::
+    ; Push the caller's bank, map bank A, load A from `hFarcallAArg` and jump: the callee ends with `jp
+    ; Far_Call_Return`.
     ldh [hBankTmp], a                             ; $0956
     ldh a, [hRomBankShadow]                       ; $0958
     push af                                       ; $095A
@@ -2730,13 +2812,13 @@ Far_Call::
 Far_Call_Return::
     push af                                       ; $0965
     push hl                                       ; $0966
-    ld hl, sp+$05                                 ; $0967
+    ld hl, sp+$05                                 ; $0967  the saved bank, under the two pushes
     ld a, [hl]                                    ; $0969
     ldh [hRomBankShadow], a                       ; $096A
     ld [rROMB0], a                                ; $096C
     pop hl                                        ; $096F
     pop af                                        ; $0970
-    inc sp                                        ; $0971
+    inc sp                                        ; $0971  drop the saved bank word: return to the far call's caller with its A and HL
     inc sp                                        ; $0972
     ret                                           ; $0973
 
@@ -2752,7 +2834,7 @@ Far_Call_Return::
 ; C: BC frames via rst 08
 Wait_Frames::
     push bc                                       ; $0974
-    rst Rst08_WaitVBlank                          ; $0975
+    rst Rst08_WaitVBlank                          ; $0975  one frame (returns at once with the LCD off: then BC is not a time)
     pop bc                                        ; $0976
     dec bc                                        ; $0977
     ld a, c                                       ; $0978
@@ -2772,7 +2854,7 @@ Wait_Frames::
 ; ================================================================================================================
 ; C: BC x about one frame busy-wait
 Delay_Frames_Busy::
-    ld de, $06d6                                  ; $097D
+    ld de, $06d6                                  ; $097D  $06D6 loops of the inner wait, about one frame
 
 jr_000_0980:
     nop                                           ; $0980
@@ -2794,7 +2876,10 @@ jr_000_0980:
 
 ; ================================================================================================================
 ; Rng_Next
-; The next byte of the random generator: a 55-byte subtractive generator, refilled every 55 calls.
+; The next random byte: a subtractive generator after Knuth (TAOCP 3.2.2, the ran3 of Numerical Recipes): a table
+; of 55 values below `wRngModulus` (255, set at boot), read in order and refilled by `Rng_Refill` every 55 calls.
+; The refill is flawed (see `Rng_Refill`): the numbers repeat every 55 calls except in two places (docs/16
+; §16.24). Out: A. Keeps BC, DE, HL.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawJitter, DjSnd_ModulateSoundI, DjSnd_ModulateSoundII, Link_DrawAbortJitter,
 ;     MainMenu_TransitionToLowerPage, Mode01_State00_Intro, Mode01_State09_RunInit, Mode01_State0B_RunEnd (+ 32
@@ -2813,7 +2898,7 @@ Rng_Next::
     ld c, a                                       ; $0994
     ld b, $00                                     ; $0995
     inc a                                         ; $0997
-    cp $37                                        ; $0998
+    cp $37                                        ; $0998  55 values used: refill the table
     jr nz, jr_000_09a3                            ; $099A
 
     call Rng_Refill                               ; $099C
@@ -2834,7 +2919,8 @@ jr_000_09a3:
 
 ; ================================================================================================================
 ; Rng_Init
-; Seeds the generator's table from the seed byte in SRAM ($AFFF) and stores a new seed back.
+; Seeds the generator's table from the seed byte in SRAM ($AFFF), as in Knuth's ran3, and stores a new seed back.
+; In: `wRngModulus` set (255).
 ; -- cross-references, generated from the code --
 ; Called by: Boot_ColdStart, Boot_SoftReset
 ; Calls: Rng_Next, Rng_Refill
@@ -2844,6 +2930,7 @@ jr_000_09a3:
 ; ================================================================================================================
 ; C: fills the 55-byte table from SRAM $AFFF seed and stores a new seed back
 Rng_Init::
+    ; The seed: the byte at SRAM bank 1 $AFFF, reduced below the modulus; it goes in entry 54.
     ld a, [wRngModulus]                           ; $09AF
     ld d, a                                       ; $09B2
     ld a, $01                                     ; $09B3
@@ -2860,6 +2947,9 @@ jr_000_09bb:
 jr_000_09c1:
     ld [wRngSeedTmp], a                           ; $09C1
     ld [wRngTable + $36], a                       ; $09C4
+
+    ; Knuth's initialisation: entries `Rng_InitOrder` get 1, then each next value is the previous one subtracted from
+    ; the one before (mod m); then three refills (which, with the flawed `Rng_Refill`, mix only two entries).
     ld e, $01                                     ; $09C7
     ld hl, Rng_InitOrder                          ; $09C9
     ld a, $36                                     ; $09CC
@@ -2891,6 +2981,9 @@ jr_000_09e0:
     call Rng_Refill                               ; $09EA
     call Rng_Refill                               ; $09ED
     call Rng_Refill                               ; $09F0
+
+    ; Store the next random byte as the next boot's seed ($AFFF, SRAM writes on for it): the sequence differs at every
+    ; power-on.
     push af                                       ; $09F3
     ld a, $0a                                     ; $09F4
     ld [rRAMG], a                                 ; $09F6
@@ -2923,7 +3016,9 @@ Rng_InitOrder::
 
 ; ================================================================================================================
 ; Rng_Refill
-; One pass of the subtractive recurrence over the 55-byte table.
+; Meant as one pass of Knuth's recurrence a[k] = a[k] - a[k + 31] (mod m) over the 55-byte table, in two runs (24,
+; then 31 entries) so the indices wrap. Flaw: neither loop advances BC or HL, so only entries 0 (24 times) and $18
+; (31 times) change; the other 53 keep their seeded values (docs/16 §16.24, docs/02).
 ; -- cross-references, generated from the code --
 ; Called by: Rng_Init, Rng_Next
 ; Reads: wRngModulus
@@ -2931,6 +3026,7 @@ Rng_InitOrder::
 ; ================================================================================================================
 ; C: one pass of the subtractive recurrence over the table
 Rng_Refill::
+    ; Run 1: a[0] -= a[31], 24 times (BC and HL are never incremented).
     ld a, [wRngModulus]                           ; $0A42
     ld d, a                                       ; $0A45
     ld bc, wRngTable                              ; $0A46
@@ -2949,6 +3045,7 @@ jr_000_0a53:
     dec e                                         ; $0A54
     jr nz, jr_000_0a4e                            ; $0A55
 
+    ; Run 2: a[$18] -= a[0], 31 times.
     ld bc, wRngTable + $18                        ; $0A57
     ld hl, wRngTable                              ; $0A5A
     ld e, $1f                                     ; $0A5D
@@ -2983,12 +3080,12 @@ Rng_Scaled::
     push hl                                       ; $0A6A
     ld c, a                                       ; $0A6B
     ld b, $00                                     ; $0A6C
-    ld hl, Rng_Scaled_Mul8Tbl                     ; $0A6E
+    ld hl, Rng_Scaled_Mul8Tbl                     ; $0A6E  L = 8 n from the table
     add hl, bc                                    ; $0A71
     ld l, [hl]                                    ; $0A72
     call Rng_Next                                 ; $0A73
     call Math_MulAL                               ; $0A76
-    srl h                                         ; $0A79
+    srl h                                         ; $0A79  H / 8: (random x 8 n / 256) / 8 = random x n / 256
     srl h                                         ; $0A7B
     srl h                                         ; $0A7D
     ld a, h                                       ; $0A7F
@@ -3026,6 +3123,8 @@ Rng_Scaled_Mul8Tbl::
 ; ================================================================================================================
 ; C: reads the pad; keys_held / new / released / repeat / sticky
 Joy_Read::
+    ; The D-pad (read twice to let the lines settle), then the buttons (read six times): bits 7-4 D-pad (Down, Up,
+    ; Left, Right), 3-0 buttons (Start, Select, B, A); 1 = pressed after the `cpl`.
     ld a, P1F_GET_DPAD                            ; $0AA3
     ldh [rP1], a                                  ; $0AA5
     ldh a, [rP1]                                  ; $0AA7
@@ -3049,6 +3148,8 @@ Joy_Read::
     ldh [hKeysHeld], a                            ; $0AC8
     ld a, P1F_GET_NONE                            ; $0ACA
     ldh [rP1], a                                  ; $0ACC
+
+    ; New presses (held now, not before) and releases (held before, not now).
     ldh a, [hKeysHeld]                            ; $0ACE
     ld hl, hKeysPrev                              ; $0AD0
     xor [hl]                                      ; $0AD3
@@ -3061,6 +3162,9 @@ Joy_Read::
     ld hl, hKeysPrev                              ; $0ADE
     and [hl]                                      ; $0AE1
     ldh [hKeysReleased], a                        ; $0AE2
+
+    ; Auto-repeat: a key held unchanged counts `hKeyRepeatCounter` down; at 0 it is new again in `hKeysNewRepeat` and
+    ; the counter reloads with the period; a change reloads the delay.
     ldh a, [hKeysHeld]                            ; $0AE4
     and a                                         ; $0AE6
     jr z, jr_000_0aff                             ; $0AE7
@@ -3083,6 +3187,9 @@ jr_000_0aff:
     ldh a, [hKeyRepeatDelay]                      ; $0AFF
     ldh [hKeyRepeatCounter], a                    ; $0B01
 
+    ; OR the keys (held, new, new with repeat) into the sticky copies `hKeysHeldSticky`, `hKeysNewSticky`,
+    ; `hKeysRepeatSticky`: this runs in every VBlank, and a pass of the main loop can last several frames (a capture,
+    ; a print), so a press between two passes is kept until `Joy_ClearSticky`.
 jr_000_0b03:
     ldh a, [hKeysHeld]                            ; $0B03
     ldh [hKeysPrev], a                            ; $0B05
@@ -3102,7 +3209,8 @@ jr_000_0b03:
 
 ; ================================================================================================================
 ; Joy_ClearSticky
-; Clears the sticky key presses once a frame (main loop).
+; Clears `hKeysHeldSticky`, `hKeysNewSticky` and `hKeysRepeatSticky`; called by `Main_Loop` after each pass of the
+; mode code.
 ; -- cross-references, generated from the code --
 ; Called by: Main_Loop
 ; Takes the address of: hKeysHeldSticky
@@ -3120,7 +3228,9 @@ Joy_ClearSticky::
 
 ; ================================================================================================================
 ; Vq_Push
-; Queues a block of VRAM writes (a stream of destination, control and data) for the next VBlank.
+; Queues a stream of VRAM writes (format in `Vq_RunStream`) for the next VBlank. In: BC = stream address, A = its
+; ROM bank. The queue `wVramQueue` is a 256-byte ring of 4-byte entries ($FF, address low, high, bank), ended by a
+; 0 marker. With the LCD off the stream runs at once.
 ; -- cross-references, generated from the code --
 ; Called by: BorderPicker_AnimateIcon, Mode1D_AdvanceProgress, WildFramePicker_AnimateIcon
 ; Calls: Vq_Process
@@ -3130,6 +3240,7 @@ Joy_ClearSticky::
 ; ================================================================================================================
 ; C: queues a block (BC = data pointer
 Vq_Push::
+    ; Entry at `wVqWriteIdx`: $FF, C, B, bank, then 0 marks the end of the queue (overwritten by the next push).
     push af                                       ; $0B1F
     ld hl, wVqWriteIdx                            ; $0B20
     ld l, [hl]                                    ; $0B23
@@ -3149,6 +3260,8 @@ Vq_Push::
     ld a, [wVqWriteIdx]                           ; $0B33
     add $04                                       ; $0B36
     ld [wVqWriteIdx], a                           ; $0B38
+
+    ; LCD off: run the queue now, with the VBlank interrupt masked so `Irq_VBlank` cannot run it at the same time.
     ldh a, [rLCDC]                                ; $0B3B
     bit 7, a                                      ; $0B3D
     ret nz                                        ; $0B3F
@@ -3166,7 +3279,8 @@ Vq_Push::
 
 ; ================================================================================================================
 ; Vq_Process
-; In VBlank: runs the queued VRAM write blocks.
+; Runs the queued streams from `wVqReadIdx` up to the 0 marker, switching to each stream's bank, and moves
+; `wVqReadIdx` there. Called from `Irq_VBlank` and by `Vq_Push` with the LCD off.
 ; -- cross-references, generated from the code --
 ; Called by: Irq_VBlank, Vq_Push
 ; Calls: Vq_RunStream
@@ -3184,6 +3298,7 @@ Vq_Process::
     ld l, [hl]                                    ; $0B56
     ld h, HIGH(wVramQueue)                        ; $0B57
 
+    ; Each entry: marker (0 = end), stream address, bank; the current bank is restored after each.
 jr_000_0b59:
     ld a, [hl]                                    ; $0B59
     and a                                         ; $0B5A
@@ -3215,7 +3330,10 @@ jr_000_0b77:
 
 ; ================================================================================================================
 ; Vq_RunStream
-; Decodes one queued stream: the destination, then runs of bytes with a row or column step.
+; Writes one stream to VRAM. Records: destination address (high byte first), a control byte, data; a 0 where the
+; next high byte would be ends the stream. Control bits 7-6: 00 copy n bytes, 01 fill n bytes with one byte, 10
+; copy n bytes down a column (step 32, a BG map column), 11 fill n bytes of a column; bits 5-0 = n (0 gives 256).
+; VBlank interrupt masked while it runs.
 ; -- cross-references, generated from the code --
 ; Called by: Vq_Process
 ; ================================================================================================================
@@ -3227,6 +3345,7 @@ Vq_RunStream::
     ldh [rIE], a                                  ; $0B81
     push hl                                       ; $0B83
 
+    ; Destination (big-endian) and control byte.
 jr_000_0b84:
     ld a, [de]                                    ; $0B84
     ld h, a                                       ; $0B85
@@ -3242,7 +3361,7 @@ jr_000_0b84:
     bit 6, a                                      ; $0B90
     jr nz, jr_000_0b9f                            ; $0B92
 
-    and $3f                                       ; $0B94
+    and $3f                                       ; $0B94  00: copy n bytes
     ld b, a                                       ; $0B96
 
 jr_000_0b97:
@@ -3255,7 +3374,7 @@ jr_000_0b97:
     jr jr_000_0bcc                                ; $0B9D
 
 jr_000_0b9f:
-    and $3f                                       ; $0B9F
+    and $3f                                       ; $0B9F  01: fill n bytes with the next byte
     ld b, a                                       ; $0BA1
     ld a, [de]                                    ; $0BA2
 
@@ -3271,7 +3390,7 @@ jr_000_0baa:
     bit 6, a                                      ; $0BAA
     jr nz, jr_000_0bbe                            ; $0BAC
 
-    and $3f                                       ; $0BAE
+    and $3f                                       ; $0BAE  10: copy n bytes down a column
     ld bc, $0020                                  ; $0BB0
 
 jr_000_0bb3:
@@ -3287,7 +3406,7 @@ jr_000_0bb3:
     jr jr_000_0bcc                                ; $0BBC
 
 jr_000_0bbe:
-    and $3f                                       ; $0BBE
+    and $3f                                       ; $0BBE  11: fill n bytes of a column
     ld bc, $0020                                  ; $0BC0
 
 jr_000_0bc3:
@@ -3302,7 +3421,7 @@ jr_000_0bc3:
     inc de                                        ; $0BCB
 
 jr_000_0bcc:
-    ld a, [de]                                    ; $0BCC
+    ld a, [de]                                    ; $0BCC  0: end of the stream
     and a                                         ; $0BCD
     jr nz, jr_000_0b84                            ; $0BCE
 
@@ -3335,6 +3454,8 @@ Stat_00_None::
 ; ================================================================================================================
 ; C: flips LCDC bit 4 (BG tile data $8000/$8800) at the split line
 Stat_01_TileDataToggle::
+    ; Acts only on lines split1 to split1 + 3, then waits for HBlank (STAT mode 0) before writing LCDC with bit 4
+    ; flipped.
     ld hl, hSplit1Latch                           ; $0BD8
     ld c, [hl]                                    ; $0BDB
     ldh a, [rLY]                                  ; $0BDC
@@ -3372,6 +3493,7 @@ jr_000_0bed:
 ; ================================================================================================================
 ; C: loads SCX/SCY of band 1 at the split line
 Stat_02_ScrollOneBand::
+    ; At line split1: wait for HBlank, then load the band-1 scroll.
     ld hl, hSplit1Latch                           ; $0BFB
     ldh a, [rLY]                                  ; $0BFE
     cp [hl]                                       ; $0C00
@@ -3406,6 +3528,7 @@ jr_000_0c0d:
 ; ================================================================================================================
 ; C: band 2 switches the BG map to $9C00 (LCDC bit 3)
 Stat_03_ScrollTwoBands_Map1::
+    ; Line split1: band-1 scroll and BG map $9C00 at HBlank, then LYC = split2 for the second interrupt.
     ld hl, hSplit1Latch                           ; $0C1B
     ldh a, [rLY]                                  ; $0C1E
     cp [hl]                                       ; $0C20
@@ -3436,6 +3559,7 @@ jr_000_0c31:
     jp Irq_Stat_Exit                              ; $0C43
 
 
+    ; Line split2: band-2 scroll and LCDC back to its shadow at HBlank.
 jr_000_0c46:
     ld hl, hSplit2Latch                           ; $0C46
     ldh a, [rLY]                                  ; $0C49
@@ -3475,6 +3599,7 @@ jr_000_0c5b:
 ; ================================================================================================================
 ; C: LCDC bit 5 off and WX=$A5 at the split line
 Stat_04_WindowOff::
+    ; At line split1: window off (LCDC bit 5) and WX = $A5, off screen.
     ld hl, hSplit1Latch                           ; $0C6C
     ldh a, [rLY]                                  ; $0C6F
     cp [hl]                                       ; $0C71
@@ -3506,6 +3631,7 @@ jr_000_0c78:
 ; ================================================================================================================
 ; C: second split fixed at LY=$67 with BG map $9C00
 Stat_05_ScrollTwoBands_Split67::
+    ; Line split1: band-1 scroll, then LYC = $67 (line 103).
     ld hl, hSplit1Latch                           ; $0C8A
     ldh a, [rLY]                                  ; $0C8D
     cp [hl]                                       ; $0C8F
@@ -3531,6 +3657,7 @@ jr_000_0c9b:
     jp Irq_Stat_Exit                              ; $0CAA
 
 
+    ; Line $67: band-2 scroll and BG map $9C00.
 jr_000_0cad:
     ldh a, [rLY]                                  ; $0CAD
     cp $67                                        ; $0CAF
@@ -3570,6 +3697,7 @@ jr_000_0cc2:
 ; ================================================================================================================
 ; C: splits at the latch line then LY=$4F then LY=$67
 Stat_06_ThreeBands::
+    ; Line split1: band-1 scroll, then LYC = $4F (line 79).
     ld hl, hSplit1Latch                           ; $0CD3
     ldh a, [rLY]                                  ; $0CD6
     cp [hl]                                       ; $0CD8
@@ -3595,6 +3723,7 @@ jr_000_0ce4:
     jp Irq_Stat_Exit                              ; $0CF3
 
 
+    ; Line $4F: band-2 scroll, BG map $9C00 and tile data $8000, then LYC = $67.
 jr_000_0cf6:
     ldh a, [rLY]                                  ; $0CF6
     cp $4f                                        ; $0CF8
@@ -3626,6 +3755,7 @@ jr_000_0d0c:
     jp Irq_Stat_Exit                              ; $0D1E
 
 
+    ; Line $67: SCX = 0, SCY = $30 (fixed).
 jr_000_0d21:
     ldh a, [rLY]                                  ; $0D21
     cp $67                                        ; $0D23
@@ -3657,6 +3787,7 @@ jr_000_0d2e:
 ; ================================================================================================================
 ; C: like 03 with the second split from split2_latch
 Stat_07_ScrollTwoBands_Map1b::
+    ; Line split1: band-1 scroll (map unchanged), then LYC = split2.
     ld hl, hSplit1Latch                           ; $0D3C
     ldh a, [rLY]                                  ; $0D3F
     cp [hl]                                       ; $0D41
@@ -3682,6 +3813,7 @@ jr_000_0d4d:
     jp Irq_Stat_Exit                              ; $0D5C
 
 
+    ; Line split2: band-2 scroll and BG map $9C00.
 jr_000_0d5f:
     ld hl, hSplit2Latch                           ; $0D5F
     ldh a, [rLY]                                  ; $0D62
@@ -3714,7 +3846,8 @@ jr_000_0d76:
 
 ; ================================================================================================================
 ; Joy_DpadBitToIndex
-; Returns 1-4 for the first D-pad bit set (Left, Right, Up, Down).
+; A = keys (`Joy_Read` layout): returns 1 Left, 2 Right, 3 Up, 4 Down for the first of bits 5, 4, 6, 7 set, else
+; 0.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_PaletteInput
 ; ================================================================================================================
@@ -3779,7 +3912,9 @@ Pal_AllWhite::
 
 ; ================================================================================================================
 ; Pal_FadeIn
-; Fades in from white to the target palettes (`wPaletteTarget`) in 3 steps of 2 frames.
+; Fades BGP, OBP0, OBP1 from white to `wPaletteTarget` in 3 steps, 2 frames apart. For each 2-bit shade s of the
+; target: step 1 gives 1 where s = 3, step 2 adds s >> 1, step 3 adds 1 where s > 0; so 3 goes 1, 2, 3, 2 goes 0,
+; 1, 2, 1 goes 0, 0, 1 (no carry between fields).
 ; -- cross-references, generated from the code --
 ; Called by: Boot_EraseAllPrompt_Far, BorderPicker_Substate0_Init, Cam_CalibSanityCheck, Cam_FactoryCalibration,
 ;     CommentEditor_Sub0_Init, Link_ShowScreenA, Link_ShowScreenB, LinkPick_Substate0_Init (+ 70 more)
@@ -3792,6 +3927,7 @@ Pal_FadeIn::
     ld de, wPaletteTarget                         ; $0DB0
     ld b, $03                                     ; $0DB3
 
+    ; Step 1: (s & 1) & (s >> 1) per field.
 jr_000_0db5:
     ld a, [de]                                    ; $0DB5
     and $55                                       ; $0DB6
@@ -3811,6 +3947,7 @@ jr_000_0db5:
     ld de, wPaletteTarget                         ; $0DCD
     ld b, $03                                     ; $0DD0
 
+    ; Step 2: + (s >> 1).
 jr_000_0dd2:
     ld a, [de]                                    ; $0DD2
     and $aa                                       ; $0DD3
@@ -3827,6 +3964,7 @@ jr_000_0dd2:
     ld de, wPaletteTarget                         ; $0DE6
     ld b, $03                                     ; $0DE9
 
+    ; Step 3: + ((s & 1) | (s >> 1)): the target.
 jr_000_0deb:
     ld a, [de]                                    ; $0DEB
     and $55                                       ; $0DEC
@@ -3849,7 +3987,8 @@ jr_000_0deb:
 
 ; ================================================================================================================
 ; Pal_FadeOut
-; Fades out to white in 3 steps.
+; Fades BGP, OBP0, OBP1 to white: 3 steps 2 frames apart, each taking 1 from every non-zero 2-bit shade (no borrow
+; between fields), then all three to 0 and 2 more frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State16_CreditsScroll, Mode13_State02_Start, Mode1D_State06_LoadWaitScreen,
 ;     Mode20_State05_PlayDemo
@@ -3866,6 +4005,7 @@ jr_000_0e07:
     push hl                                       ; $0E08
     ld b, $03                                     ; $0E09
 
+    ; Per palette: x - ((x & $55) | ((x & $AA) >> 1)), i.e. 1 off each non-zero field.
 jr_000_0e0b:
     ld a, [hl]                                    ; $0E0B
     and $55                                       ; $0E0C
@@ -3901,7 +4041,10 @@ jr_000_0e0b:
 
 ; ================================================================================================================
 ; Map_SpiralWipeIn
-; Draws a background map in a spiral order, cell by cell, during display (the parlor's wipe).
+; The SHOOT parlor's wipe in: blanks the BG map with tile $FF (`Gfx_WipeTile`, copied to $8FF0), sets BGP from
+; `wPaletteTarget`, then copies a 32-wide map from ROM cell by cell in a spiral from the centre (map row 9, column
+; 8) outwards: right 3, up 1, left 4, down 2, right 5... until a left run of 20; a frame wait every 8 cells, 4
+; frames at the end. In: A = bank, HL = source map (same 32-byte rows as $9800).
 ; -- cross-references, generated from the code --
 ; Called by: Parlor_SpiralWipeIn
 ; Calls: Vram_CopyFromBank, Vram_FillFFSafe
@@ -3947,6 +4090,7 @@ Map_SpiralWipeIn::
 ; C: per-cell loop top of the spiral wipe: writes one map byte through Vram_WriteByteSafe, waits a frame every 8th
 ; cell (branch target; code read 2026-10-19)
 Map_SpiralWipeIn_CellLoop::
+    ; Right B cells (DE + 1 each).
     push bc                                       ; $0E69
 
 jr_000_0e6a:
@@ -3972,6 +4116,7 @@ jr_000_0e7c:
     dec b                                         ; $0E80
     jr nz, jr_000_0e6a                            ; $0E81
 
+    ; B + 1; up C cells (DE - 32 each).
     pop bc                                        ; $0E83
     inc b                                         ; $0E84
     push bc                                       ; $0E85
@@ -4004,6 +4149,7 @@ jr_000_0e98:
     dec c                                         ; $0EA3
     jr nz, jr_000_0e86                            ; $0EA4
 
+    ; C + 1; left B cells.
     pop bc                                        ; $0EA6
     inc c                                         ; $0EA7
     push bc                                       ; $0EA8
@@ -4031,6 +4177,7 @@ jr_000_0ebb:
     dec b                                         ; $0EBF
     jr nz, jr_000_0ea9                            ; $0EC0
 
+    ; B + 1; done when it reaches 21. Else down C cells, C + 1, and around again.
     pop bc                                        ; $0EC2
     inc b                                         ; $0EC3
     ld a, b                                       ; $0EC4
@@ -4084,7 +4231,9 @@ jr_000_0eef:
 
 ; ================================================================================================================
 ; Map_SpiralWipeOut
-; Fills the background map with $FF in a spiral order (20 x 17 cells): the wipe out.
+; The SHOOT parlor's wipe out: covers the 20 x 17 visible map cells with tile $FF (`Gfx_WipeTile`) clockwise from
+; the top-left corner inwards (right, down, left, up, each run one shorter), waiting a frame every 8 cells; then
+; BGP all black and 4 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State02_ApplyPageA, Mode01_State05_ApplyPageB, Mode01_State08_ApplyPageC
 ; Calls: Vram_CopyFromBank, Vram_WriteByteSafe, Wait_Frames
@@ -4101,6 +4250,7 @@ Map_SpiralWipeOut::
     ld hl, $9800                                  ; $0F0A
     ld bc, $1411                                  ; $0F0D
 
+    ; B = run across, C = run down; a run of 0 ends the spiral.
 jr_000_0f10:
     ld a, b                                       ; $0F10
     and a                                         ; $0F11
@@ -4218,6 +4368,7 @@ jr_000_0f80:
     dec c                                         ; $0F8D
     jr jr_000_0f10                                ; $0F8E
 
+    ; BGP = black: the tile's colour no longer matters.
 jr_000_0f90:
     ld a, DMGPAL_3333_BLACK                       ; $0F90
     ldh [hBgpShadow], a                           ; $0F92
@@ -4316,7 +4467,7 @@ Prn_VBlankPoll::
 
 ; ================================================================================================================
 ; Math_MulAL
-; HL = A x L (8 x 8 bits, shift and add).
+; HL = A x L, unsigned 8 x 8 bits, by shift and add (unrolled over the 8 bits of A). Keeps BC.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_DrawTempoNeedle, DjSnd_ModulateSoundI, DjSnd_ModulateSoundII, EraseAnim_Particle,
 ;     Mode1C_DrawDensityMarker, ResultScreen_ChoosePicture, Rng_Scaled, Shoot_BrightnessMarkAddr (+ 1 more)
@@ -4396,7 +4547,8 @@ jr_000_102f:
 
 ; ================================================================================================================
 ; Bcd_AddSaturate
-; Adds A (BCD) to the B-byte BCD number at HL, saturating at all $99 (the owner statistics).
+; Adds A (BCD) to the B-byte BCD number at HL, lowest byte first; a carry out of the top byte sets every byte to
+; $99. Used for the printed-photo count and the Space Fever II score.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_AddPoint, Counters_IncErased, Counters_IncTaken, Counters_IncTransferred,
 ;     Print_CountPrintedPhoto, SpaceFever_AddScore, SpaceFever_AddScoreRepeat
@@ -4406,6 +4558,7 @@ Bcd_AddSaturate::
     push bc                                       ; $1031
     push hl                                       ; $1032
 
+    ; Add with `daa`; carry goes on as 1 into the next byte.
 jr_000_1033:
     add [hl]                                      ; $1033
     daa                                           ; $1034
@@ -4416,6 +4569,7 @@ jr_000_1033:
     dec b                                         ; $103A
     jr nz, jr_000_1033                            ; $103B
 
+    ; Overflow: all $99.
 jr_000_103d:
     pop hl                                        ; $103D
     pop bc                                        ; $103E
@@ -4434,7 +4588,9 @@ jr_000_1042:
 
 ; ================================================================================================================
 ; Math_Sin
-; A sine from a quarter-wave table: A = angle 0-255.
+; A = angle (256 steps per turn): returns A = |sine| x 255 from the quarter-wave `Math_SinTable` (mirrored for
+; angles with bit 6 set) and the sign in the Z flag: Z set for angles 0-127 (positive), clear for 128-255
+; (negative). Uses BC, HL.
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_ModulateSoundI, DjSnd_ModulateSoundII, EraseAnim_Particle
 ; Jumped to from: Math_Cos
@@ -4442,11 +4598,11 @@ jr_000_1042:
 ; C: quarter-wave table lookup: A = angle 0..255
 Math_Sin::
     bit 7, a                                      ; $1047
-    push af                                       ; $1049
+    push af                                       ; $1049  keep the half-turn bit for the flags at the end
     bit 6, a                                      ; $104A
     jr z, jr_000_104f                             ; $104C
 
-    cpl                                           ; $104E
+    cpl                                           ; $104E  second and fourth quarters: mirror the index
 
 jr_000_104f:
     and $3f                                       ; $104F
@@ -4455,7 +4611,7 @@ jr_000_104f:
     ld hl, Math_SinTable                          ; $1054
     add hl, bc                                    ; $1057
     ld c, [hl]                                    ; $1058
-    pop af                                        ; $1059
+    pop af                                        ; $1059  Z flag back from the `bit 7` test
     ld a, c                                       ; $105A
     ret                                           ; $105B
 
@@ -4489,7 +4645,7 @@ Math_SinTable::
 
 ; ================================================================================================================
 ; Anim_ClearSlots
-; Clears the 32-byte sprite-animation slot area at $D500.
+; Clears the 32 bytes of sprite-animation slots from `wSpriteAnimFrame` ($D500).
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State01_Start, Mode0C_State02_Setup
 ; Takes the address of: wSpriteAnimFrame
@@ -7487,7 +7643,10 @@ jr_000_1d76:
 
 ; ================================================================================================================
 ; Sgb_SendPacket
-; Super Game Boy: A = bank; HL = packets (16 bytes each.
+; Super Game Boy: sends the command at HL in ROM bank A through the joypad port. The low 3 bits of its first byte
+; give the number of 16-byte packets (0: nothing sent); each packet is a reset pulse (P14 and P15 low), 128 bits
+; lowest first (P14 low for a 0, P15 low for a 1, both high between), a stop bit 0, and `Sgb_Delay` between
+; packets (Pan Docs "SGB Command Packet").
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_MaskCancel, Sgb_MaskFreeze, Sgb_Probe, Sgb_Probe_Found, Sgb_SendInitSequence,
 ;     Sgb_SendVramTransfer
@@ -7510,6 +7669,7 @@ Sgb_SendPacket::
     ld b, a                                       ; $1DA6
     ld c, $00                                     ; $1DA7
 
+    ; Reset pulse, then 16 bytes of 8 bits.
 jr_000_1da9:
     push bc                                       ; $1DA9
     ld a, $00                                     ; $1DAA
@@ -7541,6 +7701,7 @@ jr_000_1dbe:
     dec b                                         ; $1DC7
     jr nz, jr_000_1db2                            ; $1DC8
 
+    ; Stop bit (0).
     ld a, $20                                     ; $1DCA
     ldh [c], a                                    ; $1DCC
     ld a, $30                                     ; $1DCD
@@ -7562,7 +7723,8 @@ jr_000_1dd9:
 
 ; ================================================================================================================
 ; Sgb_Delay
-; Super Game Boy: the wait between two packets.
+; Super Game Boy: a busy wait between two packets, 7,000 passes of 40 clock cycles: 280,000 cycles, about 4
+; frames.
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_Probe, Sgb_Probe_Found, Sgb_SendPacket
 ; ================================================================================================================
@@ -7585,7 +7747,9 @@ jr_000_1de3:
 
 ; ================================================================================================================
 ; Sgb_Probe
-; Super Game Boy: MLT_REQ probe; carry set when a Super Game Boy answers.
+; Super Game Boy detection (Pan Docs "Detecting SGB hardware"): sends MLT_REQ for two players and reads the joypad
+; ID; carry set (through `Sgb_Probe_Found`) if the ID changes, i.e. an SGB answers, then MLT_REQ back to one
+; player.
 ; -- cross-references, generated from the code --
 ; Called by: Boot_ColdStart
 ; Calls: Sgb_Delay, Sgb_SendPacket
@@ -7596,11 +7760,14 @@ Sgb_Probe::
     ld hl, Sgb_MltReqPackets + $10                ; $1DEE
     call Sgb_SendPacket                           ; $1DF1
     call Sgb_Delay                                ; $1DF4
+
+    ; P1 bits 0-1 not 3: a second player ID, an SGB.
     ldh a, [rP1]                                  ; $1DF7
     and $03                                       ; $1DF9
     cp $03                                        ; $1DFB
     jr nz, Sgb_Probe_Found                        ; $1DFD
 
+    ; Pulse P14, then P15, to step the SGB to the next ID, and read again.
     ld a, P1F_GET_DPAD                            ; $1DFF
     ldh [rP1], a                                  ; $1E01
     ldh a, [rP1]                                  ; $1E03
@@ -7625,6 +7792,7 @@ Sgb_Probe::
     cp $03                                        ; $1E29
     jr nz, Sgb_Probe_Found                        ; $1E2B
 
+    ; No SGB: MLT_REQ one player, carry clear.
     ld a, BANK(Sgb_MltReqPackets)                 ; $1E2D
     ld hl, Sgb_MltReqPackets                      ; $1E2F
     call Sgb_SendPacket                           ; $1E32
@@ -7636,7 +7804,7 @@ Sgb_Probe::
 
 ; ================================================================================================================
 ; Sgb_Probe_Found
-; Super Game Boy found: sends the packets of the SGB setup (border and palettes).
+; SGB found: MLT_REQ back to one player, carry set.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sgb_Probe
 ; Calls: Sgb_Delay, Sgb_SendPacket
@@ -7654,7 +7822,10 @@ Sgb_Probe_Found::
 
 ; ================================================================================================================
 ; Sgb_SendVramTransfer
-; Super Game Boy: Copies the $1000 bytes following the packet to VRAM $8800 and sends the packet.
+; Super Game Boy *_TRN command: copies the $1000 bytes that follow the 16-byte packet (bank A, HL) to VRAM
+; $8800-$97FF, shows them as the 256 tiles ($80-$FF, then $00-$7F in the $8800 addressing) on 20 x 13 map cells
+; with the normal palette, waits 5 frames, sends the packet (the SGB reads the screen), waits 6 frames, then
+; restores BGP and LCDC from their shadows.
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_SendInitSequence
 ; Calls: Delay_Frames_Busy, Mem_Copy, Sgb_SendPacket
@@ -7718,8 +7889,10 @@ jr_000_1e72:
 
 ; ================================================================================================================
 ; Sgb_SendInitSequence
-; Super Game Boy: Boot: after 120 frames sends the 0B:69E6.. packets then the border VRAM transfers; only when an
-; SGB is present.
+; Super Game Boy set-up at power-on (only with an SGB): after 120 frames, freezes the SGB screen, sends the 8
+; DATA_SND packets of the standard OBJ patch (docs/16 §16.25), PAL_TRN, ATTR_TRN, PAL_SET (palette 16), and the
+; border: CHR_TRN of tiles 0-127 and 128-255, then PCT_TRN; 4 frames between steps. The screen stays frozen until
+; `Sgb_MaskCancel`.
 ; -- cross-references, generated from the code --
 ; Called by: Boot_ColdStart
 ; Calls: Delay_Frames_Busy, Sgb_MaskFreeze, Sgb_SendPacket, Sgb_SendVramTransfer
@@ -7808,7 +7981,8 @@ Sgb_SendInitSequence::
 
 ; ================================================================================================================
 ; Sgb_MaskFreeze
-; Super Game Boy: MASK_EN freeze ($B9 $01) once; sets sgb_mask_active.
+; Super Game Boy: MASK_EN 1 (freeze the picture) once, if an SGB is present and the mask is not already on; sets
+; `hSgbMaskActive`.
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_SendInitSequence
 ; Calls: Delay_Frames_Busy, Sgb_SendPacket
@@ -7838,7 +8012,8 @@ Sgb_MaskFreeze::
 
 ; ================================================================================================================
 ; Sgb_MaskCancel
-; Super Game Boy: MASK_EN cancel ($B9 $00) if the freeze is on.
+; Super Game Boy: after 2 frames, MASK_EN 0 (show the Game Boy screen again) if the freeze is on; clears
+; `hSgbMaskActive`. Called by the copyright screens and the start-up erase prompt.
 ; -- cross-references, generated from the code --
 ; Called by: Boot_EraseAllPrompt_Far, Mode19_State00_CopyrightScreens
 ; Calls: Delay_Frames_Busy, Sgb_SendPacket
@@ -7870,7 +8045,12 @@ Sgb_MaskCancel::
 
 ; ================================================================================================================
 ; Blit_SpriteToBg
-; Blitter: Software sprite-to-BG blit; HL = 8-byte descriptor (width / height / source A / source B).
+; The software blitter of the PAINT pen and the STAMP tool: draws a picture at any pixel position into the
+; background tiles. In: B = x, C = y (pixels of the 20 x 18 tile screen), HL = an 8-byte descriptor: width (bit 7:
+; mask from the picture, bit 6: source 16 tiles wide), height, picture (2bpp tiles: address, bank), mask (1 byte
+; per pixel row, 8 per tile: address, bank).
+; Builds `wBlitPatchList`, one 5-byte record per pixel row and destination tile (VRAM address, AND mask, two OR
+; bytes), then writes it to VRAM in HBlanks. A mask bit 1 keeps the background pixel.
 ; -- cross-references, generated from the code --
 ; Called by: Pen_Draw, Stamp_Commit
 ; Calls: Blit_ApplyPatchList, Blit_BuildPatchList, Blit_ImagePass, Blit_MaskPass_SrcA, Blit_MaskPass_SrcB,
@@ -7881,6 +8061,7 @@ Sgb_MaskCancel::
 ; ================================================================================================================
 ; C: software sprite-to-BG blit; HL = 8-byte descriptor (width / height / source A / source B)
 Blit_SpriteToBg::
+    ; Copy the descriptor to `hBlitWidth`..; take the two flags out of the width.
     push bc                                       ; $1FA6
     ld de, hBlitWidth                             ; $1FA7
     ld b, $08                                     ; $1FAA
@@ -7902,6 +8083,9 @@ jr_000_1fac:
     ldh [hBlitFlagStride], a                      ; $1FBF
     res 6, [hl]                                   ; $1FC1
     pop bc                                        ; $1FC3
+
+    ; VRAM addresses, shift and edge masks, then the AND masks (from the mask, or from the picture: colour 0
+    ; transparent), the OR bytes, and the VRAM writes.
     call Blit_BuildPatchList                      ; $1FC4
     push bc                                       ; $1FC7
     call Blit_PrepareMasks                        ; $1FC8
@@ -7938,7 +8122,8 @@ Blit_MaskTbl_Copy_Dead::
 
 ; ================================================================================================================
 ; Blit_MakePatchEntry
-; Blitter: Computes the tile address for one cell through the row table 00:2170 and stores a patch record.
+; One patch record at DE for the pixel (B, C): the VRAM address of the tile row (`Blit_TileRowPtrTbl` row C / 8,
+; column B / 8, plus 2 x (C mod 8)); DE moves on 5 bytes (the masks are filled later).
 ; -- cross-references, generated from the code --
 ; Called by: Blit_BuildPatchList
 ; ================================================================================================================
@@ -7983,7 +8168,8 @@ Blit_MakePatchEntry::
 
 ; ================================================================================================================
 ; Blit_BuildPatchList
-; Blitter: Builds the 5-byte patch list at $C800 for the destination rectangle.
+; Fills `wBlitPatchList`: for each of the height's pixel rows, one record per destination tile ((x mod 8 + width -
+; 1) / 8 + 1 tiles); ends with a 0 address.
 ; -- cross-references, generated from the code --
 ; Called by: Blit_SpriteToBg
 ; Calls: Blit_MakePatchEntry
@@ -8042,7 +8228,10 @@ jr_000_203b:
 
 ; ================================================================================================================
 ; Blit_PrepareMasks
-; Blitter: Derives the shift page and the left / right edge masks from the x offset and width.
+; From x mod 8 and the width: the page of `Blit_ShiftTbl` (rotate right by x mod 8), the left mask (pixels of the
+; first tile from x on) and the right mask (pixels of the last tile before x + width), each with its complement;
+; the number of source tiles per row, and the source stride after 8 rows (width / 8 - 1 tiles, or 15 for a
+; 16-tile-wide sheet).
 ; -- cross-references, generated from the code --
 ; Called by: Blit_SpriteToBg
 ; Reads: hBlitFlagStride, hBlitWidth
@@ -8135,7 +8324,10 @@ Blit_RightMaskTbl::
 
 ; ================================================================================================================
 ; Blit_MaskPass_SrcB
-; Blitter: Mask pass using source B as the explicit 1-bit mask.
+; The AND masks from the 1-bit mask (source B): each mask byte, rotated by x mod 8, goes left part into this
+; tile's record and right part into the next one's; the first record of a row starts with the complement of the
+; left mask (keep the pixels left of x), the last one gets the complement of the right mask (keep those right of
+; the edge).
 ; -- cross-references, generated from the code --
 ; Called by: Blit_SpriteToBg
 ; Reads: hBlitDstTiles, hBlitLeftMask, hBlitRows, hBlitShiftPage, hBlitSrcB, hBlitSrcTiles, hBlitStride, hBlitTmp
@@ -8243,7 +8435,8 @@ jr_000_211d:
 
 ; ================================================================================================================
 ; Blit_MaskPass_SrcA
-; Blitter: Mask pass deriving the mask from source A (OR of both planes).
+; Like `Blit_MaskPass_SrcB`, with the mask made from the picture (source A): NOT (plane 0 OR plane 1), so colour 0
+; pixels keep the background.
 ; -- cross-references, generated from the code --
 ; Called by: Blit_SpriteToBg
 ; Reads: hBlitDstTiles, hBlitLeftMask, hBlitRows, hBlitShiftPage, hBlitSrcA, hBlitSrcTiles, hBlitStride, hBlitTmp
@@ -8354,7 +8547,8 @@ jr_000_2193:
 
 ; ================================================================================================================
 ; Blit_ImagePass
-; Blitter: Image pass (2-bit source A).
+; The OR bytes of the records: both bit planes of the picture (source A), rotated by x mod 8 and split between
+; this tile and the next like the masks; the last record of each row is cut at the right edge.
 ; -- cross-references, generated from the code --
 ; Called by: Blit_SpriteToBg
 ; Reads: hBlitRows, hBlitSrcA, hRomBankShadow
@@ -8509,7 +8703,9 @@ jr_000_2233:
 
 ; ================================================================================================================
 ; Blit_ApplyPatchList
-; Blitter: Applies the $C800 patch list to the tile buffer.
+; Writes `wBlitPatchList` to VRAM: for each record, the two bytes of the tile row become (byte AND mask) OR plane
+; byte; each write waits for a line between 32 and 135 and for HBlank, so it can run with the screen on. A 0
+; address ends the list.
 ; -- cross-references, generated from the code --
 ; Called by: Blit_SpriteToBg
 ; Takes the address of: wBlitPatchList
@@ -8611,7 +8807,8 @@ Blit_TileAddrTbl::
 
 ; ================================================================================================================
 ; Oam_AddMeta_B02_6F16
-; Adds sprite list A of the pointer table 02:6E4B to the OAM shadow at the cursor, offset by BC (Y, X).
+; Adds sprite list A of the pointer table OamPtrTbl_B02_6E4B (Japanese ROM) (bank 2) to the OAM shadow at
+; `hOamCursor`, C added to each Y and B to each X. Keeps BC, DE, HL.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawArrowDown2, DjTitle_DrawArrowLeft, DjTitle_DrawArrowLeft3, DjTitle_DrawArrowRight,
 ;     DjTitle_DrawArrowRight3, DjTitle_DrawArrowUp2, DjTitle_DrawFrame2, DjTitle_DrawFrame3 (+ 16 more)
@@ -8638,7 +8835,7 @@ Oam_AddMeta_B02_6F16::
 
 ; ================================================================================================================
 ; Oam_AddMeta_B02_52BD
-; Adds sprite list A of the pointer table 02:5272 to the OAM shadow, offset by BC.
+; Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table OamPtrTbl_B02_5272 (Japanese ROM) (bank 2).
 ; -- cross-references, generated from the code --
 ; Called by: Ball_DrawMenuBall, Ball_MenuAnimA, Ball_MenuAnimB, Ball_MenuAnimC, Ball_MenuDrawCursor,
 ;     CommentEditor_DrawCaret, CommentEditor_DrawGridCursor, CommentEditor_DrawTextCursor (+ 44 more)
@@ -8665,7 +8862,8 @@ Oam_AddMeta_B02_52BD::
 
 ; ================================================================================================================
 ; Oam_AddMeta_B01_5D2B
-; Adds sprite list A of the pointer table 01:5D47 (246 lists) to the OAM shadow, offset by BC.
+; Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table OamPtrTbl_B01_5D47 (Japanese ROM) (bank 1, 246
+; lists).
 ; -- cross-references, generated from the code --
 ; Called by: Ball_DrawHud, Ball_DrawObject, Ball_DrawPauseText, Ball_DrawPlayer, BorderPicker_DrawNumber,
 ;     Compose_DrawJitter, DjEd_DrawEnvPeriodDigit, DjEd_DrawFieldCursor (+ 70 more)
@@ -8693,7 +8891,7 @@ Oam_AddMeta_B01_5D2B::
 
 ; ================================================================================================================
 ; Oam_AddMeta_B01_4000
-; Adds sprite list A of the pointer table 01:4000 (249 lists) to the OAM shadow, offset by BC.
+; Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table `OamPtrTbl_B01_4000` (bank 1, 249 lists).
 ; -- cross-references, generated from the code --
 ; Called by: AlbumPage_DrawChoiceA, AlbumPage_DrawChoiceB, AlbumPage_DrawDown, AlbumPage_DrawUp,
 ;     AnimEd_Ctx0_Decor_RowLoop, AnimEd_Ctx1_BorderSprite, AnimEd_Ctx1_Decor, AnimEd_Ctx2_BorderSprite (+ 59 more)
@@ -8719,7 +8917,9 @@ Oam_AddMeta_B01_4000::
 
 ; ================================================================================================================
 ; Oam_AddMeta_Common
-; The shared tail of the sprite-list adders: copies the 4-byte records with the offsets added.
+; The shared tail of the four adders: a sprite list is 4-byte OAM records (Y, X, tile, attributes) ended by a Y of
+; $80; each is copied to `wOamShadow` at `hOamCursor` with C added to Y and B to X, and the cursor moves on. There
+; is no check against the 40-sprite limit. Restores the ROM bank and BC, DE, HL.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Oam_AddMeta_B01_5D2B, Oam_AddMeta_B02_52BD, Oam_AddMeta_B02_6F16
 ; Reads: hOamCursor
@@ -8772,13 +8972,14 @@ jr_000_25e6:
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B02_6F16_Dead
-; A variant of the adder that also adds B to the tile numbers; unreferenced.
+; The adder with a tile offset (D added to each tile number, read back from the stack), table OamPtrTbl_B02_6E4B
+; (Japanese ROM); unreferenced.
 ; -- cross-references, generated from the code --
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: variant of the adder that also adds B to the tile number; unreferenced; L3 unref: no routine of this build names
+; I: variant of the adder that also adds D to the tile number; unreferenced; L3 unref: no routine of this build names
 ; it; evidence I (2026-11-02): the Japanese label Oam_AddMetaTile_B02_6E4B_Dead (00:24F1) is I; that something is
 ; never used rests on the absence of evidence (the Japanese convention)
 Oam_AddMetaTile_B02_6F16_Dead::
@@ -8800,13 +9001,14 @@ Oam_AddMetaTile_B02_6F16_Dead::
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B02_52BD
-; The adder with a tile offset B, table 02:5272 (one caller, the credits).
+; The adder with a tile offset, table OamPtrTbl_B02_5272 (Japanese ROM): like `Oam_AddMeta_Common`, and D (the
+; caller's, read back from the stack) is added to each tile number. One caller, the credits scroll.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State16_CreditsScroll
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; ================================================================================================================
-; C: variant that also adds B to the tile number (one caller 09:5046)
+; C: variant that also adds D to the tile number (one caller 09:5046)
 Oam_AddMetaTile_B02_52BD::
     push bc                                       ; $260C
     push de                                       ; $260D
@@ -8826,7 +9028,7 @@ Oam_AddMetaTile_B02_52BD::
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B01_5D2B_Dead
-; The adder with a tile offset, table 01:5D47; unreferenced.
+; The adder with a tile offset D, table OamPtrTbl_B01_5D47 (Japanese ROM); unreferenced.
 ; -- cross-references, generated from the code --
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
@@ -8854,7 +9056,7 @@ Oam_AddMetaTile_B01_5D2B_Dead::
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B01_4000_Dead
-; The adder with a tile offset, table 01:4000; unreferenced.
+; The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced.
 ; -- cross-references, generated from the code --
 ; Reads: hOamCursor, hRomBankShadow
 ; Writes: hOamCursor, hRomBankShadow
@@ -8903,7 +9105,7 @@ jr_000_265f:
     inc de                                        ; $266A
     ld a, [de]                                    ; $266B
     push hl                                       ; $266C
-    ld hl, sp+$07                                 ; $266D
+    ld hl, sp+$07                                 ; $266D  the caller's D, pushed at the entry
     add [hl]                                      ; $266F
     pop hl                                        ; $2670
     ld [hl+], a                                   ; $2671
@@ -11054,17 +11256,25 @@ Unused_Str_MainPass::
 ; ================================================================================================================
 ; C: far-jumped from the reset code; runs the self-test
 Main_Entry::
+    ; Key auto-repeat: first repeat after 11 frames, then every 4.
     ld a, $0b                                     ; $2F94
     ldh [hKeyRepeatDelay], a                      ; $2F96
     ld a, $04                                     ; $2F98
     ldh [hKeyRepeatPeriod], a                     ; $2F9A
+
+    ; The camera boot, `Cam_BootSelfTest_Entry` (far call, A = 4).
     ldh [hFarcallAArg], a                         ; $2F9C
     farcall Cam_BootSelfTest_Entry                ; $2F9E
+
+    ; First mode: the title screens (state 0), photo 0.
     ld a, MODE_TITLE_SCREENS                      ; $2FA6
     ld [wMode], a                                 ; $2FA8
     xor a                                         ; $2FAB
     ld [wState], a                                ; $2FAC
     ld [wPhotoIndex], a                           ; $2FAF
+
+    ; Clear the menu cursors and the remembered choices of the modes ($21 bytes from `wMode1CursorA`, $17 from
+    ; `wCategoryPosB`, 8 from `wCompose4Cursor`, and the single options).
     ld hl, wMode1CursorA                          ; $2FB2
     ld b, $21                                     ; $2FB5
 
@@ -11102,6 +11312,8 @@ jr_000_2fc9:
     ld [wMenuItem], a                             ; $2FEB
     ld [wMenuUpCol], a                            ; $2FEE
     ld [wMenuSelUpper], a                         ; $2FF1
+
+    ; Defaults: play option B 1, pen speed 1, pen size 1; no burst photo picked ($FF x 4).
     ld a, $01                                     ; $2FF4
     ld [wPlayOptB], a                             ; $2FF6
     ld [wPenSpeed], a                             ; $2FF9
@@ -11111,11 +11323,16 @@ jr_000_2fc9:
     ld [wBurstPhotos + $1], a                     ; $3004
     ld [wBurstPhotos + $2], a                     ; $3007
     ld [wBurstPhotos + $3], a                     ; $300A
+
+    ; The category positions from ROM ($14 bytes), a print margin of 3, and the A + B + Start + Select soft reset
+    ; allowed from now on.
     farcopy Mem_CopyFromBank, Stamp_CategoryPosInitTbl, wCategoryPosA, $0014 ; $300D
     ld a, $03                                     ; $301B
     ld [wPrintMarginLines], a                     ; $301D
     ld a, $01                                     ; $3020
     ld [wSoftResetEnable], a                      ; $3022
+
+    ; No photo in the album: photo index 0.
     ld a, [wPhotoCount]                           ; $3025
     and a                                         ; $3028
     jr nz, Main_Loop                              ; $3029
@@ -11143,8 +11360,7 @@ Main_Loop::
 
 ; ================================================================================================================
 ; Mode_Dispatch
-; Runs the handler of mode A: a table of 3-byte entries (address, bank) read inline after the call
-; (`Call_InlineTable3`). Called once per frame by `Main_Loop`.
+; Calls the handler of the current mode `wMode` in its bank, from `Mode_Table` (through `Call_InlineTable3`).
 ; -- cross-references, generated from the code --
 ; Called by: Main_Loop
 ; Calls: Call_InlineTable3

@@ -915,7 +915,7 @@ bank,addr,name,conf,note,source
 00,1aa4,Prn_Unused1AA4,C,unreferenced; L3 unref: no routine of this build names it,checked4: port JP 00:19A2
 00,1bed,Prn_SendBreak_Dead,C,unreferenced; L3 unref: no routine of this build names it,checked4: port JP 00:1AEB
 00,1fe0,Blit_MaskTbl_Copy_Dead,C,16 bytes identical to 1FA2; no reader found; L3 unref: no routine of this build names it,checked4: port JP 00:1EDE
-00,25f3,Oam_AddMetaTile_B02_6F16_Dead,C,variant of the adder that also adds B to the tile number; unreferenced; L3 unref: no routine of this build names it,checked4: port JP 00:24F1
+00,25f3,Oam_AddMetaTile_B02_6F16_Dead,C,variant of the adder that also adds D to the tile number; unreferenced; L3 unref: no routine of this build names it,checked4: port JP 00:24F1
 00,2625,Oam_AddMetaTile_B01_5D2B_Dead,C,variant with tile offset; unreferenced; L3 unref: no routine of this build names it,checked4: port JP 00:2523
 00,263e,Oam_AddMetaTile_B01_4000_Dead,C,variant with tile offset; unreferenced; L3 unref: no routine of this build names it,checked4: port JP 00:253C
 00,2f8a,Unused_Str_MainPass,C,"ASCII 'MAIN PASS',0 right after Delay_BC; no immediate load of its address in the trace; L3 unref: no routine of this build names it",checked4: port JP 00:2E88

@@ -594,7 +594,7 @@ Cam_MainDispatch_EnterBand1::
     ld [wCamA004Shadow], a                        ; $4B18
     ld [$a004], a                                 ; $4B1B
     ld a, [wCamBootO + $1]                        ; $4B1E
-    set 7, a                                      ; $4B21
+    set 7, a                                      ; $4B21  Z = 10: zero-point calibration for a positive signal
     ld [wCamA005Shadow], a                        ; $4B23
     ld [$a005], a                                 ; $4B26
     jp Jump_004_4ceb                              ; $4B29
@@ -641,6 +641,8 @@ Cam_MainDispatch_Band1::
     set 7, a                                      ; $4B60
     ld [wCamA005Shadow], a                        ; $4B62
     ld [$a005], a                                 ; $4B65
+
+    ; Rebuild the dither matrix for the new band id (B) and the CONTRAST row (C).
     ld a, [wCamGainSel]                           ; $4B68
     ld b, a                                       ; $4B6B
     ld a, [wCamContrastRow]                       ; $4B6C
@@ -989,6 +991,8 @@ jr_004_4d2b:
 ; ================================================================================================================
 ; C: same code as the Japanese Cam_Dither_RampB (0A:4306, 262 bytes, masked match)
 Cam_Dither_RampB::
+    ; Threshold 1 of every cell, from anchors a -> b. BC = (b - a) x 16 as an 8.8 step of (b - a) / 16; four additions
+    ; make one level, (b - a) / 4.
     ld a, [wDitherParams]                         ; $4D46
     ld b, a                                       ; $4D49
     ld a, [wDitherParams + $1]                    ; $4D4A
@@ -1003,7 +1007,7 @@ Cam_Dither_RampB::
     ld l, $00                                     ; $4D58
     ld a, [wDitherParams]                         ; $4D5A
     ld h, a                                       ; $4D5D
-    ld [$a006], a                                 ; $4D5E
+    ld [$a006], a                                 ; $4D5E  level 0: cells 0, 4, 1, 5 (the top-left block)
     ld [$a012], a                                 ; $4D61
     ld [$a009], a                                 ; $4D64
     ld [$a015], a                                 ; $4D67
@@ -1012,7 +1016,7 @@ Cam_Dither_RampB::
     add hl, bc                                    ; $4D6C
     add hl, bc                                    ; $4D6D
     ld a, h                                       ; $4D6E
-    ld [$a024], a                                 ; $4D6F
+    ld [$a024], a                                 ; $4D6F  level 1: cells 10, 14, 11, 15 (bottom-right)
     ld [$a030], a                                 ; $4D72
     ld [$a027], a                                 ; $4D75
     ld [$a033], a                                 ; $4D78
@@ -1021,7 +1025,7 @@ Cam_Dither_RampB::
     add hl, bc                                    ; $4D7D
     add hl, bc                                    ; $4D7E
     ld a, h                                       ; $4D7F
-    ld [$a01e], a                                 ; $4D80
+    ld [$a01e], a                                 ; $4D80  level 2: cells 8, 12, 9, 13 (bottom-left)
     ld [$a02a], a                                 ; $4D83
     ld [$a021], a                                 ; $4D86
     ld [$a02d], a                                 ; $4D89
@@ -1030,10 +1034,12 @@ Cam_Dither_RampB::
     add hl, bc                                    ; $4D8E
     add hl, bc                                    ; $4D8F
     ld a, h                                       ; $4D90
-    ld [$a00c], a                                 ; $4D91
+    ld [$a00c], a                                 ; $4D91  level 3: cells 2, 6, 3, 7 (top-right)
     ld [$a018], a                                 ; $4D94
     ld [$a00f], a                                 ; $4D97
     ld [$a01b], a                                 ; $4D9A
+
+    ; Threshold 2 of every cell, from anchors b -> c, same block order.
     ld a, [wDitherParams + $1]                    ; $4D9D
     ld b, a                                       ; $4DA0
     ld a, [wDitherParams + $2]                    ; $4DA1
@@ -1079,6 +1085,8 @@ Cam_Dither_RampB::
     ld [$a019], a                                 ; $4DEB
     ld [$a010], a                                 ; $4DEE
     ld [$a01c], a                                 ; $4DF1
+
+    ; Threshold 3 of every cell, from anchors c -> d, same block order.
     ld a, [wDitherParams + $2]                    ; $4DF4
     ld b, a                                       ; $4DF7
     ld a, [wDitherParams + $3]                    ; $4DF8
@@ -1147,7 +1155,7 @@ Cam_Dither_Flat::
     ld c, a                                       ; $4E56
     ld a, [wDitherParams + $2]                    ; $4E57
     ld d, a                                       ; $4E5A
-    ld e, $10                                     ; $4E5B
+    ld e, $10                                     ; $4E5B  16 cells
 
 jr_004_4e5d:
     ld a, b                                       ; $4E5D
@@ -1175,6 +1183,8 @@ jr_004_4e5d:
 ; ================================================================================================================
 ; C: same code as the Japanese Cam_Dither_RampA (0A:4427, 307 bytes, masked match)
 Cam_Dither_RampA::
+    ; Threshold 1 of the 16 cells, from anchors a -> b: BC = (b - a) / 16 as an 8.8 step, one addition per level, the
+    ; cells written in level order.
     ld a, [wDitherParams]                         ; $4E67
     ld b, a                                       ; $4E6A
     ld a, [wDitherParams + $1]                    ; $4E6B
@@ -1189,19 +1199,19 @@ Cam_Dither_RampA::
     ld l, $00                                     ; $4E79
     ld a, [wDitherParams]                         ; $4E7B
     ld h, a                                       ; $4E7E
-    ld [$a006], a                                 ; $4E7F
+    ld [$a006], a                                 ; $4E7F  level 0: cell 0
     add hl, bc                                    ; $4E82
     ld a, h                                       ; $4E83
-    ld [$a024], a                                 ; $4E84
+    ld [$a024], a                                 ; $4E84  level 1: cell 10
     add hl, bc                                    ; $4E87
     ld a, h                                       ; $4E88
-    ld [$a01e], a                                 ; $4E89
+    ld [$a01e], a                                 ; $4E89  level 2: cell 8
     add hl, bc                                    ; $4E8C
     ld a, h                                       ; $4E8D
-    ld [$a00c], a                                 ; $4E8E
+    ld [$a00c], a                                 ; $4E8E  level 3: cell 2
     add hl, bc                                    ; $4E91
     ld a, h                                       ; $4E92
-    ld [$a015], a                                 ; $4E93
+    ld [$a015], a                                 ; $4E93  level 4: cell 5
     add hl, bc                                    ; $4E96
     ld a, h                                       ; $4E97
     ld [$a033], a                                 ; $4E98
@@ -1235,6 +1245,8 @@ Cam_Dither_RampA::
     add hl, bc                                    ; $4EC8
     ld a, h                                       ; $4EC9
     ld [$a00f], a                                 ; $4ECA
+
+    ; Threshold 2 of the 16 cells, from anchors b -> c, same cell order.
     ld a, [wDitherParams + $1]                    ; $4ECD
     ld b, a                                       ; $4ED0
     ld a, [wDitherParams + $2]                    ; $4ED1
@@ -1295,6 +1307,8 @@ Cam_Dither_RampA::
     add hl, bc                                    ; $4F2E
     ld a, h                                       ; $4F2F
     ld [$a010], a                                 ; $4F30
+
+    ; Threshold 3 of the 16 cells, from anchors c -> d, same cell order.
     ld a, [wDitherParams + $2]                    ; $4F33
     ld b, a                                       ; $4F36
     ld a, [wDitherParams + $3]                    ; $4F37
@@ -1475,9 +1489,11 @@ jr_004_500a:
 ; C: same code as the Japanese Cam_Calib_ValidityCheck (0A:45C9, 70 bytes, masked match)
 Cam_Calib_ValidityCheck::
     call Cam_CalibVector_VerifyChecksum           ; $500B
-    or a                                          ; $500E
+    or a                                          ; $500E  A = 0: a copy was loaded (or repaired)
     jr z, jr_004_504d                             ; $500F
 
+    ; No usable copy (both checksums bad, or both good but different): the default vector 7E 7F 7F 7F 7E 7D 7E 7E 7D
+    ; 7E 7D 6A, in WRAM only.
     ld a, $7e                                     ; $5011
     ld [wCamCalibVector], a                       ; $5013
     ld a, $7f                                     ; $5016
@@ -1714,7 +1730,7 @@ jr_004_5124:
 ; C: same code as the Japanese Cam_Calib_CopyToSram (0A:46E1, 28 bytes, masked match)
 Cam_Calib_CopyToSram::
     ld a, $0a                                     ; $5131
-    ld [rRAMG], a                                 ; $5133
+    ld [rRAMG], a                                 ; $5133  enable SRAM writes
     ld de, wCamCalibVector                        ; $5136
     ld b, $0c                                     ; $5139
 
@@ -1730,7 +1746,7 @@ jr_004_513b:
     ldh a, [hScratchC]                            ; $5144
     ld [hl], a                                    ; $5146
     ld a, $00                                     ; $5147
-    ld [rRAMG], a                                 ; $5149
+    ld [rRAMG], a                                 ; $5149  disable SRAM writes
     ret                                           ; $514C
 
 
@@ -2469,7 +2485,7 @@ Cam_ORegister_SAR_Tail::
     ld a, $a0                                     ; $564A
     ld [wCamA005Shadow], a                        ; $564C
     ld [$a005], a                                 ; $564F
-    ld a, $06                                     ; $5652
+    ld a, $06                                     ; $5652  six captures
     ldh [hScratchB], a                            ; $5654
 
 jr_004_5656:
@@ -2493,6 +2509,7 @@ jr_004_565e:
 jr_004_5672:
     ld hl, Cam_ORegSAR_Table_Below                ; $5672
 
+    ; Next reg 0 = table[O], O = reg 0 bits 5-0.
 jr_004_5675:
     ld a, [wCamA005Shadow]                        ; $5675
     and $3f                                       ; $5678
@@ -2829,8 +2846,9 @@ jr_004_58c5:
     ld a, $09                                     ; $58CC
     call Cam_CountBrightSamples                   ; $58CE
     and a                                         ; $58D1
-    jp z, Cam_ThresholdConverge_Up                ; $58D2
+    jp z, Cam_ThresholdConverge_Up                ; $58D2  fails at $80: scan upwards
 
+    ; Passed at $80: t - 1 per capture while the H = 9 test passes (stops at 1).
 jr_004_58d5:
     ldh a, [hDiffOrValue]                         ; $58D5
     dec a                                         ; $58D7
@@ -2865,10 +2883,12 @@ jr_004_58f6:
     and a                                         ; $5902
     jr nz, jr_004_58d5                            ; $5903
 
+    ; t1 = the first t that failed.
 jr_004_5905:
     ldh a, [hDiffOrValue]                         ; $5905
     ldh [hPrevOrSign], a                          ; $5907
 
+    ; t - 1 per capture while the H = 8 test passes (stops at 0).
 jr_004_5909:
     ldh a, [hDiffOrValue]                         ; $5909
     dec a                                         ; $590B
@@ -2902,6 +2922,7 @@ jr_004_5928:
     and a                                         ; $5934
     jr nz, jr_004_5909                            ; $5935
 
+    ; Result = (t1 + t2) / 2.
 jr_004_5937:
     ldh a, [hDiffOrValue]                         ; $5937
     ld c, a                                       ; $5939
@@ -2964,6 +2985,7 @@ jr_004_596b:
     and a                                         ; $5977
     jr z, Cam_ThresholdConverge_Up                ; $5978
 
+    ; t1 = the first t that passed; then down while H = 8 passes.
 jr_004_597a:
     ldh a, [hDiffOrValue]                         ; $597A
     ldh [hPrevOrSign], a                          ; $597C
@@ -3001,6 +3023,7 @@ jr_004_599d:
     and a                                         ; $59A9
     jr nz, jr_004_597e                            ; $59AA
 
+    ; Result = (t1 + t2) / 2.
 jr_004_59ac:
     ldh a, [hDiffOrValue]                         ; $59AC
     ld c, a                                       ; $59AE
@@ -3121,6 +3144,7 @@ jr_004_5a08:
 ; ================================================================================================================
 ; C: same code as the Japanese Cam_PopcountSampleLoop (0A:4FBD, 212 bytes, masked match)
 Cam_PopcountSampleLoop::
+    ; Loop 1: 10 passes; in each, 12 reads stepping +22 or +6 bytes (a read takes 2 bytes, then +20 or +4).
     ld a, $0a                                     ; $5A28
     ldh [hScratchA], a                            ; $5A2A
 
@@ -3181,6 +3205,9 @@ jr_004_5a2c:
     ld d, h                                       ; $5A8D
     ld e, l                                       ; $5A8E
     call Cam_PopcountSampleLoop_inner             ; $5A8F
+
+    ; Next pass: + $4F after the last read (a step of $103 from the pass's first read: one tile row down, + 3 rows
+    ; inside the tile, odd every second pass).
     ld hl, $004f                                  ; $5A92
     add hl, de                                    ; $5A95
     ld d, h                                       ; $5A96
@@ -3236,7 +3263,7 @@ jr_004_5aac:
     ld d, h                                       ; $5AE9
     ld e, l                                       ; $5AEA
     call Cam_PopcountSampleLoop_inner             ; $5AEB
-    ld hl, $0084                                  ; $5AEE
+    ld hl, $0084                                  ; $5AEE  next pass of loop 2
     add hl, de                                    ; $5AF1
     ld d, h                                       ; $5AF2
     ld e, l                                       ; $5AF3

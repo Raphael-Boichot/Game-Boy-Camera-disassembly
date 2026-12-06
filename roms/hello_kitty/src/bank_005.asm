@@ -4399,7 +4399,8 @@ jr_005_5eb9:
 
 ; ================================================================================================================
 ; Blit_MakePatchEntry
-; Blitter: Computes the tile address for one cell through the row table 00:2170 and stores a patch record.
+; One patch record at DE for the pixel (B, C): the VRAM address of the tile row (Blit_TileRowPtrTbl (Japanese ROM)
+; row C / 8, column B / 8, plus 2 x (C mod 8)); DE moves on 5 bytes (the masks are filled later).
 ; -- cross-references, generated from the code --
 ; Called by: Blit_BuildPatchList
 ; ================================================================================================================
@@ -4443,7 +4444,8 @@ Blit_MakePatchEntry::
 
 ; ================================================================================================================
 ; Blit_BuildPatchList
-; Blitter: Builds the 5-byte patch list at $C800 for the destination rectangle.
+; Fills `wBlitPatchList`: for each of the height's pixel rows, one record per destination tile ((x mod 8 + width -
+; 1) / 8 + 1 tiles); ends with a 0 address.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_BlitOnPhoto
 ; Calls: Blit_MakePatchEntry
@@ -4583,7 +4585,9 @@ Stamp_SetShiftMasks_Tbl5F86::
 
 ; ================================================================================================================
 ; Blit_ApplyPatchList
-; Blitter: Applies the $C800 patch list to the tile buffer.
+; Writes `wBlitPatchList` to VRAM: for each record, the two bytes of the tile row become (byte AND mask) OR plane
+; byte; each write waits for a line between 32 and 135 and for HBlank, so it can run with the screen on. A 0
+; address ends the list.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_BlitOnPhoto
 ; ================================================================================================================
