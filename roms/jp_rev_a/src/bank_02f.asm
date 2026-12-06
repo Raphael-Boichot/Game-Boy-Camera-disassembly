@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $02f", ROMX[$4000], BANK[$2f]
 
+
+; ================================================================================================================
+; StampCat01_Mask
+; -- cross-references, generated from the code --
+; Listed in: Stamp_IconSrcMaskTbl
+; ================================================================================================================
 ; C: 1bpp mask of stamp category 1 (45 items x $80 B), record 1 of 04:548B
 StampCat01_Mask::
     db $8f, $03, $00, $00, $00, $80, $80, $80, $ff, $ff, $7f, $07, $00, $00, $00, $00
@@ -370,9 +376,22 @@ StampCat01_Mask::
     ; padding
     ds $175, $00
 
+
+; ================================================================================================================
+; Sheet_MiscellaneousStampsJpn_2F_57F5
+; -- cross-references, generated from the code --
+; Data: binary (11 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 116 tiles
 Sheet_MiscellaneousStampsJpn_2F_57F5::
     INCBIN "data/bank_2f/Sheet_MiscellaneousStampsJpn_2F_57F5.bin" ; $57F5, 11 bytes
+
+; ================================================================================================================
+; StampCat16_Symbols_Gfx
+; -- cross-references, generated from the code --
+; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
+; ================================================================================================================
 ; C: stamp category 16: symbols (suits, stars, currency, line pieces, arrows), 65 items x $40 B
 StampCat16_Symbols_Gfx::
     db $00, $00, $7f, $7f, $7f, $7f, $7f, $7f, $7f, $7f, $7f, $7f, $7f, $7f, $7f, $7f
@@ -639,6 +658,12 @@ StampCat16_Symbols_Gfx::
     ; padding
     ds $7c0, $00
 
+
+; ================================================================================================================
+; StampCat10_11_Digits_Gfx
+; -- cross-references, generated from the code --
+; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
+; ================================================================================================================
 ; C: stamp categories 10 and 11 (same graphics, different mask fill): digits 0-9 and kanji numerals, 20 items x $40 B
 StampCat10_11_Digits_Gfx::
     db $00, $00, $00, $00, $00, $00, $02, $01, $02, $07, $06, $0c, $1c, $08, $0c, $18

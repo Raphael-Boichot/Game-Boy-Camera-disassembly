@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $03f", ROMX[$4000], BANK[$3f]
 
+
+; ================================================================================================================
+; BankNumber_3F_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_3F_4000::
     db $3f
 
+
+; ================================================================================================================
+; Leftover_3F_4001_PcRam
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 16382 bytes (3F:4001-7FFE), a leftover run that shares a 16-byte piece (at 3F:4001) with the
 ; PC memory at 3D:4001 (Leftover_3D_4001_PcRam); nothing in this build reads, runs or explains it (owner 2026-11-23: a
 ; similarity with PC memory elsewhere makes the run PC memory)
@@ -78,6 +91,13 @@ Leftover_3F_4001_PcRam::
     ; padding
     ds $f06, $00
 
+
+; ================================================================================================================
+; BankNumber_3F_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_3F_7FFF::
     db $3f

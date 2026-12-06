@@ -4,11 +4,25 @@
 
 SECTION "ROM Bank $009", ROMX[$4000], BANK[$9]
 
+
+; ================================================================================================================
+; ScrollEngine_Step
+; -- cross-references, generated from the code --
+; Called by: Mode08_State16_CreditsScroll
+; Reads: wScrollSubstate
+; ================================================================================================================
 ; C: credits text scroller: dispatch on C00E (11 substates)
 ScrollEngine_Step::
     ld a, [wScrollSubstate]                       ; $4000
     rst Rst18_JumpTable                           ; $4003
 
+
+; ================================================================================================================
+; ScrollEngine_SubstateTbl
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C
 ScrollEngine_SubstateTbl::
     dw ScrollEngine_Sub0_Reset
@@ -23,6 +37,14 @@ ScrollEngine_SubstateTbl::
     dw ScrollEngine_SubA_ScanRowTypes
     dw ScrollEngine_Sub9_Nop
 
+
+; ================================================================================================================
+; ScrollEngine_Sub0_Reset
+; -- cross-references, generated from the code --
+; Writes: wScrollBufWriteRow, wScrollSrcRow
+; Takes the address of: wScrollSubstate
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C
 ScrollEngine_Sub0_Reset::
     xor a                                         ; $401A
@@ -33,6 +55,16 @@ ScrollEngine_Sub0_Reset::
     ret                                           ; $4025
 
 
+
+; ================================================================================================================
+; ScrollEngine_Sub1_FetchRow
+; -- cross-references, generated from the code --
+; Calls: ScrollEngine_CopyRowRecords, ScrollEngine_RowToOffset
+; Reads: wScrollBufWriteRow, wScrollSrcRow
+; Writes: wScrollDispRow, wScrollSrcRow
+; Takes the address of: wScrollRowBuf, wScrollSubstate
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C: copy a band record from the bank-$29 script into the row buffer
 ScrollEngine_Sub1_FetchRow::
     ld a, [wScrollBufWriteRow]                    ; $4026
@@ -57,6 +89,16 @@ ScrollEngine_Sub1_FetchRow::
     ret                                           ; $4052
 
 
+
+; ================================================================================================================
+; ScrollEngine_Sub2_ReadRecord
+; -- cross-references, generated from the code --
+; Calls: ScrollEngine_RowToOffset
+; Reads: wScrollDispRow, wScrollRecFlag
+; Writes: wScrollBgRow, wScrollRecFlag, wScrollRecPause, wScrollRecType, wScrollStopRow, wScrollSubstate
+; Takes the address of: wScrollRowBuf, wScrollSubstate
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C
 ScrollEngine_Sub2_ReadRecord::
     ld a, [wScrollDispRow]                        ; $4053
@@ -89,6 +131,16 @@ jr_009_407e:
     ret                                           ; $4083
 
 
+
+; ================================================================================================================
+; ScrollEngine_Sub3_ScrollUp1
+; -- cross-references, generated from the code --
+; Calls: ScrollEngine_DrawRowUp1
+; Reads: wScrollDispRow, wScrollRecType
+; Writes: wScrollDispRow, wScrollSubstate
+; Takes the address of: wScrollSubstate
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C
 ScrollEngine_Sub3_ScrollUp1::
     call ScrollEngine_DrawRowUp1                  ; $4084
@@ -114,6 +166,16 @@ jr_009_409a:
     ret                                           ; $40A3
 
 
+
+; ================================================================================================================
+; ScrollEngine_Sub4_ScrollUp2
+; -- cross-references, generated from the code --
+; Calls: ScrollEngine_DrawRowUp2
+; Reads: wScrollDispRow, wScrollRecType
+; Writes: wScrollDispRow, wScrollSubstate
+; Takes the address of: wScrollSubstate
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C
 ScrollEngine_Sub4_ScrollUp2::
     call ScrollEngine_DrawRowUp2                  ; $40A4
@@ -140,6 +202,15 @@ jr_009_40bc:
     ret                                           ; $40C4
 
 
+
+; ================================================================================================================
+; ScrollEngine_Sub5_WaitOrEnd
+; -- cross-references, generated from the code --
+; Reads: hKeysHeld, wScrollDispRow, wScrollRecPause, wScrollRecType
+; Writes: wScrollDispRow, wScrollScriptDone, wScrollSubstate
+; Takes the address of: wScrollRecPause, wScrollSubstate
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C: pause counter; script end sets C004
 ScrollEngine_Sub5_WaitOrEnd::
     ldh a, [hKeysHeld]                            ; $40C5
@@ -191,11 +262,27 @@ jr_009_40fb:
     ld a, $0a                                     ; $4100
     ld [wScrollSubstate], a                       ; $4102
 
+
+; ================================================================================================================
+; ScrollEngine_Sub9_Nop
+; -- cross-references, generated from the code --
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C: ret
 ScrollEngine_Sub9_Nop::
     ret                                           ; $4105
 
 
+
+; ================================================================================================================
+; ScrollEngine_Sub6_ReadRecordB
+; -- cross-references, generated from the code --
+; Calls: ScrollEngine_RowToOffset
+; Reads: wScrollDispRow, wScrollRecFlag
+; Writes: wScrollBgRow, wScrollRecFlag, wScrollRecPause, wScrollRecType, wScrollStopRow, wScrollSubstate
+; Takes the address of: wScrollRowBuf, wScrollSubstate
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C
 ScrollEngine_Sub6_ReadRecordB::
     ld a, [wScrollDispRow]                        ; $4106
@@ -228,6 +315,16 @@ jr_009_4131:
     ret                                           ; $4136
 
 
+
+; ================================================================================================================
+; ScrollEngine_Sub7_ScrollUp1B
+; -- cross-references, generated from the code --
+; Calls: ScrollEngine_DrawRowUp1
+; Reads: wScrollDispRow, wScrollRecType
+; Writes: wScrollBufWriteRow, wScrollDispRow, wScrollSubstate
+; Takes the address of: wScrollSubstate
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C
 ScrollEngine_Sub7_ScrollUp1B::
     call ScrollEngine_DrawRowUp1                  ; $4137
@@ -253,6 +350,15 @@ jr_009_414d:
     ret                                           ; $4156
 
 
+
+; ================================================================================================================
+; ScrollEngine_Sub8_ScrollUp2B
+; -- cross-references, generated from the code --
+; Calls: ScrollEngine_DrawRowUp2
+; Reads: wScrollDispRow, wScrollRecType
+; Writes: wScrollBufWriteRow, wScrollDispRow, wScrollSubstate
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C
 ScrollEngine_Sub8_ScrollUp2B::
     call ScrollEngine_DrawRowUp2                  ; $4157
@@ -279,6 +385,16 @@ jr_009_416f:
     ret                                           ; $4178
 
 
+
+; ================================================================================================================
+; ScrollEngine_SubA_ScanRowTypes
+; -- cross-references, generated from the code --
+; Calls: ScrollEngine_ScanRowType
+; Reads: wScrollDispRow
+; Writes: wScrollBufWriteRow, wScrollDispRow, wScrollSubstate
+; Takes the address of: wScrollRowBuf
+; Listed in: ScrollEngine_SubstateTbl
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 ScrollEngine_SubA_ScanRowTypes::
@@ -343,6 +459,14 @@ jr_009_41ab:
     ret                                           ; $41BE
 
 
+
+; ================================================================================================================
+; ScrollEngine_ScanRowType
+; -- cross-references, generated from the code --
+; Called by: ScrollEngine_SubA_ScanRowTypes
+; Calls: ScrollEngine_RowToOffset, Vram_WriteByteSafe
+; Reads: wScrollDispRow
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 ScrollEngine_ScanRowType::
@@ -397,6 +521,16 @@ jr_009_41e3:
     ret                                           ; $41FE
 
 
+
+; ================================================================================================================
+; ScrollEngine_DrawRowUp1
+; -- cross-references, generated from the code --
+; Called by: ScrollEngine_Sub3_ScrollUp1, ScrollEngine_Sub7_ScrollUp1B
+; Calls: ScrollEngine_RowToOffset, Vram_CopyFromBank, Vram_FillFFSafe
+; Reads: wScrollBgRow, wScrollDispRow
+; Writes: wScrollBgRow
+; Takes the address of: wScrollRowBuf, wScrollStopRow
+; ================================================================================================================
 ; C: BG row $9800 + 32 * ((C012-1) and $1F)
 ScrollEngine_DrawRowUp1::
     ld a, [wScrollBgRow]                          ; $41FF
@@ -426,6 +560,16 @@ ScrollEngine_DrawRowUp1::
     ret                                           ; $4233
 
 
+
+; ================================================================================================================
+; ScrollEngine_DrawRowUp2
+; -- cross-references, generated from the code --
+; Called by: ScrollEngine_Sub4_ScrollUp2, ScrollEngine_Sub8_ScrollUp2B
+; Calls: ScrollEngine_RowToOffset, Vram_CopyFromBank, Vram_FillFFSafe
+; Reads: wScrollBgRow, wScrollDispRow
+; Writes: wScrollBgRow
+; Takes the address of: wScrollRowBuf, wScrollStopRow
+; ================================================================================================================
 ; C
 ScrollEngine_DrawRowUp2::
     ld a, [wScrollBgRow]                          ; $4234
@@ -459,6 +603,13 @@ ScrollEngine_DrawRowUp2::
     ret                                           ; $4271
 
 
+
+; ================================================================================================================
+; ScrollEngine_RowToOffset
+; -- cross-references, generated from the code --
+; Called by: ScrollEngine_DrawRowUp1, ScrollEngine_DrawRowUp2, ScrollEngine_ScanRowType,
+;     ScrollEngine_Sub1_FetchRow, ScrollEngine_Sub2_ReadRecord, ScrollEngine_Sub6_ReadRecordB
+; ================================================================================================================
 ; C: A * 32 in BC
 ScrollEngine_RowToOffset::
     swap a                                        ; $4272
@@ -473,11 +624,25 @@ ScrollEngine_RowToOffset::
     ret                                           ; $4280
 
 
+
+; ================================================================================================================
+; CommentEditor_Far
+; -- cross-references, generated from the code --
+; Called by: Mode09_State0C_CommentEdit, Mode0A_State0E_CommentEdit
+; Reads: wSubstate
+; ================================================================================================================
 ; C: photo comment / tag editor (4 substates); far call from the album
 CommentEditor_Far::
     ld a, [wSubstate]                             ; $4281
     rst Rst18_JumpTable                           ; $4284
 
+
+; ================================================================================================================
+; CommentEditor_SubstateTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte
 ; map)
 CommentEditor_SubstateTbl::
@@ -486,6 +651,17 @@ CommentEditor_SubstateTbl::
     dw CommentEditor_Sub2_Edit
     dw CommentEditor_Sub3_Exit
 
+
+; ================================================================================================================
+; CommentEditor_Sub0_Init
+; -- cross-references, generated from the code --
+; Calls: CommentCard_DrawBirthDate_Far, CommentCard_DrawBlood_Far, CommentCard_DrawComment_Far,
+;     CommentCard_DrawCopyBadge_Far, CommentCard_DrawCounters_Far, CommentCard_DrawGender_Far,
+;     CommentCard_DrawOwnerName_Far, CommentCard_DrawPhotoNumber_Far (+ 5 more)
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, hWxShadow, hWyShadow, wCmtCtrl, wCmtCursor (+ 3 more)
+; Takes the address of: wSubstate
+; Listed in: CommentEditor_SubstateTbl
+; ================================================================================================================
 ; C
 CommentEditor_Sub0_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $428D
@@ -543,6 +719,16 @@ CommentEditor_Sub0_Init::
     jp Far_Call_Return                            ; $4386
 
 
+
+; ================================================================================================================
+; CommentEditor_Sub1_SlideIn
+; -- cross-references, generated from the code --
+; Calls: CommentEditor_LoadGridPage, CommentEditor_SlidePanelIn
+; Reads: hKeysNew
+; Writes: wAbResult, wSubstate
+; Takes the address of: wSubstate
+; Listed in: CommentEditor_SubstateTbl
+; ================================================================================================================
 ; C: Start slides the panel in
 CommentEditor_Sub1_SlideIn::
     ldh a, [hKeysNew]                             ; $4389
@@ -567,6 +753,16 @@ jr_009_439c:
     jp Far_Call_Return                            ; $43AB
 
 
+
+; ================================================================================================================
+; CommentEditor_Sub2_Edit
+; -- cross-references, generated from the code --
+; Calls: CommentEditor_DispatchControl, CommentEditor_DrawCaret, CommentEditor_DrawGridCursor,
+;     CommentEditor_DrawTextCursor, CommentEditor_ReadDirections, CommentEditor_SlidePanelOut, Oam_ClearShadow
+; Reads: hKeysNew
+; Takes the address of: wSubstate
+; Listed in: CommentEditor_SubstateTbl
+; ================================================================================================================
 ; C: character grid; cursor; delete and arrows
 CommentEditor_Sub2_Edit::
     call CommentEditor_ReadDirections             ; $43AE
@@ -586,6 +782,12 @@ CommentEditor_Sub2_Edit::
     jp Far_Call_Return                            ; $43CF
 
 
+
+; ================================================================================================================
+; CommentEditor_Sub3_Exit
+; -- cross-references, generated from the code --
+; Listed in: CommentEditor_SubstateTbl
+; ================================================================================================================
 ; C
 CommentEditor_Sub3_Exit::
     screen_off                                    ; $43D2
@@ -593,6 +795,13 @@ CommentEditor_Sub3_Exit::
     jp Far_Call_Return                            ; $43DC
 
 
+
+; ================================================================================================================
+; CommentEditor_DispatchControl
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub2_Edit
+; Reads: wCmtCtrl
+; ================================================================================================================
 ; C: cmt_ctrl: 0 grid; 1 delete; 2 left; 3 right
 CommentEditor_DispatchControl::
     ld a, [wCmtCtrl]                              ; $43DF
@@ -607,6 +816,13 @@ CommentEditor_DispatchControl::
     jp hl                                         ; $43EE
 
 
+
+; ================================================================================================================
+; CommentEditor_ControlJumpTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: CommentEditor_DispatchControl
+; ================================================================================================================
 ; C: C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte
 ; map)
 CommentEditor_ControlJumpTbl::
@@ -615,6 +831,15 @@ CommentEditor_ControlJumpTbl::
     dw CommentEditor_CtrlLeft
     dw CommentEditor_CtrlRight
 
+
+; ================================================================================================================
+; CommentEditor_CtrlGrid
+; -- cross-references, generated from the code --
+; Calls: CommentEditor_DrawChar
+; Reads: hKeysNew, wCmtCursor, wCmtGridCell
+; Takes the address of: wTagComment
+; Listed in: CommentEditor_ControlJumpTbl
+; ================================================================================================================
 ; C: A types the character under the cursor
 CommentEditor_CtrlGrid::
     ldh a, [hKeysNew]                             ; $43F7
@@ -634,6 +859,16 @@ CommentEditor_CtrlGrid::
     jp CommentEditor_StepCursorRight              ; $4415
 
 
+
+; ================================================================================================================
+; CommentEditor_CtrlDelete
+; -- cross-references, generated from the code --
+; Calls: CommentEditor_DrawChar
+; Reads: hKeysNewRepeat, wCmtCursor
+; Writes: wCmtCursor
+; Takes the address of: wTagComment
+; Listed in: CommentEditor_ControlJumpTbl
+; ================================================================================================================
 ; C
 CommentEditor_CtrlDelete::
     ldh a, [hKeysNewRepeat]                       ; $4418
@@ -658,12 +893,27 @@ CommentEditor_CtrlDelete::
     ret                                           ; $443C
 
 
+
+; ================================================================================================================
+; CommentEditor_CtrlRight
+; -- cross-references, generated from the code --
+; Reads: hKeysNewRepeat
+; Listed in: CommentEditor_ControlJumpTbl
+; ================================================================================================================
 ; C: cursor limit $1A
 CommentEditor_CtrlRight::
     ldh a, [hKeysNewRepeat]                       ; $443D
     bit PADB_A, a                                 ; $443F
     ret z                                         ; $4441
 
+
+; ================================================================================================================
+; CommentEditor_StepCursorRight
+; -- cross-references, generated from the code --
+; Jumped to from: CommentEditor_CtrlGrid
+; Reads: wCmtCursor
+; Writes: wCmtCursor
+; ================================================================================================================
 ; C: moves the text cursor $DA91 one place right (limit $1A, sfx $21); the second half of CommentEditor_CtrlRight,
 ; also reached after a character was typed (branch target; code read 2026-10-19)
 CommentEditor_StepCursorRight::
@@ -677,6 +927,14 @@ CommentEditor_StepCursorRight::
     ret                                           ; $4453
 
 
+
+; ================================================================================================================
+; CommentEditor_CtrlLeft
+; -- cross-references, generated from the code --
+; Reads: hKeysNewRepeat, wCmtCursor
+; Writes: wCmtCursor
+; Listed in: CommentEditor_ControlJumpTbl
+; ================================================================================================================
 ; C
 CommentEditor_CtrlLeft::
     ldh a, [hKeysNewRepeat]                       ; $4454
@@ -693,6 +951,14 @@ CommentEditor_CtrlLeft::
     ret                                           ; $4469
 
 
+
+; ================================================================================================================
+; CommentEditor_DrawTextCursor
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub2_Edit
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: blinking sprite $7D
 CommentEditor_DrawTextCursor::
     ldh a, [hFrameCounter]                        ; $446A
@@ -705,6 +971,14 @@ CommentEditor_DrawTextCursor::
     ret                                           ; $4477
 
 
+
+; ================================================================================================================
+; CommentEditor_DrawCaret
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub2_Edit
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: hFrameCounter, wCmtCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 CommentEditor_DrawCaret::
@@ -736,6 +1010,14 @@ jr_009_4486:
     ret                                           ; $449D
 
 
+
+; ================================================================================================================
+; CommentEditor_DrawGridCursor
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub2_Edit
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: hFrameCounter, wCmtCtrl, wCmtGridCell, wCmtGridRow
+; ================================================================================================================
 ; C
 CommentEditor_DrawGridCursor::
     ld a, [wCmtCtrl]                              ; $449E
@@ -790,6 +1072,13 @@ jr_009_44c3:
     ret                                           ; $44DE
 
 
+
+; ================================================================================================================
+; CommentEditor_DrawGridCursor_Tbl44DF
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; Address taken by: CommentEditor_DrawGridCursor
+; ================================================================================================================
 ; C: auto: 26 bytes, bytes; referenced by CommentEditor_DrawGridCursor. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 0A)
@@ -797,6 +1086,16 @@ CommentEditor_DrawGridCursor_Tbl44DF::
     db $57, $87, $67, $87, $77, $87, $5c, $0f, $5c, $27, $5c, $3f, $5c, $57, $5c, $6f
     db $75, $0f, $75, $27, $75, $3f, $75, $57, $75, $6f
 
+
+; ================================================================================================================
+; CommentEditor_ReadDirections
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub2_Edit
+; Calls: CommentEditor_GridRowDown, CommentEditor_GridRowUp
+; Reads: hKeysNewRepeat, wCmtCtrl, wCmtGridCell
+; Writes: wCmtCtrl
+; Takes the address of: wCmtGridCell
+; ================================================================================================================
 ; C: moves the grid cursor; scrolls the grid page; C: the routine is executed in this build's coverage run and at most
 ; a quarter of its Japanese instructions are unpaired
 CommentEditor_ReadDirections::
@@ -917,6 +1216,15 @@ jr_009_4586:
     ret                                           ; $4593
 
 
+
+; ================================================================================================================
+; CommentEditor_GridRowUp
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_ReadDirections
+; Calls: CommentEditor_LoadGridPage
+; Reads: wCmtGridRow
+; Writes: wCmtGridRow
+; ================================================================================================================
 ; C
 CommentEditor_GridRowUp::
     push af                                       ; $4594
@@ -933,6 +1241,15 @@ jr_009_45a2:
     ret                                           ; $45A3
 
 
+
+; ================================================================================================================
+; CommentEditor_GridRowDown
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_ReadDirections
+; Calls: CommentEditor_LoadGridPage
+; Reads: wCmtGridRow
+; Writes: wCmtGridRow
+; ================================================================================================================
 ; C
 CommentEditor_GridRowDown::
     push af                                       ; $45A4
@@ -949,6 +1266,14 @@ jr_009_45b2:
     ret                                           ; $45B3
 
 
+
+; ================================================================================================================
+; CommentCard_UploadThumbnail_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: Vram_CopyFromBankAuto
+; Takes the address of: wThumbnail
+; ================================================================================================================
 ; C: far: $CE00 thumbnail to VRAM $9600
 CommentCard_UploadThumbnail_Far::
     ld a, $00                                     ; $45B4
@@ -974,6 +1299,15 @@ CommentCard_UploadThumbnail_Far::
     jp Far_Call_Return                            ; $45EC
 
 
+
+; ================================================================================================================
+; CommentEditor_DrawChar
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_CtrlDelete, CommentEditor_CtrlGrid
+; Calls: Glyph_LoadFromCharCode
+; Reads: wCmtCursor
+; Takes the address of: wTagComment
+; ================================================================================================================
 ; C
 CommentEditor_DrawChar::
     ld a, [wCmtCursor]                            ; $45EF
@@ -1010,6 +1344,14 @@ jr_009_4618:
     ret                                           ; $4621
 
 
+
+; ================================================================================================================
+; CommentCard_DrawComment_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: Glyph_LoadFromCharCode
+; Takes the address of: wTagComment
+; ================================================================================================================
 ; C: far: tag_comment to $9700
 CommentCard_DrawComment_Far::
     ld hl, wTagComment                            ; $4622
@@ -1037,6 +1379,14 @@ jr_009_463b:
     jp Far_Call_Return                            ; $4640
 
 
+
+; ================================================================================================================
+; CommentCard_DrawGender_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: Vram_CopyFromBankAuto
+; Reads: wTagGenderBlood
+; ================================================================================================================
 ; C: far
 CommentCard_DrawGender_Far::
     ld a, [wTagGenderBlood]                       ; $4643
@@ -1055,6 +1405,14 @@ CommentCard_DrawGender_Far::
     jp Far_Call_Return                            ; $4660
 
 
+
+; ================================================================================================================
+; CommentCard_DrawBlood_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: Vram_CopyFromBankAuto
+; Reads: wTagGenderBlood
+; ================================================================================================================
 ; C: far
 CommentCard_DrawBlood_Far::
     ld a, [wTagGenderBlood]                       ; $4663
@@ -1077,6 +1435,14 @@ CommentCard_DrawBlood_Far::
     jp Far_Call_Return                            ; $4688
 
 
+
+; ================================================================================================================
+; CommentCard_DrawBirthDate_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: CommentCard_DrawNumber
+; Takes the address of: wTagBirth
+; ================================================================================================================
 ; C: far: year; month; day
 CommentCard_DrawBirthDate_Far::
     ld de, $93d0                                  ; $468B
@@ -1092,6 +1458,13 @@ CommentCard_DrawBirthDate_Far::
     jp Far_Call_Return                            ; $46A6
 
 
+
+; ================================================================================================================
+; CommentCard_DrawNumber
+; -- cross-references, generated from the code --
+; Called by: CommentCard_DrawBirthDate_Far
+; Calls: Vram_CopyFromBankAuto
+; ================================================================================================================
 ; C: placeholder when all bytes are 0
 CommentCard_DrawNumber::
     push bc                                       ; $46A9
@@ -1124,6 +1497,14 @@ jr_009_46b9:
     ret                                           ; $46C9
 
 
+
+; ================================================================================================================
+; CommentCard_DrawCounters_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: CommentCard_DivMod10, CommentCard_DrawDigit
+; Reads: wTagCountA, wTagCountB
+; ================================================================================================================
 ; C: far: tag_count_a / b as two digits
 CommentCard_DrawCounters_Far::
     ld de, $95c0                                  ; $46CA
@@ -1144,6 +1525,12 @@ CommentCard_DrawCounters_Far::
     jp Far_Call_Return                            ; $46EB
 
 
+
+; ================================================================================================================
+; CommentCard_DivMod10
+; -- cross-references, generated from the code --
+; Called by: CommentCard_DrawCounters_Far
+; ================================================================================================================
 ; C: A -> C = tens; A = units
 CommentCard_DivMod10::
     ld c, $00                                     ; $46EE
@@ -1156,6 +1543,13 @@ jr_009_46f0:
     inc c                                         ; $46F5
     jr jr_009_46f0                                ; $46F6
 
+
+; ================================================================================================================
+; CommentCard_DrawDigit
+; -- cross-references, generated from the code --
+; Called by: CommentCard_DrawCounters_Far
+; Calls: Vram_CopyFromBankAuto
+; ================================================================================================================
 ; C
 CommentCard_DrawDigit::
     swap a                                        ; $46F8
@@ -1169,6 +1563,14 @@ CommentCard_DrawDigit::
     ret                                           ; $4709
 
 
+
+; ================================================================================================================
+; CommentCard_DrawTotal_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: CommentCard_DrawDigitB
+; Reads: wTagCopyFlag, wTagCountTotal
+; ================================================================================================================
 ; C: far: tag_count_total
 CommentCard_DrawTotal_Far::
     ld de, $9390                                  ; $470A
@@ -1207,6 +1609,13 @@ jr_009_4735:
     jp Far_Call_Return                            ; $4739
 
 
+
+; ================================================================================================================
+; CommentCard_DrawDigitB
+; -- cross-references, generated from the code --
+; Called by: CommentCard_DrawTotal_Far
+; Calls: Vram_CopyFromBankAuto
+; ================================================================================================================
 ; C
 CommentCard_DrawDigitB::
     push hl                                       ; $473C
@@ -1223,6 +1632,14 @@ CommentCard_DrawDigitB::
     ret                                           ; $4750
 
 
+
+; ================================================================================================================
+; CommentCard_DrawCopyBadge_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: Vram_CopyFromBankAuto
+; Reads: wTagCopyFlag
+; ================================================================================================================
 ; C: far: tag_copy_flag chooses tile set
 CommentCard_DrawCopyBadge_Far::
     ld a, [wTagCopyFlag]                          ; $4751
@@ -1238,6 +1655,14 @@ jr_009_4768:
     jp Far_Call_Return                            ; $4776
 
 
+
+; ================================================================================================================
+; CommentCard_DrawPhotoNumber_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: CommentCard_DrawDigitC
+; Reads: wCmtPhotoIndex
+; ================================================================================================================
 ; C: far
 CommentCard_DrawPhotoNumber_Far::
     ld de, $9540                                  ; $4779
@@ -1270,6 +1695,13 @@ jr_009_4791:
     jp Far_Call_Return                            ; $47A0
 
 
+
+; ================================================================================================================
+; CommentCard_DrawDigitC
+; -- cross-references, generated from the code --
+; Called by: CommentCard_DrawPhotoNumber_Far
+; Calls: Vram_CopyFromBankAuto
+; ================================================================================================================
 ; C
 CommentCard_DrawDigitC::
     swap a                                        ; $47A3
@@ -1286,6 +1718,14 @@ CommentCard_DrawDigitC::
     ret                                           ; $47B9
 
 
+
+; ================================================================================================================
+; CommentCard_DrawOwnerName_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
+; Calls: Glyph_LoadFromCharCode
+; Takes the address of: wTagOwnerName
+; ================================================================================================================
 ; C: far: tag_owner_name
 CommentCard_DrawOwnerName_Far::
     ld hl, wTagOwnerName                          ; $47BA
@@ -1307,6 +1747,13 @@ jr_009_47c2:
     jp Far_Call_Return                            ; $47D2
 
 
+
+; ================================================================================================================
+; CommentCard_DrawNumber_NonZero
+; -- cross-references, generated from the code --
+; Jumped to from: CommentCard_DrawNumber
+; Calls: CommentCard_DrawHalfByte
+; ================================================================================================================
 ; C: taken when some byte of the number is non-zero: draws the B bytes at HL one after the other with
 ; CommentCard_DrawHalfByte (branch target; code read 2026-10-19)
 CommentCard_DrawNumber_NonZero::
@@ -1318,6 +1765,13 @@ CommentCard_DrawNumber_NonZero::
     ret                                           ; $47DC
 
 
+
+; ================================================================================================================
+; CommentCard_DrawHalfByte
+; -- cross-references, generated from the code --
+; Called by: CommentCard_DrawNumber_NonZero
+; Calls: CommentCard_DrawNibble
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 CommentCard_DrawHalfByte::
@@ -1335,6 +1789,13 @@ CommentCard_DrawHalfByte::
     ret                                           ; $47EF
 
 
+
+; ================================================================================================================
+; CommentCard_DrawNibble
+; -- cross-references, generated from the code --
+; Called by: CommentCard_DrawHalfByte
+; Calls: Vram_CopyFromBankAuto
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 CommentCard_DrawNibble::
@@ -1355,6 +1816,14 @@ jr_009_47f4:
     ret                                           ; $4805
 
 
+
+; ================================================================================================================
+; Glyph_LoadFromCharCode
+; -- cross-references, generated from the code --
+; Called by: CommentCard_DrawComment_Far, CommentCard_DrawOwnerName_Far, CommentEditor_DrawChar, Kb_WriteNameChar,
+;     OwnerCard_LoadNameGlyphs, OwnerCard_LoadNameGlyphsB
+; Calls: Vram_CopyFromBankAuto
+; ================================================================================================================
 ; C: character code to glyph (bank in C): copies 32 B from HL + (A - 1) x 32 to DE (HL = font base: $4000 = the
 ; 256-slot font, $6000 = the small-kana table); advances DE via Vram_CopyFromBankAuto
 Glyph_LoadFromCharCode::
@@ -1377,6 +1846,14 @@ Glyph_LoadFromCharCode::
     ret                                           ; $481F
 
 
+
+; ================================================================================================================
+; CommentEditor_SlidePanelOut
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub2_Edit
+; Reads: hScyShadow, hWyShadow
+; Writes: hScyShadow, hWyShadow
+; ================================================================================================================
 ; C: sound $12; WY delta table
 CommentEditor_SlidePanelOut::
     play_sfx1 SFX1_PANEL_OPEN                     ; $4820
@@ -1408,6 +1885,14 @@ jr_009_4841:
     ret                                           ; $4844
 
 
+
+; ================================================================================================================
+; CommentEditor_SlidePanelIn
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub1_SlideIn
+; Reads: hScyShadow, hWyShadow
+; Writes: hScyShadow, hWyShadow
+; ================================================================================================================
 ; C: sound $13
 CommentEditor_SlidePanelIn::
     play_sfx1 SFX1_PANEL_CLOSE                    ; $4845
@@ -1439,6 +1924,14 @@ jr_009_4866:
     ret                                           ; $4869
 
 
+
+; ================================================================================================================
+; CommentEditor_LoadGridPage
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_GridRowDown, CommentEditor_GridRowUp, CommentEditor_Sub1_SlideIn
+; Calls: Vram_CopyFromBankAuto
+; Reads: wCmtGridRow
+; ================================================================================================================
 ; C: $A0 * page bytes from 2A:4000 to $8E60
 CommentEditor_LoadGridPage::
     ld a, [wCmtGridRow]                           ; $486A
@@ -1461,11 +1954,25 @@ jr_009_487a:
     ret                                           ; $4886
 
 
+
+; ================================================================================================================
+; Mode08_UserScreens
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 8: USER (owner name; record; hi-score; credits)
 Mode08_UserScreens::
     ld a, [wState]                                ; $4887
     rst Rst18_JumpTable                           ; $488A
 
+
+; ================================================================================================================
+; Mode08_StateTable
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 25 states; L3 dispatch: Mode_Table entry $08 points to 09:4887, whose ld a,[wState] / rst $18 is followed by this
 ; table; bytes equal to us_eu 09:488B
 Mode08_StateTable::
@@ -1496,6 +2003,15 @@ Mode08_StateTable::
     dw Mode08_State18_CreditsDancingMan
     dw Mode08_State19_Leave
 
+
+; ================================================================================================================
+; Mode08_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn, UserMap_LoadPlanetTiles, UserMap_ScrollOut
+; Reads: wAbResult, wChoice4Cursor
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wMode, wPaletteTarget
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State00_Init::
     ldh a, [rLCDC]                                ; $48BF
@@ -1542,6 +2058,15 @@ jr_009_48da:
     ret                                           ; $4952
 
 
+
+; ================================================================================================================
+; Mode08_State01_PlanetMap
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx1, UserMap_DrawSprites, UserMap_ReadKeys
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: four planets; Left/Right moves; A opens
 Mode08_State01_PlanetMap::
     call UserMap_ReadKeys                         ; $4953
@@ -1565,6 +2090,16 @@ Mode08_State01_PlanetMap::
     ret                                           ; $4977
 
 
+
+; ================================================================================================================
+; Mode08_State02_PlanetOpen
+; -- cross-references, generated from the code --
+; Calls: Owner_Load_Far, UserMap_ScrollOut
+; Reads: wAbResult, wChoice4Cursor, wState
+; Writes: hFarcallAArg, wMode, wState
+; Takes the address of: wOwnerName
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State02_PlanetOpen::
     ld a, [wAbResult]                             ; $4978
@@ -1619,11 +2154,29 @@ jr_009_49c4:
     ret                                           ; $49D0
 
 
+
+; ================================================================================================================
+; Mode08_State02_PlanetOpen_Tbl49D1
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode08_State02_PlanetOpen
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Mode08_State02_PlanetOpen. L3 pass 2026-10-26: read in BGB in 14 replay(s) of
 ; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Mode08_State02_PlanetOpen_Tbl49D1::
     db $03, $0c, $0f, $12
 
+
+; ================================================================================================================
+; Mode08_State03_CardInit
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mem_FillBc1, Owner_Load_Far, OwnerCard_DrawBirthDate, OwnerCard_DrawGender,
+;     OwnerCard_DrawOwnerId, OwnerCard_LoadNameGlyphs, Pal_FadeIn
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex,
+;     wPaletteTarget
+; Takes the address of: hStatShadow
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: owner card (far 02:5054); C: the routine is executed in this build's coverage run and at most a quarter of its
 ; Japanese instructions are unpaired
 Mode08_State03_CardInit::
@@ -1667,6 +2220,15 @@ Mode08_State03_CardInit::
     ret                                           ; $4A6F
 
 
+
+; ================================================================================================================
+; Mode08_State04_CardShow
+; -- cross-references, generated from the code --
+; Calls: OwnerCard_BlinkTitle
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State04_CardShow::
     call OwnerCard_BlinkTitle                     ; $4A70
@@ -1679,6 +2241,14 @@ Mode08_State04_CardShow::
     ret                                           ; $4A7F
 
 
+
+; ================================================================================================================
+; OwnerCard_BlinkTitle
+; -- cross-references, generated from the code --
+; Called by: Mode08_State04_CardShow
+; Calls: Vram_CopyFromBank
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_BlinkTitle::
@@ -1706,6 +2276,13 @@ jr_009_4aae:
     ret                                           ; $4ACA
 
 
+
+; ================================================================================================================
+; Mode08_State05_CardLeave
+; -- cross-references, generated from the code --
+; Reads: wAbResult
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State05_CardLeave::
     ld a, [wAbResult]                             ; $4ACB
@@ -1725,6 +2302,15 @@ jr_009_4ae7:
     ret                                           ; $4AFC
 
 
+
+; ================================================================================================================
+; Mode08_State06_EditorInit
+; -- cross-references, generated from the code --
+; Calls: Kb_LoadGlyphSetA, Mem_CopyFromBank, Mem_FillBc1, OwnerCard_LoadBirthTiles, OwnerCard_LoadGenderTiles,
+;     OwnerCard_LoadNameGlyphsB, Pal_FadeIn
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wKbCursor, wKbKey, wKbPage, wKbTabFrame, wPaletteTarget
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: on-screen keyboard; C: the routine is executed in this build's coverage run and at most a quarter of its Japanese
 ; instructions are unpaired
 Mode08_State06_EditorInit::
@@ -1764,6 +2350,13 @@ Mode08_State06_EditorInit::
     ret                                           ; $4B8D
 
 
+
+; ================================================================================================================
+; Mode08_State07_EditName
+; -- cross-references, generated from the code --
+; Calls: Kb_BackspaceOnB, Kb_BlinkBackground, Kb_Page0_Draw, Kb_Page0_Navigate, Kb_Page0_Press
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: tab page 0..2
 Mode08_State07_EditName::
     call Kb_Page0_Navigate                        ; $4B8E
@@ -1774,6 +2367,13 @@ Mode08_State07_EditName::
     ret                                           ; $4B9D
 
 
+
+; ================================================================================================================
+; Mode08_State08_EditSex
+; -- cross-references, generated from the code --
+; Calls: Kb_BlinkBackground, Kb_Page1_Draw, Kb_Page1_Navigate, Kb_Page1_PressSex
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State08_EditSex::
     call Kb_Page1_Navigate                        ; $4B9E
@@ -1783,6 +2383,13 @@ Mode08_State08_EditSex::
     ret                                           ; $4BAA
 
 
+
+; ================================================================================================================
+; Mode08_State09_EditBirthDate
+; -- cross-references, generated from the code --
+; Calls: Kb_BackspaceOnB, Kb_BlinkBackground, Kb_Page2_Draw, Kb_Page2_Navigate, Kb_Page2_PressBirthDate
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State09_EditBirthDate::
     call Kb_Page2_Navigate                        ; $4BAB
@@ -1793,6 +2400,13 @@ Mode08_State09_EditBirthDate::
     ret                                           ; $4BBA
 
 
+
+; ================================================================================================================
+; Mode08_State0A_EditBloodType
+; -- cross-references, generated from the code --
+; Calls: Kb_BlinkBackground, Kb_Page3_Draw, Kb_Page3_Navigate, Kb_Page3_PressBloodType
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: Japanese ROM only
 Mode08_State0A_EditBloodType::
     call Kb_Page3_Navigate                        ; $4BBB
@@ -1802,6 +2416,14 @@ Mode08_State0A_EditBloodType::
     ret                                           ; $4BC7
 
 
+
+; ================================================================================================================
+; Mode08_State0B_SaveOwner
+; -- cross-references, generated from the code --
+; Calls: Owner_Store_Far
+; Writes: hFarcallAArg
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: far 02:4BF4; then state 3
 Mode08_State0B_SaveOwner::
     screen_off                                    ; $4BC8
@@ -1811,6 +2433,14 @@ Mode08_State0B_SaveOwner::
     ret                                           ; $4BDD
 
 
+
+; ================================================================================================================
+; Mode08_State0C_RecordInit
+; -- cross-references, generated from the code --
+; Calls: Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn, Record_DrawCounters
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: far 02:503F; draws the counters
 Mode08_State0C_RecordInit::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $4BDE
@@ -1840,6 +2470,13 @@ Mode08_State0C_RecordInit::
     ret                                           ; $4C4D
 
 
+
+; ================================================================================================================
+; Mode08_State0D_RecordWait
+; -- cross-references, generated from the code --
+; Reads: hKeysNew
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State0D_RecordWait::
     ldh a, [hKeysNew]                             ; $4C4E
@@ -1850,6 +2487,12 @@ Mode08_State0D_RecordWait::
     ret                                           ; $4C57
 
 
+
+; ================================================================================================================
+; Mode08_State0E_RecordLeave
+; -- cross-references, generated from the code --
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State0E_RecordLeave::
     screen_off                                    ; $4C58
@@ -1857,6 +2500,14 @@ Mode08_State0E_RecordLeave::
     ret                                           ; $4C63
 
 
+
+; ================================================================================================================
+; Mode08_State0F_HiScoreInit
+; -- cross-references, generated from the code --
+; Calls: Counters_Load_Far, HiScore_DrawScores, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State0F_HiScoreInit::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $4C64
@@ -1886,6 +2537,13 @@ Mode08_State0F_HiScoreInit::
     ret                                           ; $4CD3
 
 
+
+; ================================================================================================================
+; Mode08_State10_HiScoreWait
+; -- cross-references, generated from the code --
+; Reads: hKeysNew
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State10_HiScoreWait::
     ldh a, [hKeysNew]                             ; $4CD4
@@ -1896,6 +2554,12 @@ Mode08_State10_HiScoreWait::
     ret                                           ; $4CDD
 
 
+
+; ================================================================================================================
+; Mode08_State11_HiScoreLeave
+; -- cross-references, generated from the code --
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C
 Mode08_State11_HiScoreLeave::
     screen_off                                    ; $4CDE
@@ -1903,11 +2567,28 @@ Mode08_State11_HiScoreLeave::
     ret                                           ; $4CE9
 
 
+
+; ================================================================================================================
+; Mode08_CreditsAbort
+; -- cross-references, generated from the code --
+; Jumped to from: Mode08_State13_CreditsPageA, Mode08_State14_CreditsSheriffHelp,
+;     Mode08_State15_CreditsSheriffBonus, Mode08_State16_CreditsScroll, Mode08_State17_CreditsWaitA
+; ================================================================================================================
 ; C: fade out and state 0
 Mode08_CreditsAbort::
     screen_off                                    ; $4CEA
     jr jr_009_4d0e                                ; $4CF0
 
+
+; ================================================================================================================
+; Mode08_State12_CreditsEntry
+; -- cross-references, generated from the code --
+; Calls: Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn
+; Reads: wBestRun
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wCredAnimPhase, wCredFrameTimer, wCredSpritePhase,
+;     wCredSubDivider (+ 1 more)
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: record >= $7799 chooses the real credits; C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode08_State12_CreditsEntry::
@@ -1958,6 +2639,14 @@ jr_009_4d0e:
     ret                                           ; $4D85
 
 
+
+; ================================================================================================================
+; Mode08_CreditsReal
+; -- cross-references, generated from the code --
+; Jumped to from: Mode08_State12_CreditsEntry
+; Calls: Lcd_On, Mem_CopyFromBank, Pal_AllWhite, Pal_FadeIn
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wCredAnimPhase, wCredFrameTimer, wCredStepCounter, wPaletteTarget
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
 Mode08_CreditsReal::
@@ -1984,6 +2673,15 @@ Mode08_CreditsReal::
     ret                                           ; $4DE1
 
 
+
+; ================================================================================================================
+; Mode08_State13_CreditsPageA
+; -- cross-references, generated from the code --
+; Calls: Credits_PageA_FadeIn, Credits_PageA_FadeOut, Vram_CopyFromBank
+; Reads: hKeysNew, wCredAnimPhase, wCredFrameTimer, wCredStepCounter
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wCredAnimPhase, wCredFrameTimer, wCredStepCounter, wCredSubDivider
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: CLIP THIS. page; C: entry 19 of Mode08_StateTable points here, and entry 19 of the Japanese table points to the
 ; Japanese routine of this name
 Mode08_State13_CreditsPageA::
@@ -2037,6 +2735,14 @@ jr_009_4e1f:
     ret                                           ; $4E6C
 
 
+
+; ================================================================================================================
+; Credits_PageA_FadeOut
+; -- cross-references, generated from the code --
+; Called by: Mode08_State13_CreditsPageA
+; Calls: Wait_Frames
+; Writes: hBgpShadow
+; ================================================================================================================
 ; C: BGP DMGPAL_1233_DARKER1, 2 frames, DMGPAL_2333_DARKER2, 2 frames, DMGPAL_3333_BLACK: fade to black between credit
 ; pages; new in this build; code read
 Credits_PageA_FadeOut::
@@ -2053,6 +2759,14 @@ Credits_PageA_FadeOut::
     ret                                           ; $4E85
 
 
+
+; ================================================================================================================
+; Credits_PageA_FadeIn
+; -- cross-references, generated from the code --
+; Called by: Mode08_State13_CreditsPageA
+; Calls: Wait_Frames
+; Writes: hBgpShadow
+; ================================================================================================================
 ; C: BGP DARKER2, 2 frames, DARKER1, 2 frames, NORMAL: fade in from black; new in this build; code read
 Credits_PageA_FadeIn::
     ld a, DMGPAL_2333_DARKER2                     ; $4E86
@@ -2068,6 +2782,16 @@ Credits_PageA_FadeIn::
     ret                                           ; $4E9E
 
 
+
+; ================================================================================================================
+; Mode08_State14_CreditsSheriffHelp
+; -- cross-references, generated from the code --
+; Calls: Credits_PageB_FadeIn, Credits_PageB_FadeOut, Vram_CopyFromBank
+; Reads: hFrameCounter, hKeysNew, wCredSubDivider
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wCredAnimPhase, wCredFrameTimer, wCredStepCounter, wCredSubDivider
+; Takes the address of: wCredFrameTimer
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: credits state $14, new in this build (the Japanese table has 25 states, this one 26): the first scene of
 ; Nintendo's arcade game Sheriff, "HELP!" (the cowboy on his horse, the captive and the bandit), maps 27:5370-5730;
 ; BGB 2026-10-31 (roms/jp_rev_a/experiments/credits_intl/, 540 frames after A on ...
@@ -2142,6 +2866,14 @@ jr_009_4f03:
     ret                                           ; $4F8B
 
 
+
+; ================================================================================================================
+; Credits_PageB_FadeOut
+; -- cross-references, generated from the code --
+; Called by: Mode08_State14_CreditsSheriffHelp
+; Calls: Wait_Frames
+; Writes: hBgpShadow
+; ================================================================================================================
 ; C: same fade to black as Credits_PageA_FadeOut (a second copy, used by page B); new in this build; code read
 Credits_PageB_FadeOut::
     ld a, DMGPAL_1233_DARKER1                     ; $4F8C
@@ -2157,6 +2889,14 @@ Credits_PageB_FadeOut::
     ret                                           ; $4FA4
 
 
+
+; ================================================================================================================
+; Credits_PageB_FadeIn
+; -- cross-references, generated from the code --
+; Called by: Mode08_State14_CreditsSheriffHelp
+; Calls: Wait_Frames
+; Writes: hBgpShadow
+; ================================================================================================================
 ; C: same fade in as Credits_PageA_FadeIn (a second copy, used by page B); new in this build; code read
 Credits_PageB_FadeIn::
     ld a, DMGPAL_2333_DARKER2                     ; $4FA5
@@ -2172,6 +2912,18 @@ Credits_PageB_FadeIn::
     ret                                           ; $4FBD
 
 
+
+; ================================================================================================================
+; Mode08_State15_CreditsSheriffBonus
+; -- cross-references, generated from the code --
+; Calls: Credits_PageB_RowValue, Lcd_On, Mem_CopyFromBank, Mem_FillBc1, Oam_AddMeta_B02_52D4, Oam_ClearShadow,
+;     Pal_AllWhite, Pal_FadeIn (+ 1 more)
+; Reads: hKeysNew, wCredStepCounter, wCredSubDivider
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wCredAnimPhase, wCredFrameTimer, wCredStepCounter, wCredSubDivider,
+;     wPaletteTarget (+ 2 more)
+; Takes the address of: wCredAnimPhase, wCredFrameTimer, wCredStepCounter
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: credits state $15: the Japanese state $14 routine (the "Dub up to the Future / One Love" page,
 ; Credits_DrawJitterSprites) at its new place, with new tiles at the same addresses 20:4000 and 20:4800: the second
 ; Sheriff scene, a heart of small hearts over the couple and "BONUS !!" (BGB 2026-10-31, 900 ...
@@ -2273,6 +3025,13 @@ jr_009_5014:
     ret                                           ; $509C
 
 
+
+; ================================================================================================================
+; Credits_PageB_RowValue
+; -- cross-references, generated from the code --
+; Called by: Mode08_State15_CreditsSheriffBonus
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: from B: (~(B >> 3) + 10) nibble-swapped into a row offset, then copies one 32-byte row of the map 27:55D0 to
 ; $9840 + offset; called by Mode08_State15_CreditsSheriffBonus (the Japanese state $14 routine at its new place); code
 ; read 2026-11-01; same bytes at the same address in the international ROM
@@ -2304,6 +3063,15 @@ Credits_PageB_RowValue::
     ret                                           ; $50C7
 
 
+
+; ================================================================================================================
+; Mode08_State16_CreditsScroll
+; -- cross-references, generated from the code --
+; Calls: Oam_AddMetaTile_B02_52D4, Pal_AllWhite, Pal_FadeIn, Pal_FadeOut, ScrollEngine_Step, Vram_CopyFromBank
+; Reads: hKeysNew, wCredAnimPhase, wCredFrameTimer, wCredStepCounter, wScrollScriptDone
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wCredAnimPhase, wCredFrameTimer, wCredStepCounter, wPaletteTarget
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: credits state $16 (Japanese $15): staff roll via ScrollEngine_Step; the same code but `ld a, $25` at 09:5174
 ; (Japanese $26)
 Mode08_State16_CreditsScroll::
@@ -2405,11 +3173,25 @@ jr_009_5126:
     ret                                           ; $518C
 
 
+
+; ================================================================================================================
+; Credits_ScrollSpriteTileTbl
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Mode08_State16_CreditsScroll
+; ================================================================================================================
 ; C: 2 bytes: OAM tile-number offset of the dancer sprite, indexed by the buffer toggle $C005. L3 pass 2026-10-26:
 ; read in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Credits_ScrollSpriteTileTbl::
     dw $5000
 
+
+; ================================================================================================================
+; Credits_ScrollFrameTbl
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; Address taken by: Mode08_State16_CreditsScroll
+; ================================================================================================================
 ; C: 13 records {lo,hi,bank,duration}: the staff-roll dancer frames (a dancing girl, not identified) (0x500 bytes
 ; each, 12 frames per record); copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll; checked by running
 ; the real credits (core and BGB)
@@ -2444,6 +3226,13 @@ Credits_ScrollFrameTbl::
     dwb Gfx_23_6C80_CreditsGirlFrame12
     db $0c
 
+
+; ================================================================================================================
+; Mode08_State17_CreditsWaitA
+; -- cross-references, generated from the code --
+; Reads: hKeysNew
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: credits state $17 (Japanese $16): A -> state $19 (`ld a, $19 / ld [wState], a` at 09:51CD; Japanese $18)
 Mode08_State17_CreditsWaitA::
     ldh a, [hKeysNew]                             ; $51C3
@@ -2457,6 +3246,15 @@ Mode08_State17_CreditsWaitA::
     ret                                           ; $51D2
 
 
+
+; ================================================================================================================
+; Mode08_State18_CreditsDancingMan
+; -- cross-references, generated from the code --
+; Calls: Credits_NextDancingFrame, Vram_CopyFromBank
+; Reads: hKeysNew, wCredAnimPhase, wCredFrameTimer, wCredSubDivider
+; Writes: wCredAnimPhase, wCredFrameTimer, wCredSubDivider
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: credits state $18 (Japanese $17), same code
 Mode08_State18_CreditsDancingMan::
     ld a, [wCredAnimPhase]                        ; $51D3
@@ -2526,6 +3324,13 @@ jr_009_522b:
     ret                                           ; $5237
 
 
+
+; ================================================================================================================
+; Credits_NishimuraDanceFrameTbl
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Mode08_State18_CreditsDancingMan
+; ================================================================================================================
 ; C: 4 records {lo,hi,bank,duration=8}: frames of the dance of Kentaro Nishimura (credited CORDINATOR (sic) and SOUND
 ; COMPOSER; the 'Miyamoto' attribution found on the web is an error, owner) of the short credits (22:4500, 22:4970,
 ; 27:4000, 22:4970; 0x470 bytes each) used by ...
@@ -2539,6 +3344,15 @@ Credits_NishimuraDanceFrameTbl::
     dwb Gfx_22_4970_CreditsNishimuraDanceFrame01
     db $08
 
+
+; ================================================================================================================
+; Credits_NextDancingFrame
+; -- cross-references, generated from the code --
+; Called by: Mode08_State18_CreditsDancingMan
+; Calls: Vram_CopyFromBank
+; Reads: wCredSpritePhase
+; Writes: wCredSpritePhase
+; ================================================================================================================
 ; C
 Credits_NextDancingFrame::
     ld a, [wCredSpritePhase]                      ; $5248
@@ -2570,6 +3384,13 @@ jr_009_5251:
     ret                                           ; $526F
 
 
+
+; ================================================================================================================
+; Credits_NishimuraDanceMapTbl
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Credits_NextDancingFrame
+; ================================================================================================================
 ; C: 5 records {lo,hi,bank}: BG maps of the Nishimura dance screen (26:5E80, 25:6860, 26:7500, 26:7740, 26:7980; 0x240
 ; bytes each) cycled by Credits_NextDancingFrame; L3 same: the readers here (Credits_NextDancingFrame) are the readers
 ; of the same name in the Japanese listing; bytes equal to us_eu ...
@@ -2580,6 +3401,12 @@ Credits_NishimuraDanceMapTbl::
     dwb Map_26_72C0_CreditsNishimuraDanceMap3
     dwb Map_26_7500_CreditsNishimuraDanceMap4
 
+
+; ================================================================================================================
+; Mode08_State19_Leave
+; -- cross-references, generated from the code --
+; Listed in: Mode08_StateTable
+; ================================================================================================================
 ; C: credits state $19 (Japanese $18), same code
 Mode08_State19_Leave::
     screen_off                                    ; $527F
@@ -2587,6 +3414,14 @@ Mode08_State19_Leave::
     ret                                           ; $528A
 
 
+
+; ================================================================================================================
+; UserMap_ReadKeys
+; -- cross-references, generated from the code --
+; Called by: Mode08_State01_PlanetMap
+; Reads: hKeysNewRepeat, wChoice4Cursor
+; Takes the address of: wChoice4Cursor
+; ================================================================================================================
 ; C: Left/Right moves choice4_cursor
 UserMap_ReadKeys::
     ldh a, [hKeysNewRepeat]                       ; $528B
@@ -2618,6 +3453,13 @@ jr_009_52a1:
     ld [hl], a                                    ; $52A6
     play_sfx1 SFX1_CURSOR_MOVE                    ; $52A7
 
+
+; ================================================================================================================
+; UserMap_LoadPlanetTiles
+; -- cross-references, generated from the code --
+; Called by: Mode08_State00_Init
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C
 UserMap_LoadPlanetTiles::
     and a                                         ; $52AE
@@ -2648,6 +3490,13 @@ jr_009_52e6:
     ret                                           ; $52F4
 
 
+
+; ================================================================================================================
+; UserMap_DrawSprites
+; -- cross-references, generated from the code --
+; Called by: Mode08_State01_PlanetMap
+; Calls: Oam_AddMeta_B02_52D4, UserMap_AnimateDecoSprites, UserMap_DrawCursor
+; ================================================================================================================
 ; C
 UserMap_DrawSprites::
     call UserMap_AnimateDecoSprites               ; $52F5
@@ -2661,6 +3510,16 @@ UserMap_DrawSprites::
     ret                                           ; $530B
 
 
+
+; ================================================================================================================
+; UserMap_AnimateDecoSprites
+; -- cross-references, generated from the code --
+; Called by: UserMap_DrawSprites
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: hScratchA, wDecoPhase
+; Writes: hScratchA
+; Takes the address of: wDecoPhase, wDecoTick
+; ================================================================================================================
 ; C: four decorative sprites: tick; limit; phase
 UserMap_AnimateDecoSprites::
     ld bc, wDecoTick                              ; $530C
@@ -2710,11 +3569,26 @@ jr_009_5324:
     ret                                           ; $535B
 
 
+
+; ================================================================================================================
+; UserMap_DecoLimitTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: UserMap_AnimateDecoSprites
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 15 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
 UserMap_DecoLimitTbl::
     db $0d, $10, $07, $17
 
+
+; ================================================================================================================
+; UserMap_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: UserMap_DrawSprites
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: hFrameCounter, wChoice4Cursor
+; ================================================================================================================
 ; C: sprite $6F/$71 at table 09:5293
 UserMap_DrawCursor::
     ld a, [wChoice4Cursor]                        ; $5360
@@ -2740,16 +3614,39 @@ UserMap_DrawCursor::
     ret                                           ; $5385
 
 
+
+; ================================================================================================================
+; UserMap_CursorPosTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: UserMap_DrawCursor
+; ================================================================================================================
 ; C
 UserMap_CursorPosTbl::
     db $50, $45, $49, $70, $6c, $6d, $77, $91
 
+
+; ================================================================================================================
+; UserMap_DrawCursor_PtrTbl538E
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: UserMap_DrawCursor
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by UserMap_DrawCursor. L3 pass 2026-10-26: read in BGB in 15 replay(s) of
 ; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 UserMap_DrawCursor_PtrTbl538E::
     dw $6f6f
     dw $716f
 
+
+; ================================================================================================================
+; UserMap_ScrollOut
+; -- cross-references, generated from the code --
+; Called by: Mode08_State00_Init, Mode08_State02_PlanetOpen
+; Calls: Lcd_Off, Oam_ClearShadow, Rng_Next, UserMap_ScrollStep, Wait_Frames
+; Reads: hKeysNew
+; Writes: hBgpShadow, hScyShadow, wAbResult
+; ================================================================================================================
 ; C: music $46; SCY ramp
 UserMap_ScrollOut::
     play_music MUSIC_USER_MAP_SCROLL_OUT          ; $5392
@@ -2797,6 +3694,14 @@ jr_009_53c7:
     ret                                           ; $53DB
 
 
+
+; ================================================================================================================
+; UserMap_ScrollStep
+; -- cross-references, generated from the code --
+; Called by: UserMap_ScrollOut
+; Calls: Record_Delay8
+; Writes: hScyShadow
+; ================================================================================================================
 ; C
 UserMap_ScrollStep::
     inc b                                         ; $53DC
@@ -2826,6 +3731,12 @@ jr_009_53e4:
     ret                                           ; $53FA
 
 
+
+; ================================================================================================================
+; Record_Delay8
+; -- cross-references, generated from the code --
+; Called by: UserMap_ScrollStep
+; ================================================================================================================
 ; C: busy loop of 8 iterations used by the statistics screen. L3 pass 2026-10-26: executed in BGB in 26 replay(s) of
 ; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Record_Delay8::
@@ -2838,6 +3749,14 @@ jr_009_53fd:
     ret                                           ; $5400
 
 
+
+; ================================================================================================================
+; Record_DrawCounters
+; -- cross-references, generated from the code --
+; Called by: Mode08_State0C_RecordInit
+; Calls: Record_DrawBcdByte
+; Reads: wCntErased, wCntPrinted, wCntRecvA, wCntRecvB, wCntSent, wCntTaken
+; ================================================================================================================
 ; C: taken; erased; sent; received m/f; printed
 Record_DrawCounters::
     ld hl, $986f                                  ; $5401
@@ -2866,6 +3785,13 @@ Record_DrawCounters::
     call Record_DrawBcdByte                       ; $5444
     ld a, [wCntPrinted]                           ; $5447
 
+
+; ================================================================================================================
+; Record_DrawBcdByte
+; -- cross-references, generated from the code --
+; Called by: Record_DrawCounters
+; Calls: Record_DrawTallDigit
+; ================================================================================================================
 ; C: two tall digits
 Record_DrawBcdByte::
     push af                                       ; $544A
@@ -2875,6 +3801,13 @@ Record_DrawBcdByte::
     pop af                                        ; $5452
     and $0f                                       ; $5453
 
+
+; ================================================================================================================
+; Record_DrawTallDigit
+; -- cross-references, generated from the code --
+; Called by: Record_DrawBcdByte
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C: tile and tile+$10 one row below
 Record_DrawTallDigit::
     push hl                                       ; $5455
@@ -2888,6 +3821,14 @@ Record_DrawTallDigit::
     ret                                           ; $5464
 
 
+
+; ================================================================================================================
+; HiScore_DrawScores
+; -- cross-references, generated from the code --
+; Called by: Mode08_State0F_HiScoreInit
+; Calls: HiScore_DrawBcdByte
+; Reads: wBestBall, wBestRun, wBestShooter
+; ================================================================================================================
 ; C: SPACE FEVER II; BALL; RUN
 HiScore_DrawScores::
     ld hl, $986b                                  ; $5465
@@ -2914,6 +3855,13 @@ HiScore_DrawScores::
     cpl                                           ; $549F
     add $9a                                       ; $54A0
 
+
+; ================================================================================================================
+; HiScore_DrawBcdByte
+; -- cross-references, generated from the code --
+; Called by: HiScore_DrawScores
+; Calls: HiScore_DrawTallDigit
+; ================================================================================================================
 ; C
 HiScore_DrawBcdByte::
     push af                                       ; $54A2
@@ -2923,6 +3871,13 @@ HiScore_DrawBcdByte::
     pop af                                        ; $54AA
     and $0f                                       ; $54AB
 
+
+; ================================================================================================================
+; HiScore_DrawTallDigit
+; -- cross-references, generated from the code --
+; Called by: HiScore_DrawBcdByte
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C
 HiScore_DrawTallDigit::
     push hl                                       ; $54AD
@@ -2936,6 +3891,12 @@ HiScore_DrawTallDigit::
     ret                                           ; $54BC
 
 
+
+; ================================================================================================================
+; Kb_LoadGlyphSetA
+; -- cross-references, generated from the code --
+; Called by: Kb_Page0_Press_GlyphSetA, Kb_Page1_PressSex_ToPage0, Mode08_State06_EditorInit
+; ================================================================================================================
 ; C: loads glyph list A (Kb_GlyphListA, 09:54C6) to $8800 with Kb_LoadGlyphList; called by Kb_Page0_Press_GlyphSetA
 ; (keys $44-$46) and Kb_Page1_PressSex_ToPage0. The port had named it Kb_LoadGlyphSetB after the Japanese routine at
 ; the same place in the pairing (JP 09:53EC), but here it loads list A: ...
@@ -2945,6 +3906,14 @@ Kb_LoadGlyphSetA::
     jp Kb_LoadGlyphList                           ; $54C3
 
 
+
+; ================================================================================================================
+; Kb_GlyphListA
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Kb_LoadGlyphSetA
+; Listed in: Kb_Page0_Press_PtrTbl5CC5
+; ================================================================================================================
 ; C: glyph list read by Kb_LoadGlyphList (pairs (n, slot), $80+n = n copies, 0 ends; slots index the 32-byte glyphs at
 ; 2A:4000), loaded by Kb_LoadGlyphSetA and entry 0 of Kb_Page0_Press_PtrTbl5CC5
 Kb_GlyphListA::
@@ -2959,6 +3928,12 @@ Kb_GlyphListA::
     db $00
     POPC
 
+
+; ================================================================================================================
+; Kb_LoadGlyphSetB
+; -- cross-references, generated from the code --
+; Called by: Kb_Page0_Press_GlyphSetB
+; ================================================================================================================
 ; C: loads glyph list B (Kb_GlyphListB, 09:54DE) to $8800 with Kb_LoadGlyphList; called by Kb_Page0_Press_GlyphSetB
 ; (keys $47-$49). The port had named it Kb_LoadGlyphSetC (JP 09:540E), but it loads list B here
 Kb_LoadGlyphSetB::
@@ -2967,6 +3942,14 @@ Kb_LoadGlyphSetB::
     jp Kb_LoadGlyphList                           ; $54DB
 
 
+
+; ================================================================================================================
+; Kb_GlyphListB
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Kb_LoadGlyphSetB
+; Listed in: Kb_Page0_Press_PtrTbl5CC5
+; ================================================================================================================
 ; C: glyph list read by Kb_LoadGlyphList: pairs (n, slot) = n glyphs from slot, ($80+n, slot) = n copies of slot, 0
 ; ends; slots index the 32-byte glyphs at 2A:4000 (was Kb_LoadGlyphSetB_Gfx53F5); C: entry of the same word table as
 ; the Japanese name (structure)
@@ -2982,6 +3965,12 @@ Kb_GlyphListB::
     db $00
     POPC
 
+
+; ================================================================================================================
+; Unused_Kb_LoadGlyphSetC
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: the Japanese Kb_LoadGlyphSetC (JP 09:540E) reassembled here with its two address operands moved;
 ; nothing in this build jumps to it (no jump, call or table word with 09:54ED): the international keyboard has two
 ; glyph sets. Dead root, assembled as code tagged unused (C for the claim: the ...
@@ -2991,6 +3980,14 @@ Unused_Kb_LoadGlyphSetC::
     jp Kb_LoadGlyphList                           ; $54F3
 
 
+
+; ================================================================================================================
+; Kb_GlyphListC
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Address taken by: Unused_Kb_LoadGlyphSetC
+; Listed in: Kb_Page0_Press_PtrTbl5CC5
+; ================================================================================================================
 ; C: glyph list read by Kb_LoadGlyphList: pairs (n, slot) = n glyphs from slot, ($80+n, slot) = n copies of slot, 0
 ; ends; slots index the 32-byte glyphs at 2A:4000 (was Kb_LoadGlyphSetC_Gfx5417)
 Kb_GlyphListC::
@@ -3004,6 +4001,13 @@ Kb_GlyphListC::
     db $00
     POPC
 
+
+; ================================================================================================================
+; Kb_LoadGlyphList
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_LoadGlyphSetA, Kb_LoadGlyphSetB, Unused_Kb_LoadGlyphSetC
+; Calls: Kb_GlyphOffset, Vram_CopyFromBank
+; ================================================================================================================
 ; C: list in HL: entry n,g = n glyphs from slot g; entry $80+n,g = n copies of slot g; 0 ends; each glyph = 32 B from
 ; 2A:$4000 + 32 x slot copied to DE; lists A / B / C at 09:53D3 / 53F5 / 5417
 Kb_LoadGlyphList::
@@ -3041,6 +4045,12 @@ jr_009_5512:
     inc hl                                        ; $552C
     jr Kb_LoadGlyphList                           ; $552D
 
+
+; ================================================================================================================
+; Kb_GlyphOffset
+; -- cross-references, generated from the code --
+; Called by: Kb_LoadGlyphList
+; ================================================================================================================
 ; C: BC = A x 32 (byte offset of glyph slot A)
 Kb_GlyphOffset::
     swap a                                        ; $552F
@@ -3055,6 +4065,12 @@ Kb_GlyphOffset::
     ret                                           ; $553D
 
 
+
+; ================================================================================================================
+; Kb_FindCharInList
+; -- cross-references, generated from the code --
+; Called by: Kb_Page0_Press
+; ================================================================================================================
 ; C: A = key index ($DA3C), HL = one of the three glyph lists Kb_GlyphListA/B/C (pairs {n, slot}, $80+n = n copies of
 ; the slot, 0 ends): returns the character code of the key = slot + 1 (0 for the blank run, slot $FF); the only caller
 ; is Kb_Page0_Press (09:5BE9), which stores it in the name at $DA4D + ...
@@ -3106,6 +4122,14 @@ jr_009_555f:
     inc hl                                        ; $5565
     jr jr_009_5542                                ; $5566
 
+
+; ================================================================================================================
+; OwnerCard_DrawOwnerId
+; -- cross-references, generated from the code --
+; Called by: Mode08_State03_CardInit
+; Calls: OwnerCard_DrawDigits
+; Takes the address of: wOwnerId
+; ================================================================================================================
 ; C: owner_id at $99CA
 OwnerCard_DrawOwnerId::
     ld de, $99ca                                  ; $5568
@@ -3115,6 +4139,13 @@ OwnerCard_DrawOwnerId::
     ret                                           ; $5573
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawDigits
+; -- cross-references, generated from the code --
+; Called by: OwnerCard_DrawOwnerId
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C
 OwnerCard_DrawDigits::
     push bc                                       ; $5574
@@ -3152,6 +4183,14 @@ jr_009_5584:
     ret                                           ; $559A
 
 
+
+; ================================================================================================================
+; OwnerCard_LoadNameGlyphs
+; -- cross-references, generated from the code --
+; Called by: Mode08_State03_CardInit
+; Calls: Glyph_LoadFromCharCode
+; Takes the address of: wOwnerName
+; ================================================================================================================
 ; C: owner_name to tiles at $8800
 OwnerCard_LoadNameGlyphs::
     ld hl, wOwnerName                             ; $559B
@@ -3173,6 +4212,14 @@ jr_009_55a3:
     ret                                           ; $55B3
 
 
+
+; ================================================================================================================
+; OwnerCard_LoadNameGlyphsB
+; -- cross-references, generated from the code --
+; Called by: Mode08_State06_EditorInit
+; Calls: Glyph_LoadFromCharCode
+; Takes the address of: wOwnerName
+; ================================================================================================================
 ; C: tiles at $9580
 OwnerCard_LoadNameGlyphsB::
     ld hl, wOwnerName                             ; $55B4
@@ -3194,6 +4241,14 @@ jr_009_55bc:
     ret                                           ; $55CC
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawGender
+; -- cross-references, generated from the code --
+; Called by: Mode08_State03_CardInit
+; Calls: Vram_WriteByteSafe
+; Reads: wOwnerGenderBlood
+; ================================================================================================================
 ; C: table 09:5509
 OwnerCard_DrawGender::
     ld a, [wOwnerGenderBlood]                     ; $55CD
@@ -3211,11 +4266,26 @@ OwnerCard_DrawGender::
     ret                                           ; $55E7
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawGender_Map55E8
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: OwnerCard_DrawGender
+; ================================================================================================================
 ; C: auto: 3 bytes, tile map; referenced by OwnerCard_DrawGender. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
 ; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawGender_Map55E8::
     db $aa, $a6, $a8
 
+
+; ================================================================================================================
+; OwnerCard_LoadGenderTiles
+; -- cross-references, generated from the code --
+; Called by: Kb_Page1_PressSex, Mode08_State06_EditorInit
+; Calls: Vram_CopyFromBank
+; Reads: wOwnerGenderBlood
+; ================================================================================================================
 ; C
 OwnerCard_LoadGenderTiles::
     ld a, [wOwnerGenderBlood]                     ; $55EB
@@ -3233,6 +4303,14 @@ OwnerCard_LoadGenderTiles::
     ret                                           ; $5606
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawBirthDate
+; -- cross-references, generated from the code --
+; Called by: Mode08_State03_CardInit
+; Calls: OwnerCard_DrawBirthNumber
+; Takes the address of: wOwnerBirthDay, wOwnerBirthMonth, wOwnerBirthYear
+; ================================================================================================================
 ; C
 OwnerCard_DrawBirthDate::
     ld de, $996e                                  ; $5607
@@ -3250,6 +4328,13 @@ OwnerCard_DrawBirthDate::
     ret                                           ; $5628
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawBirthNumber
+; -- cross-references, generated from the code --
+; Called by: OwnerCard_DrawBirthDate
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C
 OwnerCard_DrawBirthNumber::
     push bc                                       ; $5629
@@ -3287,6 +4372,14 @@ jr_009_5639:
     ret                                           ; $564F
 
 
+
+; ================================================================================================================
+; OwnerCard_LoadBirthTiles
+; -- cross-references, generated from the code --
+; Called by: Kb_Page2_PressBirthDate, Mode08_State06_EditorInit
+; Calls: OwnerCard_LoadBirthNumberTiles
+; Takes the address of: wOwnerBirthDay, wOwnerBirthMonth, wOwnerBirthYear
+; ================================================================================================================
 ; C
 OwnerCard_LoadBirthTiles::
     ld de, $96c0                                  ; $5650
@@ -3302,6 +4395,13 @@ OwnerCard_LoadBirthTiles::
     ret                                           ; $566B
 
 
+
+; ================================================================================================================
+; OwnerCard_LoadBirthNumberTiles
+; -- cross-references, generated from the code --
+; Called by: OwnerCard_LoadBirthTiles
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C
 OwnerCard_LoadBirthNumberTiles::
     push bc                                       ; $566C
@@ -3334,6 +4434,14 @@ jr_009_567c:
     ret                                           ; $568C
 
 
+
+; ================================================================================================================
+; Unused_OwnerCard_DrawBloodType
+; -- cross-references, generated from the code --
+; Calls: Vram_WriteByteSafe
+; Reads: wOwnerGenderBlood
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: the Japanese OwnerCard_DrawBloodType (JP 09:55AE) reassembled here, called by nothing: the English
 ; owner card has no blood-type field (after the birth date the keyboard goes to saving,
 ; Kb_Page2_PressBirthDate_ToSave). Dead root; L3 2026-11-01: all 16 instructions pair with the Japanese ...
@@ -3356,11 +4464,26 @@ Unused_OwnerCard_DrawBloodType::
     ret                                           ; $56AB
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawBloodType_Map56AC
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Unused_OwnerCard_DrawBloodType
+; ================================================================================================================
 ; C: auto: 10 bytes, tile map; referenced by OwnerCard_DrawBloodType. L3 pass 2026-10-26: read in BGB in 1 replay(s)
 ; of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawBloodType_Map56AC::
     db $ff, $af, $ff, $ac, $ff, $ad, $ff, $ae, $ac, $ad
 
+
+; ================================================================================================================
+; OwnerCard_LoadBloodTiles
+; -- cross-references, generated from the code --
+; Called by: Kb_Page3_PressBloodType
+; Calls: Vram_CopyFromBank
+; Reads: wOwnerGenderBlood
+; ================================================================================================================
 ; C
 OwnerCard_LoadBloodTiles::
     ld a, [wOwnerGenderBlood]                     ; $56B6
@@ -3383,6 +4506,13 @@ OwnerCard_LoadBloodTiles::
     ret                                           ; $56DB
 
 
+
+; ================================================================================================================
+; OwnerCard_LoadBirthNumberTiles_NonZero
+; -- cross-references, generated from the code --
+; Jumped to from: OwnerCard_LoadBirthNumberTiles
+; Calls: OwnerCard_DrawBloodHigh
+; ================================================================================================================
 ; C: non-zero number: loops B bytes at HL through OwnerCard_DrawBloodHigh (the all-zero case draws the placeholder)
 ; (branch target; code read 2026-10-19)
 OwnerCard_LoadBirthNumberTiles_NonZero::
@@ -3394,6 +4524,13 @@ OwnerCard_LoadBirthNumberTiles_NonZero::
     ret                                           ; $56E3
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawBloodHigh
+; -- cross-references, generated from the code --
+; Called by: OwnerCard_LoadBirthNumberTiles_NonZero
+; Calls: OwnerCard_DrawBloodLow
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawBloodHigh::
@@ -3411,6 +4548,13 @@ OwnerCard_DrawBloodHigh::
     ret                                           ; $56F6
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawBloodLow
+; -- cross-references, generated from the code --
+; Called by: OwnerCard_DrawBloodHigh
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawBloodLow::
@@ -3433,6 +4577,13 @@ jr_009_56fb:
     ret                                           ; $5710
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawNumber_NonZero
+; -- cross-references, generated from the code --
+; Jumped to from: OwnerCard_DrawBirthNumber, OwnerCard_DrawDigits
+; Calls: OwnerCard_DrawBloodHighB
+; ================================================================================================================
 ; C: non-zero number, shared by OwnerCard_DrawDigits (54A0) and OwnerCard_DrawBirthNumber (5555): loops B bytes at HL
 ; through OwnerCard_DrawBloodHighB (branch target; code read 2026-10-19)
 OwnerCard_DrawNumber_NonZero::
@@ -3444,6 +4595,13 @@ OwnerCard_DrawNumber_NonZero::
     ret                                           ; $5718
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawBloodHighB
+; -- cross-references, generated from the code --
+; Called by: OwnerCard_DrawNumber_NonZero
+; Calls: OwnerCard_DrawBloodLowB
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawBloodHighB::
@@ -3461,6 +4619,13 @@ OwnerCard_DrawBloodHighB::
     ret                                           ; $572B
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawBloodLowB
+; -- cross-references, generated from the code --
+; Called by: OwnerCard_DrawBloodHighB
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawBloodLowB::
@@ -3488,11 +4653,25 @@ jr_009_5732:
     ret                                           ; $5748
 
 
+
+; ================================================================================================================
+; OwnerCard_DrawBloodLowB_Tbl5749
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: OwnerCard_DrawBloodLowB
+; ================================================================================================================
 ; C: auto: 11 bytes, bytes; referenced by OwnerCard_DrawBloodLowB. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
 ; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawBloodLowB_Tbl5749::
     db $92, $94, $96, $98, $9a, $9c, $9e, $a0, $a2, $a4, $aa
 
+
+; ================================================================================================================
+; Kb_Page0_Draw
+; -- cross-references, generated from the code --
+; Called by: Mode08_State07_EditName
+; Calls: Kb_DrawCursor, Kb_DrawKeyHighlight, Kb_DrawPageTabSprite, Kb_DrawTabs
+; ================================================================================================================
 ; C: name keyboard; tab page 0
 Kb_Page0_Draw::
     call Kb_DrawPageTabSprite                     ; $5754
@@ -3503,6 +4682,13 @@ Kb_Page0_Draw::
     ret                                           ; $5763
 
 
+
+; ================================================================================================================
+; Kb_Page0_Draw_Tbl5764
+; -- cross-references, generated from the code --
+; Data: 160 bytes
+; Address taken by: Kb_Page0_Draw
+; ================================================================================================================
 ; C: 80 key highlight positions {y, x} (y = 3C, 4C, 5C, 6C, 7C; x from 08 to 90, then 70 / 88 repeated for the wide
 ; keys), entry n for the key index $DA3C = n; Kb_DrawKeyHighlight (09:58C2) loads C = y, B = x and draws the blinking
 ; marker $A3 with Oam_AddMeta_B02_5272 when $FFC8 & $0F >= 4 (C). ...
@@ -3518,6 +4704,13 @@ Kb_Page0_Draw_Tbl5764::
     db $6c, $70, $6c, $88, $6c, $88, $6c, $88, $6c, $70, $6c, $70, $6c, $70, $6c, $88
     db $6c, $88, $6c, $88, $7c, $70, $7c, $70, $7c, $70, $7c, $88, $7c, $88, $7c, $88
 
+
+; ================================================================================================================
+; Kb_Page1_Draw
+; -- cross-references, generated from the code --
+; Called by: Mode08_State08_EditSex
+; Calls: Kb_DrawCursor, Kb_DrawKeyHighlight, Kb_DrawTabs
+; ================================================================================================================
 ; C
 Kb_Page1_Draw::
     call Kb_DrawTabs                              ; $5804
@@ -3527,12 +4720,26 @@ Kb_Page1_Draw::
     ret                                           ; $5810
 
 
+
+; ================================================================================================================
+; Kb_Page1_Draw_Tbl5811
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Kb_Page1_Draw
+; ================================================================================================================
 ; C: 10 key highlight positions {y, x} of page 1 of the keyboard, entry n for the key index $DA3C = n (Kb_Page1_Draw
 ; -> Kb_DrawKeyHighlight, marker $A3 blinking with $FFC8 & $0F >= 4) (C)
 Kb_Page1_Draw_Tbl5811::
     db $3c, $18, $3c, $30, $3c, $48, $3c, $70, $3c, $88, $7c, $88, $7c, $88, $7c, $88
     db $7c, $88, $7c, $88
 
+
+; ================================================================================================================
+; Kb_Page2_Draw
+; -- cross-references, generated from the code --
+; Called by: Mode08_State09_EditBirthDate
+; Calls: Kb_DrawCursor, Kb_DrawKeyHighlight, Kb_DrawTabs
+; ================================================================================================================
 ; C
 Kb_Page2_Draw::
     call Kb_DrawTabs                              ; $5825
@@ -3542,6 +4749,13 @@ Kb_Page2_Draw::
     ret                                           ; $5831
 
 
+
+; ================================================================================================================
+; Kb_Page2_Draw_Tbl5832
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; Address taken by: Kb_Page2_Draw
+; ================================================================================================================
 ; C: 24 key highlight positions {y, x} of page 2 of the keyboard, entry n for the key index $DA3C = n (Kb_Page2_Draw
 ; -> Kb_DrawKeyHighlight, marker $A3 blinking with $FFC8 & $0F >= 4) (C)
 Kb_Page2_Draw_Tbl5832::
@@ -3549,6 +4763,13 @@ Kb_Page2_Draw_Tbl5832::
     db $54, $10, $54, $20, $54, $30, $54, $30, $54, $70, $54, $70, $54, $70, $54, $88
     db $7c, $88, $7c, $88, $7c, $88, $7c, $88, $7c, $88, $7c, $88, $7c, $88, $7c, $88
 
+
+; ================================================================================================================
+; Kb_Page3_Draw
+; -- cross-references, generated from the code --
+; Called by: Mode08_State0A_EditBloodType
+; Calls: Kb_DrawCursor, Kb_DrawKeyHighlight, Kb_DrawTabs
+; ================================================================================================================
 ; C
 Kb_Page3_Draw::
     call Kb_DrawTabs                              ; $5862
@@ -3558,6 +4779,13 @@ Kb_Page3_Draw::
     ret                                           ; $586E
 
 
+
+; ================================================================================================================
+; Kb_Page3_Draw_Tbl586F
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; Address taken by: Kb_Page3_Draw
+; ================================================================================================================
 ; C: 18 key highlight positions {y, x} of page 3 of the keyboard, entry n for the key index $DA3C = n (Kb_Page3_Draw
 ; -> Kb_DrawKeyHighlight, marker $A3 blinking with $FFC8 & $0F >= 4) (C)
 Kb_Page3_Draw_Tbl586F::
@@ -3565,6 +4793,14 @@ Kb_Page3_Draw_Tbl586F::
     db $54, $70, $54, $70, $54, $70, $54, $88, $7c, $88, $7c, $88, $7c, $88, $7c, $88
     db $7c, $88, $7c, $88
 
+
+; ================================================================================================================
+; Kb_DrawTabs
+; -- cross-references, generated from the code --
+; Called by: Kb_Page0_Draw, Kb_Page1_Draw, Kb_Page2_Draw, Kb_Page3_Draw
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: hFrameCounter, wKbPage
+; ================================================================================================================
 ; C
 Kb_DrawTabs::
     ld a, [wKbPage]                               ; $5893
@@ -3588,15 +4824,37 @@ Kb_DrawTabs::
     ret                                           ; $58B5
 
 
+
+; ================================================================================================================
+; Kb_DrawTabs_Tbl58B6
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Kb_DrawTabs
+; ================================================================================================================
 ; C: base meta-sprite id of the page marker, indexed by the page $DA3D (0-5): 97 97 97 9A 9D A0; Kb_DrawTabs adds
 ; Tbl57DD[($FFC8 >> 3) & 3] and draws it at x = $1D, y = $1B (Oam_AddMeta_B02_5272) (C)
 Kb_DrawTabs_Tbl58B6::
     db $97, $97, $97, $9a, $9d, $a0
 
+
+; ================================================================================================================
+; Kb_DrawTabs_Tbl58BC
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Kb_DrawTabs
+; ================================================================================================================
 ; C: 4 frame offsets 0, 1, 0, 2 of the page marker, selected by ($FFC8 >> 3) & 3 (Kb_DrawTabs) (C)
 Kb_DrawTabs_Tbl58BC::
     db $00, $01, $00, $02
 
+
+; ================================================================================================================
+; Kb_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Kb_Page0_Draw, Kb_Page1_Draw, Kb_Page2_Draw, Kb_Page3_Draw
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: hFrameCounter, wKbCursor, wKbPage
+; ================================================================================================================
 ; C
 Kb_DrawCursor::
     ld a, [wKbPage]                               ; $58C0
@@ -3646,18 +4904,40 @@ jr_009_58ea:
     ret                                           ; $5905
 
 
+
+; ================================================================================================================
+; Kb_DrawCursor_Tbl5906
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Kb_DrawCursor
+; ================================================================================================================
 ; C: 6 x {y, x of the first character} of the blinking cursor, indexed by the page $DA3D (pages 0-3: 19/28, 19/28,
 ; 19/28, 19/80; entry 4 = 29/28 is never used because page 4 branches to Kb_DrawCursor_Tbl5833; entry 5 = 29/84); the
 ; cursor sprite $A4 is drawn at x + 8 x $DA3B (name position) when $FFC8 & ...
 Kb_DrawCursor_Tbl5906::
     db $19, $30, $19, $30, $19, $30, $19, $88, $29, $38, $29, $94
 
+
+; ================================================================================================================
+; Kb_DrawCursor_Tbl5912
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Kb_DrawCursor
+; ================================================================================================================
 ; C: 8 x {y, x} cursor positions of page 4 (y = 29; x = 28, 30, 38, 40, 50, 58, 68, 70), indexed by $DA3B:
 ; Kb_DrawCursor (09:57E1) uses it instead of Kb_DrawCursor_Tbl5827 when $DA3D = 4 (C); L3 owner: named after its
 ; reader Kb_DrawCursor, which reads it here; bytes equal to us_eu 09:5912
 Kb_DrawCursor_Tbl5912::
     db $29, $38, $29, $40, $29, $50, $29, $58, $29, $68, $29, $70, $29, $78, $29, $80
 
+
+; ================================================================================================================
+; Kb_DrawPageTabSprite
+; -- cross-references, generated from the code --
+; Called by: Kb_Page0_Draw
+; Calls: Kb_TabAnimFrame, Oam_AddMeta_B02_52D4
+; Reads: wKbPage
+; ================================================================================================================
 ; C: draws the animated page-tab sprite of the keyboard (Kb_TabAnimFrame, Oam_AddMeta_B02_52BD at $6884, another frame
 ; base when wKbPage != 0); new in this build; code read
 Kb_DrawPageTabSprite::
@@ -3682,6 +4962,13 @@ jr_009_5936:
     ret                                           ; $5943
 
 
+
+; ================================================================================================================
+; Kb_TabAnimFrame
+; -- cross-references, generated from the code --
+; Called by: Kb_DrawPageTabSprite
+; Takes the address of: wKbTabFrame, wKbTabTick
+; ================================================================================================================
 ; C
 Kb_TabAnimFrame::
     ld b, $00                                     ; $5944
@@ -3727,12 +5014,27 @@ jr_009_596f:
     ret                                           ; $5976
 
 
+
+; ================================================================================================================
+; Kb_TabAnimFrame_Tbl5977
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: Kb_TabAnimFrame
+; ================================================================================================================
 ; C: 7 phases {frame 0/1, duration in frames}: 00/4, 00/4, 01/4, 00/3, 01/3, 00/2, 01/2 (accelerating blink);
 ; Kb_TabAnimFrame (09:5881) advances the phase $DA41 + tab when its counter $DA3E + tab reaches the duration, 0 =
 ; idle, wraps 7 -> 0, and returns the frame added to the tab meta id (C)
 Kb_TabAnimFrame_Tbl5977::
     db $00, $04, $00, $04, $01, $04, $00, $03, $01, $03, $00, $02, $01, $02
 
+
+; ================================================================================================================
+; Kb_DrawKeyHighlight
+; -- cross-references, generated from the code --
+; Called by: Kb_Page0_Draw, Kb_Page1_Draw, Kb_Page2_Draw, Kb_Page3_Draw
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: hFrameCounter, wKbKey
+; ================================================================================================================
 ; C
 Kb_DrawKeyHighlight::
     ld a, [wKbKey]                                ; $5985
@@ -3754,6 +5056,13 @@ Kb_DrawKeyHighlight::
     ret                                           ; $599F
 
 
+
+; ================================================================================================================
+; Kb_Page0_Navigate
+; -- cross-references, generated from the code --
+; Called by: Mode08_State07_EditName
+; Calls: Kb_NavigateGeneric
+; ================================================================================================================
 ; C: key map tables 09:58EA / 593B / 598B
 Kb_Page0_Navigate::
     ld bc, Kb_Page0_NavPosToIndexTbl              ; $59A0
@@ -3763,6 +5072,13 @@ Kb_Page0_Navigate::
     ret                                           ; $59AC
 
 
+
+; ================================================================================================================
+; Kb_Page0_NavLimitsTbl
+; -- cross-references, generated from the code --
+; Data: 81 bytes
+; Address taken by: Kb_Page0_Navigate
+; ================================================================================================================
 ; C: byte 0 = last row; then one byte per grid position (row<<4|col): steps allowed to the left << 4 | steps allowed
 ; to the right; read by Kb_NavigateGeneric (DE) from Kb_Page0_Navigate; L3 same: the readers here (Kb_Page0_Navigate)
 ; are the readers of the same name in the Japanese listing; bytes equal ...
@@ -3774,6 +5090,13 @@ Kb_Page0_NavLimitsTbl::
     db $c0, $01, $11, $11, $11, $11, $11, $11, $11, $11, $11, $14, $23, $32, $20, $30
     db $40
 
+
+; ================================================================================================================
+; Kb_Page0_NavIndexToPosTbl
+; -- cross-references, generated from the code --
+; Data: 80 bytes
+; Address taken by: Kb_Page0_Navigate
+; ================================================================================================================
 ; C: cursor index ($DA3C) -> grid position (row<<4|col), 5 rows of 10; read by Kb_NavigateGeneric (HL)
 Kb_Page0_NavIndexToPosTbl::
     db $00, $01, $02, $03, $04, $10, $11, $12, $13, $14, $20, $21, $22, $23, $24, $30
@@ -3782,6 +5105,13 @@ Kb_Page0_NavIndexToPosTbl::
     db $48, $49, $0a, $0b, $0c, $0d, $0e, $0f, $1a, $1b, $1c, $1d, $1e, $1f, $2a, $2b
     db $2c, $2d, $2e, $2f, $3a, $3b, $3c, $3d, $3e, $3f, $4a, $4b, $4c, $4d, $4e, $4f
 
+
+; ================================================================================================================
+; Kb_Page0_NavPosToIndexTbl
+; -- cross-references, generated from the code --
+; Data: 80 bytes
+; Address taken by: Kb_Page0_Navigate
+; ================================================================================================================
 ; C: grid position (row<<4|col) -> cursor index; row stride $10; read by Kb_NavigateGeneric (BC)
 Kb_Page0_NavPosToIndexTbl::
     db $00, $01, $02, $03, $04, $19, $1a, $1b, $1c, $1d, $32, $33, $34, $35, $36, $37
@@ -3790,6 +5120,13 @@ Kb_Page0_NavPosToIndexTbl::
     db $0f, $10, $11, $12, $13, $28, $29, $2a, $2b, $2c, $44, $45, $46, $47, $48, $49
     db $14, $15, $16, $17, $18, $2d, $2e, $2f, $30, $31, $4a, $4b, $4c, $4d, $4e, $4f
 
+
+; ================================================================================================================
+; Kb_Page1_Navigate
+; -- cross-references, generated from the code --
+; Called by: Mode08_State08_EditSex
+; Calls: Kb_NavigateGeneric
+; ================================================================================================================
 ; C
 Kb_Page1_Navigate::
     ld bc, Kb_Page1_NavPosToIndexTbl              ; $5A9E
@@ -3799,6 +5136,13 @@ Kb_Page1_Navigate::
     ret                                           ; $5AAA
 
 
+
+; ================================================================================================================
+; Kb_Page1_NavLimitsTbl
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Address taken by: Kb_Page1_Navigate
+; ================================================================================================================
 ; C: byte 0 = last row; then one byte per grid position (row<<4|col): steps allowed to the left << 4 | steps allowed
 ; to the right; read by Kb_NavigateGeneric (DE); 2 rows
 Kb_Page1_NavLimitsTbl::
@@ -3806,18 +5150,39 @@ Kb_Page1_NavLimitsTbl::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00
 
+
+; ================================================================================================================
+; Kb_Page1_NavIndexToPosTbl
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Kb_Page1_Navigate
+; ================================================================================================================
 ; C: cursor index ($DA3C) -> grid position (row<<4|col); 10 cursor indexes (2 rows of 5); read by Kb_NavigateGeneric
 ; (HL)
 Kb_Page1_NavIndexToPosTbl::
     db $00, $01, $02, $03, $04
     db $10, $11, $12, $13, $14
 
+
+; ================================================================================================================
+; Kb_Page1_NavPosToIndexTbl
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: Kb_Page1_Navigate
+; ================================================================================================================
 ; C: grid position (row<<4|col) -> cursor index; row stride $10; read by Kb_NavigateGeneric (BC), the result is stored
 ; in $DA3C
 Kb_Page1_NavPosToIndexTbl::
     db $00, $01, $02, $03, $04, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $05, $06, $07, $08, $09, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Kb_Page2_Navigate
+; -- cross-references, generated from the code --
+; Called by: Mode08_State09_EditBirthDate
+; Calls: Kb_NavigateGeneric
+; ================================================================================================================
 ; C
 Kb_Page2_Navigate::
     ld bc, Kb_Page2_NavPosToIndexTbl              ; $5AF6
@@ -3827,6 +5192,13 @@ Kb_Page2_Navigate::
     ret                                           ; $5B02
 
 
+
+; ================================================================================================================
+; Kb_Page2_NavLimitsTbl
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Address taken by: Kb_Page2_Navigate
+; ================================================================================================================
 ; C: byte 0 = last row; then one byte per grid position (row<<4|col): steps allowed to the left << 4 | steps allowed
 ; to the right; read by Kb_NavigateGeneric (DE); 3 rows
 Kb_Page2_NavLimitsTbl::
@@ -3835,6 +5207,13 @@ Kb_Page2_NavLimitsTbl::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00
 
+
+; ================================================================================================================
+; Kb_Page2_NavIndexToPosTbl
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: Kb_Page2_Navigate
+; ================================================================================================================
 ; C: cursor index ($DA3C) -> grid position (row<<4|col); 24 cursor indexes (3 rows of 8); read by Kb_NavigateGeneric
 ; (HL)
 Kb_Page2_NavIndexToPosTbl::
@@ -3842,6 +5221,13 @@ Kb_Page2_NavIndexToPosTbl::
     db $10, $11, $12, $13, $14, $15, $16, $17
     db $20, $21, $22, $23, $24, $25, $26, $27
 
+
+; ================================================================================================================
+; Kb_Page2_NavPosToIndexTbl
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; Address taken by: Kb_Page2_Navigate
+; ================================================================================================================
 ; C: grid position (row<<4|col) -> cursor index; row stride $10; read by Kb_NavigateGeneric (BC), the result is stored
 ; in $DA3C
 Kb_Page2_NavPosToIndexTbl::
@@ -3849,6 +5235,13 @@ Kb_Page2_NavPosToIndexTbl::
     db $08, $09, $0a, $0b, $0c, $0d, $0e, $0f, $00, $00, $00, $00, $00, $00, $00, $00
     db $10, $11, $12, $13, $14, $15, $16, $17, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Kb_Page3_Navigate
+; -- cross-references, generated from the code --
+; Called by: Mode08_State0A_EditBloodType
+; Calls: Kb_NavigateGeneric
+; ================================================================================================================
 ; C
 Kb_Page3_Navigate::
     ld bc, Kb_Page3_NavPosToIndexTbl              ; $5B7C
@@ -3858,6 +5251,13 @@ Kb_Page3_Navigate::
     ret                                           ; $5B88
 
 
+
+; ================================================================================================================
+; Kb_Page3_NavLimitsTbl
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Address taken by: Kb_Page3_Navigate
+; ================================================================================================================
 ; C: byte 0 = last row; then one byte per grid position (row<<4|col): steps allowed to the left << 4 | steps allowed
 ; to the right; read by Kb_NavigateGeneric (DE); 3 rows
 Kb_Page3_NavLimitsTbl::
@@ -3866,6 +5266,13 @@ Kb_Page3_NavLimitsTbl::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00
 
+
+; ================================================================================================================
+; Kb_Page3_NavIndexToPosTbl
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: Kb_Page3_Navigate
+; ================================================================================================================
 ; C: cursor index ($DA3C) -> grid position (row<<4|col); 18 cursor indexes (3 rows of 6); read by Kb_NavigateGeneric
 ; (HL)
 Kb_Page3_NavIndexToPosTbl::
@@ -3873,6 +5280,13 @@ Kb_Page3_NavIndexToPosTbl::
     db $10, $11, $12, $13, $14, $15
     db $20, $21, $22, $23, $24, $25
 
+
+; ================================================================================================================
+; Kb_Page3_NavPosToIndexTbl
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; Address taken by: Kb_Page3_Navigate
+; ================================================================================================================
 ; C: grid position (row<<4|col) -> cursor index; row stride $10; read by Kb_NavigateGeneric (BC), the result is stored
 ; in $DA3C
 Kb_Page3_NavPosToIndexTbl::
@@ -3880,6 +5294,15 @@ Kb_Page3_NavPosToIndexTbl::
     db $06, $07, $08, $09, $0a, $0b, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $0c, $0d, $0e, $0f, $10, $11, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Kb_NavigateGeneric
+; -- cross-references, generated from the code --
+; Called by: Kb_Page0_Navigate, Kb_Page1_Navigate, Kb_Page2_Navigate, Kb_Page3_Navigate
+; Calls: Kb_NavigateHorizontal, Kb_NavigateVertical
+; Reads: wKbKey
+; Takes the address of: wKbKey
+; ================================================================================================================
 ; C
 Kb_NavigateGeneric::
     push bc                                       ; $5BFC
@@ -3919,6 +5342,13 @@ Kb_NavigateGeneric::
     ret                                           ; $5C31
 
 
+
+; ================================================================================================================
+; Kb_NavigateVertical
+; -- cross-references, generated from the code --
+; Called by: Kb_NavigateGeneric
+; Takes the address of: hKeysNewRepeat
+; ================================================================================================================
 ; C: grid step up / down: A = row, E = last row; $FFA3 bit 6 (Up newly pressed) decrements unless the row is 0, bit 7
 ; (Down) increments unless the row is E; returns the new row in A (C); C: the routine is executed in this build's
 ; coverage run and at most a quarter of its Japanese instructions are ...
@@ -3953,6 +5383,13 @@ jr_009_5c41:
     ret                                           ; $5C4B
 
 
+
+; ================================================================================================================
+; Kb_NavigateHorizontal
+; -- cross-references, generated from the code --
+; Called by: Kb_NavigateGeneric
+; Takes the address of: hKeysNewRepeat
+; ================================================================================================================
 ; C: grid step left / right: A = column, D = step limits of the row (high nibble = left step, low nibble = right
 ; step); $FFA3 bit 5 (Left) subtracts the high nibble, bit 4 (Right) adds the low nibble; returns A (C); C: the
 ; routine is executed in this build's coverage run and at most a quarter of its ...
@@ -3984,6 +5421,16 @@ jr_009_5c5d:
     ret                                           ; $5C67
 
 
+
+; ================================================================================================================
+; Kb_Page0_Press
+; -- cross-references, generated from the code --
+; Called by: Mode08_State07_EditName
+; Calls: Kb_FindCharInList, Kb_WriteNameChar
+; Reads: hKeysNew, wKbCursor, wKbKey, wKbPage
+; Writes: wKbCursor
+; Takes the address of: wOwnerName
+; ================================================================================================================
 ; C: A on a key; handlers via table 09:5C0E; C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Kb_Page0_Press::
@@ -4040,6 +5487,13 @@ Kb_Page0_Press::
     ret                                           ; $5CC4
 
 
+
+; ================================================================================================================
+; Kb_Page0_Press_PtrTbl5CC5
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Kb_Page0_Press
+; ================================================================================================================
 ; C: 3 pointers to Kb_GlyphListA / B / C (09:53D3, 53F5, 5417) indexed by the page $DA3D (0-2); Kb_Page0_Press passes
 ; the selected list to Kb_FindCharInList (C); L3 owner: named after its reader Kb_Page0_Press, which reads it here;
 ; bytes equal to us_eu 09:5CC5
@@ -4048,6 +5502,14 @@ Kb_Page0_Press_PtrTbl5CC5::
     dw Kb_GlyphListB
     dw Kb_GlyphListC
 
+
+; ================================================================================================================
+; Kb_Page0_Press_CursorRight
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page0_Press
+; Reads: wKbCursor
+; Writes: wKbCursor
+; ================================================================================================================
 ; C: keys $3E-$40 of the name page: name cursor $DA3B + 1 (sfx $21); at the ninth place the page changes
 ; (Kb_Page0_Press_ToPage1) (branch target; code read 2026-10-19)
 Kb_Page0_Press_CursorRight::
@@ -4061,6 +5523,14 @@ Kb_Page0_Press_CursorRight::
     ret                                           ; $5CDE
 
 
+
+; ================================================================================================================
+; Kb_Page0_Press_CursorLeft
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page0_Press
+; Reads: wKbCursor
+; Writes: wKbCursor
+; ================================================================================================================
 ; C: keys $41-$43 of the name page: name cursor $DA3B - 1 (sfx 4), nothing at 0 (branch target; code read 2026-10-19)
 Kb_Page0_Press_CursorLeft::
     ld a, [wKbCursor]                             ; $5CDF
@@ -4073,6 +5543,14 @@ Kb_Page0_Press_CursorLeft::
     ret                                           ; $5CEF
 
 
+
+; ================================================================================================================
+; Kb_Page0_Press_GlyphSetA
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page0_Press_GlyphSetSelect
+; Calls: Kb_LoadGlyphSetA
+; Writes: wKbPage, wKbTabFrame
+; ================================================================================================================
 ; C: keys $44-$46: glyph set A ($DA41 = 1, $DA3D = 0, Kb_LoadGlyphSetA, sfx $38) (branch target; code read 2026-10-19)
 Kb_Page0_Press_GlyphSetA::
     ld a, $01                                     ; $5CF0
@@ -4084,6 +5562,14 @@ Kb_Page0_Press_GlyphSetA::
     ret                                           ; $5D03
 
 
+
+; ================================================================================================================
+; Kb_Page0_Press_GlyphSetB
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page0_Press_GlyphSetSelect
+; Calls: Kb_LoadGlyphSetB
+; Writes: wKbPage, wKbTabFrame
+; ================================================================================================================
 ; C: keys $47-$49: glyph set B ($DA42 = 1, $DA3D = 1, Kb_LoadGlyphSetB, sfx $38) (branch target; code read 2026-10-19)
 Kb_Page0_Press_GlyphSetB::
     ld a, $01                                     ; $5D04
@@ -4095,6 +5581,13 @@ Kb_Page0_Press_GlyphSetB::
     ret                                           ; $5D18
 
 
+
+; ================================================================================================================
+; Kb_Page0_Press_GlyphSetSelect
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page0_Press
+; Reads: wKbPage
+; ================================================================================================================
 ; C: wKbPage = 0 -> Kb_Page0_Press_GlyphSetB, else Kb_Page0_Press_GlyphSetA; new in this build; code read
 Kb_Page0_Press_GlyphSetSelect::
     ld a, [wKbPage]                               ; $5D19
@@ -4103,6 +5596,12 @@ Kb_Page0_Press_GlyphSetSelect::
 
     jr Kb_Page0_Press_GlyphSetA                   ; $5D1F
 
+
+; ================================================================================================================
+; Unused_Kb_Page0_Press_Dakuten
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: the Japanese dakuten key handler (JP 09:5C77: ld hl, Kb_DakutenMapTbl / jp Kb_ApplyMarkTable)
 ; reassembled here, called by nothing: the English keyboard has no voiced-mark keys. Dead root; L3 2026-11-01: all 2
 ; instructions pair with the Japanese routine (code_map same / operand) and no ...
@@ -4111,6 +5610,13 @@ Unused_Kb_Page0_Press_Dakuten::
     jp Unused_Kb_ApplyMarkTable                   ; $5D24
 
 
+
+; ================================================================================================================
+; Kb_DakutenMapTbl
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Unused_Kb_Page0_Press_Dakuten
+; ================================================================================================================
 ; C: voiced-mark map of the key $30: records {first code, count, new first code} ended by $FF: 06/0F/33, 1A/05/42,
 ; 58/01/86, 5B/0F/88, 6F/05/97. Kb_Page0_Press jumps to 09:5C77 for the key $30, loads this table and, for the
 ; character before the cursor, adds (code - first) to the new first code when the ...
@@ -4124,6 +5630,12 @@ Kb_DakutenMapTbl::
     db $ff
     POPC
 
+
+; ================================================================================================================
+; Unused_Kb_Page0_Press_Handakuten
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: the Japanese handakuten key handler (JP 09:5C8D) reassembled here, called by nothing. Dead root; L3
 ; 2026-11-01: all 2 instructions pair with the Japanese routine (code_map same / operand) and no routine of this build
 ; names it, except other unused ones; same bytes at the same address in ...
@@ -4132,6 +5644,13 @@ Unused_Kb_Page0_Press_Handakuten::
     jp Unused_Kb_ApplyMarkTable                   ; $5D3A
 
 
+
+; ================================================================================================================
+; Kb_HandakutenMapTbl
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; Address taken by: Unused_Kb_Page0_Press_Handakuten
+; ================================================================================================================
 ; C: semi-voiced-mark map of the key $31: records {first code, count, new first code} ended by $FF: 1A/05/47 and
 ; 6F/05/9C, i.e. the 5 h-row codes of hiragana (ha = 1A) and of katakana (ha = 6F) to the p row; same routine as
 ; Kb_DakutenMapTbl (09:5C9A) (C; the kana reading is I)
@@ -4142,6 +5661,16 @@ Kb_HandakutenMapTbl::
     db $ff
     POPC
 
+
+; ================================================================================================================
+; Unused_Kb_ApplyMarkTable
+; -- cross-references, generated from the code --
+; Jumped to from: Unused_Kb_Page0_Press_Dakuten, Unused_Kb_Page0_Press_Handakuten
+; Calls: Kb_WriteNameChar
+; Reads: wKbCursor
+; Writes: wKbCursor
+; Takes the address of: wOwnerName
+; ================================================================================================================
 ; I: leftover: the Japanese Kb_ApplyMarkTable (JP 09:5C9A; adds a dakuten / handakuten to the last typed kana)
 ; reassembled here, reached only from the two dead key handlers above. Dead root; L3 2026-11-01: all 47 instructions
 ; pair with the Japanese routine (code_map same / operand) and no routine of ...
@@ -4206,6 +5735,15 @@ jr_009_5d82:
     ret                                           ; $5D89
 
 
+
+; ================================================================================================================
+; Kb_Page0_Press_ToPage1
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page0_Press, Kb_Page0_Press_CursorRight
+; Calls: Vram_CopyFromBank
+; Reads: wKbKey
+; Writes: wKbCursor, wKbKey, wKbPage
+; ================================================================================================================
 ; C: keys $4D and up, or the cursor past the ninth place: loads the sex page (map 23:7620 to $98C0, tiles 20:64C0 to
 ; $8800), cursor 0, sfx $16, state + 1 (branch target; code read 2026-10-19)
 Kb_Page0_Press_ToPage1::
@@ -4235,6 +5773,16 @@ jr_009_5dba:
     ret                                           ; $5DCD
 
 
+
+; ================================================================================================================
+; Kb_Page1_PressSex
+; -- cross-references, generated from the code --
+; Called by: Mode08_State08_EditSex
+; Calls: OwnerCard_LoadGenderTiles
+; Reads: hKeysNew, wKbKey, wOwnerGenderBlood
+; Writes: wOwnerGenderBlood
+; Takes the address of: wKbKey
+; ================================================================================================================
 ; C
 Kb_Page1_PressSex::
     ldh a, [hKeysNew]                             ; $5DCE
@@ -4261,6 +5809,15 @@ Kb_Page1_PressSex::
     ret                                           ; $5DFB
 
 
+
+; ================================================================================================================
+; Kb_Page1_PressSex_ToPage0
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page1_PressSex
+; Calls: Kb_LoadGlyphSetA, Vram_CopyFromBank
+; Writes: wKbCursor, wKbKey, wKbPage
+; Takes the address of: wState
+; ================================================================================================================
 ; C: key 4 of the sex page: back to the name page (Kb_LoadGlyphSetA, map 23:74A0 to $98C0, key $41, sfx 4) (branch
 ; target; code read 2026-10-19)
 Kb_Page1_PressSex_ToPage0::
@@ -4277,6 +5834,15 @@ Kb_Page1_PressSex_ToPage0::
     ret                                           ; $5E24
 
 
+
+; ================================================================================================================
+; Kb_Page1_PressSex_ToPage2
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page1_PressSex
+; Calls: Vram_CopyFromBank
+; Reads: wKbKey
+; Writes: wKbCursor, wKbKey, wKbPage
+; ================================================================================================================
 ; C: keys 3 and 5 and up of the sex page: loads the birth-date page (map 24:5DC0 to $98C0), key $0C when it was key 3,
 ; else 0 (branch target; code read 2026-10-19)
 Kb_Page1_PressSex_ToPage2::
@@ -4302,6 +5868,16 @@ jr_009_5e43:
     ret                                           ; $5E56
 
 
+
+; ================================================================================================================
+; Kb_Page2_PressBirthDate
+; -- cross-references, generated from the code --
+; Called by: Mode08_State09_EditBirthDate
+; Calls: OwnerCard_LoadBirthTiles
+; Reads: hKeysNew, wKbCursor, wKbKey
+; Writes: wKbCursor
+; Takes the address of: wOwnerBirthYear
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Kb_Page2_PressBirthDate::
@@ -4376,6 +5952,14 @@ jr_009_5eab:
     ret                                           ; $5EBF
 
 
+
+; ================================================================================================================
+; Kb_Page2_PressBirthDate_CursorRight
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page2_PressBirthDate
+; Reads: wKbCursor
+; Writes: wKbCursor
+; ================================================================================================================
 ; C: keys $0C-$0E: date cursor $DA3B + 1 (sfx $21); past the eighth place goes to the blood-type page (branch target;
 ; code read 2026-10-19); C: the routine is executed in this build's coverage run and at most a quarter of its Japanese
 ; instructions are unpaired
@@ -4390,6 +5974,16 @@ Kb_Page2_PressBirthDate_CursorRight::
     ret                                           ; $5ED1
 
 
+
+; ================================================================================================================
+; Kb_Page2_PressBirthDate_CursorLeft
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page2_PressBirthDate
+; Calls: Vram_CopyFromBank
+; Reads: wKbCursor
+; Writes: wKbCursor, wKbKey, wKbPage
+; Takes the address of: wState
+; ================================================================================================================
 ; C: key $0F: date cursor $DA3B - 1 (sfx 4), at 0 leaves the page (branch target; code read 2026-10-19)
 Kb_Page2_PressBirthDate_CursorLeft::
     ld a, [wKbCursor]                             ; $5ED2
@@ -4416,6 +6010,13 @@ jr_009_5ee4:
     ret                                           ; $5F0B
 
 
+
+; ================================================================================================================
+; Kb_Page2_PressBirthDate_ToSave
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page2_PressBirthDate
+; Calls: Wait_Frames
+; ================================================================================================================
 ; C: keys $10 and up on the birth-date page (`cp $10 / jp nc` at 09:5E5F): SFX1_OPTION_CHANGE, waits 10 frames, then
 ; state $0B (STATE_08_SAVE_OWNER): in this build the birth date is followed by saving the owner card, where the
 ; Japanese build loads the blood-type page (Kb_Page2_PressBirthDate_ToPage3); ...
@@ -4427,6 +6028,15 @@ Kb_Page2_PressBirthDate_ToSave::
     ret                                           ; $5F1E
 
 
+
+; ================================================================================================================
+; Kb_Page3_PressBloodType
+; -- cross-references, generated from the code --
+; Called by: Mode08_State0A_EditBloodType
+; Calls: OwnerCard_LoadBloodTiles
+; Reads: hKeysNew, wKbKey, wOwnerGenderBlood
+; Writes: wOwnerGenderBlood
+; ================================================================================================================
 ; C
 Kb_Page3_PressBloodType::
     ldh a, [hKeysNew]                             ; $5F1F
@@ -4456,11 +6066,26 @@ Kb_Page3_PressBloodType::
     ret                                           ; $5F51
 
 
+
+; ================================================================================================================
+; Kb_Page3_PressBloodType_Ret
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page3_PressBloodType
+; ================================================================================================================
 ; C: RET: keys 6-10 of the blood-type page do nothing (branch target; code read 2026-10-19)
 Kb_Page3_PressBloodType_Ret::
     ret                                           ; $5F52
 
 
+
+; ================================================================================================================
+; Kb_Page3_PressBloodType_ToPage2
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page3_PressBloodType
+; Calls: Vram_CopyFromBank
+; Writes: wKbCursor, wKbKey, wKbPage
+; Takes the address of: wState
+; ================================================================================================================
 ; C: key $0B: back to the birth-date page (map 24:5DC0, key $0F, set 4, sfx 4) (branch target; code read 2026-10-19)
 Kb_Page3_PressBloodType_ToPage2::
     farcopy Vram_CopyFromBank, Map_24_5DC0_Kb_Page1_PressSex, $98c0, $0140 ; $5F53
@@ -4476,6 +6101,13 @@ Kb_Page3_PressBloodType_ToPage2::
     ret                                           ; $5F7A
 
 
+
+; ================================================================================================================
+; Kb_Page3_PressBloodType_Confirm
+; -- cross-references, generated from the code --
+; Jumped to from: Kb_Page3_PressBloodType
+; Calls: Wait_Frames
+; ================================================================================================================
 ; C: keys $0C and up: sfx $16, 10-frame wait, state + 1 (the owner form is done) (branch target; code read 2026-10-19)
 Kb_Page3_PressBloodType_Confirm::
     play_sfx1 SFX1_OPTION_CHANGE                  ; $5F7B
@@ -4485,6 +6117,14 @@ Kb_Page3_PressBloodType_Confirm::
     ret                                           ; $5F8C
 
 
+
+; ================================================================================================================
+; Kb_BackspaceOnB
+; -- cross-references, generated from the code --
+; Called by: Mode08_State07_EditName, Mode08_State09_EditBirthDate
+; Reads: hKeysNew, wKbCursor
+; Writes: wKbCursor
+; ================================================================================================================
 ; C: B (newly pressed, $FFA2 bit 1) moves the name cursor $DA3B back by one unless it is 0: backspace without erasing
 ; (C)
 Kb_BackspaceOnB::
@@ -4501,6 +6141,15 @@ Kb_BackspaceOnB::
     ret                                           ; $5F9B
 
 
+
+; ================================================================================================================
+; Kb_BlinkBackground
+; -- cross-references, generated from the code --
+; Called by: Mode08_State07_EditName, Mode08_State08_EditSex, Mode08_State09_EditBirthDate,
+;     Mode08_State0A_EditBloodType
+; Reads: hBgpShadow, hFrameCounter
+; Writes: hBgpShadow
+; ================================================================================================================
 ; C: every 4th frame ($FFC8 & 3 = 0) xor $3C into the BGP shadow $FFB0: the blinking palette of the keyboard
 ; background (C)
 Kb_BlinkBackground::
@@ -4514,6 +6163,15 @@ Kb_BlinkBackground::
     ret                                           ; $5FA7
 
 
+
+; ================================================================================================================
+; Kb_WriteNameChar
+; -- cross-references, generated from the code --
+; Called by: Kb_Page0_Press, Unused_Kb_ApplyMarkTable
+; Calls: Glyph_LoadFromCharCode
+; Reads: wKbCursor
+; Takes the address of: wOwnerName
+; ================================================================================================================
 ; C: owner_name[kb_cursor]
 Kb_WriteNameChar::
     ld a, [wKbCursor]                             ; $5FA8
@@ -4544,6 +6202,16 @@ Kb_WriteNameChar::
     ret                                           ; $5FD4
 
 
+
+; ================================================================================================================
+; Boot_EraseAllPrompt_Far
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset
+; Calls: Joy_Read, Lcd_On, Mem_CopyFromBank, Pal_AllWhite, Pal_FadeIn, Photo_RenumberVector, Sgb_MaskCancel,
+;     Sram_FormatAll_Far (+ 1 more)
+; Reads: hKeysHeld, hKeysNew
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; ================================================================================================================
 ; C: Start+Select at power-on: A erases; B boots (README 16.18)
 Boot_EraseAllPrompt_Far::
     push af                                       ; $5FD5
@@ -4597,6 +6265,14 @@ jr_009_6027:
 jr_009_6050:
     screen_off                                    ; $6050
 
+
+; ================================================================================================================
+; Boot_EraseAllPrompt_Far_Validate
+; -- cross-references, generated from the code --
+; Jumped to from: Boot_EraseAllPrompt_Far
+; Calls: Photo_RenumberVector, Sram_ValidateAll_Far
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: end of the erase prompt (and the path without prompt): far-calls 02:442C Sram_ValidateAll_Far and 02:4466
 ; Photo_RenumberVector, then Far_Call_Return (the source shows `CommentEditor_DrawTextCursor` for 02:4466 only because
 ; bank 9 has that name at the same address) (branch target; code read ...
@@ -4608,11 +6284,25 @@ Boot_EraseAllPrompt_Far_Validate::
     jp Far_Call_Return                            ; $606A
 
 
+
+; ================================================================================================================
+; Mode21_RunRunRun
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 21: RUN! RUN! RUN! (three runners; 12 hurdles)
 Mode21_RunRunRun::
     ld a, [wState]                                ; $606D
     rst Rst18_JumpTable                           ; $6070
 
+
+; ================================================================================================================
+; Mode21_StateTable
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 15 states x 2 B (09:5FE7-6005); a false auto label at 6000 (from the "ld hl,$6000" of the owner-name glyph
 ; loaders, which points into bank 2A) was removed; L3 dispatch: Mode_Table entry $21 points to 09:606D, whose ld
 ; a,[wState] / rst $18 is followed by this table; bytes equal to us_eu 09:6071
@@ -4633,6 +6323,17 @@ Mode21_StateTable::
     dw Mode21_State0D_Unused
     dw Mode21_State0E_Leave
 
+
+; ================================================================================================================
+; Mode21_State00_Init
+; -- cross-references, generated from the code --
+; Calls: GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn
+; Reads: wGamefacePresent
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex,
+;     wPaletteTarget (+ 3 more)
+; Takes the address of: hStatShadow
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Mode21_State00_Init::
@@ -4678,6 +6379,15 @@ jr_009_60c0:
     ret                                           ; $6123
 
 
+
+; ================================================================================================================
+; Mode21_State01_PickCharacter
+; -- cross-references, generated from the code --
+; Calls: Mode21_PickCharacterKeys, PickCharacter_BlinkRows, Run_DrawPickedCharacter
+; Reads: wAbResult
+; Writes: wMode
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: Left/Right = D9F8; A confirms; B back; C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode21_State01_PickCharacter::
@@ -4706,6 +6416,14 @@ jr_009_6149:
     ret                                           ; $6166
 
 
+
+; ================================================================================================================
+; PickCharacter_BlinkRows
+; -- cross-references, generated from the code --
+; Called by: Mode21_State01_PickCharacter
+; Calls: Vram_CopyFromBank
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: every 32 frames copies one of two 4-row strips of bank $27 (27:5130 / 27:52B0) to $98C0: the blinking line of the
 ; RUN! RUN! RUN! character picker (mode $21); new in this build; code read
 PickCharacter_BlinkRows::
@@ -4726,6 +6444,15 @@ jr_009_6181:
     ret                                           ; $618F
 
 
+
+; ================================================================================================================
+; Mode21_PickCharacterKeys
+; -- cross-references, generated from the code --
+; Called by: Mode21_State01_PickCharacter
+; Calls: Snd_Sfx1
+; Reads: hKeysNew, hKeysNewRepeat, wPickCharacter21
+; Writes: wAbResult, wPickCharacter21
+; ================================================================================================================
 ; C: L3 same: the readers here (Mode21_State01_PickCharacter) are the readers of the same name in the Japanese
 ; listing; bytes equal to us_eu 09:6190
 Mode21_PickCharacterKeys::
@@ -4775,6 +6502,16 @@ jr_009_61c2:
     ret                                           ; $61CC
 
 
+
+; ================================================================================================================
+; Mode21_State02_RaceSceneInit
+; -- cross-references, generated from the code --
+; Calls: Counters_Load_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn, Run_LoadCharacterGraphicsA
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxBand1, hScxBand2, hScxShadow, hScyBand1, hScyBand2 (+ 6
+;     more)
+; Takes the address of: hStatShadow
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C
 Mode21_State02_RaceSceneInit::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $61CD
@@ -4822,6 +6559,14 @@ Mode21_State02_RaceSceneInit::
     ret                                           ; $6271
 
 
+
+; ================================================================================================================
+; Mode21_State03_RaceSetup
+; -- cross-references, generated from the code --
+; Calls: Run_ClearRaceState, Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer
+; Writes: wRunTopSpeedFxTimer
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: clears $D000-$D047
 Mode21_State03_RaceSetup::
     call Run_ClearRaceState                       ; $6272
@@ -4834,6 +6579,16 @@ Mode21_State03_RaceSetup::
     ret                                           ; $6286
 
 
+
+; ================================================================================================================
+; Mode21_State04_Countdown
+; -- cross-references, generated from the code --
+; Calls: Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawRunner3, Run_MoveChickX, Run_MoveMoleX,
+;     Run_MovePlayerX, Run_MoveRunner3X (+ 4 more)
+; Reads: wRunRaceCounter, wRunState
+; Writes: wRunPlayerLeads, wRunRaceCounter, wRunStartDash
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: ends with race counter D04F++
 Mode21_State04_Countdown::
     call Run_MovePlayerX                          ; $6287
@@ -4868,6 +6623,15 @@ Mode21_State04_Countdown::
     ret                                           ; $62CF
 
 
+
+; ================================================================================================================
+; Run_PlaceRunner0
+; -- cross-references, generated from the code --
+; Called by: Mode21_State04_Countdown
+; Reads: wRunPlayerPos, wRunPlayerSpeedLevel
+; Writes: wRunPlayerAnimCounter, wRunPlayerPose, wRunPlayerSpeedLevel, wRunState
+; Takes the address of: wRunPlayerPos
+; ================================================================================================================
 ; C: line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at
 ; x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
@@ -4893,6 +6657,15 @@ Run_PlaceRunner0::
     ret                                           ; $62F2
 
 
+
+; ================================================================================================================
+; Run_PlaceRunner1
+; -- cross-references, generated from the code --
+; Called by: Mode21_State04_Countdown
+; Reads: wRunChickPos, wRunChickSpeed
+; Writes: wRunChickAnimCounter, wRunChickSpeed, wRunChickState, wRunState
+; Takes the address of: wRunChickPos
+; ================================================================================================================
 ; C: line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at
 ; x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
@@ -4918,6 +6691,15 @@ Run_PlaceRunner1::
     ret                                           ; $6315
 
 
+
+; ================================================================================================================
+; Run_PlaceRunner2
+; -- cross-references, generated from the code --
+; Called by: Mode21_State04_Countdown
+; Reads: wRunMolePos, wRunMoleSpeed
+; Writes: wRunMoleAnimCounter, wRunMoleSpeed, wRunMoleState
+; Takes the address of: wRunMolePos
+; ================================================================================================================
 ; C: line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at
 ; x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
@@ -4940,6 +6722,15 @@ Run_PlaceRunner2::
     ret                                           ; $6330
 
 
+
+; ================================================================================================================
+; Run_PlaceRunner3
+; -- cross-references, generated from the code --
+; Called by: Mode21_State04_Countdown
+; Reads: wRunRunner3Pos, wRunRunner3Speed
+; Writes: wRunRunner3Speed
+; Takes the address of: wRunRunner3Pos
+; ================================================================================================================
 ; C: line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at
 ; x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
@@ -4959,6 +6750,17 @@ Run_PlaceRunner3::
     ret                                           ; $6343
 
 
+
+; ================================================================================================================
+; Mode21_State05_ReadySteadyGo
+; -- cross-references, generated from the code --
+; Calls: Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawPodiumBanner, Run_DrawRunner3,
+;     Run_MoveChickX, Run_MoveMoleX, Run_MovePlayerX (+ 1 more)
+; Reads: hKeysNew, wRunBannerState, wRunStartDash
+; Writes: wRunChickAnimCounter, wRunChickState, wRunMoleAnimCounter, wRunMoleState, wRunPlayerAnimCounter,
+;     wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerStepSize (+ 2 more)
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Mode21_State05_ReadySteadyGo::
@@ -5034,6 +6836,15 @@ jr_009_6397:
     ret                                           ; $63D1
 
 
+
+; ================================================================================================================
+; Mode21_State06_RaceLoop
+; -- cross-references, generated from the code --
+; Calls: Run_CompareRecord, Run_DrawBackgroundScroll, Run_DrawChick, Run_DrawFinishLine, Run_DrawHurdles,
+;     Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawRunner3 (+ 9 more)
+; Reads: hKeysNew, wRunState
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: Start leaves for state 0E
 Mode21_State06_RaceLoop::
     ld a, [wRunState + $d]                        ; $63D2
@@ -5073,6 +6884,17 @@ jr_009_6412:
     ret                                           ; $6425
 
 
+
+; ================================================================================================================
+; Mode21_State07_RaceEnd
+; -- cross-references, generated from the code --
+; Calls: Run_DrawBackgroundScroll, Run_DrawChick, Run_DrawFinishLine, Run_DrawHurdles, Run_DrawMoleAndScene,
+;     Run_DrawPlayer, Run_DrawRunner3, Run_HurdleCollision (+ 7 more)
+; Reads: hFrameCounter, wRunPlayerPos, wRunState
+; Writes: wRunState
+; Takes the address of: hKeysNew
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: runner without a place gets 3
 Mode21_State07_RaceEnd::
     ld hl, hKeysNew                               ; $6426
@@ -5149,24 +6971,54 @@ jr_009_649c:
     ret                                           ; $64B1
 
 
+
+; ================================================================================================================
+; Mode21_State08_Unused
+; -- cross-references, generated from the code --
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: never selected: state := 3
 Mode21_State08_Unused::
     set_state STATE_21_RACE_SETUP                 ; $64B2
     ret                                           ; $64B7
 
 
+
+; ================================================================================================================
+; Mode21_State09_Unused
+; -- cross-references, generated from the code --
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: never selected: state := 3
 Mode21_State09_Unused::
     set_state STATE_21_RACE_SETUP                 ; $64B8
     ret                                           ; $64BD
 
 
+
+; ================================================================================================================
+; Mode21_State0A_Unused
+; -- cross-references, generated from the code --
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: never selected: state := 6
 Mode21_State0A_Unused::
     set_state STATE_21_RACE_LOOP                  ; $64BE
     ret                                           ; $64C3
 
 
+
+; ================================================================================================================
+; Mode21_State0B_ResultSetup
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Pal_FadeIn, Run_DrawChick, Run_DrawConfetti, Run_DrawFlag, Run_DrawMoleAndScene,
+;     Run_DrawPlayer, Run_LoadCharacterGraphicsB (+ 2 more)
+; Reads: wRunState
+; Writes: hLcdcShadow, hLycShadowSplit1, hScxBand2, hScxShadow, hScyBand2, hScyShadow, hSplit1Latch, hSplit2Latch
+;     (+ 6 more)
+; Takes the address of: hStatShadow
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C
 Mode21_State0B_ResultSetup::
     ld a, LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON  ; $64C4
@@ -5230,6 +7082,16 @@ jr_009_657f:
     ret                                           ; $6586
 
 
+
+; ================================================================================================================
+; Run_PodiumSetup
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0B_ResultSetup
+; Calls: Mem_CopyFromBank, Run_ConfettiInit, Run_DrawPodiumChick, Run_DrawPodiumMole, Run_DrawPodiumPlayer
+; Reads: wRunState
+; Writes: wRunCameraPos, wRunCelebrationStep, wRunCrownY, wRunFlagCounter, wRunFlagLevel, wRunFlagState,
+;     wRunFlagY, wRunUnusedD04C
+; ================================================================================================================
 ; C
 Run_PodiumSetup::
     xor a                                         ; $6587
@@ -5270,6 +7132,15 @@ jr_009_65dd:
     ret                                           ; $65E9
 
 
+
+; ================================================================================================================
+; Run_DrawPodiumPlayer
+; -- cross-references, generated from the code --
+; Called by: Run_PodiumSetup
+; Reads: wRunState
+; Writes: wRunPlayerAnimCounter, wRunPlayerJumpHeight, wRunPlayerPos, wRunPlayerPose, wRunPlayerTickStep,
+;     wRunState
+; ================================================================================================================
 ; C: tables 09:6596
 Run_DrawPodiumPlayer::
     ld a, [wRunState + $d]                        ; $65EA
@@ -5297,10 +7168,25 @@ Run_DrawPodiumPlayer::
     ret                                           ; $6618
 
 
+
+; ================================================================================================================
+; Run_PodiumPlayerTbl
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Run_DrawPodiumPlayer
+; ================================================================================================================
 ; C
 Run_PodiumPlayerTbl::
     db $70, $2a, $14, $12, $b0, $0a, $17, $12, $30, $fa, $17, $12
 
+
+; ================================================================================================================
+; Run_DrawPodiumChick
+; -- cross-references, generated from the code --
+; Called by: Run_PodiumSetup
+; Reads: wRunState
+; Writes: wRunChickAnimCounter, wRunChickAnimStep, wRunChickPos, wRunChickState, wRunState
+; ================================================================================================================
 ; C
 Run_DrawPodiumChick::
     ld a, [wRunState + $16]                       ; $6625
@@ -5326,12 +7212,27 @@ Run_DrawPodiumChick::
     ret                                           ; $664C
 
 
+
+; ================================================================================================================
+; Run_PodiumChickTbl
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: Run_DrawPodiumChick
+; ================================================================================================================
 ; C
 Run_PodiumChickTbl::
     db $80, $5c, $13
     db $c0, $6c, $13
     db $40, $74, $13
 
+
+; ================================================================================================================
+; Run_DrawPodiumMole
+; -- cross-references, generated from the code --
+; Called by: Run_PodiumSetup
+; Reads: wRunState
+; Writes: wRunMoleAnimCounter, wRunMoleAnimStep, wRunMolePos, wRunMoleState, wRunState
+; ================================================================================================================
 ; C
 Run_DrawPodiumMole::
     ld a, [wRunState + $1f]                       ; $6656
@@ -5357,12 +7258,28 @@ Run_DrawPodiumMole::
     ret                                           ; $667D
 
 
+
+; ================================================================================================================
+; Run_PodiumMoleTbl
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: Run_DrawPodiumMole
+; ================================================================================================================
 ; C
 Run_PodiumMoleTbl::
     db $78, $5c, $14
     db $b8, $6c, $14
     db $38, $74, $14
 
+
+; ================================================================================================================
+; Run_ConfettiInit
+; -- cross-references, generated from the code --
+; Called by: Run_PodiumSetup
+; Calls: Rng_Next
+; Writes: wRunConfettiFlicker
+; Takes the address of: wRunConfetti
+; ================================================================================================================
 ; C: initialises the 10 confetti records of 6 bytes at $D052 and clears $D051: {x = (random & $F8) + 4, dx = +2 or -2,
 ; y = random & $7F, dy = 1, frame = (9 when bit 1 of the loop counter 10..1 is set, else 0) + (random & 7), 0} (C)
 Run_ConfettiInit::
@@ -5413,6 +7330,16 @@ jr_009_66b7:
     ret                                           ; $66C4
 
 
+
+; ================================================================================================================
+; Mode21_State0C_ResultScreen
+; -- cross-references, generated from the code --
+; Calls: Run_Celebration, Run_ConfettiUpdate, Run_DrawChick, Run_DrawConfetti, Run_DrawCrown, Run_DrawFlag,
+;     Run_DrawMoleAndScene, Run_DrawPlayer (+ 3 more)
+; Reads: hKeysNew, wRunFlagY, wRunResultMusicOn, wRunState
+; Writes: wRunResultMusicOn
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: B or Start leaves for 0E
 Mode21_State0C_ResultScreen::
     call Run_FlagHoistKeys                        ; $66C5
@@ -5465,6 +7392,14 @@ jr_009_671d:
     ret                                           ; $6727
 
 
+
+; ================================================================================================================
+; Run_FlagUpConfettiDone
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0C_ResultScreen
+; Reads: wRunFlagY
+; Takes the address of: wRunConfetti
+; ================================================================================================================
 ; C: returns Z when the flag is at the top of the pole (wRunFlagY = 2, where Run_FlagHeight pins it with noise request
 ; $11 once A presses have hoisted it) and the y byte of all 10 confetti records ($D054, step 6) is 0: once the flag is
 ; up, Run_ConfettiRespawn retires each piece that falls off the screen ...
@@ -5488,11 +7423,23 @@ jr_009_6737:
     ret                                           ; $673D
 
 
+
+; ================================================================================================================
+; Mode21_State0D_Unused
+; -- cross-references, generated from the code --
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: a lone ret
 Mode21_State0D_Unused::
     ret                                           ; $673E
 
 
+
+; ================================================================================================================
+; Mode21_State0E_Leave
+; -- cross-references, generated from the code --
+; Listed in: Mode21_StateTable
+; ================================================================================================================
 ; C: state := 0
 Mode21_State0E_Leave::
     screen_off                                    ; $673F
@@ -5501,6 +7448,13 @@ Mode21_State0E_Leave::
     ret                                           ; $6754
 
 
+
+; ================================================================================================================
+; Run_ClearRaceState
+; -- cross-references, generated from the code --
+; Called by: Mode21_State03_RaceSetup
+; Takes the address of: wRunPlayerPos
+; ================================================================================================================
 ; C: copies 72 B from 09:66E1 to $D000
 Run_ClearRaceState::
     ld hl, Run_InitialStateTbl                    ; $6755
@@ -5517,6 +7471,12 @@ jr_009_675d:
     ret                                           ; $6763
 
 
+
+; ================================================================================================================
+; Run_InitialStateTbl
+; -- cross-references, generated from the code --
+; Address taken by: Run_ClearRaceState
+; ================================================================================================================
 ; C
 Run_InitialStateTbl::
     db $60, $ff, $01, $00, $01, $00, $00, $ee, $00, $00, $00, $00, $00, $00, $00, $ff
@@ -5526,6 +7486,14 @@ Run_InitialStateTbl::
     ; padding
     ds $21, $00
 
+
+; ================================================================================================================
+; Run_UpdatePlayer
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
+; Calls: Run_PlayerAirB, Run_PlayerFrameFromSpeed, Run_PlayerJump, Run_PlayerLanding, Run_PlayerRun,
+;     Run_PlayerSpeedFromCounter, Run_StumbleTick
+; ================================================================================================================
 ; C
 Run_UpdatePlayer::
     call Run_StumbleTick                          ; $67AC
@@ -5538,6 +7506,15 @@ Run_UpdatePlayer::
     ret                                           ; $67C1
 
 
+
+; ================================================================================================================
+; Run_StumbleTick
+; -- cross-references, generated from the code --
+; Called by: Run_UpdatePlayer
+; Reads: wRunStumbleCounter
+; Writes: wRunPlayerRunCounter, wRunStumbleCounter
+; Takes the address of: hKeysNew
+; ================================================================================================================
 ; C: D044 counts down
 Run_StumbleTick::
     ld a, [wRunStumbleCounter]                    ; $67C2
@@ -5552,6 +7529,14 @@ Run_StumbleTick::
     ret                                           ; $67D3
 
 
+
+; ================================================================================================================
+; Run_PlayerRun
+; -- cross-references, generated from the code --
+; Called by: Run_UpdatePlayer
+; Reads: hKeysNew, wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerSpeedLevel
+; Writes: wRunPlayerRunCounter, wRunPlayerStepSize
+; ================================================================================================================
 ; C: A key = one step; counter D003
 Run_PlayerRun::
     ld a, [wRunPlayerPose]                        ; $67D4
@@ -5594,6 +7579,13 @@ jr_009_67ef:
     ret                                           ; $680C
 
 
+
+; ================================================================================================================
+; Run_SpeedStepTbl
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; Address taken by: Run_PlayerRun
+; ================================================================================================================
 ; C
 Run_SpeedStepTbl::
     db $10, $10, $10, $10, $10, $10, $10, $10, $0f, $0f, $0f, $0f, $0e, $0e, $0e, $0e
@@ -5601,11 +7593,26 @@ Run_SpeedStepTbl::
     db $09, $09, $09, $09, $08, $08, $08, $08, $07, $06, $05, $04, $03, $02, $01, $00
     db $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Run_PlayerRun_Tbl6841
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; Address taken by: Run_PlayerRun
+; ================================================================================================================
 ; C: 7 values indexed by the speed level $D002 (0-6): 01 01 01 02 02 03 03, stored to $D008 at every A press of
 ; Run_PlayerRun (C)
 Run_PlayerRun_Tbl6841::
     db $01, $01, $01, $02, $02, $03, $03
 
+
+; ================================================================================================================
+; Run_PlayerJump
+; -- cross-references, generated from the code --
+; Called by: Run_UpdatePlayer
+; Reads: hKeysNew, wRunPlayerPose, wRunPlayerRunCounter
+; Writes: wRunPlayerAirIndex, wRunPlayerAnimCounter, wRunPlayerJumpHeight, wRunPlayerPose, wRunTopSpeedFxTimer
+; ================================================================================================================
 ; C: Up = jump; sound $35
 Run_PlayerJump::
     ld a, [wRunPlayerPose]                        ; $6848
@@ -5636,6 +7643,13 @@ Run_PlayerJump::
     ret                                           ; $687E
 
 
+
+; ================================================================================================================
+; Run_PlayerJump_Tbl687F
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; Address taken by: Run_PlayerJump
+; ================================================================================================================
 ; C: 52 jump heights indexed by the run counter $D003: 24 26 26 26 28 28 28 28 2A x8, 2B x4, 2C x4, 2D x4, 2E x4, 2F
 ; x8, 30 x12; Run_PlayerJump stores the entry to $D005 (height) when Up is pressed (C)
 Run_PlayerJump_Tbl687F::
@@ -5644,6 +7658,14 @@ Run_PlayerJump_Tbl687F::
     db $2f, $2f, $2f, $2f, $2f, $2f, $2f, $2f, $30, $30, $30, $30, $30, $30, $30, $30
     db $30, $30, $30, $30
 
+
+; ================================================================================================================
+; Run_PlayerAirB
+; -- cross-references, generated from the code --
+; Called by: Run_UpdatePlayer
+; Reads: hKeysNew, wRunPlayerAirIndex, wRunPlayerPose
+; Writes: wRunPlayerAirIndex
+; ================================================================================================================
 ; C: B in the air raises D007
 Run_PlayerAirB::
     ld a, [wRunPlayerPose]                        ; $68B3
@@ -5678,6 +7700,13 @@ jr_009_68cd:
     ret                                           ; $68DC
 
 
+
+; ================================================================================================================
+; Run_PlayerAirB_Tbl68DD
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: Run_PlayerAirB
+; ================================================================================================================
 ; C: 32 bytes indexed by $D007 (0-31): 12 12 12 12 11 11 10 10 0F 0F 0E 0E 0D 0D 0C 0C 0B 0B 0A 0A 09 09 08 08 07 06
 ; 05 04 03 02 01 00; Run_PlayerAirB (09:6830, state >= $0C) adds the entry to $D007 while the jump button is held and
 ; subtracts 2 otherwise (C). The last 6 bytes (05 04 03 02 01 00) used to ...
@@ -5685,6 +7714,14 @@ Run_PlayerAirB_Tbl68DD::
     db $12, $12, $12, $12, $11, $11, $10, $10, $0f, $0f, $0e, $0e, $0d, $0d, $0c, $0c
     db $0b, $0b, $0a, $0a, $09, $09, $08, $08, $07, $06, $05, $04, $03, $02, $01, $00
 
+
+; ================================================================================================================
+; Run_PlayerSpeedFromCounter
+; -- cross-references, generated from the code --
+; Called by: Run_UpdatePlayer
+; Reads: wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerSpeedLevel, wRunPlayerStepSize
+; Writes: wRunPlayerSpeedLevel, wRunPlayerStepSize, wRunPlayerTickStep
+; ================================================================================================================
 ; C
 Run_PlayerSpeedFromCounter::
     ld a, [wRunPlayerPose]                        ; $68FD
@@ -5734,6 +7771,13 @@ jr_009_693c:
     ret                                           ; $6941
 
 
+
+; ================================================================================================================
+; Run_SpeedLevelTbl
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; Address taken by: Run_PlayerSpeedFromCounter
+; ================================================================================================================
 ; C: 52 entries indexed by the counter $D003: speed level 0-6 (00 01 01 01 02.. 06); read by
 ; Run_PlayerSpeedFromCounter; the 20 + padding 16 + 16 byte split was a typing artefact
 Run_SpeedLevelTbl::
@@ -5742,11 +7786,26 @@ Run_SpeedLevelTbl::
     db $04, $04, $04, $04, $05, $05, $05, $05, $05, $05, $05, $05, $05, $06, $06, $06
     db $06, $06, $06, $06
 
+
+; ================================================================================================================
+; Run_PlayerSpeedFromCounter_Tbl6976
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; Address taken by: Run_PlayerSpeedFromCounter
+; ================================================================================================================
 ; C: 7 values indexed by the speed level $D002: 0E 0E 12 15 20 2A 40, stored to $D004 = the tick step passed to
 ; Run_DrawMeta by Run_DrawPlayer (the run animation goes faster with the level) (C)
 Run_PlayerSpeedFromCounter_Tbl6976::
     db $0e, $0e, $12, $15, $20, $2a, $40
 
+
+; ================================================================================================================
+; Run_PlayerFrameFromSpeed
+; -- cross-references, generated from the code --
+; Called by: Run_UpdatePlayer
+; Reads: wRunPlayerRunCounter, wRunState
+; Writes: wRunState
+; ================================================================================================================
 ; C: swaps the run frame of $D00B with the counter $D003: below $2F a frame 9 becomes 6, from $2F a frame 4 becomes
 ; $0B (C)
 Run_PlayerFrameFromSpeed::
@@ -5772,6 +7831,14 @@ jr_009_6990:
     ret                                           ; $6998
 
 
+
+; ================================================================================================================
+; Run_PlayerLanding
+; -- cross-references, generated from the code --
+; Called by: Run_UpdatePlayer
+; Reads: wRunPlayerAirIndex, wRunPlayerAnimCounter, wRunPlayerJumpHeight, wRunPlayerPose, wRunPlayerRunCounter
+; Writes: wRunPlayerAnimCounter, wRunPlayerJumpHeight, wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerTickStep
+; ================================================================================================================
 ; C: landing logic of the jump, for the state $D009 (bit 7 ignored) >= $0C (it sets the tick step $D004 := 1): in
 ; state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl696E[$D007] from the height $D005 (floor 0) and when
 ; the height is below $10 clears $D00A and sets the state $10; in state $12 it ...
@@ -5835,12 +7902,27 @@ jr_009_69e8:
     ret                                           ; $69F0
 
 
+
+; ================================================================================================================
+; Run_PlayerLanding_Tbl69F1
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: Run_PlayerLanding
+; ================================================================================================================
 ; C: 32 height steps indexed by $D007 (0-31): 12 12 10 10 0E 0E 0A 0A 08 x12, 07 x4, 06 x8; subtracted from the jump
 ; height $D005 by Run_PlayerLanding (C)
 Run_PlayerLanding_Tbl69F1::
     db $12, $12, $10, $10, $0e, $0e, $0a, $0a, $08, $08, $08, $08, $08, $08, $08, $08
     db $08, $08, $08, $08, $07, $07, $07, $07, $06, $06, $06, $06, $06, $06, $06, $06
 
+
+; ================================================================================================================
+; Run_UpdateChick
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
+; Reads: wRunChickState, wRunRaceCounter
+; Writes: wRunChickSpeed
+; ================================================================================================================
 ; C: table 69AB (3 px/frame) or 69B7 (5 px/frame)
 Run_UpdateChick::
     ld hl, Run_ChickPathTblSlow                   ; $6A11
@@ -5862,14 +7944,36 @@ jr_009_6a1e:
     ret                                           ; $6A2D
 
 
+
+; ================================================================================================================
+; Run_ChickPathTblSlow
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Run_UpdateChick
+; ================================================================================================================
 ; C
 Run_ChickPathTblSlow::
     db $05, $07, $09, $0b, $0b, $09, $07, $05, $03, $03, $03, $03
 
+
+; ================================================================================================================
+; Run_ChickPathTblFast
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Run_UpdateChick
+; ================================================================================================================
 ; C
 Run_ChickPathTblFast::
     db $05, $07, $09, $0b, $0b, $09, $07, $05, $05, $05, $05, $05
 
+
+; ================================================================================================================
+; Run_UpdateMole
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
+; Reads: wRunMoleState, wRunPlayerLeads
+; Writes: wRunMoleSpeed
+; ================================================================================================================
 ; C: table 69DF (4 px) or 69E3 (5 px)
 Run_UpdateMole::
     ld hl, Run_MolePathTblSlow                    ; $6A46
@@ -5891,14 +7995,37 @@ jr_009_6a52:
     ret                                           ; $6A61
 
 
+
+; ================================================================================================================
+; Run_MolePathTblSlow
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Run_UpdateMole
+; ================================================================================================================
 ; C
 Run_MolePathTblSlow::
     db $08, $0d, $10, $12
 
+
+; ================================================================================================================
+; Run_MolePathTblFast
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Run_UpdateMole
+; ================================================================================================================
 ; C
 Run_MolePathTblFast::
     db $12, $10, $0d, $08, $04, $04, $04, $04, $05, $05, $05, $05
 
+
+; ================================================================================================================
+; Run_HurdleCollision
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
+; Reads: wRunPlayerJumpHeight
+; Writes: wRunStumbleCounter
+; Takes the address of: wRunPlayerPos, wRunState
+; ================================================================================================================
 ; C: 0 < x - hurdle <= 24: stumble; sound $04
 Run_HurdleCollision::
     ld a, [wRunPlayerJumpHeight]                  ; $6A72
@@ -5967,6 +8094,14 @@ jr_009_6ab8:
     ret                                           ; $6AC2
 
 
+
+; ================================================================================================================
+; Run_FlagHoistKeys
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0C_ResultScreen
+; Reads: hKeysNew, wRunFlagCounter
+; Writes: wRunFlagCounter, wRunFlagLevel
+; ================================================================================================================
 ; C: A presses hoist the flag
 Run_FlagHoistKeys::
     ld a, [wRunFlagCounter]                       ; $6AC3
@@ -6001,6 +8136,13 @@ jr_009_6ae1:
     ret                                           ; $6AF0
 
 
+
+; ================================================================================================================
+; Run_FlagHoistKeys_StepTbl
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; Address taken by: Run_FlagHoistKeys
+; ================================================================================================================
 ; C: 52 entries indexed by the flag counter $D04A: 16 x8, 15 x4, 14 x4 ... 8 x4, 7 6 5 4 3 2 1 0 0 0 0 0; an A press
 ; adds the entry to the counter (Run_FlagHoistKeys 6A5E-6A6A)
 Run_FlagHoistKeys_StepTbl::
@@ -6009,6 +8151,13 @@ Run_FlagHoistKeys_StepTbl::
     db $09, $09, $09, $09, $08, $08, $08, $08, $07, $06, $05, $04, $03, $02, $01, $00
     db $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Run_FlagHoistKeys_LevelTbl
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; Address taken by: Run_FlagHoistKeys
+; ================================================================================================================
 ; C: 52 entries indexed by the flag counter $D04A: level 0-6 stored to $D049; byte for byte the same as
 ; Run_SpeedLevelTbl; the 20 + padding 16 + 16 byte split was a typing artefact
 Run_FlagHoistKeys_LevelTbl::
@@ -6017,6 +8166,17 @@ Run_FlagHoistKeys_LevelTbl::
     db $04, $04, $04, $04, $05, $05, $05, $05, $05, $05, $05, $05, $05, $06, $06, $06
     db $06, $06, $06, $06
 
+
+; ================================================================================================================
+; Run_MovePlayerX
+; -- cross-references, generated from the code --
+; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
+;     Mode21_State07_RaceEnd
+; Calls: Run_Add16
+; Reads: wRunPlayerPos, wRunState
+; Writes: wRunState
+; Takes the address of: wRunPlayerPos, wRunPlayerSpeedLevel
+; ================================================================================================================
 ; C: 16-bit position += speed
 Run_MovePlayerX::
     ld hl, wRunPlayerSpeedLevel                   ; $6B59
@@ -6047,6 +8207,17 @@ jr_009_6b73:
     ret                                           ; $6B82
 
 
+
+; ================================================================================================================
+; Run_MoveChickX
+; -- cross-references, generated from the code --
+; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
+;     Mode21_State07_RaceEnd
+; Calls: Run_Add16
+; Reads: wRunChickPos, wRunState
+; Writes: wRunState
+; Takes the address of: wRunChickPos, wRunChickSpeed
+; ================================================================================================================
 ; C
 Run_MoveChickX::
     ld hl, wRunChickSpeed                         ; $6B83
@@ -6077,6 +8248,17 @@ jr_009_6b9d:
     ret                                           ; $6BAC
 
 
+
+; ================================================================================================================
+; Run_MoveMoleX
+; -- cross-references, generated from the code --
+; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
+;     Mode21_State07_RaceEnd
+; Calls: Run_Add16
+; Reads: wRunMolePos, wRunState
+; Writes: wRunPlayerLeads, wRunState
+; Takes the address of: wRunMolePos, wRunMoleSpeed, wRunPlayerPos
+; ================================================================================================================
 ; C: sets D050 when the player leads by $A0
 Run_MoveMoleX::
     ld hl, wRunMoleSpeed                          ; $6BAD
@@ -6131,6 +8313,14 @@ jr_009_6be5:
     ret                                           ; $6BF4
 
 
+
+; ================================================================================================================
+; Run_MoveRunner3X
+; -- cross-references, generated from the code --
+; Called by: Mode21_State04_Countdown
+; Calls: Run_Add16
+; Takes the address of: wRunRunner3Pos, wRunRunner3Speed
+; ================================================================================================================
 ; C: adds the signed speed byte $D026 (sign-extended) to the 16-bit position $D024/$D025 of the fourth runner
 ; (Run_Add16) (C)
 Run_MoveRunner3X::
@@ -6140,6 +8330,15 @@ Run_MoveRunner3X::
     ret                                           ; $6BFE
 
 
+
+; ================================================================================================================
+; Run_ScrollCamera
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
+; Calls: Run_CopyPlayerPos
+; Reads: wRunCameraPos
+; Writes: wRunCameraPos
+; ================================================================================================================
 ; C: camera: while the player position $D000/$D001 is below $1400 the camera $D020/$D021 follows it
 ; (Run_CopyPlayerPos); from $1400 (the finish line) the camera is frozen at $1400 (C)
 Run_ScrollCamera::
@@ -6171,6 +8370,13 @@ jr_009_6c1d:
     ret                                           ; $6C27
 
 
+
+; ================================================================================================================
+; Run_CopyPlayerPos
+; -- cross-references, generated from the code --
+; Called by: Run_ScrollCamera
+; Takes the address of: wRunCameraPos, wRunPlayerPos
+; ================================================================================================================
 ; C: copies the 16-bit player position $D000/$D001 into the camera $D020/$D021 (C)
 Run_CopyPlayerPos::
     ld hl, wRunCameraPos                          ; $6C28
@@ -6183,6 +8389,16 @@ Run_CopyPlayerPos::
     ret                                           ; $6C33
 
 
+
+; ================================================================================================================
+; Run_FlagHeight
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0C_ResultScreen
+; Calls: Rng_Next
+; Reads: wRunFlagY
+; Writes: wRunFlagY
+; Takes the address of: wRunFlagLevel
+; ================================================================================================================
 ; C: D048 = min($74; D048 + 5 or 6) - D049
 Run_FlagHeight::
     ld c, $05                                     ; $6C34
@@ -6222,6 +8438,13 @@ jr_009_6c60:
     ret                                           ; $6C63
 
 
+
+; ================================================================================================================
+; Run_ConfettiUpdate
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0C_ResultScreen
+; Calls: Run_ConfettiParticle
+; ================================================================================================================
 ; C: updates the 10 confetti records: Run_ConfettiParticle for each record, step 6 (C)
 Run_ConfettiUpdate::
     ld bc, $0a00                                  ; $6C64
@@ -6237,6 +8460,14 @@ jr_009_6c67:
     ret                                           ; $6C71
 
 
+
+; ================================================================================================================
+; Run_ConfettiParticle
+; -- cross-references, generated from the code --
+; Called by: Run_ConfettiUpdate
+; Calls: Rng_Next, Run_ConfettiRespawn
+; Takes the address of: wRunConfetti
+; ================================================================================================================
 ; C: one confetti record (offset C): by its frame number the sideways speed dx is applied in full (frames 2, 6, $0B,
 ; $0F), halved (1, 3, 5, 7, $0A, $0C, $0E, $10) or replaced by a new random +-2 when bit 7 is set; x stays within
 ; 4..$FB; then y += dy and a carry out of y calls Run_ConfettiRespawn (C)
@@ -6349,6 +8580,15 @@ jr_009_6cee:
     ret                                           ; $6CFD
 
 
+
+; ================================================================================================================
+; Run_ConfettiRespawn
+; -- cross-references, generated from the code --
+; Called by: Run_ConfettiParticle
+; Calls: Rng_Next
+; Reads: wRunFlagY
+; Takes the address of: wRunConfetti
+; ================================================================================================================
 ; C: respawn of a confetti record: when $D048 = 2 it sets y and dy to 0 (the piece stays), else a new random x
 ; ((random & $F8) + 4) and y (random & $0F) (C)
 Run_ConfettiRespawn::
@@ -6379,6 +8619,14 @@ jr_009_6d1c:
     ret                                           ; $6D23
 
 
+
+; ================================================================================================================
+; Run_Celebration
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0C_ResultScreen
+; Reads: wRunCelebrationStep, wRunPlayerPose
+; Writes: wRunCelebrationStep, wRunCrownY
+; ================================================================================================================
 ; C: requests $30 then $16; pose table 09:6CE1
 Run_Celebration::
     ld a, [wRunCelebrationStep]                   ; $6D24
@@ -6424,10 +8672,23 @@ jr_009_6d5e:
     ret                                           ; $6D63
 
 
+
+; ================================================================================================================
+; Run_CelebrationPoseTbl
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Address taken by: Run_Celebration
+; ================================================================================================================
 ; C
 Run_CelebrationPoseTbl::
     db $fc, $fd, $fe, $ff, $00, $01, $02, $03, $05, $08, $0c, $0b, $0c
 
+
+; ================================================================================================================
+; Run_Add16
+; -- cross-references, generated from the code --
+; Called by: Run_MoveChickX, Run_MoveMoleX, Run_MovePlayerX, Run_MoveRunner3X
+; ================================================================================================================
 ; C: [DE] += [HL] with sign extension
 Run_Add16::
     ld a, [de]                                    ; $6D71
@@ -6450,6 +8711,12 @@ jr_009_6d7e:
     ret                                           ; $6D82
 
 
+
+; ================================================================================================================
+; Unused_Run_Sub16
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED: 16-bit subtraction helper; evidence I (2026-11-02): the name says it is unused / never loaded; that
 ; something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Run_Sub16::
@@ -6473,6 +8740,18 @@ jr_009_6d90:
     ret                                           ; $6D94
 
 
+
+; ================================================================================================================
+; Run_DrawPlayer
+; -- cross-references, generated from the code --
+; Called by: Mode21_State03_RaceSetup, Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo,
+;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
+; Calls: Oam_AddMeta_B02_6F2D, Run_DrawMeta, Run_OffscreenTest, Run_SplitScreenLine
+; Reads: wRunPlayerJumpHeight, wRunPlayerPos, wRunPlayerPose, wRunPlayerSpeedLevel, wRunPlayerTickStep,
+;     wRunTopSpeedFxTimer
+; Writes: hScxBand1, wRunTopSpeedFxTimer
+; Takes the address of: wRunCameraPos, wRunPlayerPose, wRunState
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Run_DrawPlayer::
@@ -6563,15 +8842,36 @@ jr_009_6e0a:
     ret                                           ; $6E1E
 
 
+
+; ================================================================================================================
+; Run_DrawPlayer_Tbl6E1F
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Run_DrawPlayer
+; ================================================================================================================
 ; C: 8 vertical offsets for the metas $13-$1A, added to height/2 by Run_DrawPlayer before the second layer
 ; (SplitScreenLine): FF FF 00 00 01 04 06 02 (C)
 Run_DrawPlayer_Tbl6E1F::
     db $ff, $ff, $00, $00, $01, $04, $06, $02
 
+
+; ================================================================================================================
+; Run_DrawPlayer_Tbl6E27
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Run_DrawPlayer
+; ================================================================================================================
 ; C: 4 vertical offsets for the metas $53-$56: 04 03 04 02 (Run_DrawPlayer) (C)
 Run_DrawPlayer_Tbl6E27::
     db $04, $03, $04, $02
 
+
+; ================================================================================================================
+; Run_DrawPlayer_Tbl6E2B
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; Address taken by: Run_DrawPlayer
+; ================================================================================================================
 ; C: player animation list ($D009 = pose, step $D004): 13 04 14 04 15 04 16 04 FF 00 (run cycle, loops to 0) / 13 80
 ; FF 05 / 13 80 14 80 15 80 16 80 FF 07 / 1A 04 17 04 18 04 FF 0C / 19 04 16 03 16 00 FF 07 / 53 0C 54 0C FF 14 / 55
 ; 20 56 20 FF 17: animation list read by Run_DrawMeta / ...
@@ -6581,6 +8881,13 @@ Run_DrawPlayer_Tbl6E2B::
     db $16, $04, $13, $03, $13, $00, $ff, $07, $50, $0c, $51, $0c, $ff, $14, $52, $20
     db $53, $20, $ff, $17
 
+
+; ================================================================================================================
+; Run_DrawPlayer_Tbl6E5F
+; -- cross-references, generated from the code --
+; Data: 42 bytes
+; Address taken by: Run_DrawPlayer
+; ================================================================================================================
 ; C: second layer of the player: list of {value, duration} read by Run_SplitScreenLine with the state $D00B; the value
 ; plus the vertical offset goes to $FFBA (scroll Y of the LCD split band): E0 20 30 20 FF 00 / E0 C0 30 C0 FF 03 / 30
 ; 80 FF 03 / 88 D0 30 80 FF 08 / 30 80 FF 08 / E0 80 FF 0D / E0 10 30 ...
@@ -6589,6 +8896,16 @@ Run_DrawPlayer_Tbl6E5F::
     db $88, $d0, $30, $80, $ff, $08, $30, $80, $ff, $08, $e0, $80, $ff, $0d, $e0, $10
     db $30, $40, $ff, $0d, $e0, $0c, $30, $0c, $ff, $12
 
+
+; ================================================================================================================
+; Run_DrawChick
+; -- cross-references, generated from the code --
+; Called by: Mode21_State03_RaceSetup, Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo,
+;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
+; Calls: Run_DrawMeta, Run_OffscreenTest
+; Reads: wRunChickAnimStep, wRunChickPos, wRunState
+; Takes the address of: wRunCameraPos, wRunChickState
+; ================================================================================================================
 ; C
 Run_DrawChick::
     ld hl, wRunCameraPos                          ; $6E89
@@ -6619,6 +8936,13 @@ jr_009_6ea1:
     ret                                           ; $6EB6
 
 
+
+; ================================================================================================================
+; Run_DrawChick_Tbl6EB7
+; -- cross-references, generated from the code --
+; Data: 98 bytes
+; Address taken by: Run_DrawChick
+; ================================================================================================================
 ; C: chick animation list ($D014 = state, step $D012): animation list read by Run_DrawMeta / Run_SplitScreenLine:
 ; pairs {meta id, duration}, the pair $FF,n jumps to entry n (Run_DrawMeta adds the tick step it receives in A to the
 ; tick byte each call; the next entry is taken when the tick reaches the ...
@@ -6631,6 +8955,16 @@ Run_DrawChick_Tbl6EB7::
     db $3a, $30, $42, $04, $43, $04, $44, $04, $45, $34, $44, $06, $43, $06, $42, $04
     db $ff, $13
 
+
+; ================================================================================================================
+; Run_DrawMoleAndScene
+; -- cross-references, generated from the code --
+; Called by: Mode21_State03_RaceSetup, Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo,
+;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
+; Calls: Run_DrawMeta, Run_OffscreenTest
+; Reads: wRunMoleAnimStep, wRunMolePos, wRunState
+; Takes the address of: wRunCameraPos, wRunMoleState
+; ================================================================================================================
 ; C
 Run_DrawMoleAndScene::
     ld hl, wRunCameraPos                          ; $6F19
@@ -6661,6 +8995,13 @@ jr_009_6f31:
     ret                                           ; $6F46
 
 
+
+; ================================================================================================================
+; Run_DrawMoleAndScene_Tbl6F47
+; -- cross-references, generated from the code --
+; Data: 70 bytes
+; Address taken by: Run_DrawMoleAndScene
+; ================================================================================================================
 ; C: mole animation list ($D01D = state, step $D01B): animation list read by Run_DrawMeta / Run_SplitScreenLine: pairs
 ; {meta id, duration}, the pair $FF,n jumps to entry n (Run_DrawMeta adds the tick step it receives in A to the tick
 ; byte each call; the next entry is taken when the tick reaches the ...
@@ -6671,6 +9012,15 @@ Run_DrawMoleAndScene_Tbl6F47::
     db $35, $06, $36, $06, $35, $08, $36, $08, $35, $38, $37, $04, $38, $05, $39, $28
     db $38, $03, $37, $04, $ff, $14
 
+
+; ================================================================================================================
+; Run_DrawRunner3
+; -- cross-references, generated from the code --
+; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
+;     Mode21_State07_RaceEnd
+; Calls: Oam_AddMeta_B02_6F2D, Run_OffscreenTest
+; Reads: wRunRunner3Pos
+; ================================================================================================================
 ; C: draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen
 ; (Run_ScaledPosition returns NC) (C); C: the routine is executed in this build's coverage run and at most a quarter
 ; of its Japanese instructions are unpaired
@@ -6693,6 +9043,14 @@ Run_DrawRunner3::
     ret                                           ; $6FA7
 
 
+
+; ================================================================================================================
+; Run_DrawPodiumBanner
+; -- cross-references, generated from the code --
+; Called by: Mode21_State05_ReadySteadyGo
+; Calls: Run_DrawMeta
+; Takes the address of: wRunBannerState
+; ================================================================================================================
 ; C: draws the podium banner at x = $36, y = $40 with Run_BannerSpriteTbl and the state $D02A (Run_DrawMeta, tick step
 ; 1) (C)
 Run_DrawPodiumBanner::
@@ -6704,6 +9062,13 @@ Run_DrawPodiumBanner::
     ret                                           ; $6FB6
 
 
+
+; ================================================================================================================
+; Run_BannerSpriteTbl
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; Address taken by: Run_DrawPodiumBanner
+; ================================================================================================================
 ; C: banner animation list: 00 50 26 03 27 03 28 20 27 03 26 03 00 30 2A 01 29 01 2A 02 2B 10 00 02 00 80 FF 0C (meta
 ; 0 = nothing): animation list read by Run_DrawMeta / Run_SplitScreenLine: pairs {meta id, duration}, the pair $FF,n
 ; jumps to entry n (Run_DrawMeta adds the tick step it receives in A to ...
@@ -6711,6 +9076,14 @@ Run_BannerSpriteTbl::
     db $00, $50, $23, $03, $24, $03, $25, $20, $24, $03, $23, $03, $00, $30, $27, $01
     db $26, $01, $27, $02, $28, $10, $00, $02, $00, $80, $ff, $0c
 
+
+; ================================================================================================================
+; Run_DrawBackgroundScroll
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
+; Reads: wRunCameraPos
+; Writes: hScxBand2
+; ================================================================================================================
 ; C: background scroll: $FFBC := -(camera $D020/$D021 / 2) (C)
 Run_DrawBackgroundScroll::
     ld a, [wRunCameraPos]                         ; $6FD3
@@ -6725,6 +9098,14 @@ Run_DrawBackgroundScroll::
     ret                                           ; $6FE3
 
 
+
+; ================================================================================================================
+; Run_DrawHurdles
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
+; Calls: Run_DrawMeta, Run_OffscreenTest
+; Takes the address of: wRunCameraPos, wRunState
+; ================================================================================================================
 ; C: 12 hurdles from table 09:6F9B
 Run_DrawHurdles::
     ld hl, wRunState + $2c                        ; $6FE4
@@ -6773,17 +9154,39 @@ jr_009_7013:
     ret                                           ; $701D
 
 
+
+; ================================================================================================================
+; Run_HurdleXTbl
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: Run_DrawHurdles, Run_HurdleCollision
+; ================================================================================================================
 ; C: $180 $380 $580 $680 $880 $940 $B40 $C40 $D00 $F00 $1000 $1200
 Run_HurdleXTbl::
     db $80, $01, $80, $03, $80, $05, $80, $06, $80, $08, $40, $09, $40, $0b, $40, $0c
     db $00, $0d, $00, $0f, $00, $10, $00, $12
 
+
+; ================================================================================================================
+; Run_DrawHurdles_Tbl7036
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Run_DrawHurdles
+; ================================================================================================================
 ; C: hurdle animation list: 1B 04 FF 00 (still) / 1C 02 1D 02 1E 02 FF 04 (knocked over): animation list read by
 ; Run_DrawMeta / Run_SplitScreenLine: pairs {meta id, duration}, the pair $FF,n jumps to entry n (Run_DrawMeta adds
 ; the tick step it receives in A to the tick byte each call; the next entry is ...
 Run_DrawHurdles_Tbl7036::
     db $18, $04, $ff, $00, $19, $02, $1a, $02, $1b, $02, $ff, $04
 
+
+; ================================================================================================================
+; Run_DrawFinishLine
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
+; Calls: Run_DrawMeta, Run_OffscreenTest
+; Takes the address of: wRunCameraPos, wRunFinishLineState
+; ================================================================================================================
 ; C: draws the finish line at the world position $1400: x = $78 - (($1400 - camera) / 2) (low byte) when on screen, y
 ; = $70, animation Run_DrawFinishLine_Tbl6FE6 with the state $D045 (C)
 Run_DrawFinishLine::
@@ -6812,12 +9215,28 @@ Run_DrawFinishLine::
     ret                                           ; $7068
 
 
+
+; ================================================================================================================
+; Run_DrawFinishLine_Tbl7069
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Run_DrawFinishLine
+; ================================================================================================================
 ; C: finish line animation list: 2D 06 2E 06 2F 06 FF 00 (loop): animation list read by Run_DrawMeta /
 ; Run_SplitScreenLine: pairs {meta id, duration}, the pair $FF,n jumps to entry n (Run_DrawMeta adds the tick step it
 ; receives in A to the tick byte each call; the next entry is taken when the tick ...
 Run_DrawFinishLine_Tbl7069::
     db $2a, $06, $2b, $06, $2c, $06, $ff, $00
 
+
+; ================================================================================================================
+; Run_DrawFlag
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
+; Calls: Run_DrawMeta
+; Reads: wRunFlagY
+; Takes the address of: wRunFlagState
+; ================================================================================================================
 ; C
 Run_DrawFlag::
     ld b, $96                                     ; $7071
@@ -6830,12 +9249,27 @@ Run_DrawFlag::
     ret                                           ; $7082
 
 
+
+; ================================================================================================================
+; Run_FlagSpriteTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Run_DrawFlag
+; ================================================================================================================
 ; C: flag animation list: 35 08 36 08 37 08 FF 00 (loop; Run_DrawFlag draws it at x = $96, y = height $D048 with the
 ; state $D04B): animation list read by Run_DrawMeta / Run_SplitScreenLine: pairs {meta id, duration}, the pair $FF,n
 ; jumps to entry n (Run_DrawMeta adds the tick step it receives in A to ...
 Run_FlagSpriteTbl::
     db $32, $08, $33, $08, $34, $08, $ff, $00
 
+
+; ================================================================================================================
+; Run_DrawCrown
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0C_ResultScreen
+; Calls: Oam_AddMeta_B02_6F2D
+; Reads: wRunCrownY
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Run_DrawCrown::
@@ -6847,6 +9281,15 @@ Run_DrawCrown::
     ret                                           ; $7096
 
 
+
+; ================================================================================================================
+; Run_DrawConfetti
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
+; Calls: Run_DrawConfettiSprite
+; Reads: wRunConfettiFlicker
+; Takes the address of: wRunConfetti, wRunConfettiFlicker
+; ================================================================================================================
 ; C
 Run_DrawConfetti::
     ld hl, wRunConfetti                           ; $7097
@@ -6867,6 +9310,13 @@ jr_009_709c:
     ret                                           ; $70B0
 
 
+
+; ================================================================================================================
+; Run_DrawConfettiSprite
+; -- cross-references, generated from the code --
+; Called by: Run_DrawConfetti
+; Calls: Run_DrawMeta
+; ================================================================================================================
 ; C: draws one confetti piece: x = record x / 2, y = record y / 2 - $10, animation Run_DrawConfettiSprite_AnimTbl7049
 ; with the frame and tick bytes of the record (Run_DrawMeta) (C)
 Run_DrawConfettiSprite::
@@ -6891,6 +9341,13 @@ Run_DrawConfettiSprite::
     ret                                           ; $70CB
 
 
+
+; ================================================================================================================
+; Run_DrawConfettiSprite_AnimTbl70CC
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; Address taken by: Run_DrawConfettiSprite
+; ================================================================================================================
 ; C: animation list {meta id, duration} (the pair 'FF, n' jumps to entry n): 49 04 4A 04 4B 04 4C 04 4D 04 4C 04 4B 04
 ; 4A 04 FF 00 / 4E 04 4F 04 50 04 51 04 52 04 51 04 50 04 4F 04 FF 09; passed in HL to Run_DrawMeta by
 ; Run_DrawConfettiSprite (09:702E). It was named UserMap_AnimateDecoSprites_Gfx7049 ...
@@ -6899,6 +9356,15 @@ Run_DrawConfettiSprite_AnimTbl70CC::
     db $ff, $00, $4b, $04, $4c, $04, $4d, $04, $4e, $04, $4f, $04, $4e, $04, $4d, $04
     db $4c, $04, $ff, $09
 
+
+; ================================================================================================================
+; Run_DrawPickedCharacter
+; -- cross-references, generated from the code --
+; Called by: Mode21_State01_PickCharacter
+; Calls: Run_DrawMeta
+; Reads: wPickCharacter21
+; Takes the address of: wRunPickPose
+; ================================================================================================================
 ; C: wPickCharacter21 x 2 indexes the word table 09:710B (position), then Run_DrawMeta with
 ; Run_DrawPickCharacterSprite_Tbl7111 and wRunPickPose; new in this build; code read
 Run_DrawPickedCharacter::
@@ -6925,6 +9391,13 @@ Run_DrawPickedCharacter::
     db $88
     db $31
 
+
+; ================================================================================================================
+; Run_DrawPickedCharacter_Tbl7111
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: Run_DrawPickedCharacter
+; ================================================================================================================
 ; C: animation lists of the character-pick sprite, read by Run_DrawPickedCharacter (listing); the earlier name
 ; Run_DrawPickCharacterSprite_Tbl7111 named a routine that has another name here; same bytes at the same address in
 ; the international ROM
@@ -6944,6 +9417,16 @@ Run_DrawPickedCharacter_Tbl7111::
     db $ff
     db $00
 
+
+; ================================================================================================================
+; Run_DrawMeta
+; -- cross-references, generated from the code --
+; Called by: Run_DrawChick, Run_DrawConfettiSprite, Run_DrawFinishLine, Run_DrawFlag, Run_DrawHurdles,
+;     Run_DrawMoleAndScene, Run_DrawPickedCharacter, Run_DrawPlayer (+ 1 more)
+; Calls: Oam_AddMeta_B02_6F2D
+; Reads: hScratchA
+; Writes: hScratchA
+; ================================================================================================================
 ; C: sprite list with flip: bc = origin; hl = list
 Run_DrawMeta::
     push af                                       ; $711F
@@ -6989,6 +9472,13 @@ jr_009_7146:
     ret                                           ; $714B
 
 
+
+; ================================================================================================================
+; Run_SplitScreenLine
+; -- cross-references, generated from the code --
+; Called by: Run_DrawPlayer
+; Writes: hLycShadowSplit1, hScyBand1, hSplit2Line
+; ================================================================================================================
 ; C: sets the LCD split parameters from the player's vertical offset C: $FFB6 (second split line) := $5A - C, $FFAF
 ; (first split line) := 8 (C < $17), $1F - C ($17 <= C < $1C), 3 ($1C <= C < $80) or 8 (C >= $80), and $FFBA (scroll Y
 ; of the band) := list value + C with the animation state in DE (same ...
@@ -7061,6 +9551,13 @@ jr_009_718e:
     ret                                           ; $7191
 
 
+
+; ================================================================================================================
+; Run_OffscreenTest
+; -- cross-references, generated from the code --
+; Called by: Run_DrawChick, Run_DrawFinishLine, Run_DrawHurdles, Run_DrawMoleAndScene, Run_DrawPlayer,
+;     Run_DrawRunner3
+; ================================================================================================================
 ; C: visibility test of a half-scale position (A = high byte, C = low byte): returns NC when the position is on screen
 ; (A = 0 and C < $B0, or A = $FF and C >= $B0), carry set when it is off screen; the callers draw only when NC
 ; (Run_DrawChick, Run_DrawMoleAndScene, Run_DrawRunner3, Run_DrawFinishLine, ...
@@ -7093,6 +9590,16 @@ jr_009_71a7:
     ret                                           ; $71A8
 
 
+
+; ================================================================================================================
+; Run_RaceTimerTick
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop
+; Calls: Run_DrawTimerDigit
+; Reads: wRunState
+; Writes: wRunState
+; Takes the address of: wRunState
+; ================================================================================================================
 ; C: BCD +$000167 per frame until the player is placed
 Run_RaceTimerTick::
     ld a, [wRunState + $29]                       ; $71A9
@@ -7129,6 +9636,13 @@ jr_009_71d2:
     call Run_DrawTimerDigit                       ; $71D8
     ld a, [wRunState + $28]                       ; $71DB
 
+
+; ================================================================================================================
+; Run_DrawTimerDigit
+; -- cross-references, generated from the code --
+; Called by: Run_RaceTimerTick
+; Calls: Run_DrawTimerDigitB
+; ================================================================================================================
 ; C: draws a BCD byte as two digits: for the high nibble then the low nibble it calls Run_DrawTimerDigitB (C)
 Run_DrawTimerDigit::
     push af                                       ; $71DE
@@ -7138,6 +9652,13 @@ Run_DrawTimerDigit::
     pop af                                        ; $71E6
     and $0f                                       ; $71E7
 
+
+; ================================================================================================================
+; Run_DrawTimerDigitB
+; -- cross-references, generated from the code --
+; Called by: Run_DrawTimerDigit
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: copies the 32 bytes of the digit (nibble x 32) from 1B:6E80 to VRAM at DE (Vram_CopyFromBank) (C)
 Run_DrawTimerDigitB::
     swap a                                        ; $71E9
@@ -7153,6 +9674,15 @@ Run_DrawTimerDigitB::
     ret                                           ; $71FE
 
 
+
+; ================================================================================================================
+; Run_LoadCharacterGraphicsA
+; -- cross-references, generated from the code --
+; Called by: Mode21_State02_RaceSceneInit
+; Calls: Mem_CopyFromBank, Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far
+; Reads: wPickGfxToggle21
+; Writes: hFarcallAArg, wPickGfxToggle21
+; ================================================================================================================
 ; C: toggle D9F9; C: the routine is executed in this build's coverage run and at most a quarter of its Japanese
 ; instructions are unpaired
 Run_LoadCharacterGraphicsA::
@@ -7191,6 +9721,14 @@ Run_LoadCharacterGraphicsA::
     ret                                           ; $7259
 
 
+
+; ================================================================================================================
+; Run_LoadCharacterGraphicsB
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0B_ResultSetup
+; Calls: Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: far 05:7F69; C: called from an instruction that the port pairs with a Japanese call to the Japanese routine (same
 ; callee, same context)
 Run_LoadCharacterGraphicsB::
@@ -7203,6 +9741,14 @@ Run_LoadCharacterGraphicsB::
     ret                                           ; $7270
 
 
+
+; ================================================================================================================
+; Run_LoadCharacterGraphicsC
+; -- cross-references, generated from the code --
+; Called by: Mode21_State0B_ResultSetup
+; Calls: Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: far 05:7F69; C: called from an instruction that the port pairs with a Japanese call to the Japanese routine (same
 ; callee, same context)
 Run_LoadCharacterGraphicsC::
@@ -7215,6 +9761,14 @@ Run_LoadCharacterGraphicsC::
     ret                                           ; $7287
 
 
+
+; ================================================================================================================
+; Unused_Run_LoadCharacterGraphicsD
+; -- cross-references, generated from the code --
+; Calls: Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
+; Writes: hFarcallAArg
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED: twin of 09:7206; L3 unref: no routine of this build names it; bytes equal to us_eu 09:7288;
 ; evidence I (2026-11-02): the name says it is unused / never loaded; that something is never used rests on the
 ; absence of evidence (the Japanese convention)
@@ -7233,6 +9787,15 @@ Unused_Run_LoadCharacterGraphicsD::
     ret                                           ; $72A9
 
 
+
+; ================================================================================================================
+; Run_CharacterToGfxIndex
+; -- cross-references, generated from the code --
+; Called by: Run_LoadCharacterGraphicsA, Run_LoadCharacterGraphicsB, Run_LoadCharacterGraphicsC,
+;     Unused_Run_LoadCharacterGraphicsD
+; Reads: wPickCharacter21, wPickGfxToggle21
+; Takes the address of: wGamefacePresent
+; ================================================================================================================
 ; C: graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of $D581 (Game Face) is clear,
 ; $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C)
 Run_CharacterToGfxIndex::
@@ -7257,12 +9820,28 @@ jr_009_72bc:
     ret                                           ; $72C5
 
 
+
+; ================================================================================================================
+; Run_CharacterToGfxIndex_Tbl72C6
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: Run_CharacterToGfxIndex
+; ================================================================================================================
 ; C: 3 face sets for the Run! characters 0, 1, 2: 6, 3, 8 (set 8 = the Game Face; when it is picked and none is saved,
 ; the toggle wPickGfxToggle21 picks set 6 or 3); the Japanese table differs; Gold: bytes equal to the international
 ; block 09:72C6 (L3, 2026-11-02)
 Run_CharacterToGfxIndex_Tbl72C6::
     db $06, $03, $08
 
+
+; ================================================================================================================
+; Run_CompareRecord
+; -- cross-references, generated from the code --
+; Called by: Mode21_State06_RaceLoop
+; Calls: Counters_Store_Far
+; Writes: hFarcallAArg
+; Takes the address of: wBestRun, wRunState
+; ================================================================================================================
 ; C: time vs record DAA6/7 (nine complement)
 Run_CompareRecord::
     ld de, wRunState + $29                        ; $72C9
@@ -7305,11 +9884,27 @@ jr_009_72e7:
     ret                                           ; $72FA
 
 
+
+; ================================================================================================================
+; ResultScreen_Far
+; -- cross-references, generated from the code --
+; Called by: Mode01_State0A_RunResult, Mode0D_State0A_ResultScreen, Mode0E_State13_ResultScreen,
+;     Mode13_State07_FarResultScreen, Mode14_State0B_ResultScreen, Mode17_State12_ResultScreen,
+;     Mode1D_State0A_ErrorScreen
+; Reads: wSubstate
+; ================================================================================================================
 ; C: shared result / error screen (3 substates); Totaka tune 1 in 3
 ResultScreen_Far::
     ld a, [wSubstate]                             ; $72FB
     rst Rst18_JumpTable                           ; $72FE
 
+
+; ================================================================================================================
+; ResultScreen_SubstateTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte
 ; map)
 ResultScreen_SubstateTbl::
@@ -7317,6 +9912,16 @@ ResultScreen_SubstateTbl::
     dw ResultScreen_Substate1_WaitKey
     dw ResultScreen_Substate2_Exit
 
+
+; ================================================================================================================
+; ResultScreen_Substate0_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mem_FillWords, Pal_FadeIn, ResultScreen_ChoosePicture, ResultScreen_LoadMessage,
+;     Snd_PlayFromList
+; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex, wPaletteTarget
+; Takes the address of: hStatShadow, wSubstate
+; Listed in: ResultScreen_SubstateTbl
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 ResultScreen_Substate0_Init::
@@ -7384,6 +9989,13 @@ ResultScreen_Substate0_Init::
     jp Far_Call_Return                            ; $7398
 
 
+
+; ================================================================================================================
+; ResultScreen_PictureTbl
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: ResultScreen_Substate0_Init
+; ================================================================================================================
 ; C: 3-byte {ptr; bank}; tiles to $9000 / $8800 / $8000
 ResultScreen_PictureTbl::
     dwb Gfx_1E_4E00_ResultPic0_StarFace_Tune28
@@ -7391,6 +10003,13 @@ ResultScreen_PictureTbl::
     dwb Gfx_1E_4000_ResultPic2_RibbonWoman_Tune30
     dwb Gfx_1D_4F00_ResultPic3_Equator_Tune2A
 
+
+; ================================================================================================================
+; ResultScreen_Substate0_Init_Tbl73A7
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: ResultScreen_Substate0_Init
+; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by ResultScreen_Substate0_Init. L3 pass 2026-10-26: read in BGB in 31 replay(s)
 ; of the organic corpus, modes 01 14 17 1D (roms/jp_rev_a/experiments/l3_names/)
 ResultScreen_Substate0_Init_Tbl73A7::
@@ -7399,6 +10018,14 @@ ResultScreen_Substate0_Init_Tbl73A7::
     db MUSIC_WHO_ARE_YOU_RUNNING_FROM_2, SNDCH_MUSIC  ; #3
     db MUSIC_JAMBO_NINTENDO, SNDCH_MUSIC  ; #4
 
+
+; ================================================================================================================
+; ResultScreen_ChoosePicture
+; -- cross-references, generated from the code --
+; Called by: ResultScreen_Substate0_Init
+; Calls: Math_MulAL, Rng_Next
+; Reads: wResultMsgId
+; ================================================================================================================
 ; C: id $0E forces picture 3; else random of 3
 ResultScreen_ChoosePicture::
     ld a, [wResultMsgId]                          ; $73AF
@@ -7417,6 +10044,14 @@ jr_009_73b9:
     ret                                           ; $73C2
 
 
+
+; ================================================================================================================
+; ResultScreen_Substate1_WaitKey
+; -- cross-references, generated from the code --
+; Reads: hKeysNew
+; Takes the address of: wSubstate
+; Listed in: ResultScreen_SubstateTbl
+; ================================================================================================================
 ; C
 ResultScreen_Substate1_WaitKey::
     ldh a, [hKeysNew]                             ; $73C3
@@ -7428,6 +10063,12 @@ ResultScreen_Substate1_WaitKey::
     jp Far_Call_Return                            ; $73CE
 
 
+
+; ================================================================================================================
+; ResultScreen_Substate2_Exit
+; -- cross-references, generated from the code --
+; Listed in: ResultScreen_SubstateTbl
+; ================================================================================================================
 ; C
 ResultScreen_Substate2_Exit::
     screen_off                                    ; $73D1
@@ -7436,6 +10077,14 @@ ResultScreen_Substate2_Exit::
     jp Far_Call_Return                            ; $73E5
 
 
+
+; ================================================================================================================
+; ResultScreen_LoadMessage
+; -- cross-references, generated from the code --
+; Called by: ResultScreen_Substate0_Init
+; Calls: Mem_CopyFromBank
+; Reads: wResultMsgId
+; ================================================================================================================
 ; C: message table 09:739E; 3 bytes per entry
 ResultScreen_LoadMessage::
     ld a, [wResultMsgId]                          ; $73E8
@@ -7459,6 +10108,12 @@ ResultScreen_LoadMessage::
     ret                                           ; $7406
 
 
+
+; ================================================================================================================
+; ResultScreen_MessageTbl
+; -- cross-references, generated from the code --
+; Address taken by: ResultScreen_LoadMessage
+; ================================================================================================================
 ; C: C: the 45 bytes of the Japanese type row are equal here (the change is after the block)
 ResultScreen_MessageTbl::
     dwb Gfx_28_4000_MsgStripB

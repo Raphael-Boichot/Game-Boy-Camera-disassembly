@@ -4,25 +4,59 @@
 
 SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
+
+; ================================================================================================================
+; BankNumber_06_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_06_4000::
     db $06
 
+
+; ================================================================================================================
+; Unused_TCRF_FaceDrawing1_FACE5_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: face drawing 1 of 4 (FACE5 in the old symbol
 ; tables), a 128 x 112 picture (224 tiles in row order, 3,584 B); pixel match against the TCRF image, 0 differing
 ; tiles; never read nor run in the L2 runs (trace/cov_proto_runs.npz); no type row, ...
 Unused_TCRF_FaceDrawing1_FACE5_Gfx::
     INCBIN "data/bank_06/Unused_TCRF_FaceDrawing1_FACE5_Gfx.2bpp" ; $4001, 3584 bytes
+
+; ================================================================================================================
+; Unused_TCRF_FaceDrawing2_FACE6_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: face drawing 2 of 4 (FACE6), a 128 x 112 picture
 ; (3,584 B); pixel match against the TCRF image, 0 differing tiles; never read nor run in the L2 runs
 ; (trace/cov_proto_runs.npz); no type row, copy site or pointer of this build reaches it
 Unused_TCRF_FaceDrawing2_FACE6_Gfx::
     INCBIN "data/bank_06/Unused_TCRF_FaceDrawing2_FACE6_Gfx.2bpp" ; $4E01, 3584 bytes
+
+; ================================================================================================================
+; Unused_TCRF_FaceDrawing3_FACE7_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: face drawing 3 of 4 (FACE7), a 128 x 112 picture
 ; (3,584 B); pixel match against the TCRF image, 0 differing tiles; never read nor run in the L2 runs
 ; (trace/cov_proto_runs.npz); no type row, copy site or pointer of this build reaches it
 Unused_TCRF_FaceDrawing3_FACE7_Gfx::
     INCBIN "data/bank_06/Unused_TCRF_FaceDrawing3_FACE7_Gfx.2bpp" ; $5C01, 3584 bytes
+
+; ================================================================================================================
+; Unused_TCRF_FaceDrawing4_FACE8_Gfx
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: face drawing 4 of 4 (FACE8), a 128 x 112 picture
 ; (3,584 B); pixel match against the TCRF image, 0 differing tiles; never read nor run in the L2 runs
 ; (trace/cov_proto_runs.npz); no type row, copy site or pointer of this build reaches it
@@ -255,11 +289,25 @@ Unused_TCRF_FaceDrawing4_FACE8_Gfx::
     ; padding
     ds $1ff, $00
 
+
+; ================================================================================================================
+; Leftover_06_7A00_RepeatingPattern
+; -- cross-references, generated from the code --
+; Data: binary (1535 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 1535 bytes, an unidentified repeating pattern (owner, 2026-11-29: settled as such): the 8 bytes FF FF
 ; FF FF F1 00 00 00 192 times to the bank-number byte (as 2bpp, 96 tiles of one striped pattern; as 32-bit words, the
 ; pairs $FFFFFFFF, $000000F1), after the four face drawings of bank $06 ...
 Leftover_06_7A00_RepeatingPattern::
     INCBIN "data/bank_06/Leftover_06_7A00_RepeatingPattern.bin" ; $7A00, 1535 bytes
+
+; ================================================================================================================
+; BankNumber_06_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_06_7FFF::
     db $06

@@ -4,26 +4,60 @@
 
 SECTION "ROM Bank $01a", ROMX[$4000], BANK[$1a]
 
+
+; ================================================================================================================
+; BankNumber_1A_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_1A_4000::
     db $1a
 
+
+; ================================================================================================================
+; Leftover_1A_4001_AsmSource
+; -- cross-references, generated from the code --
+; Data: 79 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover text: 255 bytes of the developers' assembler source in clear (0 listing lines, 4 assembler lines) that
 ; nothing in this build reads (never read nor run in the L2 runs)
 Leftover_1A_4001_AsmSource::
     db "0,$00,$00,$00,$00", $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00", $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00", $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00", $0d, $0a, $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00"
 
+
+; ================================================================================================================
+; Leftover_1A_4100_PcRam
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 4 bytes (1A:4100-4103), a leftover run that holds the dword $C25D0000, a 4 KB-aligned address
 ; of the Windows 9x system arena ($C0000000 up), at offset $100 of the bank, as in the other banks that hold one;
 ; nothing in this build reads, runs or explains it; only those proofs are ...
 Leftover_1A_4100_PcRam::
     db $00, $00, $5d, $c2
 
+
+; ================================================================================================================
+; Leftover_1A_4104_AsmSource
+; -- cross-references, generated from the code --
+; Data: 74 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover text: 252 bytes of the developers' assembler source in clear (0 listing lines, 3 assembler lines) that
 ; nothing in this build reads (never read nor run in the L2 runs)
 Leftover_1A_4104_AsmSource::
     db ",$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00", $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00", $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00", $0d, $0a, $09, "DEFB", $09, "$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0"
 
+
+; ================================================================================================================
+; Leftover_1A_4200_PcRam
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 15871 bytes (1A:4200-7FFE), a leftover run that holds 11 strings of the development PC's RAM
 ; (C:\Program Files\TAC95\TAC32.EXE / winbootdir=C:\WINDOWS / COMSPEC=C:\WINDOWS\COMMAND.COM ...); nothing in this
 ; build reads, runs or explains it; only those proofs are proven, the rest ...
@@ -151,6 +185,13 @@ Leftover_1A_4200_PcRam::
     ; padding
     ds $aee, $00
 
+
+; ================================================================================================================
+; BankNumber_1A_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_1A_7FFF::
     db $1a

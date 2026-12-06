@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $019", ROMX[$4000], BANK[$19]
 
+
+; ================================================================================================================
+; Frame_19_4000_Mode06_Printing_State07
+; -- cross-references, generated from the code --
+; Data: binary (4480 bytes, INCBIN)
+; Listed in: PrintFrame_Select_Tbl687D
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
 Frame_19_4000_Mode06_Printing_State07::
     INCBIN "data/bank_19/Frame_19_4000_Mode06_Printing_State07.bin" ; $4000, 4480 bytes
+
+; ================================================================================================================
+; Frame_19_5180_WildFrameSides
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the last $380 bytes (56 tiles) of print frame block 4 of table 01:687D: the left and right borders of a wild
 ; frame, read only when a wild frame is printed (BGB 2026-11-12: with the six blocks filled with $FF, each of the six
 ; wild frames prints black side borders beside the photo); ...
@@ -72,10 +85,23 @@ Frame_19_5180_WildFrameSides::
     ; padding
     ds $300, $00
 
+
+; ================================================================================================================
+; Frame_19_5800_Mode06_Printing_State07
+; -- cross-references, generated from the code --
+; Data: binary (4480 bytes, INCBIN)
+; Listed in: PrintFrame_Select_Tbl687D
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
 Frame_19_5800_Mode06_Printing_State07::
     INCBIN "data/bank_19/Frame_19_5800_Mode06_Printing_State07.bin" ; $5800, 4480 bytes
+
+; ================================================================================================================
+; Frame_19_6980_WildFrameSides
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the last $380 bytes (56 tiles) of print frame block 3 of table 01:687D: the left and right borders of a wild
 ; frame, read only when a wild frame is printed (BGB 2026-11-12: with the six blocks filled with $FF, each of the six
 ; wild frames prints black side borders beside the photo); ...
@@ -140,18 +166,46 @@ Frame_19_6980_WildFrameSides::
     ; padding
     ds $300, $00
 
+
+; ================================================================================================================
+; Map_19_7000_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
 Map_19_7000_Mode02_TakePhotos_State08::
     INCBIN "data/bank_19/Map_19_7000_Mode02_TakePhotos_State08.tilemap" ; $7000, 1024 bytes
+
+; ================================================================================================================
+; Map_19_7400_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
 Map_19_7400_Mode02_TakePhotos_State08::
     INCBIN "data/bank_19/Map_19_7400_Mode02_TakePhotos_State08.tilemap" ; $7400, 1024 bytes
+
+; ================================================================================================================
+; Map_19_7800_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
 Map_19_7800_Mode02_TakePhotos_State08::
     INCBIN "data/bank_19/Map_19_7800_Mode02_TakePhotos_State08.tilemap" ; $7800, 1024 bytes
+
+; ================================================================================================================
+; Map_19_7C00_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
 Map_19_7C00_Mode02_TakePhotos_State08::

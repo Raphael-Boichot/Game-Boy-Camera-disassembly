@@ -4,37 +4,92 @@
 
 SECTION "ROM Bank $00d", ROMX[$4000], BANK[$d]
 
+
+; ================================================================================================================
+; Gfx_0D_4000_Mode16_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode16_State00_Init (to $9000, $0800 bytes), Mode16_State01_Redraw (to $9000, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); C:
 ; the bytes changed but Mode16_State00_Init reads them in this build ...
 Gfx_0D_4000_Mode16_State00_Init::
     INCBIN "data/bank_0d/Gfx_0D_4000_Mode16_State00_Init.2bpp" ; $4000, 2048 bytes
+
+; ================================================================================================================
+; Gfx_0D_4800_Mode16_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode16_State00_Init (to $8800, $0800 bytes), Mode16_State01_Redraw (to $8800, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); C:
 ; the bytes changed but Mode16_State00_Init reads them in this build ...
 Gfx_0D_4800_Mode16_State00_Init::
     INCBIN "data/bank_0d/Gfx_0D_4800_Mode16_State00_Init.2bpp" ; $4800, 2048 bytes
+
+; ================================================================================================================
+; Gfx_0D_5000_Mode16_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 48 tiles (768 bytes, INCBIN)
+; Copied by: Mode16_State00_Init (to $8000, $0300 bytes), Mode16_State01_Redraw (to $8000, $0300 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
 ; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); C:
 ; the bytes changed but Mode16_State00_Init reads them in this build ...
 Gfx_0D_5000_Mode16_State00_Init::
     INCBIN "data/bank_0d/Gfx_0D_5000_Mode16_State00_Init.2bpp" ; $5000, 768 bytes
+
+; ================================================================================================================
+; Gfx_0D_5300_Strip06_4B06
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Listed in: Mode16_PageTilesSrcTbl
+; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 06:4B17, 640 bytes each (constant pitch); C: entry 3 of this build's table
 ; points here
 Gfx_0D_5300_Strip06_4B06::
     INCBIN "data/bank_0d/Gfx_0D_5300_Strip06_4B06.2bpp" ; $5300, 640 bytes
+
+; ================================================================================================================
+; Gfx_0D_5580_Strip06_4B06
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Listed in: Mode16_PageTilesSrcTbl
+; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 06:4B17, 640 bytes each (constant pitch); C: entry 2 of this build's table
 ; points here
 Gfx_0D_5580_Strip06_4B06::
     INCBIN "data/bank_0d/Gfx_0D_5580_Strip06_4B06.2bpp" ; $5580, 640 bytes
+
+; ================================================================================================================
+; Gfx_0D_5800_Strip06_4B06
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Listed in: Mode16_PageTilesSrcTbl
+; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 06:4B17, 640 bytes each (constant pitch); C: entry 1 of this build's table
 ; points here
 Gfx_0D_5800_Strip06_4B06::
     INCBIN "data/bank_0d/Gfx_0D_5800_Strip06_4B06.2bpp" ; $5800, 640 bytes
+
+; ================================================================================================================
+; Gfx_0D_5A80_Strip06_4B06
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Listed in: Mode16_PageTilesSrcTbl
+; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 06:4B17, 640 bytes each (constant pitch); C: entry 0 of this build's table
 ; points here
 Gfx_0D_5A80_Strip06_4B06::
     INCBIN "data/bank_0d/Gfx_0D_5A80_Strip06_4B06.2bpp" ; $5A80, 640 bytes
+
+; ================================================================================================================
+; Gfx_0D_5D00_MsgStrip
+; -- cross-references, generated from the code --
+; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl, ResultScreen_MessageTbl
+; ================================================================================================================
 ; C: entry 13 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 13 of this build's table
 ; points here
 Gfx_0D_5D00_MsgStrip::
@@ -88,70 +143,210 @@ Gfx_0D_5D00_MsgStrip::
     ; padding
     ds $4e, $00
 
+
+; ================================================================================================================
+; Gfx_0D_6000_Icon06_46E6
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_TrickLensIconSrcTbl
+; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
 Gfx_0D_6000_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6000_Icon06_46E6.2bpp" ; $6000, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6100_Icon06_46E6
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_TrickLensIconSrcTbl
+; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
 Gfx_0D_6100_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6100_Icon06_46E6.2bpp" ; $6100, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6200_Icon06_46E6
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_TrickLensIconSrcTbl
+; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
 Gfx_0D_6200_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6200_Icon06_46E6.2bpp" ; $6200, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6300_Icon06_46E6
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_TrickLensIconSrcTbl
+; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
 Gfx_0D_6300_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6300_Icon06_46E6.2bpp" ; $6300, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6400_Icon06_46E6
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_TrickLensIconSrcTbl
+; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
 Gfx_0D_6400_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6400_Icon06_46E6.2bpp" ; $6400, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6500_Icon06_46E6
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_TrickLensIconSrcTbl
+; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
 Gfx_0D_6500_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6500_Icon06_46E6.2bpp" ; $6500, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6600_Icon06_46E6
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_TrickLensIconSrcTbl
+; ================================================================================================================
 ; C: entry 6 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
 Gfx_0D_6600_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6600_Icon06_46E6.2bpp" ; $6600, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6700_Icon06_46E6
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_TrickLensIconSrcTbl
+; ================================================================================================================
 ; C: entry 7 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
 Gfx_0D_6700_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6700_Icon06_46E6.2bpp" ; $6700, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6800_Icon06_46E6
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_TrickLensIconSrcTbl
+; ================================================================================================================
 ; C: entry 8 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
 Gfx_0D_6800_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6800_Icon06_46E6.2bpp" ; $6800, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6900_Icon06_4786
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_MontageIconSrcTbl
+; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
 Gfx_0D_6900_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6900_Icon06_4786.2bpp" ; $6900, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6A00_Icon06_4786
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_MontageIconSrcTbl
+; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
 Gfx_0D_6A00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6A00_Icon06_4786.2bpp" ; $6A00, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6B00_Icon06_4786
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_MontageIconSrcTbl
+; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
 Gfx_0D_6B00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6B00_Icon06_4786.2bpp" ; $6B00, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6C00_Icon06_4786
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_MontageIconSrcTbl
+; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
 Gfx_0D_6C00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6C00_Icon06_4786.2bpp" ; $6C00, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6D00_Icon06_4786
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_MontageIconSrcTbl
+; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
 Gfx_0D_6D00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6D00_Icon06_4786.2bpp" ; $6D00, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6E00_Icon06_4786
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_MontageIconSrcTbl
+; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch); C: entry 5 of this build's table
 ; points here
 Gfx_0D_6E00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6E00_Icon06_4786.2bpp" ; $6E00, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_6F00_Icon06_4786
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; Listed in: Mode16_MontageIconSrcTbl
+; ================================================================================================================
 ; C: entry 6 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
 Gfx_0D_6F00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6F00_Icon06_4786.2bpp" ; $6F00, 256 bytes
+
+; ================================================================================================================
+; Gfx_0D_7000_FillPatternTiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 102 tiles (1632 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: byte-equal to the Japanese block; drawn 2026-11-02: 80 grey dot-fill tiles, 37 cross-hatch tiles, a crosshair and
 ; three tiles of Japanese glyph pieces (white on dark grey / black), so the name holds (C, by eye). No loader here
 ; either: Shoot_LoadTimerScreen, which the coverage replay records as its ...
 Gfx_0D_7000_FillPatternTiles::
     INCBIN "data/bank_0d/Gfx_0D_7000_FillPatternTiles.2bpp" ; $7000, 1632 bytes
+
+; ================================================================================================================
+; Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 24 tiles (384 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: TCRF unused graphic: the four kanji 中 前 後 持 as one strip of 16 tiles; pixel match against the TCRF image (15 of
 ; 16 unique); never on screen (README 16.24); L3 unref: no routine of this build names it; bytes equal to us_eu
 ; 0D:7660; evidence I (2026-11-02): the Japanese label ...
 Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx::
     INCBIN "data/bank_0d/Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx.2bpp" ; $7660, 384 bytes
+
+; ================================================================================================================
+; Gfx_0D_77E0_FillPatternTiles_Cont
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 18 tiles (288 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: byte-equal to the Japanese block; drawn 2026-11-02: two corner tiles and more grey dot-fill tiles, the end of the
 ; same span as Gfx_0D_7000_FillPatternTiles (C, by eye); no loader here either; evidence I (2026-11-02): the Japanese
 ; label Gfx_0D_77E0_FillPatternTiles_Cont (0D:77E0) is I; that ...
 Gfx_0D_77E0_FillPatternTiles_Cont::
     INCBIN "data/bank_0d/Gfx_0D_77E0_FillPatternTiles_Cont.2bpp" ; $77E0, 288 bytes
+
+; ================================================================================================================
+; Gfx_0D_7900_Mode0F_State05_ConfirmInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 112 tiles (1792 bytes, INCBIN)
+; Copied by: Mode0F_State05_ConfirmInit (to $8900, $0700 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0D_7900_Mode0F_State05_ConfirmInit::

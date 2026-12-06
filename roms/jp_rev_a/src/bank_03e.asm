@@ -4,21 +4,62 @@
 
 SECTION "ROM Bank $03e", ROMX[$4000], BANK[$3e]
 
+
+; ================================================================================================================
+; Gfx_3E_4000_TitleScene
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: Title_SceneTbl
+; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch)
 Gfx_3E_4000_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_4000_TitleScene.2bpp" ; $4000, 3584 bytes
+
+; ================================================================================================================
+; Gfx_3E_4E00_TitleScene
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: Title_SceneTbl
+; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch)
 Gfx_3E_4E00_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_4E00_TitleScene.2bpp" ; $4E00, 3584 bytes
+
+; ================================================================================================================
+; Gfx_3E_5C00_TitleScene
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: Title_SceneTbl
+; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch)
 Gfx_3E_5C00_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_5C00_TitleScene.2bpp" ; $5C00, 3584 bytes
+
+; ================================================================================================================
+; Gfx_3E_6A00_TitleScene
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: Title_SceneTbl
+; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch)
 Gfx_3E_6A00_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_6A00_TitleScene.2bpp" ; $6A00, 3584 bytes
+
+; ================================================================================================================
+; Border18_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 18 of Border_SrcTbl (08:511F)
 Border18_Tiles::
     INCBIN "data/bank_3e/Border18_Tiles.2bpp" ; $7800, 1536 bytes
+
+; ================================================================================================================
+; Border18_Map
+; -- cross-references, generated from the code --
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 18 of Border_SrcTbl (08:511F)
 Border18_Map::
     db $00, $01, $01, $01, $02, $01, $03, $04

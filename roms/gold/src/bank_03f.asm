@@ -4,28 +4,71 @@
 
 SECTION "ROM Bank $03f", ROMX[$4000], BANK[$3f]
 
+
+; ================================================================================================================
+; Gfx_3F_4000_TitleScene
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: Title_SceneTbl
+; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 4 of this build's table
 ; points here
 Gfx_3F_4000_TitleScene::
     INCBIN "data/bank_3f/Gfx_3F_4000_TitleScene.2bpp" ; $4000, 3584 bytes
+
+; ================================================================================================================
+; Gfx_3F_4E00_TitleScene
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: Title_SceneTbl
+; ================================================================================================================
 ; C: entry 5 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 5 of this build's table
 ; points here
 Gfx_3F_4E00_TitleScene::
     INCBIN "data/bank_3f/Gfx_3F_4E00_TitleScene.2bpp" ; $4E00, 3584 bytes
+
+; ================================================================================================================
+; Gfx_3F_5C00_TitleScene
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: Title_SceneTbl
+; ================================================================================================================
 ; C: entry 6 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 6 of this build's table
 ; points here
 Gfx_3F_5C00_TitleScene::
     INCBIN "data/bank_3f/Gfx_3F_5C00_TitleScene.2bpp" ; $5C00, 3584 bytes
+
+; ================================================================================================================
+; Gfx_3F_6A00_Mode19_State01_TitleFirst
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 112 tiles (1792 bytes, INCBIN)
+; Copied by: Mode19_State01_TitleFirst (to $8900, $0700 bytes), Mode19_State02_TitleFromMenu (to $8900, $0700
+;     bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic corpus, modes
 ; 19 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode19_State01_TitleFirst reads them ...
 Gfx_3F_6A00_Mode19_State01_TitleFirst::
     INCBIN "data/bank_3f/Gfx_3F_6A00_Mode19_State01_TitleFirst.2bpp" ; $6A00, 1792 bytes
+
+; ================================================================================================================
+; Gfx_3F_7100_Mode19_State01_TitleFirst
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 24 tiles (384 bytes, INCBIN)
+; Copied by: Mode19_State01_TitleFirst (to $9500, $0180 bytes), Mode19_State02_TitleFromMenu (to $9500, $0180
+;     bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic corpus, modes
 ; 19 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_3F_7100_Mode19_State01_TitleFirst::
     INCBIN "data/bank_3f/Gfx_3F_7100_Mode19_State01_TitleFirst.2bpp" ; $7100, 384 bytes
+
+; ================================================================================================================
+; Map_3F_7280_Mode19_State00_CopyrightScreens
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode19_State00_CopyrightScreens, Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic corpus, modes
 ; 19 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
@@ -66,6 +109,12 @@ Map_3F_7280_Mode19_State00_CopyrightScreens::
     ; padding
     ds $80, $00
 
+
+; ================================================================================================================
+; Gfx_3F_7700_Mode0C_State02_Setup
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0C_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
 ; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0C); C: the bytes changed but Mode0C_State02_Setup ...
@@ -105,6 +154,12 @@ Gfx_3F_7700_Mode0C_State02_Setup::
     ; padding
     ds $410, $00
 
+
+; ================================================================================================================
+; Map_3F_7D00_Mode0C_State02_Setup
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0C_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
 ; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0C); C: the bytes changed but Mode0C_State02_Setup ...

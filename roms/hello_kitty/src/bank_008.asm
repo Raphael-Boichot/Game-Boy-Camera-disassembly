@@ -4,6 +4,13 @@
 
 SECTION "ROM Bank $008", ROMX[$4000], BANK[$8]
 
+
+; ================================================================================================================
+; Sgb_MltReqPackets
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: Sgb_Detect
+; ================================================================================================================
 ; C: the same 32 bytes as the Japanese Sgb_MltReqPackets (0B:4000); named by the code of Sgb_Detect, Sram_Format
 ; (01:4974 08:6C7D 08:6C8C); read in the runs by Sgb_SendPacket; first read on the screen Mode00_BootAndTitle_State00
 ; (trace/read_screens_kitty*.npz)
@@ -11,6 +18,14 @@ Sgb_MltReqPackets::
     db $89, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $89, $01, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Sgb_PalSetPacket
+; -- cross-references, generated from the code --
+; Data: 176 bytes
+; Address taken by: Sgb_FreezeScreen, Sgb_UnfreezeScreen
+; Listed in: Sgb_InitDataSnd
+; ================================================================================================================
 ; C: Super Game Boy packets, the same bytes as the Japanese Sgb_PalSetPacket and the packets after it (0B:4020):
 ; PAL_SET, eight DATA_SND, MASK_EN 1 (08:40B0), MASK_EN 0 (08:40C0); named by the code: Sgb_InitDataSnd sends 08:4020
 ; (08:6BC7), Sgb_FreezeScreen 08:40B0 (08:6BFD); formerly a leftover ...
@@ -27,6 +42,12 @@ Sgb_PalSetPacket::
     db $b9, $01, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $b9, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Sgb_AttrTrnPacket
+; -- cross-references, generated from the code --
+; Listed in: Sgb_InitDataSnd
+; ================================================================================================================
 ; C: the same 134 bytes as the Japanese Sgb_AttrTrnPacket (0B:4030) (a hand label since 2026-11-22: the hand labels
 ; 08:4020 / 08:6226 would cover it)
 Sgb_AttrTrnPacket::
@@ -38,6 +59,12 @@ Sgb_AttrTrnPacket::
     db $40, $40, $40, $90, $90, $90, $e4, $e4, $e4, $59, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Sgb_PalTrnData
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the same 241 bytes as the Japanese Sgb_PalTrnData (0B:40B6) (a hand label since 2026-11-22: the hand labels
 ; 08:4020 / 08:6226 would cover it)
 Sgb_PalTrnData::
@@ -63,6 +90,12 @@ Sgb_PalTrnData::
     db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
     db $ff
 
+
+; ================================================================================================================
+; Gfx_08_4247_Sgb_InitDataSnd
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: part of the SGB border data that Sgb_InitDataSnd sends with Sgb_VramTransferInline (08:6BD2 / 6BDD: $1000 bytes
 ; from 08:41F6 and 08:5206, the border tiles); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: sgb, at
 ; boot on a Super Game Boy)
@@ -425,6 +458,12 @@ Gfx_08_4247_Sgb_InitDataSnd::
 
     db $a1, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Map_08_6226_Sgb_InitDataSnd
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the SGB border map: the transfer of Sgb_InitDataSnd from 08:6216 (08:6BE8, $1000 bytes), map then palettes
 ; (Pal_08_6A26); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: sgb, at boot on a Super Game Boy)
 Map_08_6226_Sgb_InitDataSnd::
@@ -593,6 +632,13 @@ Map_08_6226_Sgb_InitDataSnd::
     db $ac, $10, $ac, $10, $ac, $10, $ac, $10, $ac, $10, $ac, $10, $ac, $10, $ac, $10
     db $ac, $10, $ac, $10, $ac, $10, $ac, $10, $ac, $10, $ac, $10
 
+
+; ================================================================================================================
+; Pal_08_6A26_Sgb_InitDataSnd_Palettes
+; -- cross-references, generated from the code --
+; Data: 96 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: sgb); kind PALT from the evidence of
 ; tools/kitty_layout_kinds.py; the rest of Data_08_4000 after a leftover stretch (a hand label since 2026-11-22: the
 ; hand labels 08:4020 / 08:6226 would cover it)
@@ -604,6 +650,12 @@ Pal_08_6A26_Sgb_InitDataSnd_Palettes::
     db $06, $57, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f
     db $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f
 
+
+; ================================================================================================================
+; Sgb_Delay
+; -- cross-references, generated from the code --
+; Called by: Sgb_Detect, Sgb_SendPacket
+; ================================================================================================================
 ; C: same instructions as the Japanese Sgb_Delay (00:1CDE) over the whole routine (9 instructions, to the first ret /
 ; jp), only the addresses differ; code compared
 Sgb_Delay::
@@ -621,6 +673,12 @@ jr_008_6a89:
     ret                                           ; $6A91
 
 
+
+; ================================================================================================================
+; Sgb_SendPacketInline
+; -- cross-references, generated from the code --
+; Called by: Sgb_InitDataSnd
+; ================================================================================================================
 ; C: inline {address, bank}: Sgb_SendPacket of that packet
 Sgb_SendPacketInline::
     pop hl                                        ; $6A92
@@ -633,6 +691,15 @@ Sgb_SendPacketInline::
     ld l, c                                       ; $6A99
     ld h, b                                       ; $6A9A
 
+
+; ================================================================================================================
+; Sgb_SendPacket
+; -- cross-references, generated from the code --
+; Called by: Sgb_Detect, Sgb_FreezeScreen, Sgb_UnfreezeScreen, Sgb_VramTransferInline
+; Calls: Sgb_Delay
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: the Japanese Sgb_SendPacket (00:1C93), 41 instructions against 41, with 2 small edits (variables moved between
 ; HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Sgb_SendPacket::
@@ -698,6 +765,15 @@ jr_008_6add:
     ret                                           ; $6AE3
 
 
+
+; ================================================================================================================
+; Sgb_VramTransferInline
+; -- cross-references, generated from the code --
+; Called by: Sgb_InitDataSnd
+; Calls: Delay_Frames_Busy, Mem_Copy, Sgb_SendPacket
+; Reads: hRomBankShadow, wBgpShadow, wLcdcShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: SGB VRAM transfer: inline {address, bank}, BGP = $E4, $1000 bytes into $8800, the map $9800 numbered from $80,
 ; then the packet; code read (runs only on a Super Game Boy, not in the core)
 Sgb_VramTransferInline::
@@ -762,6 +838,14 @@ jr_008_6b16:
     ret                                           ; $6B44
 
 
+
+; ================================================================================================================
+; Sgb_InitDataSnd
+; -- cross-references, generated from the code --
+; Calls: Delay_Inline, Far_Call, Sgb_SendPacketInline, Sgb_VramTransferInline
+; Reads: wBoot_D8E3
+; Address taken by: Boot
+; ================================================================================================================
 ; C: when $D8E3 (SGB found): the DATA_SND packets 08:4030, 08:4040, 08:4050 ... with delays (the standard SGB start-up
 ; packets)
 Sgb_InitDataSnd::
@@ -884,10 +968,25 @@ Sgb_InitDataSnd::
 
     db $16, $62, $08
 
+
+; ================================================================================================================
+; Jump_008_6bee
+; -- cross-references, generated from the code --
+; Jumped to from: Sgb_InitDataSnd
+; ================================================================================================================
 Jump_008_6bee:
     jp Far_Return                                 ; $6BEE
 
 
+
+; ================================================================================================================
+; Sgb_FreezeScreen
+; -- cross-references, generated from the code --
+; Calls: Delay_Frames_Busy, Sgb_SendPacket
+; Reads: wBoot_D8E3, wBoot_D8E4
+; Writes: wBoot_D8E4
+; Address taken by: Sgb_InitDataSnd
+; ================================================================================================================
 ; C: when on an SGB and not frozen: MASK_EN 1 (08:40B0), $D8E4 = $FF
 Sgb_FreezeScreen::
     ld a, [wBoot_D8E3]                            ; $6BF1
@@ -910,6 +1009,15 @@ jr_008_6c10:
     jp Far_Return                                 ; $6C10
 
 
+
+; ================================================================================================================
+; Sgb_UnfreezeScreen
+; -- cross-references, generated from the code --
+; Calls: Delay_Frames_Busy, Sgb_SendPacket
+; Reads: wBoot_D8E3, wBoot_D8E4
+; Writes: wBoot_D8E4
+; Address taken by: Mode00_State00
+; ================================================================================================================
 ; C: when frozen: MASK_EN 0 (08:40C0), $D8E4 = 0
 Sgb_UnfreezeScreen::
     ld a, [wBoot_D8E3]                            ; $6C13
@@ -934,6 +1042,13 @@ jr_008_6c37:
     jp Far_Return                                 ; $6C37
 
 
+
+; ================================================================================================================
+; Sgb_Detect
+; -- cross-references, generated from the code --
+; Calls: Sgb_Delay, Sgb_SendPacket
+; Address taken by: Boot
+; ================================================================================================================
 ; C: MLT_REQ 2 players (08:4010), then reads P1: two joypad ids mean a Super Game Boy
 Sgb_Detect::
     ld a, BANK(Sgb_MltReqPackets)                 ; $6C3A

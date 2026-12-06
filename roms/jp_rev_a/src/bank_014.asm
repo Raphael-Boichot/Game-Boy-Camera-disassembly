@@ -4,11 +4,24 @@
 
 SECTION "ROM Bank $014", ROMX[$4000], BANK[$14]
 
+
+; ================================================================================================================
+; Gfx_14_4000_Mode0E_ExchangeAlt_Tiles
+; -- cross-references, generated from the code --
+; Data: binary (1364 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: tile set (259 tiles, ids 0-258) of an unused alternate rendering of the link-exchange stand-by screen (mode 0E
 ; states 6/10): what looks like the same print (by eye) in a closer crop, the band 'アイデアがいっぱい', the large 任天堂 in the
 ; background instead of sprites. Its tile map is 23:5CC0 ...
 Gfx_14_4000_Mode0E_ExchangeAlt_Tiles::
     INCBIN "data/bank_14/Gfx_14_4000_Mode0E_ExchangeAlt_Tiles.bin" ; $4000, 1364 bytes
+
+; ================================================================================================================
+; Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 85 (from its 5th byte) to 258 of the same unreferenced screen (tile set 14:4000, map 23:5CC0). Only reader
 ; seen: the thumbnail reducer (nibble expander 00:289C) from the stray pointer 14:4554 (bytes 54 45 54 at 02:527B =
 ; AlbumB_SlotTbl[33], past its 30 entries; bank $54 = $14 on the 6-bit ...
@@ -191,55 +204,138 @@ Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr::
     ; padding
     ds $7d0, $00
 
+
+; ================================================================================================================
+; Gfx_14_5800_Mode0D_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode0D_State00_Init (to $9000, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
 ; read in mode 0D)
 Gfx_14_5800_Mode0D_State00_Init::
     INCBIN "data/bank_14/Gfx_14_5800_Mode0D_State00_Init.2bpp" ; $5800, 2048 bytes
+
+; ================================================================================================================
+; Gfx_14_6000_Mode0D_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode0D_State00_Init (to $8800, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
 ; read in mode 0D)
 Gfx_14_6000_Mode0D_State00_Init::
     INCBIN "data/bank_14/Gfx_14_6000_Mode0D_State00_Init.2bpp" ; $6000, 2048 bytes
+
+; ================================================================================================================
+; Gfx_14_6800_Mode0D_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode0D_State00_Init (to $8000, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
 ; read in mode 0D)
 Gfx_14_6800_Mode0D_State00_Init::
     INCBIN "data/bank_14/Gfx_14_6800_Mode0D_State00_Init.2bpp" ; $6800, 2048 bytes
+
+; ================================================================================================================
+; Gfx_14_7000_PenMenu_Build
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 67 tiles (1072 bytes, INCBIN)
+; Copied by: PenMenu_Build (to $8a00, $0430 bytes)
+; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1072 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_7000_PenMenu_Build::
     INCBIN "data/bank_14/Gfx_14_7000_PenMenu_Build.2bpp" ; $7000, 1072 bytes
+
+; ================================================================================================================
+; Gfx_14_7430_Mode10_State02_Setup
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 27 tiles (432 bytes, INCBIN)
+; Copied by: Mode10_State02_Setup (to $8e30, $01d0 bytes), Mode10_State0A_SaveResult (to $8e30, $01d0 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode10_State02_Setup, Mode10_State0A_SaveResult (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_7430_Mode10_State02_Setup::
     INCBIN "data/bank_14/Gfx_14_7430_Mode10_State02_Setup.2bpp" ; $7430, 432 bytes
+
+; ================================================================================================================
+; Gfx_14_75E0_PenMenu_Build
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; Copied by: PenMenu_Build (to $8fe0, $0020 bytes)
+; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read
 ; in BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_75E0_PenMenu_Build::
     INCBIN "data/bank_14/Gfx_14_75E0_PenMenu_Build.2bpp" ; $75E0, 32 bytes
+
+; ================================================================================================================
+; Gfx_14_7600_PenMenu_Build
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 11 tiles (176 bytes, INCBIN)
+; Copied by: PenMenu_Build (to $8a00, $0400 bytes)
+; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the
 ; nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_7600_PenMenu_Build::
     INCBIN "data/bank_14/Gfx_14_7600_PenMenu_Build.2bpp" ; $7600, 176 bytes
+
+; ================================================================================================================
+; Sheet_MiscellaneousDoodleRips_14_76B0
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 53 tiles (848 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Spriter's Resource sheet "Miscellaneous - Doodle Rips", 70 tiles. L3 pass 2026-10-26: read in BGB in 2 replay(s)
 ; of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MiscellaneousDoodleRips_14_76B0::
     INCBIN "data/bank_14/Sheet_MiscellaneousDoodleRips_14_76B0.2bpp" ; $76B0, 848 bytes
+
+; ================================================================================================================
+; Gfx_14_7A00_PenMenu_Build
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
+; Copied by: PenMenu_Build (to $8a00, $0430 bytes)
+; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read
 ; in BGB in 4 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_7A00_PenMenu_Build::
     INCBIN "data/bank_14/Gfx_14_7A00_PenMenu_Build.2bpp" ; $7A00, 128 bytes
+
+; ================================================================================================================
+; Sheet_MiscellaneousDoodleRips_14_7A80
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 59 tiles (944 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Spriter's Resource sheet "Miscellaneous - Doodle Rips", 63 tiles. L3 pass 2026-10-26: read in BGB in 4 replay(s)
 ; of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MiscellaneousDoodleRips_14_7A80::
     INCBIN "data/bank_14/Sheet_MiscellaneousDoodleRips_14_7A80.2bpp" ; $7A80, 944 bytes
+
+; ================================================================================================================
+; Gfx_14_7E30_Mode10_State02_Setup
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 13 tiles (208 bytes, INCBIN)
+; Copied by: Mode10_State02_Setup (to $8900, $00d0 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode10_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_7E30_Mode10_State02_Setup::
     INCBIN "data/bank_14/Gfx_14_7E30_Mode10_State02_Setup.2bpp" ; $7E30, 208 bytes
+
+; ================================================================================================================
+; Gfx_14_7F00_Mode10_State02_Setup
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode10_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_7F00_Mode10_State02_Setup::

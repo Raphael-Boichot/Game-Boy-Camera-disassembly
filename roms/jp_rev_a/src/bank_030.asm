@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $030", ROMX[$4000], BANK[$30]
 
+
+; ================================================================================================================
+; StampCat08_09_Katakana_Gfx
+; -- cross-references, generated from the code --
+; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
+; ================================================================================================================
 ; C: stamp categories 8 and 9 (same graphics, different mask fill): katakana, 85 items x $40 B
 StampCat08_09_Katakana_Gfx::
     db $00, $00, $00, $00, $05, $03, $2e, $1f, $34, $18, $00, $00, $02, $01, $01, $03
@@ -350,6 +356,12 @@ StampCat08_09_Katakana_Gfx::
     ; padding
     ds $ac0, $00
 
+
+; ================================================================================================================
+; StampCat12_13_Latin_Gfx
+; -- cross-references, generated from the code --
+; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
+; ================================================================================================================
 ; C: stamp categories 12 and 13 (same graphics, different mask fill): Latin capitals and lower case, 60 items x $40 B
 StampCat12_13_Latin_Gfx::
     db $00, $00, $00, $00, $00, $00, $00, $00, $01, $00, $00, $01, $01, $01, $01, $03
@@ -596,6 +608,12 @@ StampCat12_13_Latin_Gfx::
     ; padding
     ds $100, $00
 
+
+; ================================================================================================================
+; StampCat16_Mask
+; -- cross-references, generated from the code --
+; Listed in: Stamp_IconSrcMaskTbl
+; ================================================================================================================
 ; C: 1bpp mask of stamp category 16 (65 items x $20 B); categories 4-15 have no mask data (constant fill $00 / $FF)
 StampCat16_Mask::
     db $ff, $80, $80, $80, $80, $80, $80, $80, $ff, $01, $01, $01, $01, $01, $01, $01

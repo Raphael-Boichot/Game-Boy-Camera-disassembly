@@ -4,35 +4,104 @@
 
 SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
 
+
+; ================================================================================================================
+; Gfx_10_4000_Head
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: Photo_FarGetAddress_Tbl7F86
+; ================================================================================================================
 ; C: entry 16 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
 Gfx_10_4000_Head::
     INCBIN "data/bank_10/Gfx_10_4000_Head.2bpp" ; $4000, 896 bytes
+
+; ================================================================================================================
+; Gfx_10_4380_Head
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: Photo_FarGetAddress_Tbl7F86
+; ================================================================================================================
 ; C: entry 17 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
 Gfx_10_4380_Head::
     INCBIN "data/bank_10/Gfx_10_4380_Head.2bpp" ; $4380, 896 bytes
+
+; ================================================================================================================
+; Gfx_10_4700_Head
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: Photo_FarGetAddress_Tbl7F86
+; ================================================================================================================
 ; C: entry 18 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
 Gfx_10_4700_Head::
     INCBIN "data/bank_10/Gfx_10_4700_Head.2bpp" ; $4700, 896 bytes
+
+; ================================================================================================================
+; Gfx_10_4A80_Head
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: Photo_FarGetAddress_Tbl7F86
+; ================================================================================================================
 ; C: entry 19 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
 Gfx_10_4A80_Head::
     INCBIN "data/bank_10/Gfx_10_4A80_Head.2bpp" ; $4A80, 896 bytes
+
+; ================================================================================================================
+; Gfx_10_4E00_Head
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: Photo_FarGetAddress_Tbl7F86
+; ================================================================================================================
 ; C: entry 20 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
 Gfx_10_4E00_Head::
     INCBIN "data/bank_10/Gfx_10_4E00_Head.2bpp" ; $4E00, 896 bytes
+
+; ================================================================================================================
+; Gfx_10_5180_Head
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: Photo_FarGetAddress_Tbl7F86
+; ================================================================================================================
 ; C: entry 21 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
 Gfx_10_5180_Head::
     INCBIN "data/bank_10/Gfx_10_5180_Head.2bpp" ; $5180, 896 bytes
+
+; ================================================================================================================
+; Gfx_10_5500_Head
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: Photo_FarGetAddress_Tbl7F86
+; ================================================================================================================
 ; C: entry 22 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
 Gfx_10_5500_Head::
     INCBIN "data/bank_10/Gfx_10_5500_Head.2bpp" ; $5500, 896 bytes
+
+; ================================================================================================================
+; Gfx_10_5880_Head
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: Photo_FarGetAddress_Tbl7F86
+; ================================================================================================================
 ; C: entry 23 of the {lo,hi,bank} table 05:7F8E, 896 bytes each (constant pitch)
 Gfx_10_5880_Head::
     INCBIN "data/bank_10/Gfx_10_5880_Head.2bpp" ; $5880, 896 bytes
+
+; ================================================================================================================
+; Gfx_10_5C00_Mode1F_State00_TitleInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
+; Copied by: Mode1F_State00_TitleInit (to $8000, $1800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State00_TitleInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
 ; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1F)
 Gfx_10_5C00_Mode1F_State00_TitleInit::
     INCBIN "data/bank_10/Gfx_10_5C00_Mode1F_State00_TitleInit.2bpp" ; $5C00, 6144 bytes
+
+; ================================================================================================================
+; Gfx_10_7400_DjTitle_LoadNumeralTile
+; -- cross-references, generated from the code --
+; Address taken by: DjTitle_LoadNumeralTile
+; ================================================================================================================
 ; C: numeral table: DjTitle_LoadNumeralTile (05:423A) copies 32 bytes from $7400 + A x 32; 10 entries = 7400-7540 (the
 ; next asset starts there); were Gfx_10_7420_..._Aux, TileGap_10_74A0 and Gfx_10_74A3_Unref
 Gfx_10_7400_DjTitle_LoadNumeralTile::
@@ -60,16 +129,36 @@ Gfx_10_7400_DjTitle_LoadNumeralTile::
     ; padding
     ds $c0, $00
 
+
+; ================================================================================================================
+; Gfx_10_7600_DjPrintFont_Tiles00to2A
+; -- cross-references, generated from the code --
+; Data: binary (680 bytes, INCBIN)
+; Address taken by: Gfx_Copy16FromBank10
+; ================================================================================================================
 ; C: tiles 00-2A of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
 Gfx_10_7600_DjPrintFont_Tiles00to2A::
     INCBIN "data/bank_10/Gfx_10_7600_DjPrintFont_Tiles00to2A.bin" ; $7600, 680 bytes
+
+; ================================================================================================================
+; DjPrintFont_10_78A8_Slots2Ato2B
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides) | inside the printer text font:
 ; slots 2A-2B (Gfx_10_7600_DjPrintFont_Tiles00to2A and the neighbours); the glyph is addressable by
 ; Gfx_Copy16FromBank10 but no copy read these bytes in the replays. glyph slots $2A-$2B of ...
 DjPrintFont_10_78A8_Slots2Ato2B::
     INCBIN "data/bank_10/DjPrintFont_10_78A8_Slots2Ato2B.2bpp" ; $78A8, 16 bytes
+
+; ================================================================================================================
+; Gfx_10_78B8_DjPrintFont_Tiles2Bto2C
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 2B-2C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
@@ -80,11 +169,24 @@ Gfx_10_78B8_DjPrintFont_Tiles2Bto2C::
     ; padding
     ds $18, $00
 
+
+; ================================================================================================================
+; DjPrintFont_10_78E8_Slots2Eto30
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tile-like bytes between unreferenced tile blocks of bank 10, no copy reads them (the coverage run saw only the
 ; printer packet sender and forced reads); was Data_10_78E8 | inside the printer text font: slots 2E-30
 ; (Gfx_10_7600_DjPrintFont_Tiles00to2A and the neighbours); the glyph is addressable by ...
 DjPrintFont_10_78E8_Slots2Eto30::
     INCBIN "data/bank_10/DjPrintFont_10_78E8_Slots2Eto30.2bpp" ; $78E8, 32 bytes
+
+; ================================================================================================================
+; Gfx_10_7908_DjPrintFont_Tiles30to3F
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 30-3F of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
@@ -108,21 +210,48 @@ Gfx_10_7908_DjPrintFont_Tiles30to3F::
     ; padding
     ds $12, $00
 
+
+; ================================================================================================================
+; DjPrintFont_10_7A08_Slots40to42
+; -- cross-references, generated from the code --
+; Data: binary (28 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tile-like bytes between unreferenced tile blocks of bank 10, no copy reads them (the coverage run saw only the
 ; printer packet sender and forced reads); was Data_10_7A08 | inside the printer text font: slots 40-42
 ; (Gfx_10_7600_DjPrintFont_Tiles00to2A and the neighbours); the glyph is addressable by ...
 DjPrintFont_10_7A08_Slots40to42::
     INCBIN "data/bank_10/DjPrintFont_10_7A08_Slots40to42.bin" ; $7A08, 28 bytes
+
+; ================================================================================================================
+; Gfx_10_7A24_DjPrintFont_Tiles42to47
+; -- cross-references, generated from the code --
+; Data: binary (92 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 42-47 of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
 Gfx_10_7A24_DjPrintFont_Tiles42to47::
     INCBIN "data/bank_10/Gfx_10_7A24_DjPrintFont_Tiles42to47.bin" ; $7A24, 92 bytes
+
+; ================================================================================================================
+; Unused_TCRF_SoundPrintModulationIcon_TopRow_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF unused "SOUND print modulation" icon, top row (tiles 0-1 of 2x2): exact match of the TCRF image; bottom row
 ; at 10:7B80; never on screen, never read in an organic run (README 16.24) | slots $48-$49 of the printer text font
 ; (character codes $48 and $49; bottom halves = slots $58-$59 at 10:7B80): ...
 Unused_TCRF_SoundPrintModulationIcon_TopRow_Gfx::
     INCBIN "data/bank_10/Unused_TCRF_SoundPrintModulationIcon_TopRow_Gfx.2bpp" ; $7A80, 32 bytes
+
+; ================================================================================================================
+; Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 4A-4C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
@@ -134,16 +263,36 @@ Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C::
     ; padding
     ds $12, $00
 
+
+; ================================================================================================================
+; Gfx_10_7ADE_DjPrintFont_Tiles4Dto57
+; -- cross-references, generated from the code --
+; Data: binary (162 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 4D-57 of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
 Gfx_10_7ADE_DjPrintFont_Tiles4Dto57::
     INCBIN "data/bank_10/Gfx_10_7ADE_DjPrintFont_Tiles4Dto57.bin" ; $7ADE, 162 bytes
+
+; ================================================================================================================
+; Unused_TCRF_SoundPrintModulationIcon_BottomRow_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF unused "SOUND print modulation" icon, bottom row (tiles 2-3 of 2x2); top row at 10:7A80 (README 16.24) |
 ; bottom halves (slots $58-$59) of the 2-character icon whose top halves are at 10:7A80: the renderer draws glyph c
 ; and c + $10 (C, code)
 Unused_TCRF_SoundPrintModulationIcon_BottomRow_Gfx::
     INCBIN "data/bank_10/Unused_TCRF_SoundPrintModulationIcon_BottomRow_Gfx.2bpp" ; $7B80, 32 bytes
+
+; ================================================================================================================
+; Gfx_10_7BA0_DjPrintFont_Tiles5Ato5B
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 5A-5B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
@@ -154,26 +303,60 @@ Gfx_10_7BA0_DjPrintFont_Tiles5Ato5B::
     ; padding
     ds $10, $00
 
+
+; ================================================================================================================
+; DjPrintFont_10_7BC2_Slots5Cto5E
+; -- cross-references, generated from the code --
+; Data: binary (34 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tile-like bytes between unreferenced tile blocks of bank 10, no copy reads them (the coverage run saw only the
 ; printer packet sender and forced reads); was Data_10_7BC2 | inside the printer text font: slots 5C-5E
 ; (Gfx_10_7600_DjPrintFont_Tiles00to2A and the neighbours); the glyph is addressable by ...
 DjPrintFont_10_7BC2_Slots5Cto5E::
     INCBIN "data/bank_10/DjPrintFont_10_7BC2_Slots5Cto5E.bin" ; $7BC2, 34 bytes
+
+; ================================================================================================================
+; DjPrintFont_10_7BE4_Slots5Eto5F
+; -- cross-references, generated from the code --
+; Data: binary (20 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tile-like bytes between unreferenced tile blocks of bank 10, no copy reads them (the coverage run saw only the
 ; printer packet sender and forced reads); was Data_10_7BE4 | inside the printer text font: slots 5E-5F
 ; (Gfx_10_7600_DjPrintFont_Tiles00to2A and the neighbours); the glyph is addressable by ...
 DjPrintFont_10_7BE4_Slots5Eto5F::
     INCBIN "data/bank_10/DjPrintFont_10_7BE4_Slots5Eto5F.bin" ; $7BE4, 20 bytes
+
+; ================================================================================================================
+; Gfx_10_7BF8_DjPrintFont_Tiles5Fto75
+; -- cross-references, generated from the code --
+; Data: binary (345 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 5F-75 of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
 Gfx_10_7BF8_DjPrintFont_Tiles5Fto75::
     INCBIN "data/bank_10/Gfx_10_7BF8_DjPrintFont_Tiles5Fto75.bin" ; $7BF8, 345 bytes
+
+; ================================================================================================================
+; DjPrintFont_10_7D51_Slot75
+; -- cross-references, generated from the code --
+; Data: binary (1 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides) | inside the printer text font:
 ; slots 75-75 (Gfx_10_7600_DjPrintFont_Tiles00to2A and the neighbours); the glyph is addressable by
 ; Gfx_Copy16FromBank10 but no copy read these bytes in the replays. L3 pass 2026-10-26: no ...
 DjPrintFont_10_7D51_Slot75::
     INCBIN "data/bank_10/DjPrintFont_10_7D51_Slot75.bin" ; $7D51, 1 bytes
+
+; ================================================================================================================
+; Gfx_10_7D52_DjPrintFont_Tiles75to8B
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 75-8B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
@@ -205,6 +388,12 @@ Gfx_10_7D52_DjPrintFont_Tiles75to8B::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_10_7F00_DjPrintFont_Tiles90to9B
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles 90-9B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
 ; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
 ; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...

@@ -17,6 +17,12 @@ SECTION "ROM Bank $00a", ROMX[$4000], BANK[$a]
 ; Uses: `hScratchA` = the metering level L, `hScratchB` = the shift s.
 ; Called by: `Cam_FarStub_MainDispatch` (far call from `Mode14_State01_LiveView`). Checked against a real camera's
 ; bus (207 of 207 live steps) and BGB (2,377 dispatches).
+; -- cross-references, generated from the code --
+; Called by: Cam_FarStub_MainDispatch
+; Calls: Cam_PopcountSampleLoop
+; Reads: hScratchA, hScratchB, wCamA001Shadow, wCamBrightnessSetpoint, wCamExposureShadow, wCamGainAlt,
+;     wCamGainSel
+; Writes: hScratchA, hScratchB, wCamBrightnessSetpoint, wCamExposureShadow
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic
 ; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -179,6 +185,10 @@ jr_00a_4076:
 ; Band 0 -> band 1: same gain (the boot's choice `wCamGainCommitted`), 2-D edge mode (reg 1 = gain | $E0: N = 1,
 ; VH = 11), restart at e = $0048, reg 7 = V and reg 0 = O of band 1 from the boot results (`wCamBootV`,
 ; `wCamBootO`). The dither matrix is not rebuilt (same gain). Docs §10, §18.6.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Reads: wCamBootO, wCamBootV, wCamGainCommitted
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 0 -> band 1 ($D587 = $D588, reg 1 = $D588 | $E0, exposure e = $0048, reg 7 = $D5C2, dither matrix rebuilt);
 ; README §10, e >= $0030 in band 0 (branch target; code read 2026-10-19)
@@ -210,6 +220,11 @@ Cam_MainDispatch_EnterBand1::
 ; Band 1 (2-D edge mode at the boot's gain): e < $0031 goes back to band 0, e >= $1200 goes on to band 2 (gain
 ; `wCamGainAlt`, 4 or 5, docs §18.15) at e = $0D80 with band 2's V and O, and the dither matrix is rebuilt for the
 ; new gain. In: HL = BC = the new exposure e.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Calls: Cam_BuildDitherMatrix
+; Reads: wCamBootO, wCamBootV, wCamContrastRow, wCamGainAlt, wCamGainSel
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 1 handler (reg 1 bit 7 set, $D587 = $D588): e < $0031 -> Cam_MainDispatch_EnterBand0, e >= $1200 -> band 2
 ; with e = $0D80, else keep (branch target; code read 2026-10-19)
@@ -255,6 +270,10 @@ Cam_MainDispatch_Band1::
 ; Cam_MainDispatch_EnterBand0
 ; Band 1 -> band 0: H-edge mode at the boot's gain (reg 1 = gain | $20: N = 0, VH = 01), restart at e = $001F, reg
 ; 7 / reg 0 of band 0. The dither matrix is not rebuilt (same gain). Docs §10, §18.6.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch_Band1
+; Reads: wCamBootO, wCamBootV, wCamGainCommitted
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 1 -> band 0 (reg 1 = $D588 | $20, e = $001F, reg 7 = $D5C1) (branch target; code read 2026-10-19)
 Cam_MainDispatch_EnterBand0::
@@ -285,6 +304,11 @@ Cam_MainDispatch_EnterBand0::
 ; Band 2 (2-D edge mode, gain `wCamGainAlt`): e < $0800 goes back to band 1 (e = $0B00), e >= $6000 goes on to
 ; band 3 (gain 8 = 26 dB, e = $3500); both rebuild the dither matrix and write the exposure directly, then return.
 ; In: HL = the new exposure e. Docs §10, §18.6.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Calls: Cam_BuildDitherMatrix
+; Reads: wCamBootO, wCamBootV, wCamContrastRow, wCamGainCommitted, wCamGainSel
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 2 handler ($D587 = $D589, reg 1 $E4 / $E5): e >= $6000 -> band 3 (e = $3500), e < $0800 -> band 1 (e =
 ; $0B00) (branch target; code read 2026-10-19)
@@ -363,6 +387,11 @@ jr_00a_41b9:
 ; $C000 goes on to band 4 (reg 1 = $0A: N = 0, VH = 00, gain $0A = 32 dB; e = $8500), without rebuilding the
 ; matrix: bands 3 and 4 both use `Cam_DitherRamp_ParamsA`, so it would not change. In: HL = the new exposure e.
 ; Docs §10, §18.6.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Calls: Cam_BuildDitherMatrix
+; Reads: wCamBootO, wCamBootV, wCamContrastRow, wCamGainAlt, wCamGainSel
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 3 handler ($D587 = 8, reg 1 $E8): e >= $C000 -> band 4 (e = $8500), e < $2800 -> band 2 (e = $4500) (branch
 ; target; code read 2026-10-19)
@@ -434,6 +463,10 @@ jr_00a_4237:
 ; Band 4 (positive mode, 32 dB): the exposure saturates at $FFFF (1.0 s) in Cam_MainDispatch; e < $6000 goes back
 ; to band 3 (reg 1 = $E8, e = $8C00, V / O of band 3), without rebuilding the dither matrix (the same anchor table
 ; for both bands). In: HL = the new exposure e. Docs §10, §18.6.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Reads: wCamBootO, wCamBootV
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 4 handler ($D587 = $0A, reg 1 $0A): saturates at $FFFF, e < $6000 -> band 3 (reg 1 $E8, e = $8C00) (branch
 ; target; code read 2026-10-19)
@@ -470,6 +503,10 @@ Cam_MainDispatch_Band4::
 ; Cam_MainDispatch_WriteExposure
 ; Common tail of the band handlers: copies the exposure shadow to the sensor registers C1:C0 ($A002/$A003). The
 ; MAC-GBD sends them with the next capture start ($A000 = $03), with the other registers. Docs §18.2.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch, Cam_MainDispatch_Band1, Cam_MainDispatch_Band2, Cam_MainDispatch_Band3,
+;     Cam_MainDispatch_Band4, Cam_MainDispatch_EnterBand0, Cam_MainDispatch_EnterBand1
+; Reads: wCamExposureShadow
 ; ================================================================================================================
 ; C: common tail: copies the shadow exposure $D596 / $D597 to the sensor registers $A002 / $A003 (the five registers
 ; go out with the next capture start) (branch target; code read 2026-10-19)
@@ -493,6 +530,11 @@ Cam_MainDispatch_WriteExposure::
 ; $10 selected.
 ; Called by: the band switches of `Cam_MainDispatch`, `Cam_LiveInit`, and from bank 6 through
 ; `Cam_FarStub_BuildDitherMatrix` (`Cam_SetGainContrast`, `Shoot_ContrastKeys`, `Shoot_Options_RedrawArrowA`).
+; -- cross-references, generated from the code --
+; Called by: Cam_FarStub_BuildDitherMatrix, Cam_LiveInit, Cam_MainDispatch_Band1, Cam_MainDispatch_Band2,
+;     Cam_MainDispatch_Band3
+; Reads: wCamDitherMode, wCamGainAlt, wCamGainCommitted
+; Takes the address of: wDitherParams
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -569,6 +611,9 @@ jr_00a_42eb:
 ; levels, one per 2x2 block of cells (top-left level 0, bottom-right 1, bottom-left 2, top-right 3). Byte k of a
 ; cell at level g = a_k + floor(g (a_k+1 - a_k) / 4), from the anchors in `wDitherParams`. Cell n is at $A006 +
 ; 3n, rows of four cells. Docs §7, §18.12; reached by fall-through from `Cam_BuildDitherMatrix`.
+; -- cross-references, generated from the code --
+; Reads: wDitherParams
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -724,6 +769,9 @@ Cam_Dither_RampB::
 ; `wDitherParams`, into all 16 cells: no spatial dithering. Not the flat matrices of the boot and calibration
 ; captures, which fill $A006-$A035 with one value through their own loops (docs §7). Reached from
 ; `Cam_BuildDitherMatrix`.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_BuildDitherMatrix
+; Reads: wDitherParams
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -757,6 +805,9 @@ jr_00a_441d:
 ; by rows of four cells: 0 12 3 15 / 8 4 11 7 / 2 14 1 13 / 10 6 9 5 (the textbook Bayer matrix, transposed); byte
 ; k of a cell at level r = a_k + floor(r (a_k+1 - a_k) / 16), from the anchors in `wDitherParams`. Cell n is at
 ; $A006 + 3n. Docs §7, §18.12; reached from `Cam_BuildDitherMatrix`.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_BuildDitherMatrix
+; Reads: wDitherParams
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -961,6 +1012,11 @@ Cam_Dither_RampA::
 ; `hDiffOrValue` / `hDiff2` and a sign tile ($24 when the stored byte is the larger or equal, $25 otherwise) in
 ; `hScratchD` / `hPrevOrSign`, for the screen.
 ; Called by: `Cam_FarStub_CalibSanityCheck` (far call from `Cam_CalibSanityCheck`).
+; -- cross-references, generated from the code --
+; Called by: Cam_FarStub_CalibSanityCheck
+; Calls: Cam_FactoryMeasure1, Cam_FactoryMeasure2
+; Reads: hDiff2, hDiffOrValue, wCamCalibVector
+; Writes: hCalibSanityPassFlag, hDiff2, hDiffOrValue, hPrevOrSign, hScratchC, hScratchD
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -1060,6 +1116,10 @@ jr_00a_45c8:
 ; Docs §6, §3.3.
 ; Out: as `Cam_Calib_Loader` (A = $FF: both SRAM copies are twelve $AA, never calibrated).
 ; Called by: `Cam_FarStub_ValidityCheck` (far call from `Cam_BootSelfTest_Entry`).
+; -- cross-references, generated from the code --
+; Called by: Cam_FarStub_ValidityCheck
+; Calls: Cam_Calib_Loader, Cam_Calib_ReadPrimaryCopy
+; Writes: wCamCalibVector
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -1107,6 +1167,9 @@ jr_00a_460b:
 ; xor + $23, against the two bytes that follow. Falls through into `Cam_Calib_EchoCompare`. Docs §6.
 ; Out: `hScratchA` = 1 when valid, else 0; the two stored checksum bytes in `hScratchB` / `hScratchC` (valid copy
 ; only).
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_ValidityCheck
+; Writes: hScratchA, hScratchB, hScratchC
 ; ================================================================================================================
 ; C: checksum of the 12-byte vector at $AFF2 (sum+$0D; xor+$23); FF8A := 1 when valid
 Cam_Calib_ReadPrimaryCopy::
@@ -1165,6 +1228,11 @@ jr_00a_4641:
 ; bytes: no repair, A = $FF.
 ; In: `hScratchA` / `hScratchB` / `hScratchC` from `Cam_Calib_ReadPrimaryCopy`. Uses `hScratchD` / `hDiffOrValue`
 ; for the echo's checksum bytes.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_Calib_ReadPrimaryCopy
+; Calls: Cam_Calib_CopyFromSram
+; Reads: hDiffOrValue, hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hDiffOrValue, hScratchD
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -1254,6 +1322,9 @@ jr_00a_469c:
 ; Primary good, echo bad: loads the primary into `wCamCalibVector` and writes it, with its own checksum bytes,
 ; over the echo ($BFF2, bank 8). A = 0. Its mirror (jr_00a_46b7, below) writes the echo over the primary. Docs §6.
 ; Reached from `Cam_Calib_EchoCompare` only.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_Calib_EchoCompare
+; Calls: Cam_Calib_CopyFromSram, Cam_Calib_CopyToSram
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -1290,6 +1361,10 @@ jr_00a_46b7:
 ; Copies a calibration record from SRAM to WRAM: the 12 bytes to `wCamCalibVector`, the 2 checksum bytes to
 ; `hScratchB` / `hScratchC`.
 ; In: HL = the record ($AFF2 or $BFF2), its RAM bank selected. Out: HL past the record.
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_EchoCompare, Cam_Calib_RepairPaths
+; Writes: hScratchB, hScratchC
+; Takes the address of: wCamCalibVector
 ; ================================================================================================================
 ; C: 12 bytes + 2 checksum bytes to D5B5
 Cam_Calib_CopyFromSram::
@@ -1316,6 +1391,10 @@ jr_00a_46d4:
 ; Writes `wCamCalibVector` and the checksum bytes in `hScratchB` / `hScratchC` (not recomputed) to a record in
 ; SRAM, with SRAM writes enabled only for the copy.
 ; In: HL = the record ($AFF2 or $BFF2), its RAM bank selected.
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_RepairPaths
+; Reads: hScratchB, hScratchC
+; Takes the address of: wCamCalibVector
 ; ================================================================================================================
 ; C: writes the vector with SRAM enabled
 Cam_Calib_CopyToSram::
@@ -1347,6 +1426,8 @@ jr_00a_46eb:
 ; goes on to the ordinary boot measurement (`Cam_Calib_BootMeasureSeq`, a tail jump); when both copies are twelve
 ; $AA (never calibrated) returns A = $FF, and the caller runs the factory calibration (STORE PLEASE WAIT).
 ; Called by: `Cam_Calib_ValidityCheck`.
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_ValidityCheck
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -1394,6 +1475,12 @@ jr_00a_471a:
 ; Out: A = 0.
 ; Reached by a tail jump from `Cam_Calib_Loader` (any vector that is not all $AA). 111 captures in BGB, 58
 ; register loads on a real camera's bus.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_Calib_Loader
+; Calls: Cam_ExposureBandSelect, Cam_ORegister_SAR_Search
+; Reads: wCamA004Shadow, wCamA005Shadow, wCamBootMatrixRef, wCamCalibVector, wCamGainAlt, wCamGainCommitted
+; Writes: hScratchC, hScratchD, wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamBootO, wCamBootV,
+;     wCamExposureShadow
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -1578,6 +1665,11 @@ jr_00a_482d:
 ; + 0..2 = vector slots G, 4 + G, and 8 (G = 0, 1) or 9 (G = 2, 3).
 ; Called by: `Cam_Calib_BootMeasureSeq`, `Cam_LiveInit` (and the unused far stub `Unused_Cam_FarStub_GainProbe`).
 ; The real cameras of the recordings passed at G = 0.
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_BootMeasureSeq, Cam_LiveInit, Unused_Cam_FarStub_GainProbe
+; Calls: Cam_ORegister_SAR_Search, Cam_PixelTestHelper
+; Reads: wCamA000Shadow, wCamA005Shadow, wCamCalibVector, wCamGainSel
+; Writes: wCamA000Shadow, wCamA005Shadow, wCamBootMatrixRef, wCamGainAlt, wCamGainCommitted, wCamGainSel
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -1729,6 +1821,10 @@ jr_00a_492f:
 ; (`Cam_FactoryMeasure2`, tile 0) whose results are the 12-byte vector; then both SRAM copies written with their
 ; checksums (`Cam_CommitVectorToSRAM`). 172 register loads on a real camera's bus, 537 captures in BGB.
 ; Called by: `Cam_FarStub_FullCalibration` (far call from `Cam_FactoryCalibration`, STORE PLEASE WAIT).
+; -- cross-references, generated from the code --
+; Called by: Cam_FarStub_FullCalibration
+; Calls: Cam_CommitVectorToSRAM, Cam_FactoryMeasure1, Cam_FactoryMeasure2
+; Writes: hScratchC, hScratchD
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -1756,6 +1852,11 @@ Cam_FullCalibration::
 ; point's V and O go to `wCamFactoryVo` (V at + 0..11, O at + 12..23), for part 2.
 ; In: hScratchC:hScratchD = the address of the test pixels. Called by: `Cam_FullCalibration`,
 ; `Cam_CalibSanityCheck_Measure` (and the unused stub `Unused_Cam_FarStub_FactoryMeasure1`).
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck_Measure, Cam_FullCalibration, Unused_Cam_FarStub_FactoryMeasure1
+; Calls: Cam_ORegister_SAR_Search
+; Reads: wCamA004Shadow, wCamA005Shadow
+; Writes: wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamExposureShadow, wCamFactoryVo
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -1988,6 +2089,11 @@ jr_00a_496e:
 ; reg 0 and `wCamA005Shadow`; V in `wCamA004Shadow` bits 2-0. Uses `hSarScratch` (= $FF once the +1 V test has
 ; passed) and `hScratchB`.
 ; Called by: `Cam_Calib_BootMeasureSeq` (5 searches), `Cam_ExposureBandSelect`, `Cam_FactoryMeasure1` (12).
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_BootMeasureSeq, Cam_ExposureBandSelect, Cam_FactoryMeasure1
+; Calls: Cam_PixelTestHelper
+; Reads: hSarScratch, wCamA000Shadow, wCamA004Shadow
+; Writes: hSarScratch, wCamA004Shadow, wCamA005Shadow
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -2086,6 +2192,11 @@ jr_00a_4bc5:
 ; / 0A:7BE0): steps of 16, 8, 4, 2, 1 LSB of 32 mV around zero. The table entry after the sixth capture is the
 ; result. Every step of the real recordings is one of the two entries: 35/35 at boot, 60/60 in calibration (docs
 ; §18.3). Reached by jumps from `Cam_ORegister_SAR_Search`.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_ORegister_SAR_Search
+; Calls: Cam_PixelTestHelper
+; Reads: hScratchB, wCamA000Shadow, wCamA005Shadow
+; Writes: hScratchB, wCamA005Shadow
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -2150,6 +2261,10 @@ jr_00a_4c21:
 ; $A082 = tile 8). Out: A = 1 when the count >= H, else 0. Selects SRAM bank 0 for the read and RAM bank $10 again
 ; before returning.
 ; Called by: the offset search, the gain probe and the threshold scans.
+; -- cross-references, generated from the code --
+; Called by: Cam_ExposureBandSelect, Cam_ORegister_SAR_Search, Cam_ORegister_SAR_Tail, Cam_ThresholdConverge,
+;     Cam_ThresholdConverge_Up
+; Reads: hScratchC, hScratchD
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -2193,6 +2308,8 @@ jr_00a_4c4f:
 ; Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it
 ; always jumps (the test reads 12 pixels, not 16). Nothing calls or jumps here; kept as code tagged unused. Docs
 ; §10 A.
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: the `inc b` that would count bit 3 of the tested byte in Cam_PixelTestHelper; never run, the `jr` at 0A:4C51
 ; always jumps over it (the test counts 12 pixels, not 16; docs §10 A). Renamed 2026-12-06 (owner): it is not a tail
@@ -2233,6 +2350,11 @@ jr_00a_4c65:
 ; positive mode at gain $0A. A vector byte is the flat threshold at which a black frame flips in that mode: a
 ; reference level per mode.
 ; In: hScratchC:hScratchD = the test pixels. Called by: `Cam_FullCalibration`, `Cam_CalibSanityCheck_Measure`.
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck_Measure, Cam_FullCalibration
+; Calls: Cam_ThresholdConverge
+; Reads: hDiffOrValue, wCamFactoryVo
+; Writes: wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamCalibVector, wCamExposureShadow
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -2430,6 +2552,11 @@ Cam_FactoryMeasure2::
 ; then goes on down until the test with H = 8 fails (t2). Result (t1 + t2) / 2. A scan lasts about $81 - result
 ; captures when the result is below $80.
 ; Out: `hDiffOrValue` = the result; `hPrevOrSign` = t1. Called by: `Cam_FactoryMeasure2` (12 scans).
+; -- cross-references, generated from the code --
+; Called by: Cam_FactoryMeasure2
+; Calls: Cam_PixelTestHelper
+; Reads: hDiffOrValue, hPrevOrSign, wCamA000Shadow
+; Writes: hDiffOrValue, hPrevOrSign
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -2558,6 +2685,11 @@ jr_00a_4ed0:
 ; The upward half of `Cam_ThresholdConverge`, when the test failed at $80: t + 1 per capture until the H = 9 test
 ; passes (or t = $FF) = t1, then t - 1 per capture while the H = 8 test passes = t2; result (t1 + t2) / 2 in
 ; `hDiffOrValue`. Docs §18.3.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_ThresholdConverge
+; Calls: Cam_PixelTestHelper
+; Reads: hDiffOrValue, hPrevOrSign, wCamA000Shadow
+; Writes: hDiffOrValue, hPrevOrSign
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -2656,6 +2788,11 @@ jr_00a_4f45:
 ; xor + $23) to the primary record ($AFF2, RAM bank 2) and to the echo ($BFF2, RAM bank 8), SRAM writes enabled
 ; for the copy. The tolerance bytes $AFF0-$AFF1 before the record are not written. Docs §6, §3.3.
 ; Called by: `Cam_FullCalibration`.
+; -- cross-references, generated from the code --
+; Called by: Cam_FullCalibration
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Takes the address of: wCamCalibVector
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -2744,6 +2881,11 @@ jr_00a_4f9d:
 ; In: DE = $A320 (loop 1's first read), BC = 0, SRAM bank 0 selected. Out: BC = the sum. Uses `hScratchA` as the
 ; pass counter.
 ; Called by: `Cam_MainDispatch`. Checked in BGB: the 168 addresses of every dispatch, and the sum of a real frame.
+; -- cross-references, generated from the code --
+; Called by: Cam_MainDispatch
+; Calls: Cam_PopcountSampleLoop_inner
+; Reads: hScratchA
+; Writes: hScratchA
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic
 ; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -2885,6 +3027,8 @@ jr_00a_5041:
 ; One metering read: BC += popcount(plane 0) + 2 x popcount(plane 1) of the tile row at DE, the sum of the 2-bit
 ; values of its 8 pixels, through the 256-byte popcount table `Cam_PopcountTable256` (page-aligned).
 ; In: DE = the row's first byte; Out: DE + 2. Docs §10 B, §5.
+; -- cross-references, generated from the code --
+; Called by: Cam_PopcountSampleLoop
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic
 ; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -2918,6 +3062,12 @@ Cam_PopcountSampleLoop_inner::
 ; `wCamGainAlt` | $E0, 2-D edge mode) with C = $1000 (62.5 ms), band 2's V and O from the boot searches,
 ; BRIGHTNESS setpoint 84, dither variant 1 (Bayer) and CONTRAST row 8, and builds the dither matrix.
 ; Called by: `Cam_FarStub_LiveInit` (far call from `Cam_BootSelfTest_Entry`).
+; -- cross-references, generated from the code --
+; Called by: Cam_FarStub_LiveInit
+; Calls: Cam_BuildDitherMatrix, Cam_ExposureBandSelect
+; Reads: wCamBootO, wCamBootV, wCamGainAlt, wCamGainSel
+; Writes: wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamBrightnessSetpoint, wCamContrastRow,
+;     wCamDitherMode, wCamExposureShadow (+ 1 more)
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -2962,6 +3112,16 @@ Cam_LiveInit::
     ret                                           ; $50FF
 
 
+
+; ================================================================================================================
+; Cam_CopyTileRows
+; Copies B pages of 256 bytes from HL to DE (an unrolled loop of 256 byte copies per page; E wraps, D steps). In:
+; HL = source, DE = destination (page-aligned), B = pages (16 tiles each). Used by the plain and partial copies of
+; the effect slots: `Fx00_Copy` copies the 14 pages of the photo.
+; -- cross-references, generated from the code --
+; Called by: Fx00_Copy, Fx0F_CopyTopHalf, Fx10_CopyBottomHalf, Fx13_CopyTop10Rows, Fx14_CopyBottom4Rows,
+;     Fx15_CopyTop4Rows, Fx16_CopyBottom10Rows
+; ================================================================================================================
 ; C: copies 8 bytes per row; B tile rows from HL to DE
 Cam_CopyTileRows::
     REPT 256                                      ; $5100
@@ -2976,6 +3136,17 @@ Cam_CopyTileRows::
     ret                                           ; $5405
 
 
+
+; ================================================================================================================
+; Cam_DispatchEffect
+; Runs one of the 96 image effects of the SHOOT modes (docs §16.28): jumps to entry A of `Cam_EffectJumpTbl` with
+; SRAM bank 0 selected (the photo). In: A = the slot 0-95 (the variant of `wShootVariant` and the phase
+; `wShootPhase`, through the table `Shoot_CallVariantHandler_Tbl60DB`; bit 5 adds the left-right flip, bit 6 the
+; upside-down flip of the Up option). Out: as the effect. Called by: `Cam_FarStub_DispatchEffect` (far call from
+; `Shoot_SetupCapture`).
+; -- cross-references, generated from the code --
+; Called by: Cam_FarStub_DispatchEffect
+; ================================================================================================================
 ; C: A = slot 0-95: jp [0A:541A + 2A] (Funtography: SHOOT variants)
 Cam_DispatchEffect::
     sla a                                         ; $5406
@@ -2994,6 +3165,17 @@ Cam_DispatchEffect::
     jp hl                                         ; $5419
 
 
+
+; ================================================================================================================
+; Cam_EffectJumpTbl
+; The 96 effect slots, one word each: $00-$1F the base effects (TRICK LENSES, MONTAGE layouts, plain copy),
+; $20-$3F the same with the photo flipped left-right, $40-$5F upside down (docs §16.28). Four slots alias another
+; routine ($21, $22, $43, $44), so the 96 slots hold 92 routines; 21 are a lone `ret`. Read by
+; `Cam_DispatchEffect`.
+; -- cross-references, generated from the code --
+; Data: 192 bytes
+; Address taken by: Cam_DispatchEffect
+; ================================================================================================================
 ; C: 96 entries; index = 06:60DB byte | D7EB (0/$20/$40)
 Cam_EffectJumpTbl::
     dw Fx00_Copy
@@ -3093,6 +3275,18 @@ Cam_EffectJumpTbl::
     dw Fx5E_Nop
     dw Fx5F_Nop
 
+
+; ================================================================================================================
+; Fx00_Copy
+; Effect slot $00 (docs §16.28): plain copy of the photo. Selected by `wShootVariant` / phase: $00-$02 (shot,
+; self-timer, interval) and $13, $14 (panorama), every phase; the first photo of each montage layout.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: plain copy of the photo; reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 00; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx00_CopyRows_A100toC000
@@ -3104,6 +3298,19 @@ Fx00_Copy::
     ret                                           ; $54E5
 
 
+
+; ================================================================================================================
+; Fx01_MirrorRtoL
+; Effect slot $01 (docs §16.28): left half of the picture = right half of the photo mirrored. Selected by
+; `wShootVariant` / phase: $03 (lens 1), all.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: left half of the picture = right half of the photo mirrored; reads x 64-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 01;22; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx01_MirrorCopy_A180toC080
@@ -3167,6 +3374,19 @@ jr_00a_5521:
     ld l, $80                                     ; $552A
     jr jr_00a_54f2                                ; $552C
 
+
+; ================================================================================================================
+; Fx02_MirrorLtoR
+; Effect slot $02 (docs §16.28): right half of the picture = left half of the photo mirrored. Selected by
+; `wShootVariant` / phase: $04 (lens 2).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: right half of the picture = left half of the photo mirrored; reads x 0-63, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 02;21; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx02_MirrorCopy_A100toC000
@@ -3231,6 +3451,19 @@ jr_00a_5569:
     ld l, $00                                     ; $5573
     jr jr_00a_553a                                ; $5575
 
+
+; ================================================================================================================
+; Fx03_MirrorBtoT
+; Effect slot $03 (docs §16.28): top half of the picture = bottom half of the photo flipped upside down. Selected
+; by `wShootVariant` / phase: $05 (lens 3).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wEffRegionRow7, wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: top half of the picture = bottom half of the photo flipped upside down; reads x 0-127, y 56-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 03;44; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx03_Copy_A800toC60E
@@ -3289,6 +3522,19 @@ jr_00a_55ac:
     ld c, $0e                                     ; $55B6
     jr jr_00a_5584                                ; $55B8
 
+
+; ================================================================================================================
+; Fx04_MirrorTtoB
+; Effect slot $04 (docs §16.28): bottom half of the picture = top half of the photo flipped upside down. Selected
+; by `wShootVariant` / phase: $06 (lens 4).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: bottom half of the picture = top half of the photo flipped upside down; reads x 0-127, y 0-55; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 04;43; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx04_Copy_A100toC000
@@ -3347,6 +3593,19 @@ jr_00a_55ef:
     ld c, $0e                                     ; $55F9
     jr jr_00a_55c7                                ; $55FB
 
+
+; ================================================================================================================
+; Fx05_StretchV2x
+; Effect slot $05 (docs §16.28): the middle band of the photo stretched to double height. Selected by
+; `wShootVariant` / phase: $07 (lens 5).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the middle band of the photo stretched to double height; reads x 0-127, y 24-79; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 05; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx05_Copy_A400toC000
@@ -3424,6 +3683,19 @@ jr_00a_5648:
     inc d                                         ; $564E
     jr jr_00a_5607                                ; $564F
 
+
+; ================================================================================================================
+; Fx06_StretchH2x
+; Effect slot $06 (docs §16.28): the middle columns of the photo stretched to double width. Selected by
+; `wShootVariant` / phase: $08 (lens 6).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the middle columns of the photo stretched to double width; reads x 32-95, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 06; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx06_Copy_A140toC000
@@ -3482,6 +3754,18 @@ jr_00a_5689:
     ld l, $40                                     ; $5691
     jr jr_00a_565b                                ; $5693
 
+
+; ================================================================================================================
+; Fx07_Zoom2x
+; Effect slot $07 (docs §16.28): the centre of the photo magnified x2 (both axes). Selected by `wShootVariant` /
+; phase: $09 (lens 7).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the centre of the photo magnified x2 (both axes); reads x 32-95, y 24-79; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 07; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx07_Copy_A440toC000
@@ -3491,12 +3775,31 @@ Fx07_Zoom2x::
     ld a, $07                                     ; $569B
     ldh [hScratchA], a                            ; $569D
 
+
+; ================================================================================================================
+; Fx07_Zoom2x_PassTop
+; The pass loop of Fx07_Zoom2x: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and falls
+; into its group loop.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx07_Zoom2x_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the zoom 2x loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-entered after a source
 ; / destination pointer step (branch target; code read 2026-10-19)
 Fx07_Zoom2x_PassTop::
     ld a, $08                                     ; $569F
     ldh [hScratchB], a                            ; $56A1
 
+
+; ================================================================================================================
+; Fx07_Zoom2x_GroupTop
+; The group loop of Fx07_Zoom2x: sets the column counter `hScratchD` = 4 and transforms the next source bytes into
+; the work buffer; reached by fall-through and by the loop's jumps back.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the zoom 2x loop: sets the column counter $FF8D = 4, then reads the next tile rows through the
 ; lookup table (branch target; code read 2026-10-19)
 Fx07_Zoom2x_GroupTop::
@@ -3627,6 +3930,18 @@ jr_00a_572d:
     jp Fx07_Zoom2x_PassTop                        ; $5739
 
 
+
+; ================================================================================================================
+; Fx08_Reduce2xTile2x2
+; Effect slot $08 (docs §16.28): the photo reduced to half size (every second pixel and row) and tiled 2 x 2.
+; Selected by `wShootVariant` / phase: $0A (lens 8).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) and tiled 2 x 2; reads x 0-126, y 0-110; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 08; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx08_Reduce79_A100toC000
@@ -3637,12 +3952,31 @@ Fx08_Reduce2xTile2x2::
     ld a, $07                                     ; $5744
     ldh [hScratchA], a                            ; $5746
 
+
+; ================================================================================================================
+; Fx08_Reduce2xTile2x2_PassTop
+; The pass loop of Fx08_Reduce2xTile2x2: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and
+; falls into its group loop.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx08_Reduce2xTile2x2_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the 2x reduction loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-entered after a
 ; source / destination pointer step (branch target; code read 2026-10-19)
 Fx08_Reduce2xTile2x2_PassTop::
     ld a, $08                                     ; $5748
     ldh [hScratchB], a                            ; $574A
 
+
+; ================================================================================================================
+; Fx08_Reduce2xTile2x2_GroupTop
+; The group loop of Fx08_Reduce2xTile2x2: sets the column counter `hScratchD` = 4 and transforms the next source
+; bytes into the work buffer; reached by fall-through and by the loop's jumps back.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the 2x reduction loop: sets the column counter $FF8D = 4, then reads the next tile rows through the
 ; lookup table (branch target; code read 2026-10-19)
 Fx08_Reduce2xTile2x2_GroupTop::
@@ -3839,6 +4173,19 @@ jr_00a_582a:
     jp Fx08_Reduce2xTile2x2_PassTop               ; $5838
 
 
+
+; ================================================================================================================
+; Fx09_Reduce2xQuadTL
+; Effect slot $09 (docs §16.28): the photo reduced to half size (every second pixel and row) into the TL quadrant
+; (56 of 224 tiles; the rest of the buffer is left alone). Selected by `wShootVariant` / phase: $0B (lens 9) and
+; $15 (Game Face), phases 0-3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the TL quadrant (56 of 224 tiles; the rest of
 ; the buffer is left alone); reads x 0-126, y 0-110; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); stub: DE := C000; then shared body 0A:6866 (b=$79
@@ -3848,6 +4195,18 @@ Fx09_Reduce2xQuadTL::
     jp FxShared_ReduceBody_G0                     ; $583E
 
 
+
+; ================================================================================================================
+; Fx0A_Reduce2xQuadTR
+; Effect slot $0A (docs §16.28): the photo reduced to half size (every second pixel and row) into the TR quadrant
+; (56 of 224 tiles; the rest of the buffer is left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the TR quadrant (56 of 224 tiles; the rest of
 ; the buffer is left alone); reads x 0-126, y 0-110; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); stub: DE := C080; then shared body 0A:6866 (b=$79
@@ -3857,6 +4216,18 @@ Fx0A_Reduce2xQuadTR::
     jp FxShared_ReduceBody_G0                     ; $5844
 
 
+
+; ================================================================================================================
+; Fx0B_Reduce2xQuadBL
+; Effect slot $0B (docs §16.28): the photo reduced to half size (every second pixel and row) into the BL quadrant
+; (56 of 224 tiles; the rest of the buffer is left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wEffRegionRow7
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the BL quadrant (56 of 224 tiles; the rest of
 ; the buffer is left alone); reads x 0-126, y 0-110; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); stub: DE := C700; then shared body 0A:6866 (b=$79
@@ -3866,6 +4237,19 @@ Fx0B_Reduce2xQuadBL::
     jp FxShared_ReduceBody_G0                     ; $584A
 
 
+
+; ================================================================================================================
+; Fx0C_Reduce2xQuadBR
+; Effect slot $0C (docs §16.28): the photo reduced to half size (every second pixel and row) into the BR quadrant
+; (56 of 224 tiles; the rest of the buffer is left alone). Selected by `wShootVariant` / phase: $0B (lens 9) and
+; $15 (Game Face), phases 0-3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wEffRegionRow7Right
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the BR quadrant (56 of 224 tiles; the rest of
 ; the buffer is left alone); reads x 0-126, y 0-110; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); stub: DE := C780; then shared body 0A:6866 (b=$79
@@ -3875,6 +4259,20 @@ Fx0C_Reduce2xQuadBR::
     jp FxShared_ReduceBody_G0                     ; $5850
 
 
+
+; ================================================================================================================
+; Fx0D_CopyLeftHalf
+; Effect slot $0D (docs §16.28): copy of part of the photo (LeftHalf) (112 of 224 tiles; the rest of the buffer is
+; left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (LeftHalf) (112 of 224 tiles; the rest of the buffer is left alone); reads x 0-63, y
 ; 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 0D; scratch
 ; FF8A-FF8D loops; never selected by the game (06:60DB does not produce ...
@@ -3915,6 +4313,20 @@ jr_00a_589a:
     ld l, $00                                     ; $58A6
     jr jr_00a_585d                                ; $58A8
 
+
+; ================================================================================================================
+; Fx0E_CopyRightHalf
+; Effect slot $0E (docs §16.28): copy of part of the photo (RightHalf) (112 of 224 tiles; the rest of the buffer
+; is left alone). Selected by `wShootVariant` / phase: $0C, phases 1, 3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (RightHalf) (112 of 224 tiles; the rest of the buffer is left alone); reads x 64-127, y
 ; 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 0E; scratch
 ; FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -3954,6 +4366,19 @@ jr_00a_58f1:
     ld l, $80                                     ; $58FC
     jr jr_00a_58b4                                ; $58FE
 
+
+; ================================================================================================================
+; Fx0F_CopyTopHalf
+; Effect slot $0F (docs §16.28): copy of part of the photo (TopHalf) (112 of 224 tiles; the rest of the buffer is
+; left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (TopHalf) (112 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 0-55; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 0F; scratch
 ; FF8A-FF8D loops; never selected by the game (06:60DB does not produce ...
@@ -3965,6 +4390,20 @@ Fx0F_CopyTopHalf::
     ret                                           ; $590B
 
 
+
+; ================================================================================================================
+; Fx10_CopyBottomHalf
+; Effect slot $10 (docs §16.28): copy of part of the photo (BottomHalf) (112 of 224 tiles; the rest of the buffer
+; is left alone). Selected by `wShootVariant` / phase: $0D phases 1, 3; $0F phase 2.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Jumped to from: Fx12_CopyQuads_TR_BL_BR
+; Calls: Cam_CopyTileRows
+; Takes the address of: wEffRegionRow7
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (BottomHalf) (112 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 56-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 10; scratch
 ; FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -3976,6 +4415,18 @@ Fx10_CopyBottomHalf::
     ret                                           ; $5917
 
 
+
+; ================================================================================================================
+; Fx11_CopyQuads_TR_BL
+; Effect slot $11 (docs §16.28): copy of part of the photo (Quads TR BL) (112 of 224 tiles; the rest of the buffer
+; is left alone). Selected by `wShootVariant` / phase: $0E phases 1, 3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Quads TR BL) (112 of 224 tiles; the rest of the buffer is left alone); reads x 0-127,
 ; y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 11;
 ; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -4029,6 +4480,18 @@ jr_00a_5964:
     ld l, $00                                     ; $599D
     jr jr_00a_5962                                ; $599F
 
+
+; ================================================================================================================
+; Fx12_CopyQuads_TR_BL_BR
+; Effect slot $12 (docs §16.28): copy of part of the photo (Quads TR BL BR) (168 of 224 tiles; the rest of the
+; buffer is left alone). Selected by `wShootVariant` / phase: $0F phase 1.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Quads TR BL BR) (168 of 224 tiles; the rest of the buffer is left alone); reads x
 ; 0-127, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 12;
 ; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -4057,6 +4520,19 @@ jr_00a_59ab:
     ld l, $80                                     ; $59E5
     jr jr_00a_59a9                                ; $59E7
 
+
+; ================================================================================================================
+; Fx13_CopyTop10Rows
+; Effect slot $13 (docs §16.28): copy of part of the photo (Top10Rows) (160 of 224 tiles; the rest of the buffer
+; is left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Top10Rows) (160 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 0-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 13; scratch
 ; FF8A-FF8D loops; never selected by the game (06:60DB does not produce ...
@@ -4068,6 +4544,19 @@ Fx13_CopyTop10Rows::
     ret                                           ; $59F4
 
 
+
+; ================================================================================================================
+; Fx14_CopyBottom4Rows
+; Effect slot $14 (docs §16.28): copy of part of the photo (Bottom4Rows) (64 of 224 tiles; the rest of the buffer
+; is left alone). Selected by `wShootVariant` / phase: $10 phases 1, 3; $11 phase 2.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Takes the address of: wEffRegionRow10
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Bottom4Rows) (64 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 80-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 14; scratch
 ; FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -4079,6 +4568,19 @@ Fx14_CopyBottom4Rows::
     ret                                           ; $5A00
 
 
+
+; ================================================================================================================
+; Fx15_CopyTop4Rows
+; Effect slot $15 (docs §16.28): copy of part of the photo (Top4Rows) (64 of 224 tiles; the rest of the buffer is
+; left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Top4Rows) (64 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 0-31; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 15; scratch
 ; FF8A-FF8D loops; never selected by the game (06:60DB does not produce ...
@@ -4090,6 +4592,19 @@ Fx15_CopyTop4Rows::
     ret                                           ; $5A0C
 
 
+
+; ================================================================================================================
+; Fx16_CopyBottom10Rows
+; Effect slot $16 (docs §16.28): copy of part of the photo (Bottom10Rows) (160 of 224 tiles; the rest of the
+; buffer is left alone). Selected by `wShootVariant` / phase: $11 phase 1.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Takes the address of: wEffRegionRow4
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Bottom10Rows) (160 of 224 tiles; the rest of the buffer is left alone); reads x 0-127,
 ; y 32-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 16;
 ; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -4101,6 +4616,20 @@ Fx16_CopyBottom10Rows::
     ret                                           ; $5A18
 
 
+
+; ================================================================================================================
+; Fx17_CopyWindow
+; Effect slot $17 (docs §16.28): copy of part of the photo (Window) (80 of 224 tiles; the rest of the buffer is
+; left alone). Selected by `wShootVariant` / phase: $12 phases 1, 3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Takes the address of: wEffRegionTile33
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Window) (80 of 224 tiles; the rest of the buffer is left alone); reads x 24-103, y
 ; 24-87; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 17; scratch
 ; FF8A-FF8D loops; selected by the game (06:60DB); was Fx17_Copy_A430toC330
@@ -4141,6 +4670,18 @@ jr_00a_5a60:
     ld l, $30                                     ; $5A6C
     jr jr_00a_5a23                                ; $5A6E
 
+
+; ================================================================================================================
+; Fx18_CopyQuadBR
+; Effect slot $18 (docs §16.28): copy of part of the photo (QuadBR) (56 of 224 tiles; the rest of the buffer is
+; left alone). Selected by `wShootVariant` / phase: $0F phase 3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wEffRegionRow7Right
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (QuadBR) (56 of 224 tiles; the rest of the buffer is left alone); reads x 64-127, y
 ; 56-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 18; scratch
 ; FF8A-FF8D loops; selected by the game (06:60DB); was Fx18_Copy_A880toC780
@@ -4169,41 +4710,102 @@ jr_00a_5a7a:
     ld l, $80                                     ; $5AB2
     jr jr_00a_5a78                                ; $5AB4
 
+
+; ================================================================================================================
+; Fx19_Nop
+; Effect slot $19: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 19 of the effect table
 Fx19_Nop::
     ret                                           ; $5AB6
 
 
+
+; ================================================================================================================
+; Fx1A_Nop
+; Effect slot $1A: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 1A of the effect table
 Fx1A_Nop::
     ret                                           ; $5AB7
 
 
+
+; ================================================================================================================
+; Fx1B_Nop
+; Effect slot $1B: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 1B of the effect table
 Fx1B_Nop::
     ret                                           ; $5AB8
 
 
+
+; ================================================================================================================
+; Fx1C_Nop
+; Effect slot $1C: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 1C of the effect table
 Fx1C_Nop::
     ret                                           ; $5AB9
 
 
+
+; ================================================================================================================
+; Fx1D_Nop
+; Effect slot $1D: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 1D of the effect table
 Fx1D_Nop::
     ret                                           ; $5ABA
 
 
+
+; ================================================================================================================
+; Fx1E_Nop
+; Effect slot $1E: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 1E of the effect table
 Fx1E_Nop::
     ret                                           ; $5ABB
 
 
+
+; ================================================================================================================
+; Fx1F_Nop
+; Effect slot $1F: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 1F of the effect table
 Fx1F_Nop::
     ret                                           ; $5ABC
 
 
+
+; ================================================================================================================
+; Fx20_FlipH
+; Effect slot $20 (docs §16.28): the photo flipped left-right. Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo flipped left-right; reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 20; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx20_MirrorCopy_A100toC0F0
@@ -4214,12 +4816,31 @@ Fx20_FlipH::
     ld a, $0e                                     ; $5AC5
     ldh [hScratchA], a                            ; $5AC7
 
+
+; ================================================================================================================
+; Fx20_FlipH_PassTop
+; The pass loop of Fx20_FlipH: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and falls
+; into its group loop.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx20_FlipH_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the flip left-right loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-entered after a
 ; source / destination pointer step (branch target; code read 2026-10-19)
 Fx20_FlipH_PassTop::
     ld a, $10                                     ; $5AC9
     ldh [hScratchB], a                            ; $5ACB
 
+
+; ================================================================================================================
+; Fx20_FlipH_GroupTop
+; The group loop of Fx20_FlipH: sets the column counter `hScratchD` = 4 and transforms the next source bytes into
+; the work buffer; reached by fall-through and by the loop's jumps back.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the flip left-right loop: sets the column counter $FF8D = 4, then reads the next tile rows through
 ; the lookup table (branch target; code read 2026-10-19)
 Fx20_FlipH_GroupTop::
@@ -4325,6 +4946,20 @@ jr_00a_5b2b:
     jp Fx20_FlipH_PassTop                         ; $5B34
 
 
+
+; ================================================================================================================
+; Fx23_MirrorBtoT_OnFlipH
+; Effect slot $23 (docs §16.28): top half of the picture = bottom half of the photo flipped upside down, = slot 03
+; applied to the photo flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`:
+; $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: top half of the picture = bottom half of the photo flipped upside down; = slot 03 applied to the photo flipped
 ; left-right; reads x 0-127, y 56-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv);
 ; effect table slot(s) 23; scratch FF8A-FF8D loops; selected by the game ...
@@ -4393,6 +5028,20 @@ jr_00a_5b78:
     dec b                                         ; $5B83
     jr jr_00a_5b44                                ; $5B84
 
+
+; ================================================================================================================
+; Fx24_MirrorTtoB_OnFlipH
+; Effect slot $24 (docs §16.28): bottom half of the picture = top half of the photo flipped upside down, = slot 04
+; applied to the photo flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`:
+; $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: bottom half of the picture = top half of the photo flipped upside down; = slot 04 applied to the photo flipped
 ; left-right; reads x 0-127, y 0-55; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv);
 ; effect table slot(s) 24; scratch FF8A-FF8D loops; selected by the game ...
@@ -4461,6 +5110,20 @@ jr_00a_5bc7:
     dec b                                         ; $5BD2
     jr jr_00a_5b93                                ; $5BD3
 
+
+; ================================================================================================================
+; Fx25_StretchV2x_OnFlipH
+; Effect slot $25 (docs §16.28): the middle band of the photo stretched to double height, = slot 05 applied to the
+; photo flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40 added
+; to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the middle band of the photo stretched to double height; = slot 05 applied to the photo flipped left-right; reads
 ; x 0-127, y 24-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s)
 ; 25; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -4552,6 +5215,20 @@ jr_00a_5c2e:
     ld e, $f0                                     ; $5C36
     jr jr_00a_5be1                                ; $5C38
 
+
+; ================================================================================================================
+; Fx26_StretchH2x_OnFlipH
+; Effect slot $26 (docs §16.28): the middle columns of the photo stretched to double width, = slot 06 applied to
+; the photo flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the middle columns of the photo stretched to double width; = slot 06 applied to the photo flipped left-right;
 ; reads x 32-95, y 0-111; grey levels: identity except 36 px that follow the wrong table byte 0A:774D (14336 px); BGB
 ; hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); ...
@@ -4611,6 +5288,19 @@ jr_00a_5c72:
     ld l, $40                                     ; $5C7C
     jr jr_00a_5c44                                ; $5C7E
 
+
+; ================================================================================================================
+; Fx27_Zoom2x_OnFlipH
+; Effect slot $27 (docs §16.28): the centre of the photo magnified x2 (both axes), = slot 07 applied to the photo
+; flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40 added to the
+; slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the centre of the photo magnified x2 (both axes); = slot 07 applied to the photo flipped left-right; reads x
 ; 32-95, y 24-79; grey levels: identity except 24 px that follow the wrong table byte 0A:774D (14336 px); BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect ...
@@ -4620,12 +5310,31 @@ Fx27_Zoom2x_OnFlipH::
     ld a, $07                                     ; $5C86
     ldh [hScratchA], a                            ; $5C88
 
+
+; ================================================================================================================
+; Fx27_Zoom2x_OnFlipH_PassTop
+; The pass loop of Fx27_Zoom2x_OnFlipH: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and
+; falls into its group loop.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx27_Zoom2x_OnFlipH_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the zoom 2x on the flipped photo loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
 ; entered after a source / destination pointer step (branch target; code read 2026-10-19)
 Fx27_Zoom2x_OnFlipH_PassTop::
     ld a, $08                                     ; $5C8A
     ldh [hScratchB], a                            ; $5C8C
 
+
+; ================================================================================================================
+; Fx27_Zoom2x_OnFlipH_GroupTop
+; The group loop of Fx27_Zoom2x_OnFlipH: sets the column counter `hScratchD` = 4 and transforms the next source
+; bytes into the work buffer; reached by fall-through and by the loop's jumps back.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the zoom 2x on the flipped photo loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 Fx27_Zoom2x_OnFlipH_GroupTop::
@@ -4756,6 +5465,19 @@ jr_00a_5d18:
     jp Fx27_Zoom2x_OnFlipH_PassTop                ; $5D24
 
 
+
+; ================================================================================================================
+; Fx28_Reduce2xTile2x2_FlipH
+; Effect slot $28 (docs §16.28): the photo reduced to half size (every second pixel and row) and tiled 2 x 2, =
+; slot 08 with its picture flipped left-right. Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) and tiled 2 x 2; = slot 08 with its picture flipped
 ; left-right; reads x 0-126, y 0-110; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv);
 ; effect table slot(s) 28; scratch FF8A-FF8D loops; selected by the game ...
@@ -4766,12 +5488,31 @@ Fx28_Reduce2xTile2x2_FlipH::
     ld a, $07                                     ; $5D2F
     ldh [hScratchA], a                            ; $5D31
 
+
+; ================================================================================================================
+; Fx28_Reduce2xTile2x2_FlipH_PassTop
+; The pass loop of Fx28_Reduce2xTile2x2_FlipH: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile
+; row) and falls into its group loop.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx28_Reduce2xTile2x2_FlipH_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the 2x reduction on the flipped photo loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
 ; re-entered after a source / destination pointer step (branch target; code read 2026-10-19)
 Fx28_Reduce2xTile2x2_FlipH_PassTop::
     ld a, $08                                     ; $5D33
     ldh [hScratchB], a                            ; $5D35
 
+
+; ================================================================================================================
+; Fx28_Reduce2xTile2x2_FlipH_GroupTop
+; The group loop of Fx28_Reduce2xTile2x2_FlipH: sets the column counter `hScratchD` = 4 and transforms the next
+; source bytes into the work buffer; reached by fall-through and by the loop's jumps back.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the 2x reduction on the flipped photo loop: sets the column counter $FF8D = 4, then reads the next
 ; tile rows through the lookup table (branch target; code read 2026-10-19)
 Fx28_Reduce2xTile2x2_FlipH_GroupTop::
@@ -4969,6 +5710,20 @@ jr_00a_5e19:
     jp Fx28_Reduce2xTile2x2_FlipH_PassTop         ; $5E25
 
 
+
+; ================================================================================================================
+; Fx29_Reduce2xQuadTL_FlipH
+; Effect slot $29 (docs §16.28): the photo reduced to half size (every second pixel and row) into the TL quadrant,
+; = slot 09 with its picture flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest
+; of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the TL quadrant; = slot 09 with its picture
 ; flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest of the buffer is left alone);
 ; reads x 0-126, y 0-110; BGB hook run ...
@@ -4977,6 +5732,20 @@ Fx29_Reduce2xQuadTL_FlipH::
     jp FxShared_ReduceBody_G1                     ; $5E2B
 
 
+
+; ================================================================================================================
+; Fx2A_Reduce2xQuadTR_FlipH
+; Effect slot $2A (docs §16.28): the photo reduced to half size (every second pixel and row) into the TR quadrant,
+; = slot 0A with its picture flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest
+; of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the TR quadrant; = slot 0A with its picture
 ; flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest of the buffer is left alone);
 ; reads x 0-126, y 0-110; BGB hook run ...
@@ -4985,6 +5754,20 @@ Fx2A_Reduce2xQuadTR_FlipH::
     jp FxShared_ReduceBody_G1                     ; $5E31
 
 
+
+; ================================================================================================================
+; Fx2B_Reduce2xQuadBL_FlipH
+; Effect slot $2B (docs §16.28): the photo reduced to half size (every second pixel and row) into the BL quadrant,
+; = slot 0B with its picture flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest
+; of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the BL quadrant; = slot 0B with its picture
 ; flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest of the buffer is left alone);
 ; reads x 0-126, y 0-110; BGB hook run ...
@@ -4993,6 +5776,20 @@ Fx2B_Reduce2xQuadBL_FlipH::
     jp FxShared_ReduceBody_G1                     ; $5E37
 
 
+
+; ================================================================================================================
+; Fx2C_Reduce2xQuadBR_FlipH
+; Effect slot $2C (docs §16.28): the photo reduced to half size (every second pixel and row) into the BR quadrant,
+; = slot 0C with its picture flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest
+; of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the BR quadrant; = slot 0C with its picture
 ; flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest of the buffer is left alone);
 ; reads x 0-126, y 0-110; BGB hook run ...
@@ -5001,6 +5798,21 @@ Fx2C_Reduce2xQuadBR_FlipH::
     jp FxShared_ReduceBody_G1                     ; $5E3D
 
 
+
+; ================================================================================================================
+; Fx2D_CopyLeftHalf_OnFlipH
+; Effect slot $2D (docs §16.28): copy of part of the photo (LeftHalf), = slot 0D applied to the photo flipped
+; left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (LeftHalf); = slot 0D applied to the photo flipped left-right (112 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 64-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 2D; scratch FF8A-FF8D loops; ...
@@ -5056,6 +5868,21 @@ jr_00a_5e72:
     ld e, $70                                     ; $5E7B
     jr jr_00a_5e4c                                ; $5E7D
 
+
+; ================================================================================================================
+; Fx2E_CopyRightHalf_OnFlipH
+; Effect slot $2E (docs §16.28): copy of part of the photo (RightHalf), = slot 0E applied to the photo flipped
+; left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (RightHalf); = slot 0E applied to the photo flipped left-right (112 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-63, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 2E; scratch FF8A-FF8D loops; ...
@@ -5112,6 +5939,21 @@ jr_00a_5eb1:
     ld e, $f0                                     ; $5EBB
     jr jr_00a_5e8b                                ; $5EBD
 
+
+; ================================================================================================================
+; Fx2F_CopyTopHalf_OnFlipH
+; Effect slot $2F (docs §16.28): copy of part of the photo (TopHalf), = slot 0F applied to the photo flipped left-
+; right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (TopHalf); = slot 0F applied to the photo flipped left-right (112 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 0-55; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 2F; scratch FF8A-FF8D loops;
@@ -5167,6 +6009,21 @@ jr_00a_5ef1:
     ld e, $f0                                     ; $5EF8
     jr jr_00a_5ecb                                ; $5EFA
 
+
+; ================================================================================================================
+; Fx30_CopyBottomHalf_OnFlipH
+; Effect slot $30 (docs §16.28): copy of part of the photo (BottomHalf), = slot 10 applied to the photo flipped
+; left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (BottomHalf); = slot 10 applied to the photo flipped left-right (112 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 56-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 30; scratch FF8A-FF8D loops; ...
@@ -5221,6 +6078,21 @@ jr_00a_5f2e:
     ld e, $f0                                     ; $5F35
     jr jr_00a_5f08                                ; $5F37
 
+
+; ================================================================================================================
+; Fx31_CopyQuads_TR_BL_OnFlipH
+; Effect slot $31 (docs §16.28): copy of part of the photo (Quads TR BL), = slot 11 applied to the photo flipped
+; left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Quads TR BL); = slot 11 applied to the photo flipped left-right (112 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 31; scratch FF8A-FF8D loops; ...
@@ -5329,6 +6201,21 @@ jr_00a_5fac:
     ld e, $70                                     ; $5FB5
     jr jr_00a_5f86                                ; $5FB7
 
+
+; ================================================================================================================
+; Fx32_CopyQuads_TR_BL_BR_OnFlipH
+; Effect slot $32 (docs §16.28): copy of part of the photo (Quads TR BL BR), = slot 12 applied to the photo
+; flipped left-right (168 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the
+; option cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Quads TR BL BR); = slot 12 applied to the photo flipped left-right (168 of 224 tiles;
 ; the rest of the buffer is left alone); reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 32; scratch FF8A-FF8D ...
@@ -5436,6 +6323,21 @@ jr_00a_602c:
     inc d                                         ; $6034
     jr jr_00a_6006                                ; $6035
 
+
+; ================================================================================================================
+; Fx33_CopyTop10Rows_OnFlipH
+; Effect slot $33 (docs §16.28): copy of part of the photo (Top10Rows), = slot 13 applied to the photo flipped
+; left-right (160 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Top10Rows); = slot 13 applied to the photo flipped left-right (160 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 0-79; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 33; scratch FF8A-FF8D loops; ...
@@ -5490,6 +6392,21 @@ jr_00a_6069:
     inc d                                         ; $6071
     jr jr_00a_6043                                ; $6072
 
+
+; ================================================================================================================
+; Fx34_CopyBottom4Rows_OnFlipH
+; Effect slot $34 (docs §16.28): copy of part of the photo (Bottom4Rows), = slot 14 applied to the photo flipped
+; left-right (64 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Bottom4Rows); = slot 14 applied to the photo flipped left-right (64 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 80-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 34; scratch FF8A-FF8D loops; ...
@@ -5544,6 +6461,21 @@ jr_00a_60a6:
     inc d                                         ; $60AE
     jr jr_00a_6080                                ; $60AF
 
+
+; ================================================================================================================
+; Fx35_CopyTop4Rows_OnFlipH
+; Effect slot $35 (docs §16.28): copy of part of the photo (Top4Rows), = slot 15 applied to the photo flipped
+; left-right (64 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Top4Rows); = slot 15 applied to the photo flipped left-right (64 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 0-31; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 35; scratch FF8A-FF8D loops;
@@ -5599,6 +6531,21 @@ jr_00a_60e3:
     inc d                                         ; $60EB
     jr jr_00a_60bd                                ; $60EC
 
+
+; ================================================================================================================
+; Fx36_CopyBottom10Rows_OnFlipH
+; Effect slot $36 (docs §16.28): copy of part of the photo (Bottom10Rows), = slot 16 applied to the photo flipped
+; left-right (160 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Bottom10Rows); = slot 16 applied to the photo flipped left-right (160 of 224 tiles;
 ; the rest of the buffer is left alone); reads x 0-127, y 32-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 36; scratch FF8A-FF8D ...
@@ -5653,6 +6600,21 @@ jr_00a_6120:
     inc d                                         ; $6128
     jr jr_00a_60fa                                ; $6129
 
+
+; ================================================================================================================
+; Fx37_CopyWindow_OnFlipH
+; Effect slot $37 (docs §16.28): copy of part of the photo (Window), = slot 17 applied to the photo flipped left-
+; right (80 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Window); = slot 17 applied to the photo flipped left-right (80 of 224 tiles; the rest
 ; of the buffer is left alone); reads x 24-103, y 24-87; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 37; scratch FF8A-FF8D loops; ...
@@ -5709,6 +6671,21 @@ jr_00a_615d:
     ld e, $c0                                     ; $6167
     jr jr_00a_6137                                ; $6169
 
+
+; ================================================================================================================
+; Fx38_CopyQuadBR_OnFlipH
+; Effect slot $38 (docs §16.28): copy of part of the photo (QuadBR), = slot 18 applied to the photo flipped left-
+; right (56 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (QuadBR); = slot 18 applied to the photo flipped left-right (56 of 224 tiles; the rest
 ; of the buffer is left alone); reads x 0-63, y 56-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 38; scratch FF8A-FF8D loops; ...
@@ -5765,41 +6742,103 @@ jr_00a_619d:
     inc d                                         ; $61A8
     jr jr_00a_6177                                ; $61A9
 
+
+; ================================================================================================================
+; Fx39_Nop
+; Effect slot $39: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 39 of the effect table
 Fx39_Nop::
     ret                                           ; $61AB
 
 
+
+; ================================================================================================================
+; Fx3A_Nop
+; Effect slot $3A: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 3A of the effect table
 Fx3A_Nop::
     ret                                           ; $61AC
 
 
+
+; ================================================================================================================
+; Fx3B_Nop
+; Effect slot $3B: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 3B of the effect table
 Fx3B_Nop::
     ret                                           ; $61AD
 
 
+
+; ================================================================================================================
+; Fx3C_Nop
+; Effect slot $3C: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 3C of the effect table
 Fx3C_Nop::
     ret                                           ; $61AE
 
 
+
+; ================================================================================================================
+; Fx3D_Nop
+; Effect slot $3D: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 3D of the effect table
 Fx3D_Nop::
     ret                                           ; $61AF
 
 
+
+; ================================================================================================================
+; Fx3E_Nop
+; Effect slot $3E: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 3E of the effect table
 Fx3E_Nop::
     ret                                           ; $61B0
 
 
+
+; ================================================================================================================
+; Fx3F_Nop
+; Effect slot $3F: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 3F of the effect table
 Fx3F_Nop::
     ret                                           ; $61B1
 
 
+
+; ================================================================================================================
+; Fx40_FlipV
+; Effect slot $40 (docs §16.28): the photo flipped upside down. Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo flipped upside down; reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 40; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx40_Copy_A100toCD0E
@@ -5900,6 +6939,20 @@ jr_00a_620d:
     dec b                                         ; $6218
     jr jr_00a_61bc                                ; $6219
 
+
+; ================================================================================================================
+; Fx41_MirrorRtoL_OnFlipV
+; Effect slot $41 (docs §16.28): left half of the picture = right half of the photo mirrored, = slot 01 applied to
+; the photo flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: left half of the picture = right half of the photo mirrored; = slot 01 applied to the photo flipped upside down;
 ; reads x 64-127, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table
 ; slot(s) 41; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -5968,6 +7021,20 @@ jr_00a_625c:
     ld l, $80                                     ; $6265
     jr jr_00a_6227                                ; $6267
 
+
+; ================================================================================================================
+; Fx42_MirrorLtoR_OnFlipV
+; Effect slot $42 (docs §16.28): right half of the picture = left half of the photo mirrored, = slot 02 applied to
+; the photo flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: right half of the picture = left half of the photo mirrored; = slot 02 applied to the photo flipped upside down;
 ; reads x 0-63, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table
 ; slot(s) 42; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -6037,6 +7104,20 @@ jr_00a_62aa:
     ld l, $00                                     ; $62B4
     jr jr_00a_6275                                ; $62B6
 
+
+; ================================================================================================================
+; Fx45_StretchV2x_FlipV
+; Effect slot $45 (docs §16.28): the middle band of the photo stretched to double height, = slot 05 with its
+; picture flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the middle band of the photo stretched to double height; = slot 05 with its picture flipped upside down; reads x
 ; 0-127, y 24-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 45;
 ; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -6122,6 +7203,20 @@ jr_00a_630d:
     ld e, $0c                                     ; $6314
     jr jr_00a_62c2                                ; $6316
 
+
+; ================================================================================================================
+; Fx46_StretchH2x_OnFlipV
+; Effect slot $46 (docs §16.28): the middle columns of the photo stretched to double width, = slot 06 applied to
+; the photo flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the middle columns of the photo stretched to double width; = slot 06 applied to the photo flipped upside down;
 ; reads x 32-95, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table
 ; slot(s) 46; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -6192,6 +7287,19 @@ jr_00a_635e:
     ld l, $40                                     ; $6366
     jr jr_00a_6322                                ; $6368
 
+
+; ================================================================================================================
+; Fx47_Zoom2x_FlipV
+; Effect slot $47 (docs §16.28): the centre of the photo magnified x2 (both axes), = slot 07 with its picture
+; flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40 added to
+; the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the centre of the photo magnified x2 (both axes); = slot 07 with its picture flipped upside down; reads x 32-95,
 ; y 24-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 47;
 ; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
@@ -6201,12 +7309,31 @@ Fx47_Zoom2x_FlipV::
     ld a, $07                                     ; $6370
     ldh [hScratchA], a                            ; $6372
 
+
+; ================================================================================================================
+; Fx47_Zoom2x_FlipV_PassTop
+; The pass loop of Fx47_Zoom2x_FlipV: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and
+; falls into its group loop.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx47_Zoom2x_FlipV_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the zoom 2x, flipped vertically loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
 ; entered after a source / destination pointer step (branch target; code read 2026-10-19)
 Fx47_Zoom2x_FlipV_PassTop::
     ld a, $08                                     ; $6374
     ldh [hScratchB], a                            ; $6376
 
+
+; ================================================================================================================
+; Fx47_Zoom2x_FlipV_GroupTop
+; The group loop of Fx47_Zoom2x_FlipV: sets the column counter `hScratchD` = 4 and transforms the next source
+; bytes into the work buffer; reached by fall-through and by the loop's jumps back.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the zoom 2x, flipped vertically loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 Fx47_Zoom2x_FlipV_GroupTop::
@@ -6337,6 +7464,19 @@ jr_00a_6402:
     jp Fx47_Zoom2x_FlipV_PassTop                  ; $640E
 
 
+
+; ================================================================================================================
+; Fx48_Reduce2xTile2x2_FlipV
+; Effect slot $48 (docs §16.28): the photo reduced to half size (every second pixel and row) and tiled 2 x 2, =
+; slot 08 with its picture flipped upside down. Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) and tiled 2 x 2; = slot 08 with its picture flipped
 ; upside down; reads x 0-126, y 0-110; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv);
 ; effect table slot(s) 48; scratch FF8A-FF8D loops; selected by the game ...
@@ -6347,12 +7487,31 @@ Fx48_Reduce2xTile2x2_FlipV::
     ld a, $07                                     ; $6419
     ldh [hScratchA], a                            ; $641B
 
+
+; ================================================================================================================
+; Fx48_Reduce2xTile2x2_FlipV_PassTop
+; The pass loop of Fx48_Reduce2xTile2x2_FlipV: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile
+; row) and falls into its group loop.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx48_Reduce2xTile2x2_FlipV_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the 2x reduction, flipped vertically loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
 ; re-entered after a source / destination pointer step (branch target; code read 2026-10-19)
 Fx48_Reduce2xTile2x2_FlipV_PassTop::
     ld a, $08                                     ; $641D
     ldh [hScratchB], a                            ; $641F
 
+
+; ================================================================================================================
+; Fx48_Reduce2xTile2x2_FlipV_GroupTop
+; The group loop of Fx48_Reduce2xTile2x2_FlipV: sets the column counter `hScratchD` = 4 and transforms the next
+; source bytes into the work buffer; reached by fall-through and by the loop's jumps back.
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the 2x reduction, flipped vertically loop: sets the column counter $FF8D = 4, then reads the next
 ; tile rows through the lookup table (branch target; code read 2026-10-19)
 Fx48_Reduce2xTile2x2_FlipV_GroupTop::
@@ -6554,6 +7713,20 @@ jr_00a_6507:
     jp Fx48_Reduce2xTile2x2_FlipV_PassTop         ; $6513
 
 
+
+; ================================================================================================================
+; Fx49_Reduce2xQuadTL_FlipV
+; Effect slot $49 (docs §16.28): the photo reduced to half size (every second pixel and row) into the TL quadrant,
+; = slot 09 with its picture flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the
+; rest of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or
+; $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the TL quadrant; = slot 09 with its picture
 ; flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the rest of the buffer is left alone);
 ; reads x 0-126, y 0-110; BGB hook run ...
@@ -6562,6 +7735,20 @@ Fx49_Reduce2xQuadTL_FlipV::
     jp FxShared_ReduceBody_G2                     ; $6519
 
 
+
+; ================================================================================================================
+; Fx4A_Reduce2xQuadTR_FlipV
+; Effect slot $4A (docs §16.28): the photo reduced to half size (every second pixel and row) into the TR quadrant,
+; = slot 0A with its picture flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the
+; rest of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or
+; $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the TR quadrant; = slot 0A with its picture
 ; flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the rest of the buffer is left alone);
 ; reads x 0-126, y 0-110; BGB hook run ...
@@ -6570,6 +7757,20 @@ Fx4A_Reduce2xQuadTR_FlipV::
     jp FxShared_ReduceBody_G2                     ; $651F
 
 
+
+; ================================================================================================================
+; Fx4B_Reduce2xQuadBL_FlipV
+; Effect slot $4B (docs §16.28): the photo reduced to half size (every second pixel and row) into the BL quadrant,
+; = slot 0B with its picture flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the
+; rest of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or
+; $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the BL quadrant; = slot 0B with its picture
 ; flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the rest of the buffer is left alone);
 ; reads x 0-126, y 0-110; BGB hook run ...
@@ -6578,6 +7779,20 @@ Fx4B_Reduce2xQuadBL_FlipV::
     jp FxShared_ReduceBody_G2                     ; $6525
 
 
+
+; ================================================================================================================
+; Fx4C_Reduce2xQuadBR_FlipV
+; Effect slot $4C (docs §16.28): the photo reduced to half size (every second pixel and row) into the BR quadrant,
+; = slot 0C with its picture flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the
+; rest of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or
+; $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) into the BR quadrant; = slot 0C with its picture
 ; flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the rest of the buffer is left alone);
 ; reads x 0-126, y 0-110; BGB hook run ...
@@ -6586,6 +7801,21 @@ Fx4C_Reduce2xQuadBR_FlipV::
     jp FxShared_ReduceBody_G2                     ; $652B
 
 
+
+; ================================================================================================================
+; Fx4D_CopyLeftHalf_OnFlipV
+; Effect slot $4D (docs §16.28): copy of part of the photo (LeftHalf), = slot 0D applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (LeftHalf); = slot 0D applied to the photo flipped upside down (112 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-63, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 4D; scratch FF8A-FF8D loops; ...
@@ -6639,6 +7869,21 @@ jr_00a_655c:
     ld l, $00                                     ; $6566
     jr jr_00a_6538                                ; $6568
 
+
+; ================================================================================================================
+; Fx4E_CopyRightHalf_OnFlipV
+; Effect slot $4E (docs §16.28): copy of part of the photo (RightHalf), = slot 0E applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (RightHalf); = slot 0E applied to the photo flipped upside down (112 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 64-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 4E; scratch FF8A-FF8D loops; ...
@@ -6691,6 +7936,21 @@ jr_00a_6598:
     ld l, $80                                     ; $65A1
     jr jr_00a_6574                                ; $65A3
 
+
+; ================================================================================================================
+; Fx4F_CopyTopHalf_OnFlipV
+; Effect slot $4F (docs §16.28): copy of part of the photo (TopHalf), = slot 0F applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (TopHalf); = slot 0F applied to the photo flipped upside down (112 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 56-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 4F; scratch FF8A-FF8D loops; ...
@@ -6742,6 +8002,21 @@ jr_00a_65d3:
     ld c, $0e                                     ; $65DA
     jr jr_00a_65af                                ; $65DC
 
+
+; ================================================================================================================
+; Fx50_CopyBottomHalf_OnFlipV
+; Effect slot $50 (docs §16.28): copy of part of the photo (BottomHalf), = slot 10 applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (BottomHalf); = slot 10 applied to the photo flipped upside down (112 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 0-55; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 50; scratch FF8A-FF8D loops; ...
@@ -6793,6 +8068,21 @@ jr_00a_660c:
     ld c, $0e                                     ; $6613
     jr jr_00a_65e8                                ; $6615
 
+
+; ================================================================================================================
+; Fx51_CopyQuads_TR_BL_OnFlipV
+; Effect slot $51 (docs §16.28): copy of part of the photo (Quads TR BL), = slot 11 applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Quads TR BL); = slot 11 applied to the photo flipped upside down (112 of 224 tiles;
 ; the rest of the buffer is left alone); reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 51; scratch FF8A-FF8D loops; ...
@@ -6895,6 +8185,21 @@ jr_00a_6682:
     ld l, $80                                     ; $668B
     jr jr_00a_665e                                ; $668D
 
+
+; ================================================================================================================
+; Fx52_CopyQuads_TR_BL_BR_OnFlipV
+; Effect slot $52 (docs §16.28): copy of part of the photo (Quads TR BL BR), = slot 12 applied to the photo
+; flipped upside down (168 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the
+; option cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Quads TR BL BR); = slot 12 applied to the photo flipped upside down (168 of 224 tiles;
 ; the rest of the buffer is left alone); reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 52; scratch FF8A-FF8D ...
@@ -6995,6 +8300,21 @@ jr_00a_66f7:
     ld l, $80                                     ; $6700
     jr jr_00a_66d3                                ; $6702
 
+
+; ================================================================================================================
+; Fx53_CopyTop10Rows_OnFlipV
+; Effect slot $53 (docs §16.28): copy of part of the photo (Top10Rows), = slot 13 applied to the photo flipped
+; upside down (160 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Top10Rows); = slot 13 applied to the photo flipped upside down (160 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 32-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 53; scratch FF8A-FF8D loops; ...
@@ -7046,6 +8366,21 @@ jr_00a_6732:
     ld c, $0e                                     ; $6739
     jr jr_00a_670e                                ; $673B
 
+
+; ================================================================================================================
+; Fx54_CopyBottom4Rows_OnFlipV
+; Effect slot $54 (docs §16.28): copy of part of the photo (Bottom4Rows), = slot 14 applied to the photo flipped
+; upside down (64 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Bottom4Rows); = slot 14 applied to the photo flipped upside down (64 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 0-31; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 54; scratch FF8A-FF8D loops; ...
@@ -7097,6 +8432,21 @@ jr_00a_676b:
     ld c, $0e                                     ; $6772
     jr jr_00a_6747                                ; $6774
 
+
+; ================================================================================================================
+; Fx55_CopyTop4Rows_OnFlipV
+; Effect slot $55 (docs §16.28): copy of part of the photo (Top4Rows), = slot 15 applied to the photo flipped
+; upside down (64 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Top4Rows); = slot 15 applied to the photo flipped upside down (64 of 224 tiles; the
 ; rest of the buffer is left alone); reads x 0-127, y 80-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 55; scratch FF8A-FF8D loops; ...
@@ -7148,6 +8498,21 @@ jr_00a_67a4:
     ld c, $0e                                     ; $67AB
     jr jr_00a_6780                                ; $67AD
 
+
+; ================================================================================================================
+; Fx56_CopyBottom10Rows_OnFlipV
+; Effect slot $56 (docs §16.28): copy of part of the photo (Bottom10Rows), = slot 16 applied to the photo flipped
+; upside down (160 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Bottom10Rows); = slot 16 applied to the photo flipped upside down (160 of 224 tiles;
 ; the rest of the buffer is left alone); reads x 0-127, y 0-79; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 56; scratch FF8A-FF8D loops; ...
@@ -7199,6 +8564,21 @@ jr_00a_67dd:
     ld c, $0e                                     ; $67E4
     jr jr_00a_67b9                                ; $67E6
 
+
+; ================================================================================================================
+; Fx57_CopyWindow_OnFlipV
+; Effect slot $57 (docs §16.28): copy of part of the photo (Window), = slot 17 applied to the photo flipped upside
+; down (80 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (Window); = slot 17 applied to the photo flipped upside down (80 of 224 tiles; the rest
 ; of the buffer is left alone); reads x 24-103, y 24-87; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 57; scratch FF8A-FF8D loops; ...
@@ -7252,6 +8632,21 @@ jr_00a_6816:
     ld l, $30                                     ; $6820
     jr jr_00a_67f2                                ; $6822
 
+
+; ================================================================================================================
+; Fx58_CopyQuadBR_OnFlipV
+; Effect slot $58 (docs §16.28): copy of part of the photo (QuadBR), = slot 18 applied to the photo flipped upside
+; down (56 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: copy of part of the photo (QuadBR); = slot 18 applied to the photo flipped upside down (56 of 224 tiles; the rest
 ; of the buffer is left alone); reads x 64-127, y 0-55; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 58; scratch FF8A-FF8D loops; ...
@@ -7304,41 +8699,100 @@ jr_00a_6852:
     ld l, $80                                     ; $685B
     jr jr_00a_682e                                ; $685D
 
+
+; ================================================================================================================
+; Fx59_Nop
+; Effect slot $59: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 59 of the effect table
 Fx59_Nop::
     ret                                           ; $685F
 
 
+
+; ================================================================================================================
+; Fx5A_Nop
+; Effect slot $5A: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 5A of the effect table
 Fx5A_Nop::
     ret                                           ; $6860
 
 
+
+; ================================================================================================================
+; Fx5B_Nop
+; Effect slot $5B: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 5B of the effect table
 Fx5B_Nop::
     ret                                           ; $6861
 
 
+
+; ================================================================================================================
+; Fx5C_Nop
+; Effect slot $5C: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 5C of the effect table
 Fx5C_Nop::
     ret                                           ; $6862
 
 
+
+; ================================================================================================================
+; Fx5D_Nop
+; Effect slot $5D: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 5D of the effect table
 Fx5D_Nop::
     ret                                           ; $6863
 
 
+
+; ================================================================================================================
+; Fx5E_Nop
+; Effect slot $5E: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 5E of the effect table
 Fx5E_Nop::
     ret                                           ; $6864
 
 
+
+; ================================================================================================================
+; Fx5F_Nop
+; Effect slot $5F: a lone `ret`, never selected by the game (docs §16.28).
+; -- cross-references, generated from the code --
+; Listed in: Cam_EffectJumpTbl
+; ================================================================================================================
 ; C: single ret: slot 5F of the effect table
 Fx5F_Nop::
     ret                                           ; $6865
 
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G0
+; The body the four stubs of slots $09-$0C share (docs §16.28): the photo at half size (every second pixel and
+; row) into one quadrant of the work buffer (56 of 224 tiles), the rest untouched. In: DE = the quadrant's first
+; tile in `wPhotoImage`, set by the stub; the photo at SRAM bank 0 $A100.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx09_Reduce2xQuadTL, Fx0A_Reduce2xQuadTR, Fx0B_Reduce2xQuadBL, Fx0C_Reduce2xQuadBR
+; Writes: hScratchA
+; ================================================================================================================
 ; C: shared body of slots 09-0C (the stubs Fx09-Fx0C load DE with the destination quadrant): reduces the photo to half
 ; size (every second pixel and row, sx = 2x, sy = 2y) into the 64 x 56 pixel quadrant at DE; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); b=$79 selects the ...
@@ -7348,12 +8802,27 @@ FxShared_ReduceBody_G0::
     ld a, $07                                     ; $686B
     ldh [hScratchA], a                            ; $686D
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G0_PassTop
+; -- cross-references, generated from the code --
+; Jumped to from: FxShared_ReduceBody_G0_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the shared reduction body, group 0 loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
 ; entered after a source / destination pointer step (branch target; code read 2026-10-19)
 FxShared_ReduceBody_G0_PassTop::
     ld a, $08                                     ; $686F
     ldh [hScratchB], a                            ; $6871
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G0_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the shared reduction body, group 0 loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 FxShared_ReduceBody_G0_GroupTop::
@@ -7474,6 +8943,17 @@ jr_00a_68f5:
     jp FxShared_ReduceBody_G0_PassTop             ; $6903
 
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G1
+; The body the four stubs of slots $29-$2C share (docs §16.28): the photo flipped left-right at half size (every
+; second pixel and row) into one quadrant of the work buffer (56 of 224 tiles), the rest untouched. In: DE = the
+; quadrant's first tile in `wPhotoImage`, set by the stub; the photo at SRAM bank 0 $A100.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx29_Reduce2xQuadTL_FlipH, Fx2A_Reduce2xQuadTR_FlipH, Fx2B_Reduce2xQuadBL_FlipH,
+;     Fx2C_Reduce2xQuadBR_FlipH
+; Writes: hScratchA
+; ================================================================================================================
 ; C: shared body of slots 29-2C (the photo flipped left-right first): reduces the photo to half size (every second
 ; pixel and row, sx = -2x + 126 or -2x + 254, sy = 2y) into the 64 x 56 pixel quadrant at DE; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); b=$79 selects the ...
@@ -7483,12 +8963,27 @@ FxShared_ReduceBody_G1::
     ld a, $07                                     ; $690B
     ldh [hScratchA], a                            ; $690D
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G1_PassTop
+; -- cross-references, generated from the code --
+; Jumped to from: FxShared_ReduceBody_G1_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the shared reduction body, group 1 loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
 ; entered after a source / destination pointer step (branch target; code read 2026-10-19)
 FxShared_ReduceBody_G1_PassTop::
     ld a, $08                                     ; $690F
     ldh [hScratchB], a                            ; $6911
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G1_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the shared reduction body, group 1 loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 FxShared_ReduceBody_G1_GroupTop::
@@ -7612,6 +9107,17 @@ jr_00a_6999:
     jp FxShared_ReduceBody_G1_PassTop             ; $69A7
 
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G2
+; The body the four stubs of slots $49-$4C share (docs §16.28): the photo flipped upside down at half size (every
+; second pixel and row) into one quadrant of the work buffer (56 of 224 tiles), the rest untouched. In: DE = the
+; quadrant's first tile in `wPhotoImage`, set by the stub; the photo at SRAM bank 0 $A100.
+; -- cross-references, generated from the code --
+; Jumped to from: Fx49_Reduce2xQuadTL_FlipV, Fx4A_Reduce2xQuadTR_FlipV, Fx4B_Reduce2xQuadBL_FlipV,
+;     Fx4C_Reduce2xQuadBR_FlipV
+; Writes: hScratchA
+; ================================================================================================================
 ; C: shared body of slots 49-4C (the photo flipped upside down first): reduces the photo to half size (every second
 ; pixel and row, sx = 2x, sy = -2y + 110 or -2y + 222) into the 64 x 56 pixel quadrant at DE; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); b=$79 selects the ...
@@ -7621,12 +9127,27 @@ FxShared_ReduceBody_G2::
     ld a, $07                                     ; $69AF
     ldh [hScratchA], a                            ; $69B1
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G2_PassTop
+; -- cross-references, generated from the code --
+; Jumped to from: FxShared_ReduceBody_G2_OuterLoopTail
+; Writes: hScratchB
+; ================================================================================================================
 ; C: pass top of the shared reduction body, group 2 loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
 ; entered after a source / destination pointer step (branch target; code read 2026-10-19)
 FxShared_ReduceBody_G2_PassTop::
     ld a, $08                                     ; $69B3
     ldh [hScratchB], a                            ; $69B5
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G2_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchB, hScratchC, hScratchD
+; Writes: hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: group top of the shared reduction body, group 2 loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 FxShared_ReduceBody_G2_GroupTop::
@@ -7739,6 +9260,14 @@ jr_00a_69f9:
     jp FxShared_ReduceBody_G2_GroupTop            ; $6A3E
 
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G2_OuterLoopTail
+; -- cross-references, generated from the code --
+; Jumped to from: FxShared_ReduceBody_G2_GroupTop
+; Reads: hScratchA
+; Writes: hScratchA
+; ================================================================================================================
 ; C: outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh
 ; a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e +=
 ; $A0, inc h, l := 0 and jp 0A:69B3. The old name Cam_BootHiddenCombo_Check was ...
@@ -7767,6 +9296,11 @@ FxShared_ReduceBody_G2_OuterLoopTail::
 ; twelve $AA, never calibrated) also leads to the factory calibration. Then the live-view registers
 ; (`Cam_FarStub_LiveInit`).
 ; Reached by a far call; returns through `Far_Call_Return`.
+; -- cross-references, generated from the code --
+; Called by: Main_Entry
+; Calls: Cam_FarStub_LiveInit, Cam_FarStub_ValidityCheck
+; Reads: hKeysHeld
+; Writes: hFarcallAArg
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -7800,6 +9334,13 @@ Cam_BootSelfTest_Entry::
 ; NG row with another; then loops forever until the power is cut.
 ; Tiles: `Gfx_24_57E0_Cam_CalibScreenTiles` (hex digits at tile ids 0-15, so a nibble is its own tile id); map
 ; `Map_25_5840_Cam_CalibSanityCheck`.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_BootSelfTest_Entry
+; Calls: Cam_CalibSanityCheck_ByteToTiles, Cam_CalibSanityCheck_HexDigitWrite,
+;     Cam_CalibSanityCheck_NibbleToTileSafe, Cam_FarStub_CalibSanityCheck, Mem_CopyFromBank, Pal_FadeIn,
+;     Vram_CopyFromBank_4
+; Reads: hCalibSanityPassFlag, hDiff2, hDiffOrValue, hPrevOrSign, hScratchD, wCamCalibVector
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -7877,6 +9418,9 @@ jr_00a_6b54:
 ; Cam_CalibSanityCheck_HexDigitWrite
 ; Writes A as two hex digits at HL (high nibble first) with plain writes: for the screen while the LCD is off. The
 ; nibble is the tile id. Out: HL + 2.
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck
+; Calls: Cam_CalibSanityCheck_NibbleToTileLcdOff
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -7893,6 +9437,8 @@ Cam_CalibSanityCheck_HexDigitWrite::
 ; Cam_CalibSanityCheck_NibbleToTileLcdOff
 ; Writes the nibble in A at HL as a tile id, plain write (LCD off). Out: HL + 1. The tail of
 ; `Cam_CalibSanityCheck_HexDigitWrite`.
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck_HexDigitWrite
 ; ================================================================================================================
 ; C: writes the nibble in A at HL as a tile id with a plain write (LCD off); the tail of
 ; Cam_CalibSanityCheck_HexDigitWrite. Renamed 2026-12-06 (owner): was _hi, which named the writer, not the nibble.
@@ -7906,6 +9452,9 @@ Cam_CalibSanityCheck_NibbleToTileLcdOff::
 ; ================================================================================================================
 ; Cam_CalibSanityCheck_ByteToTiles
 ; Writes A as two hex digits at HL with `Vram_WriteByteSafe` (LCD on). Out: HL + 2.
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck
+; Calls: Cam_CalibSanityCheck_NibbleToTileSafe
 ; ================================================================================================================
 ; C: two hex nibbles to tiles. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
 ; the core emulator (coverage/results/merged_state/cov.npz)
@@ -7921,6 +9470,9 @@ Cam_CalibSanityCheck_ByteToTiles::
 ; ================================================================================================================
 ; Cam_CalibSanityCheck_NibbleToTileSafe
 ; Writes the nibble (or a sign tile) in A at HL with `Vram_WriteByteSafe`. Out: HL + 1.
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck, Cam_CalibSanityCheck_ByteToTiles
+; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
 ; C: writes the nibble (or a sign tile) in A at HL with Vram_WriteByteSafe (LCD on). Renamed 2026-12-06 (owner): was
 ; _lo. from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed
@@ -7940,6 +9492,10 @@ Cam_CalibSanityCheck_NibbleToTileSafe::
 ; (`Cam_FactoryCalibration_EndLoop`) until the power is cut.
 ; Tiles: `Gfx_24_57E0_Cam_CalibScreenTiles`; maps `Map_25_5AC0_Cam_FactoryCalibration`, end row
 ; `Map_25_5D00_Cam_FactoryCalibration`.
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_BootSelfTest_Entry
+; Calls: Cam_FarStub_FullCalibration, Mem_CopyFromBank, Pal_FadeIn, Vram_CopyFromBank_4
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -7968,6 +9524,8 @@ Cam_FactoryCalibration::
 ; ================================================================================================================
 ; Cam_FactoryCalibration_EndLoop
 ; The end of the factory calibration: an endless loop; the camera has to be switched off.
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -7977,47 +9535,113 @@ Cam_FactoryCalibration_EndLoop::
     ; padding
     ds $723, $00
 
+
+; ================================================================================================================
+; Cam_PopcountTable256
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Cam_PopcountSampleLoop_inner
+; ================================================================================================================
 ; C: table[i] = number of set bits of i (256 bytes, README 5); read with ld h,3 by Cam_PopcountSampleLoop_inner
 ; (0A:5091, 509C)
 Cam_PopcountTable256::
     ASSERT LOW(Cam_PopcountTable256) == 0 ; read as a page: HIGH(Cam_PopcountTable256) with the index in the low byte
     INCBIN "data/bank_0a/Cam_PopcountTable256.bin" ; $7300, 256 bytes
+
+; ================================================================================================================
+; Cam_BitReverseTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx01_MirrorRtoL, Fx02_MirrorLtoR, Fx20_FlipH, Fx23_MirrorBtoT_OnFlipH,
+;     Fx24_MirrorTtoB_OnFlipH, Fx25_StretchV2x_OnFlipH, Fx2D_CopyLeftHalf_OnFlipH, Fx2E_CopyRightHalf_OnFlipH (+
+;     12 more)
+; ================================================================================================================
 ; C: table[i] = bit-reversed byte i (horizontal mirror of 8 pixels); read with ld b,4 by the 20 MirrorCopy effect
 ; handlers (Fx01, Fx02, Fx20, Fx25, Fx2D-Fx38, Fx41, Fx42) and by Fx23 / Fx24
 Cam_BitReverseTbl::
     ASSERT LOW(Cam_BitReverseTbl) == 0 ; read as a page: HIGH(Cam_BitReverseTbl) with the index in the low byte
     INCBIN "data/bank_0a/Cam_BitReverseTbl.bin" ; $7400, 256 bytes
+
+; ================================================================================================================
+; Cam_ZoomX2_HiTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx06_StretchH2x, Fx07_Zoom2x_GroupTop, Fx46_StretchH2x_OnFlipV, Fx47_Zoom2x_FlipV_GroupTop
+; ================================================================================================================
 ; C: table[c] = high nibble of c with every bit doubled (4 pixels -> 8 pixels, 16 groups of 16 equal bytes); first
 ; output byte of Fx06 / Fx07 / Fx46 / Fx47 (ld b,5); Fx06 re-simulated byte for byte against the core (3,584 cells)
 Cam_ZoomX2_HiTbl::
     ASSERT LOW(Cam_ZoomX2_HiTbl) == 0 ; read as a page: HIGH(Cam_ZoomX2_HiTbl) with the index in the low byte
     INCBIN "data/bank_0a/Cam_ZoomX2_HiTbl.bin" ; $7500, 256 bytes
+
+; ================================================================================================================
+; Cam_ZoomX2_LoTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx06_StretchH2x, Fx07_Zoom2x_GroupTop, Fx46_StretchH2x_OnFlipV, Fx47_Zoom2x_FlipV_GroupTop
+; ================================================================================================================
 ; C: table[c] = low nibble of c with every bit doubled (period 16); second output byte, 16 bytes further, of Fx06 /
 ; Fx07 / Fx46 / Fx47 (ld b,6)
 Cam_ZoomX2_LoTbl::
     ASSERT LOW(Cam_ZoomX2_LoTbl) == 0 ; read as a page: HIGH(Cam_ZoomX2_LoTbl) with the index in the low byte
     INCBIN "data/bank_0a/Cam_ZoomX2_LoTbl.bin" ; $7600, 256 bytes
+
+; ================================================================================================================
+; Cam_ZoomX2Mirror_HiTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx26_StretchH2x_OnFlipH, Fx27_Zoom2x_OnFlipH_GroupTop
+; ================================================================================================================
 ; C: table[c] = high nibble of c, bits in reverse order, every bit doubled (16 groups of 16 bytes; byte 0A:774D is $C0
 ; where the pattern gives $0C, a single odd byte in the ROM); first output byte of the mirrored zoom Fx26 / Fx27 (ld
 ; b,7); Fx26 re-simulated byte for byte against the core
 Cam_ZoomX2Mirror_HiTbl::
     ASSERT LOW(Cam_ZoomX2Mirror_HiTbl) == 0 ; read as a page: HIGH(Cam_ZoomX2Mirror_HiTbl) with the index in the low byte
     INCBIN "data/bank_0a/Cam_ZoomX2Mirror_HiTbl.bin" ; $7700, 256 bytes
+
+; ================================================================================================================
+; Cam_ZoomX2Mirror_LoTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx26_StretchH2x_OnFlipH, Fx27_Zoom2x_OnFlipH_GroupTop
+; ================================================================================================================
 ; C: table[c] = low nibble of c, bits in reverse order, every bit doubled (period 16); second output byte (16 bytes
 ; before) of Fx26 / Fx27 (ld b,8)
 Cam_ZoomX2Mirror_LoTbl::
     ASSERT LOW(Cam_ZoomX2Mirror_LoTbl) == 0 ; read as a page: HIGH(Cam_ZoomX2Mirror_LoTbl) with the index in the low byte
     INCBIN "data/bank_0a/Cam_ZoomX2Mirror_LoTbl.bin" ; $7800, 256 bytes
+
+; ================================================================================================================
+; Cam_ReduceTbl_Lo
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx08_Reduce2xTile2x2, Fx48_Reduce2xTile2x2_FlipV, FxShared_ReduceBody_G0,
+;     FxShared_ReduceBody_G2
+; ================================================================================================================
 ; C: bit decimation (every other bit pair). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
 ; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
 Cam_ReduceTbl_Lo::
     ASSERT LOW(Cam_ReduceTbl_Lo) == 0 ; read as a page: HIGH(Cam_ReduceTbl_Lo) with the index in the low byte
     INCBIN "data/bank_0a/Cam_ReduceTbl_Lo.bin" ; $7900, 256 bytes
+
+; ================================================================================================================
+; Cam_ReduceTbl_Hi
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx28_Reduce2xTile2x2_FlipH, FxShared_ReduceBody_G1
+; ================================================================================================================
 ; C: same as 7900 shifted by 2 bits. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs
 ; of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
 Cam_ReduceTbl_Hi::
     ASSERT LOW(Cam_ReduceTbl_Hi) == 0 ; read as a page: HIGH(Cam_ReduceTbl_Hi) with the index in the low byte
     INCBIN "data/bank_0a/Cam_ReduceTbl_Hi.bin" ; $7A00, 256 bytes
+
+; ================================================================================================================
+; Cam_ExposureShiftTable
+; -- cross-references, generated from the code --
+; Data: 160 bytes
+; Address taken by: Cam_MainDispatch
+; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 71 replay(s) of the organic
 ; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_ExposureShiftTable::
@@ -8034,6 +9658,13 @@ Cam_ExposureShiftTable::
     db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
     db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
 
+
+; ================================================================================================================
+; Cam_ORegSAR_Table_Above
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Cam_ORegister_SAR_Tail
+; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_ORegSAR_Table_Above::
@@ -8042,6 +9673,13 @@ Cam_ORegSAR_Table_Above::
     db $b0, $a1, $a3, $a3, $a6, $a5, $a7, $a7, $ac, $a9, $ab, $ab, $ae, $ad, $af, $af
     db $b8, $b1, $b3, $b3, $b6, $b5, $b7, $b7, $bc, $b9, $bb, $bb, $be, $bd, $bf, $bf
 
+
+; ================================================================================================================
+; Cam_ORegSAR_Table_Below
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Cam_ORegister_SAR_Tail
+; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_ORegSAR_Table_Below::
@@ -8050,6 +9688,13 @@ Cam_ORegSAR_Table_Below::
     db $90, $a0, $a1, $a2, $a2, $a4, $a5, $a6, $a4, $a8, $a9, $aa, $aa, $ac, $ad, $ae
     db $a8, $b0, $b1, $b2, $b2, $b4, $b5, $b6, $b4, $b8, $b9, $ba, $ba, $bc, $bd, $be
 
+
+; ================================================================================================================
+; Cam_DitherRamp_ParamsA
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Cam_BuildDitherMatrix
+; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 26 replay(s) of the organic
 ; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_DitherRamp_ParamsA::
@@ -8058,6 +9703,13 @@ Cam_DitherRamp_ParamsA::
     db $8a, $92, $a1, $c8, $8b, $92, $a0, $be, $8c, $92, $9e, $b4, $8d, $92, $9c, $ac
     db $8e, $92, $9b, $a5, $8f, $92, $99, $a0, $90, $92, $97, $9a, $92, $92, $92, $92
 
+
+; ================================================================================================================
+; Cam_DitherRamp_ParamsB
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Cam_BuildDitherMatrix
+; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_DitherRamp_ParamsB::
@@ -8066,6 +9718,13 @@ Cam_DitherRamp_ParamsB::
     db $8d, $98, $aa, $dd, $8e, $98, $a8, $d0, $8f, $98, $a6, $c4, $90, $98, $a4, $ba
     db $92, $98, $a1, $b1, $94, $98, $9d, $a8, $96, $98, $99, $a0, $98, $98, $98, $98
 
+
+; ================================================================================================================
+; Cam_DitherRamp_ParamsUnused
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: from the previous .sym (camera / sensor code
 Cam_DitherRamp_ParamsUnused::
     db $87, $98, $b7, $ff, $88, $98, $b6, $ff, $89, $97, $b3, $ff, $8a, $97, $b0, $fa
@@ -8078,6 +9737,9 @@ Cam_DitherRamp_ParamsUnused::
 ; Cam_FarStub_CalibSanityCheck
 ; Far-call entry: calls `Cam_CalibSanityCheck_Measure`, then returns to the caller's bank through
 ; `Far_Call_Return`. Far-called from `Cam_CalibSanityCheck`.
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck
+; Calls: Cam_CalibSanityCheck_Measure
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -8091,6 +9753,9 @@ Cam_FarStub_CalibSanityCheck::
 ; Unused_Cam_FarStub_GainProbe
 ; Far-call entry for `Cam_ExposureBandSelect`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged
 ; unused; docs §13.6).
+; -- cross-references, generated from the code --
+; Calls: Cam_ExposureBandSelect
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: from the previous .sym (camera / sensor code. Dead-code root: nothing calls it; assembled as code tagged unused
 ; (owner decision 2026-10-26, README 13.6).
@@ -8104,6 +9769,9 @@ Unused_Cam_FarStub_GainProbe::
 ; Unused_Cam_FarStub_FactoryMeasure1
 ; Far-call entry for `Cam_FactoryMeasure1`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged
 ; unused; docs §13.6).
+; -- cross-references, generated from the code --
+; Calls: Cam_FactoryMeasure1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision
 ; 2026-10-26, README 13.6).
@@ -8117,6 +9785,9 @@ Unused_Cam_FarStub_FactoryMeasure1::
 ; Cam_FarStub_BuildDitherMatrix
 ; Far-call entry: calls `Cam_BuildDitherMatrix`, then returns to the caller's bank through `Far_Call_Return`. Far-
 ; called from bank 6: `Cam_SetGainContrast`, `Shoot_ContrastKeys`, `Shoot_Options_RedrawArrowA`.
+; -- cross-references, generated from the code --
+; Called by: Cam_SetGainContrast, Shoot_ContrastKeys, Shoot_Options_RedrawArrowA
+; Calls: Cam_BuildDitherMatrix
 ; ================================================================================================================
 ; C
 Cam_FarStub_BuildDitherMatrix::
@@ -8129,6 +9800,9 @@ Cam_FarStub_BuildDitherMatrix::
 ; Cam_FarStub_MainDispatch
 ; Far-call entry: calls `Cam_MainDispatch`, then returns to the caller's bank through `Far_Call_Return`. Far-
 ; called from `Mode14_State01_LiveView`.
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Calls: Cam_MainDispatch
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic
 ; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -8142,6 +9816,9 @@ Cam_FarStub_MainDispatch::
 ; Cam_FarStub_DispatchEffect
 ; Far-call entry: calls `Cam_DispatchEffect`, then returns to the caller's bank through `Far_Call_Return`. Far-
 ; called from `Shoot_SetupCapture`.
+; -- cross-references, generated from the code --
+; Called by: Shoot_SetupCapture
+; Calls: Cam_DispatchEffect
 ; ================================================================================================================
 ; C: far call target of 06:781F
 Cam_FarStub_DispatchEffect::
@@ -8154,6 +9831,9 @@ Cam_FarStub_DispatchEffect::
 ; Cam_FarStub_ValidityCheck
 ; Far-call entry: calls `Cam_Calib_ValidityCheck`, then returns to the caller's bank through `Far_Call_Return`.
 ; Far-called from `Cam_BootSelfTest_Entry`.
+; -- cross-references, generated from the code --
+; Called by: Cam_BootSelfTest_Entry
+; Calls: Cam_Calib_ValidityCheck
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
@@ -8167,6 +9847,9 @@ Cam_FarStub_ValidityCheck::
 ; Cam_FarStub_FullCalibration
 ; Far-call entry: calls `Cam_FullCalibration`, then returns to the caller's bank through `Far_Call_Return`. Far-
 ; called from `Cam_FactoryCalibration`.
+; -- cross-references, generated from the code --
+; Called by: Cam_FactoryCalibration
+; Calls: Cam_FullCalibration
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
@@ -8180,6 +9863,9 @@ Cam_FarStub_FullCalibration::
 ; Cam_FarStub_LiveInit
 ; Far-call entry: calls `Cam_LiveInit`, then returns to the caller's bank through `Far_Call_Return`. Far-called
 ; from `Cam_BootSelfTest_Entry`.
+; -- cross-references, generated from the code --
+; Called by: Cam_BootSelfTest_Entry
+; Calls: Cam_LiveInit
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)

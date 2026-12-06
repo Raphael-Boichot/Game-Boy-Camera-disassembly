@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $01c", ROMX[$4000], BANK[$1c]
 
+
+; ================================================================================================================
+; BankNumber_1C_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_1C_4000::
     db $1c
 
+
+; ================================================================================================================
+; Leftover_1C_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_VariantPart7001
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an edited version of tile rows 6-7 of face photo 10 (512 bytes; 05:7001-7200), placed 3 tiles to the
 ; left (its tile c is column c + 3 of the photo; 82 % of the pixels equal there, every tile retouched: the eye and the
 ; glasses), its last 3 columns a hand-drawn mark; nothing in this build ...
@@ -48,6 +61,12 @@ Leftover_1C_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_VariantPart7001::
     ; padding
     ds $dff, $00
 
+
+; ================================================================================================================
+; Leftover_1C_5000_PcRam
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 5 bytes; the 32-bit value $008E6008 and $F0 at 1C:5000; bank $1B holds $008E2008 and bank $1C
 ; $008E6008 at the same offset $1000, $4000 apart as the two banks are: probably two addresses of the PC tool's 16 KB
 ; bank buffers (the owner's PC-memory principle)
@@ -82,6 +101,13 @@ Leftover_1C_5000_PcRam::
     ; padding
     ds $f06, $00
 
+
+; ================================================================================================================
+; BankNumber_1C_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_1C_7FFF::
     db $1c

@@ -4,10 +4,24 @@
 
 SECTION "ROM Bank $01e", ROMX[$4000], BANK[$1e]
 
+
+; ================================================================================================================
+; Gfx_1E_4000_Mode11_StrawberryChannel_State07
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 896 tiles (14336 bytes, INCBIN)
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_1E_4000_Mode11_StrawberryChannel_State07::
     INCBIN "data/bank_1e/Gfx_1E_4000_Mode11_StrawberryChannel_State07.2bpp" ; $4000, 14336 bytes
+
+; ================================================================================================================
+; Gfx_1E_7800_Mode00_BootAndTitle_State04
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of Mode00_State04, Mode06_State17 (05:420A 01:71FE); read in the runs by Copy_DEtoHL; first
 ; read on the screen Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py

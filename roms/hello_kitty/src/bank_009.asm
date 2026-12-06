@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $009", ROMX[$4000], BANK[$9]
 
+
+; ================================================================================================================
+; Font16x16_Bank09
+; -- cross-references, generated from the code --
+; Address taken by: Text_BigGlyphAddr, Text_LoadBigGlyphPage
+; ================================================================================================================
 ; C: the 16x16 font: 245 glyphs of 64 B (four tiles in reading order), hiragana first (rendered); read by 05:6424 and
 ; 05:65E0, in mode $03 states $0A-$0B in the core runs
 Font16x16_Bank09::
@@ -991,6 +997,13 @@ Font16x16_Bank09::
     ; padding
     ds $280, $00
 
+
+; ================================================================================================================
+; Gfx_09_7FC0_Mode03_ViewAlbum_State0B
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B
 ; (trace/read_screens_kitty*.npz)
 Gfx_09_7FC0_Mode03_ViewAlbum_State0B::

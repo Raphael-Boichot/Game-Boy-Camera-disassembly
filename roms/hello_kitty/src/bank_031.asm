@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $031", ROMX[$4000], BANK[$31]
 
+
+; ================================================================================================================
+; Frame_31_4000_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
 Frame_31_4000_Mode02_TakePhotos_State01::
@@ -142,6 +148,12 @@ Frame_31_4000_Mode02_TakePhotos_State01::
     ; padding
     ds $2c, $00
 
+
+; ================================================================================================================
+; Frame_31_4700_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
 Frame_31_4700_Mode02_TakePhotos_State01::
@@ -279,93 +291,233 @@ Frame_31_4700_Mode02_TakePhotos_State01::
     ; padding
     ds $2c, $00
 
+
+; ================================================================================================================
+; Gfx_31_4E00_Mode11_StrawberryChannel_State07
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 367 tiles (5872 bytes, INCBIN)
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Vram_CopyHBlank; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_31_4E00_Mode11_StrawberryChannel_State07::
     INCBIN "data/bank_31/Gfx_31_4E00_Mode11_StrawberryChannel_State07.2bpp" ; $4E00, 5872 bytes
+
+; ================================================================================================================
+; Gfx_31_64F0_Cam_CalibScreenTiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the same 640 bytes as the Japanese Gfx_24_57E0_Cam_CalibScreenTiles (24:57E0); named by the code of
 ; Mode0D_State00, Mode0D_State03 (05:439C 05:44B6); read in the runs by Vram_CopyHBlank; first read on the screen
 ; Mode11_StrawberryChannel_State00 (trace/read_screens_kitty*.npz)
 Gfx_31_64F0_Cam_CalibScreenTiles::
     INCBIN "data/bank_31/Gfx_31_64F0_Cam_CalibScreenTiles.2bpp" ; $64F0, 640 bytes
+
+; ================================================================================================================
+; Gfx_31_6770_Mode00_BootAndTitle_State04
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of Mode00_State04 (05:4214); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py
 Gfx_31_6770_Mode00_BootAndTitle_State04::
     INCBIN "data/bank_31/Gfx_31_6770_Mode00_BootAndTitle_State04.2bpp" ; $6770, 128 bytes
+
+; ================================================================================================================
+; Map_31_67F0_Mode00_BootAndTitle_State00
+; -- cross-references, generated from the code --
+; Data: tile map, 16 rows of 32 (512 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL, Print_StreamFromD3F4; first read on the screen Mode00_BootAndTitle_State00
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py; the rest of Map_31_6770
 ; after a leftover stretch
 Map_31_67F0_Mode00_BootAndTitle_State00::
     INCBIN "data/bank_31/Map_31_67F0_Mode00_BootAndTitle_State00.tilemap" ; $67F0, 512 bytes
+
+; ================================================================================================================
+; Map_31_69F0_Cam_CalibSanityCheck
+; -- cross-references, generated from the code --
+; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the same 576 bytes as the Japanese Map_25_5840_Cam_CalibSanityCheck (25:5840); named by the code of
 ; Mode0D_State00 (05:43A6); read in the runs by Copy_DEtoHL
 Map_31_69F0_Cam_CalibSanityCheck::
     INCBIN "data/bank_31/Map_31_69F0_Cam_CalibSanityCheck.tilemap" ; $69F0, 576 bytes
+
+; ================================================================================================================
+; Map_31_6C30_Cam_CalibSanityCheck_OkRow
+; -- cross-references, generated from the code --
+; Data: tile map, 1 rows of 32 (32 bytes, INCBIN)
+; Address taken by: Mode0D_State01
+; ================================================================================================================
 ; C: the same 32 bytes as the Japanese Map_25_5A80_Cam_CalibSanityCheck_OkRow (25:5A80); read in the runs by
 ; Vram_CopyHBlank
 Map_31_6C30_Cam_CalibSanityCheck_OkRow::
     INCBIN "data/bank_31/Map_31_6C30_Cam_CalibSanityCheck_OkRow.tilemap" ; $6C30, 32 bytes
+
+; ================================================================================================================
+; Gfx_31_6C50_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: binary (41 bytes, INCBIN)
+; Address taken by: Mode0D_State01
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_31_6C50_Mode02_TakePhotos_State01::
     INCBIN "data/bank_31/Gfx_31_6C50_Mode02_TakePhotos_State01.bin" ; $6C50, 41 bytes
+
+; ================================================================================================================
+; Gfx_31_6C79_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: binary (615 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of Map_31_6C50
 ; after a leftover stretch
 Gfx_31_6C79_Mode02_TakePhotos_State01::
     INCBIN "data/bank_31/Gfx_31_6C79_Mode02_TakePhotos_State01.bin" ; $6C79, 615 bytes
+
+; ================================================================================================================
+; Map_31_6EE0_Mode0C_RecordBook_State00
+; -- cross-references, generated from the code --
+; Data: tile map, 1 rows of 32 (32 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of Mode0C_State00 (06:5CFD); read in the runs by Vram_CopyHBlank; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
 Map_31_6EE0_Mode0C_RecordBook_State00::
     INCBIN "data/bank_31/Map_31_6EE0_Mode0C_RecordBook_State00.tilemap" ; $6EE0, 32 bytes
+
+; ================================================================================================================
+; Gfx_31_6F00_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: binary (468 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of Map_31_6EE0
 ; after a leftover stretch
 Gfx_31_6F00_Mode02_TakePhotos_State01::
     INCBIN "data/bank_31/Gfx_31_6F00_Mode02_TakePhotos_State01.bin" ; $6F00, 468 bytes
+
+; ================================================================================================================
+; Map_31_70D4_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: tile map, 108 bytes (108 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py; the rest of Map_31_6EE0
 ; after a leftover stretch
 Map_31_70D4_Mode02_TakePhotos_State01::
     INCBIN "data/bank_31/Map_31_70D4_Mode02_TakePhotos_State01.tilemap" ; $70D4, 108 bytes
+
+; ================================================================================================================
+; Map_31_7140_Cam_FactoryCalibration
+; -- cross-references, generated from the code --
+; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the same 576 bytes as the Japanese Map_25_5AC0_Cam_FactoryCalibration (25:5AC0); named by the code of
 ; Mode0D_State03 (05:44C0); read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 Map_31_7140_Cam_FactoryCalibration::
     INCBIN "data/bank_31/Map_31_7140_Cam_FactoryCalibration.tilemap" ; $7140, 576 bytes
+
+; ================================================================================================================
+; Map_31_7380_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
+; Address taken by: Mode0D_State04
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
 Map_31_7380_Mode02_TakePhotos_State08::
     INCBIN "data/bank_31/Map_31_7380_Mode02_TakePhotos_State08.tilemap" ; $7380, 64 bytes
+
+; ================================================================================================================
+; Gfx_31_73C0_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 35 tiles (560 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of Map_31_7380
 ; after a leftover stretch
 Gfx_31_73C0_Mode02_TakePhotos_State08::
     INCBIN "data/bank_31/Gfx_31_73C0_Mode02_TakePhotos_State08.2bpp" ; $73C0, 560 bytes
+
+; ================================================================================================================
+; Gfx_31_75F0_Mode02_TakePhotos_State00
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 36 tiles (576 bytes, INCBIN)
+; Address taken by: Mode06_State01
+; ================================================================================================================
 ; C: named by the code of Mode02_State00, Mode02_State04, Mode03_State04 (05:49BB 05:4B3C 05:733E); read in the runs
 ; by Copy_DEtoHL; first read on the screen Mode02_TakePhotos_State00 (trace/read_screens_kitty*.npz); kind T_UI from
 ; the evidence of tools/kitty_layout_kinds.py
 Gfx_31_75F0_Mode02_TakePhotos_State00::
     INCBIN "data/bank_31/Gfx_31_75F0_Mode02_TakePhotos_State00.2bpp" ; $75F0, 576 bytes
+
+; ================================================================================================================
+; Gfx_31_7830_Mode00_BootAndTitle_State01
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 21 tiles (336 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of Mode00_State01 (05:40E9); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode02_TakePhotos_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py
 Gfx_31_7830_Mode00_BootAndTitle_State01::
     INCBIN "data/bank_31/Gfx_31_7830_Mode00_BootAndTitle_State01.2bpp" ; $7830, 336 bytes
+
+; ================================================================================================================
+; Map_31_7980_Mode00_BootAndTitle_State04
+; -- cross-references, generated from the code --
+; Data: tile map, 240 bytes (240 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode00_BootAndTitle_State04
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py; the rest of Map_31_7830
 ; after a leftover stretch
 Map_31_7980_Mode00_BootAndTitle_State04::
     INCBIN "data/bank_31/Map_31_7980_Mode00_BootAndTitle_State04.tilemap" ; $7980, 240 bytes
+
+; ================================================================================================================
+; Map_31_7A70_Mode01_MainMenu_State00
+; -- cross-references, generated from the code --
+; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of Mode01_State00, Mode01_State03 (05:4558 05:46CF); read in the runs by Copy_DEtoHL; first
 ; read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of
 ; tools/kitty_layout_kinds.py
 Map_31_7A70_Mode01_MainMenu_State00::
     INCBIN "data/bank_31/Map_31_7A70_Mode01_MainMenu_State00.tilemap" ; $7A70, 576 bytes
+
+; ================================================================================================================
+; Leftover_31_7CB0
+; -- cross-references, generated from the code --
+; Data: binary (576 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 576 bytes (31:7CB0-7EEF) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_31_7CB0::
     INCBIN "data/bank_31/Leftover_31_7CB0.bin" ; $7CB0, 576 bytes
+
+; ================================================================================================================
+; Src_31_7EF0_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: binary (272 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by MapRows_Copy13, Map_Write5PlusA0Safe, FrameRec_LoadMap; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 Src_31_7EF0_Mode02_TakePhotos_State01::

@@ -4,11 +4,25 @@
 
 SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
+
+; ================================================================================================================
+; Mode15_SelfTimerInterval
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 15: self-timer (delay) and interval shooting
 Mode15_SelfTimerInterval::
     ld a, [wState]                                ; $4000
     rst Rst18_JumpTable                           ; $4003
 
+
+; ================================================================================================================
+; Mode15_StateTable
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 10 states | 10 words 4018, 4027, 40C2, 410A, 4142, 416A, 4222, 42A7, 4308, 434F = the whole table up to 4018 (the
 ; label that cut it at 4008 was `ld bc,$4008`, a sprite position of Shoot_DrawBurstIcon)
 Mode15_StateTable::
@@ -23,6 +37,13 @@ Mode15_StateTable::
     dw Mode15_State08_IntervalConfirm
     dw Mode15_State09_IntervalApply
 
+
+; ================================================================================================================
+; Mode15_State00_ReturnToShoot
+; -- cross-references, generated from the code --
+; Writes: wMode, wShootVariant
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C: shoot_variant 0 and back to mode 14
 Mode15_State00_ReturnToShoot::
     xor a                                         ; $4018
@@ -33,6 +54,14 @@ Mode15_State00_ReturnToShoot::
     ret                                           ; $4026
 
 
+
+; ================================================================================================================
+; Mode15_State01_TimerInit
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mode15_DrawTwoDigits, Pal_FadeIn
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wSelftimerDelay
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C: self-timer screen
 Mode15_State01_TimerInit::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4027
@@ -63,6 +92,16 @@ Mode15_State01_TimerInit::
     ret                                           ; $40C1
 
 
+
+; ================================================================================================================
+; Mode15_State02_TimerChoose
+; -- cross-references, generated from the code --
+; Calls: Mode15_DrawArrows, Mode15_DrawSecondsSprite, Mode15_DrawTwoDigits, Mode15_StepValue
+; Reads: hKeysNew, wSelftimerDelay
+; Writes: wAbResult
+; Takes the address of: hKeysNewRepeat, wSelftimerDelay
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C: Up / Down changes the delay in seconds
 Mode15_State02_TimerChoose::
     ld a, [wSelftimerDelay]                       ; $40C2
@@ -105,6 +144,16 @@ jr_006_4105:
     ret                                           ; $4109
 
 
+
+; ================================================================================================================
+; Mode15_State03_TimerConfirm
+; -- cross-references, generated from the code --
+; Calls: Mode15_DrawBlinkSprite, Mode15_DrawOkSprite, Snd_Sfx1
+; Reads: hKeysNew, wSelftimerDelay
+; Writes: wAbResult
+; Takes the address of: wState
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C: blinking OK / cancel
 Mode15_State03_TimerConfirm::
     call Mode15_DrawBlinkSprite                   ; $410A
@@ -142,6 +191,14 @@ jr_006_412b:
     ret                                           ; $4141
 
 
+
+; ================================================================================================================
+; Mode15_State04_TimerApply
+; -- cross-references, generated from the code --
+; Reads: wAbResult
+; Writes: wMode, wShootVariant
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C: A: shoot_variant 1 (self-timer) to mode 14
 Mode15_State04_TimerApply::
     screen_off                                    ; $4142
@@ -164,6 +221,16 @@ jr_006_415a:
     ret                                           ; $4169
 
 
+
+; ================================================================================================================
+; Mode15_State05_IntervalInit
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mode15_DrawIntervalText, Mode15_DrawTwoDigits, Mode15_DrawTwoDigitsInterval, Pal_FadeIn
+; Reads: wIntervalIndex
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wIntervalIndex, wIntervalShots, wPaletteTarget
+; Takes the address of: wPhotoCount
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C: interval screen
 Mode15_State05_IntervalInit::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $416A
@@ -206,6 +273,17 @@ Mode15_State05_IntervalInit::
     ret                                           ; $4221
 
 
+
+; ================================================================================================================
+; Mode15_State06_IntervalChoose
+; -- cross-references, generated from the code --
+; Calls: Mode15_DrawArrows, Mode15_DrawIntervalText, Mode15_DrawSecondsSprite, Mode15_DrawTwoDigits,
+;     Mode15_StepValue
+; Reads: hKeysNew, wIntervalIndex
+; Writes: wAbResult
+; Takes the address of: hKeysNew, hKeysNewRepeat, wIntervalIndex
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C: interval index 0..$18
 Mode15_State06_IntervalChoose::
     ld a, [wIntervalIndex]                        ; $4222
@@ -270,6 +348,13 @@ jr_006_4284:
     ret                                           ; $4288
 
 
+
+; ================================================================================================================
+; Mode15_IntervalValueTbl
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: Mode15_State06_IntervalChoose
+; ================================================================================================================
 ; C: 30 numbers shown for the interval choice wIntervalIndex 0-29 (Mode15_StepValue limits B = 0, C = $1D): 0-15,
 ; 20-60 in steps of 5, then 5 / 10 / 15 / 30 / 60 from index $19 (drawn with the other unit sprite, I); index 0 draws
 ; a word instead of the number (Mode15_DrawIntervalText); read by ...
@@ -277,6 +362,16 @@ Mode15_IntervalValueTbl::
     db $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0a, $0b, $0c, $0d, $0e, $0f
     db $14, $19, $1e, $23, $28, $2d, $32, $37, $3c, $05, $0a, $0f, $1e, $3c
 
+
+; ================================================================================================================
+; Mode15_State07_ShotsChoose
+; -- cross-references, generated from the code --
+; Calls: Mode15_DrawArrows, Mode15_DrawOkSprite, Mode15_DrawTwoDigits, Mode15_StepValue
+; Reads: hKeysNew, wIntervalIndex, wIntervalShots
+; Writes: wAbResult
+; Takes the address of: hKeysNewRepeat, wIntervalShots, wPhotoCount, wState
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C: number of exposures (up to free photo slots)
 Mode15_State07_ShotsChoose::
     ld a, $1e                                     ; $42A7
@@ -341,6 +436,16 @@ jr_006_4303:
     ret                                           ; $4307
 
 
+
+; ================================================================================================================
+; Mode15_State08_IntervalConfirm
+; -- cross-references, generated from the code --
+; Calls: Mode15_DrawBlinkSprite, Mode15_DrawOkSprite, Snd_Sfx1
+; Reads: hKeysNew, wIntervalIndex
+; Writes: wAbResult
+; Takes the address of: wState
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C
 Mode15_State08_IntervalConfirm::
     call Mode15_DrawBlinkSprite                   ; $4308
@@ -389,6 +494,14 @@ jr_006_4338:
     ret                                           ; $434E
 
 
+
+; ================================================================================================================
+; Mode15_State09_IntervalApply
+; -- cross-references, generated from the code --
+; Reads: wAbResult
+; Writes: wMode, wShootVariant
+; Listed in: Mode15_StateTable
+; ================================================================================================================
 ; C: A: shoot_variant 2 (interval) to mode 14
 Mode15_State09_IntervalApply::
     screen_off                                    ; $434F
@@ -411,6 +524,15 @@ jr_006_4367:
     ret                                           ; $4376
 
 
+
+; ================================================================================================================
+; Mode15_DrawArrows
+; -- cross-references, generated from the code --
+; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose, Mode15_State07_ShotsChoose
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: hKeysHeld
+; Takes the address of: hFrameCounter
+; ================================================================================================================
 ; C: Left / Right arrow sprites; BGB watchpoint pass 2026-10-25: ran only in mode 15 (5632 hits in 16 runs: 15:02
 ; x3263 15:06 x1118 15:07 x1251; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawArrows::
@@ -447,6 +569,13 @@ jr_006_4393:
     ret                                           ; $439B
 
 
+
+; ================================================================================================================
+; Mode15_DrawSecondsSprite
+; -- cross-references, generated from the code --
+; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 15 (8762 hits in 16 runs: 15:02 x6526 15:06 x2236;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawSecondsSprite::
@@ -458,6 +587,13 @@ Mode15_DrawSecondsSprite::
     ret                                           ; $43A5
 
 
+
+; ================================================================================================================
+; Mode15_DrawOkSprite
+; -- cross-references, generated from the code --
+; Called by: Mode15_State03_TimerConfirm, Mode15_State07_ShotsChoose, Mode15_State08_IntervalConfirm
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 15 (6912 hits in 12 runs: 15:03 x3162 15:07 x2502 15:08 x1248;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawOkSprite::
@@ -466,6 +602,14 @@ Mode15_DrawOkSprite::
     ret                                           ; $43AB
 
 
+
+; ================================================================================================================
+; Mode15_DrawBlinkSprite
+; -- cross-references, generated from the code --
+; Called by: Mode15_State03_TimerConfirm, Mode15_State08_IntervalConfirm
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 15 (2205 hits in 12 runs: 15:03 x1581 15:08 x624;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawBlinkSprite::
@@ -480,6 +624,14 @@ Mode15_DrawBlinkSprite::
     ret                                           ; $43BB
 
 
+
+; ================================================================================================================
+; Mode15_DrawTwoDigits
+; -- cross-references, generated from the code --
+; Called by: Mode15_State01_TimerInit, Mode15_State02_TimerChoose, Mode15_State05_IntervalInit,
+;     Mode15_State06_IntervalChoose, Mode15_State07_ShotsChoose
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: A as two numeral tiles
 Mode15_DrawTwoDigits::
     ld c, $00                                     ; $43BC
@@ -517,6 +669,13 @@ jr_006_43c7:
     ret                                           ; $43F2
 
 
+
+; ================================================================================================================
+; Mode15_DrawTwoDigitsInterval
+; -- cross-references, generated from the code --
+; Called by: Mode15_State05_IntervalInit
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 15 (14 hits in 6 runs: 15:05 x14;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawTwoDigitsInterval::
@@ -551,6 +710,13 @@ jr_006_43fe:
     ret                                           ; $4421
 
 
+
+; ================================================================================================================
+; Mode15_DrawIntervalText
+; -- cross-references, generated from the code --
+; Called by: Mode15_State05_IntervalInit, Mode15_State06_IntervalChoose
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C: interval text in tile writes; BGB watchpoint pass 2026-10-25: ran only in mode 15 (18 hits in 6 runs: 15:05 x14
 ; 15:06 x4; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawIntervalText::
@@ -625,6 +791,12 @@ jr_006_448b:
     ret                                           ; $44BB
 
 
+
+; ================================================================================================================
+; Mode15_StepValue
+; -- cross-references, generated from the code --
+; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose, Mode15_State07_ShotsChoose
+; ================================================================================================================
 ; C: Left / Right (bit 5 / 4 of HL) steps A between B and C
 Mode15_StepValue::
     bit 5, [hl]                                   ; $44BC
@@ -650,11 +822,25 @@ jr_006_44cb:
     ret                                           ; $44D8
 
 
+
+; ================================================================================================================
+; Mode16_ShutterbugMagic
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 16: SHUTTERBUG menu (TRICK LENSES / MONTAGE / PANORAMA / GAME FACE)
 Mode16_ShutterbugMagic::
     ld a, [wState]                                ; $44D9
     rst Rst18_JumpTable                           ; $44DC
 
+
+; ================================================================================================================
+; Mode16_StateTable
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 10 states; L3 dispatch: Mode_Table entry $16 points to 06:44D9, whose ld a,[wState] / rst $18 is followed by this
 ; table
 Mode16_StateTable::
@@ -669,6 +855,15 @@ Mode16_StateTable::
     dw Mode16_State08_StartShoot
     dw Mode16_State09_ToPanoramaPrint
 
+
+; ================================================================================================================
+; Mode16_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mode16_LoadIconTiles, Pal_FadeIn
+; Reads: wOpt1Value, wOpt2Value
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Mode16_State00_Init::
@@ -702,6 +897,15 @@ Mode16_State00_Init::
     ret                                           ; $4570
 
 
+
+; ================================================================================================================
+; Mode16_State01_Redraw
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mode16_BuildOptionList, Mode16_LoadIconTiles, Pal_FadeIn
+; Reads: wOpt1Value, wOpt2Value, wOptMenuCursor
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wState
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Mode16_State01_Redraw::
@@ -742,11 +946,28 @@ Mode16_State01_Redraw::
     ret                                           ; $45FC
 
 
+
+; ================================================================================================================
+; Mode16_RedrawStateTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode16_State01_Redraw
+; ================================================================================================================
 ; C: 4 bytes: menu item (wOptMenuCursor) -> state that Mode16_State01_Redraw (06:45F7) resumes after rebuilding the
 ; screen: 03 TRICK LENSES, 04 MONTAGE, 05 PANORAMA, 06 GAME FACE (read 2026-10-25)
 Mode16_RedrawStateTbl::
     db $03, $04, $05, $06
 
+
+; ================================================================================================================
+; Mode16_State02_MainMenu
+; -- cross-references, generated from the code --
+; Calls: Mode16_BuildOptionList, Mode16_DrawCursorFromTable, Mode16_StepRow, Oam_ClearShadow
+; Reads: hKeysNew, wOptMenuCursor
+; Writes: wState
+; Takes the address of: wOptMenuCursor
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Mode16_State02_MainMenu::
@@ -790,16 +1011,40 @@ jr_006_4640:
     ret                                           ; $464F
 
 
+
+; ================================================================================================================
+; Mode16_ItemStateTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode16_State02_MainMenu
+; ================================================================================================================
 ; C: 4 bytes: menu item -> state of its sub-screen when A is pressed (03-06), read by Mode16_State02_MainMenu
 ; (06:4631); a value of $22 or more would be refused with sound $0B, none is (read 2026-10-25)
 Mode16_ItemStateTbl::
     db $03, $04, $05, $06
 
+
+; ================================================================================================================
+; Mode16_MenuCursorPosTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode16_State02_MainMenu
+; ================================================================================================================
 ; C: 4 x {y; x} of the cursor of the four MAGIC items: y = $4C / $5C / $6C / $7C, x = $30; Mode16_DrawCursorFromTable
 ; (06:4A70) from Mode16_State02_MainMenu (read 2026-10-25)
 Mode16_MenuCursorPosTbl::
     db $4c, $30, $5c, $30, $6c, $30, $7c, $30
 
+
+; ================================================================================================================
+; Mode16_State03_TrickLensesMenu
+; -- cross-references, generated from the code --
+; Calls: Mode16_DrawCaptionBlink, Mode16_DrawCursorFromTable, Mode16_DrawIcon, Mode16_LoadIconTiles,
+;     Mode16_StepRow, Mode16_StepValue, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, wOpt1Row, wOpt1Value
+; Takes the address of: wOpt1Row, wOpt1Value
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C: option 1 (opt1_row / opt1_value); BGB watchpoint pass 2026-10-25: ran only in mode 16 and state 03 (6460 hits in
 ; 14 runs: 16:03 x6460; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_State03_TrickLensesMenu::
@@ -853,12 +1098,26 @@ jr_006_46ac:
     ret                                           ; $46CD
 
 
+
+; ================================================================================================================
+; Mode16_TrickLensRowPosTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode16_State03_TrickLensesMenu
+; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the TRICK LENSES sub-screen (y = $60 / $68 / $70, x = $37); only entry 0 is read
 ; because the row wOpt1Row never leaves 0 (Mode16_StepRow with C = 0) (read 2026-10-25); L3 same: the readers here
 ; (Mode16_State03_TrickLensesMenu) are the readers of the same name in the ...
 Mode16_TrickLensRowPosTbl::
     db $60, $36, $68, $36, $70, $36
 
+
+; ================================================================================================================
+; Mode16_TrickLensIconTbl
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: Mode16_State03_TrickLensesMenu
+; ================================================================================================================
 ; C: 9 x {OAM list id; OAM list id or $FF} drawn at (x, y) = ($60, $60) by Mode16_DrawIcon (06:4AA3) for wOpt1Value
 ; 0-8, $FF = no second list (read 2026-10-25); L3 same: the readers here (Mode16_State03_TrickLensesMenu) are the
 ; readers of the same name in the Japanese listing
@@ -866,6 +1125,13 @@ Mode16_TrickLensIconTbl::
     db $35, $ff, $36, $ff, $37, $ff, $38, $ff, $39, $ff, $3a, $ff, $3b, $ff, $3c, $ff
     db $3d, $ff
 
+
+; ================================================================================================================
+; Mode16_TrickLensIconSrcTbl
+; -- cross-references, generated from the code --
+; Data: 27 bytes
+; Address taken by: Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State03_TrickLensesMenu
+; ================================================================================================================
 ; C: 9 x {lo; hi; bank} = 0D:6000 6100 6300 6200 6400 6500 6600 6700 6800 (the Gfx_0D_*_Icon06_46EF rows):
 ; Mode16_LoadIconTiles (06:4B23) copies $100 B of the entry wOpt1Value to $9300; one table of 27 B (read 2026-10-25)
 Mode16_TrickLensIconSrcTbl::
@@ -879,6 +1145,16 @@ Mode16_TrickLensIconSrcTbl::
     dwb Gfx_0D_6700_Icon06_46E6
     dwb Gfx_0D_6800_Icon06_46E6
 
+
+; ================================================================================================================
+; Mode16_State04_MontageMenu
+; -- cross-references, generated from the code --
+; Calls: Mode16_DrawCaptionBlink, Mode16_DrawCursorFromTable, Mode16_DrawIcon, Mode16_LoadIconTiles,
+;     Mode16_StepRow, Mode16_StepValue, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, wOpt2Row, wOpt2Value
+; Takes the address of: wOpt2Row, wOpt2Value
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C: option 2 (opt2_row / opt2_value); BGB watchpoint pass 2026-10-25: ran only in mode 16 and state 04 (1914 hits in
 ; 4 runs: 16:04 x1914; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_State04_MontageMenu::
@@ -930,17 +1206,38 @@ jr_006_4750:
     ret                                           ; $4771
 
 
+
+; ================================================================================================================
+; Mode16_MontageRowPosTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode16_State04_MontageMenu
+; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the MONTAGE sub-screen (same bytes as Mode16_TrickLensRowPosTbl); only entry 0 is
 ; read, wOpt2Row never leaves 0 (read 2026-10-25); L3 same: the readers here (Mode16_State04_MontageMenu) are the
 ; readers of the same name in the Japanese listing
 Mode16_MontageRowPosTbl::
     db $60, $36, $68, $36, $70, $36
 
+
+; ================================================================================================================
+; Mode16_MontageIconTbl
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: Mode16_State04_MontageMenu
+; ================================================================================================================
 ; C: 7 x {OAM list id; OAM list id or $FF} drawn by Mode16_DrawIcon for wOpt2Value 0-6 (read 2026-10-25); L3 same: the
 ; readers here (Mode16_State04_MontageMenu) are the readers of the same name in the Japanese listing
 Mode16_MontageIconTbl::
     db $35, $ff, $36, $ff, $37, $ff, $38, $ff, $39, $ff, $3a, $ff, $3b, $ff
 
+
+; ================================================================================================================
+; Mode16_MontageIconSrcTbl
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Address taken by: Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State04_MontageMenu
+; ================================================================================================================
 ; C: 7 x {lo; hi; bank} = 0D:6900-6F00 (the Gfx_0D_*_Icon06_478F rows): Mode16_LoadIconTiles copies $100 B of the
 ; entry wOpt2Value to $9400 (read 2026-10-25)
 Mode16_MontageIconSrcTbl::
@@ -952,6 +1249,16 @@ Mode16_MontageIconSrcTbl::
     dwb Gfx_0D_6E00_Icon06_4786
     dwb Gfx_0D_6F00_Icon06_4786
 
+
+; ================================================================================================================
+; Mode16_State05_PanoramaMenu
+; -- cross-references, generated from the code --
+; Calls: Mode16_DrawCursorFromTable, Mode16_DrawPanoramaHint, Mode16_DrawPanoramaToggles, Mode16_StepRow,
+;     Mode16_StepValue, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, wOpt3Cursor
+; Takes the address of: wOpt3Cursor, wOpt3ToggleA
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C: option 3 (two toggles); BGB watchpoint pass 2026-10-25: ran only in mode 16 and state 05 (22910 hits in 13 runs:
 ; 16:05 x22910; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_State05_PanoramaMenu::
@@ -1000,6 +1307,14 @@ jr_006_47e0:
     ret                                           ; $4801
 
 
+
+; ================================================================================================================
+; Mode16_DrawPanoramaHint
+; -- cross-references, generated from the code --
+; Called by: Mode16_State05_PanoramaMenu
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (11455 hits in 13 runs: 16:05 x11455;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_DrawPanoramaHint::
@@ -1026,6 +1341,15 @@ jr_006_4819:
     ret                                           ; $4829
 
 
+
+; ================================================================================================================
+; Mode16_DrawPanoramaToggles
+; -- cross-references, generated from the code --
+; Called by: Mode16_State05_PanoramaMenu
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: hFrameCounter, wOpt3Cursor, wOpt3ToggleA, wOpt3ToggleB
+; Takes the address of: wOpt3ToggleA
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (11455 hits in 13 runs: 16:05 x11455;
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -1066,12 +1390,29 @@ jr_006_4860:
     ret                                           ; $4868
 
 
+
+; ================================================================================================================
+; Mode16_PanoramaRowPosTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode16_State05_PanoramaMenu
+; ================================================================================================================
 ; C: 4 x {y; x} of the row cursor of the PANORAMA sub-screen (y = $60 / $68 / $70 / $78, x = $37);
 ; Mode16_State05_PanoramaMenu (06:47C1) limits the row $D5E8 to 0-1, so entries 2-3 are not read by it (read
 ; 2026-10-25); L3 same: the readers here (Mode16_State05_PanoramaMenu) are the readers of the same ...
 Mode16_PanoramaRowPosTbl::
     db $60, $36, $68, $36, $70, $36, $78, $36
 
+
+; ================================================================================================================
+; Mode16_State06_GameFaceMenu
+; -- cross-references, generated from the code --
+; Calls: GameFace_Load_Far, Mode16_DrawCursorFromTable, Mode16_StepRow, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, wGamefacePresent, wOpt4Cursor
+; Writes: hFarcallAArg, wDoodleFromShutterbug, wMode, wMode20Caller, wPickCharacter
+; Takes the address of: wOpt4Cursor
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C: option 4: game or Game Face editor; BGB watchpoint pass 2026-10-25: ran only in mode 16 and state 06 (6704 hits
 ; in 7 runs: 16:06 x6704; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's
 ; coverage run and at most a quarter of its Japanese instructions are unpaired
@@ -1146,12 +1487,26 @@ jr_006_48eb:
     ret                                           ; $490C
 
 
+
+; ================================================================================================================
+; Mode16_GameFaceRowPosTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode16_State06_GameFaceMenu
+; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the GAME FACE page; row 2 (the hidden third choice) is reachable only while
 ; Select is held (06:487A, README 16.15) (read 2026-10-25); L3 same: the readers here (Mode16_State06_GameFaceMenu)
 ; are the readers of the same name in the Japanese listing
 Mode16_GameFaceRowPosTbl::
     db $60, $36, $68, $36, $70, $36
 
+
+; ================================================================================================================
+; Mode16_State07_LeaveToMode01
+; -- cross-references, generated from the code --
+; Writes: wMode
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C
 Mode16_State07_LeaveToMode01::
     ld a, MODE_SHOOT_PARLOR                       ; $4913
@@ -1161,6 +1516,18 @@ Mode16_State07_LeaveToMode01::
     ret                                           ; $4923
 
 
+
+; ================================================================================================================
+; Mode16_State08_StartShoot
+; -- cross-references, generated from the code --
+; Calls: GameFace_Load_Far, Mem_CopyFromBank, Oam_AddMeta_B02_52BD, Oam_HideUnused, Pal_FadeIn, Rng_Next
+; Reads: hFrameCounter, hKeysNew, wGamefacePresent, wJitterX, wJitterY, wOpt1Value, wOpt2Value, wOpt3ToggleA (+ 1
+;     more)
+; Writes: hFarcallAArg, hLycShadowSplit1, hSplit1Latch, hStatHandlerIndex, wJitterX, wJitterY, wMode,
+;     wPaletteTarget (+ 1 more)
+; Takes the address of: hStatShadow, wPhotoImage
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C: applies the options and goes to mode 14
 Mode16_State08_StartShoot::
     ld a, MODE_SHOOT_LIVE_VIEW                    ; $4924
@@ -1288,6 +1655,13 @@ jr_006_4a2e:
     ret                                           ; $4A4D
 
 
+
+; ================================================================================================================
+; Mode16_State09_ToPanoramaPrint
+; -- cross-references, generated from the code --
+; Writes: wMode
+; Listed in: Mode16_StateTable
+; ================================================================================================================
 ; C: mode 18
 Mode16_State09_ToPanoramaPrint::
     ld a, MODE_PANORAMA_PRINT                     ; $4A4E
@@ -1297,6 +1671,17 @@ Mode16_State09_ToPanoramaPrint::
     ret                                           ; $4A5E
 
 
+
+; ================================================================================================================
+; Mode16_DrawCursorFromTable
+; -- cross-references, generated from the code --
+; Called by: Mode16_State02_MainMenu, Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu,
+;     Mode16_State05_PanoramaMenu, Mode16_State06_GameFaceMenu
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: wCursorAnimFrame, wCursorAnimTick
+; Writes: wCursorAnimTick
+; Takes the address of: wCursorAnimFrame
+; ================================================================================================================
 ; C
 Mode16_DrawCursorFromTable::
     sla a                                         ; $4A5F
@@ -1329,11 +1714,25 @@ jr_006_4a85:
     ret                                           ; $4A89
 
 
+
+; ================================================================================================================
+; Mode16_CursorAnimTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode16_DrawCursorFromTable
+; ================================================================================================================
 ; C: 4 x {OAM list id; ticks} = $30, $31, $32, $31, 9 ticks each: the animated cursor of Mode16_DrawCursorFromTable,
 ; frame wCursorAnimFrame and 3, tick wCursorAnimTick (read 2026-10-25)
 Mode16_CursorAnimTbl::
     db $30, $09, $31, $09, $32, $09, $31, $09
 
+
+; ================================================================================================================
+; Mode16_DrawIcon
+; -- cross-references, generated from the code --
+; Called by: Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu
+; Calls: Oam_AddMeta_B02_52BD
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (8374 hits in 17 runs: 16:03 x6460 16:04 x1914;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_DrawIcon::
@@ -1352,6 +1751,14 @@ Mode16_DrawIcon::
     ret                                           ; $4AAA
 
 
+
+; ================================================================================================================
+; Mode16_StepRow
+; -- cross-references, generated from the code --
+; Called by: Mode16_State02_MainMenu, Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu,
+;     Mode16_State05_PanoramaMenu, Mode16_State06_GameFaceMenu
+; Reads: hKeysNewRepeat
+; ================================================================================================================
 ; C: Up / Down steps a row cursor (HL) up to C
 Mode16_StepRow::
     ldh a, [hKeysNewRepeat]                       ; $4AAB
@@ -1384,6 +1791,13 @@ jr_006_4abe:
     ret                                           ; $4AC8
 
 
+
+; ================================================================================================================
+; Mode16_StepValue
+; -- cross-references, generated from the code --
+; Called by: Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu, Mode16_State05_PanoramaMenu
+; Reads: hKeysNewRepeat
+; ================================================================================================================
 ; C: Left / Right steps a value
 Mode16_StepValue::
     ldh a, [hKeysNewRepeat]                       ; $4AC9
@@ -1416,6 +1830,14 @@ jr_006_4adc:
     ret                                           ; $4AE6
 
 
+
+; ================================================================================================================
+; Unused_Mode16_LoadPageTiles
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank
+; Reads: wOptMenuCursor
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: the Japanese Mode16_LoadPageTiles (JP 06:4AF8) reassembled here (address operands moved, other bytes
 ; equal), and nothing in this build calls it; the SHUTTERBUG menu of this build loads its pages otherwise. Dead root,
 ; assembled as code tagged unused; L3 2026-11-01: all 19 instructions pair ...
@@ -1441,6 +1863,13 @@ Unused_Mode16_LoadPageTiles::
     ret                                           ; $4B05
 
 
+
+; ================================================================================================================
+; Mode16_PageTilesSrcTbl
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Unused_Mode16_LoadPageTiles
+; ================================================================================================================
 ; C: 4 x {lo; hi; bank} = 0D:5A80 5800 5580 5300 (the Gfx_0D_*_Strip06_4B17 rows): Mode16_LoadPageTiles (06:4AF8)
 ; copies $280 B of the entry wOptMenuCursor to $9000 (read 2026-10-25)
 Mode16_PageTilesSrcTbl::
@@ -1449,6 +1878,14 @@ Mode16_PageTilesSrcTbl::
     dwb Gfx_0D_5580_Strip06_4B06
     dwb Gfx_0D_5300_Strip06_4B06
 
+
+; ================================================================================================================
+; Mode16_LoadIconTiles
+; -- cross-references, generated from the code --
+; Called by: Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State03_TrickLensesMenu,
+;     Mode16_State04_MontageMenu
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (172 hits in 24 runs: 16:00 x100 16:01 x56 16:03 x10 16:04
 ; x6; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_LoadIconTiles::
@@ -1470,6 +1907,14 @@ Mode16_LoadIconTiles::
     ret                                           ; $4B27
 
 
+
+; ================================================================================================================
+; Mode16_BuildOptionList
+; -- cross-references, generated from the code --
+; Called by: Mode16_State01_Redraw, Mode16_State02_MainMenu
+; Calls: Vram_CopyFromBank
+; Reads: wOptMenuCursor
+; ================================================================================================================
 ; C: jumps through the list builders
 Mode16_BuildOptionList::
     ld a, [wOptMenuCursor]                        ; $4B28
@@ -1502,6 +1947,13 @@ Mode16_BuildOptionList::
     jp hl                                         ; $4B55
 
 
+
+; ================================================================================================================
+; Mode16_OptionMapSrcTbl
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Mode16_BuildOptionList
+; ================================================================================================================
 ; C: 4 x {lo; hi; bank} = 25:71A0, 25:50C0, 24:63A0, 25:5360 (Map_*_Mode16_OptionPage0-3): Mode16_BuildOptionList
 ; (06:4B43) copies $200 B of the entry wOptMenuCursor to $9840; far pointers to maps, not a map (read 2026-10-25); L3
 ; same: the readers here (Mode16_BuildOptionList) are the readers of the ...
@@ -1515,6 +1967,13 @@ Mode16_OptionMapSrcTbl::
     dw Map_25_5320_Mode16_OptionPage3_HeadRows + $20
     db BANK(Map_25_5320_Mode16_OptionPage3_HeadRows)
 
+
+; ================================================================================================================
+; Mode16_BuilderTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode16_BuildOptionList
+; ================================================================================================================
 ; C: 4 code pointers; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps
 ; through the byte map)
 Mode16_BuilderTbl::
@@ -1523,11 +1982,24 @@ Mode16_BuilderTbl::
     dw Mode16_BuildList4
     dw Mode16_BuildList6
 
+
+; ================================================================================================================
+; Mode16_BuildList0
+; -- cross-references, generated from the code --
+; Listed in: Mode16_BuilderTbl
+; ================================================================================================================
 ; C: nothing to build
 Mode16_BuildList0::
     ret                                           ; $4B6A
 
 
+
+; ================================================================================================================
+; Mode16_BuildList2
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank, Wait_Frames
+; Listed in: Mode16_BuilderTbl
+; ================================================================================================================
 ; C: two rows; BGB watchpoint pass 2026-10-25: ran only in mode 16 (8 hits in 4 runs: 16:04 x8;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_BuildList2::
@@ -1592,6 +2064,13 @@ jr_006_4bad:
     ret                                           ; $4BBE
 
 
+
+; ================================================================================================================
+; Mode16_BuildList4
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank, Wait_Frames
+; Listed in: Mode16_BuilderTbl
+; ================================================================================================================
 ; C: four rows; BGB watchpoint pass 2026-10-25: ran only in mode 16 (34 hits in 13 runs: 16:01 x8 16:05 x26;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_BuildList4::
@@ -1656,6 +2135,13 @@ jr_006_4c01:
     ret                                           ; $4C12
 
 
+
+; ================================================================================================================
+; Mode16_BuildList6
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank, Wait_Frames
+; Listed in: Mode16_BuilderTbl
+; ================================================================================================================
 ; C: six rows; BGB watchpoint pass 2026-10-25: ran only in mode 16 (38 hits in 7 runs: 16:01 x8 16:06 x30;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_BuildList6::
@@ -1731,6 +2217,14 @@ jr_006_4c64:
     ret                                           ; $4C75
 
 
+
+; ================================================================================================================
+; Mode16_DrawCaptionBlink
+; -- cross-references, generated from the code --
+; Called by: Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (4187 hits in 17 runs: 16:03 x3230 16:04 x957;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_DrawCaptionBlink::
@@ -1751,11 +2245,25 @@ jr_006_4c85:
     ret                                           ; $4C8D
 
 
+
+; ================================================================================================================
+; Mode17_SplitFusion
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 17: COMPOSE (SPLIT 4 pictures / FUSION 2 pictures)
 Mode17_SplitFusion::
     ld a, [wState]                                ; $4C8E
     rst Rst18_JumpTable                           ; $4C91
 
+
+; ================================================================================================================
+; Mode17_StateTable
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 20 states; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps
 ; through the byte map)
 Mode17_StateTable::
@@ -1780,6 +2288,14 @@ Mode17_StateTable::
     dw Mode17_State12_ResultScreen
     dw Mode17_State13_Restart
 
+
+; ================================================================================================================
+; Mode17_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutPreview, Mem_CopyFromBank, Pal_FadeIn
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C
 Mode17_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4CBA
@@ -1849,6 +2365,15 @@ jr_006_4d50:
     ret                                           ; $4D6D
 
 
+
+; ================================================================================================================
+; Compose_DrawLayoutPreview
+; -- cross-references, generated from the code --
+; Called by: Mode17_State00_Init, Mode17_State01_LayoutChoose
+; Calls: Compose_LoadHalf0, Compose_LoadHalf1, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1,
+;     Compose_LoadQuad2, Compose_LoadQuad3, Vram_CopyFromBank
+; Reads: wCompose2Photos, wCompose4Photos, wComposeLayout
+; ================================================================================================================
 ; C
 Compose_DrawLayoutPreview::
     ld a, [wComposeLayout]                        ; $4D6E
@@ -1888,6 +2413,14 @@ jr_006_4db3:
     ret                                           ; $4DD9
 
 
+
+; ================================================================================================================
+; Mode17_State01_LayoutChoose
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutBlink, Compose_DrawLayoutPreview, Compose_ReadLayoutKeys
+; Reads: hKeysNew, wComposeLayout
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: Left = SPLIT (4); Right = FUSION (2)
 Mode17_State01_LayoutChoose::
     call Compose_ReadLayoutKeys                   ; $4DDA
@@ -1921,6 +2454,14 @@ jr_006_4e03:
     ret                                           ; $4E12
 
 
+
+; ================================================================================================================
+; Compose_ReadLayoutKeys
+; -- cross-references, generated from the code --
+; Called by: Mode17_State01_LayoutChoose
+; Reads: hKeysNew
+; Takes the address of: wComposeLayout
+; ================================================================================================================
 ; C
 Compose_ReadLayoutKeys::
     ldh a, [hKeysNew]                             ; $4E13
@@ -1946,6 +2487,13 @@ jr_006_4e21:
     ret                                           ; $4E2E
 
 
+
+; ================================================================================================================
+; Compose_DrawLayoutBlink
+; -- cross-references, generated from the code --
+; Called by: Mode17_State01_LayoutChoose
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 19 replay(s) of the organic corpus, modes 17
 ; (roms/jp_rev_a/experiments/l3_names/)
 Compose_DrawLayoutBlink::
@@ -1953,6 +2501,16 @@ Compose_DrawLayoutBlink::
     bit 4, a                                      ; $4E31
     ret z                                         ; $4E33
 
+
+; ================================================================================================================
+; Compose_DrawLayoutCursor
+; -- cross-references, generated from the code --
+; Called by: Mode17_State02_Split_Cursor, Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2,
+;     Mode17_State05_Split_Pick3, Mode17_State06_Split_Pick4, Mode17_State07_Split_Confirm,
+;     Mode17_State0A_Fusion_Cursor, Mode17_State0B_Fusion_Pick1 (+ 2 more)
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: wComposeLayout
+; ================================================================================================================
 ; C
 Compose_DrawLayoutCursor::
     ld a, [wComposeLayout]                        ; $4E34
@@ -1972,11 +2530,28 @@ Compose_DrawLayoutCursor::
     ret                                           ; $4E4A
 
 
+
+; ================================================================================================================
+; Compose_DrawLayoutCursor_Tbl4E4B
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Compose_DrawLayoutCursor
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Compose_DrawLayoutCursor. L3 pass 2026-10-26: read in BGB in 19 replay(s) of
 ; the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_DrawLayoutCursor_Tbl4E4B::
     db $10, $10, $4c, $10, $60, $4d
 
+
+; ================================================================================================================
+; Mode17_State02_Split_Cursor
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoNumber, Compose_Split_DrawCursor, Compose_Split_ReadKeys
+; Reads: hKeysNew, wCompose4Cursor
+; Writes: wState
+; Takes the address of: wCompose4Photos
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: four-picture layout: pick a quadrant
 Mode17_State02_Split_Cursor::
     call Compose_DrawLayoutCursor                 ; $4E51
@@ -2041,11 +2616,26 @@ jr_006_4eb8:
     ret                                           ; $4EC7
 
 
+
+; ================================================================================================================
+; Mode17_State02_Split_Cursor_Tbl4EC8
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode17_State02_Split_Cursor
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Mode17_State02_Split_Cursor. L3 pass 2026-10-26: read in BGB in 16 replay(s)
 ; of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State02_Split_Cursor_Tbl4EC8::
     db $03, $04, $05, $06
 
+
+; ================================================================================================================
+; Compose_Split_ReadKeys
+; -- cross-references, generated from the code --
+; Called by: Mode17_State02_Split_Cursor
+; Reads: hKeysNew, wCompose4Cursor
+; Writes: wCompose4Cursor
+; ================================================================================================================
 ; C
 Compose_Split_ReadKeys::
     ldh a, [hKeysNew]                             ; $4ECC
@@ -2098,6 +2688,14 @@ jr_006_4f17:
     ret                                           ; $4F1A
 
 
+
+; ================================================================================================================
+; Compose_Split_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode17_State02_Split_Cursor
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: hFrameCounter, wCompose4Cursor
+; ================================================================================================================
 ; C
 Compose_Split_DrawCursor::
     ld a, [wCompose4Cursor]                       ; $4F1B
@@ -2119,11 +2717,28 @@ Compose_Split_DrawCursor::
     ret                                           ; $4F39
 
 
+
+; ================================================================================================================
+; Compose_Split_DrawCursor_Tbl4F3A
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Compose_Split_DrawCursor
+; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by Compose_Split_DrawCursor. L3 pass 2026-10-26: read in BGB in 18 replay(s) of
 ; the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_Split_DrawCursor_Tbl4F3A::
     db $28, $08, $50, $08, $28, $78, $50, $78
 
+
+; ================================================================================================================
+; Mode17_State03_Split_Pick1
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadPhotoThumb,
+;     Compose_LoadQuad0, Compose_StepPhoto
+; Reads: hKeysHeld, wCompose4Photos
+; Takes the address of: wCompose4Photos
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: choose the picture of quadrant 1
 Mode17_State03_Split_Pick1::
     call Compose_DrawLayoutCursor                 ; $4F42
@@ -2152,12 +2767,29 @@ jr_006_4f5b:
     ret                                           ; $4F78
 
 
+
+; ================================================================================================================
+; Mode17_State03_Split_Pick1_PtrTbl4F79
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode17_State03_Split_Pick1
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State03_Split_Pick1. L3 pass 2026-10-26: read in BGB in 16
 ; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State03_Split_Pick1_PtrTbl4F79::
     dw $4a49
     dw $4a4b
 
+
+; ================================================================================================================
+; Mode17_State04_Split_Pick2
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadPhotoThumb,
+;     Compose_LoadQuad1, Compose_StepPhoto
+; Reads: hKeysHeld, wCompose4Photos
+; Takes the address of: wCompose4Photos
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C
 Mode17_State04_Split_Pick2::
     call Compose_DrawLayoutCursor                 ; $4F7D
@@ -2186,12 +2818,29 @@ jr_006_4f96:
     ret                                           ; $4FB3
 
 
+
+; ================================================================================================================
+; Mode17_State04_Split_Pick2_PtrTbl4FB4
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode17_State04_Split_Pick2
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State04_Split_Pick2. L3 pass 2026-10-26: read in BGB in 2
 ; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State04_Split_Pick2_PtrTbl4FB4::
     dw $4a49
     dw $4a4b
 
+
+; ================================================================================================================
+; Mode17_State05_Split_Pick3
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadPhotoThumb,
+;     Compose_LoadQuad2, Compose_StepPhoto
+; Reads: hKeysHeld, wCompose4Photos
+; Takes the address of: wCompose4Photos
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C
 Mode17_State05_Split_Pick3::
     call Compose_DrawLayoutCursor                 ; $4FB8
@@ -2220,12 +2869,29 @@ jr_006_4fd1:
     ret                                           ; $4FEE
 
 
+
+; ================================================================================================================
+; Mode17_State05_Split_Pick3_PtrTbl4FEF
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode17_State05_Split_Pick3
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State05_Split_Pick3. L3 pass 2026-10-26: read in BGB in 1
 ; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State05_Split_Pick3_PtrTbl4FEF::
     dw $504f
     dw $5051
 
+
+; ================================================================================================================
+; Mode17_State06_Split_Pick4
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadPhotoThumb,
+;     Compose_LoadQuad3, Compose_StepPhoto
+; Reads: hKeysHeld, wCompose4Photos
+; Takes the address of: wCompose4Photos
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C
 Mode17_State06_Split_Pick4::
     call Compose_DrawLayoutCursor                 ; $4FF3
@@ -2254,12 +2920,27 @@ jr_006_500c:
     ret                                           ; $5029
 
 
+
+; ================================================================================================================
+; Mode17_State06_Split_Pick4_PtrTbl502A
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode17_State06_Split_Pick4
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State06_Split_Pick4. L3 pass 2026-10-26: read in BGB in 1
 ; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State06_Split_Pick4_PtrTbl502A::
     dw $504f
     dw $5051
 
+
+; ================================================================================================================
+; Mode17_State07_Split_Confirm
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_Split_DrawMakeBlink
+; Reads: hKeysNew, wPhotoCount
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: Up: make the composite
 Mode17_State07_Split_Confirm::
     call Compose_DrawLayoutCursor                 ; $502E
@@ -2300,6 +2981,14 @@ jr_006_5065:
     ret                                           ; $5074
 
 
+
+; ================================================================================================================
+; Compose_Split_DrawMakeBlink
+; -- cross-references, generated from the code --
+; Called by: Mode17_State07_Split_Confirm
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 17
 ; (roms/jp_rev_a/experiments/l3_names/)
 Compose_Split_DrawMakeBlink::
@@ -2313,6 +3002,16 @@ Compose_Split_DrawMakeBlink::
     ret                                           ; $5082
 
 
+
+; ================================================================================================================
+; Mode17_State08_Split_Build
+; -- cross-references, generated from the code --
+; Calls: Compose_BuildSplit, Compose_DrawFreeCount, Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow,
+;     Pal_FadeIn
+; Writes: hLycShadowSplit1, hSplit1Latch, hStatHandlerIndex, wPaletteTarget
+; Takes the address of: hStatShadow
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: reduces the four pictures into the 2x2 composite; C: the routine is executed in this build's coverage run and at
 ; most a quarter of its Japanese instructions are unpaired
 Mode17_State08_Split_Build::
@@ -2349,6 +3048,16 @@ Mode17_State08_Split_Build::
     ret                                           ; $50FA
 
 
+
+; ================================================================================================================
+; Mode17_State09_Split_Result
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawJitter, Photo_SaveShot_Far, Snd_PlayTagDigits, Vram_CopyFromBank_4, Wait_Frames
+; Reads: hKeysNew
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoImage
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: A: save the picture; B: cancel
 Mode17_State09_Split_Result::
     call Compose_DrawJitter                       ; $50FB
@@ -2388,6 +3097,16 @@ jr_006_5144:
     ret                                           ; $5160
 
 
+
+; ================================================================================================================
+; Mode17_State0A_Fusion_Cursor
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoNumber, Compose_Fusion_DrawCursor, Compose_Fusion_ReadKeys
+; Reads: hKeysNew, wCompose2Cursor
+; Writes: wState
+; Takes the address of: wCompose2Photos
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: two-picture layout
 Mode17_State0A_Fusion_Cursor::
     call Compose_DrawLayoutCursor                 ; $5161
@@ -2444,11 +3163,26 @@ jr_006_51ba:
     ret                                           ; $51C9
 
 
+
+; ================================================================================================================
+; Mode17_State0A_Fusion_Cursor_Tbl51CA
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Mode17_State0A_Fusion_Cursor
+; ================================================================================================================
 ; C: auto: 2 bytes, bytes; referenced by Mode17_State0A_Fusion_Cursor. L3 pass 2026-10-26: read in BGB in 1 replay(s)
 ; of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State0A_Fusion_Cursor_Tbl51CA::
     dw $0c0b
 
+
+; ================================================================================================================
+; Compose_Fusion_ReadKeys
+; -- cross-references, generated from the code --
+; Called by: Mode17_State0A_Fusion_Cursor
+; Reads: hKeysNew, wCompose2Cursor
+; Writes: wCompose2Cursor
+; ================================================================================================================
 ; C
 Compose_Fusion_ReadKeys::
     ldh a, [hKeysNew]                             ; $51CC
@@ -2479,6 +3213,14 @@ jr_006_51f3:
     ret                                           ; $51F6
 
 
+
+; ================================================================================================================
+; Compose_Fusion_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode17_State0A_Fusion_Cursor
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: hFrameCounter, wCompose2Cursor
+; ================================================================================================================
 ; C
 Compose_Fusion_DrawCursor::
     ld a, [wCompose2Cursor]                       ; $51F7
@@ -2500,11 +3242,28 @@ Compose_Fusion_DrawCursor::
     ret                                           ; $5215
 
 
+
+; ================================================================================================================
+; Compose_Fusion_DrawCursor_Tbl5216
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Compose_Fusion_DrawCursor
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Compose_Fusion_DrawCursor. L3 pass 2026-10-26: read in BGB in 4 replay(s) of
 ; the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_Fusion_DrawCursor_Tbl5216::
     db $28, $08, $28, $78
 
+
+; ================================================================================================================
+; Mode17_State0B_Fusion_Pick1
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadHalf0,
+;     Compose_LoadPhotoThumb, Compose_StepPhoto
+; Reads: hKeysHeld, wCompose2Photos
+; Takes the address of: wCompose2Photos
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C
 Mode17_State0B_Fusion_Pick1::
     call Compose_DrawLayoutCursor                 ; $521A
@@ -2533,12 +3292,29 @@ jr_006_5233:
     ret                                           ; $5250
 
 
+
+; ================================================================================================================
+; Mode17_State0B_Fusion_Pick1_PtrTbl5251
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode17_State0B_Fusion_Pick1
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State0B_Fusion_Pick1. L3 pass 2026-10-26: read in BGB in 1
 ; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State0B_Fusion_Pick1_PtrTbl5251::
     dw $4a49
     dw $4a4b
 
+
+; ================================================================================================================
+; Mode17_State0C_Fusion_Pick2
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadHalf1,
+;     Compose_LoadPhotoThumb, Compose_StepPhoto
+; Reads: hKeysHeld, wCompose2Photos
+; Takes the address of: wCompose2Photos
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C
 Mode17_State0C_Fusion_Pick2::
     call Compose_DrawLayoutCursor                 ; $5255
@@ -2567,6 +3343,13 @@ jr_006_526e:
     ret                                           ; $528B
 
 
+
+; ================================================================================================================
+; Mode17_State0C_Fusion_Pick2_PtrTbl528C
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode17_State0C_Fusion_Pick2
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Mode17_State0C_Fusion_Pick2. L3 pass 2026-10-26: not reached by the 206
 ; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
 ; mode 17)
@@ -2574,6 +3357,14 @@ Mode17_State0C_Fusion_Pick2_PtrTbl528C::
     dw $504f
     dw $5051
 
+
+; ================================================================================================================
+; Mode17_State0D_Fusion_Confirm
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawLayoutCursor, Compose_Fusion_DrawMakeBlink
+; Reads: hKeysNew, wPhotoCount
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C
 Mode17_State0D_Fusion_Confirm::
     call Compose_DrawLayoutCursor                 ; $5290
@@ -2614,6 +3405,14 @@ jr_006_52c7:
     ret                                           ; $52D6
 
 
+
+; ================================================================================================================
+; Compose_Fusion_DrawMakeBlink
+; -- cross-references, generated from the code --
+; Called by: Mode17_State0D_Fusion_Confirm
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 17
 ; (roms/jp_rev_a/experiments/l3_names/)
 Compose_Fusion_DrawMakeBlink::
@@ -2627,6 +3426,16 @@ Compose_Fusion_DrawMakeBlink::
     ret                                           ; $52E4
 
 
+
+; ================================================================================================================
+; Mode17_State0E_Fusion_Build
+; -- cross-references, generated from the code --
+; Calls: Compose_BuildFusion, Compose_DrawFreeCount, Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow,
+;     Pal_FadeIn
+; Writes: hLycShadowSplit1, hSplit1Latch, hStatHandlerIndex, wPaletteTarget
+; Takes the address of: hStatShadow
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Mode17_State0E_Fusion_Build::
@@ -2663,6 +3472,16 @@ Mode17_State0E_Fusion_Build::
     ret                                           ; $535C
 
 
+
+; ================================================================================================================
+; Mode17_State0F_Fusion_Result
+; -- cross-references, generated from the code --
+; Calls: Compose_DrawJitter, Photo_SaveShot_Far, Snd_PlayTagDigits, Vram_CopyFromBank_4, Wait_Frames
+; Reads: hKeysNew
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoImage
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C
 Mode17_State0F_Fusion_Result::
     call Compose_DrawJitter                       ; $535D
@@ -2702,6 +3521,13 @@ jr_006_53a6:
     ret                                           ; $53C2
 
 
+
+; ================================================================================================================
+; Mode17_State10_Leave
+; -- cross-references, generated from the code --
+; Writes: wMode
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: back to mode 03
 Mode17_State10_Leave::
     ld a, MODE_SPECIAL_MENU                       ; $53C3
@@ -2711,6 +3537,13 @@ Mode17_State10_Leave::
     ret                                           ; $53D3
 
 
+
+; ================================================================================================================
+; Mode17_State11_ResultPrepare
+; -- cross-references, generated from the code --
+; Writes: wResultMsgId, wSubstate
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: message for the result screen
 Mode17_State11_ResultPrepare::
     screen_off                                    ; $53D4
@@ -2723,6 +3556,14 @@ Mode17_State11_ResultPrepare::
     ret                                           ; $53F1
 
 
+
+; ================================================================================================================
+; Mode17_State12_ResultScreen
+; -- cross-references, generated from the code --
+; Calls: ResultScreen_Far
+; Writes: hFarcallAArg
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C: far call 09:7290
 Mode17_State12_ResultScreen::
     ldh [hFarcallAArg], a                         ; $53F2
@@ -2730,12 +3571,28 @@ Mode17_State12_ResultScreen::
     ret                                           ; $53FC
 
 
+
+; ================================================================================================================
+; Mode17_State13_Restart
+; -- cross-references, generated from the code --
+; Listed in: Mode17_StateTable
+; ================================================================================================================
 ; C
 Mode17_State13_Restart::
     set_state STATE_17_INIT                       ; $53FD
     ret                                           ; $5402
 
 
+
+; ================================================================================================================
+; Compose_LoadQuad0
+; -- cross-references, generated from the code --
+; Called by: Compose_DrawLayoutPreview, Mode17_State03_Split_Pick1
+; Calls: Img_ReduceQuadrantTo4x4Tiles, Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: wCompose4Photos
+; Writes: hFarcallAArg
+; Takes the address of: wThumbGrid
+; ================================================================================================================
 ; C: reduces picture 1 into its quadrant tiles
 Compose_LoadQuad0::
     ld a, [wCompose4Photos]                       ; $5403
@@ -2787,6 +3644,16 @@ Compose_LoadQuad0::
     ret                                           ; $547F
 
 
+
+; ================================================================================================================
+; Compose_LoadQuad1
+; -- cross-references, generated from the code --
+; Called by: Compose_DrawLayoutPreview, Mode17_State04_Split_Pick2
+; Calls: Img_ReduceQuadrantTo4x4Tiles, Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: wCompose4Photos
+; Writes: hFarcallAArg
+; Takes the address of: wThumbGrid
+; ================================================================================================================
 ; C
 Compose_LoadQuad1::
     ld a, [wCompose4Photos + $1]                  ; $5480
@@ -2840,6 +3707,16 @@ Compose_LoadQuad1::
     ret                                           ; $5500
 
 
+
+; ================================================================================================================
+; Compose_LoadQuad2
+; -- cross-references, generated from the code --
+; Called by: Compose_DrawLayoutPreview, Mode17_State05_Split_Pick3
+; Calls: Img_ReduceQuadrantTo4x4Tiles, Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: wCompose4Photos
+; Writes: hFarcallAArg
+; Takes the address of: wThumbGrid
+; ================================================================================================================
 ; C
 Compose_LoadQuad2::
     ld a, [wCompose4Photos + $2]                  ; $5501
@@ -2893,6 +3770,16 @@ Compose_LoadQuad2::
     ret                                           ; $5581
 
 
+
+; ================================================================================================================
+; Compose_LoadQuad3
+; -- cross-references, generated from the code --
+; Called by: Compose_DrawLayoutPreview, Mode17_State06_Split_Pick4
+; Calls: Img_ReduceQuadrantTo4x4Tiles, Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: wCompose4Photos
+; Writes: hFarcallAArg
+; Takes the address of: wThumbGrid
+; ================================================================================================================
 ; C
 Compose_LoadQuad3::
     ld a, [wCompose4Photos + $3]                  ; $5582
@@ -2946,6 +3833,16 @@ Compose_LoadQuad3::
     ret                                           ; $5602
 
 
+
+; ================================================================================================================
+; Compose_LoadHalf0
+; -- cross-references, generated from the code --
+; Called by: Compose_DrawLayoutPreview, Mode17_State0B_Fusion_Pick1
+; Calls: Compose_WriteTilePair, Img_ReduceHalfTo224Wide, Photo_GetSramAddress_Far
+; Reads: wCompose2Photos
+; Writes: hFarcallAArg
+; Takes the address of: wReducedRows
+; ================================================================================================================
 ; C: reduces picture 1 into the left half of the fusion
 Compose_LoadHalf0::
     ld a, [wCompose2Photos]                       ; $5603
@@ -2979,6 +3876,13 @@ jr_006_5630:
     ret                                           ; $5636
 
 
+
+; ================================================================================================================
+; Compose_WriteTilePair
+; -- cross-references, generated from the code --
+; Called by: Compose_LoadHalf0
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
 ; (roms/jp_rev_a/experiments/l3_names/)
 Compose_WriteTilePair::
@@ -2995,6 +3899,16 @@ Compose_WriteTilePair::
     ret                                           ; $5645
 
 
+
+; ================================================================================================================
+; Compose_LoadHalf1
+; -- cross-references, generated from the code --
+; Called by: Compose_DrawLayoutPreview, Mode17_State0C_Fusion_Pick2
+; Calls: Compose_WriteTilePairB, Img_ReduceHalfTo224Wide, Photo_GetSramAddress_Far
+; Reads: wCompose2Photos
+; Writes: hFarcallAArg
+; Takes the address of: wReducedRows
+; ================================================================================================================
 ; C
 Compose_LoadHalf1::
     ld a, [wCompose2Photos + $1]                  ; $5646
@@ -3032,6 +3946,13 @@ jr_006_5677:
     ret                                           ; $567D
 
 
+
+; ================================================================================================================
+; Compose_WriteTilePairB
+; -- cross-references, generated from the code --
+; Called by: Compose_LoadHalf1
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
 ; (roms/jp_rev_a/experiments/l3_names/)
 Compose_WriteTilePairB::
@@ -3048,6 +3969,15 @@ Compose_WriteTilePairB::
     ret                                           ; $568C
 
 
+
+; ================================================================================================================
+; Compose_DrawPhotoNumber
+; -- cross-references, generated from the code --
+; Called by: Mode17_State02_Split_Cursor, Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2,
+;     Mode17_State05_Split_Pick3, Mode17_State06_Split_Pick4, Mode17_State0A_Fusion_Cursor,
+;     Mode17_State0B_Fusion_Pick1, Mode17_State0C_Fusion_Pick2
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C
 Compose_DrawPhotoNumber::
     push af                                       ; $568D
@@ -3104,6 +4034,16 @@ jr_006_56a2:
     ret                                           ; $56E2
 
 
+
+; ================================================================================================================
+; Compose_LoadPhotoThumb
+; -- cross-references, generated from the code --
+; Called by: Compose_DrawLayoutPreview, Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2,
+;     Mode17_State05_Split_Pick3, Mode17_State06_Split_Pick4, Mode17_State0B_Fusion_Pick1,
+;     Mode17_State0C_Fusion_Pick2
+; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: far 02:517B photo to buffer then tiles
 Compose_LoadPhotoThumb::
     push de                                       ; $56E3
@@ -3171,6 +4111,15 @@ jr_006_5733:
     ret                                           ; $573E
 
 
+
+; ================================================================================================================
+; Compose_StepPhoto
+; -- cross-references, generated from the code --
+; Called by: Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2, Mode17_State05_Split_Pick3,
+;     Mode17_State06_Split_Pick4, Mode17_State0B_Fusion_Pick1, Mode17_State0C_Fusion_Pick2
+; Reads: wStockPictureCount
+; Takes the address of: hKeysRepeatSticky
+; ================================================================================================================
 ; C: Left / Right steps the picture index (own pictures then stock)
 Compose_StepPhoto::
     push af                                       ; $573F
@@ -3205,6 +4154,15 @@ jr_006_575a:
     ret                                           ; $576A
 
 
+
+; ================================================================================================================
+; Compose_DrawPhotoCursor
+; -- cross-references, generated from the code --
+; Called by: Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2, Mode17_State05_Split_Pick3,
+;     Mode17_State06_Split_Pick4, Mode17_State0B_Fusion_Pick1, Mode17_State0C_Fusion_Pick2
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 16 replay(s) of the organic corpus, modes 17
 ; (roms/jp_rev_a/experiments/l3_names/)
 Compose_DrawPhotoCursor::
@@ -3220,6 +4178,14 @@ Compose_DrawPhotoCursor::
     ret                                           ; $577B
 
 
+
+; ================================================================================================================
+; Compose_BuildFusion
+; -- cross-references, generated from the code --
+; Called by: Mode17_State0E_Fusion_Build
+; Calls: Compose_FusionMerge, Compose_FusionReduceLeft, Vram_CopyFromBank
+; Takes the address of: wBlendRows
+; ================================================================================================================
 ; C
 Compose_BuildFusion::
     ld bc, $0e00                                  ; $577C
@@ -3249,11 +4215,28 @@ jr_006_577f:
     ret                                           ; $57A3
 
 
+
+; ================================================================================================================
+; Compose_BuildFusion_Tbl57A4
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: Compose_BuildFusion
+; ================================================================================================================
 ; C: auto: 14 bytes, bytes; referenced by Compose_BuildFusion. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 17)
 Compose_BuildFusion_Tbl57A4::
     db $90, $91, $92, $93, $94, $95, $96, $97, $88, $80, $81, $82, $83, $84
 
+
+; ================================================================================================================
+; Compose_FusionReduceLeft
+; -- cross-references, generated from the code --
+; Called by: Compose_BuildFusion
+; Calls: Mem_CopyFromBank, Photo_GetSramAddress_Far
+; Reads: wCompose2Photos
+; Writes: hFarcallAArg
+; Takes the address of: wBlendRows
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Compose_FusionReduceLeft::
@@ -3278,6 +4261,15 @@ Compose_FusionReduceLeft::
     ret                                           ; $57E4
 
 
+
+; ================================================================================================================
+; Compose_FusionMerge
+; -- cross-references, generated from the code --
+; Called by: Compose_BuildFusion
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Takes the address of: wBlendRows
+; ================================================================================================================
 ; C: 2:1 reduction of the rows (mask $55 / $80). L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Compose_FusionMerge::
@@ -3372,6 +4364,15 @@ jr_006_57f1:
     ret                                           ; $585F
 
 
+
+; ================================================================================================================
+; Compose_BuildSplit
+; -- cross-references, generated from the code --
+; Called by: Mode17_State08_Split_Build
+; Calls: Compose_SplitQuadrant, Vram_CopyFromBank
+; Reads: wCompose4Photos
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: four quadrants into the composite buffer
 Compose_BuildSplit::
     ld a, [wCompose4Photos]                       ; $5860
@@ -3404,6 +4405,15 @@ Compose_BuildSplit::
     ret                                           ; $58AE
 
 
+
+; ================================================================================================================
+; Compose_SplitQuadrant
+; -- cross-references, generated from the code --
+; Called by: Compose_BuildSplit
+; Calls: Mem_CopyFromBank, Photo_GetSramAddress_Far
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Compose_SplitQuadrant::
@@ -3447,6 +4457,14 @@ jr_006_58da:
     ret                                           ; $58DF
 
 
+
+; ================================================================================================================
+; Compose_DrawFreeCount
+; -- cross-references, generated from the code --
+; Called by: Mode17_State08_Split_Build, Mode17_State0E_Fusion_Build
+; Calls: Vram_CopyFromBank
+; Reads: wPhotoCount
+; ================================================================================================================
 ; C: photo_count + 1 as digits. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs
 ; of the core emulator (coverage/results/merged_state/cov.npz)
 Compose_DrawFreeCount::
@@ -3489,6 +4507,15 @@ jr_006_58ef:
     ret                                           ; $5920
 
 
+
+; ================================================================================================================
+; Compose_DrawJitter
+; -- cross-references, generated from the code --
+; Called by: Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result
+; Calls: Oam_AddMeta_B01_5D2B, Rng_Next
+; Reads: hFrameCounter, wJitterX, wJitterY, wShootVariant
+; Writes: wJitterX, wJitterY
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Compose_DrawJitter::
@@ -3541,11 +4568,25 @@ jr_006_5933:
     ret                                           ; $597C
 
 
+
+; ================================================================================================================
+; Mode18_PanoramaPrint
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 18: PANORAMA print
 Mode18_PanoramaPrint::
     ld a, [wState]                                ; $597D
     rst Rst18_JumpTable                           ; $5980
 
+
+; ================================================================================================================
+; Mode18_StateTable
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 4 states; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through
 ; the byte map)
 Mode18_StateTable::
@@ -3554,6 +4595,15 @@ Mode18_StateTable::
     dw Mode18_State02_PickLast
     dw Mode18_State03_PrintOrCancel
 
+
+; ================================================================================================================
+; Mode18_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mode18_DrawArrows, Mode18_DrawThumbFrame, Mode18_LoadAllThumbs, Pal_FadeIn
+; Reads: wBurstPhotos, wOpt3ToggleB
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wSelCursorFrame, wSelCursorTick, wSelSlot
+; Listed in: Mode18_StateTable
+; ================================================================================================================
 ; C
 Mode18_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $5989
@@ -3599,6 +4649,15 @@ jr_006_5a10:
     ret                                           ; $5A15
 
 
+
+; ================================================================================================================
+; Mode18_State01_PickFirst
+; -- cross-references, generated from the code --
+; Calls: Mode18_DrawArrows, Mode18_Pick1_DrawCursor, Mode18_Pick1_Input, Snd_Sfx1
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode18_StateTable
+; ================================================================================================================
 ; C
 Mode18_State01_PickFirst::
     call Mode18_Pick1_Input                       ; $5A16
@@ -3623,6 +4682,15 @@ Mode18_State01_PickFirst::
     ret                                           ; $5A3E
 
 
+
+; ================================================================================================================
+; Mode18_State02_PickLast
+; -- cross-references, generated from the code --
+; Calls: Mode18_DrawArrows, Mode18_Pick2_DrawCursor, Mode18_Pick2_Input, Snd_Sfx1
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode18_StateTable
+; ================================================================================================================
 ; C
 Mode18_State02_PickLast::
     call Mode18_Pick2_Input                       ; $5A3F
@@ -3647,6 +4715,15 @@ Mode18_State02_PickLast::
     ret                                           ; $5A66
 
 
+
+; ================================================================================================================
+; Mode18_State03_PrintOrCancel
+; -- cross-references, generated from the code --
+; Calls: Mode18_DrawArrows, Mode18_DrawCancelLabel, Mode18_DrawPrintLabel, Mode18_StartPrint, Oam_HideUnused
+; Reads: hFrameCounter, wAbResult
+; Writes: wMode
+; Listed in: Mode18_StateTable
+; ================================================================================================================
 ; C: A prints the strip; B cancels
 Mode18_State03_PrintOrCancel::
     ld a, [wAbResult]                             ; $5A67
@@ -3697,6 +4774,13 @@ jr_006_5a99:
     ret                                           ; $5ABC
 
 
+
+; ================================================================================================================
+; Mode18_DrawPrintLabel
+; -- cross-references, generated from the code --
+; Called by: Mode18_State03_PrintOrCancel
+; Calls: Oam_AddMeta_B02_52BD
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (56 hits in 3 runs: 18:03 x56;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_DrawPrintLabel::
@@ -3706,6 +4790,13 @@ Mode18_DrawPrintLabel::
     ret                                           ; $5AC5
 
 
+
+; ================================================================================================================
+; Mode18_DrawCancelLabel
+; -- cross-references, generated from the code --
+; Called by: Mode18_State03_PrintOrCancel
+; Calls: Oam_AddMeta_B02_52BD
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (50 hits in 4 runs: 18:03 x50;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_DrawCancelLabel::
@@ -3715,6 +4806,16 @@ Mode18_DrawCancelLabel::
     ret                                           ; $5ACE
 
 
+
+; ================================================================================================================
+; Mode18_StartPrint
+; -- cross-references, generated from the code --
+; Called by: Mode18_State03_PrintOrCancel
+; Calls: Photo_GetSramAddress_Far
+; Reads: wOpt3ToggleB
+; Writes: hFarcallAArg, wPrintCustomMargin, wPrintLayoutType, wPrintPages, wPrintReturnIdx
+; Takes the address of: wBurstPhotos, wPrintSrcTable
+; ================================================================================================================
 ; C: fills print_src_table and calls the print job
 Mode18_StartPrint::
     ld hl, wBurstPhotos + $3                      ; $5ACF
@@ -3773,6 +4874,15 @@ jr_006_5b02:
     ret                                           ; $5B1B
 
 
+
+; ================================================================================================================
+; Mode18_Pick1_Input
+; -- cross-references, generated from the code --
+; Called by: Mode18_State01_PickFirst
+; Calls: Mode18_DrawThumbFrame, Mode18_LoadThumb, Mode18_Pick1_Left, Mode18_Pick1_Right
+; Reads: hKeysNewRepeat, wStockPictureCount
+; Takes the address of: wBurstPhotos, wSelSlot
+; ================================================================================================================
 ; C
 Mode18_Pick1_Input::
     ld a, [wStockPictureCount]                    ; $5B1C
@@ -3803,6 +4913,12 @@ jr_006_5b3d:
     ret                                           ; $5B44
 
 
+
+; ================================================================================================================
+; Mode18_Pick1_Left
+; -- cross-references, generated from the code --
+; Called by: Mode18_Pick1_Input
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick1_Left::
@@ -3829,6 +4945,12 @@ jr_006_5b54:
     ret                                           ; $5B62
 
 
+
+; ================================================================================================================
+; Mode18_Pick1_Right
+; -- cross-references, generated from the code --
+; Called by: Mode18_Pick1_Input
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick1_Right::
@@ -3858,6 +4980,15 @@ jr_006_5b75:
     ret                                           ; $5B84
 
 
+
+; ================================================================================================================
+; Mode18_Pick2_Input
+; -- cross-references, generated from the code --
+; Called by: Mode18_State02_PickLast
+; Calls: Mode18_DrawThumbFrame, Mode18_LoadThumb, Mode18_Pick2_Down, Mode18_Pick2_Up
+; Reads: hKeysNewRepeat, wStockPictureCount
+; Takes the address of: wBurstPhotos, wSelSlot
+; ================================================================================================================
 ; C
 Mode18_Pick2_Input::
     ld a, [wStockPictureCount]                    ; $5B85
@@ -3888,6 +5019,12 @@ jr_006_5ba6:
     ret                                           ; $5BAD
 
 
+
+; ================================================================================================================
+; Mode18_Pick2_Up
+; -- cross-references, generated from the code --
+; Called by: Mode18_Pick2_Input
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick2_Up::
@@ -3914,6 +5051,12 @@ jr_006_5bbd:
     ret                                           ; $5BCB
 
 
+
+; ================================================================================================================
+; Mode18_Pick2_Down
+; -- cross-references, generated from the code --
+; Called by: Mode18_Pick2_Input
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick2_Down::
@@ -3943,6 +5086,15 @@ jr_006_5bde:
     ret                                           ; $5BED
 
 
+
+; ================================================================================================================
+; Mode18_Pick1_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode18_State01_PickFirst
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: wSelCursorFrame, wSelCursorTick, wSelSlot
+; Writes: wSelCursorFrame, wSelCursorTick
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (1048 hits in 8 runs: 18:01 x1048;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick1_DrawCursor::
@@ -3985,16 +5137,39 @@ jr_006_5c20:
     ret                                           ; $5C24
 
 
+
+; ================================================================================================================
+; Mode18_Pick1_SlotPosTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode18_Pick1_DrawCursor
+; ================================================================================================================
 ; C: 4 x {y; x} of the slot cursor of the first panorama pick: one row, y = $18, x = $10 / $30 / $50 / $70, indexed by
 ; wSelSlot in Mode18_Pick1_DrawCursor (06:5C07) (read 2026-10-25)
 Mode18_Pick1_SlotPosTbl::
     db $18, $10, $18, $30, $18, $50, $18, $70
 
+
+; ================================================================================================================
+; Mode18_Pick1_CursorAnimTbl
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; Address taken by: Mode18_Pick1_DrawCursor
+; ================================================================================================================
 ; C: {OAM list id; ticks} x 3 = $54, $55, $56, 5 ticks each, then $FF (loop to frame 0): frame wSelCursorFrame, tick
 ; wSelCursorTick (06:5C16) (read 2026-10-25)
 Mode18_Pick1_CursorAnimTbl::
     db $54, $05, $55, $05, $56, $05, $ff
 
+
+; ================================================================================================================
+; Mode18_Pick2_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode18_State02_PickLast
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: wSelCursorFrame, wSelCursorTick, wSelSlot
+; Writes: wSelCursorFrame, wSelCursorTick
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (6900 hits in 3 runs: 18:02 x6900;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick2_DrawCursor::
@@ -4037,6 +5212,13 @@ jr_006_5c66:
     ret                                           ; $5C6A
 
 
+
+; ================================================================================================================
+; Mode18_Pick2_SlotPosTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode18_Pick2_DrawCursor
+; ================================================================================================================
 ; C: 4 x {y; x} of the slot cursor of the second panorama pick: one column, x = $70, y = $18 / $34 / $50 / $6C,
 ; indexed by wSelSlot in Mode18_Pick2_DrawCursor (06:5C4D); byte pairs, not words (read 2026-10-25)
 Mode18_Pick2_SlotPosTbl::
@@ -4045,11 +5227,25 @@ Mode18_Pick2_SlotPosTbl::
     dw $7050
     dw $706c
 
+
+; ================================================================================================================
+; Mode18_Pick2_CursorAnimTbl
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; Address taken by: Mode18_Pick2_DrawCursor
+; ================================================================================================================
 ; C: {OAM list id; ticks} x 3 = $57, $58, $59, 5 ticks each, then $FF (loop): read by Mode18_Pick2_DrawCursor
 ; (06:5C5C) (read 2026-10-25)
 Mode18_Pick2_CursorAnimTbl::
     db $57, $05, $58, $05, $59, $05, $ff
 
+
+; ================================================================================================================
+; Mode18_DrawArrows
+; -- cross-references, generated from the code --
+; Called by: Mode18_State00_Init, Mode18_State01_PickFirst, Mode18_State02_PickLast, Mode18_State03_PrintOrCancel
+; Calls: Oam_AddMeta_B02_52BD
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (16140 hits in 9 runs: 18:00 x28 18:01 x2096 18:02 x13800
 ; 18:03 x216; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_DrawArrows::
@@ -4062,6 +5258,14 @@ Mode18_DrawArrows::
     ret                                           ; $5C8A
 
 
+
+; ================================================================================================================
+; Mode18_LoadAllThumbs
+; -- cross-references, generated from the code --
+; Called by: Mode18_State00_Init
+; Calls: Mode18_LoadThumb
+; Takes the address of: wBurstPhotos
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (28 hits in 9 runs: 18:00 x28;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_LoadAllThumbs::
@@ -4084,6 +5288,15 @@ jr_006_5c90:
     ret                                           ; $5CA0
 
 
+
+; ================================================================================================================
+; Mode18_LoadThumb
+; -- cross-references, generated from the code --
+; Called by: Mode18_LoadAllThumbs, Mode18_Pick1_Input, Mode18_Pick2_Input
+; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: wOpt3ToggleB
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C
 Mode18_LoadThumb::
     push bc                                       ; $5CA1
@@ -4199,6 +5412,13 @@ jr_006_5d2b:
     ret                                           ; $5D32
 
 
+
+; ================================================================================================================
+; Mode18_LoadThumb_Tbl5D33
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Mode18_LoadThumb
+; ================================================================================================================
 ; C: 2 sets x 4 words ([$D5EA] x 8 + 2 x thumbnail): the VRAM destination of each thumbnail, $9200 $9300 $9400 $9500 /
 ; $9500 $8D00 $9600 $8E00; the sources are the records of Mode18_LoadThumb_Tbl5D54 (read 2026-10-19)
 Mode18_LoadThumb_Tbl5D33::
@@ -4211,6 +5431,13 @@ Mode18_LoadThumb_Tbl5D33::
     dw $9600
     dw $8e00
 
+
+; ================================================================================================================
+; Mode18_LoadThumb_Tbl5D43
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: Mode18_LoadThumb
+; ================================================================================================================
 ; C: 2 sets x 4 records {lo; hi; bank} (index [$D5EA] x 4 + thumbnail): $C8 B copied to the matching word of
 ; Mode18_LoadThumb_Tbl5D44: 11:7200 7300 7400 7500 / 11:7500 7D00 7600 7E00 (the Gfx_11_*_Icon06_5D54 rows)
 Mode18_LoadThumb_Tbl5D43::
@@ -4223,6 +5450,13 @@ Mode18_LoadThumb_Tbl5D43::
     dwb Gfx_11_7600_Icon06_5D43
     dwb Gfx_11_7E00_Icon06_5D43
 
+
+; ================================================================================================================
+; Mode18_DrawThumbFrame
+; -- cross-references, generated from the code --
+; Called by: Mode18_Pick1_Input, Mode18_Pick2_Input, Mode18_State00_Init
+; Calls: Mode18_LoadTileIndexed, Vram_CopyFromBank
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (44 hits in 9 runs: 18:00 x28 18:01 x16;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_DrawThumbFrame::
@@ -4281,6 +5515,13 @@ jr_006_5da4:
     ret                                           ; $5DC5
 
 
+
+; ================================================================================================================
+; Mode18_LoadTileIndexed
+; -- cross-references, generated from the code --
+; Called by: Mode18_DrawThumbFrame
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (78 hits in 3 runs: 18:00 x30 18:01 x48;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_LoadTileIndexed::
@@ -4294,11 +5535,25 @@ Mode18_LoadTileIndexed::
     ret                                           ; $5DD4
 
 
+
+; ================================================================================================================
+; Mode14_ShootLiveView
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 14: live view and shutter
 Mode14_ShootLiveView::
     ld a, [wState]                                ; $5DD5
     rst Rst18_JumpTable                           ; $5DD8
 
+
+; ================================================================================================================
+; Mode14_StateTable
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 13 states; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps
 ; through the byte map)
 Mode14_StateTable::
@@ -4316,6 +5571,18 @@ Mode14_StateTable::
     dw Mode14_State0B_ResultScreen
     dw Mode14_State0C_Reinit
 
+
+; ================================================================================================================
+; Mode14_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Cam_SetGainContrast, Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Mem_Zero,
+;     Pal_FadeIn, Shoot_ClearEffectTiles (+ 3 more)
+; Reads: wCamA000Shadow, wIntervalShots, wShootVariant
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex,
+;     wBurstCount (+ 11 more)
+; Takes the address of: hStatShadow, wPhotoImage
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C: sets up the live view; the sensor and the options
 Mode14_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $5DF3
@@ -4432,6 +5699,15 @@ jr_006_5f71:
     ret                                           ; $5F79
 
 
+
+; ================================================================================================================
+; Cam_SetGainContrast
+; -- cross-references, generated from the code --
+; Called by: Mode14_State00_Init
+; Calls: Cam_FarStub_BuildDitherMatrix
+; Reads: wCamContrastRow, wCamGainSel
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: A far call to bank 0A with gain and contrast row
 Cam_SetGainContrast::
     ld a, [wCamContrastRow]                       ; $5F7A
@@ -4443,6 +5719,18 @@ Cam_SetGainContrast::
     ret                                           ; $5F8C
 
 
+
+; ================================================================================================================
+; Mode14_State01_LiveView
+; -- cross-references, generated from the code --
+; Calls: Cam_FarStub_MainDispatch, Img_AndMaskTiles_Bank27, Shoot_BrightnessKeys, Shoot_BrightnessMarkAddr,
+;     Shoot_CallVariantHandler, Shoot_ContrastKeys, Shoot_DrawBrightnessMark, Shoot_DrawBurstIcon (+ 8 more)
+; Reads: hKeysNewSticky, hVblankCounter, wBurstCount, wCamA000Shadow, wCamBrightnessSetpoint, wPhotoCount,
+;     wShootVariant, wShotsLeft (+ 1 more)
+; Writes: hFarcallAArg, wTimerLastVbl, wTimerRunning
+; Takes the address of: wPhotoImage, wTimerFrames
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C: live view loop: brightness; contrast; shutter; options; timer
 Mode14_State01_LiveView::
     call Shoot_SetupCapture                       ; $5F8D
@@ -4621,6 +5909,13 @@ jr_006_60c0:
     ret                                           ; $60CA
 
 
+
+; ================================================================================================================
+; Mode14_State01_LiveView_OptionKey
+; -- cross-references, generated from the code --
+; Jumped to from: Mode14_State01_LiveView
+; Calls: Shoot_DrawOptionPanel
+; ================================================================================================================
 ; C: bit 2 of $FFA8: sfx 6, draws the option panel and goes to state 4 (the options page) (branch target; code read
 ; 2026-10-19)
 Mode14_State01_LiveView_OptionKey::
@@ -4633,6 +5928,13 @@ Mode14_State01_LiveView_OptionKey::
     ret                                           ; $60DD
 
 
+
+; ================================================================================================================
+; Shoot_CallVariantHandler_Tbl60DE
+; -- cross-references, generated from the code --
+; Data: 88 bytes
+; Address taken by: Shoot_CallVariantHandler, Shoot_SetupCapture
+; ================================================================================================================
 ; C: auto: 88 bytes, bytes; referenced by Shoot_CallVariantHandler, Shoot_SetupCapture. L3 pass 2026-10-26: read in
 ; BGB in 71 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_CallVariantHandler_Tbl60DE::
@@ -4643,6 +5945,14 @@ Shoot_CallVariantHandler_Tbl60DE::
     db $00, $14, $00, $14, $00, $16, $14, $00, $00, $17, $00, $17, $00, $00, $00, $00
     db $00, $00, $00, $00, $09, $0a, $0b, $0c
 
+
+; ================================================================================================================
+; Shoot_BrightnessKeys
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Reads: hKeysHeldSticky, wCamBrightnessSetpoint
+; Writes: wCamBrightnessSetpoint
+; ================================================================================================================
 ; C: Up / Down changes the brightness set point
 Shoot_BrightnessKeys::
     ldh a, [hKeysHeldSticky]                      ; $6136
@@ -4673,6 +5983,15 @@ jr_006_615d:
     ret                                           ; $6160
 
 
+
+; ================================================================================================================
+; Shoot_ContrastKeys
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Calls: Cam_FarStub_BuildDitherMatrix
+; Reads: hKeysRepeatSticky, wCamContrastRow, wCamGainSel
+; Writes: hFarcallAArg, wCamContrastRow
+; ================================================================================================================
 ; C: Left / Right changes contrast / gain
 Shoot_ContrastKeys::
     ldh a, [hKeysRepeatSticky]                    ; $6161
@@ -4708,6 +6027,14 @@ jr_006_6186:
     ret                                           ; $6198
 
 
+
+; ================================================================================================================
+; Shoot_DrawShotsLeft
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Calls: Vram_CopyFromBank
+; Reads: wPhotoCount
+; ================================================================================================================
 ; C: photos left as digits
 Shoot_DrawShotsLeft::
     ld c, $00                                     ; $6199
@@ -4749,6 +6076,13 @@ jr_006_61a8:
     ret                                           ; $61D9
 
 
+
+; ================================================================================================================
+; Shoot_DrawOptionPanel
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView_OptionKey
+; Calls: Oam_ClearShadow, Vram_CopyFromBank
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawOptionPanel::
@@ -4761,6 +6095,14 @@ Shoot_DrawOptionPanel::
     ret                                           ; $6216
 
 
+
+; ================================================================================================================
+; Shoot_RestoreViewScreen
+; -- cross-references, generated from the code --
+; Called by: Mode14_State04_OptionsPage, Mode14_State05_OptionDither, Mode14_State06_OptionShutterSound,
+;     Mode14_State07_OptionFlipEffect, Mode14_State08_OptionPalette
+; Calls: Oam_ClearShadow, Shoot_ClearEffectTiles, Vram_CopyFromBank
+; ================================================================================================================
 ; C: tilemap 24:7960 back to the BG
 Shoot_RestoreViewScreen::
     call Oam_ClearShadow                          ; $6217
@@ -4773,6 +6115,14 @@ Shoot_RestoreViewScreen::
     ret                                           ; $6256
 
 
+
+; ================================================================================================================
+; Shoot_DrawBrightnessMark
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Calls: Math_MulAL, Oam_AddMeta_B01_5D2B
+; Reads: wCamBrightnessSetpoint
+; ================================================================================================================
 ; C: L3 same: the readers here (Mode14_State01_LiveView) are the readers of the same name in the Japanese listing
 Shoot_DrawBrightnessMark::
     ld a, [wCamBrightnessSetpoint]                ; $6257
@@ -4792,6 +6142,14 @@ Shoot_DrawBrightnessMark::
     ret                                           ; $6274
 
 
+
+; ================================================================================================================
+; Shoot_BrightnessMarkAddr
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Calls: Math_MulAL, Oam_AddMeta_B01_5D2B
+; Reads: wCamContrastRow
+; ================================================================================================================
 ; C: from wCamContrastRow: (row - 1) x 200 + 16; called by Mode14_State01_LiveView; 18 of its 19 instructions are the
 ; Japanese ones (code_map same / operand)
 Shoot_BrightnessMarkAddr::
@@ -4816,6 +6174,14 @@ Shoot_BrightnessMarkAddr::
     ret                                           ; $6299
 
 
+
+; ================================================================================================================
+; Shoot_DrawVariantIcon
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Calls: Shoot_DrawIconBits
+; Reads: hFrameCounter, wShootVariant
+; ================================================================================================================
 ; C: icon of the effect for variants >= 11
 Shoot_DrawVariantIcon::
     ld a, [wShootVariant]                         ; $629A
@@ -4846,6 +6212,13 @@ Shoot_DrawVariantIcon::
     inc e                                         ; $62C4
     inc e                                         ; $62C5
 
+
+; ================================================================================================================
+; Shoot_DrawIconBits
+; -- cross-references, generated from the code --
+; Called by: Shoot_DrawVariantIcon
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawIconBits::
@@ -4868,6 +6241,13 @@ jr_006_62d5:
     ret                                           ; $62D8
 
 
+
+; ================================================================================================================
+; Shoot_DrawVariantIcon_Tbl62D9
+; -- cross-references, generated from the code --
+; Data: 66 bytes
+; Address taken by: Shoot_DrawVariantIcon
+; ================================================================================================================
 ; C: auto: 66 bytes, bytes; referenced by Shoot_DrawVariantIcon. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawVariantIcon_Tbl62D9::
@@ -4877,6 +6257,14 @@ Shoot_DrawVariantIcon_Tbl62D9::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $03, $00, $34, $4f
     db $46, $57
 
+
+; ================================================================================================================
+; Shoot_DrawBurstIcon
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: wShootVariant
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawBurstIcon::
@@ -4904,6 +6292,15 @@ jr_006_6330:
     ret                                           ; $6338
 
 
+
+; ================================================================================================================
+; Mode14_State02_Shutter
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, Shoot_DrawTimerJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
+; Reads: hKeysNew, hVblankCounter, wShootVariant
+; Writes: wShootPhase, wTimerLastVbl, wTimerRunning
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C: shutter button / self-timer countdown
 Mode14_State02_Shutter::
     call Shoot_DrawTimerJitter                    ; $6339
@@ -4955,6 +6352,13 @@ jr_006_6383:
     ret                                           ; $638B
 
 
+
+; ================================================================================================================
+; Mode14_State02_Shutter_JumpTbl638C
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode14_State02_Shutter
+; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by Mode14_State02_Shutter. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 14); C: the Japanese bytes with relocated pointers only (every differing ...
@@ -4964,6 +6368,15 @@ Mode14_State02_Shutter_JumpTbl638C::
     dw Shoot_ShutterVariant2
     dw Shoot_ShutterVariant3
 
+
+; ================================================================================================================
+; Shoot_ShutterVariant0
+; -- cross-references, generated from the code --
+; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadVariantScreen, Shoot_ResetTimer, Snd_PlayTagDigits
+; Reads: hVblankCounter, wShootVariant
+; Writes: hFarcallAArg, wTimerLastVbl, wTimerRunning
+; Listed in: Mode14_State02_Shutter_JumpTbl638C
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_ShutterVariant0::
@@ -4987,6 +6400,16 @@ jr_006_63b7:
     ret                                           ; $63BF
 
 
+
+; ================================================================================================================
+; Shoot_ShutterVariant1
+; -- cross-references, generated from the code --
+; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadBurstIcons, Shoot_LoadVariantScreen, Snd_PlayTagDigits
+; Reads: wBurstCount, wPhotoCount
+; Writes: hFarcallAArg, wBurstCount
+; Takes the address of: wBurstPhotos
+; Listed in: Mode14_State02_Shutter_JumpTbl638C
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_ShutterVariant1::
@@ -5021,6 +6444,16 @@ jr_006_63f8:
     ret                                           ; $63FD
 
 
+
+; ================================================================================================================
+; Shoot_ShutterVariant2
+; -- cross-references, generated from the code --
+; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadBurstIcons, Shoot_LoadVariantScreen, Snd_PlayTagDigits
+; Reads: wBurstCount, wPhotoCount
+; Writes: hFarcallAArg, wBurstCount
+; Takes the address of: wBurstPhotos
+; Listed in: Mode14_State02_Shutter_JumpTbl638C
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_ShutterVariant2::
@@ -5055,6 +6488,14 @@ jr_006_6436:
     ret                                           ; $643B
 
 
+
+; ================================================================================================================
+; Shoot_ShutterVariant3
+; -- cross-references, generated from the code --
+; Calls: GameFace_Store_Far
+; Writes: hFarcallAArg
+; Listed in: Mode14_State02_Shutter_JumpTbl638C
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_ShutterVariant3::
@@ -5064,6 +6505,15 @@ Shoot_ShutterVariant3::
     ret                                           ; $644B
 
 
+
+; ================================================================================================================
+; Shoot_DrawTimerJitter
+; -- cross-references, generated from the code --
+; Called by: Mode14_State02_Shutter
+; Calls: Oam_AddMeta_B01_5D2B, Rng_Next
+; Reads: hFrameCounter, wJitterX, wJitterY, wShootVariant
+; Writes: wJitterX, wJitterY
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawTimerJitter::
@@ -5129,6 +6579,17 @@ jr_006_647d:
     ret                                           ; $64B6
 
 
+
+; ================================================================================================================
+; Mode14_State03_Shot
+; -- cross-references, generated from the code --
+; Calls: Counters_IncTaken, Oam_ClearShadow, Oam_HideUnused, Photo_SaveShot_Far, Shoot_DrawShotJitter,
+;     Shoot_LoadVariantScreen, Shoot_ResetTimer, Wait_Frames
+; Reads: hVblankCounter, wPhotoCount, wShootVariant
+; Writes: hFarcallAArg, wShotsLeft, wTimerLastVbl, wTimerRunning
+; Takes the address of: wIntervalShots, wShotsLeft
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C: a shot was taken: saves and counts
 Mode14_State03_Shot::
     call Shoot_DrawShotJitter                     ; $64B7
@@ -5181,6 +6642,15 @@ jr_006_650b:
     ret                                           ; $6513
 
 
+
+; ================================================================================================================
+; Shoot_DrawShotJitter
+; -- cross-references, generated from the code --
+; Called by: Mode14_State03_Shot
+; Calls: Oam_AddMeta_B01_5D2B, Rng_Next
+; Reads: hFrameCounter, wJitterX, wJitterY, wShootVariant
+; Writes: wJitterX, wJitterY
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawShotJitter::
@@ -5213,6 +6683,16 @@ jr_006_6526:
     ret                                           ; $6545
 
 
+
+; ================================================================================================================
+; Mode14_State04_OptionsPage
+; -- cross-references, generated from the code --
+; Calls: Oam_AddMeta_B01_4000, Oam_ClearShadow, Shoot_RestoreViewScreen, Vram_CopyFromBank
+; Reads: hKeysNew, hKeysNewRepeat, hScxShadow, hScyShadow, wBlinkCounter, wShootCaptureSel, wShootEffectSel,
+;     wShootRampSel (+ 1 more)
+; Writes: hLycShadowSplit1, hScxShadow, hScyShadow, wArrowAnimFrame, wArrowAnimTick, wBlinkCounter, wChoiceCursorA
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C: Start: the options page (flip / palette / dither / shutter)
 Mode14_State04_OptionsPage::
     ld a, [wBlinkCounter]                         ; $6546
@@ -5383,6 +6863,16 @@ jr_006_66e1:
     ret                                           ; $66F9
 
 
+
+; ================================================================================================================
+; Mode14_State05_OptionDither
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, Shoot_Options_DrawCursorA, Shoot_Options_ReadKeysA, Shoot_Options_RedrawArrowA,
+;     Shoot_RestoreViewScreen, Snd_KeyBlips
+; Reads: hKeysNew, hScxShadow
+; Writes: hScxShadow
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C
 Mode14_State05_OptionDither::
     call Shoot_Options_ReadKeysA                  ; $66FA
@@ -5426,6 +6916,16 @@ jr_006_672f:
     ret                                           ; $6737
 
 
+
+; ================================================================================================================
+; Shoot_Options_RedrawArrowA
+; -- cross-references, generated from the code --
+; Called by: Mode14_State05_OptionDither
+; Calls: Cam_FarStub_BuildDitherMatrix, Oam_HideUnused, Shoot_Options_DrawCursorA
+; Reads: wArrowAnimFrame, wCamContrastRow, wCamGainSel, wChoiceCursorA
+; Writes: hFarcallAArg, wCamDitherMode
+; Takes the address of: wArrowAnimFrame, wShootRampSel
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowA::
@@ -5458,6 +6958,15 @@ jr_006_6740:
     ret                                           ; $676C
 
 
+
+; ================================================================================================================
+; Shoot_Options_ReadKeysA
+; -- cross-references, generated from the code --
+; Called by: Mode14_State05_OptionDither
+; Calls: Snd_KeyBlips
+; Reads: hKeysNewRepeat, wChoiceCursorA, wShootVariant
+; Takes the address of: wChoiceCursorA
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -5501,6 +7010,16 @@ jr_006_6792:
     ret                                           ; $679B
 
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorA
+; -- cross-references, generated from the code --
+; Called by: Mode14_State05_OptionDither, Shoot_Options_RedrawArrowA
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wArrowAnimFrame, wArrowAnimTick, wChoiceCursorA
+; Writes: wArrowAnimTick
+; Takes the address of: wArrowAnimFrame, wArrowAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_DrawCursorA::
@@ -5547,18 +7066,42 @@ jr_006_67d0:
     ret                                           ; $67D9
 
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorA_Tbl67DA
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Shoot_Options_DrawCursorA
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorA. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 14); L3 owner: named after its reader Shoot_Options_DrawCursorA, which ...
 Shoot_Options_DrawCursorA_Tbl67DA::
     db $20, $10, $68, $10, $68, $10
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorA_Tbl67E0
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Shoot_Options_DrawCursorA
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorA. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 14)
 Shoot_Options_DrawCursorA_Tbl67E0::
     db $bc, $10, $bd, $0b, $bd, $ff
 
+
+; ================================================================================================================
+; Mode14_State06_OptionShutterSound
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, Shoot_Options_DrawCursorB, Shoot_Options_ReadKeysB, Shoot_Options_RedrawArrowB,
+;     Shoot_PlayShutterSound, Shoot_RestoreViewScreen, Snd_KeyBlips
+; Reads: hKeysNew, hScxShadow
+; Writes: hScxShadow
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C
 Mode14_State06_OptionShutterSound::
     call Shoot_Options_ReadKeysB                  ; $67E6
@@ -5610,6 +7153,15 @@ jr_006_6822:
     ret                                           ; $682A
 
 
+
+; ================================================================================================================
+; Shoot_Options_RedrawArrowB
+; -- cross-references, generated from the code --
+; Called by: Mode14_State06_OptionShutterSound
+; Calls: Oam_HideUnused, Shoot_Options_DrawCursorB
+; Reads: wArrowAnimFrame, wChoiceCursorA
+; Takes the address of: wArrowAnimFrame, wShutterSound
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowB::
@@ -5635,6 +7187,15 @@ jr_006_6833:
     ret                                           ; $684A
 
 
+
+; ================================================================================================================
+; Shoot_Options_ReadKeysB
+; -- cross-references, generated from the code --
+; Called by: Mode14_State06_OptionShutterSound
+; Calls: Snd_KeyBlips
+; Reads: hKeysNewRepeat, wChoiceCursorA
+; Writes: wChoiceCursorA
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_ReadKeysB::
@@ -5665,6 +7226,16 @@ jr_006_6861:
     ret                                           ; $6867
 
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorB
+; -- cross-references, generated from the code --
+; Called by: Mode14_State06_OptionShutterSound, Shoot_Options_RedrawArrowB
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wArrowAnimFrame, wArrowAnimTick, wChoiceCursorA
+; Writes: wArrowAnimTick
+; Takes the address of: wArrowAnimFrame, wArrowAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorB::
@@ -5711,16 +7282,40 @@ jr_006_689c:
     ret                                           ; $68A5
 
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorB_Tbl68A6
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Shoot_Options_DrawCursorB
+; ================================================================================================================
 ; C: auto: 10 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
 ; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorB_Tbl68A6::
     db $18, $90, $30, $90, $48, $90, $60, $90, $78, $90
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorB_Tbl68B0
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Shoot_Options_DrawCursorB
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
 ; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorB_Tbl68B0::
     db $a0, $10, $a1, $0b, $a1, $ff
 
+
+; ================================================================================================================
+; Mode14_State07_OptionFlipEffect
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, Shoot_Options_DrawCursorC, Shoot_Options_ReadKeysC, Shoot_Options_RedrawArrowC,
+;     Shoot_RestoreViewScreen, Snd_KeyBlips
+; Reads: hKeysNew, hScyShadow
+; Writes: hLycShadowSplit1, hScyShadow
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C
 Mode14_State07_OptionFlipEffect::
     call Shoot_Options_ReadKeysC                  ; $68B6
@@ -5767,6 +7362,15 @@ jr_006_68f0:
     ret                                           ; $68F8
 
 
+
+; ================================================================================================================
+; Shoot_Options_RedrawArrowC
+; -- cross-references, generated from the code --
+; Called by: Mode14_State07_OptionFlipEffect
+; Calls: Oam_HideUnused, Shoot_Options_DrawCursorC
+; Reads: wArrowAnimFrame, wChoiceCursorA
+; Takes the address of: wArrowAnimFrame, wShootCaptureSel
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowC::
@@ -5792,6 +7396,16 @@ jr_006_6901:
     ret                                           ; $6918
 
 
+
+; ================================================================================================================
+; Shoot_Options_ReadKeysC
+; -- cross-references, generated from the code --
+; Called by: Mode14_State07_OptionFlipEffect
+; Calls: Img_AndMaskTiles_Bank27, Shoot_CallVariantHandler, Shoot_SetupCapture, Snd_KeyBlips, Vram_CopyFromBank
+; Reads: hKeysNewRepeat, wChoiceCursorA, wShootVariant
+; Writes: wChoiceCursorA
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_ReadKeysC::
@@ -5842,6 +7456,16 @@ jr_006_692f:
     ret                                           ; $696D
 
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorC
+; -- cross-references, generated from the code --
+; Called by: Mode14_State07_OptionFlipEffect, Shoot_Options_RedrawArrowC
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wArrowAnimFrame, wArrowAnimTick, wChoiceCursorA
+; Writes: wArrowAnimTick
+; Takes the address of: wArrowAnimFrame, wArrowAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorC::
@@ -5888,16 +7512,42 @@ jr_006_69a2:
     ret                                           ; $69AB
 
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorC_Gfx69AC
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Shoot_Options_DrawCursorC
+; ================================================================================================================
 ; C: auto: 6 bytes, tile data; referenced by Shoot_Options_DrawCursorC. L3 pass 2026-10-26: read in BGB in 1 replay(s)
 ; of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorC_Gfx69AC::
     db $10, $28, $10, $50, $10, $78
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorC_Tbl69B2
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Shoot_Options_DrawCursorC
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorC. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
 ; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorC_Tbl69B2::
     db $a0, $10, $a1, $0b, $a1, $ff
 
+
+; ================================================================================================================
+; Mode14_State08_OptionPalette
+; -- cross-references, generated from the code --
+; Calls: Img_AndMaskTiles_Bank27, Oam_ClearShadow, Shoot_CallVariantHandler, Shoot_LoadEffectGfxA,
+;     Shoot_Options_DrawCursorD, Shoot_Options_ReadKeysD, Shoot_Options_RedrawArrowD, Shoot_RestoreViewScreen (+ 3
+;     more)
+; Reads: hKeysNew, hScyShadow, wShootEffectSel, wShootVariant
+; Writes: hLycShadowSplit1, hScyShadow
+; Takes the address of: wPhotoImage
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C
 Mode14_State08_OptionPalette::
     call Shoot_Options_ReadKeysD                  ; $69B8
@@ -5966,6 +7616,15 @@ jr_006_6a30:
     ret                                           ; $6A38
 
 
+
+; ================================================================================================================
+; Shoot_Options_RedrawArrowD
+; -- cross-references, generated from the code --
+; Called by: Mode14_State08_OptionPalette
+; Calls: Oam_HideUnused, Shoot_Options_DrawCursorD
+; Reads: wArrowAnimFrame, wChoiceCursorA
+; Takes the address of: wArrowAnimFrame, wShootEffectSel
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowD::
@@ -5991,6 +7650,17 @@ jr_006_6a41:
     ret                                           ; $6A58
 
 
+
+; ================================================================================================================
+; Shoot_Options_ReadKeysD
+; -- cross-references, generated from the code --
+; Called by: Mode14_State08_OptionPalette
+; Calls: Img_AndMaskTiles_Bank27, Shoot_CallVariantHandler, Shoot_LoadEffectGfxA, Shoot_SetupCapture,
+;     Snd_KeyBlips, Vram_CopyFromBank
+; Reads: hKeysNewRepeat, wChoiceCursorA, wShootVariant
+; Writes: wChoiceCursorA
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_ReadKeysD::
@@ -6042,6 +7712,16 @@ jr_006_6a6f:
     ret                                           ; $6AB0
 
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorD
+; -- cross-references, generated from the code --
+; Called by: Mode14_State08_OptionPalette, Shoot_Options_RedrawArrowD
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wArrowAnimFrame, wArrowAnimTick, wChoiceCursorA
+; Writes: wArrowAnimTick
+; Takes the address of: wArrowAnimFrame, wArrowAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorD::
@@ -6088,6 +7768,13 @@ jr_006_6ae5:
     ret                                           ; $6AEE
 
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorD_Gfx6AEF
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; Address taken by: Shoot_Options_DrawCursorD
+; ================================================================================================================
 ; C: auto: 52 bytes, tile data; referenced by Shoot_Options_DrawCursorD. L3 pass 2026-10-26: read in BGB in 1
 ; replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorD_Gfx6AEF::
@@ -6096,11 +7783,26 @@ Shoot_Options_DrawCursorD_Gfx6AEF::
     db $80, $78, $80, $90, $80, $48, $80, $60, $80, $78, $80, $90, $80, $48, $80, $60
     db $80, $78, $80, $90
 
+
+; ================================================================================================================
+; Shoot_Options_DrawCursorD_Tbl6B23
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Shoot_Options_DrawCursorD
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorD. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
 ; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorD_Tbl6B23::
     db $bc, $10, $bd, $0b, $bd, $ff
 
+
+; ================================================================================================================
+; Mode14_State09_LeaveByVariant
+; -- cross-references, generated from the code --
+; Reads: wShootVariant
+; Writes: wMode, wState
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C: mode chosen by shoot_variant
 Mode14_State09_LeaveByVariant::
     ld a, [wShootVariant]                         ; $6B29
@@ -6118,6 +7820,13 @@ Mode14_State09_LeaveByVariant::
     ret                                           ; $6B4D
 
 
+
+; ================================================================================================================
+; Mode14_State09_LeaveByVariant_Tbl6B4E
+; -- cross-references, generated from the code --
+; Data: 44 bytes
+; Address taken by: Mode14_State09_LeaveByVariant
+; ================================================================================================================
 ; C: auto: 44 bytes, bytes; referenced by Mode14_State09_LeaveByVariant. L3 pass 2026-10-26: read in BGB in 62
 ; replay(s) of the organic corpus, modes 01 14 15 16 (roms/jp_rev_a/experiments/l3_names/)
 Mode14_State09_LeaveByVariant_Tbl6B4E::
@@ -6125,6 +7834,14 @@ Mode14_State09_LeaveByVariant_Tbl6B4E::
     db MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW
     db MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW
 
+
+; ================================================================================================================
+; Shoot_LoadBurstIcons
+; -- cross-references, generated from the code --
+; Called by: Mode14_State00_Init, Mode14_State0C_Reinit, Shoot_ShutterVariant1, Shoot_ShutterVariant2
+; Calls: Vram_CopyFromBankAuto
+; Reads: wBurstCount
+; ================================================================================================================
 ; C
 Shoot_LoadBurstIcons::
     ld a, [wBurstCount]                           ; $6B7A
@@ -6173,11 +7890,25 @@ jr_006_6c1c:
     ret                                           ; $6C54
 
 
+
+; ================================================================================================================
+; Shoot_LoadEffectGfx
+; -- cross-references, generated from the code --
+; Called by: Mode14_State00_Init, Mode14_State0C_Reinit
+; Reads: wShootEffectSel
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_LoadEffectGfx::
     ld a, [wShootEffectSel]                       ; $6C55
 
+
+; ================================================================================================================
+; Shoot_LoadEffectGfxA
+; -- cross-references, generated from the code --
+; Called by: Mode14_State08_OptionPalette, Shoot_Options_ReadKeysD
+; Takes the address of: wShootFxVector
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_LoadEffectGfxA::
@@ -6208,6 +7939,13 @@ Shoot_LoadEffectGfxA::
     ret                                           ; $6C77
 
 
+
+; ================================================================================================================
+; Shoot_LoadEffectGfxA_Tbl6C78
+; -- cross-references, generated from the code --
+; Data: 120 bytes
+; Address taken by: Shoot_LoadEffectGfxA
+; ================================================================================================================
 ; C: auto: 120 bytes, bytes; referenced by Shoot_LoadEffectGfxA. L3 pass 2026-10-26: read in BGB in 72 replay(s) of
 ; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_LoadEffectGfxA_Tbl6C78::
@@ -6220,11 +7958,28 @@ Shoot_LoadEffectGfxA_Tbl6C78::
     db $ff, $00, $ff, $ff, $00, $00, $ff, $00, $ff, $00, $ff, $ff, $00, $ff, $ff, $00
     db $ff, $00, $ff, $ff, $ff, $ff, $00, $ff
 
+
+; ================================================================================================================
+; Shoot_ClearEffectTiles
+; -- cross-references, generated from the code --
+; Called by: Mode14_State00_Init, Mode14_State0C_Reinit, Shoot_RestoreViewScreen
+; Calls: Shoot_ClearVram8900
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_ClearEffectTiles::
     call Shoot_ClearVram8900                      ; $6CF0
 
+
+; ================================================================================================================
+; Shoot_LoadVariantScreen
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView, Mode14_State02_Shutter, Mode14_State03_Shot, Shoot_ShutterVariant0,
+;     Shoot_ShutterVariant1, Shoot_ShutterVariant2
+; Calls: Shoot_ClearVram8900Small, Shoot_ClearVram8B00, Shoot_DrawPhotosLeft, Shoot_DrawShotsLeftTimer,
+;     Shoot_DrawTimerMinutes, Shoot_LoadBurstPhoto, Shoot_LoadBurstPhotoB, Shoot_LoadTimerScreen
+; Reads: wBurstCount, wShootVariant
+; ================================================================================================================
 ; C: tiles of the shoot variant (burst / timer / interval)
 Shoot_LoadVariantScreen::
     ld a, [wShootVariant]                         ; $6CF3
@@ -6274,6 +8029,13 @@ jr_006_6d2f:
     ret                                           ; $6D37
 
 
+
+; ================================================================================================================
+; Shoot_ClearVram8900
+; -- cross-references, generated from the code --
+; Called by: Shoot_ClearEffectTiles
+; Calls: Vram_FillFFSafe
+; ================================================================================================================
 ; C: $F0 tiles of $FF. L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_ClearVram8900::
@@ -6304,6 +8066,13 @@ jr_006_6d4e:
     ret                                           ; $6D59
 
 
+
+; ================================================================================================================
+; Shoot_ClearVram8900Small
+; -- cross-references, generated from the code --
+; Called by: Shoot_LoadVariantScreen
+; Calls: Vram_FillFFSafe
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_ClearVram8900Small::
@@ -6345,6 +8114,13 @@ jr_006_6d78:
     ret                                           ; $6D8E
 
 
+
+; ================================================================================================================
+; Shoot_ClearVram8B00
+; -- cross-references, generated from the code --
+; Called by: Shoot_LoadVariantScreen
+; Calls: Vram_FillFFSafe
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_ClearVram8B00::
@@ -6375,6 +8151,16 @@ jr_006_6da5:
     ret                                           ; $6DB0
 
 
+
+; ================================================================================================================
+; Shoot_LoadBurstPhoto
+; -- cross-references, generated from the code --
+; Called by: Shoot_LoadVariantScreen
+; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBankAuto
+; Reads: wBurstCount
+; Writes: hFarcallAArg
+; Takes the address of: wBurstPhotos
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_LoadBurstPhoto::
@@ -6396,6 +8182,16 @@ Shoot_LoadBurstPhoto::
     ret                                           ; $6DD6
 
 
+
+; ================================================================================================================
+; Shoot_LoadBurstPhotoB
+; -- cross-references, generated from the code --
+; Called by: Shoot_LoadVariantScreen
+; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBankAuto
+; Reads: wBurstCount
+; Writes: hFarcallAArg
+; Takes the address of: wBurstPhotos
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_LoadBurstPhotoB::
@@ -6429,6 +8225,14 @@ jr_006_6df8:
     ret                                           ; $6E09
 
 
+
+; ================================================================================================================
+; Shoot_LoadTimerScreen
+; -- cross-references, generated from the code --
+; Called by: Shoot_LoadVariantScreen
+; Calls: Vram_CopyFromBankAuto
+; Reads: wShootVariant
+; ================================================================================================================
 ; C: timer / counter text of the variant
 Shoot_LoadTimerScreen::
     ld a, [wShootVariant]                         ; $6E0A
@@ -6467,6 +8271,13 @@ jr_006_6e19:
     add hl, bc                                    ; $6E33
     jr jr_006_6e19                                ; $6E34
 
+
+; ================================================================================================================
+; Shoot_LoadTimerScreen_Tbl6E36
+; -- cross-references, generated from the code --
+; Data: 640 bytes
+; Address taken by: Shoot_LoadTimerScreen
+; ================================================================================================================
 ; C: auto: 514 bytes, bytes; referenced by Shoot_LoadTimerScreen | 22 words 6E5E, 6E6D, 6E8A ... 70A3 (the last two
 ; words of the old reading, 4180 and A017, belong to the next bytes); the lists they point to run from 6E5E to 70B2
 ; (the labels at 7034 and 706C were `ld bc` sprite positions of ...
@@ -6533,6 +8344,14 @@ Shoot_LoadTimerScreen_Tbl6E36::
     db $d0, $8a, $30, $00, $ff, $40, $46, $17, $00, $89, $20, $00, $60, $46, $17, $00
     db $8a, $20, $00, $ff
 
+
+; ================================================================================================================
+; Shoot_DrawPhotosLeft
+; -- cross-references, generated from the code --
+; Called by: Shoot_LoadVariantScreen
+; Calls: Shoot_DrawTwoDigitsAt
+; Reads: wPhotoCount
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawPhotosLeft::
@@ -6555,6 +8374,14 @@ jr_006_70c7:
     ret                                           ; $70CD
 
 
+
+; ================================================================================================================
+; Shoot_DrawTimerMinutes
+; -- cross-references, generated from the code --
+; Called by: Shoot_LoadVariantScreen
+; Calls: Shoot_DrawTwoDigitsAt, Vram_CopyFromBankAuto
+; Reads: wTimerMinutes, wTimerSeconds
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 21 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawTimerMinutes::
@@ -6587,6 +8414,14 @@ jr_006_7103:
     ret                                           ; $7109
 
 
+
+; ================================================================================================================
+; Shoot_DrawShotsLeftTimer
+; -- cross-references, generated from the code --
+; Called by: Shoot_LoadVariantScreen
+; Calls: Shoot_DrawTwoDigitsAt
+; Reads: wShotsLeft
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawShotsLeftTimer::
@@ -6607,6 +8442,13 @@ jr_006_7118:
     ret                                           ; $711E
 
 
+
+; ================================================================================================================
+; Shoot_DrawTwoDigitsAt
+; -- cross-references, generated from the code --
+; Called by: Shoot_DrawPhotosLeft, Shoot_DrawShotsLeftTimer, Shoot_DrawTimerMinutes
+; Calls: Shoot_DrawDigitAt
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawTwoDigitsAt::
@@ -6618,6 +8460,13 @@ Shoot_DrawTwoDigitsAt::
     ret                                           ; $7128
 
 
+
+; ================================================================================================================
+; Shoot_DrawDigitAt
+; -- cross-references, generated from the code --
+; Called by: Shoot_DrawTwoDigitsAt
+; Calls: Shoot_CopyTileSafe
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawDigitAt::
@@ -6641,6 +8490,13 @@ Shoot_DrawDigitAt::
     ret                                           ; $714A
 
 
+
+; ================================================================================================================
+; Shoot_CopyTileSafe
+; -- cross-references, generated from the code --
+; Called by: Shoot_DrawDigitAt
+; Calls: Mem_CopyFromBank, Vram_CopyFromBank
+; ================================================================================================================
 ; C: copies when the LCD is on; safe copy otherwise. L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the
 ; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_CopyTileSafe::
@@ -6660,6 +8516,14 @@ jr_006_7158:
     ret                                           ; $715C
 
 
+
+; ================================================================================================================
+; Shoot_ResetTimer
+; -- cross-references, generated from the code --
+; Called by: Mode14_State00_Init, Mode14_State02_Shutter, Mode14_State03_Shot, Shoot_ShutterVariant0
+; Reads: wIntervalIndex, wSelftimerDelay, wShootVariant
+; Writes: wTimerBeepAcc, wTimerFrames, wTimerMinutes, wTimerSeconds
+; ================================================================================================================
 ; C: timer frames / seconds / minutes / beep accumulator = 0
 Shoot_ResetTimer::
     xor a                                         ; $715D
@@ -6706,11 +8570,25 @@ jr_006_7199:
     ret                                           ; $719C
 
 
+
+; ================================================================================================================
+; Shoot_ResetTimer_Tbl719D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Shoot_ResetTimer
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by Shoot_ResetTimer. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
 Shoot_ResetTimer_Tbl719D::
     db $05, $0a, $0f, $1e, $3c
 
+
+; ================================================================================================================
+; Shoot_SetCaptureMode
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Reads: wShootVariant
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_SetCaptureMode::
@@ -6748,6 +8626,16 @@ Shoot_SetCaptureMode::
     ret                                           ; $71CF
 
 
+
+; ================================================================================================================
+; Unused_Shoot_TimerKeys
+; -- cross-references, generated from the code --
+; Calls: Shoot_PlayShutterSound
+; Reads: hKeysNewSticky, hVblankCounter, wShootPhase
+; Writes: hKeysNew, hKeysNewSticky, wShootPhase
+; Takes the address of: wTimerLastVbl
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label
 ; Unused_Shoot_TimerKeys (06:71CC) is I; that something is never used rests on the absence of evidence (the Japanese
 ; convention)
@@ -6803,6 +8691,15 @@ jr_006_7209:
     ret                                           ; $7211
 
 
+
+; ================================================================================================================
+; Shoot_TimerTick
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView
+; Reads: hVblankCounter, wTimerBeepAcc, wTimerRunning
+; Writes: wTimerBeepAcc, wTimerFrames, wTimerMinutes, wTimerSeconds
+; Takes the address of: wTimerFrames, wTimerLastVbl
+; ================================================================================================================
 ; C: counts frames; seconds; minutes and plays the beeps
 Shoot_TimerTick::
     ld a, [wTimerRunning]                         ; $7212
@@ -6859,6 +8756,13 @@ jr_006_7239:
     ret                                           ; $725C
 
 
+
+; ================================================================================================================
+; Mode14_State0A_ResultPrepare
+; -- cross-references, generated from the code --
+; Writes: wResultMsgId, wSubstate
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C
 Mode14_State0A_ResultPrepare::
     screen_off                                    ; $725D
@@ -6871,6 +8775,14 @@ Mode14_State0A_ResultPrepare::
     ret                                           ; $727A
 
 
+
+; ================================================================================================================
+; Mode14_State0B_ResultScreen
+; -- cross-references, generated from the code --
+; Calls: ResultScreen_Far
+; Writes: hFarcallAArg
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C: far call 09:7290
 Mode14_State0B_ResultScreen::
     ldh [hFarcallAArg], a                         ; $727B
@@ -6878,6 +8790,17 @@ Mode14_State0B_ResultScreen::
     ret                                           ; $7285
 
 
+
+; ================================================================================================================
+; Mode14_State0C_Reinit
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mem_FillBc1, Mem_Zero, Pal_FadeIn, Shoot_ClearEffectTiles, Shoot_LoadBurstIcons,
+;     Shoot_LoadEffectGfx
+; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex, wPaletteTarget,
+;     wTimerRunning
+; Takes the address of: hStatShadow, wPhotoImage
+; Listed in: Mode14_StateTable
+; ================================================================================================================
 ; C
 Mode14_State0C_Reinit::
     xor a                                         ; $7286
@@ -6938,6 +8861,15 @@ Mode14_State0C_Reinit::
     ret                                           ; $7392
 
 
+
+; ================================================================================================================
+; Shoot_CallVariantHandler
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
+;     Shoot_Options_ReadKeysD
+; Reads: wShootVariant
+; Takes the address of: wShootPhase
+; ================================================================================================================
 ; C: jump through the shoot_variant table at 73EF
 Shoot_CallVariantHandler::
     ld a, [wShootVariant]                         ; $7393
@@ -6961,6 +8893,13 @@ Shoot_CallVariantHandler::
     jp hl                                         ; $73B2
 
 
+
+; ================================================================================================================
+; Shoot_FxHandlerTbl
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Shoot_CallVariantHandler
+; ================================================================================================================
 ; C: 40 code pointers indexed by shoot_variant * 4 + shoot_phase; C: the Japanese bytes with relocated pointers only
 ; (every differing byte is in a word that maps through the byte map)
 Shoot_FxHandlerTbl::
@@ -6997,6 +8936,13 @@ Shoot_FxHandlerTbl::
     dw Shoot_FxRegion03
     dw Shoot_FxRegion04
 
+
+; ================================================================================================================
+; Shoot_FxRegion00
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion00::
     ld hl, wPhotoImage                            ; $73F3
@@ -7004,6 +8950,13 @@ Shoot_FxRegion00::
     jp Shoot_FxXorRowsBody                        ; $73F8
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion01
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion01::
     ld hl, wPhotoImage                            ; $73FB
@@ -7011,6 +8964,13 @@ Shoot_FxRegion01::
     jp Shoot_FxXorBlockBody                       ; $7400
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion02
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion02::
     ld hl, wPhotoImage + $80                      ; $7403
@@ -7018,6 +8978,13 @@ Shoot_FxRegion02::
     jp Shoot_FxXorBlockBody                       ; $7408
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion03
+; -- cross-references, generated from the code --
+; Takes the address of: wEffRegionRow7
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion03::
     ld hl, wEffRegionRow7                         ; $740B
@@ -7025,6 +8992,13 @@ Shoot_FxRegion03::
     jp Shoot_FxXorBlockBody                       ; $7410
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion04
+; -- cross-references, generated from the code --
+; Takes the address of: wEffRegionRow7Right
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion04::
     ld hl, wEffRegionRow7Right                    ; $7413
@@ -7032,6 +9006,13 @@ Shoot_FxRegion04::
     jp Shoot_FxXorBlockBody                       ; $7418
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion05
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion05::
     ld hl, wPhotoImage                            ; $741B
@@ -7039,6 +9020,13 @@ Shoot_FxRegion05::
     jp Shoot_FxXorBlockBody                       ; $7420
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion06
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion06::
     ld hl, wPhotoImage + $80                      ; $7423
@@ -7046,6 +9034,13 @@ Shoot_FxRegion06::
     jp Shoot_FxXorBlockBody                       ; $7428
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion07
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion07::
     ld hl, wPhotoImage                            ; $742B
@@ -7053,6 +9048,13 @@ Shoot_FxRegion07::
     jp Shoot_FxXorRowsBody                        ; $7430
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion08
+; -- cross-references, generated from the code --
+; Takes the address of: wEffRegionRow7
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion08::
     ld hl, wEffRegionRow7                         ; $7433
@@ -7060,6 +9062,14 @@ Shoot_FxRegion08::
     jp Shoot_FxXorRowsBody                        ; $7438
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion09
+; -- cross-references, generated from the code --
+; Calls: Shoot_FxXorBlockBody
+; Takes the address of: wEffRegionRow7, wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion09::
     ld hl, wPhotoImage + $80                      ; $743B
@@ -7070,6 +9080,14 @@ Shoot_FxRegion09::
     jp Shoot_FxXorBlockBody                       ; $7448
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion0A
+; -- cross-references, generated from the code --
+; Calls: Shoot_FxXorBlockBody
+; Takes the address of: wEffRegionRow7, wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion0A::
     ld hl, wPhotoImage + $80                      ; $744B
@@ -7080,6 +9098,13 @@ Shoot_FxRegion0A::
     jp Shoot_FxXorRowsBody                        ; $7458
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion0B
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion0B::
     ld hl, wPhotoImage                            ; $745B
@@ -7087,6 +9112,13 @@ Shoot_FxRegion0B::
     jp Shoot_FxXorRowsBody                        ; $7460
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion0C
+; -- cross-references, generated from the code --
+; Takes the address of: wEffRegionRow10
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion0C::
     ld hl, wEffRegionRow10                        ; $7463
@@ -7094,6 +9126,13 @@ Shoot_FxRegion0C::
     jp Shoot_FxXorRowsBody                        ; $7468
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion0D
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion0D::
     ld hl, wPhotoImage                            ; $746B
@@ -7101,6 +9140,13 @@ Shoot_FxRegion0D::
     jp Shoot_FxXorRowsBody                        ; $7470
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion0E
+; -- cross-references, generated from the code --
+; Takes the address of: wEffRegionRow4
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion0E::
     ld hl, wEffRegionRow4                         ; $7473
@@ -7108,6 +9154,13 @@ Shoot_FxRegion0E::
     jp Shoot_FxXorRowsBody                        ; $7478
 
 
+
+; ================================================================================================================
+; Shoot_FxRegion0F
+; -- cross-references, generated from the code --
+; Takes the address of: wEffRegionTile33
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477)
 Shoot_FxRegion0F::
     ld hl, wEffRegionTile33                       ; $747B
@@ -7115,11 +9168,26 @@ Shoot_FxRegion0F::
     jp Shoot_FxMaskBlockBody                      ; $7480
 
 
+
+; ================================================================================================================
+; Shoot_FxXorRows
+; -- cross-references, generated from the code --
+; Listed in: Shoot_FxHandlerTbl
+; ================================================================================================================
 ; C: ret; then at 7480 the row-wise XOR with shoot_fx_vector over A tile rows (shared body)
 Shoot_FxXorRows::
     ret                                           ; $7483
 
 
+
+; ================================================================================================================
+; Shoot_FxXorRowsBody
+; -- cross-references, generated from the code --
+; Jumped to from: Shoot_FxRegion00, Shoot_FxRegion07, Shoot_FxRegion08, Shoot_FxRegion0A, Shoot_FxRegion0B,
+;     Shoot_FxRegion0C, Shoot_FxRegion0D, Shoot_FxRegion0E
+; Reads: hScratchA, wShootFxVector
+; Writes: hScratchA
+; ================================================================================================================
 ; C: XORs the 16-bit mask shoot_fx_vector over A tile rows at HL
 Shoot_FxXorRowsBody::
     swap a                                        ; $7484
@@ -7395,6 +9463,16 @@ jr_006_758f:
     ret                                           ; $7592
 
 
+
+; ================================================================================================================
+; Shoot_FxXorBlockBody
+; -- cross-references, generated from the code --
+; Called by: Shoot_FxRegion09, Shoot_FxRegion0A
+; Jumped to from: Shoot_FxRegion01, Shoot_FxRegion02, Shoot_FxRegion03, Shoot_FxRegion04, Shoot_FxRegion05,
+;     Shoot_FxRegion06, Shoot_FxRegion09
+; Reads: hScratchA, hScratchB, wShootFxVector
+; Writes: hScratchA, hScratchB
+; ================================================================================================================
 ; C: same over a block of 8 tiles
 Shoot_FxXorBlockBody::
     ldh [hScratchA], a                            ; $7593
@@ -7696,6 +9774,14 @@ jr_006_76b7:
     ret                                           ; $76C3
 
 
+
+; ================================================================================================================
+; Shoot_FxMaskBlockBody
+; -- cross-references, generated from the code --
+; Jumped to from: Shoot_FxRegion0F
+; Reads: hScratchA, hScratchB, wShootFxVector
+; Writes: hScratchA, hScratchB
+; ================================================================================================================
 ; C: masked variant for the single tile region. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Shoot_FxMaskBlockBody::
@@ -7998,6 +10084,17 @@ jr_006_77e8:
     ret                                           ; $77F4
 
 
+
+; ================================================================================================================
+; Shoot_SetupCapture
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
+;     Shoot_Options_ReadKeysD
+; Calls: Cam_FarStub_DispatchEffect
+; Reads: wShootCaptureSel, wShootVariant
+; Writes: hFarcallAArg
+; Takes the address of: wShootPhase
+; ================================================================================================================
 ; C
 Shoot_SetupCapture::
     ld e, $00                                     ; $77F5
@@ -8031,6 +10128,15 @@ jr_006_7808:
     ret                                           ; $7826
 
 
+
+; ================================================================================================================
+; Counters_IncTaken
+; -- cross-references, generated from the code --
+; Called by: Mode14_State03_Shot, Shoot_ShutterVariant0, Shoot_ShutterVariant1, Shoot_ShutterVariant2
+; Calls: Bcd_AddSaturate, Counters_Store_Far
+; Writes: hFarcallAArg
+; Takes the address of: wCntTaken
+; ================================================================================================================
 ; C: taken photos + 1 (BCD) and store (02)
 Counters_IncTaken::
     ld a, $01                                     ; $7827
@@ -8042,6 +10148,14 @@ Counters_IncTaken::
     ret                                           ; $783B
 
 
+
+; ================================================================================================================
+; Shoot_PlayShutterSound
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView, Mode14_State06_OptionShutterSound, Unused_Shoot_TimerKeys
+; Calls: Snd_PlayFromList
+; Reads: wShutterSound
+; ================================================================================================================
 ; C: sound list by shutter_sound
 Shoot_PlayShutterSound::
     ld a, [wShutterSound]                         ; $783C
@@ -8053,6 +10167,12 @@ Shoot_PlayShutterSound::
     ret                                           ; $7848
 
 
+
+; ================================================================================================================
+; Shoot_PlayShutterSound_Tbl7849
+; -- cross-references, generated from the code --
+; Address taken by: Shoot_PlayShutterSound
+; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by Shoot_PlayShutterSound. L3 pass 2026-10-26: read in BGB in 8 replay(s) of the
 ; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/); C: the 8 bytes of the Japanese type row are equal
 ; here (the change is after the block)

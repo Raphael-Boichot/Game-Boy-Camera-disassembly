@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $00d", ROMX[$4000], BANK[$d]
 
+
+; ================================================================================================================
+; Gfx_0D_4000_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4000_Mode05_StampWindow_State06::
@@ -23,6 +29,12 @@ Gfx_0D_4000_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4100_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4100_Mode05_StampWindow_State06::
@@ -42,6 +54,12 @@ Gfx_0D_4100_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4200_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4200_Mode05_StampWindow_State06::
@@ -61,6 +79,12 @@ Gfx_0D_4200_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4300_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4300_Mode05_StampWindow_State06::
@@ -80,6 +104,12 @@ Gfx_0D_4300_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4400_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4400_Mode05_StampWindow_State06::
@@ -99,6 +129,12 @@ Gfx_0D_4400_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4500_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4500_Mode05_StampWindow_State06::
@@ -118,6 +154,13 @@ Gfx_0D_4500_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4600_Mode03_ViewAlbum_State02
+; -- cross-references, generated from the code --
+; Address taken by: Album_LoadTilesBank0D
+; Listed in: Album_MenuItemGfx_Tbl4F7A
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State02
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4600_Mode03_ViewAlbum_State02::
@@ -137,6 +180,13 @@ Gfx_0D_4600_Mode03_ViewAlbum_State02::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4700_Album_LoadTilesBank0D
+; -- cross-references, generated from the code --
+; Address taken by: Album_LoadTilesBank0D
+; Listed in: Album_MenuItemGfx_Tbl4F7A
+; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank0D (05:6EF2); read in the runs by Vram_CopyHBlank; first read on the
 ; screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -157,6 +207,13 @@ Gfx_0D_4700_Album_LoadTilesBank0D::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4800_Album_LoadTilesBank0D
+; -- cross-references, generated from the code --
+; Address taken by: Album_LoadTilesBank0D
+; Listed in: Album_MenuItemGfx_Tbl4F7A
+; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank0D (05:6EFD); read in the runs by Vram_CopyHBlank; first read on the
 ; screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -177,6 +234,13 @@ Gfx_0D_4800_Album_LoadTilesBank0D::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4900_Album_LoadTilesBank0D
+; -- cross-references, generated from the code --
+; Address taken by: Album_LoadTilesBank0D
+; Listed in: Album_MenuItemGfx_Tbl4F7A
+; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank0D (05:6F08); read in the runs by Vram_CopyHBlank; first read on the
 ; screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -197,6 +261,13 @@ Gfx_0D_4900_Album_LoadTilesBank0D::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4A00_Album_LoadTilesBank0D
+; -- cross-references, generated from the code --
+; Address taken by: Album_LoadTilesBank0D
+; Listed in: Album_MenuItemGfx_Tbl4F7A
+; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank0D (05:6F16); read in the runs by Vram_CopyHBlank; first read on the
 ; screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -217,6 +288,13 @@ Gfx_0D_4A00_Album_LoadTilesBank0D::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4B00_Album_LoadTilesBank0D
+; -- cross-references, generated from the code --
+; Address taken by: Album_LoadTilesBank0D
+; Listed in: Album_MenuItemGfx_Tbl4F7A
+; ================================================================================================================
 ; C: named by the code of Album_LoadTilesBank0D (05:6F21); read in the runs by Vram_CopyHBlank; first read on the
 ; screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -237,6 +315,12 @@ Gfx_0D_4B00_Album_LoadTilesBank0D::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4C00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4C00_Mode05_StampWindow_State06::
@@ -256,6 +340,12 @@ Gfx_0D_4C00_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4D00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4D00_Mode05_StampWindow_State06::
@@ -275,6 +365,12 @@ Gfx_0D_4D00_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4E00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4E00_Mode05_StampWindow_State06::
@@ -294,6 +390,12 @@ Gfx_0D_4E00_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_4F00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_4F00_Mode05_StampWindow_State06::
@@ -313,6 +415,12 @@ Gfx_0D_4F00_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_5000_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_5000_Mode05_StampWindow_State06::
@@ -332,6 +440,12 @@ Gfx_0D_5000_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_5100_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_5100_Mode05_StampWindow_State06::
@@ -351,6 +465,12 @@ Gfx_0D_5100_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_5200_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_5200_Mode05_StampWindow_State06::
@@ -370,6 +490,12 @@ Gfx_0D_5200_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_5300_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_5300_Mode05_StampWindow_State06::
@@ -389,10 +515,23 @@ Gfx_0D_5300_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_5400_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: binary (255 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_5400_Mode05_StampWindow_State06::
     INCBIN "data/bank_0d/Gfx_0D_5400_Mode05_StampWindow_State06.bin" ; $5400, 255 bytes
+
+; ================================================================================================================
+; Leftover_0D_54FF
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 2049 bytes (0D:54FF-5CFF) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0D_54FF::
     db $00
@@ -533,6 +672,12 @@ Leftover_0D_54FF::
     ; padding
     ds $20, $00
 
+
+; ================================================================================================================
+; Gfx_0D_5D00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_5D00_Mode05_StampWindow_State06::
@@ -552,6 +697,12 @@ Gfx_0D_5D00_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_5E00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_5E00_Mode05_StampWindow_State06::
@@ -571,6 +722,12 @@ Gfx_0D_5E00_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_5F00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_5F00_Mode05_StampWindow_State06::
@@ -590,11 +747,24 @@ Gfx_0D_5F00_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_6000_Mode03_ViewAlbum_State0A
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 64 tiles (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of Mode03_State0A, Print_LoadFrameGfx (05:662F 01:697A); read in the runs by Copy_DEtoHL,
 ; Img_ExpandThumb, Map_CopyRect; read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: album_even); kind T_UI
 ; from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_6000_Mode03_ViewAlbum_State0A::
     INCBIN "data/bank_0d/Gfx_0D_6000_Mode03_ViewAlbum_State0A.2bpp" ; $6000, 1024 bytes
+
+; ================================================================================================================
+; Gfx_0D_6400_Mode03_ViewAlbum_State0A
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of Mode03_State0A, Print_LoadFrameGfx (05:6645 01:6986); read in the runs by Copy_DEtoHL; first
 ; read on the screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -673,6 +843,12 @@ Gfx_0D_6400_Mode03_ViewAlbum_State0A::
     ; padding
     ds $a0, $00
 
+
+; ================================================================================================================
+; Gfx_0D_6900_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_6900_Mode05_StampWindow_State06::
@@ -692,6 +868,12 @@ Gfx_0D_6900_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_6A00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_6A00_Mode05_StampWindow_State06::
@@ -711,6 +893,12 @@ Gfx_0D_6A00_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Gfx_0D_6B00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0D_6B00_Mode05_StampWindow_State06::
@@ -730,6 +918,13 @@ Gfx_0D_6B00_Mode05_StampWindow_State06::
     ; padding
     ds $40, $00
 
+
+; ================================================================================================================
+; Src_0D_6C00_StampCat07_Mask
+; -- cross-references, generated from the code --
+; Data: binary (5120 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the masks of the 160 stamps of stamp category 7 (the window's last page, graphics 0E:4000-67FF): 32 bytes a
 ; stamp, 0D:6C00 + 32 n for stamp n; named by the code: the four variant records of category 7 (05:5425 + 8 x 7 ->
 ; [$D9CC]) give mask bank $0D, offset $6C00, and Stamp_LoadMask (05:55E2) copies ...

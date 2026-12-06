@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $033", ROMX[$4000], BANK[$33]
 
+
+; ================================================================================================================
+; Frame_33_4000_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: binary (7354 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
 Frame_33_4000_Mode02_TakePhotos_State01::
     INCBIN "data/bank_33/Frame_33_4000_Mode02_TakePhotos_State01.bin" ; $4000, 7354 bytes
+
+; ================================================================================================================
+; Gfx_33_5CBA_Mode10_ScratchCard_State02
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode10_ScratchCard_State02
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of
 ; Data_33_4000 after a leftover stretch
@@ -215,24 +228,58 @@ Gfx_33_5CBA_Mode10_ScratchCard_State02::
     ; padding
     ds $e0, $00
 
+
+; ================================================================================================================
+; Map_33_6A00_Mode14_MessageScreen_State00
+; -- cross-references, generated from the code --
+; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of Mode14_State00 (06:44E4); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode14_MessageScreen_State01 (trace/read_screens_kitty*.npz); kind MAP from the evidence of
 ; tools/kitty_layout_kinds.py
 Map_33_6A00_Mode14_MessageScreen_State00::
     INCBIN "data/bank_33/Map_33_6A00_Mode14_MessageScreen_State00.tilemap" ; $6A00, 576 bytes
+
+; ================================================================================================================
+; Leftover_33_6C40_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 33 tiles (528 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 528 bytes (33:6C40-6E4F), 33 tiles, white kana and Latin letters on black (STRAT ...), drawn as 2bpp
 ; tiles; the first tile all $FF (black); no run reads them and no code names them
 Leftover_33_6C40_Tiles::
     INCBIN "data/bank_33/Leftover_33_6C40_Tiles.2bpp" ; $6C40, 528 bytes
+
+; ================================================================================================================
+; Gfx_33_6E50_Mode0B_NameCardEdit_State0C
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 30 tiles (480 bytes, INCBIN)
+; Address taken by: NameCardEdit_LoadDigitPage
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State0C
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_33_6E50_Mode0B_NameCardEdit_State0C::
     INCBIN "data/bank_33/Gfx_33_6E50_Mode0B_NameCardEdit_State0C.2bpp" ; $6E50, 480 bytes
+
+; ================================================================================================================
+; Map_33_7030_Mode11_StrawberryChannel_State02
+; -- cross-references, generated from the code --
+; Data: tile map, 15 rows of 32 (480 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Map_CopyRect; first read on the screen Mode11_StrawberryChannel_State02
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py; the rest of Data_33_6E50
 ; after a leftover stretch
 Map_33_7030_Mode11_StrawberryChannel_State02::
     INCBIN "data/bank_33/Map_33_7030_Mode11_StrawberryChannel_State02.tilemap" ; $7030, 480 bytes
+
+; ================================================================================================================
+; Gfx_33_7210_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Map_Write5PlusA0Safe, Vram_CopyHBlank, FrameRec_LoadMap; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py; the rest of Data_33_6E50 after a leftover stretch

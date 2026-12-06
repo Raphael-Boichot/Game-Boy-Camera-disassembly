@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $004", ROMX[$4000], BANK[$4]
 
+
+; ================================================================================================================
+; Cam_PopcountTable256
+; -- cross-references, generated from the code --
+; Address taken by: Cam_MainDispatch_Band3, Cam_PopcountSampleLoop_inner
+; ================================================================================================================
 ; C: the same 1536 bytes as the Japanese Cam_PopcountTable256 (0A:7300); named by the code of
 ; Cam_CalibVector_VerifyChecksum, Cam_Calib_BootMeasureSeq, Cam_CountBrightSamples (04:4A43 04:4AB6 04:4C3F); read in
 ; the runs by Fx06_StretchH2x, Cam_PopcountSampleLoop_inner, Fx02_MirrorLtoR; first read on the ...
@@ -109,11 +115,25 @@ Cam_PopcountTable256::
     db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
     db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
 
+
+; ================================================================================================================
+; Cam_ReduceTbl_Lo
+; -- cross-references, generated from the code --
+; Data: binary (512 bytes, INCBIN)
+; Address taken by: Fx08_Reduce2xTile2x2, Fx48_Reduce2xTile2x2_FlipV, Jump_004_72d6, Jump_004_741a
+; ================================================================================================================
 ; C: the same 512 bytes as the Japanese Cam_ReduceTbl_Lo (0A:7900); read in the runs by Fx08_Reduce2xTile2x2_GroupTop;
 ; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 Cam_ReduceTbl_Lo::
     ASSERT LOW(Cam_ReduceTbl_Lo) == 0 ; read as a page: HIGH(Cam_ReduceTbl_Lo) with the index in the low byte
     INCBIN "data/bank_04/Cam_ReduceTbl_Lo.bin" ; $4600, 512 bytes
+
+; ================================================================================================================
+; Cam_ExposureShiftTable
+; -- cross-references, generated from the code --
+; Data: 160 bytes
+; Address taken by: Cam_MainDispatch
+; ================================================================================================================
 ; C: the same 160 bytes as the Japanese Cam_ExposureShiftTable (0A:7B00); the camera code of this ROM is the Japanese
 ; one (owner, 2026-11-22): Cam_MainDispatch (04:4A3E, the copy of the Japanese code of Cam_MainDispatch that reads it
 ; at 0A:402F) reads [$4800 + level], level 0-$9F (ld bc, $4800, ...
@@ -131,12 +151,26 @@ Cam_ExposureShiftTable::
     db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
     db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
 
+
+; ================================================================================================================
+; Cam_ORegSAR_Table_Above
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; Address taken by: Cam_ORegister_SAR_Tail
+; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_ORegSAR_Table_Above (0A:7BA0); the camera code of this ROM is the Japanese
 ; one (owner, 2026-11-22): Cam_ORegister_SAR_Tail (04:564A, the Japanese 0A:4BEC, which reads it at 0A:4C0F) reads
 ; [$48A0 + (A005 & $3F)] when the picture has bright samples (ld hl, $48a0, ...
 Cam_ORegSAR_Table_Above::
     db $b0
 
+
+; ================================================================================================================
+; Cam_ORegister_SAR_Tail_Tbl48A1
+; -- cross-references, generated from the code --
+; Data: 63 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Cam_ORegister_SAR_Tail
 Cam_ORegister_SAR_Tail_Tbl48A1::
     db $81, $81, $83, $82, $85, $85, $87, $84, $89, $89, $8b, $8a, $8d, $8d, $8f, $88
@@ -144,6 +178,13 @@ Cam_ORegister_SAR_Tail_Tbl48A1::
     db $a1, $a3, $a3, $a6, $a5, $a7, $a7, $ac, $a9, $ab, $ab, $ae, $ad, $af, $af, $b8
     db $b1, $b3, $b3, $b6, $b5, $b7, $b7, $bc, $b9, $bb, $bb, $be, $bd, $bf, $bf
 
+
+; ================================================================================================================
+; Cam_ORegSAR_Table_Below
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Cam_ORegister_SAR_Tail
+; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_ORegSAR_Table_Below (0A:7BE0); the camera code of this ROM is the Japanese
 ; one (owner, 2026-11-22): Cam_ORegister_SAR_Tail reads [$48E0 + (A005 & $3F)] when it has none (ld hl, $48e0,
 ; 04:5672)
@@ -155,6 +196,13 @@ Cam_ORegSAR_Table_Below::
 
     db $b0, $b1, $b2, $b2, $b4, $b5, $b6, $b4, $b8, $b9, $ba, $ba, $bc, $bd, $be
 
+
+; ================================================================================================================
+; Cam_DitherRamp_ParamsA
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Cam_BuildDitherMatrix
+; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_DitherRamp_ParamsA (0A:7C20), 16 sets of 4 bytes; the camera code of this
 ; ROM is the Japanese one (owner, 2026-11-22): Cam_BuildDitherMatrix (04:4CF8, the Japanese code that reads it in
 ; Cam_BuildDitherMatrix at 0A:42C5) copies set C, the contrast row $DA1F ...
@@ -167,6 +215,13 @@ Cam_DitherRamp_ParamsA::
     db $8b, $92, $a0, $be, $8c, $92, $9e, $b4, $8d, $92, $9c, $ac, $8e, $92, $9b, $a5
     db $8f, $92, $99, $a0, $90, $92, $97, $9a, $92, $92, $92, $92
 
+
+; ================================================================================================================
+; Cam_DitherRamp_ParamsB
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Cam_BuildDitherMatrix
+; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_DitherRamp_ParamsB (0A:7C60); the camera code of this ROM is the Japanese
 ; one (owner, 2026-11-22): Cam_BuildDitherMatrix takes $4960 + 4 (C - 1) for the other gain ($DA0A)
 Cam_DitherRamp_ParamsB::
@@ -178,6 +233,13 @@ Cam_DitherRamp_ParamsB::
     db $8d, $98, $aa, $dd, $8e, $98, $a8, $d0, $8f, $98, $a6, $c4, $90, $98, $a4, $ba
     db $92, $98, $a1, $b1, $94, $98, $9d, $a8, $96, $98, $99, $a0, $98, $98, $98, $98
 
+
+; ================================================================================================================
+; Leftover_04_49A0_Cam_DitherRamp_ParamsUnused
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 64 bytes (04:49A0-49DF) that no run reads and that no code names (owner rule 2026-11-11): the same
 ; bytes as the Japanese Cam_DitherRamp_ParamsUnused (0A:7CA0), unused there too
 Leftover_04_49A0_Cam_DitherRamp_ParamsUnused::
@@ -186,6 +248,13 @@ Leftover_04_49A0_Cam_DitherRamp_ParamsUnused::
     db $8f, $96, $a2, $c8, $90, $96, $a0, $be, $91, $96, $9e, $b4, $92, $96, $9c, $ac
     db $93, $96, $9b, $a5, $94, $96, $99, $a0, $95, $96, $97, $9a, $96, $96, $96, $96
 
+
+; ================================================================================================================
+; Cam_CalibSanityCheck_Measure_Far
+; -- cross-references, generated from the code --
+; Calls: Cam_CalibSanityCheck_Measure
+; Address taken by: Mode0D_State01
+; ================================================================================================================
 ; C: far wrapper of Cam_CalibSanityCheck_Measure
 Cam_CalibSanityCheck_Measure_Far::
     call Cam_CalibSanityCheck_Measure             ; $49E0
@@ -194,12 +263,27 @@ Cam_CalibSanityCheck_Measure_Far::
 
     db $cd, $af, $52, $c3, $73, $01, $cd, $bb, $53, $c3, $73, $01
 
+
+; ================================================================================================================
+; Cam_BuildDitherMatrix_Far
+; -- cross-references, generated from the code --
+; Calls: Cam_BuildDitherMatrix
+; Address taken by: Mode02_State00, Mode02_State01, Mode02_State0A, Mode0B_State03, Mode0B_State04,
+;     Mode0F_State04, Mode0F_State0C
+; ================================================================================================================
 ; C: far wrapper of 04:4CF8; renamed with 04:4CF8 (owner 2026-11-23); was Cam_LoadRegisterSet_Far
 Cam_BuildDitherMatrix_Far::
     call Cam_BuildDitherMatrix                    ; $49F2
     jp Far_Return                                 ; $49F5
 
 
+
+; ================================================================================================================
+; Cam_PopcountLevelByIndex
+; -- cross-references, generated from the code --
+; Calls: Cam_MainDispatch
+; Address taken by: Mode02_State01, Mode02_State0A, Mode0B_State04, Mode0F_State0C
+; ================================================================================================================
 ; C: level A - 1 of the table 04:4A07 ($0C, $18 ... $48) passed to 04:4A3E; runs on its screen (02:00) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 Cam_PopcountLevelByIndex::
@@ -215,6 +299,13 @@ Cam_PopcountLevelByIndex::
 
     db $0c, $18, $24, $30, $3c, $48
 
+
+; ================================================================================================================
+; Cam_PopcountLevelByIndex_Tbl4A0D
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Cam_PopcountLevelByIndex; first read on the screen Mode02_TakePhotos_State00
 ; (trace/read_screens_kitty*.npz)
 Cam_PopcountLevelByIndex_Tbl4A0D::
@@ -222,6 +313,13 @@ Cam_PopcountLevelByIndex_Tbl4A0D::
 
     db $6c, $78, $84, $90, $9c, $a8, $b4, $c0
 
+
+; ================================================================================================================
+; Cam_ApplyEffectOrFrame
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Address taken by: Mode02_State01, Mode0F_State0C
+; ================================================================================================================
 ; C: A bit 7 set: CameraFrame_RunType (bank 7, the camera frames); else Cam_DispatchEffect (the image effects)
 Cam_ApplyEffectOrFrame::
     bit 7, a                                      ; $4A17
@@ -233,30 +331,70 @@ Cam_ApplyEffectOrFrame::
     jp Far_Return                                 ; $4A23
 
 
+
+; ================================================================================================================
+; Cam_DispatchEffect_Far
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_ApplyEffectOrFrame
+; Calls: Cam_DispatchEffect
+; Address taken by: CameraFrame_Type04, CameraFrame_Type06, CameraFrame_Type07, CameraFrame_Type08,
+;     CameraFrame_Type10, CameraFrame_Type11, CameraFrame_Type12, CameraFrame_Type13 (+ 5 more)
+; ================================================================================================================
 ; C: far wrapper of Cam_DispatchEffect
 Cam_DispatchEffect_Far::
     call Cam_DispatchEffect                       ; $4A26
     jp Far_Return                                 ; $4A29
 
 
+
+; ================================================================================================================
+; Cam_Calib_ValidityCheck_Far
+; -- cross-references, generated from the code --
+; Calls: Cam_Calib_ValidityCheck
+; Address taken by: Mode00_State03
+; ================================================================================================================
 ; C: far wrapper of Cam_Calib_ValidityCheck (keeps the SRAM bank)
 Cam_Calib_ValidityCheck_Far::
     call Cam_Calib_ValidityCheck                  ; $4A2C
     jp Far_ReturnSramBank                         ; $4A2F
 
 
+
+; ================================================================================================================
+; Cam_FullCalibration_Far
+; -- cross-references, generated from the code --
+; Calls: Cam_FullCalibration
+; Address taken by: Mode0D_State04
+; ================================================================================================================
 ; C: far wrapper of Cam_FullCalibration
 Cam_FullCalibration_Far::
     call Cam_FullCalibration                      ; $4A32
     jp Far_Return                                 ; $4A35
 
 
+
+; ================================================================================================================
+; Cam_LiveInit_Far
+; -- cross-references, generated from the code --
+; Calls: Cam_LiveInit
+; Address taken by: Mode00_State03
+; ================================================================================================================
 ; C: far wrapper of Cam_LiveInit
 Cam_LiveInit_Far::
     call Cam_LiveInit                             ; $4A38
     jp Far_Return                                 ; $4A3B
 
 
+
+; ================================================================================================================
+; Cam_MainDispatch
+; -- cross-references, generated from the code --
+; Called by: Cam_PopcountLevelByIndex
+; Calls: Cam_PopcountSampleLoop
+; Reads: hScratchA, hScratchB, wCamA001Shadow, wCamExposureShadow, wCamGainAlt, wCamGainSel
+; Writes: hScratchA, hScratchB, hSram_Format_FF8C, wCamExposureShadow
+; Takes the address of: hMode07_StateTable_FFD0, hStamp_ObjPlaceOnStart_FFF0
+; ================================================================================================================
 ; C: Cam_PopcountSampleLoop over the picture at $A320 (SRAM bank 0), then how many steps of A fit in the count (hFFB3,
 ; at most $9F); runs on its screen (02:00) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese
 ; name (0A:4000, the same code), owner 2026-11-23; was Cam_PopcountLevel
@@ -398,6 +536,14 @@ jr_004_4ab2:
     jp Jump_004_4ceb                              ; $4AF5
 
 
+
+; ================================================================================================================
+; Cam_MainDispatch_EnterBand1
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Reads: wCamBootO, wCamBootV, wCamGainCommitted
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
+; ================================================================================================================
 ; C: same code as the Japanese Cam_MainDispatch_EnterBand1 (0A:40BA, 52 bytes, masked match)
 Cam_MainDispatch_EnterBand1::
     ld a, [wCamGainCommitted]                     ; $4AF8
@@ -421,6 +567,16 @@ Cam_MainDispatch_EnterBand1::
     jp Jump_004_4ceb                              ; $4B29
 
 
+
+; ================================================================================================================
+; Cam_MainDispatch_Band1
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Calls: Cam_BuildDitherMatrix
+; Reads: wCamBootO, wCamBootV, wCamContrastRow, wCamGainAlt, wCamGainSel
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
+; Takes the address of: hCopyReqSrcDstCnt
+; ================================================================================================================
 ; C: same code as the Japanese Cam_MainDispatch_Band1 (0A:40EE, 74 bytes, masked match)
 Cam_MainDispatch_Band1::
     ld de, hCopyReqSrcDstCnt + $4                 ; $4B2C
@@ -457,6 +613,14 @@ Cam_MainDispatch_Band1::
     jp Jump_004_4ceb                              ; $4B73
 
 
+
+; ================================================================================================================
+; Cam_MainDispatch_EnterBand0
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch_Band1
+; Reads: wCamBootO, wCamBootV, wCamGainCommitted
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
+; ================================================================================================================
 ; C: same code as the Japanese Cam_MainDispatch_EnterBand0 (0A:4138, 52 bytes, masked match)
 Cam_MainDispatch_EnterBand0::
     ld a, [wCamGainCommitted]                     ; $4B76
@@ -480,6 +644,15 @@ Cam_MainDispatch_EnterBand0::
     jp Jump_004_4ceb                              ; $4BA7
 
 
+
+; ================================================================================================================
+; Cam_MainDispatch_Band2
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Calls: Cam_BuildDitherMatrix
+; Reads: wCamBootO, wCamBootV, wCamContrastRow, wCamGainCommitted, wCamGainSel
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
+; ================================================================================================================
 ; C: same code as the Japanese Cam_MainDispatch_Band2 (0A:416C, 139 bytes, masked match)
 Cam_MainDispatch_Band2::
     ld b, h                                       ; $4BAA
@@ -547,6 +720,16 @@ jr_004_4bf7:
     ret                                           ; $4C34
 
 
+
+; ================================================================================================================
+; Cam_MainDispatch_Band3
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Calls: Cam_BuildDitherMatrix
+; Reads: wCamBootO, wCamBootV, wCamContrastRow, wCamGainAlt, wCamGainSel
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
+; Takes the address of: wDoodleFromShutterbug
+; ================================================================================================================
 ; C: same code as the Japanese Cam_MainDispatch_Band3 (0A:41F7, 125 bytes, masked match)
 Cam_MainDispatch_Band3::
     ld b, h                                       ; $4C35
@@ -608,6 +791,14 @@ jr_004_4c75:
     ret                                           ; $4CB1
 
 
+
+; ================================================================================================================
+; Cam_MainDispatch_Band4
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch
+; Reads: wCamBootO, wCamBootV
+; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
+; ================================================================================================================
 ; C: same code as the Japanese Cam_MainDispatch_Band4 (0A:4274, 57 bytes, masked match)
 Cam_MainDispatch_Band4::
     ld b, h                                       ; $4CB2
@@ -637,6 +828,14 @@ Cam_MainDispatch_Band4::
     ret                                           ; $4CEA
 
 
+
+; ================================================================================================================
+; Jump_004_4ceb
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_MainDispatch, Cam_MainDispatch_Band1, Cam_MainDispatch_Band2, Cam_MainDispatch_Band3,
+;     Cam_MainDispatch_EnterBand0, Cam_MainDispatch_EnterBand1
+; Reads: wCamExposureShadow
+; ================================================================================================================
 Jump_004_4ceb:
 jr_004_4ceb:
     ld a, [wCamExposureShadow]                    ; $4CEB
@@ -646,6 +845,16 @@ jr_004_4ceb:
     ret                                           ; $4CF7
 
 
+
+; ================================================================================================================
+; Cam_BuildDitherMatrix
+; -- cross-references, generated from the code --
+; Called by: Cam_BuildDitherMatrix_Far, Cam_LiveInit, Cam_MainDispatch_Band1, Cam_MainDispatch_Band2,
+;     Cam_MainDispatch_Band3
+; Reads: wCamDitherMode, wCamGainAlt, wCamGainCommitted
+; Writes: hSram_Format_FF8C
+; Takes the address of: wDitherParams
+; ================================================================================================================
 ; C: camera registers (bank $10): picks the 4-byte register set C of 04:4920 or 04:4960 by B against $DA09 / $DA0A;
 ; code read; runs at boot (the camera checks); the Japanese name (0A:42BA, the same code), owner 2026-11-23; was
 ; Cam_LoadRegisterSet
@@ -709,6 +918,13 @@ jr_004_4d2b:
     cp $01                                        ; $4D41
     jp z, Cam_Dither_RampA                        ; $4D43
 
+
+; ================================================================================================================
+; Cam_Dither_RampB
+; -- cross-references, generated from the code --
+; Reads: wDitherParams
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: same code as the Japanese Cam_Dither_RampB (0A:4306, 262 bytes, masked match)
 Cam_Dither_RampB::
     ld a, [wDitherParams]                         ; $4D46
@@ -849,6 +1065,13 @@ Cam_Dither_RampB::
     ret                                           ; $4E4B
 
 
+
+; ================================================================================================================
+; Cam_Dither_Flat
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_BuildDitherMatrix
+; Reads: wDitherParams
+; ================================================================================================================
 ; C: same code as the Japanese Cam_Dither_Flat (0A:440C, 27 bytes, masked match)
 Cam_Dither_Flat::
     ld hl, $a006                                  ; $4E4C
@@ -873,6 +1096,13 @@ jr_004_4e5d:
     ret                                           ; $4E66
 
 
+
+; ================================================================================================================
+; Cam_Dither_RampA
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_BuildDitherMatrix
+; Reads: wDitherParams
+; ================================================================================================================
 ; C: same code as the Japanese Cam_Dither_RampA (0A:4427, 307 bytes, masked match)
 Cam_Dither_RampA::
     ld a, [wDitherParams]                         ; $4E67
@@ -1058,6 +1288,15 @@ Cam_Dither_RampA::
     ret                                           ; $4F99
 
 
+
+; ================================================================================================================
+; Cam_CalibSanityCheck_Measure
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck_Measure_Far
+; Calls: Cam_FactoryMeasure1, Cam_FactoryMeasure2
+; Reads: hDiff2, hDiffOrValue, wCamCalibVector
+; Writes: hCalibSanityPassFlag, hDiff2, hDiffOrValue, hPrevOrSign, hScratchC, hScratchD, hSram_Format_FF8C
+; ================================================================================================================
 ; C: the Japanese Cam_CalibSanityCheck_Measure (0A:455A), 23 instructions against 22, with 1 small edits (variables
 ; moved between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code
 ; compared
@@ -1141,6 +1380,14 @@ jr_004_500a:
     ret                                           ; $500A
 
 
+
+; ================================================================================================================
+; Cam_Calib_ValidityCheck
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_ValidityCheck_Far
+; Calls: Cam_Calib_BootMeasureSeq, Cam_CalibVector_VerifyChecksum
+; Writes: wCamCalibVector
+; ================================================================================================================
 ; C: same code as the Japanese Cam_Calib_ValidityCheck (0A:45C9, 70 bytes, masked match)
 Cam_Calib_ValidityCheck::
     call Cam_CalibVector_VerifyChecksum           ; $500B
@@ -1177,6 +1424,15 @@ jr_004_504d:
     ret                                           ; $5050
 
 
+
+; ================================================================================================================
+; Cam_CalibVector_VerifyChecksum
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_ValidityCheck
+; Calls: Cam_Calib_CopyFromSram, Cam_Calib_CopyToSram
+; Reads: hDiffOrValue, hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hDiffOrValue, hScratchA, hScratchB, hScratchC, hScratchD, hSram_Format_FF8C
+; ================================================================================================================
 ; C: SRAM bank 2: checksum of the 12 bytes from $AFF2 (sum + $0D, xor + $23) compared with the two bytes after them
 Cam_CalibVector_VerifyChecksum::
     ld a, $02                                     ; $5051
@@ -1328,6 +1584,14 @@ jr_004_5103:
     ret                                           ; $511E
 
 
+
+; ================================================================================================================
+; Cam_Calib_CopyFromSram
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibVector_VerifyChecksum
+; Writes: hScratchB, hScratchC
+; Takes the address of: wCamCalibVector
+; ================================================================================================================
 ; C: same code as the Japanese Cam_Calib_CopyFromSram (0A:46CF, 18 bytes, masked match)
 Cam_Calib_CopyFromSram::
     ld de, wCamCalibVector                        ; $511F
@@ -1347,6 +1611,14 @@ jr_004_5124:
     ret                                           ; $5130
 
 
+
+; ================================================================================================================
+; Cam_Calib_CopyToSram
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibVector_VerifyChecksum
+; Reads: hScratchB, hScratchC
+; Takes the address of: wCamCalibVector
+; ================================================================================================================
 ; C: same code as the Japanese Cam_Calib_CopyToSram (0A:46E1, 28 bytes, masked match)
 Cam_Calib_CopyToSram::
     ld a, $0a                                     ; $5131
@@ -1370,6 +1642,16 @@ jr_004_513b:
     ret                                           ; $514C
 
 
+
+; ================================================================================================================
+; Cam_Calib_BootMeasureSeq
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_ValidityCheck
+; Calls: Cam_ExposureBandSelect, Cam_ORegister_SAR_Search
+; Reads: wCamA004Shadow, wCamA005Shadow, wCamBootMatrixRef, wCamCalibVector, wCamGainAlt, wCamGainCommitted
+; Writes: hScratchC, hScratchD, hSram_Format_FF8C, wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamBootO,
+;     wCamBootV (+ 1 more)
+; ================================================================================================================
 ; C: boot measurement: first looks for 12 bytes of $AA at $AFF2 of SRAM banks 2 and 8 (returns $FF without measuring
 ; when both are there), else the measurement sequence of the Japanese Cam_Calib_BootMeasureSeq (0A:4724) with
 ; Cam_ExposureBandSelect; code read
@@ -1562,6 +1844,16 @@ jr_004_5283:
     ret                                           ; $52AE
 
 
+
+; ================================================================================================================
+; Cam_ExposureBandSelect
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_BootMeasureSeq, Cam_LiveInit
+; Calls: Cam_CountBrightSamples, Cam_ORegister_SAR_Search
+; Reads: wCamA000Shadow, wCamA005Shadow, wCamCalibVector, wCamGainSel
+; Writes: hSram_Format_FF8C, wCamA000Shadow, wCamA005Shadow, wCamBootMatrixRef, wCamGainAlt, wCamGainCommitted,
+;     wCamGainSel
+; ================================================================================================================
 ; C: the Japanese Cam_ExposureBandSelect (0A:4859), 72 instructions against 70, with 2 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Cam_ExposureBandSelect::
@@ -1696,6 +1988,14 @@ jr_004_5389:
     ret                                           ; $53A0
 
 
+
+; ================================================================================================================
+; Cam_FullCalibration
+; -- cross-references, generated from the code --
+; Called by: Cam_FullCalibration_Far
+; Calls: Cam_CommitVectorToSRAM, Cam_FactoryMeasure1, Cam_FactoryMeasure2
+; Writes: hScratchC, hScratchD
+; ================================================================================================================
 ; C: same code as the Japanese Cam_FullCalibration (0A:4947, 26 bytes, masked match)
 Cam_FullCalibration::
     ld a, $a0                                     ; $53A1
@@ -1712,6 +2012,15 @@ Cam_FullCalibration::
     ret                                           ; $53BA
 
 
+
+; ================================================================================================================
+; Cam_FactoryMeasure1
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck_Measure, Cam_FullCalibration
+; Calls: Cam_ORegister_SAR_Search
+; Reads: wCamA004Shadow, wCamA005Shadow
+; Writes: hSram_Format_FF8C, wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamExposureShadow, wCamFactoryVo
+; ================================================================================================================
 ; C: the Japanese Cam_FactoryMeasure1 (0A:4961), 201 instructions against 200, with 1 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Cam_FactoryMeasure1::
@@ -1921,6 +2230,15 @@ jr_004_53ca:
     ret                                           ; $55C5
 
 
+
+; ================================================================================================================
+; Cam_ORegister_SAR_Search
+; -- cross-references, generated from the code --
+; Called by: Cam_Calib_BootMeasureSeq, Cam_ExposureBandSelect, Cam_FactoryMeasure1
+; Calls: Cam_CountBrightSamples
+; Reads: hCam_ORegister_SAR_Search_FFBB, wCamA000Shadow, wCamA004Shadow
+; Writes: hCam_ORegister_SAR_Search_FFBB, hSram_Format_FF8C, wCamA004Shadow, wCamA005Shadow
+; ================================================================================================================
 ; C: near copy of the Japanese Cam_ORegister_SAR_Search (0A:4B6A, instruction-sequence ratio 0.81); code read; runs at
 ; boot (the camera checks)
 Cam_ORegister_SAR_Search::
@@ -2004,6 +2322,15 @@ jr_004_5623:
     cp $01                                        ; $5646
     jr nz, jr_004_561b                            ; $5648
 
+
+; ================================================================================================================
+; Cam_ORegister_SAR_Tail
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_ORegister_SAR_Search
+; Calls: Cam_CountBrightSamples
+; Reads: hScratchB, wCamA000Shadow, wCamA005Shadow
+; Writes: hScratchB, wCamA005Shadow
+; ================================================================================================================
 ; C: same code as the Japanese Cam_ORegister_SAR_Tail (0A:4BEC, 68 bytes, masked match)
 Cam_ORegister_SAR_Tail::
     ld a, $a0                                     ; $564A
@@ -2054,6 +2381,15 @@ jr_004_567f:
     ret                                           ; $568D
 
 
+
+; ================================================================================================================
+; Cam_CountBrightSamples
+; -- cross-references, generated from the code --
+; Called by: Cam_ExposureBandSelect, Cam_ORegister_SAR_Search, Cam_ORegister_SAR_Tail, Cam_ThresholdConverge,
+;     Cam_ThresholdConverge_Up
+; Reads: hScratchC, hScratchD
+; Writes: hSram_Format_FF8C
+; ================================================================================================================
 ; C: SRAM bank 0: counts the bits 6-3 set over the samples at [hFFB5-hFFB6]; code read; runs at boot (the camera
 ; checks)
 Cam_CountBrightSamples::
@@ -2118,6 +2454,16 @@ jr_004_56c8:
     ret                                           ; $56D0
 
 
+
+; ================================================================================================================
+; Cam_FactoryMeasure2
+; -- cross-references, generated from the code --
+; Called by: Cam_CalibSanityCheck_Measure, Cam_FullCalibration
+; Calls: Cam_ThresholdConverge
+; Reads: hDiffOrValue, wCamFactoryVo
+; Writes: hSram_Format_FF8C, wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamCalibVector,
+;     wCamExposureShadow
+; ================================================================================================================
 ; C: the Japanese Cam_FactoryMeasure2 (0A:4C6C), 175 instructions against 174, with 1 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Cam_FactoryMeasure2::
@@ -2298,6 +2644,15 @@ Cam_FactoryMeasure2::
     ret                                           ; $58AA
 
 
+
+; ================================================================================================================
+; Cam_ThresholdConverge
+; -- cross-references, generated from the code --
+; Called by: Cam_FactoryMeasure2
+; Calls: Cam_CountBrightSamples
+; Reads: hDiffOrValue, hPrevOrSign, wCamA000Shadow
+; Writes: hDiffOrValue, hPrevOrSign
+; ================================================================================================================
 ; C: same code as the Japanese Cam_ThresholdConverge (0A:4E44, 159 bytes, masked match)
 Cam_ThresholdConverge::
     ld hl, $a006                                  ; $58AB
@@ -2414,6 +2769,15 @@ jr_004_5937:
     ret                                           ; $5949
 
 
+
+; ================================================================================================================
+; Cam_ThresholdConverge_Up
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_ThresholdConverge
+; Calls: Cam_CountBrightSamples
+; Reads: hDiffOrValue, hPrevOrSign, wCamA000Shadow
+; Writes: hDiffOrValue, hPrevOrSign
+; ================================================================================================================
 ; C: same code as the Japanese Cam_ThresholdConverge_Up (0A:4EE3, 117 bytes, masked match)
 Cam_ThresholdConverge_Up::
     ldh a, [hDiffOrValue]                         ; $594A
@@ -2501,6 +2865,15 @@ jr_004_59ac:
     ret                                           ; $59BE
 
 
+
+; ================================================================================================================
+; Cam_CommitVectorToSRAM
+; -- cross-references, generated from the code --
+; Called by: Cam_FullCalibration
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB, hSram_Format_FF8C
+; Takes the address of: wCamCalibVector
+; ================================================================================================================
 ; C: the Japanese Cam_CommitVectorToSRAM (0A:4F58), 61 instructions against 59, with 2 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Cam_CommitVectorToSRAM::
@@ -2573,6 +2946,15 @@ jr_004_5a08:
     ret                                           ; $5A27
 
 
+
+; ================================================================================================================
+; Cam_PopcountSampleLoop
+; -- cross-references, generated from the code --
+; Called by: Cam_MainDispatch
+; Calls: Cam_PopcountSampleLoop_inner
+; Reads: hScratchA
+; Writes: hScratchA
+; ================================================================================================================
 ; C: same code as the Japanese Cam_PopcountSampleLoop (0A:4FBD, 212 bytes, masked match)
 Cam_PopcountSampleLoop::
     ld a, $0a                                     ; $5A28
@@ -2701,6 +3083,12 @@ jr_004_5aac:
     ldh [hScratchA], a                            ; $5AF8
     jr jr_004_5aac                                ; $5AFA
 
+
+; ================================================================================================================
+; Cam_PopcountSampleLoop_inner
+; -- cross-references, generated from the code --
+; Called by: Cam_PopcountSampleLoop
+; ================================================================================================================
 ; C: same instructions as the Japanese Cam_PopcountSampleLoop_inner (0A:5091) over the whole routine (20 instructions,
 ; to the first ret / jp), only the addresses differ; code compared
 Cam_PopcountSampleLoop_inner::
@@ -2726,6 +3114,16 @@ Cam_PopcountSampleLoop_inner::
     ret                                           ; $5B14
 
 
+
+; ================================================================================================================
+; Cam_LiveInit
+; -- cross-references, generated from the code --
+; Called by: Cam_LiveInit_Far
+; Calls: Cam_BuildDitherMatrix, Cam_ExposureBandSelect
+; Reads: wCamBootO, wCamBootV, wCamGainAlt, wCamGainSel
+; Writes: hSram_Format_FF8C, wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamA005Shadow,
+;     wCamBrightnessSetpoint, wCamContrastRow, wCamDitherMode (+ 2 more)
+; ================================================================================================================
 ; C: the Japanese Cam_LiveInit (0A:50AA), 35 instructions against 34, with 1 small edits (variables moved between HRAM
 ; and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Cam_LiveInit::
@@ -2766,6 +3164,13 @@ Cam_LiveInit::
     ret                                           ; $5B6C
 
 
+
+; ================================================================================================================
+; Cam_CopyTileRows
+; -- cross-references, generated from the code --
+; Called by: Fx00_Copy, Fx0F_CopyTopHalf, Fx10_CopyBottomHalf, Fx13_CopyTop10Rows, Fx14_CopyBottom4Rows,
+;     Fx15_CopyTop4Rows, Fx16_CopyBottom10Rows
+; ================================================================================================================
 ; C: same code as the Japanese Cam_CopyTileRows (0A:5100, 774 bytes, masked match)
 Cam_CopyTileRows::
     REPT 256                                      ; $5B6D
@@ -2780,6 +3185,13 @@ Cam_CopyTileRows::
     ret                                           ; $5E72
 
 
+
+; ================================================================================================================
+; Cam_DispatchEffect
+; -- cross-references, generated from the code --
+; Called by: Cam_DispatchEffect_Far
+; Writes: hSram_Format_FF8C
+; ================================================================================================================
 ; C: jumps to entry A of the effect table 04:5E8A with SRAM bank 0 (as the Japanese 0A:5406 Cam_DispatchEffect)
 Cam_DispatchEffect::
     sla a                                         ; $5E73
@@ -2799,6 +3211,13 @@ Cam_DispatchEffect::
     jp hl                                         ; $5E89
 
 
+
+; ================================================================================================================
+; Cam_DispatchEffect_JumpTbl5E8A
+; -- cross-references, generated from the code --
+; Data: 192 bytes
+; Address taken by: Cam_DispatchEffect
+; ================================================================================================================
 ; C: named by the code of Cam_DispatchEffect (04:5E78); read in the runs by Cam_DispatchEffect; first read on the
 ; screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 Cam_DispatchEffect_JumpTbl5E8A::
@@ -2899,6 +3318,13 @@ Cam_DispatchEffect_JumpTbl5E8A::
     dw Fx5E_Nop
     dw Fx5F_Nop
 
+
+; ================================================================================================================
+; Fx00_Copy
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx00_Copy (0A:54DA) over the whole routine (5 instructions, to the first ret /
 ; jp), only the addresses differ; code compared
 Fx00_Copy::
@@ -2909,6 +3335,15 @@ Fx00_Copy::
     ret                                           ; $5F55
 
 
+
+; ================================================================================================================
+; Fx01_MirrorRtoL
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $01 of the effect table 04:5E8A, the same entry as the Japanese 0A:54E6 Fx01_MirrorRtoL (the two tables
 ; pair one to one); same code shape
 Fx01_MirrorRtoL::
@@ -2971,6 +3406,15 @@ jr_004_5f91:
     ld l, $80                                     ; $5F9A
     jr jr_004_5f62                                ; $5F9C
 
+
+; ================================================================================================================
+; Fx02_MirrorLtoR
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $02 of the effect table 04:5E8A, the same entry as the Japanese 0A:552E Fx02_MirrorLtoR (the two tables
 ; pair one to one); same code shape
 Fx02_MirrorLtoR::
@@ -3034,6 +3478,15 @@ jr_004_5fd9:
     ld l, $00                                     ; $5FE3
     jr jr_004_5faa                                ; $5FE5
 
+
+; ================================================================================================================
+; Fx03_MirrorBtoT
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx03_MirrorBtoT (0A:5577, 67 bytes, masked match)
 Fx03_MirrorBtoT::
     ld hl, $a800                                  ; $5FE7
@@ -3090,6 +3543,15 @@ jr_004_601c:
     ld c, $0e                                     ; $6026
     jr jr_004_5ff4                                ; $6028
 
+
+; ================================================================================================================
+; Fx04_MirrorTtoB
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx04_MirrorTtoB (0A:55BA, 67 bytes, masked match)
 Fx04_MirrorTtoB::
     ld hl, $a100                                  ; $602A
@@ -3146,6 +3608,15 @@ jr_004_605f:
     ld c, $0e                                     ; $6069
     jr jr_004_6037                                ; $606B
 
+
+; ================================================================================================================
+; Fx05_StretchV2x
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx05_StretchV2x (0A:55FD, 84 bytes, masked match)
 Fx05_StretchV2x::
     ld hl, $a400                                  ; $606D
@@ -3221,6 +3692,15 @@ jr_004_60b8:
     inc d                                         ; $60BE
     jr jr_004_6077                                ; $60BF
 
+
+; ================================================================================================================
+; Fx06_StretchH2x
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx06_StretchH2x (0A:5651) over the whole routine (34 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Fx06_StretchH2x::
@@ -3278,6 +3758,13 @@ jr_004_60f9:
     ld l, $40                                     ; $6101
     jr jr_004_60cb                                ; $6103
 
+
+; ================================================================================================================
+; Fx07_Zoom2x_GroupTop
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: the Japanese Fx07_Zoom2x_GroupTop (0A:56A3), 111 instructions against 105, with 1 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Fx07_Zoom2x_GroupTop::
@@ -3286,10 +3773,25 @@ Fx07_Zoom2x_GroupTop::
     ld a, $07                                     ; $610B
     ldh [hScratchA], a                            ; $610D
 
+
+; ================================================================================================================
+; Jump_004_610f
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_004_6113
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_610f:
     ld a, $08                                     ; $610F
     ldh [hScratchB], a                            ; $6111
 
+
+; ================================================================================================================
+; Jump_004_6113
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_004_6113:
     ld a, $04                                     ; $6113
     ldh [hScratchD], a                            ; $6115
@@ -3418,6 +3920,13 @@ jr_004_619d:
     jp Jump_004_610f                              ; $61A9
 
 
+
+; ================================================================================================================
+; Fx08_Reduce2xTile2x2
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $08 of the effect table 04:5E8A, the same entry as the Japanese 0A:573C Fx08_Reduce2xTile2x2 (the two
 ; tables pair one to one); same code shape
 Fx08_Reduce2xTile2x2::
@@ -3427,10 +3936,25 @@ Fx08_Reduce2xTile2x2::
     ld a, $07                                     ; $61B4
     ldh [hScratchA], a                            ; $61B6
 
+
+; ================================================================================================================
+; Jump_004_61b8
+; -- cross-references, generated from the code --
+; Jumped to from: Fx08_Reduce2xTile2x2_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_61b8:
     ld a, $08                                     ; $61B8
     ldh [hScratchB], a                            ; $61BA
 
+
+; ================================================================================================================
+; Fx08_Reduce2xTile2x2_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: same code as the Japanese Fx08_Reduce2xTile2x2_GroupTop (0A:574C, 239 bytes, masked match)
 Fx08_Reduce2xTile2x2_GroupTop::
     ld a, $04                                     ; $61BC
@@ -3626,6 +4150,12 @@ jr_004_629a:
     jp Jump_004_61b8                              ; $62A8
 
 
+
+; ================================================================================================================
+; Fx09_Reduce2xQuadTL
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $09 of the effect table 04:5E8A, the same entry as the Japanese 0A:583B Fx09_Reduce2xQuadTL (the two tables
 ; pair one to one); same code shape
 Fx09_Reduce2xQuadTL::
@@ -3633,6 +4163,12 @@ Fx09_Reduce2xQuadTL::
     jp Jump_004_72d6                              ; $62AE
 
 
+
+; ================================================================================================================
+; Fx0A_Reduce2xQuadTR
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $0A of the effect table 04:5E8A, the same entry as the Japanese 0A:5841 Fx0A_Reduce2xQuadTR (the two tables
 ; pair one to one); same code shape
 Fx0A_Reduce2xQuadTR::
@@ -3640,6 +4176,12 @@ Fx0A_Reduce2xQuadTR::
     jp Jump_004_72d6                              ; $62B4
 
 
+
+; ================================================================================================================
+; Fx0B_Reduce2xQuadBL
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $0B of the effect table 04:5E8A, the same entry as the Japanese 0A:5847 Fx0B_Reduce2xQuadBL (the two tables
 ; pair one to one); same code shape
 Fx0B_Reduce2xQuadBL::
@@ -3647,6 +4189,12 @@ Fx0B_Reduce2xQuadBL::
     jp Jump_004_72d6                              ; $62BA
 
 
+
+; ================================================================================================================
+; Fx0C_Reduce2xQuadBR
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $0C of the effect table 04:5E8A, the same entry as the Japanese 0A:584D Fx0C_Reduce2xQuadBR (the two tables
 ; pair one to one); same code shape
 Fx0C_Reduce2xQuadBR::
@@ -3654,6 +4202,15 @@ Fx0C_Reduce2xQuadBR::
     jp Jump_004_72d6                              ; $62C0
 
 
+
+; ================================================================================================================
+; Fx0D_CopyLeftHalf
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx0D_CopyLeftHalf (0A:5853, 87 bytes, masked match)
 Fx0D_CopyLeftHalf::
     ld hl, $a100                                  ; $62C3
@@ -3692,6 +4249,15 @@ jr_004_630a:
     ld l, $00                                     ; $6316
     jr jr_004_62cd                                ; $6318
 
+
+; ================================================================================================================
+; Fx0E_CopyRightHalf
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx0E_CopyRightHalf (0A:58AA, 86 bytes, masked match)
 Fx0E_CopyRightHalf::
     ld hl, $a180                                  ; $631A
@@ -3729,6 +4295,14 @@ jr_004_6361:
     ld l, $80                                     ; $636C
     jr jr_004_6324                                ; $636E
 
+
+; ================================================================================================================
+; Fx0F_CopyTopHalf
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $0F of the effect table 04:5E8A, the same entry as the Japanese 0A:5900 Fx0F_CopyTopHalf (the two tables
 ; pair one to one); same code shape
 Fx0F_CopyTopHalf::
@@ -3739,6 +4313,14 @@ Fx0F_CopyTopHalf::
     ret                                           ; $637B
 
 
+
+; ================================================================================================================
+; Fx10_CopyBottomHalf
+; -- cross-references, generated from the code --
+; Jumped to from: Fx12_CopyQuads_TR_BL_BR
+; Calls: Cam_CopyTileRows
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $10 of the effect table 04:5E8A, the same entry as the Japanese 0A:590C Fx10_CopyBottomHalf (the two tables
 ; pair one to one); same code shape
 Fx10_CopyBottomHalf::
@@ -3749,6 +4331,13 @@ Fx10_CopyBottomHalf::
     ret                                           ; $6387
 
 
+
+; ================================================================================================================
+; Fx11_CopyQuads_TR_BL
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx11_CopyQuads_TR_BL (0A:5918, 137 bytes, exact match)
 Fx11_CopyQuads_TR_BL::
     ld hl, $a180                                  ; $6388
@@ -3800,6 +4389,13 @@ jr_004_63d4:
     ld l, $00                                     ; $640D
     jr jr_004_63d2                                ; $640F
 
+
+; ================================================================================================================
+; Fx12_CopyQuads_TR_BL_BR
+; -- cross-references, generated from the code --
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx12_CopyQuads_TR_BL_BR (0A:59A1, 72 bytes, masked match)
 Fx12_CopyQuads_TR_BL_BR::
     ld hl, $a180                                  ; $6411
@@ -3826,6 +4422,14 @@ jr_004_641b:
     ld l, $80                                     ; $6455
     jr jr_004_6419                                ; $6457
 
+
+; ================================================================================================================
+; Fx13_CopyTop10Rows
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $13 of the effect table 04:5E8A, the same entry as the Japanese 0A:59E9 Fx13_CopyTop10Rows (the two tables
 ; pair one to one); same code shape
 Fx13_CopyTop10Rows::
@@ -3836,6 +4440,13 @@ Fx13_CopyTop10Rows::
     ret                                           ; $6464
 
 
+
+; ================================================================================================================
+; Fx14_CopyBottom4Rows
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $14 of the effect table 04:5E8A, the same entry as the Japanese 0A:59F5 Fx14_CopyBottom4Rows (the two
 ; tables pair one to one); same code shape
 Fx14_CopyBottom4Rows::
@@ -3846,6 +4457,13 @@ Fx14_CopyBottom4Rows::
     ret                                           ; $6470
 
 
+
+; ================================================================================================================
+; Fx15_CopyTop4Rows
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $15 of the effect table 04:5E8A, the same entry as the Japanese 0A:5A01 Fx15_CopyTop4Rows (the two tables
 ; pair one to one); same code shape
 Fx15_CopyTop4Rows::
@@ -3856,6 +4474,13 @@ Fx15_CopyTop4Rows::
     ret                                           ; $647C
 
 
+
+; ================================================================================================================
+; Fx16_CopyBottom10Rows
+; -- cross-references, generated from the code --
+; Calls: Cam_CopyTileRows
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $16 of the effect table 04:5E8A, the same entry as the Japanese 0A:5A0D Fx16_CopyBottom10Rows (the two
 ; tables pair one to one); same code shape
 Fx16_CopyBottom10Rows::
@@ -3866,6 +4491,14 @@ Fx16_CopyBottom10Rows::
     ret                                           ; $6488
 
 
+
+; ================================================================================================================
+; Fx17_CopyWindow
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx17_CopyWindow (0A:5A19, 87 bytes, masked match)
 Fx17_CopyWindow::
     ld hl, $a430                                  ; $6489
@@ -3904,6 +4537,12 @@ jr_004_64d0:
     ld l, $30                                     ; $64DC
     jr jr_004_6493                                ; $64DE
 
+
+; ================================================================================================================
+; Fx18_CopyQuadBR
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx18_CopyQuadBR (0A:5A70, 70 bytes, exact match)
 Fx18_CopyQuadBR::
     ld hl, $a880                                  ; $64E0
@@ -3930,48 +4569,97 @@ jr_004_64ea:
     ld l, $80                                     ; $6522
     jr jr_004_64e8                                ; $6524
 
+
+; ================================================================================================================
+; Fx19_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $19 of the effect table 04:5E8A, the same entry as the Japanese 0A:5AB6 Fx19_Nop (the two tables pair one
 ; to one); ret
 Fx19_Nop::
     ret                                           ; $6526
 
 
+
+; ================================================================================================================
+; Fx1A_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $1A of the effect table 04:5E8A, the same entry as the Japanese 0A:5AB7 Fx1A_Nop (the two tables pair one
 ; to one); ret
 Fx1A_Nop::
     ret                                           ; $6527
 
 
+
+; ================================================================================================================
+; Fx1B_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $1B of the effect table 04:5E8A, the same entry as the Japanese 0A:5AB8 Fx1B_Nop (the two tables pair one
 ; to one); ret
 Fx1B_Nop::
     ret                                           ; $6528
 
 
+
+; ================================================================================================================
+; Fx1C_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $1C of the effect table 04:5E8A, the same entry as the Japanese 0A:5AB9 Fx1C_Nop (the two tables pair one
 ; to one); ret
 Fx1C_Nop::
     ret                                           ; $6529
 
 
+
+; ================================================================================================================
+; Fx1D_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $1D of the effect table 04:5E8A, the same entry as the Japanese 0A:5ABA Fx1D_Nop (the two tables pair one
 ; to one); ret
 Fx1D_Nop::
     ret                                           ; $652A
 
 
+
+; ================================================================================================================
+; Fx1E_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $1E of the effect table 04:5E8A, the same entry as the Japanese 0A:5ABB Fx1E_Nop (the two tables pair one
 ; to one); ret
 Fx1E_Nop::
     ret                                           ; $652B
 
 
+
+; ================================================================================================================
+; Fx1F_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $1F of the effect table 04:5E8A, the same entry as the Japanese 0A:5ABC Fx1F_Nop (the two tables pair one
 ; to one); ret
 Fx1F_Nop::
     ret                                           ; $652C
 
 
+
+; ================================================================================================================
+; Fx20_FlipH
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $20 of the effect table 04:5E8A, the same entry as the Japanese 0A:5ABD Fx20_FlipH (the two tables pair one
 ; to one); same code shape
 Fx20_FlipH::
@@ -3981,10 +4669,25 @@ Fx20_FlipH::
     ld a, $0e                                     ; $6535
     ldh [hScratchA], a                            ; $6537
 
+
+; ================================================================================================================
+; Jump_004_6539
+; -- cross-references, generated from the code --
+; Jumped to from: Fx20_FlipH_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_6539:
     ld a, $10                                     ; $6539
     ldh [hScratchB], a                            ; $653B
 
+
+; ================================================================================================================
+; Fx20_FlipH_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: same code as the Japanese Fx20_FlipH_GroupTop (0A:5ACD, 106 bytes, masked match)
 Fx20_FlipH_GroupTop::
     ld a, [hl+]                                   ; $653D
@@ -4089,6 +4792,14 @@ jr_004_659b:
     jp Jump_004_6539                              ; $65A4
 
 
+
+; ================================================================================================================
+; Fx23_MirrorBtoT_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $23 of the effect table 04:5E8A, the same entry as the Japanese 0A:5B37 Fx23_MirrorBtoT_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx23_MirrorBtoT_OnFlipH::
@@ -4156,6 +4867,14 @@ jr_004_65e8:
     dec b                                         ; $65F3
     jr jr_004_65b4                                ; $65F4
 
+
+; ================================================================================================================
+; Fx24_MirrorTtoB_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $24 of the effect table 04:5E8A, the same entry as the Japanese 0A:5B86 Fx24_MirrorTtoB_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx24_MirrorTtoB_OnFlipH::
@@ -4223,6 +4942,15 @@ jr_004_6637:
     dec b                                         ; $6642
     jr jr_004_6603                                ; $6643
 
+
+; ================================================================================================================
+; Fx25_StretchV2x_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx25_StretchV2x_OnFlipH (0A:5BD5) over the whole routine (64 instructions, to
 ; the first ret / jp), only the addresses differ; code compared
 Fx25_StretchV2x_OnFlipH::
@@ -4313,6 +5041,15 @@ jr_004_669e:
     ld e, $f0                                     ; $66A6
     jr jr_004_6651                                ; $66A8
 
+
+; ================================================================================================================
+; Fx26_StretchH2x_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx26_StretchH2x_OnFlipH (0A:5C3A) over the whole routine (34 instructions, to
 ; the first ret / jp), only the addresses differ; code compared
 Fx26_StretchH2x_OnFlipH::
@@ -4371,6 +5108,13 @@ jr_004_66e2:
     ld l, $40                                     ; $66EC
     jr jr_004_66b4                                ; $66EE
 
+
+; ================================================================================================================
+; Fx27_Zoom2x_OnFlipH_GroupTop
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: the Japanese Fx27_Zoom2x_OnFlipH_GroupTop (0A:5C8E), 111 instructions against 105, with 1 small edits (variables
 ; moved between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code
 ; compared
@@ -4380,10 +5124,25 @@ Fx27_Zoom2x_OnFlipH_GroupTop::
     ld a, $07                                     ; $66F6
     ldh [hScratchA], a                            ; $66F8
 
+
+; ================================================================================================================
+; Jump_004_66fa
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_004_66fe
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_66fa:
     ld a, $08                                     ; $66FA
     ldh [hScratchB], a                            ; $66FC
 
+
+; ================================================================================================================
+; Jump_004_66fe
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_004_66fe:
     ld a, $04                                     ; $66FE
     ldh [hScratchD], a                            ; $6700
@@ -4512,6 +5271,13 @@ jr_004_6788:
     jp Jump_004_66fa                              ; $6794
 
 
+
+; ================================================================================================================
+; Fx28_Reduce2xTile2x2_FlipH
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $28 of the effect table 04:5E8A, the same entry as the Japanese 0A:5D27 Fx28_Reduce2xTile2x2_FlipH (the two
 ; tables pair one to one); same code shape
 Fx28_Reduce2xTile2x2_FlipH::
@@ -4521,10 +5287,25 @@ Fx28_Reduce2xTile2x2_FlipH::
     ld a, $07                                     ; $679F
     ldh [hScratchA], a                            ; $67A1
 
+
+; ================================================================================================================
+; Jump_004_67a3
+; -- cross-references, generated from the code --
+; Jumped to from: Fx28_Reduce2xTile2x2_FlipH_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_67a3:
     ld a, $08                                     ; $67A3
     ldh [hScratchB], a                            ; $67A5
 
+
+; ================================================================================================================
+; Fx28_Reduce2xTile2x2_FlipH_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: same code as the Japanese Fx28_Reduce2xTile2x2_FlipH_GroupTop (0A:5D37, 241 bytes, masked match)
 Fx28_Reduce2xTile2x2_FlipH_GroupTop::
     ld a, $04                                     ; $67A7
@@ -4721,6 +5502,12 @@ jr_004_6889:
     jp Jump_004_67a3                              ; $6895
 
 
+
+; ================================================================================================================
+; Fx29_Reduce2xQuadTL_FlipH
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $29 of the effect table 04:5E8A, the same entry as the Japanese 0A:5E28 Fx29_Reduce2xQuadTL_FlipH (the two
 ; tables pair one to one); same code shape
 Fx29_Reduce2xQuadTL_FlipH::
@@ -4728,6 +5515,12 @@ Fx29_Reduce2xQuadTL_FlipH::
     jp Jump_004_7376                              ; $689B
 
 
+
+; ================================================================================================================
+; Fx2A_Reduce2xQuadTR_FlipH
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $2A of the effect table 04:5E8A, the same entry as the Japanese 0A:5E2E Fx2A_Reduce2xQuadTR_FlipH (the two
 ; tables pair one to one); same code shape
 Fx2A_Reduce2xQuadTR_FlipH::
@@ -4735,6 +5528,12 @@ Fx2A_Reduce2xQuadTR_FlipH::
     jp Jump_004_7376                              ; $68A1
 
 
+
+; ================================================================================================================
+; Fx2B_Reduce2xQuadBL_FlipH
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $2B of the effect table 04:5E8A, the same entry as the Japanese 0A:5E34 Fx2B_Reduce2xQuadBL_FlipH (the two
 ; tables pair one to one); same code shape
 Fx2B_Reduce2xQuadBL_FlipH::
@@ -4742,6 +5541,12 @@ Fx2B_Reduce2xQuadBL_FlipH::
     jp Jump_004_7376                              ; $68A7
 
 
+
+; ================================================================================================================
+; Fx2C_Reduce2xQuadBR_FlipH
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $2C of the effect table 04:5E8A, the same entry as the Japanese 0A:5E3A Fx2C_Reduce2xQuadBR_FlipH (the two
 ; tables pair one to one); same code shape
 Fx2C_Reduce2xQuadBR_FlipH::
@@ -4749,6 +5554,15 @@ Fx2C_Reduce2xQuadBR_FlipH::
     jp Jump_004_7376                              ; $68AD
 
 
+
+; ================================================================================================================
+; Fx2D_CopyLeftHalf_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx2D_CopyLeftHalf_OnFlipH (0A:5E40) over the whole routine (31 instructions, to
 ; the first ret / jp), only the addresses differ; code compared
 Fx2D_CopyLeftHalf_OnFlipH::
@@ -4803,6 +5617,15 @@ jr_004_68e2:
     ld e, $70                                     ; $68EB
     jr jr_004_68bc                                ; $68ED
 
+
+; ================================================================================================================
+; Fx2E_CopyRightHalf_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $2E of the effect table 04:5E8A, the same entry as the Japanese 0A:5E7F Fx2E_CopyRightHalf_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx2E_CopyRightHalf_OnFlipH::
@@ -4858,6 +5681,14 @@ jr_004_6921:
     ld e, $f0                                     ; $692B
     jr jr_004_68fb                                ; $692D
 
+
+; ================================================================================================================
+; Fx2F_CopyTopHalf_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $2F of the effect table 04:5E8A, the same entry as the Japanese 0A:5EBF Fx2F_CopyTopHalf_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx2F_CopyTopHalf_OnFlipH::
@@ -4911,6 +5742,14 @@ jr_004_6961:
     ld e, $f0                                     ; $6968
     jr jr_004_693b                                ; $696A
 
+
+; ================================================================================================================
+; Fx30_CopyBottomHalf_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $30 of the effect table 04:5E8A, the same entry as the Japanese 0A:5EFC Fx30_CopyBottomHalf_OnFlipH (the
 ; two tables pair one to one); same code shape
 Fx30_CopyBottomHalf_OnFlipH::
@@ -4964,6 +5803,15 @@ jr_004_699e:
     ld e, $f0                                     ; $69A5
     jr jr_004_6978                                ; $69A7
 
+
+; ================================================================================================================
+; Fx31_CopyQuads_TR_BL_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx31_CopyQuads_TR_BL_OnFlipH (0A:5F39) over the whole routine (31 instructions,
 ; to the first ret / jp), only the addresses differ; code compared
 Fx31_CopyQuads_TR_BL_OnFlipH::
@@ -5071,6 +5919,15 @@ jr_004_6a1c:
     ld e, $70                                     ; $6A25
     jr jr_004_69f6                                ; $6A27
 
+
+; ================================================================================================================
+; Fx32_CopyQuads_TR_BL_BR_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx32_CopyQuads_TR_BL_BR_OnFlipH (0A:5FB9) over the whole routine (31
 ; instructions, to the first ret / jp), only the addresses differ; code compared
 Fx32_CopyQuads_TR_BL_BR_OnFlipH::
@@ -5177,6 +6034,14 @@ jr_004_6a9c:
     inc d                                         ; $6AA4
     jr jr_004_6a76                                ; $6AA5
 
+
+; ================================================================================================================
+; Fx33_CopyTop10Rows_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $33 of the effect table 04:5E8A, the same entry as the Japanese 0A:6037 Fx33_CopyTop10Rows_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx33_CopyTop10Rows_OnFlipH::
@@ -5230,6 +6095,14 @@ jr_004_6ad9:
     inc d                                         ; $6AE1
     jr jr_004_6ab3                                ; $6AE2
 
+
+; ================================================================================================================
+; Fx34_CopyBottom4Rows_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $34 of the effect table 04:5E8A, the same entry as the Japanese 0A:6074 Fx34_CopyBottom4Rows_OnFlipH (the
 ; two tables pair one to one); same code shape
 Fx34_CopyBottom4Rows_OnFlipH::
@@ -5283,6 +6156,14 @@ jr_004_6b16:
     inc d                                         ; $6B1E
     jr jr_004_6af0                                ; $6B1F
 
+
+; ================================================================================================================
+; Fx35_CopyTop4Rows_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $35 of the effect table 04:5E8A, the same entry as the Japanese 0A:60B1 Fx35_CopyTop4Rows_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx35_CopyTop4Rows_OnFlipH::
@@ -5336,6 +6217,14 @@ jr_004_6b53:
     inc d                                         ; $6B5B
     jr jr_004_6b2d                                ; $6B5C
 
+
+; ================================================================================================================
+; Fx36_CopyBottom10Rows_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $36 of the effect table 04:5E8A, the same entry as the Japanese 0A:60EE Fx36_CopyBottom10Rows_OnFlipH (the
 ; two tables pair one to one); same code shape
 Fx36_CopyBottom10Rows_OnFlipH::
@@ -5389,6 +6278,15 @@ jr_004_6b90:
     inc d                                         ; $6B98
     jr jr_004_6b6a                                ; $6B99
 
+
+; ================================================================================================================
+; Fx37_CopyWindow_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx37_CopyWindow_OnFlipH (0A:612B) over the whole routine (31 instructions, to
 ; the first ret / jp), only the addresses differ; code compared
 Fx37_CopyWindow_OnFlipH::
@@ -5444,6 +6342,15 @@ jr_004_6bcd:
     ld e, $c0                                     ; $6BD7
     jr jr_004_6ba7                                ; $6BD9
 
+
+; ================================================================================================================
+; Fx38_CopyQuadBR_OnFlipH
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $38 of the effect table 04:5E8A, the same entry as the Japanese 0A:616B Fx38_CopyQuadBR_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx38_CopyQuadBR_OnFlipH::
@@ -5499,48 +6406,99 @@ jr_004_6c0d:
     inc d                                         ; $6C18
     jr jr_004_6be7                                ; $6C19
 
+
+; ================================================================================================================
+; Fx39_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $39 of the effect table 04:5E8A, the same entry as the Japanese 0A:61AB Fx39_Nop (the two tables pair one
 ; to one); ret
 Fx39_Nop::
     ret                                           ; $6C1B
 
 
+
+; ================================================================================================================
+; Fx3A_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $3A of the effect table 04:5E8A, the same entry as the Japanese 0A:61AC Fx3A_Nop (the two tables pair one
 ; to one); ret
 Fx3A_Nop::
     ret                                           ; $6C1C
 
 
+
+; ================================================================================================================
+; Fx3B_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $3B of the effect table 04:5E8A, the same entry as the Japanese 0A:61AD Fx3B_Nop (the two tables pair one
 ; to one); ret
 Fx3B_Nop::
     ret                                           ; $6C1D
 
 
+
+; ================================================================================================================
+; Fx3C_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $3C of the effect table 04:5E8A, the same entry as the Japanese 0A:61AE Fx3C_Nop (the two tables pair one
 ; to one); ret
 Fx3C_Nop::
     ret                                           ; $6C1E
 
 
+
+; ================================================================================================================
+; Fx3D_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $3D of the effect table 04:5E8A, the same entry as the Japanese 0A:61AF Fx3D_Nop (the two tables pair one
 ; to one); ret
 Fx3D_Nop::
     ret                                           ; $6C1F
 
 
+
+; ================================================================================================================
+; Fx3E_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $3E of the effect table 04:5E8A, the same entry as the Japanese 0A:61B0 Fx3E_Nop (the two tables pair one
 ; to one); ret
 Fx3E_Nop::
     ret                                           ; $6C20
 
 
+
+; ================================================================================================================
+; Fx3F_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $3F of the effect table 04:5E8A, the same entry as the Japanese 0A:61B1 Fx3F_Nop (the two tables pair one
 ; to one); ret
 Fx3F_Nop::
     ret                                           ; $6C21
 
 
+
+; ================================================================================================================
+; Fx40_FlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB
+; Writes: hScratchA, hScratchB
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx40_FlipV (0A:61B2, 105 bytes, masked match)
 Fx40_FlipV::
     ld hl, $a100                                  ; $6C22
@@ -5639,6 +6597,15 @@ jr_004_6c7d:
     dec b                                         ; $6C88
     jr jr_004_6c2c                                ; $6C89
 
+
+; ================================================================================================================
+; Fx41_MirrorRtoL_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx41_MirrorRtoL_OnFlipV (0A:621B) over the whole routine (44 instructions, to
 ; the first ret / jp), only the addresses differ; code compared
 Fx41_MirrorRtoL_OnFlipV::
@@ -5706,6 +6673,15 @@ jr_004_6ccc:
     ld l, $80                                     ; $6CD5
     jr jr_004_6c97                                ; $6CD7
 
+
+; ================================================================================================================
+; Fx42_MirrorLtoR_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx42_MirrorLtoR_OnFlipV (0A:6269) over the whole routine (44 instructions, to
 ; the first ret / jp), only the addresses differ; code compared
 Fx42_MirrorLtoR_OnFlipV::
@@ -5774,6 +6750,15 @@ jr_004_6d1a:
     ld l, $00                                     ; $6D24
     jr jr_004_6ce5                                ; $6D26
 
+
+; ================================================================================================================
+; Fx45_StretchV2x_FlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx45_StretchV2x_FlipV (0A:62B8, 96 bytes, masked match)
 Fx45_StretchV2x_FlipV::
     ld hl, $a400                                  ; $6D28
@@ -5857,6 +6842,15 @@ jr_004_6d7d:
     ld e, $0c                                     ; $6D84
     jr jr_004_6d32                                ; $6D86
 
+
+; ================================================================================================================
+; Fx46_StretchH2x_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same instructions as the Japanese Fx46_StretchH2x_OnFlipV (0A:6318) over the whole routine (46 instructions, to
 ; the first ret / jp), only the addresses differ; code compared
 Fx46_StretchH2x_OnFlipV::
@@ -5926,6 +6920,13 @@ jr_004_6dce:
     ld l, $40                                     ; $6DD6
     jr jr_004_6d92                                ; $6DD8
 
+
+; ================================================================================================================
+; Fx47_Zoom2x_FlipV_GroupTop
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: the Japanese Fx47_Zoom2x_FlipV_GroupTop (0A:6378), 111 instructions against 105, with 1 small edits (variables
 ; moved between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code
 ; compared
@@ -5935,10 +6936,25 @@ Fx47_Zoom2x_FlipV_GroupTop::
     ld a, $07                                     ; $6DE0
     ldh [hScratchA], a                            ; $6DE2
 
+
+; ================================================================================================================
+; Jump_004_6de4
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_004_6de8
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_6de4:
     ld a, $08                                     ; $6DE4
     ldh [hScratchB], a                            ; $6DE6
 
+
+; ================================================================================================================
+; Jump_004_6de8
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_004_6de8:
     ld a, $04                                     ; $6DE8
     ldh [hScratchD], a                            ; $6DEA
@@ -6067,6 +7083,13 @@ jr_004_6e72:
     jp Jump_004_6de4                              ; $6E7E
 
 
+
+; ================================================================================================================
+; Fx48_Reduce2xTile2x2_FlipV
+; -- cross-references, generated from the code --
+; Writes: hScratchA
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $48 of the effect table 04:5E8A, the same entry as the Japanese 0A:6411 Fx48_Reduce2xTile2x2_FlipV (the two
 ; tables pair one to one); same code shape
 Fx48_Reduce2xTile2x2_FlipV::
@@ -6076,10 +7099,25 @@ Fx48_Reduce2xTile2x2_FlipV::
     ld a, $07                                     ; $6E89
     ldh [hScratchA], a                            ; $6E8B
 
+
+; ================================================================================================================
+; Jump_004_6e8d
+; -- cross-references, generated from the code --
+; Jumped to from: Fx48_Reduce2xTile2x2_FlipV_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_6e8d:
     ld a, $08                                     ; $6E8D
     ldh [hScratchB], a                            ; $6E8F
 
+
+; ================================================================================================================
+; Fx48_Reduce2xTile2x2_FlipV_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: same code as the Japanese Fx48_Reduce2xTile2x2_FlipV_GroupTop (0A:6421, 245 bytes, masked match)
 Fx48_Reduce2xTile2x2_FlipV_GroupTop::
     ld a, $04                                     ; $6E91
@@ -6280,6 +7318,12 @@ jr_004_6f77:
     jp Jump_004_6e8d                              ; $6F83
 
 
+
+; ================================================================================================================
+; Fx49_Reduce2xQuadTL_FlipV
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $49 of the effect table 04:5E8A, the same entry as the Japanese 0A:6516 Fx49_Reduce2xQuadTL_FlipV (the two
 ; tables pair one to one); same code shape
 Fx49_Reduce2xQuadTL_FlipV::
@@ -6287,6 +7331,12 @@ Fx49_Reduce2xQuadTL_FlipV::
     jp Jump_004_741a                              ; $6F89
 
 
+
+; ================================================================================================================
+; Fx4A_Reduce2xQuadTR_FlipV
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $4A of the effect table 04:5E8A, the same entry as the Japanese 0A:651C Fx4A_Reduce2xQuadTR_FlipV (the two
 ; tables pair one to one); same code shape
 Fx4A_Reduce2xQuadTR_FlipV::
@@ -6294,6 +7344,12 @@ Fx4A_Reduce2xQuadTR_FlipV::
     jp Jump_004_741a                              ; $6F8F
 
 
+
+; ================================================================================================================
+; Fx4B_Reduce2xQuadBL_FlipV
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $4B of the effect table 04:5E8A, the same entry as the Japanese 0A:6522 Fx4B_Reduce2xQuadBL_FlipV (the two
 ; tables pair one to one); same code shape
 Fx4B_Reduce2xQuadBL_FlipV::
@@ -6301,6 +7357,12 @@ Fx4B_Reduce2xQuadBL_FlipV::
     jp Jump_004_741a                              ; $6F95
 
 
+
+; ================================================================================================================
+; Fx4C_Reduce2xQuadBR_FlipV
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $4C of the effect table 04:5E8A, the same entry as the Japanese 0A:6528 Fx4C_Reduce2xQuadBR_FlipV (the two
 ; tables pair one to one); same code shape
 Fx4C_Reduce2xQuadBR_FlipV::
@@ -6308,6 +7370,15 @@ Fx4C_Reduce2xQuadBR_FlipV::
     jp Jump_004_741a                              ; $6F9B
 
 
+
+; ================================================================================================================
+; Fx4D_CopyLeftHalf_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx4D_CopyLeftHalf_OnFlipV (0A:652E, 60 bytes, masked match)
 Fx4D_CopyLeftHalf_OnFlipV::
     ld hl, $a100                                  ; $6F9E
@@ -6359,6 +7430,15 @@ jr_004_6fcc:
     ld l, $00                                     ; $6FD6
     jr jr_004_6fa8                                ; $6FD8
 
+
+; ================================================================================================================
+; Fx4E_CopyRightHalf_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx4E_CopyRightHalf_OnFlipV (0A:656A, 59 bytes, masked match)
 Fx4E_CopyRightHalf_OnFlipV::
     ld hl, $a180                                  ; $6FDA
@@ -6409,6 +7489,15 @@ jr_004_7008:
     ld l, $80                                     ; $7011
     jr jr_004_6fe4                                ; $7013
 
+
+; ================================================================================================================
+; Fx4F_CopyTopHalf_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $4F of the effect table 04:5E8A, the same entry as the Japanese 0A:65A5 Fx4F_CopyTopHalf_OnFlipV (the two
 ; tables pair one to one); same code shape
 Fx4F_CopyTopHalf_OnFlipV::
@@ -6459,6 +7548,14 @@ jr_004_7043:
     ld c, $0e                                     ; $704A
     jr jr_004_701f                                ; $704C
 
+
+; ================================================================================================================
+; Fx50_CopyBottomHalf_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $50 of the effect table 04:5E8A, the same entry as the Japanese 0A:65DE Fx50_CopyBottomHalf_OnFlipV (the
 ; two tables pair one to one); same code shape
 Fx50_CopyBottomHalf_OnFlipV::
@@ -6509,6 +7606,15 @@ jr_004_707c:
     ld c, $0e                                     ; $7083
     jr jr_004_7058                                ; $7085
 
+
+; ================================================================================================================
+; Fx51_CopyQuads_TR_BL_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx51_CopyQuads_TR_BL_OnFlipV (0A:6617, 120 bytes, masked match)
 Fx51_CopyQuads_TR_BL_OnFlipV::
     ld hl, $a100                                  ; $7087
@@ -6609,6 +7715,15 @@ jr_004_70f2:
     ld l, $80                                     ; $70FB
     jr jr_004_70ce                                ; $70FD
 
+
+; ================================================================================================================
+; Fx52_CopyQuads_TR_BL_BR_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx52_CopyQuads_TR_BL_BR_OnFlipV (0A:668F, 117 bytes, masked match)
 Fx52_CopyQuads_TR_BL_BR_OnFlipV::
     ld hl, $a100                                  ; $70FF
@@ -6707,6 +7822,15 @@ jr_004_7167:
     ld l, $80                                     ; $7170
     jr jr_004_7143                                ; $7172
 
+
+; ================================================================================================================
+; Fx53_CopyTop10Rows_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $53 of the effect table 04:5E8A, the same entry as the Japanese 0A:6704 Fx53_CopyTop10Rows_OnFlipV (the two
 ; tables pair one to one); same code shape
 Fx53_CopyTop10Rows_OnFlipV::
@@ -6757,6 +7881,15 @@ jr_004_71a2:
     ld c, $0e                                     ; $71A9
     jr jr_004_717e                                ; $71AB
 
+
+; ================================================================================================================
+; Fx54_CopyBottom4Rows_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $54 of the effect table 04:5E8A, the same entry as the Japanese 0A:673D Fx54_CopyBottom4Rows_OnFlipV (the
 ; two tables pair one to one); same code shape
 Fx54_CopyBottom4Rows_OnFlipV::
@@ -6807,6 +7940,14 @@ jr_004_71db:
     ld c, $0e                                     ; $71E2
     jr jr_004_71b7                                ; $71E4
 
+
+; ================================================================================================================
+; Fx55_CopyTop4Rows_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $55 of the effect table 04:5E8A, the same entry as the Japanese 0A:6776 Fx55_CopyTop4Rows_OnFlipV (the two
 ; tables pair one to one); same code shape
 Fx55_CopyTop4Rows_OnFlipV::
@@ -6857,6 +7998,14 @@ jr_004_7214:
     ld c, $0e                                     ; $721B
     jr jr_004_71f0                                ; $721D
 
+
+; ================================================================================================================
+; Fx56_CopyBottom10Rows_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $56 of the effect table 04:5E8A, the same entry as the Japanese 0A:67AF Fx56_CopyBottom10Rows_OnFlipV (the
 ; two tables pair one to one); same code shape
 Fx56_CopyBottom10Rows_OnFlipV::
@@ -6907,6 +8056,15 @@ jr_004_724d:
     ld c, $0e                                     ; $7254
     jr jr_004_7229                                ; $7256
 
+
+; ================================================================================================================
+; Fx57_CopyWindow_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: same code as the Japanese Fx57_CopyWindow_OnFlipV (0A:67E8, 60 bytes, masked match)
 Fx57_CopyWindow_OnFlipV::
     ld hl, $a430                                  ; $7258
@@ -6958,6 +8116,15 @@ jr_004_7286:
     ld l, $30                                     ; $7290
     jr jr_004_7262                                ; $7292
 
+
+; ================================================================================================================
+; Fx58_CopyQuadBR_OnFlipV
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchD
+; Writes: hScratchA, hScratchB, hScratchD
+; Takes the address of: wPhotoImage
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $58 of the effect table 04:5E8A, the same entry as the Japanese 0A:6824 Fx58_CopyQuadBR_OnFlipV (the two
 ; tables pair one to one); same code shape
 Fx58_CopyQuadBR_OnFlipV::
@@ -7009,58 +8176,122 @@ jr_004_72c2:
     ld l, $80                                     ; $72CB
     jr jr_004_729e                                ; $72CD
 
+
+; ================================================================================================================
+; Fx59_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $59 of the effect table 04:5E8A, the same entry as the Japanese 0A:685F Fx59_Nop (the two tables pair one
 ; to one); ret
 Fx59_Nop::
     ret                                           ; $72CF
 
 
+
+; ================================================================================================================
+; Fx5A_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $5A of the effect table 04:5E8A, the same entry as the Japanese 0A:6860 Fx5A_Nop (the two tables pair one
 ; to one); ret
 Fx5A_Nop::
     ret                                           ; $72D0
 
 
+
+; ================================================================================================================
+; Fx5B_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $5B of the effect table 04:5E8A, the same entry as the Japanese 0A:6861 Fx5B_Nop (the two tables pair one
 ; to one); ret
 Fx5B_Nop::
     ret                                           ; $72D1
 
 
+
+; ================================================================================================================
+; Fx5C_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $5C of the effect table 04:5E8A, the same entry as the Japanese 0A:6862 Fx5C_Nop (the two tables pair one
 ; to one); ret
 Fx5C_Nop::
     ret                                           ; $72D2
 
 
+
+; ================================================================================================================
+; Fx5D_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $5D of the effect table 04:5E8A, the same entry as the Japanese 0A:6863 Fx5D_Nop (the two tables pair one
 ; to one); ret
 Fx5D_Nop::
     ret                                           ; $72D3
 
 
+
+; ================================================================================================================
+; Fx5E_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $5E of the effect table 04:5E8A, the same entry as the Japanese 0A:6864 Fx5E_Nop (the two tables pair one
 ; to one); ret
 Fx5E_Nop::
     ret                                           ; $72D4
 
 
+
+; ================================================================================================================
+; Fx5F_Nop
+; -- cross-references, generated from the code --
+; Listed in: Cam_DispatchEffect_JumpTbl5E8A
+; ================================================================================================================
 ; C: entry $5F of the effect table 04:5E8A, the same entry as the Japanese 0A:6865 Fx5F_Nop (the two tables pair one
 ; to one); ret
 Fx5F_Nop::
     ret                                           ; $72D5
 
 
+
+; ================================================================================================================
+; Jump_004_72d6
+; -- cross-references, generated from the code --
+; Jumped to from: Fx09_Reduce2xQuadTL, Fx0A_Reduce2xQuadTR, Fx0B_Reduce2xQuadBL, Fx0C_Reduce2xQuadBR
+; Writes: hScratchA
+; ================================================================================================================
 Jump_004_72d6:
     ld hl, $a100                                  ; $72D6
     ld b, HIGH(Cam_ReduceTbl_Lo)                  ; $72D9
     ld a, $07                                     ; $72DB
     ldh [hScratchA], a                            ; $72DD
 
+
+; ================================================================================================================
+; Jump_004_72df
+; -- cross-references, generated from the code --
+; Jumped to from: FxShared_ReduceBody_G0_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_72df:
     ld a, $08                                     ; $72DF
     ldh [hScratchB], a                            ; $72E1
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G0_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: same code as the Japanese FxShared_ReduceBody_G0_GroupTop (0A:6873, 147 bytes, masked match)
 FxShared_ReduceBody_G0_GroupTop::
     ld a, $04                                     ; $72E3
@@ -7180,16 +8411,39 @@ jr_004_7365:
     jp Jump_004_72df                              ; $7373
 
 
+
+; ================================================================================================================
+; Jump_004_7376
+; -- cross-references, generated from the code --
+; Jumped to from: Fx29_Reduce2xQuadTL_FlipH, Fx2A_Reduce2xQuadTR_FlipH, Fx2B_Reduce2xQuadBL_FlipH,
+;     Fx2C_Reduce2xQuadBR_FlipH
+; Writes: hScratchA
+; ================================================================================================================
 Jump_004_7376:
     ld hl, $a100                                  ; $7376
     ld b, $47                                     ; $7379
     ld a, $07                                     ; $737B
     ldh [hScratchA], a                            ; $737D
 
+
+; ================================================================================================================
+; Jump_004_737f
+; -- cross-references, generated from the code --
+; Jumped to from: FxShared_ReduceBody_G1_GroupTop
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_737f:
     ld a, $08                                     ; $737F
     ldh [hScratchB], a                            ; $7381
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G1_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: same code as the Japanese FxShared_ReduceBody_G1_GroupTop (0A:6913, 151 bytes, masked match)
 FxShared_ReduceBody_G1_GroupTop::
     ld a, $04                                     ; $7383
@@ -7312,16 +8566,39 @@ jr_004_7409:
     jp Jump_004_737f                              ; $7417
 
 
+
+; ================================================================================================================
+; Jump_004_741a
+; -- cross-references, generated from the code --
+; Jumped to from: Fx49_Reduce2xQuadTL_FlipV, Fx4A_Reduce2xQuadTR_FlipV, Fx4B_Reduce2xQuadBL_FlipV,
+;     Fx4C_Reduce2xQuadBR_FlipV
+; Writes: hScratchA
+; ================================================================================================================
 Jump_004_741a:
     ld hl, $a100                                  ; $741A
     ld b, HIGH(Cam_ReduceTbl_Lo)                  ; $741D
     ld a, $07                                     ; $741F
     ldh [hScratchA], a                            ; $7421
 
+
+; ================================================================================================================
+; Jump_004_7423
+; -- cross-references, generated from the code --
+; Jumped to from: FxShared_ReduceBody_G2_OuterLoopTail
+; Writes: hScratchB
+; ================================================================================================================
 Jump_004_7423:
     ld a, $08                                     ; $7423
     ldh [hScratchB], a                            ; $7425
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G2_GroupTop
+; -- cross-references, generated from the code --
+; Reads: hScratchB, hScratchC, hScratchD
+; Writes: hScratchB, hScratchC, hScratchD
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: same code as the Japanese FxShared_ReduceBody_G2_GroupTop (0A:69B7, 138 bytes, masked match)
 FxShared_ReduceBody_G2_GroupTop::
     ld a, $04                                     ; $7427
@@ -7433,6 +8710,14 @@ jr_004_7469:
     jp FxShared_ReduceBody_G2_GroupTop            ; $74AE
 
 
+
+; ================================================================================================================
+; FxShared_ReduceBody_G2_OuterLoopTail
+; -- cross-references, generated from the code --
+; Jumped to from: FxShared_ReduceBody_G2_GroupTop
+; Reads: hScratchA
+; Writes: hScratchA
+; ================================================================================================================
 ; C: same code as the Japanese FxShared_ReduceBody_G2_OuterLoopTail (0A:6A41, 17 bytes, masked match)
 FxShared_ReduceBody_G2_OuterLoopTail::
     ldh a, [hScratchA]                            ; $74B1

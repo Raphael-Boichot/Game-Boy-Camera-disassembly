@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $03d", ROMX[$4000], BANK[$3d]
 
+
+; ================================================================================================================
+; BankNumber_3D_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_3D_4000::
     db $3d
 
+
+; ================================================================================================================
+; Leftover_3D_4001_PcRam
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 16382 bytes (3D:4001-7FFE), a leftover run that holds 21 strings of the development PC's RAM
 ; (ir=C:\WINDOWS / COMSPEC=C:\WINDOWS\COMMAND.COM / PATH=C:\Program Files\TAC95;C:\Program F ...); nothing in this
 ; build reads, runs or explains it; only those proofs are proven, the rest ...
@@ -352,6 +365,13 @@ Leftover_3D_4001_PcRam::
     ; padding
     ds $f06, $00
 
+
+; ================================================================================================================
+; BankNumber_3D_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_3D_7FFF::
     db $3d

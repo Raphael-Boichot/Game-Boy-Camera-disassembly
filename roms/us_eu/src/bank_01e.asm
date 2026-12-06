@@ -4,50 +4,126 @@
 
 SECTION "ROM Bank $01e", ROMX[$4000], BANK[$1e]
 
+
+; ================================================================================================================
+; Gfx_1E_4000_ResultPic2_RibbonWoman_Tune30
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: ResultScreen_PictureTbl
+; ================================================================================================================
 ; C: picture 2 of the shared result / error screen 09:7290 (table 09:7332, 0xE00 bytes: $9000 + $8800 + $8000 parts);
 ; played with tune n_Tune30; seen in BGB (SHOOT parlor RUN)
 Gfx_1E_4000_ResultPic2_RibbonWoman_Tune30::
     INCBIN "data/bank_1e/Gfx_1E_4000_ResultPic2_RibbonWoman_Tune30.2bpp" ; $4000, 3584 bytes
+
+; ================================================================================================================
+; Gfx_1E_4E00_ResultPic0_StarFace_Tune28
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: ResultScreen_PictureTbl
+; ================================================================================================================
 ; C: result / error picture 0 of ResultScreen_PictureTbl (09:739B): $800 B to $9000, $100 to $8800, $500 to $8000 (map
 ; 26:4C80); in this build a face with long dark hair and a painted star, one of the two error faces TCRF lists as
 ; changed (the Japanese picture here is the horned man)
 Gfx_1E_4E00_ResultPic0_StarFace_Tune28::
     INCBIN "data/bank_1e/Gfx_1E_4E00_ResultPic0_StarFace_Tune28.2bpp" ; $4E00, 3584 bytes
+
+; ================================================================================================================
+; Gfx_1E_5C00_Mode17_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 48 tiles (768 bytes, INCBIN)
+; Copied by: Mode17_State00_Init (to $9000, $0300 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
 ; Mode17_State00_Init reads them in this build (coverage call site or ...
 Gfx_1E_5C00_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_5C00_Mode17_State00_Init.2bpp" ; $5C00, 768 bytes
+
+; ================================================================================================================
+; Gfx_1E_5F00_Mode17_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 88 tiles (1408 bytes, INCBIN)
+; Copied by: Mode17_State00_Init (to $8a80, $0580 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
 ; Mode17_State00_Init reads them in this build (coverage call site or ...
 Gfx_1E_5F00_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_5F00_Mode17_State00_Init.2bpp" ; $5F00, 1408 bytes
+
+; ================================================================================================================
+; Gfx_1E_6480_Mode17_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
+; Copied by: Mode17_State00_Init (to $8000, $0030 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_6480_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_6480_Mode17_State00_Init.2bpp" ; $6480, 48 bytes
+
+; ================================================================================================================
+; Gfx_1E_64B0_Compose_DrawPhotoNumber_AlbumLetter
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; Address taken by: Compose_DrawPhotoNumber
+; ================================================================================================================
 ; C: 2 tiles, the letters A and B (rendered): Compose_DrawPhotoNumber (06:569E) copies 16 bytes from $64B0 + (album 0
 ; / 1) x 16 to VRAM $8030 (the album letter in front of the photo number)
 Gfx_1E_64B0_Compose_DrawPhotoNumber_AlbumLetter::
     INCBIN "data/bank_1e/Gfx_1E_64B0_Compose_DrawPhotoNumber_AlbumLetter.2bpp" ; $64B0, 32 bytes
+
+; ================================================================================================================
+; Gfx_1E_64D0_Compose_DrawPhotoNumber_Digits
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
+; Address taken by: Compose_DrawPhotoNumber
+; ================================================================================================================
 ; C: 10 digit tiles 0-9 (rendered): Compose_DrawPhotoNumber copies 16 bytes from $64D0 + digit x 16 for the tens
 ; ($8050) and the units ($8060); 64D0-6570
 Gfx_1E_64D0_Compose_DrawPhotoNumber_Digits::
     INCBIN "data/bank_1e/Gfx_1E_64D0_Compose_DrawPhotoNumber_Digits.2bpp" ; $64D0, 160 bytes
+
+; ================================================================================================================
+; Gfx_1E_6570_Mode17_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; Copied by: Mode17_State00_Init (to $80f0, $0010 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_6570_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_6570_Mode17_State00_Init.2bpp" ; $6570, 16 bytes
+
+; ================================================================================================================
+; Gfx_1E_6580_Mode17_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; Copied by: Mode17_State00_Init (to $8040, $0010 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_6580_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_6580_Mode17_State00_Init.2bpp" ; $6580, 16 bytes
+
+; ================================================================================================================
+; Gfx_1E_6590_Mode17_State00_Init_LowerHalves
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 9 tiles (144 bytes, INCBIN)
+; Address taken by: Mode17_State00_Init
+; ================================================================================================================
 ; C: 4 tiles (6590, 65A0, 65B0, 65C0) of which Mode17_State00_Init (06:4D3A-4D62) reads only the second 8 bytes (rows
 ; 4-7): 6598, 65A8, 65B8 and 65C8, because Mem_CopyFromBank (copy site 06:4D45) advances HL and DE by 8 and the loop
 ; then adds 8 again; the four 8-byte pieces go to $93C8, $93D8, $93E8 and ...
 Gfx_1E_6590_Mode17_State00_Init_LowerHalves::
     INCBIN "data/bank_1e/Gfx_1E_6590_Mode17_State00_Init_LowerHalves.2bpp" ; $6590, 144 bytes
+
+; ================================================================================================================
+; Unused_TCRF_CannotCombineSamePicture_Gfx
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: TCRF unused graphic "cannot combine the same picture" (prohibition sign + the two lines of Japanese text): exact
 ; match of the TCRF image, 56 of 56 tiles (the first two are blank, 1E:6600 / 6610), laid out 8 tiles wide; never on
 ; screen in any replay and never read in an organic run (README 16.24); ...
@@ -116,10 +192,23 @@ Unused_TCRF_CannotCombineSamePicture_Gfx::
     ; padding
     ds $34, $00
 
+
+; ================================================================================================================
+; Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Listed in: ResultScreen_PictureTbl
+; ================================================================================================================
 ; C: result / error picture 1 of ResultScreen_PictureTbl (09:739B); in this build a face with wavy lines drawn on the
 ; forehead, the second error face TCRF lists as changed (the Japanese picture here is the bald man)
 Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka::
     INCBIN "data/bank_1e/Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka.2bpp" ; $6A00, 3584 bytes
+
+; ================================================================================================================
+; Gfx_1E_7800_SaveDialog_Substate3_FullInit
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: far pointer loaded by SaveDialog_Substate3_FullInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 1264 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
@@ -205,11 +294,24 @@ Gfx_1E_7800_SaveDialog_Substate3_FullInit::
     ; padding
     ds $20, $00
 
+
+; ================================================================================================================
+; Gfx_1E_7CF0_ResultScreen_Substate0_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the blocks on both sides are T_UI (layout kinds) and the reader is ResultScreen_Substate0_Init: taken as part of
 ; the same asset; not seen in the BGB menu walk; L3 shared: read here by ResultScreen_Substate0_Init (16); the name
 ; gives one consumer (read sites of the interrupt-safe coverage replay, ...
 Gfx_1E_7CF0_ResultScreen_Substate0_Init::
     INCBIN "data/bank_1e/Gfx_1E_7CF0_ResultScreen_Substate0_Init.2bpp" ; $7CF0, 16 bytes
+
+; ================================================================================================================
+; Gfx_1E_7D00_Unref
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
 ; Owner (review page, 2026-10-13): graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never
 ; loaded; that something is never used rests on the absence of evidence (the ...
@@ -230,6 +332,15 @@ Gfx_1E_7D00_Unref::
     ; padding
     ds $48, $00
 
+
+; ================================================================================================================
+; Map_1E_7E00_PhotoPicker_PageTransitionPrev
+; -- cross-references, generated from the code --
+; Data: tile map, 16 rows of 32 (512 bytes, INCBIN)
+; Copied by: LinkPick_PageTurnNext (to $9840, $0200 bytes), LinkPick_PageTurnPrev (to $9840, $0200 bytes),
+;     PhotoPicker_PageTransitionNext (to $9840, $0200 bytes), PhotoPicker_PageTransitionPrev (to $9840, $0200
+;     bytes)
+; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
 ; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
 ; 2026-10-26: read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...

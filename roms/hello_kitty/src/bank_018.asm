@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $018", ROMX[$4000], BANK[$18]
 
+
+; ================================================================================================================
+; Frame_18_4000_Mode17_PrintError_State00
+; -- cross-references, generated from the code --
+; Data: binary (4480 bytes, INCBIN)
+; Listed in: PrintFrame_Select_Tbl687D
+; ================================================================================================================
 ; C: named by the code of Mode17_State00 (06:40CD); read in the runs by Vram_CopyHBlank; first read on the screen
 ; Mode06_Printing_State07 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
 Frame_18_4000_Mode17_PrintError_State00::
     INCBIN "data/bank_18/Frame_18_4000_Mode17_PrintError_State00.bin" ; $4000, 4480 bytes
+
+; ================================================================================================================
+; Frame_18_5180_WildFrameSides
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the last $380 bytes (56 tiles) of print frame block 5 of table 01:687D: the left and right borders of a wild
 ; frame, read only when a wild frame is printed (BGB 2026-11-12: with the six blocks filled with $FF, each of the six
 ; wild frames prints black side borders beside the photo); ...
@@ -72,11 +85,24 @@ Frame_18_5180_WildFrameSides::
     ; padding
     ds $300, $00
 
+
+; ================================================================================================================
+; Gfx_18_5800_Unused_Mode18_State00
+; -- cross-references, generated from the code --
+; Data: binary (6145 bytes, INCBIN)
+; Address taken by: Mode06_State23
+; ================================================================================================================
 ; C: named by the code of Unused_Mode18_State00, Mode1B_State00 (06:4133 07:40A3); read in the runs by
 ; Vram_CopyHBlank; first read on the screen Mode06_Printing_State23 (trace/read_screens_kitty*.npz); kind T_UI from
 ; the evidence of tools/kitty_layout_kinds.py
 Gfx_18_5800_Unused_Mode18_State00::
     INCBIN "data/bank_18/Gfx_18_5800_Unused_Mode18_State00.bin" ; $5800, 6145 bytes
+
+; ================================================================================================================
+; Leftover_18_7001
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 4095 bytes (18:7001-7FFF) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_18_7001::
     db $00, $3f, $00, $3f, $1f, $30, $1f, $3f, $10, $3f, $13, $3f, $13, $3f, $10, $3d

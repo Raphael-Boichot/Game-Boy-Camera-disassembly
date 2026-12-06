@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $039", ROMX[$4000], BANK[$39]
 
+
+; ================================================================================================================
+; Frame_39_4000_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: binary (10760 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
 Frame_39_4000_Mode02_TakePhotos_State01::
     INCBIN "data/bank_39/Frame_39_4000_Mode02_TakePhotos_State01.bin" ; $4000, 10760 bytes
+
+; ================================================================================================================
+; Gfx_39_6A08_Mode11_StrawberryChannel_State07
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of
 ; Data_39_4000 after a leftover stretch

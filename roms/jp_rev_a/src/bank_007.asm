@@ -4,11 +4,25 @@
 
 SECTION "ROM Bank $007", ROMX[$4000], BANK[$7]
 
+
+; ================================================================================================================
+; Mode0E_LinkTransfer
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 0E: link-cable exchange (SEND / RECEIVE)
 Mode0E_LinkTransfer::
     ld a, [wState]                                ; $4000
     rst Rst18_JumpTable                           ; $4003
 
+
+; ================================================================================================================
+; Mode0E_StateTable
+; -- cross-references, generated from the code --
+; Data: 42 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 21 states
 Mode0E_StateTable::
     dw Mode0E_State00_Init
@@ -33,6 +47,17 @@ Mode0E_StateTable::
     dw Mode0E_State13_ResultScreen
     dw Mode0E_State14_Abort
 
+
+; ================================================================================================================
+; Mode0E_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Lcd_On, Link_DrawAnimators, Mem_CopyFromBank, Oam_ClearShadow, Pal_AllWhite, Pal_FadeIn,
+;     Vram_CopyFromBank
+; Reads: wSavedDc52
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, hSerialHandlerIndex, wLinkAnim2Frame, wLinkAnim3Frame,
+;     wLinkAnimIdxA, wLinkAnimTickA (+ 3 more)
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C
 Mode0E_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $402E
@@ -92,6 +117,14 @@ jr_007_40e3:
     ret                                           ; $40ED
 
 
+
+; ================================================================================================================
+; Mode0E_LeaveToLinkMenu
+; -- cross-references, generated from the code --
+; Jumped to from: Mode0E_State04_PickDone, Mode0E_State0B_ExchangeBarsB, Mode0E_State14_Abort
+; Calls: Delay_Frames_Busy, Link_Stop
+; Writes: wLnkConnected, wMode
+; ================================================================================================================
 ; C: shared abort / leave tail of mode $0E: waits one frame, Link_Stop until done, clears $DC44, mode $06 state 0
 ; (link menu); jumped to by states 03, 0C-0D and 14 (branch target; code read 2026-10-19)
 Mode0E_LeaveToLinkMenu::
@@ -108,6 +141,17 @@ Mode0E_LeaveToLinkMenu::
     ret                                           ; $4107
 
 
+
+; ================================================================================================================
+; Mode0E_State01_Handshake
+; -- cross-references, generated from the code --
+; Calls: Link_ChooseSendReceive, Link_DrawAnimators, Link_DrawPressAText, Link_Init, Link_SendHello29, Link_Stop,
+;     Link_UpdateInfoByte
+; Reads: hKeysNew, wLinkSetupDone, wLnkAbortReason, wPhotoCount, wSavedDc52
+; Writes: wLinkSetupDone, wLnkAlbumFull, wLnkConnected, wLnkOwnCount, wMode, wResultMsgId
+; Takes the address of: wLnkOwnCount
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: Left / Right choice; hello; role negotiation
 Mode0E_State01_Handshake::
     call Link_ChooseSendReceive                   ; $4108
@@ -186,6 +230,15 @@ jr_007_416f:
     ret                                           ; $4185
 
 
+
+; ================================================================================================================
+; Mode0E_AbortReasonMsgTbl
+; -- cross-references, generated from the code --
+; Calls: Link_AnimateLamps, Link_AnimateStep3, Link_DrawAnimators, Oam_HideUnused
+; Reads: wLnkInitiator, wLnkRoleRx
+; Writes: wSavedDc52
+; Address taken by: Mode0E_State01_Handshake
+; ================================================================================================================
 ; C: 4 bytes: wLnkAbortReason 1-4 -> message id wResultMsgId of the result / error screen = $09, $09, $0A, $0B (album
 ; full; peer album full; peer has no photo; own album empty), then state $12; Mode0E_State01_Handshake (07:4178),
 ; README 14 (read 2026-10-25)
@@ -225,12 +278,26 @@ jr_007_41c2:
     ret                                           ; $41C7
 
 
+
+; ================================================================================================================
+; Unused_Mode0E_GotoState12
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED: state := $12
 Unused_Mode0E_GotoState12::
     set_state STATE_0E_RESULT_PREPARE             ; $41C8
     ret                                           ; $41CD
 
 
+
+; ================================================================================================================
+; Link_AnimateLamps
+; -- cross-references, generated from the code --
+; Called by: Mode0E_AbortReasonMsgTbl
+; Reads: wSavedDc52
+; Writes: wLinkAnim2Frame, wLinkAnim3Frame, wLinkAnimIdxA, wLinkAnimTickA, wLinkAnimTickB
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:01
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_AnimateLamps::
@@ -259,6 +326,14 @@ jr_007_41e6:
     ret                                           ; $41F7
 
 
+
+; ================================================================================================================
+; Link_DrawPressAText
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State01_Handshake
+; Calls: Vram_CopyFromBank
+; Reads: hFrameCounter, wSavedDc52
+; ================================================================================================================
 ; C: blinking text. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 0E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Link_DrawPressAText::
@@ -284,6 +359,14 @@ jr_007_4222:
     ret                                           ; $4230
 
 
+
+; ================================================================================================================
+; Link_AnimateStep3
+; -- cross-references, generated from the code --
+; Called by: Mode0E_AbortReasonMsgTbl
+; Calls: Vram_CopyFromBank
+; Reads: wLinkAnim2Frame, wLinkAnim3Frame, wSavedDc52
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:01
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_AnimateStep3::
@@ -313,6 +396,16 @@ jr_007_4263:
     ret                                           ; $4271
 
 
+
+; ================================================================================================================
+; Link_ChooseSendReceive
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State01_Handshake
+; Calls: Vram_CopyFromBank
+; Reads: hKeysNew
+; Writes: wLinkAnim2Frame, wLinkAnim3Frame, wLinkAnimTickB
+; Takes the address of: wSavedDc52
+; ================================================================================================================
 ; C: Left -> D5F5 = 0; Right -> D5F5 = 1
 Link_ChooseSendReceive::
     ldh a, [hKeysNew]                             ; $4272
@@ -361,6 +454,15 @@ jr_007_42b0:
     ret                                           ; $42CF
 
 
+
+; ================================================================================================================
+; Link_DrawAnimators
+; -- cross-references, generated from the code --
+; Called by: Mode0E_AbortReasonMsgTbl, Mode0E_State00_Init, Mode0E_State01_Handshake
+; Calls: Link_DrawAnimatorSlot
+; Reads: wLinkAnim2Frame, wLinkAnim3Frame, wLinkAnimIdxA, wLinkAnimTickA, wLinkAnimTickB
+; Writes: wLinkAnim2Frame, wLinkAnim3Frame, wLinkAnimIdxA, wLinkAnimTickA, wLinkAnimTickB
+; ================================================================================================================
 ; C: four animator slots
 Link_DrawAnimators::
     ld a, [wLinkAnimIdxA]                         ; $42D0
@@ -406,6 +508,13 @@ Link_DrawAnimators::
     ret                                           ; $4328
 
 
+
+; ================================================================================================================
+; Link_DrawAnimatorSlot
+; -- cross-references, generated from the code --
+; Called by: Link_DrawAnimators
+; Calls: Oam_AddMeta_B01_5D47
+; ================================================================================================================
 ; C
 Link_DrawAnimatorSlot::
     push de                                       ; $4329
@@ -445,6 +554,13 @@ jr_007_4352:
     ret                                           ; $4353
 
 
+
+; ================================================================================================================
+; Link_DrawAnimatorSlot_Tbl4354
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; Address taken by: Link_DrawAnimatorSlot
+; ================================================================================================================
 ; C: auto: 72 bytes, bytes; referenced by Link_DrawAnimatorSlot. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the
 ; organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
 Link_DrawAnimatorSlot_Tbl4354::
@@ -454,6 +570,14 @@ Link_DrawAnimatorSlot_Tbl4354::
     db $c4, $00, $20, $ff, $10, $00, $be, $00, $04, $bd, $00, $04, $ff, $12, $00, $c4
     db $00, $04, $c3, $00, $04, $ff, $15, $00
 
+
+; ================================================================================================================
+; Mode0E_State02_MessageStrip
+; -- cross-references, generated from the code --
+; Reads: wSavedDc52
+; Writes: wAbResult, wIconSel, wMsgStripSel, wSubstate
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: message strip A or B by role
 Mode0E_State02_MessageStrip::
     ld a, [wSavedDc52]                            ; $439C
@@ -482,6 +606,14 @@ jr_007_43b5:
     ret                                           ; $43CA
 
 
+
+; ================================================================================================================
+; Mode0E_State03_PickPhoto
+; -- cross-references, generated from the code --
+; Calls: LinkPick_Far
+; Writes: hFarcallAArg
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: far call 07:4C08 (photo choose dialog)
 Mode0E_State03_PickPhoto::
     ldh [hFarcallAArg], a                         ; $43CB
@@ -489,6 +621,16 @@ Mode0E_State03_PickPhoto::
     ret                                           ; $43D5
 
 
+
+; ================================================================================================================
+; Mode0E_State04_PickDone
+; -- cross-references, generated from the code --
+; Calls: Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow, Owner_Load_Far, Pal_FadeIn, Photo_LoadImage_Far
+; Reads: wAbResult, wOwnerGenderBlood, wPhotoIndex, wSavedDc52
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hSplit1Latch, hStatHandlerIndex, wLinkPeerGenderBlood
+; Takes the address of: hStatShadow, wLinkBuffer, wPhotoImage
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: after the dialog: loads the chosen photo into the link buffer; BGB watchpoint pass 2026-10-25: ran only in mode
 ; 0E and state 04 (2 hits in 2 runs: 0E:04 x2; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode0E_State04_PickDone::
@@ -550,6 +692,14 @@ Mode0E_State04_PickDone::
     ret                                           ; $44BC
 
 
+
+; ================================================================================================================
+; Mode0E_State05_InitiatorConfirmSend
+; -- cross-references, generated from the code --
+; Calls: Link_DrawAbortJitter
+; Reads: hKeysNew
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: the initiator-sender's confirmation dialog (README 14.3; the counterpart of Mode0E_State0E_ResponderConfirmSend
 ; on the responder, same dialog sprite Link_DrawAbortJitter): A -> state 06 (exchange set-up, the photo is sent), B ->
 ; state 02 (choose another photo, code only); was ...
@@ -575,6 +725,17 @@ jr_007_44db:
     ret                                           ; $44F3
 
 
+
+; ================================================================================================================
+; Mode0E_State06_ExchangeSetup
+; -- cross-references, generated from the code --
+; Jumped to from: Mode0E_State04_PickDone
+; Calls: Link_QueueCommand, Mem_CopyFromBank, Pal_FadeIn
+; Reads: wPhotoIndex, wSavedDc52
+; Writes: hLcdcShadow, hWxShadow, hWyShadow, wLinkBarPhase, wLinkBarX, wLinkLampScript, wLinkTimeout, wLnkReadyTx
+;     (+ 1 more)
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: bars and lamps for the exchange (first direction); BGB watchpoint pass 2026-10-25: ran only in mode 0E and state
 ; 06 (4 hits in 2 runs: 0E:06 x4; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode0E_State06_ExchangeSetup::
@@ -622,6 +783,15 @@ jr_007_458a:
     ret                                           ; $4598
 
 
+
+; ================================================================================================================
+; Mode0E_State07_ExchangeBarsA
+; -- cross-references, generated from the code --
+; Calls: Link_DrawLamps, Link_DrawProgressBars, Wait_Frames
+; Reads: wLnkHalfDone, wLnkIndex
+; Writes: wLinkBarDir
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: progress bars; direction 1; ran only in mode 0E and state 07 on the initiator that receives (872 hits); FORCED
 ; run (2026-10-25, tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances with the link
 ; deadline disabled (07:4ACE dec [hl] -> nop; without it every BGB-to-BGB ...
@@ -654,6 +824,15 @@ jr_007_45c4:
     ret                                           ; $45D1
 
 
+
+; ================================================================================================================
+; Mode0E_State08_ExchangeWaitA
+; -- cross-references, generated from the code --
+; Calls: Link_DrawLamps, Link_DrawProgressBars, Link_TimeoutTick
+; Reads: wLnkEnded
+; Writes: hFarcallAArg, wLinkBarDir, wResultMsgId
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: bars; direction 0; watchdog; BGB watchpoint pass 2026-10-25: ran only in mode 0E and state 08 (1640 hits in 2
 ; runs: 0E:08 x1640; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode0E_State08_ExchangeWaitA::
@@ -680,6 +859,16 @@ jr_007_45f3:
     ret                                           ; $45FC
 
 
+
+; ================================================================================================================
+; Mode0E_State09_ExchangeDoneA
+; -- cross-references, generated from the code --
+; Calls: Counters_IncReceivedBySender, Counters_IncTransferred, Link_ShowScreenA, Link_ShowScreenB,
+;     Photo_Erase_Far, Photo_Erase_UnlinkAll_Far, Photo_SaveReceived_Far
+; Reads: wPhotoIndex, wSavedDc52
+; Writes: hFarcallAArg
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: counts the transfer and shows the received picture
 Mode0E_State09_ExchangeDoneA::
     screen_off                                    ; $45FD
@@ -708,6 +897,15 @@ jr_007_4622:
     ret                                           ; $4644
 
 
+
+; ================================================================================================================
+; Mode0E_State0A_ExchangeSetupB
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State0F_Ready
+; Calls: Mem_CopyFromBank, Pal_FadeIn
+; Writes: hLcdcShadow, hWxShadow, hWyShadow, wLinkBarPhase, wLinkBarX, wLinkLampScript
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: second direction; BGB watchpoint pass 2026-10-25: ran only in mode 0E and state 0A (4 hits in 2 runs: 0E:0A x4;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode0E_State0A_ExchangeSetupB::
@@ -734,6 +932,15 @@ Mode0E_State0A_ExchangeSetupB::
     ret                                           ; $46BB
 
 
+
+; ================================================================================================================
+; Mode0E_State0B_ExchangeBarsB
+; -- cross-references, generated from the code --
+; Calls: Album_LoadThumbPage_Far, Link_DrawLamps, Link_DrawProgressBars
+; Reads: wLnkCmdRx, wSavedDc52
+; Writes: hFarcallAArg, wLinkBarDir, wLinkTimeout, wLnkHalfDone, wLnkReadyTx, wPhotoIndex
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 0E and state 0B (2352 hits in 2 runs: 0E:0B x2352;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode0E_State0B_ExchangeBarsB::
@@ -795,6 +1002,16 @@ jr_007_4725:
     jp Mode0E_LeaveToLinkMenu                     ; $472B
 
 
+
+; ================================================================================================================
+; Mode0E_State0C_ExchangeWaitB
+; -- cross-references, generated from the code --
+; Calls: Link_DrawLamps, Link_DrawProgressBars, Link_TimeoutTick
+; Reads: wLnkHalfDone
+; Writes: hFarcallAArg, wLinkBarDir, wResultMsgId
+; Takes the address of: wState
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: receiver-initiated link exchange in BGB (tools/jp/bgb_link_rx.py, 2026-10-25): ran only in mode 0E and state 0C
 ; (720 hits in 2 runs, responder that sends, JP-JP and international initiator;
 ; roms/jp_rev_a/experiments/mode_state_wp/): waits for wLnkHalfDone after a thumbnail page is armed, 180-frame ...
@@ -823,6 +1040,16 @@ jr_007_474f:
     ret                                           ; $4758
 
 
+
+; ================================================================================================================
+; Mode0E_State0D_PickSecond
+; -- cross-references, generated from the code --
+; Calls: Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow, Owner_Load_Far, Pal_FadeIn, Photo_LoadImage_Far
+; Reads: wOwnerGenderBlood, wPhotoIndex
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hSplit1Latch, hStatHandlerIndex, wLinkPeerGenderBlood
+; Takes the address of: hStatShadow, wLinkBuffer, wPhotoImage
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: clears the slot buffer and prepares the second photo; ran only in mode 0E and state 0D on the responder that
 ; sends (2 hits): it builds the confirmation screen of the photo the initiator asked for; FORCED run (2026-10-25,
 ; tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB ...
@@ -877,6 +1104,15 @@ Mode0E_State0D_PickSecond::
     ret                                           ; $4830
 
 
+
+; ================================================================================================================
+; Mode0E_State0E_ResponderConfirmSend
+; -- cross-references, generated from the code --
+; Calls: Link_DrawAbortJitter
+; Reads: hKeysNew
+; Writes: wLnkReadyTx
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: the sending responder's confirmation dialog (README 14.3, 14.7): A -> state 0F (ready, the photo is sent), B ->
 ; wLnkReadyTx = $EF (refuse) and state 0A; ran only in mode 0E and state 0E (778 hits) and the confirm A took it to
 ; 0F; FORCED run (2026-10-25, tools/jp/bgb_link_rx.py): receiver-initiated ...
@@ -904,6 +1140,14 @@ jr_007_484f:
     ret                                           ; $486C
 
 
+
+; ================================================================================================================
+; Mode0E_State0F_Ready
+; -- cross-references, generated from the code --
+; Calls: Mode0E_State0A_ExchangeSetupB
+; Writes: wLnkReadyTx
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: lnk_ready_tx := 1; ran only in mode 0E and state 0F (2 hits): wLnkReadyTx := 1 after the A of the confirmation
 ; dialog; FORCED run (2026-10-25, tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances
 ; with the link deadline disabled (07:4ACE dec [hl] -> nop; without it ...
@@ -914,6 +1158,15 @@ Mode0E_State0F_Ready::
     ret                                           ; $4875
 
 
+
+; ================================================================================================================
+; Mode0E_State10_ExchangeWaitC
+; -- cross-references, generated from the code --
+; Calls: Link_DrawLamps, Link_DrawProgressBars, Link_TimeoutTick
+; Reads: wLnkEnded
+; Writes: hFarcallAArg, wLinkBarDir, wResultMsgId
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 0E and state 10 (1640 hits in 2 runs: 0E:10 x1640;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode0E_State10_ExchangeWaitC::
@@ -940,6 +1193,16 @@ jr_007_4897:
     ret                                           ; $48A0
 
 
+
+; ================================================================================================================
+; Mode0E_State11_ExchangeDoneB
+; -- cross-references, generated from the code --
+; Calls: Counters_IncReceivedBySender, Counters_IncTransferred, Link_ShowScreenA, Link_ShowScreenB,
+;     Photo_Erase_Far, Photo_Erase_UnlinkAll_Far, Photo_SaveReceived_Far
+; Reads: wPhotoIndex, wSavedDc52
+; Writes: hFarcallAArg
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: counts the transfer and shows the received picture
 Mode0E_State11_ExchangeDoneB::
     screen_off                                    ; $48A1
@@ -968,6 +1231,13 @@ jr_007_48c6:
     ret                                           ; $48E8
 
 
+
+; ================================================================================================================
+; Mode0E_State12_ResultPrepare
+; -- cross-references, generated from the code --
+; Writes: wSubstate
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C
 Mode0E_State12_ResultPrepare::
     screen_off                                    ; $48E9
@@ -977,6 +1247,14 @@ Mode0E_State12_ResultPrepare::
     ret                                           ; $48F7
 
 
+
+; ================================================================================================================
+; Mode0E_State13_ResultScreen
+; -- cross-references, generated from the code --
+; Calls: ResultScreen_Far
+; Writes: hFarcallAArg
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: far call 09:7290
 Mode0E_State13_ResultScreen::
     ldh [hFarcallAArg], a                         ; $48F8
@@ -984,11 +1262,27 @@ Mode0E_State13_ResultScreen::
     ret                                           ; $4902
 
 
+
+; ================================================================================================================
+; Mode0E_State14_Abort
+; -- cross-references, generated from the code --
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: jp 07:40EE
 Mode0E_State14_Abort::
     jp Mode0E_LeaveToLinkMenu                     ; $4903
 
 
+
+; ================================================================================================================
+; Link_DrawLamps
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State07_ExchangeBarsA, Mode0E_State08_ExchangeWaitA, Mode0E_State0B_ExchangeBarsB,
+;     Mode0E_State0C_ExchangeWaitB, Mode0E_State10_ExchangeWaitC
+; Calls: Link_FlickerLamp3, Oam_AddMeta_B02_5272
+; Reads: wLinkLampScript
+; Writes: wLinkLampScript
+; ================================================================================================================
 ; C: lamp script at 07:499E
 Link_DrawLamps::
     ld a, [wLinkLampScript]                       ; $4906
@@ -1032,6 +1326,16 @@ jr_007_4943:
     ret                                           ; $4947
 
 
+
+; ================================================================================================================
+; Link_FlickerLamp3
+; -- cross-references, generated from the code --
+; Called by: Link_DrawLamps
+; Calls: Oam_AddMeta_B02_5272, Rng_Next
+; Reads: wLinkFlicker
+; Writes: wLinkFlicker
+; Takes the address of: wLinkFlicker
+; ================================================================================================================
 ; C: random flicker of lamp 3
 Link_FlickerLamp3::
     push af                                       ; $4948
@@ -1100,12 +1404,30 @@ jr_007_4997:
     ret                                           ; $499D
 
 
+
+; ================================================================================================================
+; Link_LampScriptTbl
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Address taken by: Link_DrawLamps
+; ================================================================================================================
 ; C: 2-byte steps {flags; duration}; $FF loops
 Link_LampScriptTbl::
     db $07, $f0, $07, $f0, $07, $f0, $00, $78, $04, $3c, $00, $50, $02, $3c, $00, $50
     db $01, $3c, $00, $50, $04, $1e, $02, $1e, $01, $1e, $00, $14, $07, $1e, $00, $14
     db $07, $1e, $00, $3c, $ff
 
+
+; ================================================================================================================
+; Link_DrawProgressBars
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State07_ExchangeBarsA, Mode0E_State08_ExchangeWaitA, Mode0E_State0B_ExchangeBarsB,
+;     Mode0E_State0C_ExchangeWaitB, Mode0E_State10_ExchangeWaitC
+; Calls: Oam_AddMeta_B02_5272
+; Reads: wLinkBarDir, wLinkBarPhase, wLinkBarX
+; Writes: hBgpShadow, hWyShadow, wLinkBarPhase
+; Takes the address of: wLinkBarX
+; ================================================================================================================
 ; C: the two bars that cross the screen (X in D A02)
 Link_DrawProgressBars::
     ld hl, wLinkBarX                              ; $49C3
@@ -1165,6 +1487,16 @@ jr_007_49ef:
     ret                                           ; $4A16
 
 
+
+; ================================================================================================================
+; Counters_IncReceivedBySender
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
+; Calls: Counters_Load_Far, Counters_Store_Far
+; Reads: wLinkPeerGenderBlood
+; Writes: hFarcallAArg
+; Takes the address of: wCntRecvA
+; ================================================================================================================
 ; C: received photos: counter chosen by the sender gender bit (CFFF bit 0)
 Counters_IncReceivedBySender::
     ldh [hFarcallAArg], a                         ; $4A17
@@ -1201,6 +1533,14 @@ jr_007_4a41:
     ret                                           ; $4A4C
 
 
+
+; ================================================================================================================
+; Unused_Link_DrawPhotoNumber
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank
+; Reads: wPhotoIndex
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED
 Unused_Link_DrawPhotoNumber::
     ld c, $00                                     ; $4A4D
@@ -1242,6 +1582,15 @@ jr_007_4a5c:
     ret                                           ; $4A8D
 
 
+
+; ================================================================================================================
+; Link_DrawAbortJitter
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State05_InitiatorConfirmSend, Mode0E_State0E_ResponderConfirmSend
+; Calls: Oam_AddMeta_B02_5272, Rng_Next
+; Reads: hFrameCounter, wJitterX, wJitterY
+; Writes: wJitterX, wJitterY
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_DrawAbortJitter::
@@ -1278,6 +1627,14 @@ jr_007_4aa0:
     ret                                           ; $4ACA
 
 
+
+; ================================================================================================================
+; Link_TimeoutTick
+; -- cross-references, generated from the code --
+; Called by: LinkPick_RequestRemotePage, Mode0E_State08_ExchangeWaitA, Mode0E_State0C_ExchangeWaitB,
+;     Mode0E_State10_ExchangeWaitC
+; Takes the address of: wLinkTimeout
+; ================================================================================================================
 ; C: far-return helper: watchdog of the waiting states; Z when 0
 Link_TimeoutTick::
     ld hl, wLinkTimeout                           ; $4ACB
@@ -1294,6 +1651,15 @@ jr_007_4ad5:
     jp Far_Call_Return                            ; $4AD7
 
 
+
+; ================================================================================================================
+; Counters_IncTransferred
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
+; Calls: Bcd_AddSaturate, Counters_Load_Far, Counters_Store_Far
+; Writes: hFarcallAArg
+; Takes the address of: wCntSent
+; ================================================================================================================
 ; C: transferred photos + 1
 Counters_IncTransferred::
     ldh [hFarcallAArg], a                         ; $4ADA
@@ -1307,6 +1673,15 @@ Counters_IncTransferred::
     ret                                           ; $4AF8
 
 
+
+; ================================================================================================================
+; Link_ShowScreenA
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
+; Calls: Mem_CopyFromBank, Pal_FadeIn
+; Reads: hKeysNew
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; loads the link result screen A: tiles 1C:5E60 / 6660 / 6D50 and map 26:5340 (Mode0E paths jr_007_4622 / jr_007_48C6)
 Link_ShowScreenA::
@@ -1336,6 +1711,15 @@ jr_007_4b51:
     ret                                           ; $4B5D
 
 
+
+; ================================================================================================================
+; Link_ShowScreenB
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
+; Calls: Mem_CopyFromBank, Pal_FadeIn
+; Reads: hKeysNew
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; loads the link result screen B: the same tiles and map 26:6540 (Mode0E_State09_ExchangeDoneA, State11_ExchangeDoneB)
 Link_ShowScreenB::
@@ -1365,6 +1749,14 @@ jr_007_4bb6:
     ret                                           ; $4BC2
 
 
+
+; ================================================================================================================
+; Unused_Link_LoadTiles
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Unused_Link_WriteHexByte
+; Reads: wUnusedLinkBufSum, wUnusedLinkBufXor
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED
 Unused_Link_LoadTiles::
     farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $8ef0, $0100 ; $4BC3
@@ -1373,6 +1765,13 @@ Unused_Link_LoadTiles::
     call Unused_Link_WriteHexByte                 ; $4BD7
     ld a, [wUnusedLinkBufXor]                     ; $4BDA
 
+
+; ================================================================================================================
+; Unused_Link_WriteHexByte
+; -- cross-references, generated from the code --
+; Called by: Unused_Link_LoadTiles
+; Calls: Unused_Link_WriteHexNibble
+; ================================================================================================================
 ; I: UNREFERENCED
 Unused_Link_WriteHexByte::
     push af                                       ; $4BDD
@@ -1380,6 +1779,12 @@ Unused_Link_WriteHexByte::
     call Unused_Link_WriteHexNibble               ; $4BE0
     pop af                                        ; $4BE3
 
+
+; ================================================================================================================
+; Unused_Link_WriteHexNibble
+; -- cross-references, generated from the code --
+; Called by: Unused_Link_WriteHexByte
+; ================================================================================================================
 ; I: UNREFERENCED
 Unused_Link_WriteHexNibble::
     and $0f                                       ; $4BE4
@@ -1388,6 +1793,14 @@ Unused_Link_WriteHexNibble::
     ret                                           ; $4BE9
 
 
+
+; ================================================================================================================
+; Unused_Link_SumSlotBuffer
+; -- cross-references, generated from the code --
+; Writes: wUnusedLinkBufSum, wUnusedLinkBufXor
+; Takes the address of: wPhotoImage
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED: 16-bit sum of the $1000 byte buffer
 Unused_Link_SumSlotBuffer::
     ld hl, wPhotoImage                            ; $4BEA
@@ -1414,17 +1827,43 @@ jr_007_4bf3:
     ret                                           ; $4C07
 
 
+
+; ================================================================================================================
+; LinkPick_Far
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State03_PickPhoto
+; Reads: wSubstate
+; ================================================================================================================
 ; C: photo choose dialog (3 substates)
 LinkPick_Far::
     ld a, [wSubstate]                             ; $4C08
     rst Rst18_JumpTable                           ; $4C0B
 
+
+; ================================================================================================================
+; LinkPick_SubstateTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C
 LinkPick_SubstateTbl::
     dw LinkPick_Substate0_Init
     dw LinkPick_Substate1_Browse
     dw LinkPick_Substate2_Exit
 
+
+; ================================================================================================================
+; LinkPick_Substate0_Init
+; -- cross-references, generated from the code --
+; Calls: LinkPick_ClearThumbSlot, LinkPick_DrawCursor, LinkPick_LoadBigThumb, LinkPick_LoadIcon,
+;     LinkPick_LoadMessageStrip, LinkPick_LoadPageThumbs, LinkPick_LoadPhotoIndex, LinkPick_NoPhotoHere (+ 7 more)
+; Reads: wPhotoIndex
+; Writes: hLcdcShadow, hScxBand1, hScxShadow, hScyBand1, hScyShadow, wCursorSpriteVar, wLinkCancelLatch,
+;     wPaletteTarget (+ 1 more)
+; Takes the address of: wSubstate
+; Listed in: LinkPick_SubstateTbl
+; ================================================================================================================
 ; C
 LinkPick_Substate0_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4C12
@@ -1520,6 +1959,14 @@ jr_007_4cd0:
     jp Far_Call_Return                            ; $4CE3
 
 
+
+; ================================================================================================================
+; LinkPick_SetBrowseLimit
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Substate0_Init
+; Reads: wLnkOwnCount, wLnkPeerCount, wLnkRoleRx
+; Writes: wLinkPickCount
+; ================================================================================================================
 ; C: number of photos that can be chosen
 LinkPick_SetBrowseLimit::
     ld a, [wLnkRoleRx]                            ; $4CE6
@@ -1538,6 +1985,16 @@ jr_007_4cf5:
     ret                                           ; $4CFB
 
 
+
+; ================================================================================================================
+; LinkPick_Substate1_Browse
+; -- cross-references, generated from the code --
+; Calls: Link_QueueCommand, LinkPick_DrawCursor, LinkPick_Navigate, LinkPick_NoPhotoHere
+; Reads: hKeysNew, wLinkCancelLatch, wLnkCmdRx
+; Writes: wAbResult, wLinkCancelLatch, wLnkCmdTx
+; Takes the address of: wSubstate
+; Listed in: LinkPick_SubstateTbl
+; ================================================================================================================
 ; C
 LinkPick_Substate1_Browse::
     ld a, [wLinkCancelLatch]                      ; $4CFC
@@ -1592,6 +2049,15 @@ jr_007_4d55:
     jp Far_Call_Return                            ; $4D5B
 
 
+
+; ================================================================================================================
+; LinkPick_Substate2_Exit
+; -- cross-references, generated from the code --
+; Calls: LinkPick_DrawCursor, Oam_HideUnused
+; Reads: wAbResult
+; Takes the address of: wCursorSpriteVar
+; Listed in: LinkPick_SubstateTbl
+; ================================================================================================================
 ; C
 LinkPick_Substate2_Exit::
     ld a, [wAbResult]                             ; $4D5E
@@ -1628,6 +2094,14 @@ jr_007_4d76:
     jp Far_Call_Return                            ; $4D93
 
 
+
+; ================================================================================================================
+; LinkPick_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Navigate, LinkPick_Substate0_Init, LinkPick_Substate1_Browse, LinkPick_Substate2_Exit
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wCursorSpriteVar, wPhotoIndex
+; ================================================================================================================
 ; C
 LinkPick_DrawCursor::
     ld a, [wPhotoIndex]                           ; $4D96
@@ -1646,11 +2120,29 @@ LinkPick_DrawCursor::
     ret                                           ; $4DAF
 
 
+
+; ================================================================================================================
+; LinkPick_DrawCursor_Tbl4DB0
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: LinkPick_DrawCursor
+; ================================================================================================================
 ; C: auto: 16 bytes, bytes; referenced by LinkPick_DrawCursor. L3 pass 2026-10-26: read in BGB in the scenarios
 ; link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_DrawCursor_Tbl4DB0::
     db $48, $18, $70, $18, $20, $40, $48, $40, $70, $40, $20, $68, $48, $68, $70, $68
 
+
+; ================================================================================================================
+; LinkPick_Navigate
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Substate1_Browse
+; Calls: LinkPick_ClearThumbSlot, LinkPick_DrawCursor, LinkPick_LoadBigThumb, LinkPick_LoadPhotoIndex,
+;     LinkPick_LoadThumbOfCursor, LinkPick_NoPhotoHere, LinkPick_PageTurnNext, LinkPick_PageTurnPrev (+ 4 more)
+; Reads: wPhotoIndex, wPickerCursorTarget
+; Writes: wCursorSpriteVar, wPhotoIndex, wPickerCursorTarget
+; Takes the address of: wPickerCursorTarget
+; ================================================================================================================
 ; C: D-pad moves in the page; page turns
 LinkPick_Navigate::
     call LinkPick_ReadDirection                   ; $4DC0
@@ -1739,6 +2231,13 @@ jr_007_4e51:
     ret                                           ; $4E5C
 
 
+
+; ================================================================================================================
+; LinkPick_Navigate_Tbl4E5D
+; -- cross-references, generated from the code --
+; Data: 120 bytes
+; Address taken by: LinkPick_Navigate
+; ================================================================================================================
 ; C: auto: 120 bytes, bytes; referenced by LinkPick_Navigate. L3 pass 2026-10-26: no organic run reached it (BGB
 ; replays, BGB scenarios, core organic runs); C from the code: the cursor graph of the link photo picker read by
 ; LinkPick_Navigate (120 bytes)
@@ -1752,6 +2251,13 @@ LinkPick_Navigate_Tbl4E5D::
     db $91, $19, $ff, $1b, $18, $ff, $ff, $1c, $94, $1b, $18, $1d, $1a, $1c, $18, $1d
     db $1b, $ff, $19, $1d, $97, $ff, $1a, $ff
 
+
+; ================================================================================================================
+; LinkPick_ReadDirection
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Navigate
+; Reads: hKeysNewRepeat
+; ================================================================================================================
 ; C
 LinkPick_ReadDirection::
     ldh a, [hKeysNewRepeat]                       ; $4ED5
@@ -1790,6 +2296,14 @@ jr_007_4f10:
     ret                                           ; $4F11
 
 
+
+; ================================================================================================================
+; LinkPick_LoadThumbOfCursor
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Navigate
+; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
+; Reads: wPhotoIndex
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; copies the thumbnail of wPhotoIndex to its VRAM slot $9000 + (index & 7) x $100 (LinkPick_Navigate)
 LinkPick_LoadThumbOfCursor::
@@ -1807,6 +2321,14 @@ LinkPick_LoadThumbOfCursor::
     ret                                           ; $4F2A
 
 
+
+; ================================================================================================================
+; LinkPick_LoadBigThumb
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
+; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
+; Reads: wPhotoIndex
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_LoadBigThumb::
@@ -1818,6 +2340,14 @@ LinkPick_LoadBigThumb::
     ret                                           ; $4F3A
 
 
+
+; ================================================================================================================
+; LinkPick_ClearThumbSlot
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
+; Calls: Vram_FillViaVBlank
+; Reads: wPhotoIndex
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_ClearThumbSlot::
@@ -1832,6 +2362,14 @@ LinkPick_ClearThumbSlot::
     ret                                           ; $4F4C
 
 
+
+; ================================================================================================================
+; LinkPick_LoadPageThumbs
+; -- cross-references, generated from the code --
+; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev, LinkPick_Substate0_Init
+; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank, Vram_FillViaVBlank
+; Takes the address of: wLinkPickCount
+; ================================================================================================================
 ; C
 LinkPick_LoadPageThumbs::
     ld de, $9000                                  ; $4F4D
@@ -1880,6 +2418,14 @@ jr_007_4f83:
     ret                                           ; $4F8A
 
 
+
+; ================================================================================================================
+; LinkPick_LoadMessageStrip
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Substate0_Init
+; Calls: Vram_CopyFromBank
+; Reads: wMsgStripSel
+; ================================================================================================================
 ; C
 LinkPick_LoadMessageStrip::
     ld a, [wMsgStripSel]                          ; $4F8B
@@ -1903,6 +2449,13 @@ LinkPick_LoadMessageStrip::
     ret                                           ; $4FA9
 
 
+
+; ================================================================================================================
+; LinkPick_LoadMessageStrip_Gfx4FAA
+; -- cross-references, generated from the code --
+; Data: 45 bytes
+; Address taken by: LinkPick_LoadMessageStrip
+; ================================================================================================================
 ; C: auto: 45 bytes, tile data; referenced by LinkPick_LoadMessageStrip. L3 pass 2026-10-26: read in BGB in the
 ; scenarios link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_LoadMessageStrip_Gfx4FAA::
@@ -1922,6 +2475,14 @@ LinkPick_LoadMessageStrip_Gfx4FAA::
     dwb Gfx_0D_5D00_MsgStrip
     dwb Gfx_0E_6080_MsgStrip
 
+
+; ================================================================================================================
+; LinkPick_LoadIcon
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Substate0_Init
+; Calls: Vram_CopyFromBank
+; Reads: wIconSel
+; ================================================================================================================
 ; C
 LinkPick_LoadIcon::
     ld a, [wIconSel]                              ; $4FD7
@@ -1945,6 +2506,13 @@ LinkPick_LoadIcon::
     ret                                           ; $4FF5
 
 
+
+; ================================================================================================================
+; LinkPick_LoadIcon_Gfx4FF6
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Address taken by: LinkPick_LoadIcon
+; ================================================================================================================
 ; C: auto: 21 bytes, tile data; referenced by LinkPick_LoadIcon. L3 pass 2026-10-26: no organic run reached it (BGB
 ; replays, BGB scenarios, core organic runs); C from the code: icon tiles copied by LinkPick_LoadIcon
 LinkPick_LoadIcon_Gfx4FF6::
@@ -1958,11 +2526,25 @@ LinkPick_LoadIcon_Gfx4FF6::
     dwb Gfx_13_6D00_Icon04_44DC
     dwb Gfx_13_6E00_Icon04_44DC
 
+
+; ================================================================================================================
+; LinkPick_LoadPhotoIndex
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
+; Reads: wPhotoIndex
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_LoadPhotoIndex::
     ld a, [wPhotoIndex]                           ; $500B
 
+
+; ================================================================================================================
+; LinkPick_PageTilesRight
+; -- cross-references, generated from the code --
+; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_PageTilesRight::
@@ -1991,10 +2573,24 @@ LinkPick_PageTilesRight::
     ret                                           ; $503C
 
 
+
+; ================================================================================================================
+; Unused_LinkPick_LoadPhotoIndexB
+; -- cross-references, generated from the code --
+; Reads: wPhotoIndex
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: entry of arbitrary address (README 16.14)
 Unused_LinkPick_LoadPhotoIndexB::
     ld a, [wPhotoIndex]                           ; $503D
 
+
+; ================================================================================================================
+; LinkPick_PageTilesLeft
+; -- cross-references, generated from the code --
+; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; loads the two page-tab tiles of the left page from 13:5800 / 13:5830 (LinkPick_PageTurnNext / Prev)
 LinkPick_PageTilesLeft::
@@ -2023,6 +2619,15 @@ LinkPick_PageTilesLeft::
     ret                                           ; $506E
 
 
+
+; ================================================================================================================
+; LinkPick_PageTurnNext
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Navigate
+; Calls: LinkPick_LoadPageThumbs, LinkPick_PageTilesLeft, LinkPick_PageTilesRight, LinkPick_RequestRemotePage,
+;     Vram_CopyFromBank
+; Reads: wPickerCursorTarget
+; ================================================================================================================
 ; C
 LinkPick_PageTurnNext::
     ld a, [wPickerCursorTarget]                   ; $506F
@@ -2049,6 +2654,15 @@ LinkPick_PageTurnNext::
     ret                                           ; $50E2
 
 
+
+; ================================================================================================================
+; LinkPick_PageTurnPrev
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Navigate
+; Calls: LinkPick_LoadPageThumbs, LinkPick_PageTilesLeft, LinkPick_PageTilesRight, LinkPick_RequestRemotePage,
+;     Vram_CopyFromBank
+; Reads: wPickerCursorTarget
+; ================================================================================================================
 ; C
 LinkPick_PageTurnPrev::
     ld a, [wPickerCursorTarget]                   ; $50E3
@@ -2075,6 +2689,14 @@ LinkPick_PageTurnPrev::
     ret                                           ; $5156
 
 
+
+; ================================================================================================================
+; LinkPick_NoPhotoHere
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Navigate, LinkPick_Substate0_Init, LinkPick_Substate1_Browse
+; Reads: wPhotoIndex
+; Takes the address of: wLinkPickCount
+; ================================================================================================================
 ; C: carry when photo_index >= link_pick_count
 LinkPick_NoPhotoHere::
     ld a, [wPhotoIndex]                           ; $5157
@@ -2084,6 +2706,12 @@ LinkPick_NoPhotoHere::
     ret                                           ; $515F
 
 
+
+; ================================================================================================================
+; LinkPick_ThumbBufferAddress
+; -- cross-references, generated from the code --
+; Called by: LinkPick_LoadBigThumb, LinkPick_LoadPageThumbs, LinkPick_LoadThumbOfCursor
+; ================================================================================================================
 ; C: H = $C0 + (A and 7). L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_ThumbBufferAddress::
@@ -2095,6 +2723,15 @@ LinkPick_ThumbBufferAddress::
     ret                                           ; $5168
 
 
+
+; ================================================================================================================
+; LinkPick_RequestRemotePage
+; -- cross-references, generated from the code --
+; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev, LinkPick_Substate0_Init
+; Calls: Album_LoadThumbPage_Far, Link_QueuePageRequest, Link_TimeoutTick
+; Reads: wLnkHalfDone, wSavedDc52
+; Writes: hFarcallAArg, wLinkTimeout, wLnkSlot
+; ================================================================================================================
 ; C: asks the peer for a page of thumbnails (Link_QueuePageRequest)
 LinkPick_RequestRemotePage::
     push af                                       ; $5169
@@ -2138,17 +2775,41 @@ jr_007_51a4:
     ret                                           ; $51AB
 
 
+
+; ================================================================================================================
+; Mode02_ViewMenu
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 2 VIEW menu: Left/Right choice -> album grid (mode 0A) or slide-show menu (mode 0B)
 Mode02_ViewMenu::
     ld a, [wState]                                ; $51AC
     rst Rst18_JumpTable                           ; $51AF
 
+
+; ================================================================================================================
+; Mode02_StateTable
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 3 states, rst $18 table of mode $02
 Mode02_StateTable::
     dw Mode02_State00_Init
     dw Mode02_State01_Choose
     dw Mode02_State02_Leave
 
+
+; ================================================================================================================
+; Mode02_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Pal_FadeIn
+; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit2Line, hStatHandlerIndex, wBgAnimFrame,
+;     wBgAnimMask (+ 1 more)
+; Takes the address of: hStatShadow
+; Listed in: Mode02_StateTable
+; ================================================================================================================
 ; C
 Mode02_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $51B6
@@ -2184,6 +2845,15 @@ Mode02_State00_Init::
     ret                                           ; $5237
 
 
+
+; ================================================================================================================
+; Mode02_State01_Choose
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx1, ViewMenu_AnimateBackground, ViewMenu_DrawCursor, ViewMenu_ReadChoice
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode02_StateTable
+; ================================================================================================================
 ; C
 Mode02_State01_Choose::
     call ViewMenu_AnimateBackground               ; $5238
@@ -2208,6 +2878,16 @@ Mode02_State01_Choose::
     ret                                           ; $525F
 
 
+
+; ================================================================================================================
+; Mode02_State02_Leave
+; -- cross-references, generated from the code --
+; Calls: Oam_HideUnused, ViewMenu_DrawCursorOnce, Vram_WriteByteSafe
+; Reads: wAbResult, wYesnoH
+; Writes: wMode
+; Takes the address of: wState
+; Listed in: Mode02_StateTable
+; ================================================================================================================
 ; C: mode := table 07:52E5 [choice]
 Mode02_State02_Leave::
     ld a, [wAbResult]                             ; $5260
@@ -2277,10 +2957,26 @@ jr_007_52cc:
     ret                                           ; $52E4
 
 
+
+; ================================================================================================================
+; ViewMenu_TargetModeTbl
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Mode02_State02_Leave
+; ================================================================================================================
 ; C: $0A; $0B
 ViewMenu_TargetModeTbl::
     db MODE_ALBUM_VIEW, MODE_SHOW_MENU
 
+
+; ================================================================================================================
+; ViewMenu_ReadChoice
+; -- cross-references, generated from the code --
+; Called by: Mode02_State01_Choose
+; Reads: hKeysHeld, hKeysNew
+; Writes: wBgAnimMask
+; Takes the address of: wYesnoH
+; ================================================================================================================
 ; C: Left/Right toggles D5EC
 ViewMenu_ReadChoice::
     ldh a, [hKeysNew]                             ; $52E7
@@ -2325,6 +3021,14 @@ jr_007_5317:
     ret                                           ; $531A
 
 
+
+; ================================================================================================================
+; ViewMenu_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode02_State01_Choose
+; Calls: Oam_AddMeta_B02_5272
+; Reads: hFrameCounter, wYesnoH
+; ================================================================================================================
 ; C
 ViewMenu_DrawCursor::
     ld a, [wYesnoH]                               ; $531B
@@ -2350,17 +3054,39 @@ ViewMenu_DrawCursor::
     ret                                           ; $533F
 
 
+
+; ================================================================================================================
+; ViewMenu_DrawCursor_Tbl5340
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: ViewMenu_DrawCursor
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by ViewMenu_DrawCursor. L3 pass 2026-10-26: read in BGB in 35 replay(s) of the
 ; organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_DrawCursor_Tbl5340::
     db $54, $09, $54, $89
 
+
+; ================================================================================================================
+; ViewMenu_DrawCursor_PtrTbl5344
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: ViewMenu_DrawCursor
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by ViewMenu_DrawCursor. L3 pass 2026-10-26: read in BGB in 35 replay(s) of
 ; the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_DrawCursor_PtrTbl5344::
     dw $7577
     dw $7578
 
+
+; ================================================================================================================
+; ViewMenu_DrawCursorOnce
+; -- cross-references, generated from the code --
+; Called by: Mode02_State02_Leave
+; Calls: Oam_AddMeta_B02_5272
+; Reads: wYesnoH
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 33 replay(s) of the organic corpus, modes 0A
 ; (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_DrawCursorOnce::
@@ -2382,11 +3108,28 @@ ViewMenu_DrawCursorOnce::
     ret                                           ; $5364
 
 
+
+; ================================================================================================================
+; ViewMenu_DrawCursorOnce_Tbl5365
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: ViewMenu_DrawCursorOnce
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by ViewMenu_DrawCursorOnce. L3 pass 2026-10-26: read in BGB in 33 replay(s) of
 ; the organic corpus, modes 0A (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_DrawCursorOnce_Tbl5365::
     db $53, $09, $53, $89
 
+
+; ================================================================================================================
+; ViewMenu_AnimateBackground
+; -- cross-references, generated from the code --
+; Called by: Mode02_State01_Choose
+; Calls: Vram_CopyFromBank
+; Reads: hFrameCounter, wBgAnimFrame, wYesnoH
+; Writes: wBgAnimFrame
+; Takes the address of: wBgAnimMask
+; ================================================================================================================
 ; C: speed set at 07:5304 from Up/Down (README 16.18)
 ViewMenu_AnimateBackground::
     ldh a, [hFrameCounter]                        ; $5369
@@ -2431,6 +3174,13 @@ jr_007_538a:
     ret                                           ; $53A5
 
 
+
+; ================================================================================================================
+; ViewMenu_AnimateBackground_Map53A6
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: ViewMenu_AnimateBackground
+; ================================================================================================================
 ; C: auto: 24 bytes, tile map; referenced by ViewMenu_AnimateBackground. L3 pass 2026-10-26: read in BGB in 35
 ; replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_AnimateBackground_Map53A6::
@@ -2443,17 +3193,39 @@ ViewMenu_AnimateBackground_Map53A6::
     dwb Src_27_6270_Tbl53A6_6
     dwb Src_27_60F0_Tbl53A6_7
 
+
+; ================================================================================================================
+; Mode03_SpecialMenu
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 3 Special menu: vertical 2-way choice -> mode 1A or 17
 Mode03_SpecialMenu::
     ld a, [wState]                                ; $53BE
     rst Rst18_JumpTable                           ; $53C1
 
+
+; ================================================================================================================
+; Mode03_StateTable
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 3 states, rst $18 table of mode $03
 Mode03_StateTable::
     dw Mode03_State00_Init
     dw Mode03_State01_Choose
     dw Mode03_State02_Leave
 
+
+; ================================================================================================================
+; Mode03_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Pal_FadeIn, SpecialMenu_DrawCursor
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Listed in: Mode03_StateTable
+; ================================================================================================================
 ; C
 Mode03_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $53C8
@@ -2477,6 +3249,15 @@ Mode03_State00_Init::
     ret                                           ; $5422
 
 
+
+; ================================================================================================================
+; Mode03_State01_Choose
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx1, SpecialMenu_DrawCursor, SpecialMenu_ReadChoice
+; Reads: hFrameCounter, hKeysNew
+; Writes: wAbResult
+; Listed in: Mode03_StateTable
+; ================================================================================================================
 ; C
 Mode03_State01_Choose::
     call SpecialMenu_ReadChoice                   ; $5423
@@ -2502,6 +3283,16 @@ Mode03_State01_Choose::
     ret                                           ; $544B
 
 
+
+; ================================================================================================================
+; Mode03_State02_Leave
+; -- cross-references, generated from the code --
+; Calls: SpecialMenu_DrawCursor
+; Reads: hFrameCounter, wAbResult, wYesnoV7
+; Writes: wMode, wState
+; Takes the address of: wState
+; Listed in: Mode03_StateTable
+; ================================================================================================================
 ; C
 Mode03_State02_Leave::
     ld a, [wAbResult]                             ; $544C
@@ -2550,10 +3341,25 @@ jr_007_5481:
     ret                                           ; $5494
 
 
+
+; ================================================================================================================
+; SpecialMenu_TargetModeTbl
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Mode03_State02_Leave
+; ================================================================================================================
 ; C: $1A; $17
 SpecialMenu_TargetModeTbl::
     db MODE_HOT_SPOT_EDITOR, MODE_SPLIT_FUSION
 
+
+; ================================================================================================================
+; SpecialMenu_ReadChoice
+; -- cross-references, generated from the code --
+; Called by: Mode03_State01_Choose
+; Reads: hKeysNewRepeat, wYesnoV7
+; Writes: wYesnoV7
+; ================================================================================================================
 ; C: Up/Down toggles D5FE
 SpecialMenu_ReadChoice::
     ldh a, [hKeysNewRepeat]                       ; $5497
@@ -2583,6 +3389,14 @@ jr_007_54ad:
     ret                                           ; $54B7
 
 
+
+; ================================================================================================================
+; SpecialMenu_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode03_State00_Init, Mode03_State01_Choose, Mode03_State02_Leave
+; Calls: Vram_CopyFromBank
+; Reads: wYesnoV7
+; ================================================================================================================
 ; C
 SpecialMenu_DrawCursor::
     jr z, jr_007_54c9                             ; $54B8
@@ -2605,11 +3419,25 @@ jr_007_54de:
     ret                                           ; $54EC
 
 
+
+; ================================================================================================================
+; Mode07_ArcadeSpaceFever
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 7: Space Fever II (README 2.7)
 Mode07_ArcadeSpaceFever::
     ld a, [wState]                                ; $54ED
     rst Rst18_JumpTable                           ; $54F0
 
+
+; ================================================================================================================
+; Mode07_StateTable
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 9 states, rst $18 table of mode $07
 Mode07_StateTable::
     dw Mode07_State00_Init
@@ -2622,6 +3450,14 @@ Mode07_StateTable::
     dw Mode07_State07_GotoRun
     dw Mode07_State08_Leave
 
+
+; ================================================================================================================
+; Mode07_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Counters_Load_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn, SpaceFever_AddScore
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wShootScoreBcd, wShootWaveState
+; Listed in: Mode07_StateTable
+; ================================================================================================================
 ; C: score and wave reset; far call
 Mode07_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $5503
@@ -2653,6 +3489,16 @@ Mode07_State00_Init::
     ret                                           ; $5578
 
 
+
+; ================================================================================================================
+; Mode07_State01_Start
+; -- cross-references, generated from the code --
+; Calls: Anim_ClearSlots, Oam_HideUnused, SpaceFever_AddScore, SpaceFever_DrawChoiceText, SpaceFever_LoadHudTiles,
+;     SpaceFever_ResetGame, SpaceFever_UpdateStars
+; Reads: hKeysNew, wShootWaveState
+; Writes: wShootWaveState
+; Listed in: Mode07_StateTable
+; ================================================================================================================
 ; C: music $31; field and sprites reset
 Mode07_State01_Start::
     play_music MUSIC_SPACE_FEVER_START            ; $5579
@@ -2690,6 +3536,16 @@ jr_007_55b4:
     ret                                           ; $55B9
 
 
+
+; ================================================================================================================
+; Mode07_State02_Play
+; -- cross-references, generated from the code --
+; Calls: Oam_HideUnused, SpaceFever_Collide_Boss, SpaceFever_Collide_Waves, SpaceFever_DrawBestHud,
+;     SpaceFever_DrawGameOverHud, SpaceFever_DrawHitFlash, SpaceFever_DrawPlayer, SpaceFever_DrawShots (+ 4 more)
+; Reads: hKeysNew, wShootWaveState, wSpriteAnimFrame
+; Writes: wShootChoice, wShootChoiceBob, wShootPlayerDied, wSpriteAnimFrame, wSpriteAnimTick
+; Listed in: Mode07_StateTable
+; ================================================================================================================
 ; C: player; shot; wave; stars; hit by enemy -> state 3
 Mode07_State02_Play::
     call SpaceFever_MovePlayer                    ; $55BA
@@ -2774,6 +3630,15 @@ jr_007_5640:
     ret                                           ; $564F
 
 
+
+; ================================================================================================================
+; Mode07_State03_TargetMenuA
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, SpaceFever_DrawChoiceCursor, SpaceFever_DrawChoiceText, SpaceFever_DrawShots,
+;     SpaceFever_ReadChoice, SpaceFever_UpdateStars, SpaceFever_WaveStep
+; Reads: hKeysNew, wShootChoice, wShootWaveState
+; Listed in: Mode07_StateTable
+; ================================================================================================================
 ; C: game over: choice menu (wave still drawn). L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic
 ; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 Mode07_State03_TargetMenuA::
@@ -2810,6 +3675,15 @@ jr_007_5683:
     ret                                           ; $5688
 
 
+
+; ================================================================================================================
+; Mode07_State04_TargetMenuB
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, SpaceFever_DrawChoiceCursor, SpaceFever_DrawChoiceText, SpaceFever_LoadBossTilesC,
+;     SpaceFever_ReadChoice, SpaceFever_UpdateStars
+; Reads: hKeysNew, wShootChoice
+; Listed in: Mode07_StateTable
+; ================================================================================================================
 ; C: choice menu (Up/Down; A = go; B = leave). L3 pass 2026-10-26: executed in BGB in 11 replay(s) of the organic
 ; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 Mode07_State04_TargetMenuB::
@@ -2843,6 +3717,14 @@ jr_007_56b9:
     ret                                           ; $56C5
 
 
+
+; ================================================================================================================
+; Mode07_State05_GotoDj
+; -- cross-references, generated from the code --
+; Calls: Counters_Store_Far, SpaceFever_UpdateStars
+; Writes: hFarcallAArg, wMode
+; Listed in: Mode07_StateTable
+; ================================================================================================================
 ; C: mode := $1F
 Mode07_State05_GotoDj::
     call SpaceFever_UpdateStars                   ; $56C6
@@ -2855,6 +3737,14 @@ Mode07_State05_GotoDj::
     ret                                           ; $56E3
 
 
+
+; ================================================================================================================
+; Mode07_State06_GotoBall
+; -- cross-references, generated from the code --
+; Calls: Counters_Store_Far, SpaceFever_UpdateStars
+; Writes: hFarcallAArg, wMode
+; Listed in: Mode07_StateTable
+; ================================================================================================================
 ; C: mode := $20
 Mode07_State06_GotoBall::
     call SpaceFever_UpdateStars                   ; $56E4
@@ -2867,6 +3757,14 @@ Mode07_State06_GotoBall::
     ret                                           ; $5701
 
 
+
+; ================================================================================================================
+; Mode07_State07_GotoRun
+; -- cross-references, generated from the code --
+; Calls: Counters_Store_Far, SpaceFever_UpdateStars
+; Writes: hFarcallAArg, wMode
+; Listed in: Mode07_StateTable
+; ================================================================================================================
 ; C: mode := $21
 Mode07_State07_GotoRun::
     call SpaceFever_UpdateStars                   ; $5702
@@ -2879,6 +3777,15 @@ Mode07_State07_GotoRun::
     ret                                           ; $571F
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawChoiceCursor
+; -- cross-references, generated from the code --
+; Called by: Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB
+; Calls: Oam_AddMeta_B01_5D47
+; Reads: wShootChoice, wShootChoiceBob
+; Writes: wShootChoiceBob
+; ================================================================================================================
 ; C: sprite $60 with bob (5747/5749)
 SpaceFever_DrawChoiceCursor::
     ld a, [wShootChoice]                          ; $5720
@@ -2908,15 +3815,37 @@ jr_007_5735:
     ret                                           ; $5746
 
 
+
+; ================================================================================================================
+; SpaceFever_ChoiceCursorXTbl
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: SpaceFever_DrawChoiceCursor
+; ================================================================================================================
 ; C
 SpaceFever_ChoiceCursorXTbl::
     dw $8050
 
+
+; ================================================================================================================
+; SpaceFever_DrawChoiceCursor_Tbl5749
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: SpaceFever_DrawChoiceCursor
+; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by SpaceFever_DrawChoiceCursor. L3 pass 2026-10-26: read in BGB in 12 replay(s)
 ; of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_DrawChoiceCursor_Tbl5749::
     db $00, $04, $08, $0c, $10, $14, $18, $14, $10, $0c, $08, $04
 
+
+; ================================================================================================================
+; SpaceFever_ReadChoice
+; -- cross-references, generated from the code --
+; Called by: Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB
+; Reads: hKeysNew
+; Takes the address of: wShootChoice
+; ================================================================================================================
 ; C: Up/Down changes shoot_choice
 SpaceFever_ReadChoice::
     ldh a, [hKeysNew]                             ; $5755
@@ -2942,6 +3871,15 @@ jr_007_5763:
     ret                                           ; $5770
 
 
+
+; ================================================================================================================
+; SpaceFever_MovePlayer
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play
+; Reads: wShootPlayerX, wSpriteAnimFrame
+; Writes: wShootPlayerX
+; Takes the address of: hKeysHeld
+; ================================================================================================================
 ; C: Left/Right with limits
 SpaceFever_MovePlayer::
     ld a, [wSpriteAnimFrame]                      ; $5771
@@ -2975,6 +3913,15 @@ jr_007_5790:
     ret                                           ; $5793
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawPlayer
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play
+; Calls: Oam_AddMeta_B01_5D47
+; Reads: wShootPlayerX, wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C
 SpaceFever_DrawPlayer::
     ld a, [wSpriteAnimFrame]                      ; $5794
@@ -3017,12 +3964,28 @@ jr_007_57c5:
     ret                                           ; $57C9
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawPlayer_Tbl57CA
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; Address taken by: SpaceFever_DrawPlayer
+; ================================================================================================================
 ; C: auto: 26 bytes, bytes; referenced by SpaceFever_DrawPlayer. L3 pass 2026-10-26: read in BGB in 13 replay(s) of
 ; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_DrawPlayer_Tbl57CA::
     db $4f, $10, $ff, $00, $50, $04, $51, $04, $52, $04, $53, $04, $52, $04, $53, $04
     db $52, $02, $53, $02, $00, $60, $00, $10, $ff, $0b
 
+
+; ================================================================================================================
+; SpaceFever_FireShots
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play
+; Reads: hFrameCounter, hKeysHeld, hKeysNew, wShootPlayerX, wShootRapidFlag
+; Writes: wShootDoubleHits, wShootShotX, wShootShotY
+; Takes the address of: wShootFireCount, wShootShotX, wShootShotY
+; ================================================================================================================
 ; C: single / rapid fire; up to 8 shot slots
 SpaceFever_FireShots::
     ld a, [wShootRapidFlag]                       ; $57E4
@@ -3106,6 +4069,14 @@ jr_007_583a:
     ret                                           ; $5867
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawShots
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play, Mode07_State03_TargetMenuA
+; Calls: Oam_AddMeta_B01_5D47
+; Takes the address of: wShootShotX, wShootShotY
+; ================================================================================================================
 ; C: sprite $5D; 4 px up per frame
 SpaceFever_DrawShots::
     ld de, $0007                                  ; $5868
@@ -3141,6 +4112,15 @@ jr_007_5889:
     ret                                           ; $588E
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawHitFlash
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play
+; Calls: Oam_AddMeta_B01_5D47
+; Reads: wShootFlashTimer, wShootFlashXy
+; Writes: wShootFlashTimer
+; ================================================================================================================
 ; C: sprite $61; sound $0E
 SpaceFever_DrawHitFlash::
     ld a, [wShootFlashTimer]                      ; $588F
@@ -3165,6 +4145,16 @@ jr_007_58a3:
     ret                                           ; $58B2
 
 
+
+; ================================================================================================================
+; SpaceFever_UpdateStars
+; -- cross-references, generated from the code --
+; Called by: Mode07_State01_Start, Mode07_State02_Play, Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB,
+;     Mode07_State05_GotoDj, Mode07_State06_GotoBall, Mode07_State07_GotoRun
+; Calls: Oam_AddMeta_B01_5D47, Rng_Next
+; Reads: hFrameCounter
+; Takes the address of: wShootStarType, wShootStarX, wShootStarY
+; ================================================================================================================
 ; C: background stars; sprite $5E + type
 SpaceFever_UpdateStars::
     ld de, $0009                                  ; $58B3
@@ -3233,6 +4223,14 @@ jr_007_590a:
     ret                                           ; $590F
 
 
+
+; ================================================================================================================
+; Mode07_State08_Leave
+; -- cross-references, generated from the code --
+; Calls: Counters_Store_Far
+; Writes: hFarcallAArg, wMode
+; Listed in: Mode07_StateTable
+; ================================================================================================================
 ; C: mode := 0
 Mode07_State08_Leave::
     ld a, MODE_MAIN_MENU                          ; $5910
@@ -3244,6 +4242,16 @@ Mode07_State08_Leave::
     ret                                           ; $592A
 
 
+
+; ================================================================================================================
+; SpaceFever_ResetGame
+; -- cross-references, generated from the code --
+; Called by: Mode07_State01_Start
+; Calls: Rng_Next
+; Writes: wShootBossVariant, wShootFireCount, wShootFlashXy, wShootNewBestFlag, wShootPlayerDied, wShootPlayerX,
+;     wShootRapidFlag, wShootRound (+ 3 more)
+; Takes the address of: wShootBulletY, wShootEnemyY, wShootStarType, wShootStarX, wShootStarY
+; ================================================================================================================
 ; C: shots; enemies; score; best score copy
 SpaceFever_ResetGame::
     ld a, $28                                     ; $592B
@@ -3311,11 +4319,25 @@ jr_007_597f:
     ret                                           ; $59A4
 
 
+
+; ================================================================================================================
+; SpaceFever_WaveStep
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play, Mode07_State03_TargetMenuA
+; Reads: wShootWaveState
+; ================================================================================================================
 ; C: rst18 over shoot_wave_state
 SpaceFever_WaveStep::
     ld a, [wShootWaveState]                       ; $59A5
     rst Rst18_JumpTable                           ; $59A8
 
+
+; ================================================================================================================
+; SpaceFever_WaveJumpTbl
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 12 entries: even = init; odd = play (README 2.7)
 SpaceFever_WaveJumpTbl::
     dw SpaceFever_Wave0_Init
@@ -3331,6 +4353,17 @@ SpaceFever_WaveJumpTbl::
     dw SpaceFever_Boss_EndA
     dw SpaceFever_Boss_EndB
 
+
+; ================================================================================================================
+; SpaceFever_Wave0_Init
+; -- cross-references, generated from the code --
+; Calls: SpaceFever_ClearBullets, SpaceFever_DecodePath, SpaceFever_ResetEnemies
+; Reads: wBestShooter
+; Writes: wShootEnemyBaseX, wShootEnemyBaseY, wShootPathEnd, wShootPathMirror, wShootPathSpeed, wShootWaveDone,
+;     wShootWaveEnemies, wShootWavePass
+; Takes the address of: wMotionPath, wShootWaveState
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C: opening wave: the three game targets
 SpaceFever_Wave0_Init::
     ld a, $ec                                     ; $59C1
@@ -3386,17 +4419,40 @@ jr_007_5a11:
     ret                                           ; $5A37
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave0_PathEnd
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; Address taken by: SpaceFever_Wave0_Init
+; ================================================================================================================
 ; C: path length byte. L3 pass 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 07
 ; (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave0_PathEnd::
     db $ff
 
+
+; ================================================================================================================
+; SpaceFever_Wave0_Init_Tbl5A39
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: SpaceFever_Wave0_Init
+; ================================================================================================================
 ; C: auto: 18 bytes, bytes; referenced by SpaceFever_Wave0_Init. L3 pass 2026-10-26: read in BGB in 13 replay(s) of
 ; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave0_Init_Tbl5A39::
     db $01, $27, $cd, $00, $de, $00, $cd, $00, $00, $01, $e0, $cd, $01, $de, $00, $cd
     db $ff, $00
 
+
+; ================================================================================================================
+; SpaceFever_ResetEnemies
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave0_Init, SpaceFever_Wave0_Play
+; Writes: wShootFinishedMask, wShootStartDelay, wSpriteAnimFrame
+; Takes the address of: wShootEnemyState, wShootEnemyX, wShootEnemyY, wShootPathPos, wShootWaveDone,
+;     wShootWavePass, wSpriteAnimTick
+; ================================================================================================================
 ; C: enemies off screen; path pos 0
 SpaceFever_ResetEnemies::
     ld hl, wShootEnemyX                           ; $5A4B
@@ -3446,6 +4502,17 @@ jr_007_5a61:
     ret                                           ; $5A93
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave0_Play
+; -- cross-references, generated from the code --
+; Calls: SpaceFever_DrawEnemies, SpaceFever_MoveEnemies, SpaceFever_ResetEnemies, SpaceFever_Wave0_CheckTargetHit,
+;     SpaceFever_Wave0_ReapKilled
+; Reads: wShootFinishedMask
+; Writes: wShootWaveState
+; Takes the address of: wMotionPath, wShootWaveDone
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C
 SpaceFever_Wave0_Play::
     call SpaceFever_Wave0_ReapKilled              ; $5A94
@@ -3470,6 +4537,14 @@ SpaceFever_Wave0_Play::
     ret                                           ; $5AC8
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave0_ReapKilled
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave0_Play
+; Calls: SpaceFever_AddScore
+; Takes the address of: wShootEnemyState, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: starts the death animation of a hit target. L3 pass 2026-10-26: executed in BGB in 13 replay(s) of the organic
 ; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave0_ReapKilled::
@@ -3508,6 +4583,13 @@ jr_007_5af4:
     ret                                           ; $5AF9
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave0_CheckTargetHit
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave0_Play
+; Reads: wSpriteAnimFrame
+; ================================================================================================================
 ; C: $D502/$D503/$D504 = $0A selects mode $20/$1F/$21 (state 6/5/7)
 SpaceFever_Wave0_CheckTargetHit::
     ld a, [wSpriteAnimFrame + $2]                 ; $5AFA
@@ -3536,12 +4618,30 @@ jr_007_5b14:
     ret                                           ; $5B1F
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave0_Play_Tbl5B20
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: SpaceFever_Wave0_Play
+; ================================================================================================================
 ; C: auto: 24 bytes, bytes; referenced by SpaceFever_Wave0_Play. L3 pass 2026-10-26: read in BGB in 13 replay(s) of
 ; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave0_Play_Tbl5B20::
     db $56, $10, $ff, $00, $55, $10, $ff, $02, $54, $10, $ff, $04, $5a, $03, $5b, $04
     db $5c, $04, $00, $10, $00, $10, $ff, $0a
 
+
+; ================================================================================================================
+; SpaceFever_Wave1_Init
+; -- cross-references, generated from the code --
+; Calls: SpaceFever_ClearBullets, SpaceFever_DecodePath, SpaceFever_Wave1_RandomBase
+; Reads: wShootRound
+; Writes: wShootEnemyBaseY, wShootPathEnd, wShootPathMirror, wShootPathSpeed, wShootWaveDone, wShootWaveEnemies,
+;     wShootWavePass
+; Takes the address of: wMotionPath, wShootWaveState
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C
 SpaceFever_Wave1_Init::
     xor a                                         ; $5B38
@@ -3577,11 +4677,25 @@ SpaceFever_Wave1_Init::
     ret                                           ; $5B81
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave1_Init_Tbl5B82
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: SpaceFever_Wave1_Init
+; ================================================================================================================
 ; C: auto: 9 bytes, bytes; referenced by SpaceFever_Wave1_Init. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the
 ; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave1_Init_Tbl5B82::
     db $80, $90, $a0, $b0, $c0, $e0, $f0, $ff, $e0
 
+
+; ================================================================================================================
+; SpaceFever_Wave1_Init_Tbl5B8B
+; -- cross-references, generated from the code --
+; Data: 221 bytes
+; Address taken by: SpaceFever_Wave1_Init
+; ================================================================================================================
 ; C: auto: 221 bytes, bytes; referenced by SpaceFever_Wave1_Init. L3 pass 2026-10-26: read in BGB in 12 replay(s) of
 ; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave1_Init_Tbl5B8B::
@@ -3600,6 +4714,16 @@ SpaceFever_Wave1_Init_Tbl5B8B::
     db $01, $00, $80, $01, $03, $00, $01, $00, $80, $01, $01, $00, $80, $01, $01, $00
     db $80, $01, $02, $00, $01, $00, $01, $e0, $ff, $01, $dc, $01, $00
 
+
+; ================================================================================================================
+; SpaceFever_Wave1_RandomBase
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave1_Init, SpaceFever_Wave1_Play
+; Calls: Rng_Next
+; Writes: wShootFinishedMask, wShootStartDelay
+; Takes the address of: wShootEnemyBaseX, wShootEnemyState, wShootEnemyX, wShootEnemyY, wShootPathPos,
+;     wShootWaveDone, wShootWavePass, wSpriteAnimFrame (+ 1 more)
+; ================================================================================================================
 ; C: random base offsets and enemy reset
 SpaceFever_Wave1_RandomBase::
     ld hl, wShootEnemyBaseX                       ; $5C68
@@ -3652,6 +4776,16 @@ jr_007_5c8f:
     ret                                           ; $5CB8
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave1_Play
+; -- cross-references, generated from the code --
+; Calls: SpaceFever_DrawEnemies, SpaceFever_MoveEnemies, SpaceFever_Wave1_RandomBase, SpaceFever_Wave1_ReapKilled
+; Reads: wShootFinishedMask
+; Writes: wShootWaveState
+; Takes the address of: wMotionPath, wShootWaveDone
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C
 SpaceFever_Wave1_Play::
     call SpaceFever_Wave1_ReapKilled              ; $5CB9
@@ -3674,6 +4808,14 @@ SpaceFever_Wave1_Play::
     ret                                           ; $5CE3
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave1_ReapKilled
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave1_Play
+; Calls: SpaceFever_AddScore
+; Takes the address of: wShootEnemyState, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 07
 ; (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave1_ReapKilled::
@@ -3712,11 +4854,29 @@ jr_007_5d0f:
     ret                                           ; $5D14
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave1_Play_Tbl5D15
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: SpaceFever_Wave1_Play
+; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by SpaceFever_Wave1_Play. L3 pass 2026-10-26: read in BGB in 12 replay(s) of
 ; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave1_Play_Tbl5D15::
     db $59, $10, $ff, $00, $5a, $04, $5b, $06, $00, $10, $ff, $04
 
+
+; ================================================================================================================
+; SpaceFever_Wave2_Init
+; -- cross-references, generated from the code --
+; Calls: SpaceFever_ClearBullets, SpaceFever_DecodePath, SpaceFever_Wave2_RandomBase
+; Reads: wShootRound
+; Writes: wShootEnemyBaseY, wShootPathEnd, wShootPathMirror, wShootPathSpeed, wShootWaveDone, wShootWaveEnemies,
+;     wShootWavePass
+; Takes the address of: wMotionPath, wShootWaveState
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C
 SpaceFever_Wave2_Init::
     xor a                                         ; $5D21
@@ -3752,11 +4912,25 @@ SpaceFever_Wave2_Init::
     ret                                           ; $5D6A
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave2_Init_Tbl5D6B
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: SpaceFever_Wave2_Init
+; ================================================================================================================
 ; C: auto: 9 bytes, bytes; referenced by SpaceFever_Wave2_Init. L3 pass 2026-10-26: read in BGB in 8 replay(s) of the
 ; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_Init_Tbl5D6B::
     db $80, $90, $a0, $b0, $c0, $e0, $f0, $ff, $a4
 
+
+; ================================================================================================================
+; SpaceFever_Wave2_Init_Tbl5D74
+; -- cross-references, generated from the code --
+; Data: 152 bytes
+; Address taken by: SpaceFever_Wave2_Init
+; ================================================================================================================
 ; C: auto: 152 bytes, bytes; referenced by SpaceFever_Wave2_Init. L3 pass 2026-10-26: read in BGB in 8 replay(s) of
 ; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_Init_Tbl5D74::
@@ -3771,6 +4945,16 @@ SpaceFever_Wave2_Init_Tbl5D74::
     db $01, $80, $00, $01, $01, $83, $00, $01, $01, $82, $00, $01, $01, $83, $00, $01
     db $01, $82, $00, $01, $01, $82, $00, $00
 
+
+; ================================================================================================================
+; SpaceFever_Wave2_RandomBase
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave2_Init, SpaceFever_Wave2_Play
+; Calls: Rng_Next
+; Writes: wShootFinishedMask, wShootStartDelay
+; Takes the address of: wShootEnemyBaseX, wShootEnemyState, wShootEnemyX, wShootEnemyY, wShootPathPos,
+;     wShootWaveDone, wShootWavePass, wSpriteAnimFrame (+ 1 more)
+; ================================================================================================================
 ; C
 SpaceFever_Wave2_RandomBase::
     ld hl, wShootEnemyBaseX                       ; $5E0C
@@ -3823,6 +5007,17 @@ jr_007_5e33:
     ret                                           ; $5E5C
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave2_Play
+; -- cross-references, generated from the code --
+; Calls: SpaceFever_CountBullets, SpaceFever_DrawBullets, SpaceFever_DrawEnemies, SpaceFever_MoveEnemies,
+;     SpaceFever_Wave2_EnemyFire, SpaceFever_Wave2_RandomBase, SpaceFever_Wave2_ReapKilled
+; Reads: wShootFinishedMask
+; Writes: wShootWaveState
+; Takes the address of: wMotionPath, wShootWaveDone
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C
 SpaceFever_Wave2_Play::
     call SpaceFever_Wave2_ReapKilled              ; $5E5D
@@ -3851,6 +5046,14 @@ SpaceFever_Wave2_Play::
     ret                                           ; $5E92
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave2_ReapKilled
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave2_Play
+; Calls: SpaceFever_AddScore
+; Takes the address of: wShootEnemyState, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07
 ; (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_ReapKilled::
@@ -3889,6 +5092,15 @@ jr_007_5ebe:
     ret                                           ; $5EC3
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave2_EnemyFire
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave2_Play
+; Calls: Rng_Next, SpaceFever_CountBullets, SpaceFever_FireBullet
+; Reads: hFrameCounter
+; Takes the address of: wShootEnemyState, wShootEnemyY
+; ================================================================================================================
 ; C: enemy shoots when low enough and fewer than 5 bullets are up. L3 pass 2026-10-26: executed in BGB in 8 replay(s)
 ; of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_EnemyFire::
@@ -3927,11 +5139,29 @@ jr_007_5eed:
     ret                                           ; $5EF2
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave2_Play_Tbl5EF3
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: SpaceFever_Wave2_Play
+; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by SpaceFever_Wave2_Play. L3 pass 2026-10-26: read in BGB in 8 replay(s) of the
 ; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_Play_Tbl5EF3::
     db $58, $10, $ff, $00, $5a, $04, $5b, $06, $00, $10, $ff, $04
 
+
+; ================================================================================================================
+; SpaceFever_Wave3_Init
+; -- cross-references, generated from the code --
+; Calls: SpaceFever_ClearBullets, SpaceFever_DecodePath, SpaceFever_Wave3_RandomBase
+; Reads: wShootRound
+; Writes: wShootEnemyBaseY, wShootPathEnd, wShootPathMirror, wShootPathSpeed, wShootWaveDone, wShootWaveEnemies,
+;     wShootWavePass
+; Takes the address of: wMotionPath, wShootWaveState
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C
 SpaceFever_Wave3_Init::
     xor a                                         ; $5EFF
@@ -3971,12 +5201,26 @@ SpaceFever_Wave3_Init::
     ret                                           ; $5F54
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave3_Init_Tbl5F55
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: SpaceFever_Wave3_Init
+; ================================================================================================================
 ; C: auto: 9 bytes, bytes; referenced by SpaceFever_Wave3_Init. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00
 ; 07 12)
 SpaceFever_Wave3_Init_Tbl5F55::
     db $80, $90, $a0, $b0, $c0, $e0, $f0, $ff, $ea
 
+
+; ================================================================================================================
+; SpaceFever_Wave3_Init_Tbl5F5E
+; -- cross-references, generated from the code --
+; Data: 151 bytes
+; Address taken by: SpaceFever_Wave3_Init
+; ================================================================================================================
 ; C: auto: 151 bytes, bytes; referenced by SpaceFever_Wave3_Init. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 07)
@@ -3992,6 +5236,16 @@ SpaceFever_Wave3_Init_Tbl5F5E::
     db $b3, $01, $01, $00, $81, $01, $01, $00, $83, $01, $01, $00, $82, $01, $01, $00
     db $83, $01, $01, $00, $82, $01, $00
 
+
+; ================================================================================================================
+; SpaceFever_Wave3_RandomBase
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave3_Init, SpaceFever_Wave3_Play
+; Calls: Rng_Next
+; Writes: wShootFinishedMask, wShootStartDelay
+; Takes the address of: wShootEnemyBaseX, wShootEnemyState, wShootEnemyX, wShootEnemyY, wShootPathPos,
+;     wShootWaveDone, wShootWavePass, wSpriteAnimFrame (+ 1 more)
+; ================================================================================================================
 ; C
 SpaceFever_Wave3_RandomBase::
     ld hl, wShootEnemyBaseX                       ; $5FF5
@@ -4050,6 +5304,17 @@ jr_007_601c:
     ret                                           ; $604A
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave3_Play
+; -- cross-references, generated from the code --
+; Calls: SpaceFever_DrawBullets, SpaceFever_DrawEnemies, SpaceFever_MoveEnemies, SpaceFever_Wave3_RandomBase,
+;     SpaceFever_Wave3_ReapKilled
+; Reads: wShootFinishedMask
+; Writes: wShootWaveState
+; Takes the address of: wMotionPath, wShootWaveDone
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C
 SpaceFever_Wave3_Play::
     call SpaceFever_Wave3_ReapKilled              ; $604B
@@ -4073,6 +5338,14 @@ SpaceFever_Wave3_Play::
     ret                                           ; $6078
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave3_ReapKilled
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave3_Play
+; Calls: SpaceFever_AddScore
+; Takes the address of: wShootEnemyState, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SpaceFever_Wave3_ReapKilled::
@@ -4128,12 +5401,31 @@ jr_007_60bb:
     ret                                           ; $60C0
 
 
+
+; ================================================================================================================
+; SpaceFever_Wave3_Play_Tbl60C1
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: SpaceFever_Wave3_Play
+; ================================================================================================================
 ; C: auto: 16 bytes, bytes; referenced by SpaceFever_Wave3_Play. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 07)
 SpaceFever_Wave3_Play_Tbl60C1::
     db $57, $10, $ff, $00, $59, $10, $ff, $02, $5a, $04, $5b, $06, $00, $10, $ff, $06
 
+
+; ================================================================================================================
+; SpaceFever_Boss_Init
+; -- cross-references, generated from the code --
+; Calls: Sf2_BuildBossMasks, SpaceFever_Boss_ResetPass, SpaceFever_ClearBullets, SpaceFever_DecodePath,
+;     SpaceFever_LoadBossTilesA, SpaceFever_LoadBossTilesB, SpaceFever_LoadBossTilesC
+; Reads: wShootPlayerDied, wShootRound
+; Writes: wShootEnemyBaseX, wShootPathEnd, wShootPathMirror, wShootPathSpeed, wShootWaveDone, wShootWaveEnemies,
+;     wShootWavePass
+; Takes the address of: wMotionPath, wShootWaveState
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C: boss graphics; speed table 07:6130; music
 SpaceFever_Boss_Init::
     xor a                                         ; $60D1
@@ -4180,11 +5472,25 @@ jr_007_612b:
     ret                                           ; $612F
 
 
+
+; ================================================================================================================
+; SpaceFever_Boss_Init_Tbl6130
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: SpaceFever_Boss_Init
+; ================================================================================================================
 ; C: auto: 9 bytes, bytes; referenced by SpaceFever_Boss_Init. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00 07 12)
 SpaceFever_Boss_Init_Tbl6130::
     db $50, $60, $70, $80, $90, $a0, $b0, $c0, $d6
 
+
+; ================================================================================================================
+; SpaceFever_Boss_Init_Tbl6139
+; -- cross-references, generated from the code --
+; Data: 154 bytes
+; Address taken by: SpaceFever_Boss_Init
+; ================================================================================================================
 ; C: auto: 154 bytes, bytes; referenced by SpaceFever_Boss_Init. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 07
 ; 12)
@@ -4200,6 +5506,16 @@ SpaceFever_Boss_Init_Tbl6139::
     db $00, $94, $01, $80, $00, $94, $ff, $80, $00, $94, $01, $81, $00, $94, $ff, $80
     db $00, $94, $01, $80, $00, $94, $ff, $00, $45, $00
 
+
+; ================================================================================================================
+; SpaceFever_Boss_ResetPass
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Init
+; Calls: Rng_Next
+; Writes: wShootBossHits, wShootEnemyBaseY, wShootEnemyState, wShootEnemyX, wShootEnemyY, wShootFinishedMask,
+;     wShootStartDelay, wSpriteAnimFrame (+ 1 more)
+; Takes the address of: wShootPathPos, wShootWaveDone, wShootWavePass
+; ================================================================================================================
 ; C
 SpaceFever_Boss_ResetPass::
     call Rng_Next                                 ; $61D3
@@ -4233,6 +5549,17 @@ SpaceFever_Boss_ResetPass::
     ret                                           ; $620E
 
 
+
+; ================================================================================================================
+; SpaceFever_Boss_Play
+; -- cross-references, generated from the code --
+; Calls: SpaceFever_Boss_EnemyFire, SpaceFever_Boss_StartFinalPass, SpaceFever_DrawBullets,
+;     SpaceFever_DrawEnemies, SpaceFever_MoveEnemies
+; Reads: wShootBossTimer, wShootBossVariant, wShootFinishedMask, wShootRound, wSpriteAnimFrame
+; Writes: wShootBossTimer, wShootBossVariant, wShootRound, wShootWaveState, wSpriteAnimFrame
+; Takes the address of: wMotionPath
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C
 SpaceFever_Boss_Play::
     ld a, [wSpriteAnimFrame + $2]                 ; $620F
@@ -4297,6 +5624,13 @@ jr_007_6277:
     ret                                           ; $627A
 
 
+
+; ================================================================================================================
+; SpaceFever_Boss_StartFinalPass
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Play
+; Takes the address of: wShootFinishedMask, wShootPathPos
+; ================================================================================================================
 ; C: path pos := $4500. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the
 ; core emulator (coverage/results/merged_state/cov.npz)
 SpaceFever_Boss_StartFinalPass::
@@ -4310,6 +5644,15 @@ SpaceFever_Boss_StartFinalPass::
     ret                                           ; $6288
 
 
+
+; ================================================================================================================
+; SpaceFever_Boss_EnemyFire
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Play
+; Calls: Rng_Next, SpaceFever_CountBullets, SpaceFever_FireBulletPair
+; Reads: hFrameCounter
+; Takes the address of: wShootEnemyState
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SpaceFever_Boss_EnemyFire::
@@ -4335,6 +5678,13 @@ jr_007_62a8:
     ret                                           ; $62A8
 
 
+
+; ================================================================================================================
+; SpaceFever_Boss_Play_Tbl62A9
+; -- cross-references, generated from the code --
+; Data: 44 bytes
+; Address taken by: SpaceFever_Boss_Play
+; ================================================================================================================
 ; C: auto: 44 bytes, bytes; referenced by SpaceFever_Boss_Play. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00
 ; 07 12)
@@ -4343,6 +5693,16 @@ SpaceFever_Boss_Play_Tbl62A9::
     db $6a, $01, $69, $01, $68, $01, $ff, $05, $62, $01, $68, $01, $69, $01, $6a, $01
     db $5a, $03, $5b, $04, $5c, $04, $00, $10, $00, $10, $ff, $14
 
+
+; ================================================================================================================
+; SpaceFever_Boss_EndA
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank
+; Reads: wShootBossVariant, wSpriteAnimFrame
+; Writes: wShootWaveState, wSpriteAnimFrame, wSpriteAnimTick
+; Takes the address of: wShootWaveState
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C: state 10: boss gone; back to wave state 2 (README 16.18)
 SpaceFever_Boss_EndA::
     ld a, [wSpriteAnimFrame]                      ; $62D5
@@ -4376,6 +5736,15 @@ jr_007_62f5:
     ret                                           ; $6315
 
 
+
+; ================================================================================================================
+; SpaceFever_Boss_EndB
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank
+; Reads: wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wShootWaveState, wSpriteAnimFrame, wSpriteAnimTick
+; Listed in: SpaceFever_WaveJumpTbl
+; ================================================================================================================
 ; C: state 11
 SpaceFever_Boss_EndB::
     ld a, [wSpriteAnimFrame]                      ; $6316
@@ -4430,11 +5799,27 @@ jr_007_6365:
     ret                                           ; $6378
 
 
+
+; ================================================================================================================
+; SpaceFever_Boss_EndFrameLimitTbl
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: SpaceFever_Boss_EndB
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; frame limits of the boss end sequence (read at jr_007_6323)
 SpaceFever_Boss_EndFrameLimitTbl::
     db $02, $02, $03, $03, $04, $04, $05, $05, $06, $06, $07, $07, $f0, $00
 
+
+; ================================================================================================================
+; SpaceFever_MoveEnemies
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Play, SpaceFever_Wave0_Play, SpaceFever_Wave1_Play, SpaceFever_Wave2_Play,
+;     SpaceFever_Wave3_Play
+; Calls: SpaceFever_MoveEnemy
+; Takes the address of: wShootPathPos, wShootPathSpeed, wShootStartDelay
+; ================================================================================================================
 ; C: steps the path of each enemy
 SpaceFever_MoveEnemies::
     ld hl, wShootStartDelay                       ; $6387
@@ -4473,6 +5858,14 @@ jr_007_6390:
     ret                                           ; $63B1
 
 
+
+; ================================================================================================================
+; SpaceFever_MoveEnemy
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_MoveEnemies
+; Takes the address of: wShootEnemyBaseX, wShootEnemyBaseY, wShootEnemyState, wShootEnemyX, wShootEnemyY,
+;     wShootFinishedMask, wShootPathEnd, wShootPathMirror (+ 1 more)
+; ================================================================================================================
 ; C: path point to screen x;y with offsets and mirror
 SpaceFever_MoveEnemy::
     ld hl, wShootPathPos + $1                     ; $63B2
@@ -4555,11 +5948,27 @@ jr_007_6400:
     ret                                           ; $641B
 
 
+
+; ================================================================================================================
+; SpaceFever_MoveEnemy_Tbl641C
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: SpaceFever_MoveEnemy
+; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by SpaceFever_MoveEnemy. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the
 ; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_MoveEnemy_Tbl641C::
     db $01, $02, $04, $08, $10, $20, $40, $80
 
+
+; ================================================================================================================
+; SpaceFever_DrawEnemies
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Play, SpaceFever_Wave0_Play, SpaceFever_Wave1_Play, SpaceFever_Wave2_Play,
+;     SpaceFever_Wave3_Play
+; Calls: SpaceFever_DrawEnemySprite
+; Takes the address of: wShootEnemyX, wShootEnemyY, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: sprite x = value + $48
 SpaceFever_DrawEnemies::
     push bc                                       ; $6424
@@ -4626,6 +6035,13 @@ jr_007_6463:
     ret                                           ; $646F
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawEnemySprite
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_DrawEnemies
+; Writes: wShootBossMaskIdx
+; ================================================================================================================
 ; C: sprite ids from $62 up are boss pieces
 SpaceFever_DrawEnemySprite::
     cp $62                                        ; $6470
@@ -4648,6 +6064,13 @@ jr_007_6484:
     jp Oam_AddMeta_B01_5D47                       ; $6487
 
 
+
+; ================================================================================================================
+; SpaceFever_FireBullet
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Wave2_EnemyFire
+; Takes the address of: wShootBulletRr, wShootBulletX, wShootBulletY, wShootEnemyX, wShootEnemyY
+; ================================================================================================================
 ; C: round-robin of 8 bullet slots
 SpaceFever_FireBullet::
     ld hl, wShootBulletRr                         ; $648A
@@ -4689,6 +6112,14 @@ SpaceFever_FireBullet::
     ret                                           ; $64C0
 
 
+
+; ================================================================================================================
+; SpaceFever_ClearBullets
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Init, SpaceFever_Wave0_Init, SpaceFever_Wave1_Init, SpaceFever_Wave2_Init,
+;     SpaceFever_Wave3_Init
+; Takes the address of: wShootBulletY
+; ================================================================================================================
 ; C
 SpaceFever_ClearBullets::
     ld a, $a0                                     ; $64C1
@@ -4703,6 +6134,13 @@ jr_007_64c8:
     ret                                           ; $64CC
 
 
+
+; ================================================================================================================
+; SpaceFever_CountBullets
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_EnemyFire, SpaceFever_Wave2_EnemyFire, SpaceFever_Wave2_Play
+; Takes the address of: wShootBulletY
+; ================================================================================================================
 ; C: A = bullets on screen
 SpaceFever_CountBullets::
     ld hl, wShootBulletY                          ; $64CD
@@ -4723,6 +6161,15 @@ jr_007_64d9:
     ret                                           ; $64DD
 
 
+
+; ================================================================================================================
+; SpaceFever_FireBulletPair
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_EnemyFire
+; Calls: SpaceFever_FireBulletAt
+; Reads: wShootBulletPairToggle
+; Writes: hScratchA, wShootBulletPairToggle
+; ================================================================================================================
 ; C: alternates single / pair at x-16; x+16
 SpaceFever_FireBulletPair::
     xor a                                         ; $64DE
@@ -4739,6 +6186,14 @@ SpaceFever_FireBulletPair::
     ld a, $10                                     ; $64F3
     ldh [hScratchA], a                            ; $64F5
 
+
+; ================================================================================================================
+; SpaceFever_FireBulletAt
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_FireBulletPair
+; Jumped to from: SpaceFever_FireBulletPair
+; Takes the address of: hScratchA, wShootBulletRr, wShootBulletX, wShootBulletY, wShootEnemyX, wShootEnemyY
+; ================================================================================================================
 ; C: spawns one bullet slot from enemy DE with the x offset in scratch_a ($FF8A); called twice by
 ; SpaceFever_FireBulletPair (single bullet: falls through from the toggle). L3 pass 2026-10-26: not reached by the 206
 ; BGB replays; executed in the organic runs of the core emulator ...
@@ -4784,6 +6239,14 @@ SpaceFever_FireBulletAt::
     ret                                           ; $6531
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawBullets
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Play, SpaceFever_Wave2_Play, SpaceFever_Wave3_Play
+; Calls: Oam_AddMeta_B01_5D47
+; Takes the address of: wShootBulletX, wShootBulletY
+; ================================================================================================================
 ; C: 2 px down per frame; sprite $5D
 SpaceFever_DrawBullets::
     ld de, $0007                                  ; $6532
@@ -4817,6 +6280,13 @@ jr_007_6551:
     ret                                           ; $6556
 
 
+
+; ================================================================================================================
+; SpaceFever_DecodePath
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Init, SpaceFever_Wave0_Init, SpaceFever_Wave1_Init, SpaceFever_Wave2_Init,
+;     SpaceFever_Wave3_Init
+; ================================================================================================================
 ; C: run-length delta list to $CE00 x;y pairs (README 2.4)
 SpaceFever_DecodePath::
     xor a                                         ; $6557
@@ -4872,6 +6342,13 @@ jr_007_657d:
     ret                                           ; $6585
 
 
+
+; ================================================================================================================
+; SpaceFever_Collide_Waves
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play
+; Calls: SpaceFever_BulletVsPlayer, SpaceFever_EnemyVsPlayer, SpaceFever_ShotVsBullet, SpaceFever_ShotVsEnemy
+; ================================================================================================================
 ; C: shots vs enemies; enemies vs player; bullets vs player/shots
 SpaceFever_Collide_Waves::
     call SpaceFever_ShotVsEnemy                   ; $6586
@@ -4881,6 +6358,13 @@ SpaceFever_Collide_Waves::
     ret                                           ; $6592
 
 
+
+; ================================================================================================================
+; SpaceFever_Collide_Boss
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play
+; Calls: SpaceFever_BulletVsPlayer, SpaceFever_EnemyVsPlayer, SpaceFever_ShotVsBoss, SpaceFever_ShotVsBullet
+; ================================================================================================================
 ; C: shots vs boss; player collisions
 SpaceFever_Collide_Boss::
     call SpaceFever_ShotVsBoss                    ; $6593
@@ -4890,6 +6374,14 @@ SpaceFever_Collide_Boss::
     ret                                           ; $659F
 
 
+
+; ================================================================================================================
+; SpaceFever_ShotVsEnemy
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Collide_Waves
+; Calls: SpaceFever_EnemyHit
+; Takes the address of: wShootEnemyX, wShootEnemyY, wShootShotX, wShootShotY
+; ================================================================================================================
 ; C
 SpaceFever_ShotVsEnemy::
     ld de, $0007                                  ; $65A0
@@ -4936,6 +6428,15 @@ jr_007_65d2:
     ret                                           ; $65D7
 
 
+
+; ================================================================================================================
+; SpaceFever_EnemyHit
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_ShotVsEnemy
+; Reads: wShootDoubleHits, wShootFireCount
+; Writes: wShootDoubleHits, wShootFlashTimer, wShootFlashXy
+; Takes the address of: wShootEnemyState, wShootEnemyX, wShootEnemyY, wShootShotY
+; ================================================================================================================
 ; C: double-shot bonus
 SpaceFever_EnemyHit::
     ld hl, wShootEnemyState                       ; $65D8
@@ -4977,6 +6478,15 @@ jr_007_6614:
     ret                                           ; $6616
 
 
+
+; ================================================================================================================
+; SpaceFever_EnemyVsPlayer
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Collide_Boss, SpaceFever_Collide_Waves
+; Calls: SpaceFever_PlayerDie
+; Reads: wShootPlayerX, wSpriteAnimFrame
+; Takes the address of: wShootEnemyX, wShootEnemyY
+; ================================================================================================================
 ; C
 SpaceFever_EnemyVsPlayer::
     ld a, [wSpriteAnimFrame]                      ; $6617
@@ -5012,6 +6522,13 @@ jr_007_663d:
     ret                                           ; $6643
 
 
+
+; ================================================================================================================
+; SpaceFever_PlayerDie
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_EnemyVsPlayer
+; Writes: wShootPlayerDied, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C
 SpaceFever_PlayerDie::
     ld a, $02                                     ; $6644
@@ -5024,6 +6541,15 @@ SpaceFever_PlayerDie::
     ret                                           ; $6659
 
 
+
+; ================================================================================================================
+; SpaceFever_BulletVsPlayer
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Collide_Boss, SpaceFever_Collide_Waves
+; Calls: SpaceFever_PlayerDieB
+; Reads: wShootPlayerX, wSpriteAnimFrame
+; Takes the address of: wShootBulletX, wShootBulletY
+; ================================================================================================================
 ; C
 SpaceFever_BulletVsPlayer::
     ld a, [wSpriteAnimFrame]                      ; $665A
@@ -5059,6 +6585,13 @@ jr_007_6680:
     ret                                           ; $6686
 
 
+
+; ================================================================================================================
+; SpaceFever_PlayerDieB
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_BulletVsPlayer
+; Writes: wShootPlayerDied, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: duplicate of 6644
 SpaceFever_PlayerDieB::
     ld a, $02                                     ; $6687
@@ -5071,6 +6604,14 @@ SpaceFever_PlayerDieB::
     ret                                           ; $669C
 
 
+
+; ================================================================================================================
+; SpaceFever_ShotVsBullet
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Collide_Boss, SpaceFever_Collide_Waves
+; Calls: SpaceFever_ShotCancelsBullet
+; Takes the address of: wShootBulletX, wShootBulletY, wShootShotX, wShootShotY
+; ================================================================================================================
 ; C
 SpaceFever_ShotVsBullet::
     ld de, $0007                                  ; $669D
@@ -5117,6 +6658,14 @@ jr_007_66cf:
     ret                                           ; $66D4
 
 
+
+; ================================================================================================================
+; SpaceFever_ShotCancelsBullet
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_ShotVsBullet
+; Calls: SpaceFever_AddScore
+; Takes the address of: wShootBulletY, wShootShotY
+; ================================================================================================================
 ; C
 SpaceFever_ShotCancelsBullet::
     push bc                                       ; $66D5
@@ -5132,6 +6681,15 @@ SpaceFever_ShotCancelsBullet::
     ret                                           ; $66E8
 
 
+
+; ================================================================================================================
+; SpaceFever_ShotVsBoss
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Collide_Boss
+; Calls: SpaceFever_BossHit
+; Reads: wShootBossMaskIdx, wSpriteAnimFrame
+; Takes the address of: wCollisionMask0, wShootEnemyX, wShootEnemyY, wShootShotX, wShootShotY
+; ================================================================================================================
 ; C: only in wave state 9
 SpaceFever_ShotVsBoss::
     ld a, [wSpriteAnimFrame + $2]                 ; $66E9
@@ -5190,6 +6748,16 @@ jr_007_6735:
     ret                                           ; $673A
 
 
+
+; ================================================================================================================
+; SpaceFever_BossHit
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_ShotVsBoss
+; Calls: SpaceFever_AddScoreRepeat, SpaceFever_LoadBossTilesC
+; Reads: wShootBossHits, wShootBossVariant
+; Writes: wShootBossTimer
+; Takes the address of: wShootBossHits, wShootShotY, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: 50 hits kill it; bonus 50 x table[D88F]
 SpaceFever_BossHit::
     ld hl, wShootBossHits                         ; $673B
@@ -5238,11 +6806,26 @@ jr_007_678b:
     ret                                           ; $6791
 
 
+
+; ================================================================================================================
+; SpaceFever_BossHit_Tbl6792
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: SpaceFever_BossHit
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by SpaceFever_BossHit. L3 pass 2026-10-26: no organic run reached it (BGB
 ; replays, BGB scenarios, core organic runs); C from the code: table read when the boss is hit (jr_007_6759)
 SpaceFever_BossHit_Tbl6792::
     db $04, $08, $10, $20, $40
 
+
+; ================================================================================================================
+; SpaceFever_UpdateBest
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_AddScore
+; Writes: wShootNewBestFlag
+; Takes the address of: wBestShooter, wShootScoreBcd
+; ================================================================================================================
 ; C: compares the score with DAA0-DAA3 (SRAM $10C5)
 SpaceFever_UpdateBest::
     ld de, wShootScoreBcd + $3                    ; $6797
@@ -5281,6 +6864,14 @@ jr_007_67b2:
     ret                                           ; $67BD
 
 
+
+; ================================================================================================================
+; SpaceFever_AddScoreRepeat
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_BossHit
+; Calls: Bcd_AddSaturate
+; Takes the address of: wShootScoreBcd
+; ================================================================================================================
 ; C: repeated Bcd_AddSaturate
 SpaceFever_AddScoreRepeat::
     dec c                                         ; $67BE
@@ -5294,6 +6885,15 @@ jr_007_67bf:
     dec c                                         ; $67C9
     jr nz, jr_007_67bf                            ; $67CA
 
+
+; ================================================================================================================
+; SpaceFever_AddScore
+; -- cross-references, generated from the code --
+; Called by: Mode07_State00_Init, Mode07_State01_Start, SpaceFever_ShotCancelsBullet, SpaceFever_Wave0_ReapKilled,
+;     SpaceFever_Wave1_ReapKilled, SpaceFever_Wave2_ReapKilled, SpaceFever_Wave3_ReapKilled
+; Calls: Bcd_AddSaturate, SpaceFever_DrawScore, SpaceFever_UpdateBest
+; Takes the address of: wShootScoreBcd
+; ================================================================================================================
 ; C: A = points (BCD) to $D868-$D86B; then draws at $980A
 SpaceFever_AddScore::
     push de                                       ; $67CC
@@ -5308,6 +6908,13 @@ SpaceFever_AddScore::
     ret                                           ; $67E2
 
 
+
+; ================================================================================================================
+; SpaceFever_LoadHudTiles
+; -- cross-references, generated from the code --
+; Called by: Mode07_State01_Start
+; Calls: SpaceFever_CopyTextRows, Vram_CopyFromBank
+; ================================================================================================================
 ; C
 SpaceFever_LoadHudTiles::
     farcopy Vram_CopyFromBank, Gfx_21_4750_SpaceFever_LoadHudTiles, $9750, $0060 ; $67E3
@@ -5320,6 +6927,14 @@ SpaceFever_LoadHudTiles::
     ret                                           ; $680C
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawGameOverHud
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play
+; Calls: SpaceFever_CopyTextRows, SpaceFever_DrawScore
+; Takes the address of: wShootScoreBcd
+; ================================================================================================================
 ; C
 SpaceFever_DrawGameOverHud::
     ld a, BANK(Src_27_66F0_Tbl53A6_5)             ; $680D
@@ -5338,6 +6953,14 @@ SpaceFever_DrawGameOverHud::
     ret                                           ; $6830
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawBestHud
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02_Play
+; Calls: SpaceFever_CopyTextRows, SpaceFever_DrawScore, Vram_CopyFromBank
+; Takes the address of: wBestShooter
+; ================================================================================================================
 ; C
 SpaceFever_DrawBestHud::
     farcopy Vram_CopyFromBank, Sheet_MinigamesSpaceFeverIi_21_49FC_Part4C00, $9750, $0060 ; $6831
@@ -5358,6 +6981,13 @@ SpaceFever_DrawBestHud::
     ret                                           ; $6870
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawScore
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_AddScore, SpaceFever_DrawBestHud, SpaceFever_DrawGameOverHud
+; Calls: SpaceFever_DrawDigit
+; ================================================================================================================
 ; C: 8 BCD digits with leading zeros skipped
 SpaceFever_DrawScore::
     ld bc, $040a                                  ; $6871
@@ -5382,6 +7012,13 @@ jr_007_6881:
     ret                                           ; $6889
 
 
+
+; ================================================================================================================
+; SpaceFever_DrawDigit
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_DrawScore
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C
 SpaceFever_DrawDigit::
     push de                                       ; $688A
@@ -5419,12 +7056,26 @@ jr_007_68aa:
     ret                                           ; $68B1
 
 
+
+; ================================================================================================================
+; SpaceFever_DigitTileTbl
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; Address taken by: SpaceFever_DrawDigit
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 07
 ; (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_DigitTileTbl::
     db $60, $61, $62, $63, $64, $65, $64, $66, $67, $68, $69, $6a, $69, $57, $64, $63
     db $60, $58, $60, $68, $bf, $bf
 
+
+; ================================================================================================================
+; SpaceFever_DrawChoiceText
+; -- cross-references, generated from the code --
+; Called by: Mode07_State01_Start, Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB
+; Calls: SpaceFever_CopyTextRows
+; ================================================================================================================
 ; C
 SpaceFever_DrawChoiceText::
     ld a, BANK(Map_25_55C0_Mode07_State00_Init)   ; $68C8
@@ -5435,6 +7086,14 @@ SpaceFever_DrawChoiceText::
     ret                                           ; $68D5
 
 
+
+; ================================================================================================================
+; SpaceFever_CopyTextRows
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_DrawBestHud, SpaceFever_DrawChoiceText, SpaceFever_DrawGameOverHud,
+;     SpaceFever_LoadHudTiles
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: B rows of 10 tiles from bank A to HL
 SpaceFever_CopyTextRows::
     push af                                       ; $68D6
@@ -5469,6 +7128,14 @@ jr_007_68f1:
     ret                                           ; $68F5
 
 
+
+; ================================================================================================================
+; SpaceFever_LoadBossTilesA
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Init
+; Calls: Photo_FarGetAddress, SpaceFever_CopyBossTiles, SpaceFever_GetBossGfxBank
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: VRAM $8000
 SpaceFever_LoadBossTilesA::
     call SpaceFever_GetBossGfxBank                ; $68F6
@@ -5479,6 +7146,14 @@ SpaceFever_LoadBossTilesA::
     ret                                           ; $6909
 
 
+
+; ================================================================================================================
+; SpaceFever_LoadBossTilesB
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Init
+; Calls: Photo_FarGetAddress, SpaceFever_CopyBossTiles, SpaceFever_GetBossGfxBank
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: VRAM $8400
 SpaceFever_LoadBossTilesB::
     call SpaceFever_GetBossGfxBank                ; $690A
@@ -5489,6 +7164,14 @@ SpaceFever_LoadBossTilesB::
     ret                                           ; $691D
 
 
+
+; ================================================================================================================
+; SpaceFever_LoadBossTilesC
+; -- cross-references, generated from the code --
+; Called by: Mode07_State04_TargetMenuB, SpaceFever_Boss_Init, SpaceFever_BossHit
+; Calls: Photo_FarGetAddress, SpaceFever_CopyBossTiles, SpaceFever_GetBossGfxBank
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: VRAM $8C00
 SpaceFever_LoadBossTilesC::
     call SpaceFever_GetBossGfxBank                ; $691E
@@ -5499,6 +7182,14 @@ SpaceFever_LoadBossTilesC::
     ret                                           ; $6931
 
 
+
+; ================================================================================================================
+; SpaceFever_GetBossGfxBank
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_LoadBossTilesA, SpaceFever_LoadBossTilesB, SpaceFever_LoadBossTilesC
+; Reads: wShootBossVariant
+; Takes the address of: wGamefacePresent
+; ================================================================================================================
 ; C
 SpaceFever_GetBossGfxBank::
     push bc                                       ; $6932
@@ -5522,10 +7213,26 @@ jr_007_6942:
     ret                                           ; $694B
 
 
+
+; ================================================================================================================
+; SpaceFever_BossGfxBankTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: SpaceFever_GetBossGfxBank
+; ================================================================================================================
 ; C: 05 04 06 01
 SpaceFever_BossGfxBankTbl::
     db $05, $04, $06, $01
 
+
+; ================================================================================================================
+; SpaceFever_CopyBossTiles
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_LoadBossTilesA, SpaceFever_LoadBossTilesB, SpaceFever_LoadBossTilesC
+; Calls: SpaceFever_ClearVramBlock, Vram_CopyFromBank_4
+; Reads: hScratchA
+; Writes: hScratchA
+; ================================================================================================================
 ; C
 SpaceFever_CopyBossTiles::
     ldh [hScratchA], a                            ; $6950
@@ -5572,6 +7279,13 @@ jr_007_697e:
     ret                                           ; $698E
 
 
+
+; ================================================================================================================
+; SpaceFever_ClearVramBlock
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_CopyBossTiles
+; Calls: Vram_ClearSafe
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus, modes 07
 ; (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_ClearVramBlock::
@@ -5586,11 +7300,25 @@ SpaceFever_ClearVramBlock::
     ret                                           ; $699B
 
 
+
+; ================================================================================================================
+; SaveDialog_Far
+; -- cross-references, generated from the code --
+; Called by: Mode10_State09_SaveDialog, Mode11_State07_SaveDialog, Mode1A_State0E_FarSaveRoutine
+; Reads: wSubstate
+; ================================================================================================================
 ; C: save-photo dialog (far call from banks 3/4; 6 substates)
 SaveDialog_Far::
     ld a, [wSubstate]                             ; $699C
     rst Rst18_JumpTable                           ; $699F
 
+
+; ================================================================================================================
+; SaveDialog_SubstateTbl
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C
 SaveDialog_SubstateTbl::
     dw SaveDialog_Substate0_Init
@@ -5600,6 +7328,16 @@ SaveDialog_SubstateTbl::
     dw SaveDialog_Substate4_WaitKey
     dw SaveDialog_Substate5_Finish
 
+
+; ================================================================================================================
+; SaveDialog_Substate0_Init
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
+; Reads: wSaveTargetPhoto
+; Writes: wSaveDialogScratch, wSubstate
+; Takes the address of: wSubstate
+; Listed in: SaveDialog_SubstateTbl
+; ================================================================================================================
 ; C: album full (>= $1E) goes to substate 3
 SaveDialog_Substate0_Init::
     ld a, [wSaveTargetPhoto]                      ; $69AC
@@ -5623,6 +7361,15 @@ jr_007_69bb:
     jp Far_Call_Return                            ; $69E5
 
 
+
+; ================================================================================================================
+; SaveDialog_Substate1_WaitKey
+; -- cross-references, generated from the code --
+; Reads: hKeysNew
+; Writes: wAbResult
+; Takes the address of: wSubstate
+; Listed in: SaveDialog_SubstateTbl
+; ================================================================================================================
 ; C
 SaveDialog_Substate1_WaitKey::
     ldh a, [hKeysNew]                             ; $69E8
@@ -5635,6 +7382,15 @@ SaveDialog_Substate1_WaitKey::
     jp Far_Call_Return                            ; $69F6
 
 
+
+; ================================================================================================================
+; SaveDialog_Substate2_Answer
+; -- cross-references, generated from the code --
+; Calls: SaveDialog_SlideOut, SaveDialog_StoreEditedPhoto
+; Reads: wAbResult, wSaveTargetPhoto
+; Takes the address of: wSubstate
+; Listed in: SaveDialog_SubstateTbl
+; ================================================================================================================
 ; C: A saves the photo
 SaveDialog_Substate2_Answer::
     call SaveDialog_SlideOut                      ; $69F9
@@ -5652,6 +7408,16 @@ jr_007_6a0b:
     jp Far_Call_Return                            ; $6A0F
 
 
+
+; ================================================================================================================
+; SaveDialog_StoreEditedPhoto
+; -- cross-references, generated from the code --
+; Called by: SaveDialog_Substate2_Answer
+; Calls: GameFace_Store_Far, Photo_StoreHotspotsTranslated_Far, Photo_StoreImage_Far, Vram_CopyFromBank_4
+; Reads: wDoodleFromShutterbug, wSaveDialogWhat, wSaveTargetPhoto
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: VRAM to $C000 buffer; far calls 02:47C4 / 02:4C37 / 02:488F
 SaveDialog_StoreEditedPhoto::
     ld a, [wSaveDialogWhat]                       ; $6A12
@@ -5697,6 +7463,15 @@ jr_007_6a62:
     ret                                           ; $6A75
 
 
+
+; ================================================================================================================
+; SaveDialog_Substate3_FullInit
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
+; Writes: wSaveDialogScratch
+; Takes the address of: wSubstate
+; Listed in: SaveDialog_SubstateTbl
+; ================================================================================================================
 ; C: album-full message. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
 SaveDialog_Substate3_FullInit::
@@ -5711,6 +7486,15 @@ SaveDialog_Substate3_FullInit::
     jp Far_Call_Return                            ; $6AA0
 
 
+
+; ================================================================================================================
+; SaveDialog_Substate4_WaitKey
+; -- cross-references, generated from the code --
+; Reads: hKeysNew
+; Writes: wAbResult
+; Takes the address of: wSubstate
+; Listed in: SaveDialog_SubstateTbl
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
 SaveDialog_Substate4_WaitKey::
@@ -5724,6 +7508,15 @@ SaveDialog_Substate4_WaitKey::
     jp Far_Call_Return                            ; $6AB1
 
 
+
+; ================================================================================================================
+; SaveDialog_Substate5_Finish
+; -- cross-references, generated from the code --
+; Calls: SaveDialog_SlideOut
+; Reads: wAbResult
+; Writes: wSaveDialogResult
+; Listed in: SaveDialog_SubstateTbl
+; ================================================================================================================
 ; C: save_dialog_result := 0 (A) or $FF
 SaveDialog_Substate5_Finish::
     call SaveDialog_SlideOut                      ; $6AB4
@@ -5743,6 +7536,14 @@ jr_007_6ac3:
     jp Far_Call_Return                            ; $6ACA
 
 
+
+; ================================================================================================================
+; SaveDialog_SlideOut
+; -- cross-references, generated from the code --
+; Called by: SaveDialog_Substate2_Answer, SaveDialog_Substate5_Finish
+; Reads: hWyShadow
+; Writes: hWyShadow
+; ================================================================================================================
 ; C: window moves down with the WY delta table; sound $12
 SaveDialog_SlideOut::
     play_sfx1 SFX1_PANEL_OPEN                     ; $6ACD
@@ -5765,6 +7566,14 @@ jr_007_6ad9:
     ret                                           ; $6AE7
 
 
+
+; ================================================================================================================
+; SaveDialog_SlideIn
+; -- cross-references, generated from the code --
+; Called by: SaveDialog_Substate0_Init, SaveDialog_Substate3_FullInit
+; Reads: hWyShadow
+; Writes: hWyShadow
+; ================================================================================================================
 ; C: sound $13
 SaveDialog_SlideIn::
     play_sfx1 SFX1_PANEL_CLOSE                    ; $6AE8
@@ -5787,11 +7596,25 @@ jr_007_6af4:
     ret                                           ; $6B02
 
 
+
+; ================================================================================================================
+; Mode0D_SlideShow
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 0D: slide-show hub; options and auto-play viewer
 Mode0D_SlideShow::
     ld a, [wState]                                ; $6B03
     rst Rst18_JumpTable                           ; $6B06
 
+
+; ================================================================================================================
+; Mode0D_StateTable
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 12 states
 Mode0D_StateTable::
     dw Mode0D_State00_Init
@@ -5807,6 +7630,16 @@ Mode0D_StateTable::
     dw Mode0D_State0A_ResultScreen
     dw Mode0D_State0B_Restart
 
+
+; ================================================================================================================
+; Mode0D_State00_Init
+; -- cross-references, generated from the code --
+; Jumped to from: Mode0D_State0B_Restart
+; Calls: Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Takes the address of: wActorFrame
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: hub screen
 Mode0D_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $6B1F
@@ -5857,12 +7690,28 @@ jr_007_6b45:
     ret                                           ; $6BB2
 
 
+
+; ================================================================================================================
+; Mode0D_State00_Init_Gfx6BB3
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode0D_State00_Init
+; ================================================================================================================
 ; C: auto: 8 bytes, tile data; referenced by Mode0D_State00_Init. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 0D)
 Mode0D_State00_Init_Gfx6BB3::
     db $20, $70, $36, $36, $55, $55, $05, $05
 
+
+; ================================================================================================================
+; Mode0D_State01_Hub
+; -- cross-references, generated from the code --
+; Calls: SlideHub_RandomizeSpeed, SlideHub_UpdateActors, SlideHub_WalkActors, Snd_Sfx1, Vram_CopyFromBank
+; Reads: hKeysNewSticky
+; Writes: wAbResult
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: two wandering sprites; Select = options; A/B = leave
 Mode0D_State01_Hub::
     call SlideHub_UpdateActors                    ; $6BBB
@@ -5898,6 +7747,14 @@ jr_007_6bf2:
     ret                                           ; $6C0F
 
 
+
+; ================================================================================================================
+; SlideHub_UpdateActors
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State01_Hub
+; Calls: Oam_AddMeta_B01_5D47
+; Takes the address of: wActorCycleFlag, wActorFrame, wActorTick, wActorX
+; ================================================================================================================
 ; C
 SlideHub_UpdateActors::
     ld bc, $0001                                  ; $6C10
@@ -5931,6 +7788,14 @@ jr_007_6c13:
     pop hl                                        ; $6C3A
     pop de                                        ; $6C3B
 
+
+; ================================================================================================================
+; SlideHub_ActorDurations
+; -- cross-references, generated from the code --
+; Calls: Rng_Next
+; Takes the address of: wActorCycleFlag, wActorFrame, wActorPhase, wActorSpeed, wActorTick
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SlideHub_ActorDurations::
@@ -5988,6 +7853,13 @@ jr_007_6c6a:
     ret                                           ; $6C7A
 
 
+
+; ================================================================================================================
+; SlideHub_ActorAnimTbl
+; -- cross-references, generated from the code --
+; Data: 80 bytes
+; Address taken by: SlideHub_UpdateActors
+; ================================================================================================================
 ; C: pairs: sprite id; duration
 SlideHub_ActorAnimTbl::
     db $0f, $01, $10, $01, $11, $01, $12, $01, $00, $01, $01, $01, $02, $01, $03, $01
@@ -5996,6 +7868,14 @@ SlideHub_ActorAnimTbl::
     db $13, $01, $14, $01, $15, $01, $16, $01, $17, $01, $18, $01, $19, $01, $1a, $01
     db $1b, $01, $1c, $01, $1d, $01, $1e, $01, $1f, $01, $20, $01, $21, $01, $ff, $14
 
+
+; ================================================================================================================
+; SlideHub_RandomizeSpeed
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State01_Hub
+; Calls: Rng_Next
+; Takes the address of: wActorCycleFlag, wActorSpeed, wActorSpeedTimer
+; ================================================================================================================
 ; C
 SlideHub_RandomizeSpeed::
     ld bc, $0001                                  ; $6CCB
@@ -6034,6 +7914,14 @@ jr_007_6cf3:
     ret                                           ; $6CF8
 
 
+
+; ================================================================================================================
+; SlideHub_WalkActors
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State01_Hub
+; Calls: Rng_Next
+; Takes the address of: wActorX, wActorY
+; ================================================================================================================
 ; C: random walk -1;0;0;+1 per frame inside limits
 SlideHub_WalkActors::
     ld bc, $0001                                  ; $6CF9
@@ -6094,16 +7982,40 @@ jr_007_6d3a:
     ret                                           ; $6D3F
 
 
+
+; ================================================================================================================
+; SlideHub_ActorLimitTbl
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: SlideHub_WalkActors
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideHub_ActorLimitTbl::
     dw $6010
 
+
+; ================================================================================================================
+; SlideHub_WalkActors_Tbl6D42
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: SlideHub_WalkActors
+; ================================================================================================================
 ; C: auto: 2 bytes, bytes; referenced by SlideHub_WalkActors. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideHub_WalkActors_Tbl6D42::
     dw $8030
 
+
+; ================================================================================================================
+; Mode0D_State02_OptionsMenu
+; -- cross-references, generated from the code --
+; Calls: Oam_AddMeta_B02_6E4B, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNewSticky, hKeysRepeatSticky, hScyShadow, wBlinkCounter, wPlayOptA, wPlayOptB
+; Writes: hScyShadow, wArrowAnimFrame, wArrowAnimTick, wBlinkCounter, wChoiceCursorA, wChoiceCursorB
+; Takes the address of: wState
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: blinking arrows; Up/Down picks option row
 Mode0D_State02_OptionsMenu::
     ld a, [wBlinkCounter]                         ; $6D44
@@ -6195,6 +8107,17 @@ jr_007_6dd9:
     ret                                           ; $6DEC
 
 
+
+; ================================================================================================================
+; Mode0D_State03_OptionA
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, Oam_HideUnused, SlideOptA_DrawArrow, SlideOptA_DrawValue, SlideOptA_ReadKeys, Snd_Sfx1,
+;     Vram_CopyFromBank
+; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wChoiceCursorA
+; Writes: hScyShadow, wPlayOptA
+; Takes the address of: wArrowAnimFrame
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: option A ($D7D2): 0 = BGM (song $21), 1 = P.VOICE (music off; after each photo its four checksum digits are
 ; spoken, sfx1 $10); the earlier note 'photo number shown on/off' was wrong (README 16.27)
 Mode0D_State03_OptionA::
@@ -6273,6 +8196,14 @@ jr_007_6e5b:
     ret                                           ; $6E7C
 
 
+
+; ================================================================================================================
+; SlideOptA_ReadKeys
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State03_OptionA
+; Reads: hKeysNew
+; Takes the address of: wChoiceCursorA
+; ================================================================================================================
 ; C: Left/Right toggle D674. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
 ; the core emulator (coverage/results/merged_state/cov.npz)
 SlideOptA_ReadKeys::
@@ -6299,6 +8230,16 @@ jr_007_6e8b:
     ret                                           ; $6E98
 
 
+
+; ================================================================================================================
+; SlideOptA_DrawArrow
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State03_OptionA
+; Calls: Oam_AddMeta_B02_6E4B
+; Reads: wArrowAnimFrame, wArrowAnimTick, wChoiceCursorA
+; Writes: wArrowAnimTick
+; Takes the address of: wArrowAnimFrame, wArrowAnimTick
+; ================================================================================================================
 ; C: draws the arrow of option A: position = SlideOptA_ArrowPosTbl[$D674] ({y,x} in C,B); animation phase $D50F (2 =
 ; finished, nothing drawn), tick $D51F: meta and duration come from SlideOptA_DrawArrow_Tbl6EDA[phase]; the phase
 ; advances when the tick equals the duration and the tick counts only while ...
@@ -6343,16 +8284,38 @@ jr_007_6ecc:
     ret                                           ; $6ED5
 
 
+
+; ================================================================================================================
+; SlideOptA_ArrowPosTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: SlideOptA_DrawArrow
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideOptA_ArrowPosTbl::
     db $10, $24, $10, $70
 
+
+; ================================================================================================================
+; SlideOptA_DrawArrow_Tbl6EDA
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: SlideOptA_DrawArrow
+; ================================================================================================================
 ; C: 3 x {meta, duration}: 08/10, 09/0B, 09/FF (the third entry is never used: phase 2 returns before the table is
 ; read); read by SlideOptA_DrawArrow with $D50F x 2 (C)
 SlideOptA_DrawArrow_Tbl6EDA::
     db $08, $10, $09, $0b, $09, $ff
 
+
+; ================================================================================================================
+; SlideOptA_DrawValue
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State03_OptionA
+; Calls: Oam_AddMeta_B02_6E4B
+; Reads: hFrameCounter, wPlayOptA
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SlideOptA_DrawValue::
@@ -6373,11 +8336,29 @@ SlideOptA_DrawValue::
     ret                                           ; $6EFA
 
 
+
+; ================================================================================================================
+; SlideOptA_ValuePosTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: SlideOptA_DrawValue
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideOptA_ValuePosTbl::
     db $00, $0a, $00, $55
 
+
+; ================================================================================================================
+; Mode0D_State04_OptionB
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, Oam_HideUnused, SlideOptB_DrawArrow, SlideOptB_DrawValue, SlideOptB_ReadKeys, Snd_Sfx1,
+;     Vram_CopyFromBank
+; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wChoiceCursorB
+; Writes: hLycShadowSplit1, hScyShadow, wPlayOptB
+; Takes the address of: wArrowAnimFrame
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: option B (D7D3): random / in order. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the
 ; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Mode0D_State04_OptionB::
@@ -6459,6 +8440,14 @@ jr_007_6f72:
     ret                                           ; $6F93
 
 
+
+; ================================================================================================================
+; SlideOptB_ReadKeys
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State04_OptionB
+; Reads: hKeysNew
+; Takes the address of: wChoiceCursorB
+; ================================================================================================================
 ; C: Left/Right toggle D675. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
 ; the core emulator (coverage/results/merged_state/cov.npz)
 SlideOptB_ReadKeys::
@@ -6485,6 +8474,16 @@ jr_007_6fa2:
     ret                                           ; $6FAF
 
 
+
+; ================================================================================================================
+; SlideOptB_DrawArrow
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State04_OptionB
+; Calls: Oam_AddMeta_B02_6E4B
+; Reads: wArrowAnimFrame, wArrowAnimTick, wChoiceCursorB
+; Writes: wArrowAnimTick
+; Takes the address of: wArrowAnimFrame, wArrowAnimTick
+; ================================================================================================================
 ; C: draws the arrow of option B: same routine as SlideOptA_DrawArrow with $D675, SlideOptB_ArrowPosTbl and
 ; SlideOptB_DrawArrow_Tbl6FF1 (C)
 SlideOptB_DrawArrow::
@@ -6528,15 +8527,37 @@ jr_007_6fe3:
     ret                                           ; $6FEC
 
 
+
+; ================================================================================================================
+; SlideOptB_ArrowPosTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: SlideOptB_DrawArrow
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideOptB_ArrowPosTbl::
     db $70, $24, $70, $70
 
+
+; ================================================================================================================
+; SlideOptB_DrawArrow_Tbl6FF1
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: SlideOptB_DrawArrow
+; ================================================================================================================
 ; C: 3 x {meta, duration}: 0A/10, 0B/0B, 0B/FF (the third entry is never used); read by SlideOptB_DrawArrow (C)
 SlideOptB_DrawArrow_Tbl6FF1::
     db $0a, $10, $0b, $0b, $0b, $ff
 
+
+; ================================================================================================================
+; SlideOptB_DrawValue
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State04_OptionB
+; Calls: Oam_AddMeta_B02_6E4B
+; Reads: hFrameCounter, wPlayOptB
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SlideOptB_DrawValue::
@@ -6559,11 +8580,26 @@ SlideOptB_DrawValue::
     ret                                           ; $7015
 
 
+
+; ================================================================================================================
+; SlideOptB_ValuePosTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: SlideOptB_DrawValue
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideOptB_ValuePosTbl::
     db $84, $15, $84, $60
 
+
+; ================================================================================================================
+; Mode0D_State05_FadeOutHub
+; -- cross-references, generated from the code --
+; Reads: wAbResult
+; Writes: wMode
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: B -> mode 0B; A -> next state
 Mode0D_State05_FadeOutHub::
     screen_off                                    ; $701A
@@ -6582,6 +8618,17 @@ jr_007_7032:
     ret                                           ; $7036
 
 
+
+; ================================================================================================================
+; Mode0D_State06_PlayInit
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Pal_FadeIn, Photo_LoadToVram_Far, Rng_Scaled
+; Reads: wPhotoCount, wPlayOptA, wPlayOptB, wSlideshowIdx
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex,
+;     wPaletteTarget (+ 4 more)
+; Takes the address of: hStatShadow
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: no photo -> state 9
 Mode0D_State06_PlayInit::
     ld a, [wPhotoCount]                           ; $7037
@@ -6649,6 +8696,16 @@ jr_007_70d4:
     ret                                           ; $70DB
 
 
+
+; ================================================================================================================
+; Mode0D_State07_Play
+; -- cross-references, generated from the code --
+; Calls: SlidePlay_ReadKeys, SlidePlay_ShowNext
+; Reads: hKeysNewSticky, wPlayInterval
+; Writes: wAbResult
+; Takes the address of: wPlayCountdown
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: countdown; next photo; Left/Right = direction; Up/Down = interval
 Mode0D_State07_Play::
     ld hl, wPlayCountdown                         ; $70DC
@@ -6670,6 +8727,13 @@ jr_007_70e9:
     ret                                           ; $70F8
 
 
+
+; ================================================================================================================
+; Mode0D_State08_PlayExit
+; -- cross-references, generated from the code --
+; Reads: wAbResult
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C
 Mode0D_State08_PlayExit::
     screen_off                                    ; $70F9
@@ -6687,6 +8751,13 @@ jr_007_7116:
     ret                                           ; $711B
 
 
+
+; ================================================================================================================
+; Mode0D_State09_NoPhotosMessage
+; -- cross-references, generated from the code --
+; Writes: wResultMsgId, wSubstate
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: result_msg_id := 5
 Mode0D_State09_NoPhotosMessage::
     xor a                                         ; $711C
@@ -6697,6 +8768,14 @@ Mode0D_State09_NoPhotosMessage::
     ret                                           ; $7129
 
 
+
+; ================================================================================================================
+; Mode0D_State0A_ResultScreen
+; -- cross-references, generated from the code --
+; Calls: ResultScreen_Far
+; Writes: hFarcallAArg
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: far call 09:7290
 Mode0D_State0A_ResultScreen::
     ldh [hFarcallAArg], a                         ; $712A
@@ -6704,11 +8783,27 @@ Mode0D_State0A_ResultScreen::
     ret                                           ; $7134
 
 
+
+; ================================================================================================================
+; Mode0D_State0B_Restart
+; -- cross-references, generated from the code --
+; Listed in: Mode0D_StateTable
+; ================================================================================================================
 ; C: jp state 0
 Mode0D_State0B_Restart::
     jp Mode0D_State00_Init                        ; $7135
 
 
+
+; ================================================================================================================
+; SlidePlay_ShowNext
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State07_Play
+; Calls: Photo_LoadTagFields_Far, Photo_LoadToVram_Far, Rng_Scaled, Snd_PlayTagDigits
+; Reads: wPhotoCount, wPlayOptA, wPlayOptB, wSlideshowIdx
+; Writes: hFarcallAArg, wSlideshowIdx
+; Takes the address of: wPhotoCount, wPlayDirection
+; ================================================================================================================
 ; C: random (Rng_Scaled) or next/previous; far calls 02:5110 and 02:4E5F; with the P.VOICE option ($D7D2 = 1) also
 ; Snd_PlayTagDigits (07:7169-717E)
 SlidePlay_ShowNext::
@@ -6755,6 +8850,14 @@ jr_007_715c:
     ret                                           ; $717E
 
 
+
+; ================================================================================================================
+; SlidePlay_ReadKeys
+; -- cross-references, generated from the code --
+; Called by: Mode0D_State07_Play
+; Reads: hKeysHeldSticky, hKeysNewSticky, wPlayInterval
+; Writes: wPlayDirection, wPlayInterval
+; ================================================================================================================
 ; C: Left/Right = direction; Up/Down = interval 1..$FA
 SlidePlay_ReadKeys::
     ldh a, [hKeysNewSticky]                       ; $717F
@@ -6801,11 +8904,25 @@ jr_007_71ab:
     ret                                           ; $71AE
 
 
+
+; ================================================================================================================
+; Mode00_MainMenu
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 0: main menu (two pages: SHOOT/VIEW/Arcade; Doodle/LINK/Special/Edit)
 Mode00_MainMenu::
     ld a, [wState]                                ; $71AF
     rst Rst18_JumpTable                           ; $71B2
 
+
+; ================================================================================================================
+; Mode00_StateTable
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 9 states
 Mode00_StateTable::
     dw Mode00_State00_Init
@@ -6818,6 +8935,16 @@ Mode00_StateTable::
     dw Mode00_State07_Item6_Edit
     dw Mode00_State08_Launch
 
+
+; ================================================================================================================
+; Mode00_State00_Init
+; -- cross-references, generated from the code --
+; Calls: MainMenu_LoadBackground, MainMenu_LoadBaseTiles, MainMenu_LoadIconTilesA, MainMenu_LoadIconTilesB,
+;     Mem_CopyFromBank, Mem_FillBc1, Owner_GenerateId_Far, Pal_FadeIn
+; Reads: wMenuItem
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wMenuUpCol, wPaletteTarget, wState
+; Listed in: Mode00_StateTable
+; ================================================================================================================
 ; C
 Mode00_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $71C5
@@ -6858,11 +8985,27 @@ Mode00_State00_Init::
     ret                                           ; $7258
 
 
+
+; ================================================================================================================
+; Mode00_State00_Init_Tbl7259
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; Address taken by: Mode00_State00_Init
+; ================================================================================================================
 ; C: auto: 7 bytes, bytes; referenced by Mode00_State00_Init. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the
 ; organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Mode00_State00_Init_Tbl7259::
     db $01, $02, $03, $04, $05, $06, $07
 
+
+; ================================================================================================================
+; Mode00_State01_Item0_Shoot
+; -- cross-references, generated from the code --
+; Calls: MainMenu_DrawUpperItem0, MainMenu_SlideA_Begin, MainMenu_TransitionToLowerPage, Snd_Sfx1
+; Reads: hKeysNew, wState
+; Writes: wAbResult, wMenuItem, wMenuSelUpper, wMenuStateCopy, wMenuUpCol
+; Listed in: Mode00_StateTable
+; ================================================================================================================
 ; C: upper page item 0 selected
 Mode00_State01_Item0_Shoot::
     call MainMenu_DrawUpperItem0                  ; $7260
@@ -6932,6 +9075,15 @@ jr_007_72ce:
     ret                                           ; $72E9
 
 
+
+; ================================================================================================================
+; Mode00_State02_Item1_View
+; -- cross-references, generated from the code --
+; Calls: MainMenu_DrawUpperItem1, MainMenu_SlideA_Begin, MainMenu_TransitionToLowerPage, Snd_Sfx1
+; Reads: hKeysNew, wState
+; Writes: wAbResult, wMenuItem, wMenuSelUpper, wMenuStateCopy, wMenuUpCol
+; Listed in: Mode00_StateTable
+; ================================================================================================================
 ; C: upper page item 1 selected
 Mode00_State02_Item1_View::
     call MainMenu_DrawUpperItem1                  ; $72EA
@@ -6994,6 +9146,16 @@ jr_007_734f:
     ret                                           ; $735A
 
 
+
+; ================================================================================================================
+; Mode00_State03_Item2_Arcade
+; -- cross-references, generated from the code --
+; Calls: MainMenu_DrawUpperItem2, MainMenu_SlideA_Begin, MainMenu_TransitionToLowerPage, Snd_Sfx1,
+;     Vram_CopyFromBank
+; Reads: hKeysNew, wMenuUpCol, wState
+; Writes: wAbResult, wMenuItem, wMenuSelUpper, wMenuStateCopy
+; Listed in: Mode00_StateTable
+; ================================================================================================================
 ; C: upper page item 2 selected
 Mode00_State03_Item2_Arcade::
     call MainMenu_DrawUpperItem2                  ; $735B
@@ -7068,6 +9230,15 @@ jr_007_73e4:
 
     jr jr_007_73c4                                ; $73ED
 
+
+; ================================================================================================================
+; MainMenu_TransitionToLowerPage
+; -- cross-references, generated from the code --
+; Called by: Mode00_State01_Item0_Shoot, Mode00_State02_Item1_View, Mode00_State03_Item2_Arcade
+; Calls: MainMenu_SlideB_Begin, MainMenu_SlideC_Begin, Rng_Next, Vram_CopyFromBank
+; Reads: wMenuSelLower
+; Writes: hScxShadow, hScyShadow, wMenuItem
+; ================================================================================================================
 ; C: screen shake and page slide
 MainMenu_TransitionToLowerPage::
     play_sfx1 SFX1_MAIN_MENU_PAGE_TURN            ; $73EF
@@ -7139,10 +9310,25 @@ jr_007_7490:
     ld a, $06                                     ; $749E
     ld [wMenuItem], a                             ; $74A0
     set_state STATE_00_ITEM6_EDIT                 ; $74A3
+
+; ================================================================================================================
+; MainMenu_TransitionToLowerPage_74A8
+; -- cross-references, generated from the code --
+; Address taken by: MainMenu_TransitionToLowerPage
+; ================================================================================================================
 MainMenu_TransitionToLowerPage_74A8:
     ret                                           ; $74A8
 
 
+
+; ================================================================================================================
+; Mode00_State04_Item3_Doodle
+; -- cross-references, generated from the code --
+; Calls: MainMenu_DrawLowerItem3, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, wState
+; Writes: wAbResult, wMenuItem, wMenuSelLower, wMenuStateCopy
+; Listed in: Mode00_StateTable
+; ================================================================================================================
 ; C: lower page item 3 selected
 Mode00_State04_Item3_Doodle::
     call MainMenu_DrawLowerItem3                  ; $74A9
@@ -7215,6 +9401,15 @@ jr_007_7549:
     ret                                           ; $7550
 
 
+
+; ================================================================================================================
+; Mode00_State05_Item4_Link
+; -- cross-references, generated from the code --
+; Calls: MainMenu_DrawLowerItem4, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, wState
+; Writes: wAbResult, wMenuItem, wMenuSelLower, wMenuStateCopy
+; Listed in: Mode00_StateTable
+; ================================================================================================================
 ; C: lower page item 4 selected
 Mode00_State05_Item4_Link::
     call MainMenu_DrawLowerItem4                  ; $7551
@@ -7287,6 +9482,15 @@ jr_007_75f1:
     ret                                           ; $75F9
 
 
+
+; ================================================================================================================
+; Mode00_State06_Item5_Special
+; -- cross-references, generated from the code --
+; Calls: MainMenu_DrawLowerItem5, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, wState
+; Writes: wAbResult, wMenuItem, wMenuSelLower, wMenuStateCopy
+; Listed in: Mode00_StateTable
+; ================================================================================================================
 ; C: lower page item 5 selected
 Mode00_State06_Item5_Special::
     call MainMenu_DrawLowerItem5                  ; $75FA
@@ -7359,6 +9563,15 @@ jr_007_769a:
     ret                                           ; $76A2
 
 
+
+; ================================================================================================================
+; Mode00_State07_Item6_Edit
+; -- cross-references, generated from the code --
+; Calls: MainMenu_DrawLowerItem6, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, wState
+; Writes: wAbResult, wMenuItem, wMenuSelLower, wMenuStateCopy
+; Listed in: Mode00_StateTable
+; ================================================================================================================
 ; C: lower page item 6 selected
 Mode00_State07_Item6_Edit::
     call MainMenu_DrawLowerItem6                  ; $76A3
@@ -7431,6 +9644,16 @@ jr_007_7743:
     ret                                           ; $774B
 
 
+
+; ================================================================================================================
+; MainMenu_TransitionToUpperPage
+; -- cross-references, generated from the code --
+; Called by: Mode00_State04_Item3_Doodle, Mode00_State05_Item4_Link, Mode00_State06_Item5_Special,
+;     Mode00_State07_Item6_Edit
+; Calls: MainMenu_SlideA_Begin, MainMenu_SlideB_Begin, MainMenu_SlideC_Begin
+; Reads: wMenuSelUpper
+; Writes: wMenuItem
+; ================================================================================================================
 ; C
 MainMenu_TransitionToUpperPage::
     play_sfx1 SFX1_MAIN_MENU_PAGE_UP              ; $774C
@@ -7456,11 +9679,24 @@ MainMenu_TransitionToUpperPage::
     ld [wMenuItem], a                             ; $778C
     set_state STATE_00_ITEM0_SHOOT                ; $778F
 
+
+; ================================================================================================================
+; MainMenu_NoDrawCallback
+; -- cross-references, generated from the code --
+; Address taken by: MainMenu_TransitionToUpperPage
+; ================================================================================================================
 ; C: a bare ret used as the draw callback
 MainMenu_NoDrawCallback::
     ret                                           ; $7794
 
 
+
+; ================================================================================================================
+; MainMenu_ReturnToUpperItem
+; -- cross-references, generated from the code --
+; Jumped to from: MainMenu_TransitionToUpperPage
+; Writes: wMenuItem
+; ================================================================================================================
 ; C: state 1 / 2 / 3 by menu_sel_upper. L3 pass 2026-10-26: executed in BGB in 33 replay(s) of the organic corpus,
 ; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_ReturnToUpperItem::
@@ -7480,6 +9716,14 @@ jr_007_77a4:
     ret                                           ; $77AE
 
 
+
+; ================================================================================================================
+; Mode00_State08_Launch
+; -- cross-references, generated from the code --
+; Reads: wAbResult, wMenuItem, wMenuStateCopy
+; Writes: wDoodleFromShutterbug, wMode, wState
+; Listed in: Mode00_StateTable
+; ================================================================================================================
 ; C: mode := ItemModeTbl [menu_item]; B -> mode $19; Start -> mode 8
 Mode00_State08_Launch::
     ld a, [wAbResult]                             ; $77AF
@@ -7528,10 +9772,25 @@ jr_007_77f9:
     ret                                           ; $7803
 
 
+
+; ================================================================================================================
+; MainMenu_ItemModeTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode00_State08_Launch
+; ================================================================================================================
 ; C: $01 $02 $07 $04 $06 $03 $05
 MainMenu_ItemModeTbl::
     db MODE_SHOOT_PARLOR, MODE_VIEW_MENU, MODE_ARCADE_SPACE_FEVER, MODE_DOODLE_MENU, MODE_LINK_MENU, MODE_SPECIAL_MENU, MODE_EDIT_MENU, MODE_NONE
 
+
+; ================================================================================================================
+; MainMenu_LoadIconTilesA
+; -- cross-references, generated from the code --
+; Called by: Mode00_State00_Init
+; Calls: Mem_CopyFromBank
+; Reads: wMenuItem
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_LoadIconTilesA::
@@ -7556,6 +9815,14 @@ jr_007_7834:
     ret                                           ; $7842
 
 
+
+; ================================================================================================================
+; MainMenu_LoadIconTilesB
+; -- cross-references, generated from the code --
+; Called by: Mode00_State00_Init
+; Calls: Mem_CopyFromBank
+; Reads: wMenuItem
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_LoadIconTilesB::
@@ -7572,6 +9839,13 @@ jr_007_7859:
     ret                                           ; $7867
 
 
+
+; ================================================================================================================
+; MainMenu_LoadBaseTiles
+; -- cross-references, generated from the code --
+; Called by: Mode00_State00_Init
+; Calls: Mem_CopyFromBank
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_LoadBaseTiles::
@@ -7580,6 +9854,14 @@ MainMenu_LoadBaseTiles::
     ret                                           ; $7884
 
 
+
+; ================================================================================================================
+; MainMenu_LoadBackground
+; -- cross-references, generated from the code --
+; Called by: Mode00_State00_Init
+; Calls: Mem_CopyFromBank
+; Reads: wMenuItem
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_LoadBackground::
@@ -7619,6 +9901,14 @@ jr_007_78f1:
     ret                                           ; $78FF
 
 
+
+; ================================================================================================================
+; MainMenu_StepIconAnimators
+; -- cross-references, generated from the code --
+; Called by: MainMenu_DrawLowerItem3, MainMenu_DrawLowerItem4, MainMenu_DrawLowerItem5, MainMenu_DrawLowerItem6,
+;     MainMenu_DrawUpperItem0, MainMenu_DrawUpperItem1, MainMenu_DrawUpperItem2
+; Takes the address of: wMenuAnimFrame
+; ================================================================================================================
 ; C: B animators of 6-byte entries at HL
 MainMenu_StepIconAnimators::
     ld de, wMenuAnimFrame                         ; $7900
@@ -7672,6 +9962,12 @@ jr_007_7922:
     jp hl                                         ; $792C
 
 
+
+; ================================================================================================================
+; MainMenu_StepIconAnimators_Next
+; -- cross-references, generated from the code --
+; Address taken by: MainMenu_StepIconAnimators
+; ================================================================================================================
 ; C: loop tail. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_StepIconAnimators_Next::
@@ -7687,6 +9983,15 @@ MainMenu_StepIconAnimators_Next::
     ret                                           ; $7936
 
 
+
+; ================================================================================================================
+; MainMenu_DrawUpperItem0
+; -- cross-references, generated from the code --
+; Called by: Mode00_State01_Item0_Shoot
+; Calls: MainMenu_StepIconAnimators, Oam_AddMeta_B02_5272, Vram_CopyFromBank
+; Reads: wMenuAnimFrame, wMenuAnimTick
+; Address taken by: Mode00_State01_Item0_Shoot
+; ================================================================================================================
 ; C
 MainMenu_DrawUpperItem0::
     ld hl, MainMenu_UpperItem0_AnimTbl            ; $7937
@@ -7720,6 +10025,13 @@ jr_007_7976:
     ret                                           ; $7984
 
 
+
+; ================================================================================================================
+; MainMenu_UpperItem0_AnimTbl
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: MainMenu_DrawUpperItem0
+; ================================================================================================================
 ; C
 MainMenu_UpperItem0_AnimTbl::
     db $39, $3e, $29, $8d
@@ -7729,6 +10041,15 @@ MainMenu_UpperItem0_AnimTbl::
     db $0d, $12, $5f, $7c
     dw MainMenu_IconCallback2
 
+
+; ================================================================================================================
+; MainMenu_DrawUpperItem1
+; -- cross-references, generated from the code --
+; Called by: Mode00_State02_Item1_View
+; Calls: MainMenu_StepIconAnimators, Oam_AddMeta_B02_5272, Vram_CopyFromBank
+; Reads: wMenuAnimFrame, wMenuAnimTick
+; Address taken by: Mode00_State02_Item1_View
+; ================================================================================================================
 ; C
 MainMenu_DrawUpperItem1::
     ld hl, MainMenu_UpperItem1_AnimTbl            ; $7997
@@ -7762,6 +10083,13 @@ jr_007_79d6:
     ret                                           ; $79E4
 
 
+
+; ================================================================================================================
+; MainMenu_UpperItem1_AnimTbl
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: MainMenu_DrawUpperItem1
+; ================================================================================================================
 ; C
 MainMenu_UpperItem1_AnimTbl::
     db $3e, $43, $29, $13
@@ -7771,6 +10099,16 @@ MainMenu_UpperItem1_AnimTbl::
     db $12, $17, $5f, $24
     dw MainMenu_IconCallback2
 
+
+; ================================================================================================================
+; MainMenu_DrawUpperItem2
+; -- cross-references, generated from the code --
+; Called by: Mode00_State03_Item2_Arcade
+; Calls: MainMenu_StepIconAnimators, Vram_CopyFromBank
+; Reads: wMenuItem3Phase
+; Writes: wMenuItem3Phase
+; Address taken by: Mode00_State03_Item2_Arcade
+; ================================================================================================================
 ; C: phase counter D A2F mod $28
 MainMenu_DrawUpperItem2::
     ld a, [wMenuItem3Phase]                       ; $79F7
@@ -7816,6 +10154,13 @@ jr_007_7a3a:
     ret                                           ; $7A42
 
 
+
+; ================================================================================================================
+; MainMenu_DrawUpperItem2_Gfx7A43
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: MainMenu_DrawUpperItem2
+; ================================================================================================================
 ; C: auto: 18 bytes, tile data; referenced by MainMenu_DrawUpperItem2. L3 pass 2026-10-26: read in BGB in 14 replay(s)
 ; of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_DrawUpperItem2_Gfx7A43::
@@ -7826,6 +10171,13 @@ MainMenu_DrawUpperItem2_Gfx7A43::
     db $34, $39, $5e, $73
     dw MainMenu_IconCallback2
 
+
+; ================================================================================================================
+; MainMenu_DrawLowerItem3
+; -- cross-references, generated from the code --
+; Called by: Mode00_State04_Item3_Doodle
+; Calls: MainMenu_StepIconAnimators
+; ================================================================================================================
 ; C
 MainMenu_DrawLowerItem3::
     ld hl, MainMenu_LowerItem3_AnimTbl            ; $7A55
@@ -7834,6 +10186,13 @@ MainMenu_DrawLowerItem3::
     ret                                           ; $7A5D
 
 
+
+; ================================================================================================================
+; MainMenu_LowerItem3_AnimTbl
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: MainMenu_DrawLowerItem3
+; ================================================================================================================
 ; C
 MainMenu_LowerItem3_AnimTbl::
     db $00, $05, $57, $20
@@ -7847,6 +10206,13 @@ MainMenu_LowerItem3_AnimTbl::
     db $43, $4c, $3c, $1c
     dw MainMenu_IconCallback4
 
+
+; ================================================================================================================
+; MainMenu_DrawLowerItem4
+; -- cross-references, generated from the code --
+; Called by: Mode00_State05_Item4_Link
+; Calls: MainMenu_StepIconAnimators
+; ================================================================================================================
 ; C
 MainMenu_DrawLowerItem4::
     ld hl, MainMenu_LowerItem4_AnimTbl            ; $7A7C
@@ -7855,6 +10221,13 @@ MainMenu_DrawLowerItem4::
     ret                                           ; $7A84
 
 
+
+; ================================================================================================================
+; MainMenu_LowerItem4_AnimTbl
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: MainMenu_DrawLowerItem4
+; ================================================================================================================
 ; C
 MainMenu_LowerItem4_AnimTbl::
     db $00, $05, $2f, $50
@@ -7868,6 +10241,13 @@ MainMenu_LowerItem4_AnimTbl::
     db $43, $4c, $14, $4c
     dw MainMenu_IconCallback4
 
+
+; ================================================================================================================
+; MainMenu_DrawLowerItem5
+; -- cross-references, generated from the code --
+; Called by: Mode00_State06_Item5_Special
+; Calls: MainMenu_StepIconAnimators
+; ================================================================================================================
 ; C
 MainMenu_DrawLowerItem5::
     ld hl, MainMenu_LowerItem5_AnimTbl            ; $7AA3
@@ -7876,6 +10256,13 @@ MainMenu_DrawLowerItem5::
     ret                                           ; $7AAB
 
 
+
+; ================================================================================================================
+; MainMenu_LowerItem5_AnimTbl
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: MainMenu_DrawLowerItem5
+; ================================================================================================================
 ; C
 MainMenu_LowerItem5_AnimTbl::
     db $00, $05, $57, $80
@@ -7889,6 +10276,13 @@ MainMenu_LowerItem5_AnimTbl::
     db $43, $4c, $3c, $7c
     dw MainMenu_IconCallback4
 
+
+; ================================================================================================================
+; MainMenu_DrawLowerItem6
+; -- cross-references, generated from the code --
+; Called by: Mode00_State07_Item6_Edit
+; Calls: MainMenu_StepIconAnimators
+; ================================================================================================================
 ; C
 MainMenu_DrawLowerItem6::
     ld hl, MainMenu_LowerItem6_AnimTbl            ; $7ACA
@@ -7897,6 +10291,13 @@ MainMenu_DrawLowerItem6::
     ret                                           ; $7AD2
 
 
+
+; ================================================================================================================
+; MainMenu_LowerItem6_AnimTbl
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: MainMenu_DrawLowerItem6
+; ================================================================================================================
 ; C
 MainMenu_LowerItem6_AnimTbl::
     db $00, $05, $7f, $50
@@ -7910,26 +10311,66 @@ MainMenu_LowerItem6_AnimTbl::
     db $43, $4c, $64, $4c
     dw MainMenu_IconCallback4
 
+
+; ================================================================================================================
+; MainMenu_IconCallback0
+; -- cross-references, generated from the code --
+; Listed in: MainMenu_DrawUpperItem2_Gfx7A43, MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl,
+;     MainMenu_LowerItem5_AnimTbl, MainMenu_LowerItem6_AnimTbl, MainMenu_UpperItem0_AnimTbl,
+;     MainMenu_UpperItem1_AnimTbl
+; ================================================================================================================
 ; C: animator callback (hand-decoded; README 2.0)
 MainMenu_IconCallback0::
     ld de, $0000                                  ; $7AF1
     jr jr_007_7b08                                ; $7AF4
 
+
+; ================================================================================================================
+; MainMenu_IconCallback1
+; -- cross-references, generated from the code --
+; Listed in: MainMenu_DrawUpperItem2_Gfx7A43, MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl,
+;     MainMenu_LowerItem5_AnimTbl, MainMenu_LowerItem6_AnimTbl, MainMenu_UpperItem0_AnimTbl,
+;     MainMenu_UpperItem1_AnimTbl
+; ================================================================================================================
 ; C
 MainMenu_IconCallback1::
     ld de, $0001                                  ; $7AF6
     jr jr_007_7b08                                ; $7AF9
 
+
+; ================================================================================================================
+; MainMenu_IconCallback2
+; -- cross-references, generated from the code --
+; Listed in: MainMenu_DrawUpperItem2_Gfx7A43, MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl,
+;     MainMenu_LowerItem5_AnimTbl, MainMenu_LowerItem6_AnimTbl, MainMenu_UpperItem0_AnimTbl,
+;     MainMenu_UpperItem1_AnimTbl
+; ================================================================================================================
 ; C
 MainMenu_IconCallback2::
     ld de, $0002                                  ; $7AFB
     jr jr_007_7b08                                ; $7AFE
 
+
+; ================================================================================================================
+; MainMenu_IconCallback3
+; -- cross-references, generated from the code --
+; Listed in: MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl, MainMenu_LowerItem5_AnimTbl,
+;     MainMenu_LowerItem6_AnimTbl
+; ================================================================================================================
 ; C
 MainMenu_IconCallback3::
     ld de, $0003                                  ; $7B00
     jr jr_007_7b08                                ; $7B03
 
+
+; ================================================================================================================
+; MainMenu_IconCallback4
+; -- cross-references, generated from the code --
+; Calls: Oam_AddMeta_B02_5272
+; Takes the address of: wMenuAnimFrame, wMenuAnimTick, wMenuAnimX, wMenuAnimY
+; Listed in: MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl, MainMenu_LowerItem5_AnimTbl,
+;     MainMenu_LowerItem6_AnimTbl
+; ================================================================================================================
 ; C: falls into the common body at 7B08
 MainMenu_IconCallback4::
     ld de, $0004                                  ; $7B05
@@ -7982,6 +10423,13 @@ jr_007_7b3d:
     ret                                           ; $7B43
 
 
+
+; ================================================================================================================
+; MainMenu_IconFrameTbl
+; -- cross-references, generated from the code --
+; Data: 152 bytes
+; Address taken by: MainMenu_IconCallback4
+; ================================================================================================================
 ; C: 2-byte entries: sprite; duration; $FF = loop target in the next byte
 MainMenu_IconFrameTbl::
     db $00, $04, $01, $04, $ff, $00, $02, $04, $03, $04, $04, $04, $05, $04, $ff, $03
@@ -7995,6 +10443,16 @@ MainMenu_IconFrameTbl::
     db $27, $04, $26, $04, $ff, $3e, $1e, $08, $1f, $08, $1e, $06, $1f, $06, $1e, $04
     db $1f, $03, $1e, $02, $1f, $02, $ff, $43
 
+
+; ================================================================================================================
+; MainMenu_SlideA_Begin
+; -- cross-references, generated from the code --
+; Called by: MainMenu_TransitionToUpperPage, Mode00_State01_Item0_Shoot, Mode00_State02_Item1_View,
+;     Mode00_State03_Item2_Arcade
+; Calls: Oam_HideUnused
+; Reads: hFrameCounter
+; Writes: wMenuTransStamp
+; ================================================================================================================
 ; C: page transition A, entry (BC = $0400): HL = draw callback (the caller loads MainMenu_DrawUpperItem0 or a
 ; sibling), DE = a table of 4 records {src lo, src hi, bank}. It hides the unused sprites, waits one VBlank, then runs
 ; 4 steps (B counts 4 down, C = step 0..3): each step stamps $FFC8 into $DA2E, ...
@@ -8018,6 +10476,13 @@ jr_007_7be7:
     jp hl                                         ; $7BF3
 
 
+
+; ================================================================================================================
+; MainMenu_SlideA_Step
+; -- cross-references, generated from the code --
+; Calls: MainMenu_SlideWait, Vram_CopyFromBank
+; Address taken by: MainMenu_SlideA_Begin
+; ================================================================================================================
 ; C: step of page transition A: record number C (3 x C added to the table) gives {src lo, hi, bank}; Vram_CopyFromBank
 ; copies 0x200 bytes (32 tiles) to $9100, then MainMenu_SlideWait paces the step to 4 frames; the callback is called
 ; every frame during the wait
@@ -8053,6 +10518,13 @@ MainMenu_SlideA_Step::
     jp hl                                         ; $7C1A
 
 
+
+; ================================================================================================================
+; MainMenu_SlideA_Tbl0
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Mode00_State01_Item0_Shoot
+; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6B80, 6D80, 6F80, 7180 (frames 1-4 of the 10-frame camera ball head animation 16:6980-7D7F,
 ; forward sweep; owner, 2026-10-14: the animation shown when Up / Down is pressed on the main camera menu); used by
 ; the callers 07:7297, 72B6, 72D8
@@ -8062,6 +10534,13 @@ MainMenu_SlideA_Tbl0::
     dwb Gfx_16_6F80_MainMenu_BallHeadAnim_F3
     dwb Gfx_16_7180_MainMenu_BallHeadAnim_F4
 
+
+; ================================================================================================================
+; MainMenu_SlideA_Tbl1
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: MainMenu_TransitionToUpperPage, Mode00_State02_Item1_View, Mode00_State03_Item2_Arcade
+; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6F80, 6D80, 6B80, 6980 (the same frames backwards, frame 0 last); used by the callers
 ; 07:7321, 73AD, 7782
 MainMenu_SlideA_Tbl1::
@@ -8070,6 +10549,13 @@ MainMenu_SlideA_Tbl1::
     dwb Gfx_16_6B80_MainMenu_BallHeadAnim_F1
     dwb Gfx_16_6980_MainMenu_BallHeadAnim_F0
 
+
+; ================================================================================================================
+; MainMenu_SlideA_Tbl2
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: 4 x {lo,hi,bank} = 16:7580, 7780, 7980, 7B80 (frames 6-9 of the camera ball head animation, forward; the second
 ; set 16:7380-7B7F, which differs from frames 0-4 in the lower rows). NO caller: only Tbl0 and Tbl1 are ever loaded
 ; into DE ('ld de,Tbl' sites 07:7297-7782) and the step code never adds an ...
@@ -8079,6 +10565,13 @@ MainMenu_SlideA_Tbl2::
     dwb Gfx_16_7980_MainMenu_BallHeadAnim_F8_Unref
     dwb Gfx_16_7B80_MainMenu_BallHeadAnim_F9
 
+
+; ================================================================================================================
+; MainMenu_SlideA_Tbl3
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: 4 x {lo,hi,bank} = 16:7980, 7780, 7580, 7380 (frames 8, 7, 6, 5 of the camera ball head animation, backward). NO
 ; caller (see Tbl2); 16:7380 is read by no organic run and no code (I)
 MainMenu_SlideA_Tbl3::
@@ -8087,6 +10580,15 @@ MainMenu_SlideA_Tbl3::
     dwb Gfx_16_7580_MainMenu_BallHeadAnim_F6_Unref
     dwb Gfx_16_7380_MainMenu_BallHeadAnim_F5_Unref
 
+
+; ================================================================================================================
+; MainMenu_SlideB_Begin
+; -- cross-references, generated from the code --
+; Called by: MainMenu_TransitionToLowerPage, MainMenu_TransitionToUpperPage
+; Calls: Oam_HideUnused
+; Reads: hFrameCounter
+; Writes: wMenuTransStamp
+; ================================================================================================================
 ; C: page transition B, entry: same loop as MainMenu_SlideA_Begin (4 steps, 3-byte records {lo,hi,bank} from DE, draw
 ; callback in HL); callers load Tbl0 (07:73F6), Tbl1 (07:776C), Tbl2 (07:7425) or Tbl3 (07:775C)
 MainMenu_SlideB_Begin::
@@ -8109,6 +10611,13 @@ jr_007_7c56:
     jp hl                                         ; $7C62
 
 
+
+; ================================================================================================================
+; MainMenu_SlideB_Step
+; -- cross-references, generated from the code --
+; Calls: MainMenu_SlideWait, Vram_CopyFromBank
+; Address taken by: MainMenu_SlideB_Begin
+; ================================================================================================================
 ; C: step of page transition B: record C of the table, Vram_CopyFromBank copies 0x500 bytes (80 tiles) to $9200, then
 ; MainMenu_SlideWait
 MainMenu_SlideB_Step::
@@ -8143,6 +10652,13 @@ MainMenu_SlideB_Step::
     jp hl                                         ; $7C89
 
 
+
+; ================================================================================================================
+; MainMenu_SlideB_Tbl0
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: MainMenu_TransitionToLowerPage
+; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:5A80, 5F80, 6480, 11:4000 (0x500 bytes each, frames 1-4 of the 7-frame strip 16:5580-697F +
 ; 11:4000-4EFF, forward); used by the caller 07:73F6
 MainMenu_SlideB_Tbl0::
@@ -8151,6 +10667,13 @@ MainMenu_SlideB_Tbl0::
     dwb Gfx_16_6480_MainMenu_IconStripB_F3
     dwb Gfx_11_4000_MainMenu_IconStripB_F4
 
+
+; ================================================================================================================
+; MainMenu_SlideB_Tbl1
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: MainMenu_TransitionToUpperPage
+; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6480, 5F80, 5A80, 5580 (backward); used by the caller 07:776C
 MainMenu_SlideB_Tbl1::
     dwb Gfx_16_6480_MainMenu_IconStripB_F3
@@ -8158,6 +10681,13 @@ MainMenu_SlideB_Tbl1::
     dwb Gfx_16_5A80_MainMenu_IconStripB_F1
     dwb Gfx_16_5580_MainMenu_IconStripB_F0
 
+
+; ================================================================================================================
+; MainMenu_SlideB_Tbl2
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: MainMenu_TransitionToLowerPage
+; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 11:4500, 4500, 4A00, 4A00 (each frame twice); used by the caller 07:7425
 MainMenu_SlideB_Tbl2::
     dwb Gfx_11_4500_MainMenu_IconStripB_F5
@@ -8165,6 +10695,13 @@ MainMenu_SlideB_Tbl2::
     dwb Gfx_11_4A00_MainMenu_IconStripB_F6
     dwb Gfx_11_4A00_MainMenu_IconStripB_F6
 
+
+; ================================================================================================================
+; MainMenu_SlideB_Tbl3
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: MainMenu_TransitionToUpperPage
+; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 11:4500, 4500, 4000, 4000 (each frame twice, backward); used by the caller 07:775C
 MainMenu_SlideB_Tbl3::
     dwb Gfx_11_4500_MainMenu_IconStripB_F5
@@ -8172,6 +10709,15 @@ MainMenu_SlideB_Tbl3::
     dwb Gfx_11_4000_MainMenu_IconStripB_F4
     dwb Gfx_11_4000_MainMenu_IconStripB_F4
 
+
+; ================================================================================================================
+; MainMenu_SlideC_Begin
+; -- cross-references, generated from the code --
+; Called by: MainMenu_TransitionToLowerPage, MainMenu_TransitionToUpperPage
+; Calls: Oam_HideUnused
+; Reads: hFrameCounter
+; Writes: wMenuTransStamp
+; ================================================================================================================
 ; C: page transition C, entry: same loop (4 steps, records {lo,hi,bank}); callers load Tbl0 (07:742E) or Tbl1
 ; (07:7753)
 MainMenu_SlideC_Begin::
@@ -8194,6 +10740,13 @@ jr_007_7cc5:
     jp hl                                         ; $7CD1
 
 
+
+; ================================================================================================================
+; MainMenu_SlideC_Step
+; -- cross-references, generated from the code --
+; Calls: MainMenu_SlideWait, Vram_CopyFromBank
+; Address taken by: MainMenu_SlideC_Begin
+; ================================================================================================================
 ; C: step of page transition C: record C, Vram_CopyFromBank copies 0x1C0 bytes (14 map rows of 32) to $9860 = the
 ; background map strip from row 3, then MainMenu_SlideWait
 MainMenu_SlideC_Step::
@@ -8228,6 +10781,13 @@ MainMenu_SlideC_Step::
     jp hl                                         ; $7CF8
 
 
+
+; ================================================================================================================
+; MainMenu_SlideC_Tbl0
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: MainMenu_TransitionToLowerPage
+; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 27:54B0, 5830, 5670, 5F30 (map strips of 0x1C0 bytes to $9860); used by the caller 07:742E
 MainMenu_SlideC_Tbl0::
     dwb Src_27_54B0_Tbl7CF9_0
@@ -8235,6 +10795,13 @@ MainMenu_SlideC_Tbl0::
     dwb Src_27_5670_Tbl7CF9_2
     dwb Map_27_5F30_MainMenu_LoadBackground
 
+
+; ================================================================================================================
+; MainMenu_SlideC_Tbl1
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: MainMenu_TransitionToUpperPage
+; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 27:5670, 5830, 54B0, 26:5A60 (map strips of 0x1C0 bytes to $9860, backward); used by the
 ; caller 07:7753
 MainMenu_SlideC_Tbl1::
@@ -8243,6 +10810,15 @@ MainMenu_SlideC_Tbl1::
     dwb Src_27_54B0_Tbl7CF9_0
     dwb Src_26_5A60_Tbl7CF9_7
 
+
+; ================================================================================================================
+; MainMenu_SlideWait
+; -- cross-references, generated from the code --
+; Called by: MainMenu_SlideA_Step, MainMenu_SlideB_Step, MainMenu_SlideC_Step
+; Calls: Oam_HideUnused
+; Reads: wMenuTransStamp
+; Takes the address of: hFrameCounter
+; ================================================================================================================
 ; C: shared wait of the three transitions: waits ($DA2E - $FFC8 + 4) VBlanks, i.e. one step takes 4 frames counted
 ; from the stamp taken at the start of the step; the caller's draw callback (found on the stack) is called once per
 ; frame through MainMenu_SlideWaitLoop
@@ -8264,6 +10840,13 @@ jr_007_7d1d:
     jp hl                                         ; $7D27
 
 
+
+; ================================================================================================================
+; MainMenu_SlideWaitLoop
+; -- cross-references, generated from the code --
+; Calls: Oam_HideUnused
+; Address taken by: MainMenu_SlideWait
+; ================================================================================================================
 ; C: one frame of the wait: hides the unused sprites, waits for VBlank, decrements the count and loops back into
 ; MainMenu_SlideWait (ret when 0)
 MainMenu_SlideWaitLoop::

@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $03e", ROMX[$4000], BANK[$3e]
 
+
+; ================================================================================================================
+; BankNumber_3E_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_3E_4000::
     db $3e
 
+
+; ================================================================================================================
+; Leftover_3E_4001_PcRam
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 16382 bytes (3E:4001-7FFE), a leftover run that holds bytes that read as 16-bit x86 code (10
 ; near calls and 5 RET / RETF in a linear decode; no 512-byte block of the retail ROMs reaches 8 and 4); nothing in
 ; this build reads, runs or explains it; only those proofs are proven, the ...
@@ -78,6 +91,13 @@ Leftover_3E_4001_PcRam::
     ; padding
     ds $f06, $00
 
+
+; ================================================================================================================
+; BankNumber_3E_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_3E_7FFF::
     db $3e

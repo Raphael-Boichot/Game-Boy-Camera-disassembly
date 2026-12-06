@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $000", ROM0[$0]
 
+
+; ================================================================================================================
+; RST_00
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_00::
     di                                            ; $0000
     jp Boot                                       ; $0001
@@ -14,6 +20,13 @@ RST_00::
     db $00
     db $00
 
+
+; ================================================================================================================
+; Rst08_WaitVBlank
+; -- cross-references, generated from the code --
+; Takes the address of: hVblankTick
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: returns if LCD off; clears vblank_tick then halts until the VBlank handler bumps it (one frame)
 Rst08_WaitVBlank::
     ldh a, [rLCDC]                                ; $0008
@@ -22,6 +35,12 @@ Rst08_WaitVBlank::
 
     ld hl, hVblankTick                            ; $000D
 
+
+; ================================================================================================================
+; Rst10_WaitFlagSet
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: HL = flag byte: clears it and halts until non-zero
 Rst10_WaitFlagSet::
     xor a                                         ; $0010
@@ -36,6 +55,12 @@ jr_000_0012:
     ret                                           ; $0017
 
 
+
+; ================================================================================================================
+; Rst18_JumpTable
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: A = index; inline word table follows the rst; pops return address as table base
 Rst18_JumpTable::
     sla a                                         ; $0018
@@ -45,6 +70,12 @@ Rst18_JumpTable::
     ld d, $00                                     ; $001D
     add hl, de                                    ; $001F
 
+
+; ================================================================================================================
+; Rst18_JumpTable_Fetch
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: load word at HL and jp (shared tail)
 Rst18_JumpTable_Fetch::
     ld e, [hl]                                    ; $0020
@@ -59,6 +90,12 @@ Rst18_JumpTable_Fetch::
     ; padding
     ds $1, $00
 
+
+; ================================================================================================================
+; RST_28
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_28::
     nop                                           ; $0028
     nop                                           ; $0029
@@ -69,6 +106,12 @@ RST_28::
     nop                                           ; $002E
     nop                                           ; $002F
 
+
+; ================================================================================================================
+; RST_30
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_30::
     nop                                           ; $0030
     nop                                           ; $0031
@@ -79,6 +122,12 @@ RST_30::
     nop                                           ; $0036
     nop                                           ; $0037
 
+
+; ================================================================================================================
+; RST_38
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_38::
     nop                                           ; $0038
     nop                                           ; $0039
@@ -89,6 +138,12 @@ RST_38::
     nop                                           ; $003E
     nop                                           ; $003F
 
+
+; ================================================================================================================
+; Vec_VBlank
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: jp 02A3
 Vec_VBlank::
     jp Irq_VBlank                                 ; $0040
@@ -100,6 +155,12 @@ Vec_VBlank::
     db $00
     db $00
 
+
+; ================================================================================================================
+; Vec_Stat
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: jp 033B
 Vec_Stat::
     jp Irq_Stat                                   ; $0048
@@ -111,6 +172,12 @@ Vec_Stat::
     db $00
     db $00
 
+
+; ================================================================================================================
+; Vec_Timer
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: jp 2D50
 Vec_Timer::
     jp Link_TimerIrq                              ; $0050
@@ -122,6 +189,12 @@ Vec_Timer::
     db $00
     db $00
 
+
+; ================================================================================================================
+; Vec_Serial
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: jp 0368
 Vec_Serial::
     jp Irq_Serial                                 ; $0058
@@ -133,6 +206,12 @@ Vec_Serial::
     db $00
     db $00
 
+
+; ================================================================================================================
+; Vec_Joypad
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: jp 0389
 Vec_Joypad::
     jp Irq_Joypad                                 ; $0060
@@ -141,16 +220,36 @@ Vec_Joypad::
     ; padding
     ds $9d, $00
 
+
+; ================================================================================================================
+; Boot
+; -- cross-references, generated from the code --
+; Jumped to from: RST_00
+; ================================================================================================================
 Boot::
     nop                                           ; $0100
     jp Boot_ColdStart                             ; $0101
 
 
+
+; ================================================================================================================
+; HeaderLogo
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderLogo::
     db $ce, $ed, $66, $66, $cc, $0d, $00, $0b, $03, $73, $00, $83, $00, $0c, $00, $0d
     db $00, $08, $11, $1f, $88, $89, $00, $0e, $dc, $cc, $6e, $e6, $dd, $dd, $d9, $99
     db $bb, $bb, $67, $63, $6e, $0e, $ec, $cc, $dd, $dc, $99, $9f, $bb, $b9, $33, $3e
 
+
+; ================================================================================================================
+; HeaderTitle
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderTitle::
     db $50
     db $4f
@@ -169,36 +268,117 @@ HeaderTitle::
     db $00
     db $00
 
+
+; ================================================================================================================
+; HeaderNewLicenseeCode
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderNewLicenseeCode::
     db $30, $31
 
+
+; ================================================================================================================
+; HeaderSGBFlag
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderSGBFlag::
     db $03
 
+
+; ================================================================================================================
+; HeaderCartridgeType
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderCartridgeType::
     db $fc
 
+
+; ================================================================================================================
+; HeaderROMSize
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; Address taken by: DjPrint_PlotBars4, DjPrint_PlotBars4B
+; ================================================================================================================
 HeaderROMSize::
     db $05
 
+
+; ================================================================================================================
+; HeaderRAMSize
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderRAMSize::
     db $04
 
+
+; ================================================================================================================
+; HeaderDestinationCode
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderDestinationCode::
     db $00
 
+
+; ================================================================================================================
+; HeaderOldLicenseeCode
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderOldLicenseeCode::
     db $33
 
+
+; ================================================================================================================
+; HeaderMaskROMVersion
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderMaskROMVersion::
     db $01
 
+
+; ================================================================================================================
+; HeaderComplementCheck
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderComplementCheck::
     db $db
 
+
+; ================================================================================================================
+; HeaderGlobalChecksum
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderGlobalChecksum::
     db $93, $62
 
+
+; ================================================================================================================
+; Boot_ColdStart
+; -- cross-references, generated from the code --
+; Jumped to from: Boot
+; Calls: Boot_EraseAllPrompt_Far, Delay_Frames_Busy, Far_Jump, Lcd_Off, Mem_Zero, Oam_ClearShadow,
+;     OamDma_InstallRoutine, Rng_Init (+ 5 more)
+; Writes: hCopyReqFlag, hFarcallAArg, hFillReqFlag, hRomBankShadow, hSerialHandlerIndex, hSgbMaskActive,
+;     hSgbPresent, hStatHandlerIndex (+ 6 more)
+; Takes the address of: hBootSp, hLcdcShadow, hOamDmaRoutine, wStackTop
+; ================================================================================================================
 ; C
 Boot_ColdStart::
     ld sp, hBootSp                                ; $0150
@@ -293,6 +473,17 @@ jr_000_0167:
     ld hl, Main_Entry                             ; $020A
     call Far_Jump                                 ; $020D
 
+
+; ================================================================================================================
+; Boot_SoftReset
+; -- cross-references, generated from the code --
+; Calls: Boot_EraseAllPrompt_Far, Delay_Frames_Busy, Far_Jump, Lcd_Off, Mem_Zero, Oam_ClearShadow,
+;     OamDma_InstallRoutine, Rng_Init (+ 3 more)
+; Writes: hBgpShadow, hCopyReqFlag, hFarcallAArg, hFillReqFlag, hObp0Shadow, hObp1Shadow, hRomBankShadow,
+;     hSerialHandlerIndex (+ 7 more)
+; Takes the address of: hBootSp, hLcdcShadow, wStackTop
+; Address taken by: Irq_VBlank
+; ================================================================================================================
 ; C: A+B+Start+Select reset path
 Boot_SoftReset::
     ld sp, hBootSp                                ; $0210
@@ -361,6 +552,16 @@ Boot_SoftReset::
     ld hl, Main_Entry                             ; $029D
     call Far_Jump                                 ; $02A0
 
+
+; ================================================================================================================
+; Irq_VBlank
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_VBlank
+; Calls: Irq_VBlank_CopyRequest, Irq_VBlank_FillRequest, Joy_Read, Prn_VBlankPoll, Snd_Tick_Tramp, Vq_Process
+; Reads: hKeysHeld, hKeysNew, hLycShadowSplit1, hScxBand1, hScxBand2, hScyBand1, hScyBand2, hSplit2Line (+ 2 more)
+; Writes: hScxBand1Latch, hScxBand2Latch, hScyBand1Latch, hScyBand2Latch, hSplit1Latch, hSplit2Latch
+; Takes the address of: hFrameCounter, hLcdcShadow, hVblankCounter, hVblankTick
+; ================================================================================================================
 ; C: OAM DMA; VRAM queue; copy/fill requests; LCD shadows; joypad; soft-reset test; frame counters; sound tick
 Irq_VBlank::
     push af                                       ; $02A3
@@ -468,6 +669,13 @@ jr_000_0328:
     reti                                          ; $033A
 
 
+
+; ================================================================================================================
+; Irq_Stat
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Stat
+; Reads: hStatHandlerIndex
+; ================================================================================================================
 ; C: dispatch through Irq_Stat_HandlerTable by stat_handler_index
 Irq_Stat::
     push af                                       ; $033B
@@ -486,6 +694,14 @@ Irq_Stat::
     jp hl                                         ; $034D
 
 
+
+; ================================================================================================================
+; Irq_Stat_Exit
+; -- cross-references, generated from the code --
+; Jumped to from: Stat_00_None, Stat_01_TileDataToggle, Stat_02_ScrollOneBand, Stat_03_ScrollTwoBands_Map1,
+;     Stat_04_WindowOff, Stat_05_ScrollTwoBands_Split67, Stat_06_ThreeBands, Stat_07_ScrollTwoBands_Map1b
+; Writes: hStatSeenFlag
+; ================================================================================================================
 ; C: sets stat_seen_flag then pops and reti
 Irq_Stat_Exit::
     ld a, $01                                     ; $034E
@@ -497,6 +713,13 @@ Irq_Stat_Exit::
     reti                                          ; $0356
 
 
+
+; ================================================================================================================
+; Irq_Stat_HandlerTable
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Irq_Stat
+; ================================================================================================================
 ; C: 8 words
 Irq_Stat_HandlerTable::
     dw Stat_00_None
@@ -508,11 +731,24 @@ Irq_Stat_HandlerTable::
     dw Stat_06_ThreeBands
     dw Stat_07_ScrollTwoBands_Map1b
 
+
+; ================================================================================================================
+; Reti_Unused
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced reti
 Reti_Unused::
     reti                                          ; $0367
 
 
+
+; ================================================================================================================
+; Irq_Serial
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Serial
+; Reads: hSerialHandlerIndex
+; ================================================================================================================
 ; C: dispatch through Irq_Serial_HandlerTable by serial_handler_index
 Irq_Serial::
     push af                                       ; $0368
@@ -534,6 +770,12 @@ Irq_Serial::
     ret                                           ; $037F
 
 
+
+; ================================================================================================================
+; Irq_Serial_Exit
+; -- cross-references, generated from the code --
+; Address taken by: Irq_Serial
+; ================================================================================================================
 ; C
 Irq_Serial_Exit::
     pop hl                                        ; $0380
@@ -543,16 +785,37 @@ Irq_Serial_Exit::
     reti                                          ; $0384
 
 
+
+; ================================================================================================================
+; Irq_Serial_HandlerTable
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Irq_Serial
+; ================================================================================================================
 ; C: 2 words: printer 0F16 / link 2AE9
 Irq_Serial_HandlerTable::
     dw Prn_SerialIrq
     dw Link_SerialIrq
 
+
+; ================================================================================================================
+; Irq_Joypad
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Joypad
+; ================================================================================================================
 ; C: reti
 Irq_Joypad::
     reti                                          ; $0389
 
 
+
+; ================================================================================================================
+; Call_InlineTable3
+; -- cross-references, generated from the code --
+; Called by: Mode_Dispatch
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: A = index; inline table of {addr
 Call_InlineTable3::
     ld e, a                                       ; $038A
@@ -578,6 +841,13 @@ Call_InlineTable3::
     jp hl                                         ; $03A5
 
 
+
+; ================================================================================================================
+; Call_InlineTable3_Return
+; -- cross-references, generated from the code --
+; Writes: hRomBankShadow
+; Address taken by: Call_InlineTable3
+; ================================================================================================================
 ; C: restores the bank
 Call_InlineTable3_Return::
     pop af                                        ; $03A6
@@ -586,6 +856,15 @@ Call_InlineTable3_Return::
     ret                                           ; $03AC
 
 
+
+; ================================================================================================================
+; Lcd_Off
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset, Mode12_State05_Exit, Mode13_State02_Start,
+;     Mode1D_State06_LoadWaitScreen, UserMap_ScrollOut
+; Reads: hLcdcShadow
+; Writes: hLcdcShadow
+; ================================================================================================================
 ; C: waits for VBlank (LY=$91) then clears LCDC bit 7
 Lcd_Off::
     ldh a, [rLCDC]                                ; $03AD
@@ -611,6 +890,16 @@ jr_000_03b9:
     ret                                           ; $03CA
 
 
+
+; ================================================================================================================
+; Lcd_On
+; -- cross-references, generated from the code --
+; Called by: Boot_EraseAllPrompt_Far, Mode08_CreditsReal, Mode08_State13_CreditsPageA,
+;     Mode08_State14_CreditsPageB, Mode0E_State00_Init, Mode0E_State04_PickDone, Mode0E_State0D_PickSecond,
+;     Mode17_State08_Split_Build (+ 5 more)
+; Reads: hLcdcShadow
+; Writes: hLcdcShadow
+; ================================================================================================================
 ; C
 Lcd_On::
     ldh a, [hLcdcShadow]                          ; $03CB
@@ -620,6 +909,12 @@ Lcd_On::
     ret                                           ; $03D3
 
 
+
+; ================================================================================================================
+; Unused_Irq_DisableVBlank
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
 ; README 13.6).
 Unused_Irq_DisableVBlank::
@@ -629,6 +924,12 @@ Unused_Irq_DisableVBlank::
     ret                                           ; $03DA
 
 
+
+; ================================================================================================================
+; Unused_Irq_EnableVBlank
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
 ; README 13.6).
 Unused_Irq_EnableVBlank::
@@ -638,6 +939,12 @@ Unused_Irq_EnableVBlank::
     ret                                           ; $03E1
 
 
+
+; ================================================================================================================
+; OamDma_InstallRoutine
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset
+; ================================================================================================================
 ; C: copies 10 bytes from OamDma_RomImage to HRAM $FF80
 OamDma_InstallRoutine::
     ld c, $80                                     ; $03E2
@@ -654,6 +961,12 @@ jr_000_03e9:
     ret                                           ; $03EF
 
 
+
+; ================================================================================================================
+; OamDma_RomImage
+; -- cross-references, generated from the code --
+; Address taken by: OamDma_InstallRoutine
+; ================================================================================================================
 ; C: the code copied to HRAM: ld a
 OamDma_RomImage::
     ld a, $d4                                     ; $03F0
@@ -667,6 +980,13 @@ jr_000_03f6:
     ret                                           ; $03F9
 
 
+
+; ================================================================================================================
+; Vram_WaitHBlank
+; -- cross-references, generated from the code --
+; Called by: Unused_Vram_AndByteSafe, Unused_Vram_CopyFromBank_8, Unused_Vram_OrByteSafe,
+;     Unused_Vram_ReadByteSafe, Vram_ClearSafe, Vram_CopyFromBank, Vram_CopyFromBank_4, Vram_FillFFSafe
+; ================================================================================================================
 ; C: waits STAT mode 0 then a short delay
 Vram_WaitHBlank::
     ldh a, [rSTAT]                                ; $03FA
@@ -682,6 +1002,14 @@ jr_000_0402:
     ret                                           ; $0405
 
 
+
+; ================================================================================================================
+; Vram_WaitHBlankLine
+; -- cross-references, generated from the code --
+; Called by: Border_CopyFrameAddTile_Safe, Unused_Vram_AndByteSafe, Unused_Vram_CopyFromBank_8,
+;     Unused_Vram_OrByteSafe, Unused_Vram_ReadByteSafe, Vram_ClearSafe, Vram_CopyFromBank, Vram_CopyFromBank_4 (+
+;     2 more)
+; ================================================================================================================
 ; C: waits for LY in 1..$8D and STAT mode 0 (sync before a short VRAM burst). L3 pass 2026-10-26: executed in BGB in
 ; 203 replay(s) of the organic corpus, modes 00 01 02 03 06 07 08 09 0A 0E 0F 10 11 12 14 15 16 17 18 19 1A 1B 1C 1E
 ; 20 (roms/jp_rev_a/experiments/l3_names/)
@@ -720,6 +1048,14 @@ jr_000_0428:
     ret                                           ; $0428
 
 
+
+; ================================================================================================================
+; Mem_FillBc1
+; -- cross-references, generated from the code --
+; Called by: Mode00_State00_Init, Mode08_State00_Init, Mode08_State03_CardInit, Mode08_State06_EditorInit,
+;     Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit, Mode08_State12_CreditsEntry,
+;     Mode08_State14_CreditsPageB (+ 8 more)
+; ================================================================================================================
 ; C: fills BC+1 bytes at HL with A
 Mem_FillBc1::
     dec bc                                        ; $0429
@@ -733,6 +1069,13 @@ jr_000_042a:
     ret                                           ; $0430
 
 
+
+; ================================================================================================================
+; Mem_FillWords
+; -- cross-references, generated from the code --
+; Called by: Mode08_State12_CreditsEntry, Mode0C_State02_Setup, Mode0D_State00_Init, Mode13_State03_PlayPrepare,
+;     Mode14_State00_Init, Mode1C_State02_ShowPrintScreen
+; ================================================================================================================
 ; C: fills BC/2 words at HL with DE
 Mem_FillWords::
     srl b                                         ; $0431
@@ -751,6 +1094,13 @@ jr_000_0435:
     ret                                           ; $043E
 
 
+
+; ================================================================================================================
+; Mem_Zero
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset, LinkPick_Substate0_Init, Mode0E_State04_PickDone,
+;     Mode0E_State0D_PickSecond, Mode0F_State00_Init, Mode0F_State01_ReInit, Mode12_State11_TestStart (+ 8 more)
+; ================================================================================================================
 ; C: clears BC bytes at HL (BC>=1)
 Mem_Zero::
     xor a                                         ; $043F
@@ -763,6 +1113,12 @@ Mem_Zero::
     ret                                           ; $0446
 
 
+
+; ================================================================================================================
+; Mem_Copy
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State08_PrintJob_CommentCard, Prn_QueuePrint, Sgb_SendVramTransfer
+; ================================================================================================================
 ; C: HL -> DE BC bytes (BC>=1)
 Mem_Copy::
     ld a, [hl+]                                   ; $0447
@@ -776,6 +1132,16 @@ Mem_Copy::
     ret                                           ; $044F
 
 
+
+; ================================================================================================================
+; Mem_CopyFromBank
+; -- cross-references, generated from the code --
+; Called by: Ball_LoadCharacterGfx, Border_LoadMap_LcdOff, BorderPicker_AnimateIcon, Compose_FusionReduceLeft,
+;     Compose_SplitQuadrant, DjEd_SetFieldCursor, DjTitle_LoadPerformerGfx, Mode0C_State02_Setup (+ 18 more)
+; Jumped to from: Vram_CopyFromBankAuto
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: A = ROM bank (HL<$8000) or SRAM bank (HL>=$8000); HL -> DE BC bytes
 Mem_CopyFromBank::
     bit 7, h                                      ; $0450
@@ -815,6 +1181,14 @@ jr_000_0468:
     ret                                           ; $0478
 
 
+
+; ================================================================================================================
+; Vram_CopyFromBankAuto
+; -- cross-references, generated from the code --
+; Called by: CommentCard_DrawBlood_Far, CommentCard_DrawDigit, CommentCard_DrawDigitB, CommentCard_DrawDigitC,
+;     CommentCard_DrawGender_Far, CommentCard_DrawNibble, CommentCard_DrawNumber, CommentCard_UploadThumbnail_Far
+;     (+ 5 more)
+; ================================================================================================================
 ; C: LCD off: Mem_CopyFromBank; LCD on: Vram_CopyFromBank
 Vram_CopyFromBankAuto::
     push hl                                       ; $0479
@@ -826,6 +1200,14 @@ Vram_CopyFromBankAuto::
     jp Vram_CopyFromBank                          ; $0483
 
 
+
+; ================================================================================================================
+; Border_CopyFrameAddTile_LcdOff
+; -- cross-references, generated from the code --
+; Called by: Border_LoadMap_LcdOff
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: copies a 20-tile-wide screen map (HL source, bank in A or SRAM bit; DE = VRAM $98xx) adding C to every tile
 ; number, 32-tile row stride in VRAM; no STAT wait (LCD off); callers 08:5079 (border picker, C = $90)
 Border_CopyFrameAddTile_LcdOff::
@@ -936,6 +1318,15 @@ jr_000_04e7:
     ret                                           ; $04F2
 
 
+
+; ================================================================================================================
+; Border_CopyFrameAddTile_Safe
+; -- cross-references, generated from the code --
+; Called by: Border_LoadMap_Safe, Border_LoadMapRect
+; Calls: Vram_WaitHBlankLine
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: same copy as Border_CopyFrameAddTile_LcdOff with STAT waits (LCD on); callers 08:50C1 and 08:50F2 (border picker)
 Border_CopyFrameAddTile_Safe::
     bit 7, h                                      ; $04F3
@@ -1066,6 +1457,12 @@ jr_000_0570:
     ret                                           ; $057E
 
 
+
+; ================================================================================================================
+; Unused_Delay_Short
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
 ; README 13.6).
 Unused_Delay_Short::
@@ -1079,6 +1476,17 @@ jr_000_0581:
     ret                                           ; $0585
 
 
+
+; ================================================================================================================
+; Vram_CopyFromBank_4
+; -- cross-references, generated from the code --
+; Called by: Ball_LoadGfx8D80, DjEd_LoadPerformerTiles8D80, DjEd_LoadPerformerTiles9480, HotSpot_MoveTileInVram,
+;     HotSpotFx_02_FadeThroughBlack, Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result,
+;     Run_LoadCharacterGraphicsB (+ 7 more)
+; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: 4 bytes per HBlank window. L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07 10
 ; 20 (roms/jp_rev_a/experiments/l3_names/)
 Vram_CopyFromBank_4::
@@ -1185,6 +1593,17 @@ jr_000_05e3:
     ret                                           ; $05F7
 
 
+
+; ================================================================================================================
+; Vram_CopyFromBank
+; -- cross-references, generated from the code --
+; Called by: Album_LoadNumeralTile, Album_LoadNumeralTileB, AnimEd_CopyDigitTile, AnimEd_LoadEntryThumb,
+;     AnimEd_LoadMenuTiles, AnimEd_PreviewTick, Border_LoadMap_Safe, Border_LoadMapRect (+ 97 more)
+; Jumped to from: Vram_CopyFromBankAuto
+; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: bank-aware VRAM copy during display: 6 bytes per HBlank window
 Vram_CopyFromBank::
     bit 7, h                                      ; $05F8
@@ -1343,6 +1762,15 @@ jr_000_0686:
     ret                                           ; $069E
 
 
+
+; ================================================================================================================
+; Unused_Vram_CopyFromBank_8
+; -- cross-references, generated from the code --
+; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced; 8 bytes per window with page-wrapping source. Dead-code root: nothing calls it; assembled as code
 ; tagged unused (owner decision 2026-10-26, README 13.6).
 Unused_Vram_CopyFromBank_8::
@@ -1428,6 +1856,14 @@ jr_000_06d4:
     ret                                           ; $06FE
 
 
+
+; ================================================================================================================
+; Vram_ClearSafe
+; -- cross-references, generated from the code --
+; Called by: Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll, Mode0F_State0E_CopyDo, PhotoPicker_ClearThumbSlot,
+;     PhotoPicker_LoadPageThumbs, SpaceFever_ClearVramBlock
+; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
+; ================================================================================================================
 ; C: zero BC bytes of VRAM at HL
 Vram_ClearSafe::
     call Vram_WaitHBlank                          ; $06FF
@@ -1464,6 +1900,14 @@ jr_000_0705:
     ret                                           ; $0720
 
 
+
+; ================================================================================================================
+; Vram_FillFFSafe
+; -- cross-references, generated from the code --
+; Called by: Map_SpiralWipeIn, ScrollEngine_DrawRowUp1, ScrollEngine_DrawRowUp2, Shoot_ClearVram8900,
+;     Shoot_ClearVram8900Small, Shoot_ClearVram8B00
+; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
+; ================================================================================================================
 ; C: fill BC bytes of VRAM with $FF
 Vram_FillFFSafe::
     call Vram_WaitHBlank                          ; $0721
@@ -1500,6 +1944,14 @@ jr_000_0727:
     ret                                           ; $0743
 
 
+
+; ================================================================================================================
+; Vram_WriteByteSafe
+; -- cross-references, generated from the code --
+; Called by: Album_DrawChoiceMarker, AnimEd_Ctx0_Decor_RowLoop, AnimEd_Ctx1_Decor, AnimEd_Ctx2_Decor,
+;     AnimEd_ExitCtx0_RowLoop, AnimEd_ExitCtx1, AnimEd_ExitCtx2, AnimEd_PutGridTile (+ 41 more)
+; Calls: Vram_WaitHBlankLine
+; ================================================================================================================
 ; C: A -> [HL] after an HBlank sync
 Vram_WriteByteSafe::
     push af                                       ; $0744
@@ -1515,6 +1967,13 @@ jr_000_0748:
     ret                                           ; $0750
 
 
+
+; ================================================================================================================
+; Unused_Vram_OrByteSafe
+; -- cross-references, generated from the code --
+; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
 ; README 13.6).
 Unused_Vram_OrByteSafe::
@@ -1533,6 +1992,13 @@ jr_000_0758:
     ret                                           ; $0761
 
 
+
+; ================================================================================================================
+; Unused_Vram_AndByteSafe
+; -- cross-references, generated from the code --
+; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
 ; README 13.6).
 Unused_Vram_AndByteSafe::
@@ -1551,6 +2017,13 @@ jr_000_0769:
     ret                                           ; $0772
 
 
+
+; ================================================================================================================
+; Unused_Vram_ReadByteSafe
+; -- cross-references, generated from the code --
+; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
 ; README 13.6).
 Unused_Vram_ReadByteSafe::
@@ -1566,6 +2039,15 @@ jr_000_0779:
     ret                                           ; $0780
 
 
+
+; ================================================================================================================
+; Unused_Vram_CopyViaVBlank
+; -- cross-references, generated from the code --
+; Reads: hBankTmp, hCopyReqFlag, hCopyReqSrcDstCnt, hRomBankShadow
+; Writes: hBankTmp, hCopyReqFlag, hCopyReqSrcDstCnt, hRomBankShadow
+; Takes the address of: hCopyReqSrcDstCnt
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced; posts the word-copy request in chunks and waits for each. Dead-code root: nothing calls it;
 ; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).
 Unused_Vram_CopyViaVBlank::
@@ -1665,6 +2147,14 @@ jr_000_07df:
     ret                                           ; $07EB
 
 
+
+; ================================================================================================================
+; Irq_VBlank_CopyRequest
+; -- cross-references, generated from the code --
+; Called by: Irq_VBlank
+; Reads: hCopyReqFlag, hCopyReqSrcDstCnt
+; Writes: hCopyReqFlag
+; ================================================================================================================
 ; C: executes the word-copy request at $FFCB-$FFCF
 Irq_VBlank_CopyRequest::
     ldh a, [hCopyReqFlag]                         ; $07EC
@@ -1697,6 +2187,15 @@ jr_000_07ff:
     ret                                           ; $080B
 
 
+
+; ================================================================================================================
+; Vram_FillViaVBlank
+; -- cross-references, generated from the code --
+; Called by: LinkPick_ClearThumbSlot, LinkPick_LoadPageThumbs
+; Reads: hBankTmp, hFillReqFlag, hFillReqWords, hRomBankShadow
+; Writes: hBankTmp, hFillReqDst, hFillReqFlag, hFillReqWords, hRomBankShadow
+; Takes the address of: hFillReqWords
+; ================================================================================================================
 ; C: posts the zero-fill request in chunks
 Vram_FillViaVBlank::
     bit 7, h                                      ; $080C
@@ -1781,6 +2280,14 @@ jr_000_085b:
     ret                                           ; $0867
 
 
+
+; ================================================================================================================
+; Irq_VBlank_FillRequest
+; -- cross-references, generated from the code --
+; Called by: Irq_VBlank
+; Reads: hFillReqDst, hFillReqFlag, hFillReqWords
+; Writes: hFillReqFlag
+; ================================================================================================================
 ; C: executes the zero-fill request at $FFD1-$FFD4
 Irq_VBlank_FillRequest::
     ldh a, [hFillReqFlag]                         ; $0868
@@ -1806,6 +2313,12 @@ jr_000_0876:
     ret                                           ; $087E
 
 
+
+; ================================================================================================================
+; Vram_ClearBgMap0
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset
+; ================================================================================================================
 ; C: fills $9800-$9BFF with $FF
 Vram_ClearBgMap0::
     ld a, $ff                                     ; $087F
@@ -1819,6 +2332,12 @@ jr_000_0884:
     ret                                           ; $0889
 
 
+
+; ================================================================================================================
+; Vram_ClearBgMap1
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset
+; ================================================================================================================
 ; C: fills $9C00-$9FFF with $FF
 Vram_ClearBgMap1::
     ld a, $ff                                     ; $088A
@@ -1832,6 +2351,15 @@ jr_000_088f:
     ret                                           ; $0894
 
 
+
+; ================================================================================================================
+; Oam_ClearShadow
+; -- cross-references, generated from the code --
+; Called by: Album_LoadBorderScreen, Album_LoadSliderScreen, Album_ShowPageScreen, Album_ShowPageScreenB,
+;     Boot_ColdStart, Boot_SoftReset, CommentEditor_Sub2_Edit, LinkPick_Navigate (+ 77 more)
+; Writes: hOamCursor
+; Takes the address of: wOamShadow
+; ================================================================================================================
 ; C: all 160 bytes = $F0 and cursor 0
 Oam_ClearShadow::
     ld hl, wOamShadow                             ; $0895
@@ -1848,6 +2376,17 @@ jr_000_089c:
     ret                                           ; $08A3
 
 
+
+; ================================================================================================================
+; Oam_HideUnused
+; -- cross-references, generated from the code --
+; Called by: AnimEd_CoroYield, AnimEd_CoroYield_B, AnimEd_RangeConfirmAnim, AnimEd_StartExitTransition,
+;     AnimEd_WindowSlideIn_Resume, AnimEd_WindowSlideOut_Resume, Ball_MenuBlinkSelection, BorderPicker_SlideToNext
+;     (+ 64 more)
+; Reads: hOamCursor
+; Writes: hOamCursor
+; Takes the address of: wOamShadow
+; ================================================================================================================
 ; C: hides the unused tail of the OAM shadow and resets the cursor
 Oam_HideUnused::
     ldh a, [hOamCursor]                           ; $08A4
@@ -1872,6 +2411,13 @@ jr_000_08b7:
     ret                                           ; $08BA
 
 
+
+; ================================================================================================================
+; Far_Jump
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: A = bank; jp HL
 Far_Jump::
     ldh [hRomBankShadow], a                       ; $08BB
@@ -1879,6 +2425,14 @@ Far_Jump::
     jp hl                                         ; $08C0
 
 
+
+; ================================================================================================================
+; Far_Call
+; -- cross-references, generated from the code --
+; Reads: hBankTmp, hFarcallAArg, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: A = bank; HL = routine; $FF9E passed as A
 Far_Call::
     ldh [hBankTmp], a                             ; $08C1
@@ -1891,6 +2445,15 @@ Far_Call::
     jp hl                                         ; $08CF
 
 
+
+; ================================================================================================================
+; Far_Call_Return
+; -- cross-references, generated from the code --
+; Jumped to from: Album_LoadThumbPage_Far, Boot_EraseAllPrompt_Far_Validate, Border_FillPrintSource,
+;     Border_LoadMap_LcdOff, Border_LoadMap_Safe, BorderPicker_Substate0_Init, BorderPicker_Substate1_Browse,
+;     BorderPicker_Substate2_Exit (+ 82 more)
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: restores the caller's bank (return address pushed by Far_Call)
 Far_Call_Return::
     push af                                       ; $08D0
@@ -1906,6 +2469,13 @@ Far_Call_Return::
     ret                                           ; $08DE
 
 
+
+; ================================================================================================================
+; Wait_Frames
+; -- cross-references, generated from the code --
+; Called by: DjPrint_WaitDone, HotSpotFx_03_Negative, HotSpotFx_04_WhiteFlash, Kb_Page3_PressBloodType_Confirm,
+;     LinkPick_Navigate, LinkPick_Substate0_Init, Map_SpiralWipeIn_CellLoop, Map_SpiralWipeOut (+ 26 more)
+; ================================================================================================================
 ; C: BC frames via rst 08
 Wait_Frames::
     push bc                                       ; $08DF
@@ -1919,6 +2489,13 @@ Wait_Frames::
     ret                                           ; $08E7
 
 
+
+; ================================================================================================================
+; Delay_Frames_Busy
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset, Mode0E_LeaveToLinkMenu, Sgb_MaskCancel, Sgb_MaskFreeze,
+;     Sgb_SendInitSequence, Sgb_SendVramTransfer
+; ================================================================================================================
 ; C: BC x about one frame busy-wait
 Delay_Frames_Busy::
     ld de, $06d6                                  ; $08E8
@@ -1940,6 +2517,17 @@ jr_000_08eb:
     ret                                           ; $08F8
 
 
+
+; ================================================================================================================
+; Rng_Next
+; -- cross-references, generated from the code --
+; Called by: Compose_DrawJitter, DjSnd_ModulateSoundI, DjSnd_ModulateSoundII, Link_DrawAbortJitter,
+;     Link_FlickerLamp3, MainMenu_TransitionToLowerPage, Mode01_State00_Intro, Mode01_State09_RunInit (+ 32 more)
+; Calls: Rng_Refill
+; Reads: wRngIndex
+; Writes: wRngIndex
+; Takes the address of: wRngTable
+; ================================================================================================================
 ; C: next byte of the 55-byte subtractive generator
 Rng_Next::
     push bc                                       ; $08F9
@@ -1967,6 +2555,16 @@ jr_000_090e:
     ret                                           ; $0919
 
 
+
+; ================================================================================================================
+; Rng_Init
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset
+; Calls: Rng_Next, Rng_Refill
+; Reads: wRngModulus, wRngSeedTmp
+; Writes: wRngSeedTmp, wRngTable
+; Takes the address of: wRngTable
+; ================================================================================================================
 ; C: fills the 55-byte table from SRAM $AFFF seed and stores a new seed back
 Rng_Init::
     ld a, [wRngModulus]                           ; $091A
@@ -2031,6 +2629,13 @@ jr_000_094b:
     ret                                           ; $0976
 
 
+
+; ================================================================================================================
+; Rng_InitOrder
+; -- cross-references, generated from the code --
+; Data: 54 bytes
+; Address taken by: Rng_Init
+; ================================================================================================================
 ; C: 54-byte index order used by Rng_Init
 Rng_InitOrder::
     db $14, $29, $07, $1c, $31, $0f, $24, $02, $17, $2c, $0a, $1f, $34, $12, $27, $05
@@ -2038,6 +2643,14 @@ Rng_InitOrder::
     db $20, $35, $13, $28, $06, $1b, $30, $0e, $23, $01, $16, $2b, $09, $1e, $33, $11
     db $26, $04, $19, $2e, $0c, $21
 
+
+; ================================================================================================================
+; Rng_Refill
+; -- cross-references, generated from the code --
+; Called by: Rng_Init, Rng_Next
+; Reads: wRngModulus
+; Takes the address of: wRngTable
+; ================================================================================================================
 ; C: one pass of the subtractive recurrence over the table
 Rng_Refill::
     ld a, [wRngModulus]                           ; $09AD
@@ -2077,6 +2690,13 @@ jr_000_09cf:
     ret                                           ; $09D3
 
 
+
+; ================================================================================================================
+; Rng_Scaled
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ShuffleList, Mode08_State14_CreditsPageB, Mode0D_State06_PlayInit, SlidePlay_ShowNext
+; Calls: Math_MulAL, Rng_Next
+; ================================================================================================================
 ; C: A = n (0-31): returns floor(Rng_Next x n / 256), i.e. a random value 0..n-1; builds L = n x 8 from
 ; Rng_Scaled_Mul8Tbl, multiplies with Math_MulAL and shifts H right 3 times; n >= 32 reads past the table
 Rng_Scaled::
@@ -2098,12 +2718,28 @@ Rng_Scaled::
     ret                                           ; $09ED
 
 
+
+; ================================================================================================================
+; Rng_Scaled_Mul8Tbl
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: Rng_Scaled
+; ================================================================================================================
 ; C: 32 entries n x 8 ($00 $08 ... $F8), read by Rng_Scaled as L for Math_MulAL (the multiplier n x 8 is shifted back
 ; by the 3 srl h)
 Rng_Scaled_Mul8Tbl::
     db $00, $08, $10, $18, $20, $28, $30, $38, $40, $48, $50, $58, $60, $68, $70, $78
     db $80, $88, $90, $98, $a0, $a8, $b0, $b8, $c0, $c8, $d0, $d8, $e0, $e8, $f0, $f8
 
+
+; ================================================================================================================
+; Joy_Read
+; -- cross-references, generated from the code --
+; Called by: Boot_EraseAllPrompt_Far, Irq_VBlank
+; Reads: hKeyRepeatDelay, hKeyRepeatPeriod, hKeysHeld, hKeysNew, hKeysNewRepeat
+; Writes: hKeyRepeatCounter, hKeysHeld, hKeysNew, hKeysNewRepeat, hKeysPrev, hKeysReleased
+; Takes the address of: hKeyRepeatCounter, hKeysHeld, hKeysHeldSticky, hKeysPrev
+; ================================================================================================================
 ; C: reads the pad; keys_held / new / released / repeat / sticky
 Joy_Read::
     ld a, P1F_GET_DPAD                            ; $0A0E
@@ -2179,6 +2815,13 @@ jr_000_0a6e:
     ret                                           ; $0A81
 
 
+
+; ================================================================================================================
+; Joy_ClearSticky
+; -- cross-references, generated from the code --
+; Called by: Main_Loop
+; Takes the address of: hKeysHeldSticky
+; ================================================================================================================
 ; C
 Joy_ClearSticky::
     ld hl, hKeysHeldSticky                        ; $0A82
@@ -2189,6 +2832,16 @@ Joy_ClearSticky::
     ret                                           ; $0A89
 
 
+
+; ================================================================================================================
+; Vq_Push
+; -- cross-references, generated from the code --
+; Called by: BorderPicker_AnimateIcon, Mode1D_AdvanceProgress, WildFramePicker_AnimateIcon
+; Calls: Vq_Process
+; Reads: wVqWriteIdx
+; Writes: wVqWriteIdx
+; Takes the address of: wVqWriteIdx, wVramQueue
+; ================================================================================================================
 ; C: queues a block (BC = data pointer
 Vq_Push::
     push af                                       ; $0A8A
@@ -2224,6 +2877,16 @@ Vq_Push::
     ret                                           ; $0AB8
 
 
+
+; ================================================================================================================
+; Vq_Process
+; -- cross-references, generated from the code --
+; Called by: Irq_VBlank, Vq_Push
+; Calls: Vq_RunStream
+; Reads: hRomBankShadow, wVqWriteIdx
+; Writes: hRomBankShadow, wVqReadIdx
+; Takes the address of: wVqReadIdx, wVramQueue
+; ================================================================================================================
 ; C: VBlank: runs queued blocks
 Vq_Process::
     ld a, [wVqWriteIdx]                           ; $0AB9
@@ -2262,6 +2925,12 @@ jr_000_0ae2:
     ret                                           ; $0AE6
 
 
+
+; ================================================================================================================
+; Vq_RunStream
+; -- cross-references, generated from the code --
+; Called by: Vq_Process
+; ================================================================================================================
 ; C: decodes one stream: dest hi/lo + control (bit7 column step
 Vq_RunStream::
     ldh a, [rIE]                                  ; $0AE7
@@ -2355,11 +3024,25 @@ jr_000_0b37:
     ret                                           ; $0B3F
 
 
+
+; ================================================================================================================
+; Stat_00_None
+; -- cross-references, generated from the code --
+; Listed in: Irq_Stat_HandlerTable
+; ================================================================================================================
 ; C: jp Irq_Stat_Exit
 Stat_00_None::
     jp Irq_Stat_Exit                              ; $0B40
 
 
+
+; ================================================================================================================
+; Stat_01_TileDataToggle
+; -- cross-references, generated from the code --
+; Reads: hLcdcShadow
+; Takes the address of: hSplit1Latch
+; Listed in: Irq_Stat_HandlerTable
+; ================================================================================================================
 ; C: flips LCDC bit 4 (BG tile data $8000/$8800) at the split line
 Stat_01_TileDataToggle::
     ld hl, hSplit1Latch                           ; $0B43
@@ -2388,6 +3071,14 @@ jr_000_0b58:
     jp Irq_Stat_Exit                              ; $0B63
 
 
+
+; ================================================================================================================
+; Stat_02_ScrollOneBand
+; -- cross-references, generated from the code --
+; Reads: hScxBand1, hScyBand1
+; Takes the address of: hSplit1Latch
+; Listed in: Irq_Stat_HandlerTable
+; ================================================================================================================
 ; C: loads SCX/SCY of band 1 at the split line
 Stat_02_ScrollOneBand::
     ld hl, hSplit1Latch                           ; $0B66
@@ -2413,6 +3104,14 @@ jr_000_0b78:
     jp Irq_Stat_Exit                              ; $0B83
 
 
+
+; ================================================================================================================
+; Stat_03_ScrollTwoBands_Map1
+; -- cross-references, generated from the code --
+; Reads: hLcdcShadow, hScxBand1Latch, hScxBand2Latch, hScyBand1Latch, hScyBand2Latch, hSplit2Latch
+; Takes the address of: hSplit1Latch, hSplit2Latch
+; Listed in: Irq_Stat_HandlerTable
+; ================================================================================================================
 ; C: band 2 switches the BG map to $9C00 (LCDC bit 3)
 Stat_03_ScrollTwoBands_Map1::
     ld hl, hSplit1Latch                           ; $0B86
@@ -2473,6 +3172,14 @@ jr_000_0bc6:
     jp Irq_Stat_Exit                              ; $0BD4
 
 
+
+; ================================================================================================================
+; Stat_04_WindowOff
+; -- cross-references, generated from the code --
+; Reads: hLcdcShadow
+; Takes the address of: hSplit1Latch
+; Listed in: Irq_Stat_HandlerTable
+; ================================================================================================================
 ; C: LCDC bit 5 off and WX=$A5 at the split line
 Stat_04_WindowOff::
     ld hl, hSplit1Latch                           ; $0BD7
@@ -2495,6 +3202,14 @@ jr_000_0be3:
     jp Irq_Stat_Exit                              ; $0BF2
 
 
+
+; ================================================================================================================
+; Stat_05_ScrollTwoBands_Split67
+; -- cross-references, generated from the code --
+; Reads: hLcdcShadow, hScxBand1, hScxBand2, hScyBand1, hScyBand2
+; Takes the address of: hSplit1Latch
+; Listed in: Irq_Stat_HandlerTable
+; ================================================================================================================
 ; C: second split fixed at LY=$67 with BG map $9C00
 Stat_05_ScrollTwoBands_Split67::
     ld hl, hSplit1Latch                           ; $0BF5
@@ -2550,6 +3265,14 @@ jr_000_0c2d:
     jp Irq_Stat_Exit                              ; $0C3B
 
 
+
+; ================================================================================================================
+; Stat_06_ThreeBands
+; -- cross-references, generated from the code --
+; Reads: hLcdcShadow, hScxBand1Latch, hScxBand2Latch, hScyBand1Latch, hScyBand2Latch
+; Takes the address of: hSplit1Latch
+; Listed in: Irq_Stat_HandlerTable
+; ================================================================================================================
 ; C: splits at the latch line then LY=$4F then LY=$67
 Stat_06_ThreeBands::
     ld hl, hSplit1Latch                           ; $0C3E
@@ -2628,6 +3351,14 @@ jr_000_0c99:
     jp Irq_Stat_Exit                              ; $0CA4
 
 
+
+; ================================================================================================================
+; Stat_07_ScrollTwoBands_Map1b
+; -- cross-references, generated from the code --
+; Reads: hLcdcShadow, hScxBand1Latch, hScxBand2Latch, hScyBand1Latch, hScyBand2Latch, hSplit2Latch
+; Takes the address of: hSplit1Latch, hSplit2Latch
+; Listed in: Irq_Stat_HandlerTable
+; ================================================================================================================
 ; C: like 03 with the second split from split2_latch
 Stat_07_ScrollTwoBands_Map1b::
     ld hl, hSplit1Latch                           ; $0CA7
@@ -2684,6 +3415,12 @@ jr_000_0ce1:
     jp Irq_Stat_Exit                              ; $0CEF
 
 
+
+; ================================================================================================================
+; Joy_DpadBitToIndex
+; -- cross-references, generated from the code --
+; Called by: Stamp_PaletteInput
+; ================================================================================================================
 ; C: returns 1/2/3/4 for the first set of bits 5/4/6/7 (left right up down). L3 pass 2026-10-26: executed in BGB in 2
 ; replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
 Joy_DpadBitToIndex::
@@ -2723,6 +3460,15 @@ jr_000_0d0e:
     ret                                           ; $0D0F
 
 
+
+; ================================================================================================================
+; Pal_AllWhite
+; -- cross-references, generated from the code --
+; Called by: Boot_EraseAllPrompt_Far, Mode08_CreditsReal, Mode08_State13_CreditsPageA,
+;     Mode08_State14_CreditsPageB, Mode08_State15_CreditsScroll, Mode0E_State00_Init,
+;     Mode19_State00_CopyrightScreens, Mode1F_State08_EditPagesSetup (+ 1 more)
+; Writes: hBgpShadow, hObp0Shadow, hObp1Shadow
+; ================================================================================================================
 ; C: BGP/OBP0/OBP1 shadows = 0
 Pal_AllWhite::
     xor a                                         ; $0D10
@@ -2732,6 +3478,15 @@ Pal_AllWhite::
     ret                                           ; $0D17
 
 
+
+; ================================================================================================================
+; Pal_FadeIn
+; -- cross-references, generated from the code --
+; Called by: Boot_EraseAllPrompt_Far, BorderPicker_Substate0_Init, Cam_CalibSanityCheck, Cam_FactoryCalibration,
+;     CommentEditor_Sub0_Init, Link_ShowScreenA, Link_ShowScreenB, LinkPick_Substate0_Init (+ 71 more)
+; Calls: Wait_Frames
+; Takes the address of: hBgpShadow, wPaletteTarget
+; ================================================================================================================
 ; C: 3 steps (2 frames each) from white to palette_target
 Pal_FadeIn::
     ld hl, hBgpShadow                             ; $0D18
@@ -2792,6 +3547,15 @@ jr_000_0d56:
     ret                                           ; $0D6C
 
 
+
+; ================================================================================================================
+; Pal_FadeOut
+; -- cross-references, generated from the code --
+; Called by: Mode08_State15_CreditsScroll, Mode13_State02_Start, Mode1D_State06_LoadWaitScreen,
+;     Mode20_State05_PlayDemo
+; Calls: Wait_Frames
+; Takes the address of: hBgpShadow
+; ================================================================================================================
 ; C: 3 steps down to 0
 Pal_FadeOut::
     ld hl, hBgpShadow                             ; $0D6D
@@ -2834,6 +3598,15 @@ jr_000_0d76:
     ret                                           ; $0D9F
 
 
+
+; ================================================================================================================
+; Map_SpiralWipeIn
+; -- cross-references, generated from the code --
+; Called by: Parlor_SpiralWipeIn
+; Calls: Vram_CopyFromBank, Vram_FillFFSafe
+; Reads: hBankTmp, hRomBankShadow, wPaletteTarget
+; Writes: hBankTmp, hBgpShadow, hRomBankShadow
+; ================================================================================================================
 ; C: draws a BG map (HL. L3 pass 2026-10-26: executed in BGB in 89 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_SpiralWipeIn::
@@ -2861,6 +3634,14 @@ Map_SpiralWipeIn::
     ld de, $0128                                  ; $0DCE
     ld bc, $0301                                  ; $0DD1
 
+
+; ================================================================================================================
+; Map_SpiralWipeIn_CellLoop
+; -- cross-references, generated from the code --
+; Calls: Vram_WriteByteSafe, Wait_Frames
+; Writes: hRomBankShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: per-cell loop top of the spiral wipe: writes one map byte through Vram_WriteByteSafe, waits a frame every 8th
 ; cell (branch target; code read 2026-10-19)
 Map_SpiralWipeIn_CellLoop::
@@ -2998,6 +3779,14 @@ jr_000_0e5a:
     ret                                           ; $0E66
 
 
+
+; ================================================================================================================
+; Map_SpiralWipeOut
+; -- cross-references, generated from the code --
+; Called by: Mode01_State02_ApplyPageA, Mode01_State05_ApplyPageB, Mode01_State08_ApplyPageC
+; Calls: Vram_CopyFromBank, Vram_WriteByteSafe, Wait_Frames
+; Writes: hBgpShadow
+; ================================================================================================================
 ; C: fills the BG map with $FF in a spiral order (20x17). L3 pass 2026-10-26: executed in BGB in 85 replay(s) of the
 ; organic corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
 Map_SpiralWipeOut::
@@ -3134,10 +3923,25 @@ jr_000_0efb:
     ret                                           ; $0F05
 
 
+
+; ================================================================================================================
+; Gfx_WipeTile
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; Address taken by: Map_SpiralWipeIn, Map_SpiralWipeOut
+; ================================================================================================================
 ; C: 16-byte tile used by the wipes. L3 pass 2026-10-26: read in BGB in 89 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_WipeTile::
     INCBIN "data/bank_00/Gfx_WipeTile.2bpp" ; $0F06, 16 bytes
+
+; ================================================================================================================
+; Prn_SerialIrq
+; -- cross-references, generated from the code --
+; Calls: Prn_SerialStep
+; Writes: wPrnIrqSeen
+; Listed in: Irq_Serial_HandlerTable
+; ================================================================================================================
 ; C: developers' name SIOINT (the prototype's older builds, printer library at 2C:6AD5, the code the same; alias, I
 ; for this ROM, owner 2026-11-23); serial interrupt body of the printer driver
 Prn_SerialIrq::
@@ -3161,6 +3965,16 @@ jr_000_0f2b:
     reti                                          ; $0F2C
 
 
+
+; ================================================================================================================
+; Prn_VBlankPoll
+; -- cross-references, generated from the code --
+; Called by: Irq_VBlank
+; Calls: Prn_SendInquiry
+; Reads: wPrnState, wPrnStatus, wPrnTxBusy
+; Writes: wPrnBusySeen
+; Takes the address of: wPrnPollCnt
+; ================================================================================================================
 ; C: developers' name SIOWATCHDOG (the prototype's older builds, printer library at 2C:6AEC, the code 97 % the same;
 ; alias, I for this ROM, owner 2026-11-23); every 6th VBlank sends the status poll when the printer is idle
 Prn_VBlankPoll::
@@ -3189,6 +4003,13 @@ Prn_VBlankPoll::
     ret                                           ; $0F4E
 
 
+
+; ================================================================================================================
+; Math_MulAL
+; -- cross-references, generated from the code --
+; Called by: DjPerf_DrawTempoNeedle, DjSnd_ModulateSoundI, DjSnd_ModulateSoundII, EraseAnim_Particle,
+;     Mode1C_DrawDensityMarker, ResultScreen_ChoosePicture, Rng_Scaled, Shoot_DrawBrightnessMark
+; ================================================================================================================
 ; C: HL = A * L (8x8 shift-add)
 Math_MulAL::
     push bc                                       ; $0F4F
@@ -3261,6 +4082,13 @@ jr_000_0f9a:
     ret                                           ; $0F9B
 
 
+
+; ================================================================================================================
+; Bcd_AddSaturate
+; -- cross-references, generated from the code --
+; Called by: Ball_AddPoint, Counters_IncErased, Counters_IncTaken, Counters_IncTransferred,
+;     Print_CountPrintedPhoto, SpaceFever_AddScore, SpaceFever_AddScoreRepeat
+; ================================================================================================================
 ; C: adds A (BCD) to the B-byte BCD number at HL; saturates at all $99
 Bcd_AddSaturate::
     push bc                                       ; $0F9C
@@ -3291,6 +4119,13 @@ jr_000_0fad:
     ret                                           ; $0FB1
 
 
+
+; ================================================================================================================
+; Math_Sin
+; -- cross-references, generated from the code --
+; Called by: DjSnd_ModulateSoundI, DjSnd_ModulateSoundII, EraseAnim_Particle
+; Jumped to from: Math_Cos
+; ================================================================================================================
 ; C: quarter-wave table lookup: A = angle 0..255
 Math_Sin::
     bit 7, a                                      ; $0FB2
@@ -3312,11 +4147,24 @@ jr_000_0fba:
     ret                                           ; $0FC6
 
 
+
+; ================================================================================================================
+; Math_Cos
+; -- cross-references, generated from the code --
+; Called by: EraseAnim_Particle
+; ================================================================================================================
 ; C: Math_Sin(A+$40)
 Math_Cos::
     add $40                                       ; $0FC7
     jr Math_Sin                                   ; $0FC9
 
+
+; ================================================================================================================
+; Math_SinTable
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Math_Sin
+; ================================================================================================================
 ; C: 64-byte quarter-wave table
 Math_SinTable::
     db $00, $06, $0c, $12, $19, $1f, $25, $2b, $31, $38, $3e, $44, $4a, $50, $56, $5c
@@ -3324,6 +4172,13 @@ Math_SinTable::
     db $b5, $b9, $bd, $c1, $c5, $c9, $cd, $d1, $d4, $d8, $db, $de, $e1, $e4, $e7, $ea
     db $ec, $ee, $f1, $f3, $f4, $f6, $f8, $f9, $fb, $fc, $fd, $fe, $fe, $ff, $ff, $ff
 
+
+; ================================================================================================================
+; Anim_ClearSlots
+; -- cross-references, generated from the code --
+; Called by: Mode07_State01_Start, Mode0C_State02_Setup
+; Takes the address of: wSpriteAnimFrame
+; ================================================================================================================
 ; C: clears the 32-byte sprite-animation slot area at $D500
 Anim_ClearSlots::
     ld hl, wSpriteAnimFrame                       ; $100B
@@ -3339,6 +4194,17 @@ jr_000_1011:
     ret                                           ; $1016
 
 
+
+; ================================================================================================================
+; DjSnd_Tick
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State05_Performance, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
+;     Mode1F_State0B_PageNoise
+; Calls: DjSnd_LoadWaveRam, DjSnd_StepNoise, DjSnd_StepSoundI, DjSnd_StepSoundII
+; Reads: wNoiseNr43, wNr21Nr22Shadow, wNr30Nr32Shadow, wNr41Nr42Shadow, wNr44ControlShadow, wNr51PanShadow,
+;     wPerfChannelState, wRestFlags (+ 3 more)
+; Takes the address of: wNr24ControlShadow, wNr34ControlShadow, wPerfNr51Mask
+; ================================================================================================================
 ; C: D.J. editor sound engine: steps the three channels then writes NR2x NR3x NR4x NR51 at LY=$80
 DjSnd_Tick::
     ld a, [wTickFlag]                             ; $1017
@@ -3425,6 +4291,14 @@ jr_000_10a0:
     ret                                           ; $10AB
 
 
+
+; ================================================================================================================
+; Snd_UiEffect_Dead
+; -- cross-references, generated from the code --
+; Reads: wUiSfxRequest
+; Writes: wUiSfxRequest
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced; loads NR10-NR14 from Snd_UiEffect_Table
 Snd_UiEffect_Dead::
     ld a, [wUiSfxRequest]                         ; $10AC
@@ -3458,12 +4332,30 @@ Snd_UiEffect_Dead::
     ret                                           ; $10CF
 
 
+
+; ================================================================================================================
+; Snd_UiEffect_Table
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; Address taken by: Snd_UiEffect_Dead
+; ================================================================================================================
 ; I
 Snd_UiEffect_Table::
     db $08, $0c, $10, $14, $18, $1c, $20, $24, $17, $78, $f1, $00, $c7, $17, $7d, $f1
     db $40, $c7, $1f, $7d, $f1, $40, $c7, $77, $60, $f3, $80, $c7, $7f, $60, $8b, $80
     db $c7, $17, $7e, $f0, $c0, $c7, $1f, $7e, $f0, $c0, $c7, $17, $7e, $f1, $00, $c7
 
+
+; ================================================================================================================
+; DjSnd_StepSoundI
+; -- cross-references, generated from the code --
+; Called by: DjSnd_Tick
+; Reads: hRomBankShadow, wNr51PanShadow, wRestCounters, wSound1DutyLen, wSound1Envelope, wSound1PlayStep,
+;     wSound1VolAtten
+; Writes: hRomBankShadow, wNr21Nr22Shadow, wNr51PanShadow, wRestCounters, wRestFlags, wSound1FreqBase,
+;     wSound1FreqCur, wSound1ModBase (+ 1 more)
+; Takes the address of: wLoopLengths, wNr24ControlShadow, wPerfPitchShift, wSound1Notes, wSound1Stereo
+; ================================================================================================================
 ; C: SOUND I (NR21-NR24) next step
 DjSnd_StepSoundI::
     ldh a, [hRomBankShadow]                       ; $1100
@@ -3594,10 +4486,27 @@ jr_000_118c:
     ret                                           ; $11D7
 
 
+
+; ================================================================================================================
+; DjSnd_StereoMaskI
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: DjSnd_StepSoundI
+; ================================================================================================================
 ; C: 3 bytes NR51 masks
 DjSnd_StereoMaskI::
     db $20, $22, $02
 
+
+; ================================================================================================================
+; DjSnd_StepSoundII
+; -- cross-references, generated from the code --
+; Called by: DjSnd_Tick
+; Reads: hRomBankShadow, wNr51PanShadow, wRestCounters, wSound2PlayStep, wSound2WaveLen
+; Writes: hRomBankShadow, wNr30Nr32Shadow, wNr51PanShadow, wRestCounters, wRestFlags, wSound2FreqBase,
+;     wSound2FreqCur, wSound2ModBase (+ 1 more)
+; Takes the address of: wLoopLengths, wNr34ControlShadow, wPerfPitchShift, wSound2Notes, wSound2Stereo
+; ================================================================================================================
 ; C: SOUND II (wave channel NR30-NR34) next step
 DjSnd_StepSoundII::
     ldh a, [hRomBankShadow]                       ; $11DB
@@ -3708,10 +4617,27 @@ jr_000_1248:
     ret                                           ; $1293
 
 
+
+; ================================================================================================================
+; DjSnd_StereoMaskII
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: DjSnd_StepSoundII
+; ================================================================================================================
 ; C: 3 bytes NR51 masks
 DjSnd_StereoMaskII::
     db $40, $44, $04
 
+
+; ================================================================================================================
+; DjSnd_StepNoise
+; -- cross-references, generated from the code --
+; Called by: DjSnd_Tick
+; Reads: hRomBankShadow, wNoiseEnvelope, wNoiseGateLoop, wNoisePlayStep, wNoiseVolAtten, wNr51PanShadow,
+;     wRestCounters
+; Writes: hRomBankShadow, wNoiseNr43, wNr41Nr42Shadow, wNr51PanShadow, wRestCounters, wRestFlags
+; Takes the address of: wNoiseGateLoop, wNoiseNotes, wNoiseNr43, wNoiseStereoWidth, wNr44ControlShadow
+; ================================================================================================================
 ; C: NOISE (NR41-NR44) next step
 DjSnd_StepNoise::
     ldh a, [hRomBankShadow]                       ; $1297
@@ -3829,12 +4755,26 @@ jr_000_1313:
     ret                                           ; $134F
 
 
+
+; ================================================================================================================
+; DjSnd_StepNoise_Tbl1350
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: DjSnd_StepNoise
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjSnd_StepNoise. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
 ; 1F:05, dj_editor 1F:09, dj_editor_sound2 1F:05, dj_editor_sound2 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjSnd_StepNoise_Tbl1350::
     db $80, $88, $08
 
+
+; ================================================================================================================
+; DjSnd_LoadWaveRam
+; -- cross-references, generated from the code --
+; Called by: DjSnd_Tick, Mode1F_State03_MenuPerformer
+; Takes the address of: wWaveStaging
+; ================================================================================================================
 ; C: writes the 32-nibble staging buffer to wave RAM $FF30-$FF3F
 DjSnd_LoadWaveRam::
     ld c, $30                                     ; $1353
@@ -3938,6 +4878,15 @@ DjSnd_LoadWaveRam::
     ret                                           ; $13C8
 
 
+
+; ================================================================================================================
+; DjSnd_BuildWaveStaging
+; -- cross-references, generated from the code --
+; Called by: DjPerf_ChannelFade, DjS2_Field00_Edit, DjS2_Field00_SyncCursor, Mode1F_State03_MenuPerformer,
+;     Mode1F_State08_EditPagesSetup
+; Reads: wSound2VolAtten, wSound2WaveLen
+; Takes the address of: wWaveStaging
+; ================================================================================================================
 ; C: copies the selected wave (D985) to the staging buffer minus the volume attenuation
 DjSnd_BuildWaveStaging::
     ld a, [wSound2WaveLen]                        ; $13C9
@@ -3976,17 +4925,38 @@ jr_000_13eb:
     ret                                           ; $13F0
 
 
+
+; ================================================================================================================
+; DjSnd_WavePtrs
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: DjSnd_BuildWaveStaging
+; ================================================================================================================
 ; C: pointer table of the built-in waves. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
 ; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0E 1F)
 DjSnd_WavePtrs::
     db $f7, $13, $17, $14, $65, $d9
 
+
+; ================================================================================================================
+; DjSnd_WaveA
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 32 nibbles. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjSnd_WaveA::
     db $00, $00, $00, $00, $00, $00, $00, $00, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f
     db $00, $00, $00, $00, $00, $00, $00, $00, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f
 
+
+; ================================================================================================================
+; DjSnd_WaveB
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 32 nibbles. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
 ; the code: wave 2 of DjSnd_WavePtrs (00:13F1, read by the wave loader at 00:13D1)
 DjSnd_WaveB::
@@ -4007,6 +4977,15 @@ DjSnd_WaveB::
     dw $0904
     dw $0609
 
+
+; ================================================================================================================
+; DjSnd_ModulationOnly
+; -- cross-references, generated from the code --
+; Jumped to from: DjSnd_Tick
+; Calls: DjSnd_ModulateSoundI, DjSnd_ModulateSoundII
+; Reads: wNr24ControlShadow, wNr34ControlShadow, wNr51PanShadow, wSound1FreqCur, wSound2FreqCur
+; Takes the address of: wPerfNr51Mask
+; ================================================================================================================
 ; C: per-frame vibrato and frequency write when no new step
 DjSnd_ModulationOnly::
     call DjSnd_ModulateSoundI                     ; $1437
@@ -4041,6 +5020,16 @@ jr_000_143d:
     ret                                           ; $1470
 
 
+
+; ================================================================================================================
+; DjSnd_ModulateSoundI
+; -- cross-references, generated from the code --
+; Called by: DjSnd_ModulationOnly
+; Calls: Math_MulAL, Math_Sin, Rng_Next
+; Reads: wModRandPhase, wSound1FreqBase, wSound1ModBase, wSound1Modulation
+; Writes: wModRandPhase, wSound1FreqCur
+; Takes the address of: wSound1ModPhase
+; ================================================================================================================
 ; C: vibrato / LFO of SOUND I (sine
 DjSnd_ModulateSoundI::
     ld a, [wSound1Modulation]                     ; $1471
@@ -4129,6 +5118,16 @@ jr_000_14e6:
     ld a, $ff                                     ; $14E9
     jr jr_000_14aa                                ; $14EB
 
+
+; ================================================================================================================
+; DjSnd_ModulateSoundII
+; -- cross-references, generated from the code --
+; Called by: DjSnd_ModulationOnly
+; Calls: Math_MulAL, Math_Sin, Rng_Next
+; Reads: wModRandPhase, wSound2FreqBase, wSound2ModBase, wSound2Modulation
+; Writes: wModRandPhase, wSound2FreqCur
+; Takes the address of: wSound2ModPhase
+; ================================================================================================================
 ; C: vibrato / LFO of SOUND II
 DjSnd_ModulateSoundII::
     ld a, [wSound2Modulation]                     ; $14ED
@@ -4217,6 +5216,15 @@ jr_000_1562:
     ld a, $ff                                     ; $1565
     jr jr_000_1526                                ; $1567
 
+
+; ================================================================================================================
+; Img_AndMaskTiles_Bank27
+; -- cross-references, generated from the code --
+; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
+;     Shoot_Options_ReadKeysD
+; Reads: hRomBankShadow, wShootPhase
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: ANDs a 7x8-tile image (pointer from Img_AndMaskTiles_Ptrs indexed by $D7E4) with the mask at 27:5BB0, 2 image
 ; bytes per mask byte; callers in bank 6
 Img_AndMaskTiles_Bank27::
@@ -4333,10 +5341,24 @@ jr_000_15db:
     ret                                           ; $15E4
 
 
+
+; ================================================================================================================
+; Img_AndMaskTiles_Ptrs
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Img_AndMaskTiles_Bank27
+; ================================================================================================================
 ; C: pointer table indexed by $D7E4 x 2: image pointers for Img_AndMaskTiles_Bank27
 Img_AndMaskTiles_Ptrs::
     db $00, $c0, $80, $c0, $00, $c7, $80, $c7
 
+
+; ================================================================================================================
+; Vec_GetPhotoVectorByte
+; -- cross-references, generated from the code --
+; Called by: Photo_LoadHotspotsTranslated_Far, Settings_LoadAnimTranslated_Far
+; Takes the address of: wPhotoVectorRam
+; ================================================================================================================
 ; C: A<$80: A = photo_vector_ram[A]. L3 pass 2026-10-26: executed in BGB in 55 replay(s) of the organic corpus, modes
 ; 0F 12 1A (roms/jp_rev_a/experiments/l3_names/)
 Vec_GetPhotoVectorByte::
@@ -4359,6 +5381,14 @@ jr_000_15fc:
     ret                                           ; $15FF
 
 
+
+; ================================================================================================================
+; Vec_GetPhotoVectorByteFar
+; -- cross-references, generated from the code --
+; Called by: Photo_StoreHotspotsTranslated_Far, Settings_StoreAnimTranslated_Far
+; Calls: Photo_FindSlot_Far
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: A<$80: far call 02:444D. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Vec_GetPhotoVectorByteFar::
@@ -4378,6 +5408,14 @@ jr_000_1611:
     ret                                           ; $1614
 
 
+
+; ================================================================================================================
+; Gfx_Copy16FromBank10
+; -- cross-references, generated from the code --
+; Called by: DjPrint_RenderTextRow_CharLoop
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: glyph A of the font table of bank $10 ($7600 + 16 x A, 160 slots up to $7FFF) copied as 16 bytes to DE; the DJ
 ; print renderer (05:60EE) calls it twice per character: glyph code and code + $10 (an 8x16 character, two tiles one
 ; over the other, to $C200 + col x 16 and +$130 for the second row), except ...
@@ -4414,6 +5452,15 @@ Gfx_Copy16FromBank10::
     ret                                           ; $1667
 
 
+
+; ================================================================================================================
+; Sf2_BuildBossMasks
+; -- cross-references, generated from the code --
+; Called by: SpaceFever_Boss_Init
+; Calls: Gfx_BuildCellMask, Photo_FarGetAddress, Sf2_BossVariantToGroup
+; Writes: hFarcallAArg
+; Takes the address of: wCollisionMask0, wCollisionMask1, wCollisionMask2
+; ================================================================================================================
 ; C: builds the three boss collision masks at D000/D040/D080 (via 05:7F69 and 16C4)
 Sf2_BuildBossMasks::
     call Sf2_BossVariantToGroup                   ; $1668
@@ -4439,6 +5486,14 @@ Sf2_BuildBossMasks::
     ret                                           ; $16A5
 
 
+
+; ================================================================================================================
+; Sf2_BossVariantToGroup
+; -- cross-references, generated from the code --
+; Called by: Sf2_BuildBossMasks
+; Reads: wShootBossVariant
+; Takes the address of: wGamefacePresent
+; ================================================================================================================
 ; C: boss variant -> graphics group (variant 2 depends on gameface_present)
 Sf2_BossVariantToGroup::
     push bc                                       ; $16A6
@@ -4462,10 +5517,25 @@ jr_000_16b6:
     ret                                           ; $16BF
 
 
+
+; ================================================================================================================
+; Sf2_BossGroupTable
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sf2_BossVariantToGroup
+; ================================================================================================================
 ; C: 4 bytes
 Sf2_BossGroupTable::
     db $05, $04, $06, $01
 
+
+; ================================================================================================================
+; Gfx_BuildCellMask
+; -- cross-references, generated from the code --
+; Called by: Sf2_BuildBossMasks
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: 56 cells of 16 bytes OR-ed to one byte each (tile non-empty mask)
 Gfx_BuildCellMask::
     bit 7, h                                      ; $16C4
@@ -4512,6 +5582,15 @@ jr_000_16e1:
     ret                                           ; $16F3
 
 
+
+; ================================================================================================================
+; Snd_PlayTagDigits
+; -- cross-references, generated from the code --
+; Called by: Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result, Shoot_ShutterVariant0,
+;     Shoot_ShutterVariant1, Shoot_ShutterVariant2, SlidePlay_ShowNext
+; Reads: wTagImageCheck
+; Writes: wSndDurTabHi, wSndSfx10Digits
+; ================================================================================================================
 ; C: splits the slot's image checksum (F34 = sum, F35 = xor of the 3,584 photo bytes, copied to $DA8F/$DA90) into four
 ; nibbles $DD03-$DD06 and requests sfx1 $10 = the P.VOICE; BGB 2026-10-14: the four nibbles equal F34/F35 for the 21
 ; copied stock pictures in the slide show (P.VOICE option) and for a ...
@@ -4534,6 +5613,14 @@ Snd_PlayTagDigits::
     ret                                           ; $171F
 
 
+
+; ================================================================================================================
+; ScrollEngine_CopyRowRecords
+; -- cross-references, generated from the code --
+; Called by: ScrollEngine_Sub1_FetchRow
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: A = bank, HL = source, DE = row buffer: copies 32-byte row records (1 + 3 + 28 bytes) until 18 rows are copied or
 ; a record pair closes (first byte non-zero toggles bit 7 of C); returns the row count in B; only caller 09:403E
 ; ScrollEngine_Sub1_FetchRow (credits text scroller, bank $29 script); was ...
@@ -4613,6 +5700,14 @@ jr_000_1768:
     ret                                           ; $176E
 
 
+
+; ================================================================================================================
+; Prn_SerialStep
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialIrq
+; Calls: Prn_SendChecksumByte, Prn_SendPacketByte, Prn_SendSyncByte, Prn_SendTrailerByte
+; Reads: wPrnAbort, wPrnChkIdx, wPrnDataDone, wPrnHdrDone, wPrnState, wPrnSyncDone
+; ================================================================================================================
 ; C: developers' name SIOPROC (the prototype's older builds, printer library at 2C:6B0B, the code the same; alias, I
 ; for this ROM, owner 2026-11-23); one serial IRQ step of the printer packet state machine
 Prn_SerialStep::
@@ -4659,6 +5754,15 @@ jr_000_17aa:
     jp Prn_SerialStep_Exit                        ; $17AA
 
 
+
+; ================================================================================================================
+; Prn_SendSyncByte
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialStep
+; Reads: wPrnTxIdx
+; Writes: wPrnSyncDone, wPrnTxIdx
+; Takes the address of: wPrnTxIdx
+; ================================================================================================================
 ; C: developers' name PREAMBLETRANS (the prototype's older builds, printer library at 2C:6B49, the code the same;
 ; alias, I for this ROM, owner 2026-11-23); sends $88 $33
 Prn_SendSyncByte::
@@ -4685,6 +5789,17 @@ Prn_SendSyncByte::
     ret                                           ; $17D1
 
 
+
+; ================================================================================================================
+; Prn_SendPacketByte
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialStep
+; Calls: Prn_ResetPacketState, Prn_RestoreHeaderPtr
+; Reads: wPrnChecksum, wPrnDataLen, wPrnDataPtr, wPrnHasData, wPrnPrevRx, wPrnSrcPtr, wPrnState, wPrnTargetLen (+
+;     1 more)
+; Writes: wPrnChecksum, wPrnDevId, wPrnPrevRx, wPrnSrcPtr, wPrnState, wPrnTargetLen, wPrnTxIdx, wPrnTxPhase
+; Takes the address of: wPrnDataDone, wPrnHdrDone, wPrnTxIdx
+; ================================================================================================================
 ; C: developers' name TRANSMIT (the prototype's older builds, printer library at 2C:6B6E, the code 95 % the same;
 ; alias, I for this ROM, owner 2026-11-23); sends one header/data byte and adds it to the checksum
 Prn_SendPacketByte::
@@ -4788,6 +5903,14 @@ jr_000_1866:
     ld [wPrnTxPhase], a                           ; $186D
     call Prn_ResetPacketState                     ; $1870
 
+
+; ================================================================================================================
+; Prn_RestoreHeaderPtr
+; -- cross-references, generated from the code --
+; Called by: Prn_SendPacketByte
+; Reads: wPrnHdrLen, wPrnHdrPtr
+; Writes: wPrnSrcPtr, wPrnTargetLen
+; ================================================================================================================
 ; C: developers' name FORRETRY_DATATRANS (the prototype's older builds, printer library at 2C:6C0F, the code the same;
 ; alias, I for this ROM, owner 2026-11-23); restores length and pointer for the next section
 Prn_RestoreHeaderPtr::
@@ -4802,6 +5925,13 @@ Prn_RestoreHeaderPtr::
     ret                                           ; $188B
 
 
+
+; ================================================================================================================
+; Prn_SendChecksumByte
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialStep
+; Takes the address of: wPrnChecksum, wPrnChkIdx
+; ================================================================================================================
 ; C: developers' name TRANSCHECKSUM (the prototype's older builds, printer library at 2C:6C28, the code the same;
 ; alias, I for this ROM, owner 2026-11-23)
 Prn_SendChecksumByte::
@@ -4820,6 +5950,14 @@ Prn_SendChecksumByte::
     ret                                           ; $18A2
 
 
+
+; ================================================================================================================
+; Prn_SendTrailerByte
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialStep
+; Writes: wPrnDevId
+; Takes the address of: wPrnTrailCnt
+; ================================================================================================================
 ; C: developers' name TRANSDUMMY (the prototype's older builds, printer library at 2C:6C3F, the code the same; alias,
 ; I for this ROM, owner 2026-11-23); two dummy bytes after the checksum; reads device id
 Prn_SendTrailerByte::
@@ -4840,6 +5978,14 @@ Prn_SendTrailerByte::
     ret                                           ; $18BC
 
 
+
+; ================================================================================================================
+; Prn_ReceiveStatus
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SerialStep
+; Reads: wPrnHasData, wPrnPktType, wPrnStatus
+; Writes: wPrinterPrevStatus, wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy, wPrnTxPhase
+; ================================================================================================================
 ; C: developers' name GETPRINTERSTATUS (the prototype's older builds, printer library at 2C:6C59, the code 90 % the
 ; same; alias, I for this ROM, owner 2026-11-23); end of packet: stores the status byte and sets the engine state
 Prn_ReceiveStatus::
@@ -4892,29 +6038,61 @@ jr_000_18fd:
     xor a                                         ; $1906
     ld [wPrnTxBusy], a                            ; $1907
 
+
+; ================================================================================================================
+; Prn_ReceiveStatus_Ret
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_ReceiveStatus, Prn_SerialStep
+; ================================================================================================================
 ; C: RET shared by the status-byte tail of Prn_SerialStep (taken when the abort flag DC3C is set) (branch target; code
 ; read 2026-10-19)
 Prn_ReceiveStatus_Ret::
     ret                                           ; $190A
 
 
+
+; ================================================================================================================
+; Prn_StopSerial_Dead
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced
 Prn_StopSerial_Dead::
     xor a                                         ; $190B
     ldh [rSC], a                                  ; $190C
 
+
+; ================================================================================================================
+; Prn_SerialStep_Exit
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SerialStep
+; ================================================================================================================
 ; C: RET at 190E shared by the live sync-byte and packet-byte branches of Prn_SerialStep (the dead Prn_StopSerial_Dead
 ; bytes sit around it) (branch target; code read 2026-10-19)
 Prn_SerialStep_Exit::
     ret                                           ; $190E
 
 
+
+; ================================================================================================================
+; Prn_StopSerial2_Dead
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced
 Prn_StopSerial2_Dead::
     xor a                                         ; $190F
     ldh [rSC], a                                  ; $1910
     ldh [rSB], a                                  ; $1912
 
+
+; ================================================================================================================
+; Prn_EngineStop
+; -- cross-references, generated from the code --
+; Called by: DjPrint_Job, Mode1D_Abort, Mode1D_State07_WaitPrinted, Mode1D_UserCancel
+; Calls: Prn_ClearTxFlags
+; Writes: wPrnDevId, wPrnState, wPrnStatus
+; ================================================================================================================
 ; C: developers' name SIOINITIALIZE (the prototype's older builds, printer library at 2C:6CE5, the code 90 % the same;
 ; alias, I for this ROM, owner 2026-11-23); clears serial and state; status = $FF
 Prn_EngineStop::
@@ -4929,6 +6107,13 @@ Prn_EngineStop::
     ret                                           ; $1926
 
 
+
+; ================================================================================================================
+; Prn_ClearTxFlags
+; -- cross-references, generated from the code --
+; Called by: Prn_EngineStop
+; Writes: wPrnIrqSeen, wPrnTxBusy, wPrnTxPhase
+; ================================================================================================================
 ; C: developers' name SIOFLAGINIT (the prototype's older builds, printer library at 2C:6CFD, the code the same; alias,
 ; I for this ROM, owner 2026-11-23)
 Prn_ClearTxFlags::
@@ -4937,6 +6122,14 @@ Prn_ClearTxFlags::
     ld [wPrnIrqSeen], a                           ; $192B
     ld [wPrnTxBusy], a                            ; $192E
 
+
+; ================================================================================================================
+; Prn_ResetPacketState
+; -- cross-references, generated from the code --
+; Called by: Prn_QueuePacket, Prn_SendPacketByte
+; Writes: wPrnAbort, wPrnBusySeen, wPrnChecksum, wPrnChkIdx, wPrnDataDone, wPrnHdrDone, wPrnSyncDone, wPrnTrailCnt
+;     (+ 1 more)
+; ================================================================================================================
 ; C: developers' name CLEARFLAGS (the prototype's older builds, printer library at 2C:6D07, the code 96 % the same;
 ; alias, I for this ROM, owner 2026-11-23)
 Prn_ResetPacketState::
@@ -4955,6 +6148,14 @@ Prn_ResetPacketState::
     ret                                           ; $1953
 
 
+
+; ================================================================================================================
+; Prn_SendInit
+; -- cross-references, generated from the code --
+; Called by: DjPrint_SendInitWait, Mode1D_State02_SendInit
+; Calls: Prn_CheckTxDone, Prn_QueueInit
+; Reads: wPrnLastType, wPrnTxBusy
+; ================================================================================================================
 ; C: developers' name CONNECTPRN (the prototype's older builds, printer library at 2C:6D27, the code the same; alias,
 ; I for this ROM, owner 2026-11-23); queues the INITIALIZE command (A=0 ready)
 Prn_SendInit::
@@ -4978,6 +6179,14 @@ jr_000_1969:
     jp Prn_StartTransmit                          ; $196C
 
 
+
+; ================================================================================================================
+; Prn_CheckTxDone
+; -- cross-references, generated from the code --
+; Called by: Prn_SendBreak_Dead, Prn_SendInit, Prn_SendInquiry, Prn_SendPrint
+; Reads: wPrnStatus, wPrnTxPhase
+; Writes: wPrnLastType, wPrnPollCnt, wPrnState
+; ================================================================================================================
 ; C: developers' name CHECKENDOFTRANS (the prototype's older builds, printer library at 2C:6D42, the code 81 % the
 ; same; alias, I for this ROM, owner 2026-11-23); completion routine: carry = packet must be re-sent
 Prn_CheckTxDone::
@@ -5014,6 +6223,13 @@ jr_000_19a0:
     ret                                           ; $19A1
 
 
+
+; ================================================================================================================
+; Prn_Unused19A2
+; -- cross-references, generated from the code --
+; Writes: wPrnLastType, wPrnState
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: unreferenced
 Prn_Unused19A2::
     xor a                                         ; $19A2
@@ -5036,6 +6252,14 @@ jr_000_19ae:
     ret                                           ; $19B1
 
 
+
+; ================================================================================================================
+; Prn_SendPrint
+; -- cross-references, generated from the code --
+; Called by: DjPrint_SendPrint, Mode1D_State05_SendPrint
+; Calls: Prn_CheckTxDone, Prn_QueuePrint
+; Reads: wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy
+; ================================================================================================================
 ; C: developers' name INSTRUCTPRN (the prototype's older builds, printer library at 2C:6D85, the code 94 % the same;
 ; alias, I for this ROM, owner 2026-11-23); queues the PRINT command; returns $F0 while busy
 Prn_SendPrint::
@@ -5084,6 +6308,15 @@ jr_000_19df:
     jp Prn_StartTransmit                          ; $19E8
 
 
+
+; ================================================================================================================
+; Prn_SendData
+; -- cross-references, generated from the code --
+; Called by: DjPrint_SendBand, Mode1D_State04_SendBand
+; Reads: wPrnChunkCnt, wPrnCompEnable, wPrnState, wPrnStatus, wPrnTxBusy
+; Writes: wPrnBandCompFlag, wPrnBandPtrCopy, wPrnChunkCnt
+; Takes the address of: wPrinterDc0cTable, wPrinterLenTable
+; ================================================================================================================
 ; C: queues a DATA packet (HL = band
 Prn_SendData::
     ld c, a                                       ; $19EB
@@ -5153,6 +6386,15 @@ jr_000_1a02:
 jr_000_1a48:
     ld bc, $0280                                  ; $1A48
 
+
+; ================================================================================================================
+; Prn_SendData_QueueAndStart
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SendData, Prn_SendData_QueueFromPtr
+; Calls: Prn_QueueData
+; Reads: wPrnStatus, wPrnTxPhase
+; Takes the address of: wPrnChunkCnt
+; ================================================================================================================
 ; C: BC = length, HL = source: Prn_QueueData then Prn_StartTransmit (shared tail of the DATA packet cases) (branch
 ; target; code read 2026-10-19)
 Prn_SendData_QueueAndStart::
@@ -5181,6 +6423,15 @@ jr_000_1a51:
     ld a, [wPrnStatus]                            ; $1A71
     jr z, jr_000_1ad2                             ; $1A74
 
+
+; ================================================================================================================
+; Prn_SendData_NextChunk
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SendData_QueueAndStart
+; Reads: wPrnChunkCnt, wPrnCompEnable, wPrnDataPtr, wPrnStatus
+; Writes: wPrnBandCompFlag, wPrnDataPtr
+; Takes the address of: wPrinterDc0cTable, wPrinterLenTable
+; ================================================================================================================
 ; C: next band chunk: last chunk when the counter DC3E = 1, else length $0280 or the table value at DBEC (branch
 ; target; code read 2026-10-19)
 Prn_SendData_NextChunk::
@@ -5230,6 +6481,13 @@ jr_000_1aa8:
     adc $02                                       ; $1ABB
     ld [wPrnDataPtr + $1], a                      ; $1ABD
 
+
+; ================================================================================================================
+; Prn_SendData_QueueFromPtr
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SendData_NextChunk
+; Reads: wPrnDataPtr
+; ================================================================================================================
 ; C: reload HL from the data pointer DC1F:DC20 and queue (retry sends the same chunk, otherwise the pointer was
 ; advanced by $0280) (branch target; code read 2026-10-19)
 Prn_SendData_QueueFromPtr::
@@ -5240,6 +6498,13 @@ Prn_SendData_QueueFromPtr::
     jp Prn_SendData_QueueAndStart                 ; $1AC8
 
 
+
+; ================================================================================================================
+; Prn_SendData_Abort
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SendData_QueueAndStart
+; Writes: wPrnAbort, wPrnHasData, wPrnTxBusy
+; ================================================================================================================
 ; C: status bit 4 (packet error): sets the abort flag DC3C, clears has-data DC2C and busy DC3B (branch target; code
 ; read 2026-10-19)
 Prn_SendData_Abort::
@@ -5255,6 +6520,14 @@ jr_000_1ad2:
     ld [wPrnTxBusy], a                            ; $1AD7
     pop af                                        ; $1ADA
 
+
+; ================================================================================================================
+; Prn_SendData_RetBusy
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SendData_QueueAndStart
+; Calls: Prn_QueueDataEnd
+; Reads: wPrnLastChunk, wPrnStatus
+; ================================================================================================================
 ; C: RET with A = $F0 (printer engine busy) (branch target; code read 2026-10-19)
 Prn_SendData_RetBusy::
     ret                                           ; $1ADB
@@ -5270,6 +6543,14 @@ jr_000_1adc:
     jp Prn_StartTransmit                          ; $1AE8
 
 
+
+; ================================================================================================================
+; Prn_SendBreak_Dead
+; -- cross-references, generated from the code --
+; Calls: Prn_CheckTxDone, Unused_Prn_QueueBreak
+; Reads: wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: developers' name BREAKPRN (the prototype's older builds, printer library at 2C:6EB6, the code the same; alias, I
 ; for this ROM, owner 2026-11-23); unreferenced
 Prn_SendBreak_Dead::
@@ -5313,6 +6594,14 @@ jr_000_1b12:
     jp Prn_StartTransmit                          ; $1B1B
 
 
+
+; ================================================================================================================
+; Prn_SendInquiry
+; -- cross-references, generated from the code --
+; Called by: Prn_VBlankPoll
+; Calls: Prn_CheckTxDone, Prn_QueueInquiry
+; Reads: wPrnState, wPrnStatus, wPrnTxBusy
+; ================================================================================================================
 ; C: developers' name NULTRANSPRN (the prototype's older builds, printer library at 2C:6EE9, the code the same; alias,
 ; I for this ROM, owner 2026-11-23); queues the INQUIRY command (status poll)
 Prn_SendInquiry::
@@ -5348,6 +6637,15 @@ jr_000_1b3a:
     jp Prn_StartTransmit                          ; $1B43
 
 
+
+; ================================================================================================================
+; Prn_QueuePacket
+; -- cross-references, generated from the code --
+; Called by: Prn_QueueData, Prn_QueuePrint
+; Jumped to from: Prn_QueueDataEnd, Prn_QueueInit, Prn_QueueInquiry, Unused_Prn_QueueBreak
+; Calls: Prn_ResetPacketState
+; Writes: wPrnHasData, wPrnHdrLen, wPrnHdrPtr, wPrnPktType, wPrnSrcPtr, wPrnTargetLen, wPrnTxPhase
+; ================================================================================================================
 ; C: developers' name INITDATATRANS (the prototype's older builds, printer library at 2C:6F11, the code the same;
 ; alias, I for this ROM, owner 2026-11-23); A = type
 Prn_QueuePacket::
@@ -5372,36 +6670,84 @@ Prn_QueuePacket::
     ret                                           ; $1B70
 
 
+
+; ================================================================================================================
+; Prn_SyncBytes
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Prn_SendSyncByte, Prn_StartTransmit
+; ================================================================================================================
 ; C: developers' name PREAMBLEDATA (the prototype's older builds, printer library at 2C:6F3C, the code the same;
 ; alias, I for this ROM, owner 2026-11-23); $88 $33
 Prn_SyncBytes::
     dw $3388
 
+
+; ================================================================================================================
+; Prn_PktInit
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Prn_QueueInit
+; ================================================================================================================
 ; C: developers' name PACKET1 (the prototype's older builds, printer library at 2C:6F3E, the code the same; alias, I
 ; for this ROM, owner 2026-11-23); INITIALIZE packet
 Prn_PktInit::
     db $01, $00, $00, $00, $01, $00, $00, $00
 
+
+; ================================================================================================================
+; Prn_PktPrintHdr
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Prn_QueuePrint
+; ================================================================================================================
 ; C: developers' name PACKET2 (the prototype's older builds, printer library at 2C:6F46, the code the same; alias, I
 ; for this ROM, owner 2026-11-23); PRINT header bytes
 Prn_PktPrintHdr::
     db $02, $00, $04, $00
 
+
+; ================================================================================================================
+; Prn_PktDataEnd
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Prn_QueueData, Prn_QueueDataEnd
+; ================================================================================================================
 ; C: developers' name PACKET6 (the prototype's older builds, printer library at 2C:6F4A, the code the same; alias, I
 ; for this ROM, owner 2026-11-23); empty DATA packet (end of data)
 Prn_PktDataEnd::
     db $04, $00, $00, $00, $04, $00, $00, $00
 
+
+; ================================================================================================================
+; Prn_PktBreak
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Unused_Prn_QueueBreak
+; ================================================================================================================
 ; C: developers' name PACKET4 (the prototype's older builds, printer library at 2C:6F52, the code the same; alias, I
 ; for this ROM, owner 2026-11-23)
 Prn_PktBreak::
     db $08, $00, $00, $00, $08, $00, $00, $00
 
+
+; ================================================================================================================
+; Prn_PktInquiry
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Prn_QueueInquiry
+; ================================================================================================================
 ; C: developers' name PACKET5 (the prototype's older builds, printer library at 2C:6F5A, the code the same; alias, I
 ; for this ROM, owner 2026-11-23)
 Prn_PktInquiry::
     db $0f, $00, $00, $00, $0f, $00, $00, $00
 
+
+; ================================================================================================================
+; Prn_QueueInit
+; -- cross-references, generated from the code --
+; Called by: Prn_SendInit
+; ================================================================================================================
 ; C: developers' name PREPAREPACKET1 (the prototype's older builds, printer library at 2C:6F62, the code the same;
 ; alias, I for this ROM, owner 2026-11-23)
 Prn_QueueInit::
@@ -5412,6 +6758,16 @@ Prn_QueueInit::
     jp Prn_QueuePacket                            ; $1BA1
 
 
+
+; ================================================================================================================
+; Prn_QueuePrint
+; -- cross-references, generated from the code --
+; Called by: Prn_SendPrint
+; Calls: Mem_Copy, Prn_AddToChecksumDE, Prn_QueuePacket
+; Reads: wPrintIntensity, wPrnMargin, wPrnPalette, wPrnSheets
+; Writes: wPrnPktBuf
+; Takes the address of: wPrnPktBuf
+; ================================================================================================================
 ; C: developers' name PREPAREPACKET2 (the prototype's older builds, printer library at 2C:6F6F, the code 83 % the
 ; same; alias, I for this ROM, owner 2026-11-23); builds the PRINT body from sheets / margin / palette / intensity
 Prn_QueuePrint::
@@ -5447,6 +6803,12 @@ Prn_QueuePrint::
     ret                                           ; $1BF3
 
 
+
+; ================================================================================================================
+; Prn_AddToChecksumDE
+; -- cross-references, generated from the code --
+; Called by: Prn_QueuePrint
+; ================================================================================================================
 ; C: DE += A
 Prn_AddToChecksumDE::
     add e                                         ; $1BF4
@@ -5457,6 +6819,16 @@ Prn_AddToChecksumDE::
     ret                                           ; $1BFA
 
 
+
+; ================================================================================================================
+; Prn_QueueData
+; -- cross-references, generated from the code --
+; Called by: Prn_SendData_QueueAndStart
+; Calls: Prn_QueuePacket
+; Reads: wPrnBandCompFlag
+; Writes: wPrnDataLen, wPrnDataPtr, wPrnPktBuf
+; Takes the address of: wPrnPktBuf
+; ================================================================================================================
 ; C: developers' name PREPAREPACKET3 (the prototype's older builds, printer library at 2C:6FC9, the code the same;
 ; alias, I for this ROM, owner 2026-11-23)
 Prn_QueueData::
@@ -5486,6 +6858,12 @@ Prn_QueueData::
     ret                                           ; $1C2E
 
 
+
+; ================================================================================================================
+; Unused_Prn_QueueBreak
+; -- cross-references, generated from the code --
+; Called by: Prn_SendBreak_Dead
+; ================================================================================================================
 ; C: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).
 Unused_Prn_QueueBreak::
     ld a, $04                                     ; $1C2F
@@ -5495,6 +6873,12 @@ Unused_Prn_QueueBreak::
     jp Prn_QueuePacket                            ; $1C39
 
 
+
+; ================================================================================================================
+; Prn_QueueInquiry
+; -- cross-references, generated from the code --
+; Called by: Prn_SendInquiry
+; ================================================================================================================
 ; C: developers' name PREPAREPACKET5 (the prototype's older builds, printer library at 2C:700A, the code the same;
 ; alias, I for this ROM, owner 2026-11-23)
 Prn_QueueInquiry::
@@ -5505,6 +6889,12 @@ Prn_QueueInquiry::
     jp Prn_QueuePacket                            ; $1C46
 
 
+
+; ================================================================================================================
+; Prn_QueueDataEnd
+; -- cross-references, generated from the code --
+; Called by: Prn_SendData_RetBusy
+; ================================================================================================================
 ; C: developers' name PREPAREPACKET6 (the prototype's older builds, printer library at 2C:7017, the code 91 % the
 ; same; alias, I for this ROM, owner 2026-11-23)
 Prn_QueueDataEnd::
@@ -5515,11 +6905,26 @@ Prn_QueueDataEnd::
     jp Prn_QueuePacket                            ; $1C53
 
 
+
+; ================================================================================================================
+; Unused_Prn_Ret
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).
 Unused_Prn_Ret::
     ret                                           ; $1C56
 
 
+
+; ================================================================================================================
+; Prn_StartTransmit
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SendBreak_Dead, Prn_SendData_QueueAndStart, Prn_SendData_RetBusy, Prn_SendInit,
+;     Prn_SendInquiry, Prn_SendPrint
+; Reads: wPrnPktType, wPrnState
+; Writes: wPrnLastType, wPrnState, wPrnTxBusy, wPrnTxIdx, wPrnTxPhase
+; ================================================================================================================
 ; C: developers' name STARTSTRINGTRANS (the prototype's older builds, printer library at 2C:7025, the code the same;
 ; alias, I for this ROM, owner 2026-11-23); starts the queued packet and sends the first sync byte
 Prn_StartTransmit::
@@ -5563,6 +6968,16 @@ jr_000_1c74:
     ret                                           ; $1C92
 
 
+
+; ================================================================================================================
+; Sgb_SendPacket
+; -- cross-references, generated from the code --
+; Called by: Sgb_MaskCancel, Sgb_MaskFreeze, Sgb_Probe, Sgb_Probe_Found, Sgb_SendInitSequence,
+;     Sgb_SendVramTransfer
+; Calls: Sgb_Delay
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: A = bank; HL = packets (16 bytes each
 Sgb_SendPacket::
     ldh [hBankTmp], a                             ; $1C93
@@ -5627,6 +7042,12 @@ jr_000_1cd7:
     ret                                           ; $1CDD
 
 
+
+; ================================================================================================================
+; Sgb_Delay
+; -- cross-references, generated from the code --
+; Called by: Sgb_Probe, Sgb_Probe_Found, Sgb_SendPacket
+; ================================================================================================================
 ; C
 Sgb_Delay::
     ld de, $1b58                                  ; $1CDE
@@ -5643,6 +7064,13 @@ jr_000_1ce1:
     ret                                           ; $1CE9
 
 
+
+; ================================================================================================================
+; Sgb_Probe
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart
+; Calls: Sgb_Delay, Sgb_SendPacket
+; ================================================================================================================
 ; C: MLT_REQ probe; carry set when a Super Game Boy answers
 Sgb_Probe::
     ld a, BANK(Sgb_MltReqPackets)                 ; $1CEA
@@ -5686,6 +7114,13 @@ Sgb_Probe::
     ret                                           ; $1D37
 
 
+
+; ================================================================================================================
+; Sgb_Probe_Found
+; -- cross-references, generated from the code --
+; Jumped to from: Sgb_Probe
+; Calls: Sgb_Delay, Sgb_SendPacket
+; ================================================================================================================
 ; C
 Sgb_Probe_Found::
     ld a, BANK(Sgb_MltReqPackets)                 ; $1D38
@@ -5696,6 +7131,15 @@ Sgb_Probe_Found::
     ret                                           ; $1D44
 
 
+
+; ================================================================================================================
+; Sgb_SendVramTransfer
+; -- cross-references, generated from the code --
+; Called by: Sgb_SendInitSequence
+; Calls: Delay_Frames_Busy, Mem_Copy, Sgb_SendPacket
+; Reads: hBankTmp, hBgpShadow, hLcdcShadow, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: copies the $1000 bytes following the packet to VRAM $8800 and sends the packet
 Sgb_SendVramTransfer::
     ldh [hBankTmp], a                             ; $1D45
@@ -5750,6 +7194,14 @@ jr_000_1d70:
     ret                                           ; $1D9C
 
 
+
+; ================================================================================================================
+; Sgb_SendInitSequence
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart
+; Calls: Delay_Frames_Busy, Sgb_MaskFreeze, Sgb_SendPacket, Sgb_SendVramTransfer
+; Reads: hSgbPresent
+; ================================================================================================================
 ; C: boot: after 120 frames sends the 0B:69E6.. packets then the border VRAM transfers; only when an SGB is present
 Sgb_SendInitSequence::
     ldh a, [hSgbPresent]                          ; $1D9D
@@ -5830,6 +7282,15 @@ Sgb_SendInitSequence::
     ret                                           ; $1E68
 
 
+
+; ================================================================================================================
+; Sgb_MaskFreeze
+; -- cross-references, generated from the code --
+; Called by: Sgb_SendInitSequence
+; Calls: Delay_Frames_Busy, Sgb_SendPacket
+; Reads: hSgbMaskActive, hSgbPresent
+; Writes: hSgbMaskActive
+; ================================================================================================================
 ; C: MASK_EN freeze ($B9 $01) once; sets sgb_mask_active
 Sgb_MaskFreeze::
     ldh a, [hSgbPresent]                          ; $1E69
@@ -5850,6 +7311,15 @@ Sgb_MaskFreeze::
     ret                                           ; $1E83
 
 
+
+; ================================================================================================================
+; Sgb_MaskCancel
+; -- cross-references, generated from the code --
+; Called by: Boot_EraseAllPrompt_Far, Mode19_State00_CopyrightScreens
+; Calls: Delay_Frames_Busy, Sgb_SendPacket
+; Reads: hSgbMaskActive, hSgbPresent
+; Writes: hSgbMaskActive
+; ================================================================================================================
 ; C: MASK_EN cancel ($B9 $00) if the freeze is on
 Sgb_MaskCancel::
     ldh a, [hSgbPresent]                          ; $1E84
@@ -5872,6 +7342,17 @@ Sgb_MaskCancel::
     ret                                           ; $1EA3
 
 
+
+; ================================================================================================================
+; Blit_SpriteToBg
+; -- cross-references, generated from the code --
+; Called by: Pen_Draw, Stamp_Commit
+; Calls: Blit_ApplyPatchList, Blit_BuildPatchList, Blit_ImagePass, Blit_MaskPass_SrcA, Blit_MaskPass_SrcB,
+;     Blit_PrepareMasks
+; Reads: hBlitFlagMaskFromA
+; Writes: hBlitFlagMaskFromA, hBlitFlagStride
+; Takes the address of: hBlitWidth
+; ================================================================================================================
 ; C: software sprite-to-BG blit; HL = 8-byte descriptor (width / height / source A / source B)
 Blit_SpriteToBg::
     push bc                                       ; $1EA4
@@ -5915,10 +7396,23 @@ jr_000_1ed6:
     ret                                           ; $1EDD
 
 
+
+; ================================================================================================================
+; Blit_MaskTbl_Copy_Dead
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: 16 bytes identical to 1FA2; no reader found
 Blit_MaskTbl_Copy_Dead::
     db $ff, $7f, $3f, $1f, $0f, $07, $03, $01, $ff, $80, $c0, $e0, $f0, $f8, $fc, $fe
 
+
+; ================================================================================================================
+; Blit_MakePatchEntry
+; -- cross-references, generated from the code --
+; Called by: Blit_BuildPatchList
+; ================================================================================================================
 ; C: computes the tile address for one cell through the row table 00:2170 and stores a patch record. L3 pass
 ; 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_MakePatchEntry::
@@ -5957,6 +7451,16 @@ Blit_MakePatchEntry::
     ret                                           ; $1F19
 
 
+
+; ================================================================================================================
+; Blit_BuildPatchList
+; -- cross-references, generated from the code --
+; Called by: Blit_SpriteToBg
+; Calls: Blit_MakePatchEntry
+; Reads: hBlitDstTiles, hBlitHeight, hBlitRows
+; Writes: hBlitDstTiles, hBlitRows
+; Takes the address of: hBlitWidth, wBlitPatchList
+; ================================================================================================================
 ; C: builds the 5-byte patch list at $C800 for the destination rectangle. L3 pass 2026-10-26: executed in BGB in 7
 ; replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_BuildPatchList::
@@ -6005,6 +7509,15 @@ jr_000_1f39:
     ret                                           ; $1F50
 
 
+
+; ================================================================================================================
+; Blit_PrepareMasks
+; -- cross-references, generated from the code --
+; Called by: Blit_SpriteToBg
+; Reads: hBlitFlagStride, hBlitWidth
+; Writes: hBlitLeftMask, hBlitRightMask, hBlitShiftPage, hBlitSrcTiles, hBlitStride
+; Takes the address of: hBlitWidth
+; ================================================================================================================
 ; C: derives the shift page and the left / right edge masks from the x offset and width. L3 pass 2026-10-26: executed
 ; in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_PrepareMasks::
@@ -6062,16 +7575,40 @@ jr_000_1f9d:
     ret                                           ; $1FA1
 
 
+
+; ================================================================================================================
+; Blit_LeftMaskTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Blit_PrepareMasks
+; ================================================================================================================
 ; C: 8 byte mask table indexed by x mod 8. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes
 ; 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_LeftMaskTbl::
     db $ff, $7f, $3f, $1f, $0f, $07, $03, $01
 
+
+; ================================================================================================================
+; Blit_RightMaskTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Blit_PrepareMasks
+; ================================================================================================================
 ; C: 9 byte mask table indexed by (x+w) mod 8. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus,
 ; modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_RightMaskTbl::
     db $ff, $80, $c0, $e0, $f0, $f8, $fc, $fe
 
+
+; ================================================================================================================
+; Blit_MaskPass_SrcB
+; -- cross-references, generated from the code --
+; Called by: Blit_SpriteToBg
+; Reads: hBlitDstTiles, hBlitLeftMask, hBlitRows, hBlitShiftPage, hBlitSrcB, hBlitSrcTiles, hBlitStride, hBlitTmp
+;     (+ 1 more)
+; Writes: hBlitTmp, hRomBankShadow
+; Takes the address of: hBlitLeftMask, hBlitRightMask, wBlitFirstAndMask
+; ================================================================================================================
 ; C: mask pass using source B as the explicit 1-bit mask
 Blit_MaskPass_SrcB::
     ldh a, [hBlitSrcB]                            ; $1FB2
@@ -6169,6 +7706,16 @@ jr_000_201b:
     ret                                           ; $2025
 
 
+
+; ================================================================================================================
+; Blit_MaskPass_SrcA
+; -- cross-references, generated from the code --
+; Called by: Blit_SpriteToBg
+; Reads: hBlitDstTiles, hBlitLeftMask, hBlitRows, hBlitShiftPage, hBlitSrcA, hBlitSrcTiles, hBlitStride, hBlitTmp
+;     (+ 1 more)
+; Writes: hBlitTmp, hRomBankShadow
+; Takes the address of: hBlitLeftMask, hBlitRightMask, wBlitFirstAndMask
+; ================================================================================================================
 ; C: mask pass deriving the mask from source A (OR of both planes)
 Blit_MaskPass_SrcA::
     ldh a, [hBlitSrcA]                            ; $2026
@@ -6269,6 +7816,15 @@ jr_000_2091:
     ret                                           ; $209B
 
 
+
+; ================================================================================================================
+; Blit_ImagePass
+; -- cross-references, generated from the code --
+; Called by: Blit_SpriteToBg
+; Reads: hBlitRows, hBlitSrcA, hRomBankShadow
+; Writes: hRomBankShadow
+; Takes the address of: wBlitFirstOrBytes
+; ================================================================================================================
 ; C: image pass (2-bit source A)
 Blit_ImagePass::
     ldh a, [hBlitSrcA]                            ; $209C
@@ -6284,6 +7840,15 @@ Blit_ImagePass::
     ld b, $08                                     ; $20AF
     ldh a, [hBlitRows]                            ; $20B1
 
+
+; ================================================================================================================
+; Blit_ImagePass_Loop
+; -- cross-references, generated from the code --
+; Reads: hBlitDstTiles, hBlitShiftPage, hBlitSrcTiles, hBlitStride, hBlitTmp
+; Writes: hBlitTmp, hRomBankShadow
+; Takes the address of: hBlitLeftMask, hBlitRightMask
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: loop top of the image pass: saves AF/HL, clears two bytes at DE, runs the next 8 lines (branch target; code read
 ; 2026-10-19)
 Blit_ImagePass_Loop::
@@ -6404,6 +7969,13 @@ jr_000_2131:
     ret                                           ; $213C
 
 
+
+; ================================================================================================================
+; Blit_ApplyPatchList
+; -- cross-references, generated from the code --
+; Called by: Blit_SpriteToBg
+; Takes the address of: wBlitPatchList
+; ================================================================================================================
 ; C: applies the $C800 patch list to the tile buffer
 Blit_ApplyPatchList::
     ld hl, wBlitPatchList                         ; $213D
@@ -6457,6 +8029,13 @@ jr_000_215d:
     pop hl                                        ; $216D
     jr jr_000_2140                                ; $216E
 
+
+; ================================================================================================================
+; Blit_TileRowPtrTbl
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; Address taken by: Blit_MakePatchEntry
+; ================================================================================================================
 ; C: 18 words: pointer to the VRAM address row of each tile row. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the
 ; organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_TileRowPtrTbl::
@@ -6479,10 +8058,26 @@ Blit_TileRowPtrTbl::
     dw Blit_TileAddrTbl + $280
     dw Blit_TileAddrTbl + $2A8
 
+
+; ================================================================================================================
+; Blit_TileAddrTbl
+; -- cross-references, generated from the code --
+; Data: binary (720 bytes, INCBIN)
+; Listed in: Blit_TileRowPtrTbl
+; ================================================================================================================
 ; C: 18 rows x 20 words: low/high byte of the VRAM address of each tile cell (2 bytes per entry). L3 pass 2026-10-26:
 ; read in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_TileAddrTbl::
     INCBIN "data/bank_00/Blit_TileAddrTbl.bin" ; $2194, 720 bytes
+
+; ================================================================================================================
+; Oam_AddMeta_B02_6E4B
+; -- cross-references, generated from the code --
+; Called by: Credits_DrawAnimSprite, Credits_DrawJitterSprites, DjTitle_DrawArrowDown2, DjTitle_DrawArrowLeft,
+;     DjTitle_DrawArrowLeft3, DjTitle_DrawArrowRight, DjTitle_DrawArrowRight3, DjTitle_DrawArrowUp2 (+ 17 more)
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: adds an OAM list from the pointer table 02:6E4B (A = index) at the OAM cursor; BC = Y/X offset
 Oam_AddMeta_B02_6E4B::
     push bc                                       ; $2464
@@ -6500,6 +8095,15 @@ Oam_AddMeta_B02_6E4B::
     ld hl, OamPtrTbl_B02_6E4B                     ; $2478
     jr Oam_AddMeta_Common                         ; $247B
 
+
+; ================================================================================================================
+; Oam_AddMeta_B02_5272
+; -- cross-references, generated from the code --
+; Called by: Ball_DrawMenuBall, Ball_MenuAnimA, Ball_MenuAnimB, Ball_MenuAnimC, Ball_MenuDrawCursor,
+;     CommentEditor_DrawCaret, CommentEditor_DrawGridCursor, CommentEditor_DrawTextCursor (+ 44 more)
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: same with the table 02:5272
 Oam_AddMeta_B02_5272::
     push bc                                       ; $247D
@@ -6517,6 +8121,16 @@ Oam_AddMeta_B02_5272::
     ld hl, OamPtrTbl_B02_5272                     ; $2491
     jr Oam_AddMeta_Common                         ; $2494
 
+
+; ================================================================================================================
+; Oam_AddMeta_B01_5D47
+; -- cross-references, generated from the code --
+; Called by: Ball_DrawHud, Ball_DrawObject, Ball_DrawPauseText, Ball_DrawPlayer, BorderPicker_DrawNumber,
+;     Compose_DrawJitter, DjEd_DrawEnvPeriodDigit, DjEd_DrawFieldCursor (+ 69 more)
+; Jumped to from: SpaceFever_DrawEnemySprite
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: same with the table 01:5D47 (246 entries)
 Oam_AddMeta_B01_5D47::
     push bc                                       ; $2496
@@ -6534,6 +8148,15 @@ Oam_AddMeta_B01_5D47::
     ld hl, OamPtrTbl_B01_5D47                     ; $24AA
     jr Oam_AddMeta_Common                         ; $24AD
 
+
+; ================================================================================================================
+; Oam_AddMeta_B01_4000
+; -- cross-references, generated from the code --
+; Called by: AlbumPage_DrawChoiceA, AlbumPage_DrawChoiceB, AlbumPage_DrawDown, AlbumPage_DrawUp,
+;     AnimEd_Ctx0_Decor_RowLoop, AnimEd_Ctx1_BorderSprite, AnimEd_Ctx1_Decor, AnimEd_Ctx2_BorderSprite (+ 59 more)
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: same with the table 01:4000 (249 entries)
 Oam_AddMeta_B01_4000::
     push bc                                       ; $24AF
@@ -6550,6 +8173,15 @@ Oam_AddMeta_B01_4000::
     ld [rROMB0], a                                ; $24C0
     ld hl, OamPtrTbl_B01_4000                     ; $24C3
 
+
+; ================================================================================================================
+; Oam_AddMeta_Common
+; -- cross-references, generated from the code --
+; Jumped to from: Oam_AddMeta_B01_5D47, Oam_AddMeta_B02_5272, Oam_AddMeta_B02_6E4B
+; Reads: hOamCursor
+; Writes: hOamCursor, hRomBankShadow
+; Takes the address of: wOamShadow
+; ================================================================================================================
 ; C: shared tail: copies 4-byte records (Y+C
 Oam_AddMeta_Common::
     add hl, de                                    ; $24C6
@@ -6593,6 +8225,14 @@ jr_000_24e4:
     ret                                           ; $24F0
 
 
+
+; ================================================================================================================
+; Oam_AddMetaTile_B02_6E4B_Dead
+; -- cross-references, generated from the code --
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: variant of the adder that also adds B to the tile number; unreferenced
 Oam_AddMetaTile_B02_6E4B_Dead::
     push bc                                       ; $24F1
@@ -6610,6 +8250,14 @@ Oam_AddMetaTile_B02_6E4B_Dead::
     ld hl, OamPtrTbl_B02_6E4B                     ; $2505
     jr jr_000_2553                                ; $2508
 
+
+; ================================================================================================================
+; Oam_AddMetaTile_B02_5272
+; -- cross-references, generated from the code --
+; Called by: Mode08_State15_CreditsScroll
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: variant that also adds B to the tile number (one caller 09:5046)
 Oam_AddMetaTile_B02_5272::
     push bc                                       ; $250A
@@ -6627,6 +8275,14 @@ Oam_AddMetaTile_B02_5272::
     ld hl, OamPtrTbl_B02_5272                     ; $251E
     jr jr_000_2553                                ; $2521
 
+
+; ================================================================================================================
+; Oam_AddMetaTile_B01_5D47_Dead
+; -- cross-references, generated from the code --
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: variant with tile offset; unreferenced
 Oam_AddMetaTile_B01_5D47_Dead::
     push bc                                       ; $2523
@@ -6644,6 +8300,15 @@ Oam_AddMetaTile_B01_5D47_Dead::
     ld hl, OamPtrTbl_B01_5D47                     ; $2537
     jr jr_000_2553                                ; $253A
 
+
+; ================================================================================================================
+; Oam_AddMetaTile_B01_4000_Dead
+; -- cross-references, generated from the code --
+; Reads: hOamCursor, hRomBankShadow
+; Writes: hOamCursor, hRomBankShadow
+; Takes the address of: wOamShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: variant with tile offset; unreferenced
 Oam_AddMetaTile_B01_4000_Dead::
     push bc                                       ; $253C
@@ -6706,6 +8371,16 @@ jr_000_2576:
     ret                                           ; $2582
 
 
+
+; ================================================================================================================
+; Img_ReduceToThumbnail
+; -- cross-references, generated from the code --
+; Called by: Photo_SaveShot_Far, Photo_StoreImage_Far
+; Calls: Img_PackQuadBits, Img_PairLookup
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; Takes the address of: wReducerAccum
+; ================================================================================================================
 ; C: photo -> 32x28 thumbnail (4x4 blocks with the quantizer); callers 02:472C / 02:47ED
 Img_ReduceToThumbnail::
     push bc                                       ; $2583
@@ -6835,6 +8510,12 @@ jr_000_2617:
     ret                                           ; $261A
 
 
+
+; ================================================================================================================
+; Img_PairLookup
+; -- cross-references, generated from the code --
+; Called by: Img_ReduceToThumbnail
+; ================================================================================================================
 ; C: two bytes through the table at $37xx -> one 2-bit value (b + 2*c). L3 pass 2026-10-26: executed in BGB in 3
 ; replay(s) of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Img_PairLookup::
@@ -6858,6 +8539,12 @@ Img_PairLookup::
     ret                                           ; $2630
 
 
+
+; ================================================================================================================
+; Img_PackQuadBits
+; -- cross-references, generated from the code --
+; Called by: Img_ReduceToThumbnail
+; ================================================================================================================
 ; C: packs four rows of 2-bit values into BC after adding the dither offsets D / E. L3 pass 2026-10-26: executed in
 ; BGB in 3 replay(s) of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Img_PackQuadBits::
@@ -6889,6 +8576,14 @@ jr_000_2636:
     ret                                           ; $2655
 
 
+
+; ================================================================================================================
+; Img_ReduceTo64x56
+; -- cross-references, generated from the code --
+; Called by: AnimEd_PreviewTick, Print_IdleThumbnailRefresh
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: photo -> 64x56 preview at $C000
 Img_ReduceTo64x56::
     push bc                                       ; $2656
@@ -6921,11 +8616,27 @@ jr_000_2675:
     ld l, c                                       ; $2677
     ld c, $07                                     ; $2678
 
+
+; ================================================================================================================
+; Img_ReduceTo64x56_RowLoop
+; -- cross-references, generated from the code --
+; Jumped to from: Img_ReduceTo64x56_ColLoop
+; ================================================================================================================
 ; C: row-group loop top of the 64x56 reducer (B = 2, C = 8 reloaded) (branch target; code read 2026-10-19)
 Img_ReduceTo64x56_RowLoop::
     push bc                                       ; $267A
     ld b, $02                                     ; $267B
 
+
+; ================================================================================================================
+; Img_ReduceTo64x56_ColLoop
+; -- cross-references, generated from the code --
+; Calls: Img_CombineNibbleMap, Img_QuantizeBlockDither
+; Reads: hKeysHeld, wReducerResult
+; Writes: hRomBankShadow
+; Takes the address of: wReducerAccum
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: column loop top of the 64x56 reducer (C = 8 reloaded, B counts down) (branch target; code read 2026-10-19)
 Img_ReduceTo64x56_ColLoop::
     ld c, $08                                     ; $267D
@@ -7069,6 +8780,14 @@ jr_000_272f:
     ret                                           ; $2733
 
 
+
+; ================================================================================================================
+; Img_ReduceQuadrantTo4x4Tiles
+; -- cross-references, generated from the code --
+; Called by: Compose_LoadQuad0, Compose_LoadQuad1, Compose_LoadQuad2, Compose_LoadQuad3
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: quadrant -> 4x4 tile grid at $C000-$C0FF
 Img_ReduceQuadrantTo4x4Tiles::
     push bc                                       ; $2734
@@ -7101,11 +8820,27 @@ jr_000_2753:
     ld l, c                                       ; $2755
     ld c, $04                                     ; $2756
 
+
+; ================================================================================================================
+; Img_ReduceQuadrantTo4x4Tiles_RowLoop
+; -- cross-references, generated from the code --
+; Jumped to from: Img_ReduceQuadrantTo4x4Tiles_ColLoop
+; ================================================================================================================
 ; C: row-group loop top of the quadrant reducer (B = 2, C = 4 reloaded) (branch target; code read 2026-10-19)
 Img_ReduceQuadrantTo4x4Tiles_RowLoop::
     push bc                                       ; $2758
     ld b, $02                                     ; $2759
 
+
+; ================================================================================================================
+; Img_ReduceQuadrantTo4x4Tiles_ColLoop
+; -- cross-references, generated from the code --
+; Calls: Img_CombineNibbleMap, Img_QuantizeBlockRound
+; Reads: wReducerResult
+; Writes: hRomBankShadow
+; Takes the address of: wReducerAccum
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: column loop top of the quadrant reducer (C = 4 reloaded, B counts down) (branch target; code read 2026-10-19)
 Img_ReduceQuadrantTo4x4Tiles_ColLoop::
     ld c, $04                                     ; $275B
@@ -7228,6 +8963,14 @@ jr_000_27f0:
     ret                                           ; $27F3
 
 
+
+; ================================================================================================================
+; Img_ReduceHalfTo224Wide
+; -- cross-references, generated from the code --
+; Called by: Compose_LoadHalf0, Compose_LoadHalf1
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: 2:1 reduction to $C000-$C1BF (6 callers in bank 06). L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the
 ; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Img_ReduceHalfTo224Wide::
@@ -7261,6 +9004,16 @@ jr_000_2813:
     ld l, c                                       ; $2815
     ld c, $07                                     ; $2816
 
+
+; ================================================================================================================
+; Img_ReduceHalfTo224Wide_RowLoop
+; -- cross-references, generated from the code --
+; Calls: Img_CombineNibbleMap, Img_QuantizeBlockRound
+; Reads: wReducerResult
+; Writes: hRomBankShadow
+; Takes the address of: wReducerAccum
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: row-group loop top of the half-size reducer (B = 2, C = 8) (branch target; code read 2026-10-19)
 Img_ReduceHalfTo224Wide_RowLoop::
     push bc                                       ; $2818
@@ -7371,6 +9124,13 @@ jr_000_2898:
     ret                                           ; $289B
 
 
+
+; ================================================================================================================
+; Img_CombineNibbleMap
+; -- cross-references, generated from the code --
+; Called by: Img_ReduceHalfTo224Wide_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop, Img_ReduceTo64x56_ColLoop
+; Writes: wReducerResult
+; ================================================================================================================
 ; C: maps the nibbles of two bytes through the 16-entry table at 00:36F0 -> $D000 / $D001
 Img_CombineNibbleMap::
     push bc                                       ; $289C
@@ -7415,6 +9175,12 @@ Img_CombineNibbleMap::
     ret                                           ; $28D7
 
 
+
+; ================================================================================================================
+; Img_QuantizeBlockRound
+; -- cross-references, generated from the code --
+; Called by: Img_ReduceHalfTo224Wide_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop
+; ================================================================================================================
 ; C: adds 2 and keeps 2-bit level planes of an 8x2 block. L3 pass 2026-10-26: executed in BGB in 19 replay(s) of the
 ; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Img_QuantizeBlockRound::
@@ -7466,6 +9232,12 @@ jr_000_28e1:
     ret                                           ; $2924
 
 
+
+; ================================================================================================================
+; Img_QuantizeBlockDither
+; -- cross-references, generated from the code --
+; Called by: Img_ReduceTo64x56_ColLoop
+; ================================================================================================================
 ; C: same with the dither offsets D / E. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus,
 ; modes 12 1E (roms/jp_rev_a/experiments/l3_names/)
 Img_QuantizeBlockDither::
@@ -7521,6 +9293,12 @@ jr_000_296a:
     ret                                           ; $296E
 
 
+
+; ================================================================================================================
+; Thumb_DrawFrame
+; -- cross-references, generated from the code --
+; Called by: Photo_SaveShot_Far, Photo_StoreImage_Far
+; ================================================================================================================
 ; C: draws the thumbnail frame and the bottom line at pixel row 27. L3 pass 2026-10-26: executed in BGB in 3 replay(s)
 ; of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Thumb_DrawFrame::
@@ -7646,6 +9424,12 @@ jr_000_29e0:
     ret                                           ; $29F8
 
 
+
+; ================================================================================================================
+; Thumb_DrawCopyBadge
+; -- cross-references, generated from the code --
+; Called by: Photo_SaveCopy_Far, Photo_StoreImage_Far
+; ================================================================================================================
 ; C: 6 records {row byte offset, OR mask, XOR mask}: for the two bytes at DE+offset sets bits 7-2 to (b OR $FC) XOR
 ; mask, which draws a white C cut out of a black 6 x 6 block on tile rows 1-6 of the tile at D:E (D = $CE from
 ; 02:47FE); only called when the work-buffer copy flag $CF33 is not 0 (album ...
@@ -7675,12 +9459,28 @@ jr_000_29fe:
     ret                                           ; $2A10
 
 
+
+; ================================================================================================================
+; Thumb_CopyBadgeTbl
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: Thumb_DrawCopyBadge
+; ================================================================================================================
 ; C: 6 x 3 bytes {offset, OR mask $FC, XOR mask}: 02 FC 30 / 04 FC 48 / 06 FC 40 / 08 FC 48 / 0A FC 30 / 0C FC 00 =
 ; the rows of the copy badge
 Thumb_CopyBadgeTbl::
     db $02, $fc, $30, $04, $fc, $48, $06, $fc, $40, $08, $fc, $48, $0a, $fc, $30, $0c
     db $fc, $00
 
+
+; ================================================================================================================
+; Snd_Init_Tramp
+; -- cross-references, generated from the code --
+; Called by: Boot_ColdStart, Boot_SoftReset
+; Calls: Snd_InitEntry
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: calls 1F:7FF6 (sound init) from bank 0. L3 pass 2026-10-26: executed in BGB in 204 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Snd_Init_Tramp::
@@ -7696,6 +9496,15 @@ Snd_Init_Tramp::
     ret                                           ; $2A36
 
 
+
+; ================================================================================================================
+; Snd_Tick_Tramp
+; -- cross-references, generated from the code --
+; Called by: Irq_VBlank
+; Calls: Snd_TickEntry
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: calls the sound tick 1F:7FF0 from the timer-or-frame hook 00:0333
 Snd_Tick_Tramp::
     ldh a, [hRomBankShadow]                       ; $2A37
@@ -7710,6 +9519,15 @@ Snd_Tick_Tramp::
     ret                                           ; $2A4A
 
 
+
+; ================================================================================================================
+; Snd_PlayFromList
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Input, HotSpot_PlayJingle, HotSpotEd_PreviewSound, Mode13_State00_Init,
+;     Mode13_State01_MusicSelect, Mode13_State03_PlayPrepare, Mode20_State03_GameStart, Mode20_State07_Pause (+ 2
+;     more)
+; Writes: wSndMusicReq, wSndSfx1, wSndSfx3, wSndSfx4
+; ================================================================================================================
 ; C: HL = list of {sound
 Snd_PlayFromList::
     push bc                                       ; $2A4B
@@ -7760,30 +9578,69 @@ jr_000_2a7a:
     ret                                           ; $2A7B
 
 
+
+; ================================================================================================================
+; Snd_Sfx1
+; -- cross-references, generated from the code --
+; Called by: Ball_StepObjects, Mode00_State01_Item0_Shoot, Mode00_State02_Item1_View, Mode00_State03_Item2_Arcade,
+;     Mode01_State01_MenuPageA, Mode01_State04_MenuPageB, Mode01_State07_MenuPageC, Mode02_State01_Choose (+ 31
+;     more)
+; Writes: wSndSfx1
+; ================================================================================================================
 ; C: A -> $DD60 (channel 1 effect)
 Snd_Sfx1::
     ld [wSndSfx1], a                              ; $2A7C
     ret                                           ; $2A7F
 
 
+
+; ================================================================================================================
+; Snd_Sfx3
+; -- cross-references, generated from the code --
+; Writes: wSndSfx3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: A -> $DD70 (channel 3 effect)
 Snd_Sfx3::
     ld [wSndSfx3], a                              ; $2A80
     ret                                           ; $2A83
 
 
+
+; ================================================================================================================
+; Snd_Sfx4
+; -- cross-references, generated from the code --
+; Writes: wSndSfx4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: A -> $DD78 (channel 4 effect)
 Snd_Sfx4::
     ld [wSndSfx4], a                              ; $2A84
     ret                                           ; $2A87
 
 
+
+; ================================================================================================================
+; Snd_Music
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: A -> $DD68 (song / jingle request)
 Snd_Music::
     ld [wSndMusicReq], a                          ; $2A88
     ret                                           ; $2A8B
 
 
+
+; ================================================================================================================
+; Snd_KeyBlips
+; -- cross-references, generated from the code --
+; Called by: Mode14_State05_OptionDither, Mode14_State06_OptionShutterSound, Mode14_State07_OptionFlipEffect,
+;     Mode14_State08_OptionPalette, Shoot_Options_ReadKeysA, Shoot_Options_ReadKeysB, Shoot_Options_ReadKeysC,
+;     Shoot_Options_ReadKeysD
+; Reads: hKeysHeld
+; ================================================================================================================
 ; C: plays a blip for each held key (menus of bank 06)
 Snd_KeyBlips::
     push af                                       ; $2A8C
@@ -7840,6 +9697,14 @@ jr_000_2ae7:
     ret                                           ; $2AE8
 
 
+
+; ================================================================================================================
+; Link_SerialIrq
+; -- cross-references, generated from the code --
+; Reads: wLnkConnected, wLnkInfoTx, wLnkInitiator, wLnkStage
+; Writes: wLnkFlag55, wLnkInitiator, wLnkStage, wLnkTurn
+; Listed in: Irq_Serial_HandlerTable
+; ================================================================================================================
 ; C: serial interrupt handler of the camera link (stages: hello / info / command / data)
 Link_SerialIrq::
     push af                                       ; $2AE9
@@ -7896,6 +9761,14 @@ jr_000_2b2d:
     jp Link_Irq_StartTimer                        ; $2B37
 
 
+
+; ================================================================================================================
+; Link_Irq_InfoStage
+; -- cross-references, generated from the code --
+; Jumped to from: Link_SerialIrq
+; Reads: wLnkInfoRx, wLnkInfoTx, wLnkInitiator, wLnkOwnCount, wLnkPeerCount, wLnkTurn
+; Writes: wLnkAbortReason, wLnkConnected, wLnkEnded, wLnkIndex, wLnkInfoRx, wLnkPeerCount, wLnkRoleRx, wLnkTurn
+; ================================================================================================================
 ; C: stage 0 byte after the hello: role decision from the info bytes
 Link_Irq_InfoStage::
     ldh a, [rSB]                                  ; $2B3A
@@ -7981,6 +9854,14 @@ jr_000_2ba4:
     jp Link_Irq_Exit                              ; $2BC3
 
 
+
+; ================================================================================================================
+; Link_Irq_Connected
+; -- cross-references, generated from the code --
+; Jumped to from: Link_SerialIrq
+; Reads: wLnkCancelSent, wLnkCmdRx, wLnkCmdTx, wLnkInitiator, wLnkReadySent, wLnkReadyTx, wLnkStage
+; Writes: wLnkCancelSent, wLnkCmdRx, wLnkHalfDone, wLnkPages, wLnkReadySent, wLnkReadyTx, wLnkSlot, wLnkStage
+; ================================================================================================================
 ; C: connected: bulk data / sync exchange. L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:08,
 ; link_exchange 0E:0B, link_exchange 0E:10, link_exchange 0E:12 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_Irq_Connected::
@@ -8112,6 +9993,14 @@ jr_000_2c7f:
     jp Link_Irq_StartTimer                        ; $2C85
 
 
+
+; ================================================================================================================
+; Link_Irq_BulkData
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_Connected
+; Reads: wLnkIndex, wLnkPages, wLnkRxBase, wLnkTxBase
+; Writes: wLnkIndex
+; ================================================================================================================
 ; C: bulk transfer: stores each received byte at [DC48:DC49] + index
 Link_Irq_BulkData::
     ld a, [wLnkRxBase]                            ; $2C88
@@ -8152,6 +10041,14 @@ jr_000_2ca0:
     cp $10                                        ; $2CC3
     jr z, Link_Irq_Abort                          ; $2CC5
 
+
+; ================================================================================================================
+; Link_Irq_HalfDone
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_Connected
+; Reads: wLnkInitiator
+; Writes: wLnkCmdArmed, wLnkCmdRx, wLnkCmdTx, wLnkHalfDone, wLnkIndex, wLnkPages, wLnkStage, wLnkTurn
+; ================================================================================================================
 ; C: end of one direction
 Link_Irq_HalfDone::
     xor a                                         ; $2CC7
@@ -8171,11 +10068,26 @@ Link_Irq_HalfDone::
     ld [wLnkTurn], a                              ; $2CEA
     jr Link_Irq_Exit                              ; $2CED
 
+
+; ================================================================================================================
+; Link_Irq_Abort
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_BulkData, Link_Irq_InfoStage
+; Writes: wLnkCmdRx
+; ================================================================================================================
 ; C: exchange refused or cancelled: reset
 Link_Irq_Abort::
     xor a                                         ; $2CEF
     ld [wLnkCmdRx], a                             ; $2CF0
 
+
+; ================================================================================================================
+; Link_Irq_Abort_ClearState
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_Connected
+; Writes: wLnkCancelSent, wLnkCmdArmed, wLnkCmdTx, wLnkConnected, wLnkEnded, wLnkFlag55, wLnkIndex, wLnkInitiator
+;     (+ 6 more)
+; ================================================================================================================
 ; C: A = 0 on both paths: clears the link state bytes DC43-DC5E and SB/SC, sets DC4C/DC4D = $FF, masks the serial and
 ; timer interrupts (IE and $F3), DC4E = 1, then Link_Irq_Exit (branch target; code read 2026-10-19)
 Link_Irq_Abort_ClearState::
@@ -8205,6 +10117,14 @@ Link_Irq_Abort_ClearState::
     ld [wLnkEnded], a                             ; $2D30
     jr Link_Irq_Exit                              ; $2D33
 
+
+; ================================================================================================================
+; Link_Irq_StartTimer
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_BulkData, Link_Irq_Connected, Link_SerialIrq
+; Reads: wLnkTurn
+; Writes: wLnkTurn
+; ================================================================================================================
 ; C: re-arms the timer for the next byte. L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:01,
 ; link_exchange 0E:08, link_exchange 0E:0B, link_exchange 0E:10 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_Irq_StartTimer::
@@ -8220,6 +10140,13 @@ Link_Irq_StartTimer::
     ld a, $06                                     ; $2D47
     ldh [rTAC], a                                 ; $2D49
 
+
+; ================================================================================================================
+; Link_Irq_Exit
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_Abort_ClearState, Link_Irq_HalfDone, Link_Irq_InfoStage, Link_Irq_StartTimer,
+;     Link_SerialIrq
+; ================================================================================================================
 ; C: pops and reti
 Link_Irq_Exit::
     pop hl                                        ; $2D4B
@@ -8229,6 +10156,12 @@ Link_Irq_Exit::
     reti                                          ; $2D4F
 
 
+
+; ================================================================================================================
+; Link_TimerIrq
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Timer
+; ================================================================================================================
 ; C: timer interrupt: restarts the serial transfer as master
 Link_TimerIrq::
     push af                                       ; $2D50
@@ -8242,6 +10175,15 @@ Link_TimerIrq::
     reti                                          ; $2D5E
 
 
+
+; ================================================================================================================
+; Link_Init
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State01_Handshake
+; Writes: wLnkAbortReason, wLnkAlbumFull, wLnkCancelSent, wLnkCmdArmed, wLnkCmdRx, wLnkCmdTx, wLnkConnected,
+;     wLnkEnded (+ 17 more)
+; Takes the address of: wLinkBuffer
+; ================================================================================================================
 ; C: reset of the link variables and enable of the serial + timer interrupts
 Link_Init::
     ld a, $10                                     ; $2D5F
@@ -8294,6 +10236,14 @@ Link_Init::
     ret                                           ; $2DD7
 
 
+
+; ================================================================================================================
+; Link_Stop
+; -- cross-references, generated from the code --
+; Called by: Mode0E_LeaveToLinkMenu, Mode0E_State01_Handshake
+; Reads: wLnkStage
+; Writes: wLnkPages
+; ================================================================================================================
 ; C: tear-down; disables the serial + timer interrupts when stage = 0
 Link_Stop::
     xor a                                         ; $2DD8
@@ -8311,6 +10261,14 @@ Link_Stop::
     ret                                           ; $2DEC
 
 
+
+; ================================================================================================================
+; Link_SendHello29
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State01_Handshake
+; Reads: wLnkAlbumFull, wLnkOwnCount, wLnkStage
+; Writes: wLnkInfoTx, wLnkInitiator
+; ================================================================================================================
 ; C: sends the hello byte $29 as initiator
 Link_SendHello29::
     ld a, [wLnkStage]                             ; $2DED
@@ -8336,6 +10294,15 @@ jr_000_2dfa:
     ret                                           ; $2E0D
 
 
+
+; ================================================================================================================
+; Link_QueueCommand
+; -- cross-references, generated from the code --
+; Called by: LinkPick_Substate1_Browse, Mode0E_State06_ExchangeSetup
+; Reads: wLnkCmdArmed, wLnkCmdTx, wLnkInitiator, wLnkSlot, wLnkTurn
+; Writes: wLnkCmdArmed, wLnkCmdTx, wLnkTxBase
+; Takes the address of: wLinkBuffer
+; ================================================================================================================
 ; C: sends the command byte $40 + slot (or the $EF cancel)
 Link_QueueCommand::
     ld a, [wLnkInitiator]                         ; $2E0E
@@ -8372,6 +10339,15 @@ jr_000_2e39:
     ret                                           ; $2E40
 
 
+
+; ================================================================================================================
+; Link_QueuePageRequest
+; -- cross-references, generated from the code --
+; Called by: LinkPick_RequestRemotePage
+; Reads: wLnkCmdArmed, wLnkInitiator, wLnkSlot
+; Writes: wLnkCmdArmed, wLnkCmdTx, wLnkTxBase
+; Takes the address of: wLinkBuffer
+; ================================================================================================================
 ; C: sends the command byte $80 + slot
 Link_QueuePageRequest::
     ld a, [wLnkInitiator]                         ; $2E41
@@ -8398,6 +10374,14 @@ Link_QueuePageRequest::
     ret                                           ; $2E67
 
 
+
+; ================================================================================================================
+; Link_UpdateInfoByte
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State01_Handshake
+; Reads: wLnkAlbumFull, wLnkConnected, wLnkInfoTx, wLnkOwnCount
+; Writes: wLnkInfoTx
+; ================================================================================================================
 ; C: ORs own photo count / album-full bits into the info byte
 Link_UpdateInfoByte::
     ld a, [wLnkInfoTx]                            ; $2E68
@@ -8419,6 +10403,12 @@ jr_000_2e74:
     ret                                           ; $2E81
 
 
+
+; ================================================================================================================
+; Unused_Delay_BC
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
 ; README 13.6).
 Unused_Delay_BC::
@@ -8430,10 +10420,28 @@ Unused_Delay_BC::
     ret                                           ; $2E87
 
 
+
+; ================================================================================================================
+; Unused_Str_MainPass
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: ASCII 'MAIN PASS',0 right after Delay_BC; no immediate load of its address in the trace
 Unused_Str_MainPass::
     db "MAIN PASS", $00
 
+
+; ================================================================================================================
+; Main_Entry
+; -- cross-references, generated from the code --
+; Calls: Cam_BootSelfTest_Entry, Mem_CopyFromBank
+; Reads: wPhotoCount
+; Writes: hFarcallAArg, hKeyRepeatDelay, hKeyRepeatPeriod, wBurstPhotos, wMenuItem, wMenuSelUpper, wMenuUpCol,
+;     wMode (+ 17 more)
+; Takes the address of: wCategoryPosB, wCompose4Cursor, wMode1CursorA
+; Address taken by: Boot_ColdStart, Boot_SoftReset
+; ================================================================================================================
 ; C: far-jumped from the reset code; runs the self-test
 Main_Entry::
     ld a, $0b                                     ; $2E92
@@ -8505,6 +10513,13 @@ jr_000_2ec7:
     xor a                                         ; $2F29
     ld [wPhotoIndex], a                           ; $2F2A
 
+
+; ================================================================================================================
+; Main_Loop
+; -- cross-references, generated from the code --
+; Jumped to from: Main_Entry
+; Calls: Joy_ClearSticky, Mode_Dispatch, Oam_HideUnused
+; ================================================================================================================
 ; C: mode dispatcher + OAM hide + sticky keys + wait vblank
 Main_Loop::
     call Mode_Dispatch                            ; $2F2D
@@ -8513,11 +10528,26 @@ Main_Loop::
     rst Rst08_WaitVBlank                          ; $2F36
     jr Main_Loop                                  ; $2F37
 
+
+; ================================================================================================================
+; Mode_Dispatch
+; -- cross-references, generated from the code --
+; Called by: Main_Loop
+; Calls: Call_InlineTable3
+; Reads: wMode
+; ================================================================================================================
 ; C: A = mode; 3-byte entries {lo
 Mode_Dispatch::
     ld a, [wMode]                                 ; $2F39
     call Call_InlineTable3                        ; $2F3C
 
+
+; ================================================================================================================
+; Mode_Table
+; -- cross-references, generated from the code --
+; Data: 102 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 34 entries of {lo
 Mode_Table::
     dwb Mode00_MainMenu
@@ -8555,11 +10585,29 @@ Mode_Table::
     dwb Mode20_Ball
     dwb Mode21_RunRunRun
 
+
+; ================================================================================================================
+; Slide_ScyDeltaTbl
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Mode09_State02_PhotoArrows, Mode0A_State04_PhotoArrows, Mode0D_State02_OptionsMenu,
+;     Mode12_State07_ToolsSlideIn, Mode12_State08_ToolsMenu, Mode14_State04_OptionsPage,
+;     Mode1C_State04_OptionsMenu, Mode1C_State06_OptionToggle
+; ================================================================================================================
 ; C: 16 signed deltas added to scroll Y per frame for the popup slide (03:43EF). L3 pass 2026-10-26: read in BGB in 91
 ; replay(s) of the organic corpus, modes 09 0A 12 14 1C (roms/jp_rev_a/experiments/l3_names/)
 Slide_ScyDeltaTbl::
     db $ff, $fa, $f7, $fa, $ff, $03, $04, $03, $00, $ff, $fe, $ff, $00, $00, $01, $00
 
+
+; ================================================================================================================
+; Mode09_State03_PageLeft_Tbl2FB5
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; Address taken by: Mode09_State03_PageLeft_SlideOut, Mode09_State04_PageRight, Mode09_State05_PageUp,
+;     Mode09_State06_PageDown, Mode0A_State05_PageLeft_SlideOut, Mode0A_State06_PageRight, Mode0A_State07_PageUp,
+;     Mode0A_State08_PageDown (+ 7 more)
+; ================================================================================================================
 ; C: auto: 48 bytes, bytes; referenced by Mode09_State03_PageLeft, Mode09_State04_PageRight, Mode09_State05_PageUp. L3
 ; pass 2026-10-26: read in BGB in 66 replay(s) of the organic corpus, modes 09 0A 14
 ; (roms/jp_rev_a/experiments/l3_names/)
@@ -8568,6 +10616,15 @@ Mode09_State03_PageLeft_Tbl2FB5::
     db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $00, $00, $04, $04
     db $02, $02, $02, $02, $00, $00, $fd, $fd, $fd, $fd, $fe, $fe, $fe, $fe, $fe, $fe
 
+
+; ================================================================================================================
+; Slide_WyDeltaTbl
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; Address taken by: AnimEd_WindowSlideIn, AnimEd_WindowSlideOut, CommentEditor_SlidePanelIn,
+;     CommentEditor_SlidePanelOut, DjPanel_SlideIn, DjPanel_SlideOut, HotSpotEd_DialogSlideIn,
+;     HotSpotEd_DialogSlideOut (+ 8 more)
+; ================================================================================================================
 ; C: 36 deltas added to window Y per frame for the window slide (03:5F55). L3 pass 2026-10-26: read in BGB in 25
 ; replay(s) of the organic corpus, modes 10 11 12 1A (roms/jp_rev_a/experiments/l3_names/)
 Slide_WyDeltaTbl::
@@ -8575,12 +10632,26 @@ Slide_WyDeltaTbl::
     db $ff, $fe, $fe, $ff, $00, $03, $03, $01, $00, $00, $00, $00, $ff, $00, $00, $01
     db $01, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Mode1D_PrintJob
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: print job state machine (the data transfer screen; TV with dancing figures); also called Transferring in the
 ; README
 Mode1D_PrintJob::
     ld a, [wState]                                ; $3015
     rst Rst18_JumpTable                           ; $3018
 
+
+; ================================================================================================================
+; Mode1D_StateTable
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 12 words for rst $18
 Mode1D_StateTable::
     dw Mode1D_State00_Init
@@ -8596,6 +10667,14 @@ Mode1D_StateTable::
     dw Mode1D_State0A_ErrorScreen
     dw Mode1D_State0B_Return
 
+
+; ================================================================================================================
+; Mode1D_State00_Init
+; -- cross-references, generated from the code --
+; Writes: hSerialHandlerIndex, wPrintAbortFlag, wPrintFirstPage, wPrintLastPage, wPrintPageNo, wPrintScriptOff,
+;     wPrnPollEnable
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: clears the print counters; enables the printer serial handler
 Mode1D_State00_Init::
     xor a                                         ; $3031
@@ -8616,6 +10695,14 @@ Mode1D_State00_Init::
     ret                                           ; $3058
 
 
+
+; ================================================================================================================
+; Mode1D_State01_LoadScreen
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Mode1D_DrawTvAnimation, Pal_FadeIn
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: loads the transfer screen graphics (banks $20 / $25)
 Mode1D_State01_LoadScreen::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $3059
@@ -8637,6 +10724,15 @@ Mode1D_State01_LoadScreen::
     ret                                           ; $30AA
 
 
+
+; ================================================================================================================
+; Mode1D_State02_SendInit
+; -- cross-references, generated from the code --
+; Calls: Mode1D_DrawTvAnimation, Mode1D_LoadProgressStep, Prn_SendInit
+; Reads: wPrnDevId
+; Writes: wPrintBandNo, wPrintLastBand, wPrintProgressAcc
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: sends INITIALIZE and checks the device id $81
 Mode1D_State02_SendInit::
     call Mode1D_DrawTvAnimation                   ; $30AB
@@ -8662,6 +10758,14 @@ Mode1D_State02_SendInit::
     ret                                           ; $30DC
 
 
+
+; ================================================================================================================
+; Mode1D_LoadProgressStep
+; -- cross-references, generated from the code --
+; Called by: Mode1D_State02_SendInit
+; Reads: wPrintLayoutType, wPrintPageNo
+; Writes: wPrintProgressStep
+; ================================================================================================================
 ; C: reads the progress step of the page from the table at 30F9
 Mode1D_LoadProgressStep::
     ld a, [wPrintLayoutType]                      ; $30DD
@@ -8682,11 +10786,28 @@ Mode1D_LoadProgressStep::
     ret                                           ; $30F8
 
 
+
+; ================================================================================================================
+; Mode1D_ProgressTbl
+; -- cross-references, generated from the code --
+; Data: 31 bytes
+; Address taken by: Mode1D_LoadProgressStep
+; ================================================================================================================
 ; C: per layout offsets then per page progress words
 Mode1D_ProgressTbl::
     db $05, $06, $0b, $12, $19, $5b, $00, $11, $01, $75, $00, $a3, $00, $75, $00, $75
     db $00, $75, $00, $75, $00, $66, $00, $66, $00, $66, $00, $66, $00, $5b, $00
 
+
+; ================================================================================================================
+; Mode1D_State03_BuildBand
+; -- cross-references, generated from the code --
+; Calls: Mode1D_CopyDescriptors, Mode1D_DrawTvAnimation, Mode1D_RenderBand
+; Reads: wPrintLayoutType, wPrintScriptOff
+; Writes: wPrintLastBand, wPrintScriptOff
+; Takes the address of: wPrintBandDesc, wPrintBandNo
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: copies the band descriptors of the layout and renders the band
 Mode1D_State03_BuildBand::
     call Mode1D_DrawTvAnimation                   ; $3118
@@ -8731,6 +10852,16 @@ jr_000_315c:
     ret                                           ; $3160
 
 
+
+; ================================================================================================================
+; Mode1D_RenderBand
+; -- cross-references, generated from the code --
+; Called by: Mode1D_State03_BuildBand
+; Calls: Mode1D_ByteToDE, Mode1D_CopyDescriptors, Mode1D_FillBlank, Mode1D_InterleaveTileRows,
+;     Mode1D_ReadByteFromBank, Mode1D_ReadSrcEntry, Mode1D_SplitNibbles
+; Writes: wPrintLastBand, wPrintLastPage
+; Takes the address of: wPrintBandDesc, wPrintSrcTable, wPrintSrcTable2, wSlotTagOwnerCopy
+; ================================================================================================================
 ; C: renders one band of descriptors to $CF00
 Mode1D_RenderBand::
     ld hl, wPrintBandDesc                         ; $3161
@@ -8815,6 +10946,12 @@ jr_000_31c7:
     ret                                           ; $31CE
 
 
+
+; ================================================================================================================
+; Mode1D_SplitNibbles
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; ================================================================================================================
 ; C: A -> D (high nibble) and E (low nibble << 4); BGB watchpoint pass 2026-10-25: ran only in mode 1D (1840 hits in 2
 ; runs: 1D:03 x1840; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_SplitNibbles::
@@ -8830,6 +10967,12 @@ Mode1D_SplitNibbles::
     ret                                           ; $31DB
 
 
+
+; ================================================================================================================
+; Mode1D_ByteToDE
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; ================================================================================================================
 ; C: A -> DE; BGB watchpoint pass 2026-10-25: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ByteToDE::
@@ -8840,6 +10983,12 @@ Mode1D_ByteToDE::
     ret                                           ; $31E1
 
 
+
+; ================================================================================================================
+; Mode1D_ReadSrcEntry
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; ================================================================================================================
 ; C: A and 3 selects a 4-byte entry of a source table; returns DE; BGB watchpoint pass 2026-10-25: ran only in mode 1D
 ; (2112 hits in 2 runs: 1D:03 x2112; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ReadSrcEntry::
@@ -8857,6 +11006,14 @@ Mode1D_ReadSrcEntry::
     ret                                           ; $31F1
 
 
+
+; ================================================================================================================
+; Mode1D_ReadByteFromBank
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: reads [HL] of bank A into C; BGB watchpoint pass 2026-10-25: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ReadByteFromBank::
@@ -8888,6 +11045,14 @@ jr_000_3209:
     ret                                           ; $3213
 
 
+
+; ================================================================================================================
+; Mode1D_CopyDescriptors
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand, Mode1D_State03_BuildBand
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: copies C records of 4 bytes from bank A to DE
 Mode1D_CopyDescriptors::
     cp $ff                                        ; $3214
@@ -8937,6 +11102,14 @@ jr_000_3231:
     ret                                           ; $3248
 
 
+
+; ================================================================================================================
+; Mode1D_InterleaveTileRows
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: interleaves bitplanes of a row of 8x8 tiles into the band buffer; called only at 00:31B4 for descriptors whose
 ; flag byte has bit 4, which only Print_Layout3_FourPhotosRotated (08:656E) has (252 descriptors): the 4-photo
 ; panorama print of the row pick (wOpt3ToggleB = 0); BGB 2026-10-25 ...
@@ -9049,6 +11222,13 @@ jr_000_32cf:
     ret                                           ; $32DA
 
 
+
+; ================================================================================================================
+; Mode1D_FillBlank
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; Jumped to from: Mode1D_CopyDescriptors, Mode1D_InterleaveTileRows
+; ================================================================================================================
 ; C: fills the band buffer with zero bytes; BGB watchpoint pass 2026-10-25: ran only in mode 1D (224 hits in 1 runs:
 ; 1D:03 x224; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_FillBlank::
@@ -9069,6 +11249,13 @@ jr_000_32dc:
     ret                                           ; $32E7
 
 
+
+; ================================================================================================================
+; Mode1D_LayoutScriptPtrs
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Mode1D_State03_BuildBand
+; ================================================================================================================
 ; C: one word per layout type
 Mode1D_LayoutScriptPtrs::
     dw Print_Layout0_Plain
@@ -9077,6 +11264,16 @@ Mode1D_LayoutScriptPtrs::
     dw Print_Layout3_FourPhotosRotated
     dw Print_Layout4_InfoPage
 
+
+; ================================================================================================================
+; Mode1D_State04_SendBand
+; -- cross-references, generated from the code --
+; Calls: Mode1D_AdvanceProgress, Mode1D_DrawTvAnimation, Prn_SendData
+; Reads: hKeysNew, wPrintLastBand, wPrintPages
+; Writes: wPrintLastPage, wPrnLastChunk
+; Takes the address of: wPrintPageNo, wSlotTagOwnerCopy, wState
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: sends the DATA packet of the band
 Mode1D_State04_SendBand::
     call Mode1D_DrawTvAnimation                   ; $32F2
@@ -9127,6 +11324,15 @@ jr_000_3334:
     ret                                           ; $3338
 
 
+
+; ================================================================================================================
+; Mode1D_State05_SendPrint
+; -- cross-references, generated from the code --
+; Calls: Mode1D_DrawTvAnimation, Prn_SendPrint
+; Reads: wPrintCustomMargin, wPrintFirstPage, wPrintLastPage, wPrintMarginByte
+; Writes: wPrnMargin, wPrnPalette, wPrnSheets
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: sends the PRINT command with margin and palette
 Mode1D_State05_SendPrint::
     call Mode1D_DrawTvAnimation                   ; $3339
@@ -9177,6 +11383,16 @@ jr_000_3367:
     ret                                           ; $3387
 
 
+
+; ================================================================================================================
+; Mode1D_State06_LoadWaitScreen
+; -- cross-references, generated from the code --
+; Calls: Lcd_Off, Lcd_On, Mem_CopyFromBank, Mode1D_DrawBusyIcon, Oam_ClearShadow, Pal_FadeIn, Pal_FadeOut,
+;     Wait_Frames
+; Reads: wPrnPollCnt
+; Writes: wPrnPollCnt
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: waits for the printer then loads the printing screen
 Mode1D_State06_LoadWaitScreen::
     ld bc, $000c                                  ; $3388
@@ -9203,6 +11419,15 @@ jr_000_3391:
     ret                                           ; $33DB
 
 
+
+; ================================================================================================================
+; Mode1D_State07_WaitPrinted
+; -- cross-references, generated from the code --
+; Calls: Mode1D_DrawBusyIcon, Print_CountPrintedPhoto, Prn_EngineStop
+; Reads: wPrintLastPage, wPrnStatus
+; Writes: wPrintFirstPage
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: polls the status until the page is done
 Mode1D_State07_WaitPrinted::
     call Mode1D_DrawBusyIcon                      ; $33DC
@@ -9235,6 +11460,16 @@ jr_000_3404:
     ret                                           ; $340E
 
 
+
+; ================================================================================================================
+; Mode1D_Abort
+; -- cross-references, generated from the code --
+; Jumped to from: Mode1D_State02_SendInit, Mode1D_State04_SendBand, Mode1D_State05_SendPrint,
+;     Mode1D_State07_WaitPrinted
+; Calls: Prn_EngineStop
+; Reads: wPrnDevId, wPrnStatus
+; Writes: wPrintAbortFlag, wResultMsgId
+; ================================================================================================================
 ; C: maps the printer status to the error message
 Mode1D_Abort::
     ld a, [wPrnStatus]                            ; $340F
@@ -9281,6 +11516,14 @@ jr_000_343b:
     ret                                           ; $344B
 
 
+
+; ================================================================================================================
+; Mode1D_UserCancel
+; -- cross-references, generated from the code --
+; Jumped to from: Mode1D_State04_SendBand
+; Calls: Prn_EngineStop
+; Writes: wPrintAbortFlag
+; ================================================================================================================
 ; C: B pressed
 Mode1D_UserCancel::
     ld a, $01                                     ; $344C
@@ -9290,6 +11533,13 @@ Mode1D_UserCancel::
     ret                                           ; $3459
 
 
+
+; ================================================================================================================
+; Mode1D_State08_Exit
+; -- cross-references, generated from the code --
+; Writes: wPrnPollEnable
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: fade out and return to the calling mode through 00:3483
 Mode1D_State08_Exit::
     screen_off                                    ; $345A
@@ -9298,6 +11548,14 @@ Mode1D_State08_Exit::
     xor a                                         ; $3465
     ld [wPrnPollEnable], a                        ; $3466
 
+
+; ================================================================================================================
+; Mode1D_ReturnToCaller
+; -- cross-references, generated from the code --
+; Jumped to from: Mode1D_State0B_Return
+; Reads: wPrintReturnIdx
+; Writes: wAbResult, wMode, wState
+; ================================================================================================================
 ; C: sets mode / state from the table at 3483 using DB6E
 Mode1D_ReturnToCaller::
     ld a, $01                                     ; $3469
@@ -9315,10 +11573,24 @@ Mode1D_ReturnToCaller::
     ret                                           ; $3482
 
 
+
+; ================================================================================================================
+; Mode1D_ReturnTbl
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Mode1D_ReturnToCaller
+; ================================================================================================================
 ; C: 5 x {mode
 Mode1D_ReturnTbl::
     db MODE_PRINT_PHOTO_PICKER, STATE_1C_PRINT_JOB, MODE_PRINT_PHOTO_PICKER, STATE_1C_PRINT_JOB, MODE_PANORAMA_PRINT, STATE_18_INIT, MODE_PANORAMA_PRINT, STATE_18_INIT, MODE_PRINT_OPTION, STATE_1E_PRINT_JOB
 
+
+; ================================================================================================================
+; Mode1D_State09_Cleanup
+; -- cross-references, generated from the code --
+; Writes: wPrnPollEnable, wSubstate
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: printer error clean-up
 Mode1D_State09_Cleanup::
     screen_off                                    ; $348D
@@ -9332,6 +11604,14 @@ Mode1D_State09_Cleanup::
     ret                                           ; $34A4
 
 
+
+; ================================================================================================================
+; Mode1D_State0A_ErrorScreen
+; -- cross-references, generated from the code --
+; Calls: ResultScreen_Far
+; Writes: hFarcallAArg
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: far call 09:7290 (shared result / error screen)
 Mode1D_State0A_ErrorScreen::
     ldh [hFarcallAArg], a                         ; $34A5
@@ -9339,11 +11619,25 @@ Mode1D_State0A_ErrorScreen::
     ret                                           ; $34AF
 
 
+
+; ================================================================================================================
+; Mode1D_State0B_Return
+; -- cross-references, generated from the code --
+; Listed in: Mode1D_StateTable
+; ================================================================================================================
 ; C: jp 3469
 Mode1D_State0B_Return::
     jp Mode1D_ReturnToCaller                      ; $34B0
 
 
+
+; ================================================================================================================
+; Mode1D_DrawBusyIcon
+; -- cross-references, generated from the code --
+; Called by: Mode1D_State06_LoadWaitScreen, Mode1D_State07_WaitPrinted
+; Calls: Oam_AddMeta_B02_5272
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C: blinking sprite while printing; BGB watchpoint pass 2026-10-25: ran only in mode 1D (246 hits in 2 runs: 1D:06 x3
 ; 1D:07 x243; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_DrawBusyIcon::
@@ -9358,6 +11652,16 @@ Mode1D_DrawBusyIcon::
     ret                                           ; $34C5
 
 
+
+; ================================================================================================================
+; Mode1D_DrawTvAnimation
+; -- cross-references, generated from the code --
+; Called by: Mode1D_State01_LoadScreen, Mode1D_State02_SendInit, Mode1D_State03_BuildBand,
+;     Mode1D_State04_SendBand, Mode1D_State05_SendPrint
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hFrameCounter, hScratchA
+; Writes: hScratchA
+; ================================================================================================================
 ; C: 15 sprite pieces of the TV animation; BGB watchpoint pass 2026-10-25: ran only in mode 1D (2284 hits in 11 runs:
 ; 1D:01 x30 1D:02 x60 1D:03 x46 1D:04 x2136 1D:05 x12; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_DrawTvAnimation::
@@ -9400,12 +11704,28 @@ jr_000_34ef:
     ret                                           ; $34F6
 
 
+
+; ================================================================================================================
+; Mode1D_TvAnimTbl
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: Mode1D_DrawTvAnimation
+; ================================================================================================================
 ; C: 15 x {x; BGB watchpoint pass 2026-10-25: ran only in mode 1D (33360 hits in 4 runs: 1D:01 x150 1D:02 x300 1D:03
 ; x690 1D:04 x32040 1D:05 x180; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_TvAnimTbl::
     db $22, $25, $22, $35, $22, $45, $22, $55, $22, $65, $32, $25, $32, $35, $32, $45
     db $32, $55, $32, $65, $42, $25, $42, $35, $42, $45, $42, $55, $42, $65
 
+
+; ================================================================================================================
+; Mode1D_AdvanceProgress
+; -- cross-references, generated from the code --
+; Called by: Mode1D_State04_SendBand
+; Calls: Vq_Push
+; Reads: wPrnDataDone, wPrnHdrDone
+; Takes the address of: wPrintProgressAcc, wPrintProgressStep
+; ================================================================================================================
 ; C: adds the page progress step and queues the progress-bar tile row (VRAM queue)
 Mode1D_AdvanceProgress::
     ld a, [wPrnHdrDone]                           ; $3515
@@ -9449,6 +11769,15 @@ jr_000_3538:
     ret                                           ; $354C
 
 
+
+; ================================================================================================================
+; Print_CountPrintedPhoto
+; -- cross-references, generated from the code --
+; Called by: Mode1D_State07_WaitPrinted
+; Calls: Bcd_AddSaturate, Counters_Load_Far, Counters_Store_Far
+; Writes: hFarcallAArg
+; Takes the address of: wCntPrinted
+; ================================================================================================================
 ; C: far calls 02:503F then adds 1 to the printed-photos counter (BCD saturating) and far calls 02:4BB2
 Print_CountPrintedPhoto::
     ldh [hFarcallAArg], a                         ; $354D
@@ -9462,19 +11791,47 @@ Print_CountPrintedPhoto::
     ret                                           ; $356B
 
 
+
+; ================================================================================================================
+; Bank00_ZeroFill
+; -- cross-references, generated from the code --
+; Data: binary (388 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 388 zero bytes (padding)
 Bank00_ZeroFill::
     INCBIN "data/bank_00/Bank00_ZeroFill.bin" ; $356C, 388 bytes
+
+; ================================================================================================================
+; Img_NibbleMapTbl
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 16 entries: (popcount of bits 3-2) << 4 | popcount of bits 1-0 of the nibble; the old 1 + 15 byte split was a
 ; typing artefact
 Img_NibbleMapTbl::
     db $00, $01, $01, $02, $10, $11, $11, $12, $10, $11, $11, $12, $20, $21, $21, $22
 
+
+; ================================================================================================================
+; Img_PairLookupTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Img_PairLookup
+; ================================================================================================================
 ; C: 256 entries; index = pixel pair byte | the false labels at 3780 (ld bc,$3780 of AlbumPage_DrawDown = a sprite
 ; position) were removed: this table is the whole 3700-37FF
 Img_PairLookupTbl::
     ASSERT LOW(Img_PairLookupTbl) == 0 ; read as a page: HIGH(Img_PairLookupTbl) with the index in the low byte
     INCBIN "data/bank_00/Img_PairLookupTbl.bin" ; $3700, 256 bytes
+
+; ================================================================================================================
+; Blit_ShiftTbl
+; -- cross-references, generated from the code --
+; Data: binary (2048 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 8 pages of 256 bytes: page k = source byte shifted for an x offset of k pixels (page 0 = identity) | 2,048 bytes
 ; = 8 pages of 256 (3800-3FFF); the labels that used to cut it at 3818, 3878, 3910, 3D81, 3E54 and 3F78 were sprite
 ; positions (`ld bc,$3818` etc. before Oam_AddMeta calls of ...

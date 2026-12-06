@@ -4,34 +4,82 @@
 
 SECTION "ROM Bank $00f", ROMX[$4000], BANK[$f]
 
+
+; ================================================================================================================
+; Gfx_0F_4000_Mode08_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode08_State00_Init (to $9000, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
 ; Mode08_State00_Init reads them in this build (coverage call site or ...
 Gfx_0F_4000_Mode08_State00_Init::
     INCBIN "data/bank_0f/Gfx_0F_4000_Mode08_State00_Init.2bpp" ; $4000, 2048 bytes
+
+; ================================================================================================================
+; Gfx_0F_4800_Mode08_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode08_State00_Init (to $8800, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0F_4800_Mode08_State00_Init::
     INCBIN "data/bank_0f/Gfx_0F_4800_Mode08_State00_Init.2bpp" ; $4800, 2048 bytes
+
+; ================================================================================================================
+; Gfx_0F_5000_Mode08_State00_Init
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
+; Copied by: Mode08_State00_Init (to $8000, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
 ; in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0F_5000_Mode08_State00_Init::
     INCBIN "data/bank_0f/Gfx_0F_5000_Mode08_State00_Init.2bpp" ; $5000, 1280 bytes
+
+; ================================================================================================================
+; Gfx_0F_5500_UserMap_LoadPlanetTiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Copied by: UserMap_LoadPlanetTiles (to $8500, $0280 bytes)
+; ================================================================================================================
 ; C: far pointer loaded by UserMap_LoadPlanetTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
 ; 2026-10-26: read in BGB in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); L3
 ; same: the readers here (UserMap_LoadPlanetTiles) are the readers of the same ...
 Gfx_0F_5500_UserMap_LoadPlanetTiles::
     INCBIN "data/bank_0f/Gfx_0F_5500_UserMap_LoadPlanetTiles.2bpp" ; $5500, 640 bytes
+
+; ================================================================================================================
+; Gfx_0F_5780_UserMap_LoadPlanetTiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
+; Copied by: UserMap_LoadPlanetTiles (to $8500, $0280 bytes)
+; ================================================================================================================
 ; C: 40 tiles (640 bytes) copied whole to $8500 by UserMap_LoadPlanetTiles (copy site 09:51DC,
 ; roms/jp_rev_a/assets/copy_sites_jp.csv); the four planet sets are 5500 / 5780 / 5A00 / 5C80; the labels 5800 (Aux),
 ; 5904 (Unref), 596C and 5984 (Data) inside it were fill-run splits; C: the bytes changed but ...
 Gfx_0F_5780_UserMap_LoadPlanetTiles::
     INCBIN "data/bank_0f/Gfx_0F_5780_UserMap_LoadPlanetTiles.2bpp" ; $5780, 640 bytes
+
+; ================================================================================================================
+; Gfx_0F_5A00_UserMap_LoadPlanetTiles
+; -- cross-references, generated from the code --
+; Data: binary (527 bytes, INCBIN)
+; Copied by: UserMap_LoadPlanetTiles (to $8500, $0280 bytes)
+; ================================================================================================================
 ; C: far pointer loaded by UserMap_LoadPlanetTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 640 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 8 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but UserMap_LoadPlanetTiles ...
 Gfx_0F_5A00_UserMap_LoadPlanetTiles::
     INCBIN "data/bank_0f/Gfx_0F_5A00_UserMap_LoadPlanetTiles.bin" ; $5A00, 527 bytes
+
+; ================================================================================================================
+; Gfx_0F_5C0F_UserMap_LoadPlanetTiles
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: tiles: BGB, menu walk node U02 (tools/jp/guide_nodes.py, the international ROM, same bytes here): its first 16
 ; bytes are in VRAM tile data; read by UserMap_LoadPlanetTiles
 Gfx_0F_5C0F_UserMap_LoadPlanetTiles::
@@ -44,6 +92,12 @@ Gfx_0F_5C0F_UserMap_LoadPlanetTiles::
     ; padding
     ds $26, $00
 
+
+; ================================================================================================================
+; Gfx_0F_5C80_UserMap_LoadPlanetTiles
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: far pointer loaded by UserMap_LoadPlanetTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 640 from
 ; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but UserMap_LoadPlanetTiles ...
@@ -90,38 +144,101 @@ Gfx_0F_5C80_UserMap_LoadPlanetTiles::
     ; padding
     ds $28, $00
 
+
+; ================================================================================================================
+; Gfx_0F_5F00_StockFace0_Expr0
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 0, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 0/0); not in the Japanese ROM;
 ; used as: Ball, first face option (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8)
 Gfx_0F_5F00_StockFace0_Expr0::
     INCBIN "data/bank_0f/Gfx_0F_5F00_StockFace0_Expr0.2bpp" ; $5F00, 896 bytes
+
+; ================================================================================================================
+; Gfx_0F_6280_StockFace0_Expr1
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 0, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 0/1); not in the Japanese ROM;
 ; used as: Ball, first face option (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8)
 Gfx_0F_6280_StockFace0_Expr1::
     INCBIN "data/bank_0f/Gfx_0F_6280_StockFace0_Expr1.2bpp" ; $6280, 896 bytes
+
+; ================================================================================================================
+; Gfx_0F_6600_StockFace0_Expr2
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 0, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 0/2); not in the Japanese ROM;
 ; used as: Ball, first face option (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8)
 Gfx_0F_6600_StockFace0_Expr2::
     INCBIN "data/bank_0f/Gfx_0F_6600_StockFace0_Expr2.2bpp" ; $6600, 896 bytes
+
+; ================================================================================================================
+; Gfx_0F_6980_StockFace0_Expr3
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 0, expression 3 (StockFace_GfxTbl entry 0/3; $380 B): the face shown when the ball is missed
 ; (Mode20_State06_GameOver: Ball_LoadGfx8D80 with C = 3); not in the Japanese ROM
 Gfx_0F_6980_StockFace0_Expr3::
     INCBIN "data/bank_0f/Gfx_0F_6980_StockFace0_Expr3.2bpp" ; $6980, 896 bytes
+
+; ================================================================================================================
+; Gfx_0F_6D00_StockFace1_Expr0
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 1, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 1/0); not in the Japanese ROM;
 ; used as: D.J., first face option (TCRF: the international D.J. face)
 Gfx_0F_6D00_StockFace1_Expr0::
     INCBIN "data/bank_0f/Gfx_0F_6D00_StockFace1_Expr0.2bpp" ; $6D00, 896 bytes
+
+; ================================================================================================================
+; Gfx_0F_7080_StockFace1_Expr1
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 1, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 1/1); not in the Japanese ROM;
 ; used as: D.J., first face option (TCRF: the international D.J. face)
 Gfx_0F_7080_StockFace1_Expr1::
     INCBIN "data/bank_0f/Gfx_0F_7080_StockFace1_Expr1.2bpp" ; $7080, 896 bytes
+
+; ================================================================================================================
+; Gfx_0F_7400_StockFace1_Expr2
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 1, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 1/2); not in the Japanese ROM;
 ; used as: D.J., first face option (TCRF: the international D.J. face)
 Gfx_0F_7400_StockFace1_Expr2::
     INCBIN "data/bank_0f/Gfx_0F_7400_StockFace1_Expr2.2bpp" ; $7400, 896 bytes
+
+; ================================================================================================================
+; Gfx_0F_7780_StockFace1_Expr3
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 1, expression 3 (StockFace_GfxTbl entry 1/3; $380 B): the face shown when the ball is missed
 ; (Mode20_State06_GameOver: Ball_LoadGfx8D80 with C = 3); not in the Japanese ROM
 Gfx_0F_7780_StockFace1_Expr3::
     INCBIN "data/bank_0f/Gfx_0F_7780_StockFace1_Expr3.2bpp" ; $7780, 896 bytes
+
+; ================================================================================================================
+; Gfx_0F_7B00_Boot_EraseAllPrompt_Far
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
+; Copied by: Boot_EraseAllPrompt_Far (to $9000, $0500 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Boot_EraseAllPrompt_Far (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 2 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
 ; Boot_EraseAllPrompt_Far reads them in this build (coverage call site ...

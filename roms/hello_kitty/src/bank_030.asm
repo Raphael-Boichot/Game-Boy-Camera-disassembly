@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $030", ROMX[$4000], BANK[$30]
 
+
+; ================================================================================================================
+; Frame_30_4000_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
 Frame_30_4000_Mode02_TakePhotos_State01::
@@ -301,15 +307,37 @@ Frame_30_4000_Mode02_TakePhotos_State01::
     ; padding
     ds $11, $00
 
+
+; ================================================================================================================
+; Frame_30_5180_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: binary (9864 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
 Frame_30_5180_Mode02_TakePhotos_State01::
     INCBIN "data/bank_30/Frame_30_5180_Mode02_TakePhotos_State01.bin" ; $5180, 9864 bytes
+
+; ================================================================================================================
+; Gfx_30_7808_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: binary (1944 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of
 ; Data_30_5180 after a leftover stretch
 Gfx_30_7808_Mode02_TakePhotos_State08::
     INCBIN "data/bank_30/Gfx_30_7808_Mode02_TakePhotos_State08.bin" ; $7808, 1944 bytes
+
+; ================================================================================================================
+; Gfx_30_7FA0_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
+; Address taken by: IdCard_DrawBloodType, IdCard_DrawBloodTypeToPrintBuf, NameCard_DrawBloodType,
+;     NameCardEdit_LoadBloodGlyphs
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_30_7FA0_Mode02_TakePhotos_State08::

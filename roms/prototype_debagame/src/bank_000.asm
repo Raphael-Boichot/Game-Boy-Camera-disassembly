@@ -4,9 +4,22 @@
 
 SECTION "ROM Bank $000", ROM0[$0]
 
+
+; ================================================================================================================
+; RST_00
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_00::
     db $00, $c3, $50, $01, $ff, $ff, $00, $00
 
+
+; ================================================================================================================
+; RST_08
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_08::
     jp RESET                                      ; $0008
 
@@ -17,6 +30,12 @@ RST_08::
     rst RST_38                                    ; $000E
     rst RST_38                                    ; $000F
 
+
+; ================================================================================================================
+; RST_10
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_10::
     rst RST_38                                    ; $0010
     rst RST_38                                    ; $0011
@@ -27,6 +46,12 @@ RST_10::
     rst RST_38                                    ; $0016
     rst RST_38                                    ; $0017
 
+
+; ================================================================================================================
+; RST_18
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_18::
     rst RST_38                                    ; $0018
     rst RST_38                                    ; $0019
@@ -37,6 +62,12 @@ RST_18::
     rst RST_38                                    ; $001E
     rst RST_38                                    ; $001F
 
+
+; ================================================================================================================
+; RST_20
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_20::
     rst RST_38                                    ; $0020
     rst RST_38                                    ; $0021
@@ -47,6 +78,12 @@ RST_20::
     rst RST_38                                    ; $0026
     rst RST_38                                    ; $0027
 
+
+; ================================================================================================================
+; RST_28
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_28::
     add a                                         ; $0028
     pop hl                                        ; $0029
@@ -56,6 +93,12 @@ RST_28::
     ld e, [hl]                                    ; $002E
     inc hl                                        ; $002F
 
+
+; ================================================================================================================
+; RST_30
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_30::
     ld d, [hl]                                    ; $0030
     ld h, d                                       ; $0031
@@ -68,6 +111,12 @@ RST_30::
     rst RST_38                                    ; $0036
     rst RST_38                                    ; $0037
 
+
+; ================================================================================================================
+; RST_38
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_38::
     rst RST_38                                    ; $0038
     rst RST_38                                    ; $0039
@@ -78,45 +127,103 @@ RST_38::
     rst RST_38                                    ; $003E
     rst RST_38                                    ; $003F
 
+
+; ================================================================================================================
+; Vec_VBlank
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector $40: jp VBLANK handler 00:01E3
 Vec_VBlank::
     jp Jump_000_01e3                              ; $0040
 
 
+
+; ================================================================================================================
+; VecFill_00_0043
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 5 bytes $FF after the jump of the VBlank vector (00:0040), to the next vector at $0048: the vector slot's fill
 VecFill_00_0043::
     db $ff, $ff, $ff, $ff, $ff
 
+
+; ================================================================================================================
+; Vec_LcdStat
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector $48: jp HBLK 00:1250
 Vec_LcdStat::
     jp HBLK                                       ; $0048
 
 
+
+; ================================================================================================================
+; VecFill_00_004B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: reti and 4 bytes $FF after the jump of the vector at $0048: the reti is never reached (the jump goes first), the
 ; $FF fill the slot
 VecFill_00_004B::
     db $d9, $ff, $ff, $ff, $ff
 
+
+; ================================================================================================================
+; Vec_Timer
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector $50: jp TIMER_INT 00:1266 (never enabled by a constant write to IE: observed_proto.md)
 Vec_Timer::
     jp TIMER_INT                                  ; $0050
 
 
+
+; ================================================================================================================
+; VecFill_00_0053
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: reti and 4 bytes $FF after the jump of the vector at $0050: the reti is never reached (the jump goes first), the
 ; $FF fill the slot
 VecFill_00_0053::
     db $d9, $ff, $ff, $ff, $ff
 
+
+; ================================================================================================================
+; Vec_Serial
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector $58: jp SIO_INT 00:034B
 Vec_Serial::
     jp SIO_INT                                    ; $0058
 
 
+
+; ================================================================================================================
+; VecFill_00_005B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: reti and 4 bytes $FF after the jump of the vector at $0058: the reti is never reached (the jump goes first), the
 ; $FF fill the slot
 VecFill_00_005B::
     db $d9, $ff, $ff, $ff, $ff
 
+
+; ================================================================================================================
+; Vec_Joypad
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector $60 (joypad): reti
 Vec_Joypad::
     reti                                          ; $0060
@@ -283,50 +390,150 @@ Vec_Joypad::
     rst RST_38                                    ; $00FE
     rst RST_38                                    ; $00FF
 
+
+; ================================================================================================================
+; Entry
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: cartridge entry point: nop; jp $0150
 Entry::
     nop                                           ; $0100
     jp RESET                                      ; $0101
 
 
+
+; ================================================================================================================
+; HeaderLogo
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderLogo::
     db $ce, $ed, $66, $66, $cc, $0d, $00, $0b, $03, $73, $00, $83, $00, $0c, $00, $0d
     db $00, $08, $11, $1f, $88, $89, $00, $0e, $dc, $cc, $6e, $e6, $dd, $dd, $d9, $99
     db $bb, $bb, $67, $63, $6e, $0e, $ec, $cc, $dd, $dc, $99, $9f, $bb, $b9, $33, $3e
 
+
+; ================================================================================================================
+; HeaderTitle
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderTitle::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; HeaderNewLicenseeCode
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderNewLicenseeCode::
     db $30, $31
 
+
+; ================================================================================================================
+; HeaderSGBFlag
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderSGBFlag::
     db $03
 
+
+; ================================================================================================================
+; HeaderCartridgeType
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderCartridgeType::
     db $01
 
+
+; ================================================================================================================
+; HeaderROMSize
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderROMSize::
     db $03
 
+
+; ================================================================================================================
+; HeaderRAMSize
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderRAMSize::
     db $00
 
+
+; ================================================================================================================
+; HeaderDestinationCode
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderDestinationCode::
     db $00
 
+
+; ================================================================================================================
+; HeaderOldLicenseeCode
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderOldLicenseeCode::
     db $33
 
+
+; ================================================================================================================
+; HeaderMaskROMVersion
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderMaskROMVersion::
     db $00
 
+
+; ================================================================================================================
+; HeaderComplementCheck
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderComplementCheck::
     db $4c
 
+
+; ================================================================================================================
+; HeaderGlobalChecksum
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderGlobalChecksum::
     db $00, $00
 
+
+; ================================================================================================================
+; RESET
+; -- cross-references, generated from the code --
+; Jumped to from: Entry, RST_08
+; Calls: INKEY, MAIN_SUB, VRAM_CLR
+; Reads: hCNT1, hVBFLG
+; Writes: hBANK_BUF, hMAIN_AFURE, hSCXW, hVBFLG
+; Takes the address of: hCNT1, wB_ADR, wOBJRAM, wRESET_DFFF
+; ================================================================================================================
 ; C: the boot code: Entry (00:0100), rst $00, rst $08 and the A+B+Select+Start reset (00:01C7) jump here; RESET at
 ; $0150 in both old symbol tables (the Japanese ROM calls its own Boot_ColdStart)
 RESET::
@@ -436,6 +643,15 @@ jr_000_01d7:
     ldh [hMAIN_AFURE], a                          ; $01DF
     jr jr_000_01c4                                ; $01E1
 
+
+; ================================================================================================================
+; Jump_000_01e3
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_VBlank
+; Calls: VBLANK_SUB
+; Reads: hMAIN_AFURE, wRESET_C008
+; Writes: hVBFLG
+; ================================================================================================================
 Jump_000_01e3:
     push af                                       ; $01E3
     push bc                                       ; $01E4
@@ -459,6 +675,15 @@ jr_000_01f6:
     reti                                          ; $01FD
 
 
+
+; ================================================================================================================
+; MAIN_SUB
+; -- cross-references, generated from the code --
+; Called by: RESET
+; Calls: BANK_TEST, EMI_MAIN, GAME_INIT, GAME_TITL, MAIN_MENU, PIC_SAVE, PROTECT_TEST, Seq06_MovieMain (+ 6 more)
+; Reads: wGAME_SEQ
+; Takes the address of: hFLMCNT
+; ================================================================================================================
 ; C: developers' name: same code as MAIN_SUB in the old build of table 2A at old 0204 and 35 at old 0204 (124 bytes,
 ; masked match)
 MAIN_SUB::
@@ -587,6 +812,14 @@ jr_000_0279:
     ret                                           ; $0279
 
 
+
+; ================================================================================================================
+; VBLANK_SUB
+; -- cross-references, generated from the code --
+; Called by: Jump_000_01e3
+; Calls: Config_PutItem, OamDma_Run, VB_MOVIE, VB_PROTECT, VB_SRAM_AGING, VB_SRAM_MENU
+; Reads: wGAME_SEQ
+; ================================================================================================================
 ; C: developers' name: same code as VBLANK_SUB in the old build of table 2A at old 0280 and 35 at old 0280 (63 bytes,
 ; masked match)
 VBLANK_SUB::
@@ -652,6 +885,13 @@ jr_000_02b8:
     ret                                           ; $02B8
 
 
+
+; ================================================================================================================
+; DATA_MOV
+; -- cross-references, generated from the code --
+; Called by: CB2, Config_PutC0FDFlag, MAKE_CONFIG, MAKE_EMI, MAKE_GALLERY, MAKE_MENU, MAKE_MOVIE, MK_PIC_SAVE (+
+;     11 more)
+; ================================================================================================================
 ; C: developers' name: same code as DATA_MOV in the old build of table 2A at old 02BF and 35 at old 02BF (9 bytes,
 ; exact match); code read (roadmap step 12, 2026-11-15): copies BC bytes from HL to DE (ld a,[hl+] / ld [de],a / inc
 ; de / dec bc until BC = 0): a data move
@@ -667,6 +907,14 @@ DATA_MOV::
     ret                                           ; $02C1
 
 
+
+; ================================================================================================================
+; DMACLR
+; -- cross-references, generated from the code --
+; Called by: BankTest_InitScreen, GAME_INIT, MAKE_CONFIG, MAKE_EMI, MAKE_GALLERY, MAKE_MENU, MAKE_MOVIE,
+;     MK_PIC_SAVE (+ 6 more)
+; Takes the address of: wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as DMACLR in the old build of table 2A at old 02C8 and 35 at old 05CF (11 bytes,
 ; exact match); code read (roadmap step 12, 2026-11-15): xor a, then $A0 bytes of zeros at wOBJRAM (the OAM shadow, 40
 ; sprites): a DMA buffer clear
@@ -683,6 +931,15 @@ jr_000_02c8:
     ret                                           ; $02CC
 
 
+
+; ================================================================================================================
+; LCDCOFF
+; -- cross-references, generated from the code --
+; Called by: AGING_ERROR, BANK_TEST, BankTest_InitScreen, DUMP_1MEN, GAME_INIT, MAKE_CONFIG, MAKE_EMI,
+;     MAKE_GALLERY (+ 8 more)
+; Reads: hR1
+; Writes: hR1
+; ================================================================================================================
 ; C: developers' name: same code as LCDCOFF in the old build of table 2A at old 02D3 and 35 at old 05DA (25 bytes,
 ; exact match)
 LCDCOFF::
@@ -704,6 +961,14 @@ jr_000_02d5:
     ret                                           ; $02E5
 
 
+
+; ================================================================================================================
+; INKEY
+; -- cross-references, generated from the code --
+; Called by: RESET
+; Reads: hCNT1
+; Writes: hCNT1, hTRG1
+; ================================================================================================================
 ; C: developers' name: same code as INKEY in the old build of table 2A at old 02EC and 35 at old 05F3 (49 bytes, exact
 ; match)
 INKEY::
@@ -738,18 +1003,39 @@ INKEY::
     ret                                           ; $0316
 
 
+
+; ================================================================================================================
+; DMADATA
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: RESET
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label DMADATA in the old build of table 2A at old 031D and 35 at old
 ; 0624 (10 bytes, data match); code read (roadmap step 12, 2026-11-15): ld a,$C0 / ldh [rDMA],a / ld a,$40 / dec a /
 ; jr nz / ret, the OAM DMA routine, which the boot code copies to HRAM ...
 DMADATA::
     db $3e, $c0, $e0, $46, $3e, $40, $3d, $20, $fd, $c9
 
+
+; ================================================================================================================
+; CLRCHR_SET
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label CLRCHR_SET in the old build of table 2A at old 0327 and 35 at
 ; old 062E (26 bytes, data match)
 CLRCHR_SET::
     db $21, $00, $c0, $11, $a5, $ff, $1a, $87, $87, $06, $00, $4f, $09, $1a, $fe, $28
     db $c8, $3c, $12, $af, $22, $22, $22, $22, $18, $f3
 
+
+; ================================================================================================================
+; VRAM_CLR
+; -- cross-references, generated from the code --
+; Called by: BankTest_InitScreen, GAME_INIT, MAKE_CONFIG, MAKE_EMI, MAKE_GALLERY, MAKE_MENU, MAKE_MOVIE,
+;     MK_PROTECT (+ 5 more)
+; ================================================================================================================
 ; C: developers' name: same code as VRAM_CLR in the old build of table 2A at old 0341 and 35 at old 0648 (16 bytes,
 ; exact match)
 VRAM_CLR::
@@ -768,6 +1054,14 @@ jr_000_0343:
     ret                                           ; $034A
 
 
+
+; ================================================================================================================
+; SIO_INT
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Serial
+; Reads: wN_COM_FLG
+; Writes: wN_COM_FLG, wR_DATA, wS_DATA
+; ================================================================================================================
 ; C: developers' name: same code as SIO_INT in the old build of table 2A at old 0351 (65 bytes, masked match)
 SIO_INT::
     push af                                       ; $034B
@@ -813,6 +1107,12 @@ jr_000_037c:
     ld [wS_DATA], a                               ; $0382
     ldh [rSB], a                                  ; $0385
 
+
+; ================================================================================================================
+; Jump_000_0387
+; -- cross-references, generated from the code --
+; Jumped to from: SIO_INT
+; ================================================================================================================
 Jump_000_0387:
     pop hl                                        ; $0387
     pop de                                        ; $0388
@@ -821,6 +1121,15 @@ Jump_000_0387:
     reti                                          ; $038B
 
 
+
+; ================================================================================================================
+; GAME_INIT
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: BGP_DEF_SET, DMACLR, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, SET_DITH_MATRIX, TITL_GAMEN, VRAM_CLR
+; Writes: wAKARUSA, wAUTO_MODE, wB_CNTR2, wB_CNTR3, wB_CNTR5, wB_MODE, wBUNKATU_MODE, wCHANGE_TH_FLAG (+ 13 more)
+; Takes the address of: wMABIKI2
+; ================================================================================================================
 ; C: developers' name: same code as GAME_INIT in the old build of table 2A at old 0392 and 35 at old 0658 (31 bytes,
 ; masked match)
 GAME_INIT::
@@ -885,6 +1194,14 @@ jr_000_0398:
     ret                                           ; $0412
 
 
+
+; ================================================================================================================
+; OBJP_DEF_SET
+; -- cross-references, generated from the code --
+; Called by: GAME_INIT, MAKE_CONFIG, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_DATA, MK_SRAM_DUMP,
+;     MK_SRAM_MENU (+ 2 more)
+; Writes: hOBP0W, hOBP1W
+; ================================================================================================================
 ; C: developers' name: same code as OBJP_DEF_SET in the old build of table 2A at old 0419 and 35 at old 0713 (13
 ; bytes, exact match); code read (roadmap step 12, 2026-11-15): writes $E4 to OBP0 and OBP1 and to their shadows
 ; hOBP0W / hOBP1W: the default object palettes
@@ -898,12 +1215,26 @@ OBJP_DEF_SET::
     ret                                           ; $041F
 
 
+
+; ================================================================================================================
+; BGP_DEF_SET
+; -- cross-references, generated from the code --
+; Called by: GAME_INIT, MAKE_CONFIG, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_DATA, MK_SRAM_DUMP,
+;     MK_SRAM_MENU (+ 2 more)
+; ================================================================================================================
 ; C: developers' name: in table $2A BGP_DEF_SET stands at old $0426, 2 bytes before BGP_SET (old $0428), as here
 ; (00:0420 / 00:0422); ld a,$E4; then BGP_SET writes it to BGP and to its shadow (the hand name was Bgp_SetDefault
 ; until 2026-11-29)
 BGP_DEF_SET::
     ld a, $e4                                     ; $0420
 
+
+; ================================================================================================================
+; BGP_SET
+; -- cross-references, generated from the code --
+; Writes: hBGPW
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: same code as BGP_SET in the old build of table 2A at old 0428 and 35 at old 0722 (5 bytes,
 ; exact match); code read (roadmap step 12, 2026-11-15): writes A to BGP and to its shadow hBGPW
 BGP_SET::
@@ -912,11 +1243,26 @@ BGP_SET::
     ret                                           ; $0426
 
 
+
+; ================================================================================================================
+; BGP_CHG
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: BGP_CHG of table $2A (old $042D, 5 bytes after BGP_SET at old $0428, as here); ldh a,[$FFAE]
 ; (BGPW); rrca; call BGP_SET; ret: the same 7 bytes, the call to this build's BGP_SET; nothing in this build calls it
 BGP_CHG::
     db $f0, $ae, $0f, $cd, $22, $04, $c9
 
+
+; ================================================================================================================
+; SCYX_SET0
+; -- cross-references, generated from the code --
+; Called by: GAME_INIT, MAKE_CONFIG, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_DATA, MK_SRAM_DUMP,
+;     MK_SRAM_MENU (+ 2 more)
+; Writes: hSCXW, hSCYD, hSCYW
+; ================================================================================================================
 ; C: developers' name: same code as SCYX_SET0 in the old build of table 2A at old 0434 and 35 at old 072E (15 bytes,
 ; exact match); code read (roadmap step 12, 2026-11-15): writes 0 to SCY and SCX and to their shadows (hSCYW, hSCYD,
 ; hSCXW)
@@ -931,24 +1277,52 @@ SCYX_SET0::
     ret                                           ; $043C
 
 
+
+; ================================================================================================================
+; SOUND_P
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SOUND_P in the old build of table 2A at old 0443 and 35 at old
 ; 073D (6 bytes, data match); code read (roadmap step 12, 2026-11-15): ld a,$3E / ld [$DC60],a / ret: stores sound id
 ; $3E at $DC60; called by nothing in this build
 SOUND_P::
     db $3e, $3e, $ea, $60, $dc, $c9
 
+
+; ================================================================================================================
+; SOUND_PE
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SOUND_PE in the old build of table 2A at old 0449 and 35 at
 ; old 0743 (6 bytes, data match); code read (roadmap step 12, 2026-11-15): ld a,$3F / ld [$DC60],a / ret: stores sound
 ; id $3F at $DC60, the pair of SOUND_P; called by nothing in this build
 SOUND_PE::
     db $3e, $3f, $ea, $60, $dc, $c9
 
+
+; ================================================================================================================
+; MEN_FADE_CLR
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label MEN_FADE_CLR in the old build of table 2A at old 044F and 35
 ; at old 0749 (17 bytes, data match)
 MEN_FADE_CLR::
     db $af, $ea, $a1, $c0, $ea, $a2, $c0, $ea, $a3, $c0, $ea, $a4, $c0, $ea, $a5, $c0
     db $c9
 
+
+; ================================================================================================================
+; MenFade_Start
+; -- cross-references, generated from the code --
+; Called by: GAME_TITL
+; Writes: wMEN_FADE_F
+; ================================================================================================================
 ; C: code read (roadmap step 12, 2026-11-15): writes 1 to wMEN_FADE_F ($C0A1, MEN_FADE_F in both old symbol tables),
 ; which MEN_FADE_END clears: the start of the menu fade
 MenFade_Start::
@@ -957,6 +1331,16 @@ MenFade_Start::
     ret                                           ; $045F
 
 
+
+; ================================================================================================================
+; MEN_FADE
+; -- cross-references, generated from the code --
+; Called by: GAME_TITL
+; Calls: MEN_FADE_DEC
+; Reads: hBGPW, hOBP0W, wMEN_FADE_F, wMEN_FADE_T
+; Writes: hBGPW, hOBP0W, wMEN_FADE_T
+; Takes the address of: wMEN_FADE_C
+; ================================================================================================================
 ; C: developers' name: same code as MEN_FADE in the old build of table 2A at old 0466 and 35 at old 0760 (54 bytes,
 ; masked match)
 MEN_FADE::
@@ -999,6 +1383,13 @@ jr_000_0472:
     ret                                           ; $0495
 
 
+
+; ================================================================================================================
+; MEN_FADE_END
+; -- cross-references, generated from the code --
+; Jumped to from: MEN_FADE
+; Writes: wMEN_CHG_F, wMEN_FADE_F
+; ================================================================================================================
 ; C: developers' name: same code as MEN_FADE_END in the old build of table 2A at old 049C and 35 at old 0796 (10
 ; bytes, exact match); code read (roadmap step 12, 2026-11-15): clears wMEN_FADE_F (the flag MenFade_Start sets) and
 ; sets wMEN_CHG_F to 1: the end of the menu fade
@@ -1010,6 +1401,12 @@ MEN_FADE_END::
     ret                                           ; $049F
 
 
+
+; ================================================================================================================
+; MEN_FADE_DEC
+; -- cross-references, generated from the code --
+; Called by: MEN_FADE
+; ================================================================================================================
 ; C: developers' name: same code as MEN_FADE_DEC in the old build of table 2A at old 04A6 and 35 at old 07A0 (26
 ; bytes, exact match)
 MEN_FADE_DEC::
@@ -1038,6 +1435,14 @@ jr_000_04ab:
     ret                                           ; $04B9
 
 
+
+; ================================================================================================================
+; TITL_GAMEN
+; -- cross-references, generated from the code --
+; Called by: GAME_INIT
+; Calls: DATA_MOV
+; Takes the address of: wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as TITL_GAMEN in the old build of table 2A at old 04C0 and 35 at old 07BA (37 bytes,
 ; masked match)
 TITL_GAMEN::
@@ -1056,11 +1461,27 @@ TITL_GAMEN::
     ret                                           ; $04DE
 
 
+
+; ================================================================================================================
+; TITLE_OBJ
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: TITL_GAMEN
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label TITLE_OBJ in the old build of table 2A at old 04E5 and 35 at
 ; old 07DF (16 bytes, data match)
 TITLE_OBJ::
     db $60, $4c, $10, $00, $60, $54, $12, $00, $60, $5c, $14, $00, $60, $64, $16, $00
 
+
+; ================================================================================================================
+; GAME_TITL
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: MAKE_MENU, MEN_FADE, MenFade_Start
+; Reads: hTRG1, wMEN_CHG_F, wTITLE_FLAG
+; Writes: wDOG_ANIME_C002, wDOG_ANIME_C006, wGAME_TITL_C00A, wGAME_TITL_C00E, wINF_CUR, wTITLE_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as GAME_TITL in the old build of table 2A at old 04F5 and 35 at old 07EF (84 bytes,
 ; masked match)
 GAME_TITL::
@@ -1112,6 +1533,15 @@ jr_000_0543:
     ret                                           ; $0543
 
 
+
+; ================================================================================================================
+; MAKE_MENU
+; -- cross-references, generated from the code --
+; Called by: BANK_TEST, EMI_MAIN, GAME_TITL, PROTECT_TEST, Seq06_MovieMain, Seq0D_GalleryMain, SRAM_MENU
+; Calls: DATA_MOV, DMACLR, LCDCOFF, VRAM_CLR
+; Reads: hBANK_BUF
+; Writes: hBANK_BUF
+; ================================================================================================================
 ; C: developers' name: same code as MAKE_MENU in the old build of table 2A at old 054A and 35 at old 0844 (43 bytes,
 ; masked match)
 MAKE_MENU::
@@ -1132,6 +1562,16 @@ MAKE_MENU::
     ld bc, $0240                                  ; $0569
     call DATA_MOV                                 ; $056C
 
+
+; ================================================================================================================
+; WANKO
+; -- cross-references, generated from the code --
+; Calls: BGP_DEF_SET, OBJP_DEF_SET, SCYX_SET0
+; Reads: hR0, wINF_CUR
+; Writes: hR0
+; Takes the address of: wOBJRAM
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: same code as WANKO in the old build of table 2A at old 0575 and 35 at old 086F (58 bytes,
 ; masked match)
 WANKO::
@@ -1175,6 +1615,13 @@ jr_000_0583:
     ld a, $c7                                     ; $05A5
     ldh [rLCDC], a                                ; $05A7
 
+
+; ================================================================================================================
+; MKMENU_END
+; -- cross-references, generated from the code --
+; Writes: hBANK_BUF, wGAME_SEQ
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: same code as MKMENU_END in the old build of table 2A at old 05AF and 35 at old 08A9 (12 bytes,
 ; exact match); code read (roadmap step 12, 2026-11-15): sets wGAME_SEQ to SEQ_MAIN_MENU and restores the ROM bank
 ; pushed by the menu (hBANK_BUF, $2100): the end of a menu
@@ -1187,6 +1634,15 @@ MKMENU_END::
     ret                                           ; $05B4
 
 
+
+; ================================================================================================================
+; MAIN_MENU
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: BankTest_InitScreen, DOG_ANIME, MAKE_EMI, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_MENU
+; Reads: hR0, hTRG1, hVBFLG, wOBJRAM
+; Writes: hMAIN_AFURE, hOBJ_CT, hR0, hVBFLG, wDOG_ANIME_C002, wDOG_ANIME_C006, wINF_CUR
+; ================================================================================================================
 ; C: developers' name: same code as MAIN_MENU in the old build of table 2A at old 05BB and 35 at old 08B5 (166 bytes,
 ; masked match)
 MAIN_MENU::
@@ -1259,6 +1715,13 @@ jr_000_0607:
     call z, MAKE_EMI                              ; $0625
     jr jr_000_065a                                ; $0628
 
+
+; ================================================================================================================
+; Jump_000_062a
+; -- cross-references, generated from the code --
+; Jumped to from: MAIN_MENU
+; Reads: wOBJRAM
+; ================================================================================================================
 Jump_000_062a:
     ld a, [wOBJRAM]                               ; $062A
     cp $84                                        ; $062D
@@ -1271,6 +1734,14 @@ jr_000_0635:
     add $10                                       ; $0635
     jr jr_000_0646                                ; $0637
 
+
+; ================================================================================================================
+; Jump_000_0639
+; -- cross-references, generated from the code --
+; Jumped to from: MAIN_MENU
+; Reads: wOBJRAM
+; Writes: hOBJ_CT, wDOG_ANIME_C002, wDOG_ANIME_C006, wMAIN_MENU_C004, wOBJRAM
+; ================================================================================================================
 Jump_000_0639:
     ld a, [wOBJRAM]                               ; $0639
     cp $34                                        ; $063C
@@ -1292,11 +1763,26 @@ jr_000_0646:
     ld a, $18                                     ; $0656
     ldh [hOBJ_CT], a                              ; $0658
 
+
+; ================================================================================================================
+; Jump_000_065a
+; -- cross-references, generated from the code --
+; Jumped to from: MAIN_MENU
+; ================================================================================================================
 Jump_000_065a:
 jr_000_065a:
     ret                                           ; $065A
 
 
+
+; ================================================================================================================
+; DOG_ANIME
+; -- cross-references, generated from the code --
+; Called by: MAIN_MENU
+; Reads: hOBJ_CT, hOBJ_CT2
+; Writes: hOBJ_CT, hOBJ_CT2, wDOG_ANIME_C002, wDOG_ANIME_C006
+; Takes the address of: hOBJ_CT2
+; ================================================================================================================
 ; C: developers' name: same code as DOG_ANIME in the old build of table 2A at old 0661 and 35 at old 095B (70 bytes,
 ; exact match)
 DOG_ANIME::
@@ -1359,11 +1845,25 @@ jr_000_0696:
     ret                                           ; $06A0
 
 
+
+; ================================================================================================================
+; Unreached_00_06A1
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: three ret after the ret of DOG_ANIME: an instruction no path reaches (the trace and the L2 runs never reach it);
 ; the bank-$20 stream of the older build carries the same three ret (20:461A, old $06A7-$06A9)
 Unreached_00_06A1::
     db $c9, $c9, $c9
 
+
+; ================================================================================================================
+; BankTest_InitScreen
+; -- cross-references, generated from the code --
+; Called by: MAIN_MENU
+; Calls: DMACLR, LCDCOFF, VRAM_CLR
+; ================================================================================================================
 ; C: code read (roadmap step 12, 2026-11-15): calls LCDCOFF, VRAM_CLR and DMACLR, then goes on into the BANK screen
 ; setup; one caller (call z at 00:0611)
 BankTest_InitScreen::
@@ -1371,6 +1871,15 @@ BankTest_InitScreen::
     call VRAM_CLR                                 ; $06A7
     call DMACLR                                   ; $06AA
 
+
+; ================================================================================================================
+; CB2
+; -- cross-references, generated from the code --
+; Calls: DATA_MOV
+; Reads: hBANK_BUF
+; Writes: hBANK_BUF, hR0, wGAME_SEQ
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: same code as CB2 in the old build of table 2A at old 06B3 and 35 at old 09AD (53 bytes, masked
 ; match)
 CB2::
@@ -1399,6 +1908,15 @@ CB2::
     ret                                           ; $06E1
 
 
+
+; ================================================================================================================
+; BANK_TEST
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: LCDCOFF, MAKE_MENU
+; Reads: hR0, hTRG1
+; Writes: wINF_CUR
+; ================================================================================================================
 ; C: developers' name: same code as BANK_TEST in the old build of table 2A at old 06E8 and 35 at old 09E2 (85 bytes,
 ; masked match)
 BANK_TEST::
@@ -1460,6 +1978,14 @@ jr_000_0726:
     ld a, $c1                                     ; $0733
     ldh [rLCDC], a                                ; $0735
 
+
+; ================================================================================================================
+; TEST4M
+; -- cross-references, generated from the code --
+; Jumped to from: BANK_TEST
+; Calls: LCDCOFF
+; Writes: hR0
+; ================================================================================================================
 ; C: developers' name: same code as TEST4M in the old build of table 2A at old 073D and 35 at old 0A37 (72 bytes,
 ; masked match)
 TEST4M::
@@ -1512,6 +2038,16 @@ jr_000_077b:
     ret                                           ; $077F
 
 
+
+; ================================================================================================================
+; MK_SRAM_MENU
+; -- cross-references, generated from the code --
+; Called by: MAIN_MENU, SRAM_DATA_SEL, SRAM_DUMP
+; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
+; Reads: hR0, wINF_CUR
+; Writes: hOBJ_CT2, hR0, wGAME_SEQ, wOK_FLAG
+; Takes the address of: wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as MK_SRAM_MENU in the old build of table 2A at old 0786 and 35 at old 0A80 (105
 ; bytes, masked match)
 MK_SRAM_MENU::
@@ -1573,6 +2109,15 @@ jr_000_07ba:
     ret                                           ; $07E8
 
 
+
+; ================================================================================================================
+; SRAM_MENU
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: KAO_ANIME, MAKE_MENU, MK_SRAM_DATA, MK_SRAM_DUMP, SRAM_VERIFY, SRAM_WRITE
+; Reads: hTRG1, wOBJRAM
+; Writes: hR0, wINF_CUR, wMAIN_MENU_C004, wOBJRAM, wOK_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as SRAM_MENU in the old build of table 2A at old 07EF and 35 at old 0AE9 (122 bytes,
 ; masked match)
 SRAM_MENU::
@@ -1667,6 +2212,13 @@ jr_000_0862:
     ret                                           ; $0862
 
 
+
+; ================================================================================================================
+; VB_SRAM_MENU
+; -- cross-references, generated from the code --
+; Called by: VBLANK_SUB
+; Reads: wOK_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as VB_SRAM_MENU in the old build of table 2A at old 0869 and 35 at old 0B63 (78
 ; bytes, exact match)
 VB_SRAM_MENU::
@@ -1718,6 +2270,14 @@ jr_000_08b1:
     ret                                           ; $08B1
 
 
+
+; ================================================================================================================
+; SRAM_VERIFY
+; -- cross-references, generated from the code --
+; Called by: SRAM_MENU
+; Reads: hVBFLG
+; Writes: hMAIN_AFURE, hVBFLG, wOK_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as SRAM_VERIFY in the old build of table 2A at old 08B8 and 35 at old 0BB2 (72 bytes,
 ; exact match)
 SRAM_VERIFY::
@@ -1783,6 +2343,14 @@ jr_000_08f4:
     ret                                           ; $08F9
 
 
+
+; ================================================================================================================
+; SRAM_WRITE
+; -- cross-references, generated from the code --
+; Called by: SRAM_MENU
+; Reads: hVBFLG
+; Writes: hMAIN_AFURE, hVBFLG, wOK_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as SRAM_WRITE in the old build of table 2A at old 0900 and 35 at old 0BFA (56 bytes,
 ; exact match)
 SRAM_WRITE::
@@ -1835,6 +2403,16 @@ jr_000_092c:
     ret                                           ; $0931
 
 
+
+; ================================================================================================================
+; MK_SRAM_DATA
+; -- cross-references, generated from the code --
+; Called by: SRAM_AGING, SRAM_MENU
+; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
+; Reads: hBANK_BUF, hR0
+; Writes: hBANK_BUF, hOBJ_CT2, wGAME_SEQ
+; Takes the address of: wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as MK_SRAM_DATA in the old build of table 2A at old 0938 and 35 at old 0C32 (93
 ; bytes, masked match)
 MK_SRAM_DATA::
@@ -1884,6 +2462,15 @@ MK_SRAM_DATA::
     ret                                           ; $098E
 
 
+
+; ================================================================================================================
+; SRAM_DATA_SEL
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: KAO_ANIME, MK_SRAM_AGING, MK_SRAM_MENU
+; Reads: hTRG1, wOBJRAM
+; Writes: hR0, wINF_CUR, wMAIN_MENU_C004, wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as SRAM_DATA_SEL in the old build of table 2A at old 0995 and 35 at old 0C8F (86
 ; bytes, masked match)
 SRAM_DATA_SEL::
@@ -1950,6 +2537,14 @@ jr_000_09e4:
     ret                                           ; $09E4
 
 
+
+; ================================================================================================================
+; KAO_ANIME
+; -- cross-references, generated from the code --
+; Called by: PROTECT_TEST, SRAM_DATA_SEL, SRAM_MENU
+; Reads: hOBJ_CT2
+; Writes: hOBJ_CT2, wDOG_ANIME_C002, wDOG_ANIME_C006, wKAO_ANIME_C003, wKAO_ANIME_C007
+; ================================================================================================================
 ; C: developers' name: same code as KAO_ANIME in the old build of table 2A at old 09EB and 35 at old 0CE5 (132 bytes,
 ; exact match)
 KAO_ANIME::
@@ -2056,6 +2651,15 @@ jr_000_0a68:
     ret                                           ; $0A68
 
 
+
+; ================================================================================================================
+; MK_SRAM_AGING
+; -- cross-references, generated from the code --
+; Called by: SRAM_DATA_SEL
+; Calls: DATA_MOV, DMACLR, LCDCOFF, VRAM_CLR
+; Reads: hBANK_BUF, hR0
+; Writes: hBANK_BUF
+; ================================================================================================================
 ; C: developers' name: same code as MK_SRAM_AGING in the old build of table 2A at old 0A6F and 35 at old 0D69 (95
 ; bytes, masked match)
 MK_SRAM_AGING::
@@ -2114,6 +2718,12 @@ jr_000_0abd:
 jr_000_0ac6:
     jr PAT_END                                    ; $0AC6
 
+
+; ================================================================================================================
+; PAT_SET
+; -- cross-references, generated from the code --
+; Jumped to from: MK_SRAM_AGING
+; ================================================================================================================
 ; C: developers' name: same code as PAT_SET in the old build of table 2A at old 0ACE and 35 at old 0DC8 (10 bytes,
 ; exact match); code read (roadmap step 12, 2026-11-15): copies 11 bytes from HL to BC; its callers at 00:0A9D-0AC1
 ; pass PAT_DEC, PAT_0F, PAT_5A, PAT_00 and PAT_FF: it sets the aging pattern ...
@@ -2129,6 +2739,14 @@ jr_000_0aca:
     or a                                          ; $0ACF
     jr nz, jr_000_0aca                            ; $0AD0
 
+
+; ================================================================================================================
+; PAT_END
+; -- cross-references, generated from the code --
+; Jumped to from: MK_SRAM_AGING
+; Calls: BGP_DEF_SET, OBJP_DEF_SET, SCYX_SET0
+; Writes: hBANK_BUF, wAGE_CNT_H, wAGE_CNT_L, wAGE_ERROR, wGAME_SEQ
+; ================================================================================================================
 ; C: developers' name: same code as PAT_END in the old build of table 2A at old 0AD8 and 35 at old 0DD2 (56 bytes,
 ; masked match)
 PAT_END::
@@ -2165,36 +2783,80 @@ jr_000_0ae2:
     ret                                           ; $0B09
 
 
+
+; ================================================================================================================
+; PAT_DEC
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: MK_SRAM_AGING
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_DEC in the old build of table 2A at old 0B10 and 35 at old
 ; 0E0A (11 bytes, data match); code read (roadmap step 12, 2026-11-15): the text DECREMENT, a aging pattern name that
 ; PAT_SET copies (ld hl, PAT_DEC at 00:0A9D)
 PAT_DEC::
     db $c4, $c5, $c3, $d2, $c5, $cd, $c5, $ce, $d4, $a0, $a0
 
+
+; ================================================================================================================
+; PAT_0F
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: MK_SRAM_AGING
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_0F in the old build of table 2A at old 0B1B and 35 at old
 ; 0E15 (11 bytes, data match); code read (roadmap step 12, 2026-11-15): a aging pattern name that PAT_SET copies (ld
 ; hl, PAT_0F at 00:0AA6)
 PAT_0F::
     db $80, $80, $ab, $80, $80, $ab, $8f, $8f, $ab, $8f, $8f
 
+
+; ================================================================================================================
+; PAT_5A
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: MK_SRAM_AGING
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_5A in the old build of table 2A at old 0B26 and 35 at old
 ; 0E20 (11 bytes, data match); code read (roadmap step 12, 2026-11-15): a aging pattern name that PAT_SET copies (ld
 ; hl, PAT_5A at 00:0AAF)
 PAT_5A::
     db $85, $85, $ab, $85, $85, $ab, $8a, $8a, $ab, $8a, $8a
 
+
+; ================================================================================================================
+; PAT_00
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: MK_SRAM_AGING
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_00 in the old build of table 2A at old 0B31 and 35 at old
 ; 0E2B (11 bytes, data match); code read (roadmap step 12, 2026-11-15): the text ALL 00, a aging pattern name that
 ; PAT_SET copies (ld hl, PAT_00 at 00:0AB8)
 PAT_00::
     db $c1, $cc, $cc, $a0, $80, $80, $a0, $a0, $a0, $a0, $a0
 
+
+; ================================================================================================================
+; PAT_FF
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: MK_SRAM_AGING
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_FF in the old build of table 2A at old 0B3C and 35 at old
 ; 0E36 (11 bytes, data match); code read (roadmap step 12, 2026-11-15): the text ALL FF, a aging pattern name that
 ; PAT_SET copies (ld hl, PAT_FF at 00:0AC1)
 PAT_FF::
     db $c1, $cc, $cc, $a0, $8f, $8f, $a0, $a0, $a0, $a0, $a0
 
+
+; ================================================================================================================
+; SRAM_AGING
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: AGE_DEC, Aging_FillSram, MK_SRAM_DATA
+; Reads: hR0, hTRG1, wAGE_CNT_H, wAGE_CNT_L, wAGE_ERROR
+; Writes: wAGE_CNT_H, wAGE_CNT_L
+; ================================================================================================================
 ; C: developers' name: same code as SRAM_AGING in the old build of table 2A at old 0B47 and 35 at old 0E41 (148 bytes,
 ; masked match)
 SRAM_AGING::
@@ -2311,6 +2973,13 @@ jr_000_0bd4:
     ret                                           ; $0BD4
 
 
+
+; ================================================================================================================
+; AGE_DEC
+; -- cross-references, generated from the code --
+; Called by: SRAM_AGING
+; Writes: wE_ADDR_H, wE_ADDR_L, wE_BANK, wE_DATA, wR_DATA
+; ================================================================================================================
 ; C: developers' name: same code as AGE_DEC in the old build of table 2A at old 0BDB and 35 at old 0ED5 (123 bytes,
 ; masked match)
 AGE_DEC::
@@ -2420,6 +3089,13 @@ jr_000_0c40:
     jp AGING_ERROR                                ; $0C4D
 
 
+
+; ================================================================================================================
+; Aging_FillSram
+; -- cross-references, generated from the code --
+; Called by: SRAM_AGING
+; Writes: wE_ADDR_H, wE_ADDR_L, wE_BANK, wE_DATA, wR_DATA
+; ================================================================================================================
 ; C: for SRAM bank D: writes the pattern B,B,C,C over $A000-$BFFF (ld [$4000],d; ld [hl+],a ...); called by SRAM_AGING
 ; four times
 Aging_FillSram::
@@ -2520,10 +3196,26 @@ jr_000_0cb0:
     jp AGING_ERROR                                ; $0CBD
 
 
+
+; ================================================================================================================
+; Unreached_00_0CC0
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: a ret after jp $0CC1 (Aging_FillSram): an instruction no path reaches (the trace and the L2 runs never reach it)
 Unreached_00_0CC0::
     db $c9
 
+
+; ================================================================================================================
+; AGING_ERROR
+; -- cross-references, generated from the code --
+; Jumped to from: AGE_DEC, Aging_FillSram
+; Calls: LCDCOFF, PUT_BYTE
+; Reads: wE_ADDR_H, wE_ADDR_L, wE_BANK, wE_DATA, wR_DATA
+; Writes: wAGE_ERROR
+; ================================================================================================================
 ; C: developers' name: same code as AGING_ERROR in the old build of table 2A at old 0CC7 and 35 at old 0FC1 (55 bytes,
 ; masked match)
 AGING_ERROR::
@@ -2555,6 +3247,12 @@ AGING_ERROR::
     ret                                           ; $0CF7
 
 
+
+; ================================================================================================================
+; PUT_BYTE
+; -- cross-references, generated from the code --
+; Called by: AGING_ERROR, DUMP_1MEN
+; ================================================================================================================
 ; C: developers' name: same code as PUT_BYTE in the old build of table 2A at old 0CFE and 35 at old 0FF8 (19 bytes,
 ; exact match)
 PUT_BYTE::
@@ -2572,6 +3270,13 @@ PUT_BYTE::
     ret                                           ; $0D0A
 
 
+
+; ================================================================================================================
+; VB_SRAM_AGING
+; -- cross-references, generated from the code --
+; Called by: VBLANK_SUB
+; Reads: wAGE_CNT_H, wAGE_CNT_L
+; ================================================================================================================
 ; C: developers' name: same code as VB_SRAM_AGING in the old build of table 2A at old 0D11 and 35 at old 100B (48
 ; bytes, exact match)
 VB_SRAM_AGING::
@@ -2601,6 +3306,15 @@ VB_SRAM_AGING::
     ret                                           ; $0D3A
 
 
+
+; ================================================================================================================
+; MK_SRAM_DUMP
+; -- cross-references, generated from the code --
+; Called by: SRAM_MENU
+; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, DUMP_1MEN, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
+; Reads: hBANK_BUF
+; Writes: hBANK_BUF, wGAME_SEQ
+; ================================================================================================================
 ; C: developers' name: same code as MK_SRAM_DUMP in the old build of table 2A at old 0D41 and 35 at old 103B (71
 ; bytes, masked match)
 MK_SRAM_DUMP::
@@ -2634,6 +3348,16 @@ MK_SRAM_DUMP::
     ret                                           ; $0D81
 
 
+
+; ================================================================================================================
+; SRAM_DUMP
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: DUMP_1MEN, MK_SRAM_MENU
+; Reads: hTRG1, wDUMP_ADR_H, wDUMP_ADR_L, wDUMP_BANK
+; Writes: wDUMP_ADR_H, wDUMP_ADR_L, wDUMP_BANK, wINF_CUR
+; Takes the address of: hCNT1
+; ================================================================================================================
 ; C: developers' name: same code as SRAM_DUMP in the old build of table 2A at old 0D88 and 35 at old 1082 (167 bytes,
 ; masked match)
 SRAM_DUMP::
@@ -2743,6 +3467,15 @@ jr_000_0e0d:
     call DUMP_1MEN                                ; $0E10
     jr jr_000_0e28                                ; $0E13
 
+
+; ================================================================================================================
+; Jump_000_0e15
+; -- cross-references, generated from the code --
+; Jumped to from: SRAM_DUMP
+; Calls: DUMP_1MEN
+; Reads: wDUMP_BANK
+; Writes: wDUMP_BANK
+; ================================================================================================================
 Jump_000_0e15:
     ld a, [wDUMP_BANK]                            ; $0E15
     cp $0f                                        ; $0E18
@@ -2759,11 +3492,23 @@ jr_000_0e20:
     call DUMP_1MEN                                ; $0E23
     jr jr_000_0e28                                ; $0E26
 
+
+; ================================================================================================================
+; Jump_000_0e28
+; -- cross-references, generated from the code --
+; Jumped to from: SRAM_DUMP
+; ================================================================================================================
 Jump_000_0e28:
 jr_000_0e28:
     ret                                           ; $0E28
 
 
+
+; ================================================================================================================
+; PUT_BYTE2
+; -- cross-references, generated from the code --
+; Called by: DUMP_1MEN
+; ================================================================================================================
 ; C: developers' name: same code as PUT_BYTE2 in the old build of table 2A at old 0E2F and 35 at old 1129 (19 bytes,
 ; exact match)
 PUT_BYTE2::
@@ -2781,6 +3526,12 @@ PUT_BYTE2::
     ret                                           ; $0E3B
 
 
+
+; ================================================================================================================
+; PUT_BYTE3
+; -- cross-references, generated from the code --
+; Called by: DUMP_1MEN
+; ================================================================================================================
 ; C: developers' name: same code as PUT_BYTE3 in the old build of table 2A at old 0E42 and 35 at old 113C (19 bytes,
 ; exact match)
 PUT_BYTE3::
@@ -2798,6 +3549,15 @@ PUT_BYTE3::
     ret                                           ; $0E4E
 
 
+
+; ================================================================================================================
+; DUMP_1MEN
+; -- cross-references, generated from the code --
+; Called by: Jump_000_0e15, MK_SRAM_DUMP, SRAM_DUMP
+; Calls: LCDCOFF, PUT_BYTE, PUT_BYTE2, PUT_BYTE3
+; Reads: hR1, wDUMP_ADR_H, wDUMP_ADR_L, wDUMP_BANK
+; Writes: hR1
+; ================================================================================================================
 ; C: developers' name: same code as DUMP_1MEN in the old build of table 2A at old 0E55 and 35 at old 114F (80 bytes,
 ; masked match)
 DUMP_1MEN::
@@ -2856,6 +3616,17 @@ jr_000_0e7b:
     ret                                           ; $0E9E
 
 
+
+; ================================================================================================================
+; MAKE_MOVIE
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1c9b, MAIN_MENU, PIC_SAVE, Seq09_ConfigMain
+; Calls: AKARUSA_HYOUJI, BGP_DEF_SET, BUNKATU_HYOUJI, CONTRAST_HYOUJI, DATA_MOV, DMACLR, LCDCOFF, Obj_PutHexDigits
+;     (+ 3 more)
+; Reads: hBANK_BUF, wAKARUSA, wBUNKATU_MODE, wCONTRAST, wTEST
+; Writes: hBANK_BUF, wPANASI
+; Takes the address of: wIMMAGE_ADD_L, wVRAM_ADD_L
+; ================================================================================================================
 ; C: developers' name: same code as MAKE_MOVIE in the old build of table 2A at old 0EA5 (107 bytes, masked match)
 MAKE_MOVIE::
     call LCDCOFF                                  ; $0E9F
@@ -2903,6 +3674,15 @@ MAKE_MOVIE::
     ld a, $10                                     ; $0F05
     ld [rRAMB], a                                 ; $0F07
 
+
+; ================================================================================================================
+; PARA_SET
+; -- cross-references, generated from the code --
+; Calls: GET_A_IMMAGE, ParaSet_ByMode, Sensor_FillDitherFlat, SET_DITH_MATRIX
+; Reads: wB_CNTR0, wB_MODE, wCONTRAST, wDITHER
+; Writes: wDRAWING_F, wGAME_SEQ, wHBLANK_F
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: same code as PARA_SET in the old build of table 2A at old 0F10 (102 bytes, masked match)
 PARA_SET::
     ld a, [wB_MODE]                               ; $0F0A
@@ -2956,6 +3736,15 @@ jr_000_0f3f:
     ret                                           ; $0F6F
 
 
+
+; ================================================================================================================
+; Seq06_MovieMain
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: BUNKATU_HYOUJI, MAKE_CONFIG, MAKE_MENU, Obj_PutHexDigits
+; Reads: hTRG1, wBUNKATU_MODE, wTEST
+; Writes: wBUNKATU_MODE, wINF_CUR
+; ================================================================================================================
 ; C: GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, port/menu_paths_proto.csv)
 Seq06_MovieMain::
     ld a, [wTEST]                                 ; $0F70
@@ -3009,11 +3798,27 @@ jr_000_0faf:
     ret                                           ; $0FB2
 
 
+
+; ================================================================================================================
+; Jump_000_0fb3
+; -- cross-references, generated from the code --
+; Jumped to from: Seq06_MovieMain
+; Reads: wVRAM_ADD_H
+; ================================================================================================================
 Jump_000_0fb3:
     ld a, [wVRAM_ADD_H]                           ; $0FB3
     sub $96                                       ; $0FB6
     jr nc, jr_000_0fc3                            ; $0FB8
 
+
+; ================================================================================================================
+; Jump_000_0fba
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_1077
+; Calls: H_BLANK_TX
+; Reads: hCNT1, wBUNKATU_MODE, wIKKAI_FLAG
+; Writes: wDRAWING_F, wIKKAI_FLAG
+; ================================================================================================================
 Jump_000_0fba:
     ld a, $01                                     ; $0FBA
     ld [wDRAWING_F], a                            ; $0FBC
@@ -3054,6 +3859,13 @@ jr_000_0fe2:
     jp MK_PIC_SAVE                                ; $0FEF
 
 
+
+; ================================================================================================================
+; Leftover_00_0FF2_MOVIE_MODE_VariantPart4F83
+; -- cross-references, generated from the code --
+; Data: 45 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: a variant (98 % of the bytes equal) of 45 bytes of MOVIE_MODE (from 20:4F83, under the label
 ; Leftover_20_4F01_MOVIE_MODE), a part of the block; step 4b-4: a run of 45 bytes, 98 % equal at that shift; nothing
 ; in this build reads, runs or explains it (never read nor run in the L2 runs); ...
@@ -3062,6 +3874,15 @@ Leftover_00_0FF2_MOVIE_MODE_VariantPart4F83::
     db $3e, $11, $ea, $67, $c1, $18, $6e, $fa, $67, $c1, $fe, $21, $28, $07, $3e, $21
     db $ea, $67, $c1, $18, $60, $ee, $01, $ea, $67, $c1, $c3, $b2, $1b
 
+
+; ================================================================================================================
+; Seq06_MovieMain_Part101F
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0fba
+; Calls: CONTRAST_HYOUJI, SET_DITH_MATRIX
+; Reads: wCONTRAST, wDITHER
+; Writes: wCONTRAST
+; ================================================================================================================
 ; C: continuation of Seq06_MovieMain after a data label or a never-traced byte
 Seq06_MovieMain_Part101F::
     ld a, [wCONTRAST]                             ; $101F
@@ -3093,6 +3914,15 @@ jr_000_103a:
     call SET_DITH_MATRIX                          ; $1050
     jr jr_000_1077                                ; $1053
 
+
+; ================================================================================================================
+; Jump_000_1055
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0fba
+; Calls: AKARUSA_HYOUJI
+; Reads: wAKARUSA
+; Writes: wAKARUSA
+; ================================================================================================================
 Jump_000_1055:
     ld a, [wAKARUSA]                              ; $1055
     cp $a8                                        ; $1058
@@ -3103,6 +3933,15 @@ Jump_000_1055:
     call AKARUSA_HYOUJI                           ; $1061
     jr jr_000_1077                                ; $1064
 
+
+; ================================================================================================================
+; Jump_000_1066
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0fba
+; Calls: AKARUSA_HYOUJI
+; Reads: wAKARUSA
+; Writes: wAKARUSA
+; ================================================================================================================
 Jump_000_1066:
     ld a, [wAKARUSA]                              ; $1066
     cp $00                                        ; $1069
@@ -3113,6 +3952,15 @@ Jump_000_1066:
     call AKARUSA_HYOUJI                           ; $1072
     jr jr_000_1077                                ; $1075
 
+
+; ================================================================================================================
+; Jump_000_1077
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0fba
+; Calls: GET_A_IMMAGE, WAIT_DONE_VBLNK
+; Writes: wDRAWING_F
+; Takes the address of: wIMMAGE_ADD_L, wVRAM_ADD_L
+; ================================================================================================================
 Jump_000_1077:
 jr_000_1077:
     xor a                                         ; $1077
@@ -3132,6 +3980,14 @@ jr_000_1077:
     jp Jump_000_0fba                              ; $1091
 
 
+
+; ================================================================================================================
+; GET_A_IMMAGE
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1077, PARA_SET
+; Calls: Akarusa_Apply, CHANGE_PALETTE, ImageCopy_Dispatch, WAIT_DONE_VBLNK
+; Reads: wAKARUSA, wB_CNTR0, wBUNKATU_MODE, wPALETTE
+; ================================================================================================================
 ; C: developers' name: same code as GET_A_IMMAGE in the old build of table 2A at old 109A (49 bytes, masked match)
 GET_A_IMMAGE::
     di                                            ; $1094
@@ -3159,6 +4015,13 @@ jr_000_109a:
     ret                                           ; $10C4
 
 
+
+; ================================================================================================================
+; CHANGE_PALETTE
+; -- cross-references, generated from the code --
+; Called by: GET_A_IMMAGE
+; Takes the address of: wB_ADR
+; ================================================================================================================
 ; C: developers' name: same code as CHANGE_PALETTE in the old build of table 2A at old 10CB (97 bytes, exact match)
 CHANGE_PALETTE::
     ld hl, wB_ADR                                 ; $10C5
@@ -3268,6 +4131,13 @@ jr_000_111c:
     ret                                           ; $1125
 
 
+
+; ================================================================================================================
+; PUT_BYTE_OBJ
+; -- cross-references, generated from the code --
+; Data: 35 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PUT_BYTE_OBJ in the old build of table 2A at old 112C and 35
 ; at old 1671 (35 bytes, data match)
 PUT_BYTE_OBJ::
@@ -3275,6 +4145,13 @@ PUT_BYTE_OBJ::
     db $3f, $cb, $3f, $22, $af, $22, $3e, $10, $22, $3e, $38, $22, $78, $e6, $0f, $22
     db $af, $22, $c9
 
+
+; ================================================================================================================
+; AKARUSA_HYOUJI
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1055, Jump_000_1066, MAKE_MOVIE
+; Takes the address of: wAKARUSA_HYOUJI_C01C
+; ================================================================================================================
 ; C: developers' name: same code as AKARUSA_HYOUJI in the old build of table 2A at old 114F (31 bytes, exact match)
 AKARUSA_HYOUJI::
     ld b, a                                       ; $1149
@@ -3301,6 +4178,13 @@ AKARUSA_HYOUJI::
     ret                                           ; $1167
 
 
+
+; ================================================================================================================
+; CONTRAST_HYOUJI
+; -- cross-references, generated from the code --
+; Called by: MAKE_MOVIE, Seq06_MovieMain_Part101F
+; Takes the address of: wCONTRAST_HYOUJI_C024, wCONTRAST_HYOUJI_C044
+; ================================================================================================================
 ; C: developers' name: same code as CONTRAST_HYOUJI in the old build of table 2A at old 116E (34 bytes, exact match)
 CONTRAST_HYOUJI::
     ld b, a                                       ; $1168
@@ -3328,6 +4212,13 @@ CONTRAST_HYOUJI::
     ret                                           ; $1189
 
 
+
+; ================================================================================================================
+; BUNKATU_HYOUJI
+; -- cross-references, generated from the code --
+; Called by: MAKE_MOVIE, Seq06_MovieMain
+; Takes the address of: wBUNKATU_HYOUJI_C028, wBUNKATU_HYOUJI_C048
+; ================================================================================================================
 ; C: developers' name: same code as BUNKATU_HYOUJI in the old build of table 2A at old 1190 (34 bytes, exact match)
 BUNKATU_HYOUJI::
     ld b, a                                       ; $118A
@@ -3355,6 +4246,14 @@ BUNKATU_HYOUJI::
     ret                                           ; $11AB
 
 
+
+; ================================================================================================================
+; Obj_PutHexDigits
+; -- cross-references, generated from the code --
+; Called by: MAKE_MOVIE, Seq06_MovieMain
+; Reads: wTEST1, wTEST2
+; Takes the address of: wObj_PutHexDigits_C02C
+; ================================================================================================================
 ; C: code read (roadmap step 12, 2026-11-15): writes two OAM entries from $C02C (Y $10, X $30, then X + 8) whose tiles
 ; are the high and low nibbles of A: the hex digits drawn as sprites ("3A" top left of screens/screen_06_00.png, MOVIE
 ; TEST)
@@ -3425,11 +4324,26 @@ Obj_PutHexDigits::
     ret                                           ; $1206
 
 
+
+; ================================================================================================================
+; Unreached_00_1207
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: a second ret after the ret of Obj_PutHexDigits: an instruction no path reaches (the trace and the L2 runs never
 ; reach it)
 Unreached_00_1207::
     db $c9
 
+
+; ================================================================================================================
+; H_BLANK_TX
+; -- cross-references, generated from the code --
+; Called by: Jump_000_0fba
+; Reads: hR0, wIMMAGE_ADD_H, wIMMAGE_ADD_L, wVRAM_ADD_H, wVRAM_ADD_L
+; Writes: hR0, wIMMAGE_ADD_H, wIMMAGE_ADD_L, wVRAM_ADD_H, wVRAM_ADD_L
+; ================================================================================================================
 ; C: developers' name: same code as H_BLANK_TX in the old build of table 2A at old 120E and 35 at old 1857 (72 bytes,
 ; exact match)
 H_BLANK_TX::
@@ -3488,6 +4402,13 @@ jr_000_1232:
     ret                                           ; $124F
 
 
+
+; ================================================================================================================
+; HBLK
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_LcdStat
+; Writes: wHBLANK_F
+; ================================================================================================================
 ; C: developers' name: same code as HBLK in the old build of table 2A at old 1256 and 35 at old 189F (14 bytes, exact
 ; match); code read (roadmap step 12, 2026-11-15): the LCD STAT handler (vector $48 jumps here): writes B, C, D, E at
 ; HL, sets wHBLANK_F, reti
@@ -3505,6 +4426,12 @@ HBLK::
     reti                                          ; $125D
 
 
+
+; ================================================================================================================
+; WAIT_DONE_VBLNK
+; -- cross-references, generated from the code --
+; Called by: GET_A_IMMAGE, Jump_000_1077
+; ================================================================================================================
 ; C: developers' name: same code as WAIT_DONE_VBLNK in the old build of table 2A at old 1264 and 35 at old 18AD (8
 ; bytes, masked match); code read (roadmap step 12, 2026-11-15): loops until LY is 0: waits for the end of VBlank
 WAIT_DONE_VBLNK::
@@ -3515,6 +4442,13 @@ WAIT_DONE_VBLNK::
     ret                                           ; $1265
 
 
+
+; ================================================================================================================
+; TIMER_INT
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Timer
+; Takes the address of: wTIME_CT
+; ================================================================================================================
 ; C: developers' name: same code as TIMER_INT in the old build of table 2A at old 126C and 35 at old 18B5 (5 bytes,
 ; exact match); code read (roadmap step 12, 2026-11-15): the timer handler (vector $50 jumps here): increments
 ; wTIME_CT, reti
@@ -3524,6 +4458,13 @@ TIMER_INT::
     reti                                          ; $126A
 
 
+
+; ================================================================================================================
+; VB_MOVIE
+; -- cross-references, generated from the code --
+; Called by: VBLANK_SUB
+; Reads: wDRAWING_F
+; ================================================================================================================
 ; C: developers' name: same code as VB_MOVIE in the old build of table 2A at old 1271 and 35 at old 18BA (10 bytes,
 ; exact match); code read (roadmap step 12, 2026-11-15): calls the OAM DMA routine in HRAM ($FFB6, DMADATA) and tests
 ; wDRAWING_F: VBlank work
@@ -3536,6 +4477,17 @@ VB_MOVIE::
     ret                                           ; $1274
 
 
+
+; ================================================================================================================
+; MAKE_CONFIG
+; -- cross-references, generated from the code --
+; Called by: Seq06_MovieMain
+; Calls: BGP_DEF_SET, CONF_SET_OBJ, Config_PutC0FDFlag, Config_PutHexC0F9, DATA_MOV, DMACLR, LCDCOFF, OBJP_DEF_SET
+;     (+ 9 more)
+; Reads: hBANK_BUF, wCNF_CUR
+; Writes: hBANK_BUF, hR0, wGAME_SEQ, wNUM_IN_F
+; Takes the address of: wMAIN_MENU_C004, wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as MAKE_CONFIG in the old build of table 2A at old 127B (135 bytes, masked match)
 MAKE_CONFIG::
     call LCDCOFF                                  ; $1275
@@ -3595,6 +4547,15 @@ MAKE_CONFIG::
     ret                                           ; $12FB
 
 
+
+; ================================================================================================================
+; Seq09_ConfigMain
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: MAKE_MOVIE
+; Reads: hCNT1, hTRG1, wOBJRAM, wPANASI, wPANASI2
+; Writes: wPANASI, wPANASI2
+; ================================================================================================================
 ; C: GAME_SEQ $09 handler of MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST -> GAME_SEQ $09,
 ; port/menu_paths_proto.csv)
 Seq09_ConfigMain::
@@ -3760,6 +4721,15 @@ jr_000_13cf:
     ret                                           ; $13D2
 
 
+
+; ================================================================================================================
+; Jump_000_13d3
+; -- cross-references, generated from the code --
+; Jumped to from: Seq09_ConfigMain
+; Calls: CONF_SET_OBJ, ParaSet_ByMode, Stub_Ret_163A
+; Reads: hVBFLG, wB_MODE, wDITHER, wOBJRAM, wPALETTE
+; Writes: hMAIN_AFURE, hR0, hVBFLG, wB_MODE, wDITHER, wPALETTE
+; ================================================================================================================
 Jump_000_13d3:
 jr_000_13d3:
     ld a, [wOBJRAM]                               ; $13D3
@@ -3862,6 +4832,15 @@ jr_000_145d:
     ret                                           ; $1460
 
 
+
+; ================================================================================================================
+; Jump_000_1461
+; -- cross-references, generated from the code --
+; Jumped to from: Seq09_ConfigMain
+; Calls: CONF_SET_OBJ, ParaSet_ByMode, Stub_Ret_163A
+; Reads: hVBFLG, wB_MODE, wDITHER, wOBJRAM, wPALETTE
+; Writes: hMAIN_AFURE, hR0, hVBFLG, wB_MODE, wDITHER, wPALETTE
+; ================================================================================================================
 Jump_000_1461:
     ld a, [wOBJRAM]                               ; $1461
     cp $15                                        ; $1464
@@ -3962,6 +4941,14 @@ jr_000_14ec:
     ret                                           ; $14EF
 
 
+
+; ================================================================================================================
+; Jump_000_14f0
+; -- cross-references, generated from the code --
+; Jumped to from: Seq09_ConfigMain
+; Reads: wOBJRAM
+; Writes: wCNF_CUR, wOBJRAM
+; ================================================================================================================
 Jump_000_14f0:
     ld a, [wOBJRAM]                               ; $14F0
     cp $15                                        ; $14F3
@@ -3986,6 +4973,14 @@ jr_000_1505:
     ret                                           ; $150B
 
 
+
+; ================================================================================================================
+; Jump_000_150c
+; -- cross-references, generated from the code --
+; Jumped to from: Seq09_ConfigMain
+; Reads: wOBJRAM
+; Writes: wCNF_CUR, wOBJRAM
+; ================================================================================================================
 Jump_000_150c:
     ld a, [wOBJRAM]                               ; $150C
     cp $35                                        ; $150F
@@ -4010,6 +5005,14 @@ jr_000_1521:
     ret                                           ; $1527
 
 
+
+; ================================================================================================================
+; Config_PutItem
+; -- cross-references, generated from the code --
+; Called by: VBLANK_SUB
+; Calls: PUT_DITH_PAT
+; Reads: hR0
+; ================================================================================================================
 ; C: code read (roadmap step 12, 2026-11-15): dispatches on hR0 ($FF88) to the PUT_ routines of the settings screen
 ; (1: PUT_DITH_PAT; 2: PUT_MODE, PUT_VREF; 3: PUT_EDGE, PUT_VREF; 4: PUT_VREF ...)
 Config_PutItem::
@@ -4020,10 +5023,25 @@ Config_PutItem::
     call PUT_DITH_PAT                             ; $152E
     jr jr_000_1589                                ; $1531
 
+
+; ================================================================================================================
+; Unreached_00_1533
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: jr +$54 after jr +$56 (Config_PutItem): an instruction no path reaches (the trace and the L2 runs never reach it)
 Unreached_00_1533::
     db $18, $54
 
+
+; ================================================================================================================
+; Config_PutItem_Part1535
+; -- cross-references, generated from the code --
+; Jumped to from: Config_PutItem
+; Calls: Config_PutC0FDFlag, Config_PutHexC0F9, PUT_CHG_T, PUT_EDGE, PUT_MODE, PUT_OFS, PUT_PALETTE, PUT_VREF
+; Writes: hR0
+; ================================================================================================================
 ; C: continuation of Config_PutItem after a data label or a never-traced byte
 Config_PutItem_Part1535::
     cp $02                                        ; $1535
@@ -4091,6 +5109,16 @@ jr_000_1589:
     ret                                           ; $158C
 
 
+
+; ================================================================================================================
+; CONF_SET_OBJ
+; -- cross-references, generated from the code --
+; Called by: Jump_000_13d3, Jump_000_1461, MAKE_CONFIG
+; Calls: ParaSet_ByMode
+; Reads: wB_CNTR0, wB_CNTR1, wB_CNTR2, wB_CNTR3, wB_CNTR4, wB_CNTR5, wB_MODE, wRAM_BANK_BUF
+; Writes: wRAM_BANK_BUF
+; Takes the address of: wDOG_ANIME_C006
+; ================================================================================================================
 ; C: developers' name: same code as CONF_SET_OBJ in the old build of table 2A at old 1569 (173 bytes, masked match)
 CONF_SET_OBJ::
     ld a, [wRAM_BANK_BUF]                         ; $158D
@@ -4197,11 +5225,25 @@ CONF_SET_OBJ::
     ret                                           ; $1639
 
 
+
+; ================================================================================================================
+; Stub_Ret_163A
+; -- cross-references, generated from the code --
+; Called by: Jump_000_13d3, Jump_000_1461
+; ================================================================================================================
 ; C: a lone ret (the byte before PUT_MODE), called twice
 Stub_Ret_163A::
     ret                                           ; $163A
 
 
+
+; ================================================================================================================
+; PUT_MODE
+; -- cross-references, generated from the code --
+; Called by: Config_PutItem_Part1535, MAKE_CONFIG
+; Calls: DATA_MOV
+; Reads: wB_MODE
+; ================================================================================================================
 ; C: developers' name: same code as PUT_MODE in the old build of table 2A at old 1617 (37 bytes, masked match)
 PUT_MODE::
     ld hl, MODE0                                  ; $163B
@@ -4227,6 +5269,14 @@ jr_000_164d:
     ret                                           ; $165F
 
 
+
+; ================================================================================================================
+; PUT_EDGE
+; -- cross-references, generated from the code --
+; Called by: Config_PutItem_Part1535, MAKE_CONFIG
+; Calls: DATA_MOV
+; Reads: wB_MODE
+; ================================================================================================================
 ; C: developers' name: same code as PUT_EDGE in the old build of table 2A at old 163C (39 bytes, masked match)
 PUT_EDGE::
     ld hl, EDGE0                                  ; $1660
@@ -4253,6 +5303,14 @@ jr_000_1674:
     ret                                           ; $1686
 
 
+
+; ================================================================================================================
+; PUT_VREF
+; -- cross-references, generated from the code --
+; Called by: Config_PutItem_Part1535, MAKE_CONFIG
+; Calls: DATA_MOV
+; Reads: wB_CNTR4
+; ================================================================================================================
 ; C: developers' name: same code as PUT_VREF in the old build of table 2A at old 1663 (37 bytes, masked match)
 PUT_VREF::
     ld hl, VREF0                                  ; $1687
@@ -4278,6 +5336,14 @@ jr_000_1699:
     ret                                           ; $16AB
 
 
+
+; ================================================================================================================
+; Config_PutC0FDFlag
+; -- cross-references, generated from the code --
+; Called by: Config_PutItem_Part1535, MAKE_CONFIG
+; Calls: DATA_MOV
+; Reads: wB_CNTR5
+; ================================================================================================================
 ; C: code read (roadmap step 12, 2026-11-15): prints one of two entries of ZERO0 ($1911, step $1C) chosen by bit 7 of
 ; wB_CNTR5 ($C0FD)
 Config_PutC0FDFlag::
@@ -4311,6 +5377,13 @@ jr_000_16c5:
     ret                                           ; $16D7
 
 
+
+; ================================================================================================================
+; PUT_PALETTE
+; -- cross-references, generated from the code --
+; Called by: Config_PutItem_Part1535, MAKE_CONFIG
+; Reads: wPALETTE
+; ================================================================================================================
 ; C: developers' name: same code as PUT_PALETTE in the old build of table 2A at old 16AA (14 bytes, exact match); code
 ; read (roadmap step 12, 2026-11-15): writes wPALETTE + $80 and + $90 to the BG map at $9A06 / $9A26: the palette
 ; setting shown as two tiles
@@ -4323,6 +5396,13 @@ PUT_PALETTE::
     ret                                           ; $16E5
 
 
+
+; ================================================================================================================
+; PUT_CHG_T
+; -- cross-references, generated from the code --
+; Called by: Config_PutItem_Part1535, MAKE_CONFIG
+; Reads: wB_CNTR2, wB_CNTR3
+; ================================================================================================================
 ; C: developers' name: same code as PUT_CHG_T in the old build of table 2A at old 16B8 and 35 at old 1F60 (65 bytes,
 ; exact match)
 PUT_CHG_T::
@@ -4355,6 +5435,13 @@ PUT_CHG_T::
     ret                                           ; $1726
 
 
+
+; ================================================================================================================
+; PUT_OFS
+; -- cross-references, generated from the code --
+; Called by: Config_PutItem_Part1535, MAKE_CONFIG
+; Reads: wB_CNTR5
+; ================================================================================================================
 ; C: developers' name: same code as PUT_OFS in the old build of table 2A at old 16F9 and 35 at old 1FA1 (54 bytes,
 ; exact match)
 PUT_OFS::
@@ -4388,6 +5475,13 @@ jr_000_1734:
     ret                                           ; $175C
 
 
+
+; ================================================================================================================
+; Config_PutHexC0F9
+; -- cross-references, generated from the code --
+; Called by: Config_PutItem_Part1535, MAKE_CONFIG
+; Reads: wB_CNTR1
+; ================================================================================================================
 ; C: writes the two nibbles of $C0F9 as tiles $80+n to BG $9946 / $9966
 Config_PutHexC0F9::
     ld a, [wB_CNTR1]                              ; $175D
@@ -4406,6 +5500,14 @@ Config_PutHexC0F9::
     ret                                           ; $177D
 
 
+
+; ================================================================================================================
+; PUT_DITH_PAT
+; -- cross-references, generated from the code --
+; Called by: Config_PutItem, MAKE_CONFIG
+; Calls: DATA_MOV
+; Reads: wDITHER
+; ================================================================================================================
 ; C: developers' name: same code as PUT_DITH_PAT in the old build of table 2A at old 1750 and 35 at old 1FF8 (35
 ; bytes, masked match); other names on this address: PUT_REV, PUT_ZERO
 PUT_DITH_PAT::
@@ -4431,6 +5533,13 @@ jr_000_178e:
     ret                                           ; $17A0
 
 
+
+; ================================================================================================================
+; DITH_P0
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; Address taken by: PUT_DITH_PAT
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label DITH_P0 in the old build of table 2A at old 1773 (72 bytes,
 ; data match)
 DITH_P0::
@@ -4440,6 +5549,13 @@ DITH_P0::
     db $88, $60, $60, $98, $60, $60, $89, $60, $60, $99, $60, $60, $81, $80, $60, $91
     db $90, $60, $81, $81, $60, $91, $91, $60
 
+
+; ================================================================================================================
+; MODE0
+; -- cross-references, generated from the code --
+; Data: 168 bytes
+; Address taken by: PUT_MODE
+; ================================================================================================================
 ; C: C: positional (roadmap step 12, 2026-11-15): in table $2A MODE0 (old 17BB) lies between DITH_P0 (old 1773 ->
 ; 17A1) and EDGE0 (old 1863 -> 1891), both matched by their bytes with the same shift +$2E, and 17BB + $2E = 17E9;
 ; PUT_MODE (00:163B) reads it as 5 entries of $18 bytes (two rows of 12 tiles), ...
@@ -4456,6 +5572,13 @@ MODE0::
     db $00, $01, $02, $03, $04, $20, $21, $22, $60, $60, $60, $60, $10, $11, $12, $13
     db $14, $30, $31, $32, $60, $60, $60, $60
 
+
+; ================================================================================================================
+; EDGE0
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: PUT_EDGE
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label EDGE0 in the old build of table 2A at old 1863 and 35 at old
 ; 20FF (64 bytes, data match)
 EDGE0::
@@ -4464,6 +5587,13 @@ EDGE0::
     db $82, $80, $80, $44, $92, $90, $90, $54, $83, $80, $80, $44, $93, $90, $90, $54
     db $84, $80, $80, $44, $94, $90, $90, $54, $85, $80, $80, $44, $95, $90, $90, $54
 
+
+; ================================================================================================================
+; VREF0
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: PUT_VREF
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label VREF0 in the old build of table 2A at old 18A3 and 35 at old
 ; 213F (64 bytes, data match)
 VREF0::
@@ -4472,6 +5602,13 @@ VREF0::
     db $82, $42, $80, $43, $92, $52, $90, $53, $82, $42, $85, $43, $92, $52, $95, $53
     db $83, $42, $80, $43, $93, $52, $90, $53, $83, $42, $85, $43, $93, $52, $95, $53
 
+
+; ================================================================================================================
+; ZERO0
+; -- cross-references, generated from the code --
+; Data: 84 bytes
+; Address taken by: Config_PutC0FDFlag
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label ZERO0 in the old build of table 2A at old 18E3 and 35 at old
 ; 217F (84 bytes, data match)
 ZERO0::
@@ -4482,12 +5619,26 @@ ZERO0::
     db $ae, $af, $0e, $0f, $2c, $2d, $3e, $3f, $56, $57, $58, $59, $bc, $bd, $be, $bf
     db $1e, $1f, $3c, $3d
 
+
+; ================================================================================================================
+; REV0
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label REV0 in the old build of table 2A at old 1937 and 35 at old
 ; 21D3 (24 bytes, data match)
 REV0::
     db $4e, $4f, $cc, $cd, $ce, $cf, $5e, $5f, $dc, $dd, $de, $df, $cc, $cd, $ce, $cf
     db $60, $60, $dc, $dd, $de, $df, $60, $60
 
+
+; ================================================================================================================
+; CONF_OBJ_PAT
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; Address taken by: MAKE_CONFIG
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label CONF_OBJ_PAT in the old build of table 2A at old 194F and 35
 ; at old 21EB (48 bytes, data match)
 CONF_OBJ_PAT::
@@ -4495,6 +5646,16 @@ CONF_OBJ_PAT::
     db $80, $80, $80, $00, $80, $88, $80, $00, $88, $80, $80, $00, $88, $88, $80, $00
     db $90, $80, $80, $00, $90, $88, $80, $00, $98, $80, $80, $00, $98, $88, $80, $00
 
+
+; ================================================================================================================
+; MK_PROTECT
+; -- cross-references, generated from the code --
+; Called by: MAIN_MENU
+; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
+; Reads: hBANK_BUF
+; Writes: hBANK_BUF, hOBJ_CT2, wGAME_SEQ, wOK_FLAG
+; Takes the address of: wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as MK_PROTECT in the old build of table 2A at old 197F and 35 at old 257B (96 bytes,
 ; masked match)
 MK_PROTECT::
@@ -4545,6 +5706,15 @@ MK_PROTECT::
     ret                                           ; $1A0C
 
 
+
+; ================================================================================================================
+; PROTECT_TEST
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: KAO_ANIME, MAKE_MENU, OFF_TEST, ON_TEST, PROT_TEST
+; Reads: hTRG1, wOBJRAM
+; Writes: wINF_CUR, wMAIN_MENU_C004, wOBJRAM, wOK_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as PROTECT_TEST in the old build of table 2A at old 19DF and 35 at old 25DB (112
 ; bytes, masked match)
 PROTECT_TEST::
@@ -4632,6 +5802,13 @@ jr_000_1a7c:
     ret                                           ; $1A7C
 
 
+
+; ================================================================================================================
+; PROT_TEST
+; -- cross-references, generated from the code --
+; Called by: PROTECT_TEST
+; Writes: wOK_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as PROT_TEST in the old build of table 2A at old 1A4F and 35 at old 264B (58 bytes,
 ; exact match)
 PROT_TEST::
@@ -4682,6 +5859,13 @@ jr_000_1ab0:
     ret                                           ; $1AB6
 
 
+
+; ================================================================================================================
+; OFF_TEST
+; -- cross-references, generated from the code --
+; Called by: PROTECT_TEST
+; Writes: wOK_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as OFF_TEST in the old build of table 2A at old 1A89 and 35 at old 2685 (63 bytes,
 ; exact match)
 OFF_TEST::
@@ -4734,6 +5918,13 @@ jr_000_1aef:
     ret                                           ; $1AF5
 
 
+
+; ================================================================================================================
+; ON_TEST
+; -- cross-references, generated from the code --
+; Called by: PROTECT_TEST
+; Writes: wOK_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as ON_TEST in the old build of table 2A at old 1AC8 and 35 at old 26C4 (63 bytes,
 ; exact match)
 ON_TEST::
@@ -4786,6 +5977,13 @@ jr_000_1b2e:
     ret                                           ; $1B34
 
 
+
+; ================================================================================================================
+; VB_PROTECT
+; -- cross-references, generated from the code --
+; Called by: VBLANK_SUB
+; Reads: wOK_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as VB_PROTECT in the old build of table 2A at old 1B07 and 35 at old 2703 (125 bytes,
 ; exact match)
 VB_PROTECT::
@@ -4866,6 +6064,15 @@ jr_000_1bb1:
     ret                                           ; $1BB1
 
 
+
+; ================================================================================================================
+; MK_PIC_SAVE
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0fba
+; Calls: DATA_MOV, DMACLR
+; Writes: wGAME_SEQ, wSAVE_FLAG
+; Takes the address of: wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as MK_PIC_SAVE in the old build of table 2A at old 1B84 and 35 at old 2780 (24 bytes,
 ; masked match)
 MK_PIC_SAVE::
@@ -4879,6 +6086,16 @@ MK_PIC_SAVE::
     xor a                                         ; $1BC6
     ld [wSAVE_FLAG], a                            ; $1BC7
 
+
+; ================================================================================================================
+; PIC_SAVE
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: DATA_MOV, DMACLR, MAKE_MOVIE, PICT_SAVE_GO, PUT_BYTE_OBJ2
+; Reads: hTRG1, wPIC_SAVE_C01A, wPICT_NUM, wSAVE_FLAG
+; Writes: hR0, wPICT_NUM, wSAVE_FLAG
+; Takes the address of: wOBJRAM, wPIC_SAVE_C018
+; ================================================================================================================
 ; C: developers' name: same code as PIC_SAVE in the old build of table 2A at old 1B9C and 35 at old 2798 (220 bytes,
 ; masked match)
 PIC_SAVE::
@@ -5029,6 +6246,15 @@ jr_000_1c93:
     ret                                           ; $1C9A
 
 
+
+; ================================================================================================================
+; Jump_000_1c9b
+; -- cross-references, generated from the code --
+; Jumped to from: PIC_SAVE
+; Calls: MAKE_MOVIE
+; Reads: hR0
+; Writes: hR0
+; ================================================================================================================
 Jump_000_1c9b:
     ldh a, [hR0]                                  ; $1C9B
     dec a                                         ; $1C9D
@@ -5040,6 +6266,15 @@ Jump_000_1c9b:
     ret                                           ; $1CA5
 
 
+
+; ================================================================================================================
+; PICT_SAVE_GO
+; -- cross-references, generated from the code --
+; Called by: PIC_SAVE
+; Calls: Copy_Pages
+; Reads: wPICT_NUM
+; Takes the address of: wB_ADR
+; ================================================================================================================
 ; C: developers' name: same code as PICT_SAVE_GO in the old build of table 2A at old 1C78 and 35 at old 2874 (38
 ; bytes, masked match)
 PICT_SAVE_GO::
@@ -5063,6 +6298,15 @@ jr_000_1cb9:
     ret                                           ; $1CCB
 
 
+
+; ================================================================================================================
+; PUT_BYTE_OBJ2
+; -- cross-references, generated from the code --
+; Called by: PIC_SAVE
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; Takes the address of: wPUT_BYTE_OBJ2_C014
+; ================================================================================================================
 ; C: developers' name: same code as PUT_BYTE_OBJ2 in the old build of table 2A at old 1C9E and 35 at old 289A (49
 ; bytes, exact match)
 PUT_BYTE_OBJ2::
@@ -5111,34 +6355,78 @@ jr_000_1cde:
     ret                                           ; $1CFC
 
 
+
+; ================================================================================================================
+; SAVE_SURU
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: MK_PIC_SAVE
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SAVE_SURU in the old build of table 2A at old 1CCF and 35 at
 ; old 28CB (24 bytes, data match)
 SAVE_SURU::
     db $96, $38, $30, $00, $96, $40, $31, $00, $96, $48, $32, $00, $96, $50, $33, $00
     db $96, $58, $34, $00, $96, $60, $35, $00
 
+
+; ================================================================================================================
+; SAVE_YES
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: PIC_SAVE
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SAVE_YES in the old build of table 2A at old 1CE7 and 35 at
 ; old 28E3 (16 bytes, data match)
 SAVE_YES::
     db $96, $68, $36, $00, $96, $70, $37, $00, $96, $78, $38, $00, $96, $80, $39, $00
 
+
+; ================================================================================================================
+; SAVE_NO
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: PIC_SAVE
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SAVE_NO in the old build of table 2A at old 1CF7 and 35 at old
 ; 28F3 (16 bytes, data match)
 SAVE_NO::
     db $96, $68, $3a, $00, $96, $70, $3b, $00, $96, $78, $3c, $00, $96, $80, $3d, $00
 
+
+; ================================================================================================================
+; NANBANNI
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: PIC_SAVE
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label NANBANNI in the old build of table 2A at old 1D07 and 35 at
 ; old 2903 (20 bytes, data match)
 NANBANNI::
     db $96, $40, $40, $00, $96, $48, $41, $00, $96, $50, $42, $00, $96, $58, $43, $00
     db $96, $60, $44, $00
 
+
+; ================================================================================================================
+; SAVESIMASITA
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: PIC_SAVE
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SAVESIMASITA in the old build of table 2A at old 1D1B and 35
 ; at old 2917 (24 bytes, data match)
 SAVESIMASITA::
     db $96, $40, $45, $00, $96, $48, $46, $00, $96, $50, $47, $00, $96, $58, $48, $00
     db $96, $60, $49, $00, $96, $68, $4a, $00
 
+
+; ================================================================================================================
+; MAKE_GALLERY
+; -- cross-references, generated from the code --
+; Called by: MAIN_MENU
+; Calls: BGP_DEF_SET, DATA_MOV, DMACLR, GALLERY_OBJ_SET, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, VRAM_CLR
+; Reads: hBANK_BUF, wPICT_NUM
+; Writes: hBANK_BUF, wDRAWING_F, wGAME_SEQ, wHBLANK_F, wPICT_NUM
+; ================================================================================================================
 ; C: developers' name: same code as MAKE_GALLERY in the old build of table 2A at old 1D33 and 35 at old 292F (124
 ; bytes, masked match)
 MAKE_GALLERY::
@@ -5201,6 +6489,16 @@ jr_000_1da2:
     ret                                           ; $1DDC
 
 
+
+; ================================================================================================================
+; Seq0D_GalleryMain
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: GALLERY_OBJ_SET, MAKE_MENU
+; Reads: hCNT1, hTRG1, wPICT_NUM, wPP_FLAG
+; Writes: wINF_CUR, wPICT_NUM, wPP_FLAG
+; Takes the address of: wIMMAGE_ADD_L, wVRAM_ADD_L
+; ================================================================================================================
 ; C: GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, port/menu_paths_proto.csv)
 Seq0D_GalleryMain::
     ld a, [wPP_FLAG]                              ; $1DDD
@@ -5300,6 +6598,15 @@ jr_000_1e4b:
     ret                                           ; $1E5C
 
 
+
+; ================================================================================================================
+; PUT_PICTURE
+; -- cross-references, generated from the code --
+; Jumped to from: Seq0D_GalleryMain
+; Calls: H_BLANK_TX2
+; Reads: wVRAM_ADD_H
+; Writes: wPP_FLAG
+; ================================================================================================================
 ; C: developers' name: same code as PUT_PICTURE in the old build of table 2A at old 1E32 and 35 at old 2A2E (15 bytes,
 ; masked match); code read (roadmap step 12, 2026-11-15): while wVRAM_ADD_H is below $96 calls H_BLANK_TX2 (the
 ; H-blank picture transfer), then clears wPP_FLAG: puts the picture into VRAM
@@ -5318,6 +6625,13 @@ jr_000_1e68:
     ret                                           ; $1E6C
 
 
+
+; ================================================================================================================
+; H_BLANK_TX2
+; -- cross-references, generated from the code --
+; Called by: PUT_PICTURE
+; Writes: hR0
+; ================================================================================================================
 ; C: developers' name: same code as H_BLANK_TX2 in the old build of table 2A at old 1E42 and 35 at old 2A3E (84 bytes,
 ; masked match)
 H_BLANK_TX2::
@@ -5326,6 +6640,14 @@ H_BLANK_TX2::
     ldh [hR0], a                                  ; $1E70
     ld a, $10                                     ; $1E72
 
+
+; ================================================================================================================
+; Jump_000_1e74
+; -- cross-references, generated from the code --
+; Reads: hR0, wHBLANK_F, wIMMAGE_ADD_H, wIMMAGE_ADD_L, wVRAM_ADD_H, wVRAM_ADD_L
+; Writes: hR0, hR3, wHBLANK_F, wIMMAGE_ADD_H, wIMMAGE_ADD_L, wVRAM_ADD_H, wVRAM_ADD_L
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_1e74:
     dec a                                         ; $1E74
     jp nz, Jump_000_1e74                          ; $1E75
@@ -5381,6 +6703,15 @@ jr_000_1e9d:
     ret                                           ; $1EC0
 
 
+
+; ================================================================================================================
+; GALLERY_OBJ_SET
+; -- cross-references, generated from the code --
+; Called by: MAKE_GALLERY, Seq0D_GalleryMain
+; Reads: hR0, hR1, wPICT_NUM
+; Writes: hR0, hR1
+; Takes the address of: wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as GALLERY_OBJ_SET in the old build of table 2A at old 1E96 and 35 at old 2A92 (53
 ; bytes, exact match)
 GALLERY_OBJ_SET::
@@ -5431,12 +6762,25 @@ jr_000_1ed6:
     ret                                           ; $1EF5
 
 
+
+; ================================================================================================================
+; OamDma_Run
+; -- cross-references, generated from the code --
+; Called by: VBLANK_SUB
+; ================================================================================================================
 ; C: call $FFB6 (the OAM DMA stub Data_00_0317 copied to HRAM); ret
 OamDma_Run::
     call $ffb6                                    ; $1EF6
     ret                                           ; $1EF9
 
 
+
+; ================================================================================================================
+; Leftover_00_1EFA_VB_GALLERY_Part4996
+; -- cross-references, generated from the code --
+; Data: 248 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of 248 bytes of VB_GALLERY (from 1D:4996, under the label Leftover_1D_4992_VB_GALLERY), a
 ; part of the block; step 4b-4: a run of 248 bytes, 100 % equal at that shift; nothing in this build reads, runs or
 ; explains it (never read nor run in the L2 runs); code that this build ...
@@ -5458,6 +6802,14 @@ Leftover_00_1EFA_VB_GALLERY_Part4996::
     db $02, $0c, $79, $82, $20, $01, $04, $78, $ea, $c5, $c0, $79, $ea, $c4, $c0, $7c
     db $ea, $c7, $c0, $7d, $ea, $c6, $c0, $c9
 
+
+; ================================================================================================================
+; ImageCopy_Mode00
+; -- cross-references, generated from the code --
+; Calls: Copy_Pages
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 0 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode00::
     ld hl, $a100                                  ; $1FF2
@@ -5467,6 +6819,14 @@ ImageCopy_Mode00::
     ret                                           ; $1FFD
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode01
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wImageCopy_Mode01_D080
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 1 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode01::
     ld hl, $a180                                  ; $1FFE
@@ -5475,10 +6835,25 @@ ImageCopy_Mode01::
     ld a, $0e                                     ; $2006
     ldh [hR0], a                                  ; $2008
 
+
+; ================================================================================================================
+; Jump_000_200a
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_200e
+; Writes: hR1
+; ================================================================================================================
 Jump_000_200a:
     ld a, $08                                     ; $200A
     ldh [hR1], a                                  ; $200C
 
+
+; ================================================================================================================
+; Jump_000_200e
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_200e:
     ld a, [hl+]                                   ; $200E
     ld [de], a                                    ; $200F
@@ -5668,6 +7043,14 @@ jr_000_20d0:
     jp Jump_000_200a                              ; $20DB
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode02
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 2 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode02::
     ld hl, $a100                                  ; $20DE
@@ -5676,10 +7059,25 @@ ImageCopy_Mode02::
     ld a, $0e                                     ; $20E6
     ldh [hR0], a                                  ; $20E8
 
+
+; ================================================================================================================
+; Jump_000_20ea
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_20ee
+; Writes: hR1
+; ================================================================================================================
 Jump_000_20ea:
     ld a, $08                                     ; $20EA
     ldh [hR1], a                                  ; $20EC
 
+
+; ================================================================================================================
+; Jump_000_20ee
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_20ee:
     ld a, [hl+]                                   ; $20EE
     ld [de], a                                    ; $20EF
@@ -5870,11 +7268,26 @@ jr_000_21b0:
     jp Jump_000_20ea                              ; $21BC
 
 
+
+; ================================================================================================================
+; Unreached_00_21BF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: a ret after jp $20EA (ImageCopy_Mode02): an instruction no path reaches (the trace and the L2 runs never reach
 ; it)
 Unreached_00_21BF::
     db $c9
 
+
+; ================================================================================================================
+; ImageCopy_Mode03
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wImageCopy_Mode03_D60E, wImageCopy_Mode03_D700
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 3 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode03::
     ld hl, $a800                                  ; $21C0
@@ -5883,10 +7296,25 @@ ImageCopy_Mode03::
     ld a, $07                                     ; $21C9
     ldh [hR0], a                                  ; $21CB
 
+
+; ================================================================================================================
+; Jump_000_21cd
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_21d1
+; Writes: hR1
+; ================================================================================================================
 Jump_000_21cd:
     ld a, $10                                     ; $21CD
     ldh [hR1], a                                  ; $21CF
 
+
+; ================================================================================================================
+; Jump_000_21d1
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_21d1:
     ld a, [hl+]                                   ; $21D1
     ld [de], a                                    ; $21D2
@@ -6005,6 +7433,14 @@ jr_000_223c:
     jp Jump_000_21cd                              ; $2248
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode04
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wB_ADR, wImageCopy_Mode04_DD0E
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 4 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode04::
     ld hl, $a100                                  ; $224B
@@ -6013,10 +7449,25 @@ ImageCopy_Mode04::
     ld a, $07                                     ; $2254
     ldh [hR0], a                                  ; $2256
 
+
+; ================================================================================================================
+; Jump_000_2258
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_225c
+; Writes: hR1
+; ================================================================================================================
 Jump_000_2258:
     ld a, $10                                     ; $2258
     ldh [hR1], a                                  ; $225A
 
+
+; ================================================================================================================
+; Jump_000_225c
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_225c:
     ld a, [hl+]                                   ; $225C
     ld [de], a                                    ; $225D
@@ -6135,6 +7586,14 @@ jr_000_22c7:
     jp Jump_000_2258                              ; $22D3
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode05
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 5 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode05::
     ld hl, $a300                                  ; $22D6
@@ -6142,10 +7601,25 @@ ImageCopy_Mode05::
     ld a, $07                                     ; $22DC
     ldh [hR0], a                                  ; $22DE
 
+
+; ================================================================================================================
+; Jump_000_22e0
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_22e4
+; Writes: hR1
+; ================================================================================================================
 Jump_000_22e0:
     ld a, $10                                     ; $22E0
     ldh [hR1], a                                  ; $22E2
 
+
+; ================================================================================================================
+; Jump_000_22e4
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_22e4:
     ld a, [hl+]                                   ; $22E4
     ld [de], a                                    ; $22E5
@@ -6266,6 +7740,14 @@ jr_000_2353:
     jp Jump_000_22e0                              ; $235B
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode06
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 6 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode06::
     ld hl, $a040                                  ; $235E
@@ -6273,10 +7755,25 @@ ImageCopy_Mode06::
     ld a, $0e                                     ; $2364
     ldh [hR0], a                                  ; $2366
 
+
+; ================================================================================================================
+; Jump_000_2368
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_236c
+; Writes: hR1
+; ================================================================================================================
 Jump_000_2368:
     ld a, $08                                     ; $2368
     ldh [hR1], a                                  ; $236A
 
+
+; ================================================================================================================
+; Jump_000_236c
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_236c:
     ld a, [hl+]                                   ; $236C
     ld c, a                                       ; $236D
@@ -6520,6 +8017,14 @@ jr_000_2493:
     jp Jump_000_2368                              ; $249D
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode07
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 7 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode07::
     ld hl, $a440                                  ; $24A0
@@ -6527,10 +8032,25 @@ ImageCopy_Mode07::
     ld a, $07                                     ; $24A6
     ldh [hR0], a                                  ; $24A8
 
+
+; ================================================================================================================
+; Jump_000_24aa
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_24ae
+; Writes: hR1
+; ================================================================================================================
 Jump_000_24aa:
     ld a, $08                                     ; $24AA
     ldh [hR1], a                                  ; $24AC
 
+
+; ================================================================================================================
+; Jump_000_24ae
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_24ae:
     ld a, [hl+]                                   ; $24AE
     ld c, a                                       ; $24AF
@@ -6873,6 +8393,14 @@ jr_000_2637:
     jp Jump_000_24aa                              ; $2642
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode08
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 8 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode08::
     ld de, wB_ADR                                 ; $2645
@@ -6881,10 +8409,25 @@ ImageCopy_Mode08::
     ld a, $07                                     ; $264D
     ldh [hR0], a                                  ; $264F
 
+
+; ================================================================================================================
+; Jump_000_2651
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_2655
+; Writes: hR1
+; ================================================================================================================
 Jump_000_2651:
     ld a, $08                                     ; $2651
     ldh [hR1], a                                  ; $2653
 
+
+; ================================================================================================================
+; Jump_000_2655
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1, hR2
+; Writes: hR0, hR1, hR2
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_2655:
     ld c, [hl]                                    ; $2655
     ld a, [bc]                                    ; $2656
@@ -7487,30 +9030,66 @@ jr_000_2931:
     jp Jump_000_2651                              ; $293F
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode09
+; -- cross-references, generated from the code --
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 9 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode09::
     ld de, wB_ADR                                 ; $2942
     jp ImageCopy_Common2AC0                       ; $2945
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode10
+; -- cross-references, generated from the code --
+; Takes the address of: wImageCopy_Mode01_D080
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 10 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode10::
     ld de, wImageCopy_Mode01_D080                 ; $2948
     jp ImageCopy_Common2AC0                       ; $294B
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode11
+; -- cross-references, generated from the code --
+; Takes the address of: wImageCopy_Mode03_D700
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 11 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode11::
     ld de, wImageCopy_Mode03_D700                 ; $294E
     jp ImageCopy_Common2AC0                       ; $2951
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode12
+; -- cross-references, generated from the code --
+; Takes the address of: wImageCopy_Mode12_D780
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 12 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode12::
     ld de, wImageCopy_Mode12_D780                 ; $2954
     jp ImageCopy_Common2AC0                       ; $2957
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode13
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 13 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode13::
     ld de, wB_ADR                                 ; $295A
@@ -7518,10 +9097,25 @@ ImageCopy_Mode13::
     ld a, $0e                                     ; $2960
     ldh [hR0], a                                  ; $2962
 
+
+; ================================================================================================================
+; Jump_000_2964
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_2968
+; Writes: hR1
+; ================================================================================================================
 Jump_000_2964:
     ld a, $08                                     ; $2964
     ldh [hR1], a                                  ; $2966
 
+
+; ================================================================================================================
+; Jump_000_2968
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_2968:
     REPT 16                                       ; $2968
         ld a, [hl+]
@@ -7551,6 +9145,14 @@ jr_000_29a2:
     jp Jump_000_2964                              ; $29B0
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode14
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wImageCopy_Mode01_D080
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 14 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode14::
     ld de, wImageCopy_Mode01_D080                 ; $29B3
@@ -7558,10 +9160,25 @@ ImageCopy_Mode14::
     ld a, $0e                                     ; $29B9
     ldh [hR0], a                                  ; $29BB
 
+
+; ================================================================================================================
+; Jump_000_29bd
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_29c1
+; Writes: hR1
+; ================================================================================================================
 Jump_000_29bd:
     ld a, $08                                     ; $29BD
     ldh [hR1], a                                  ; $29BF
 
+
+; ================================================================================================================
+; Jump_000_29c1
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_29c1:
     REPT 16                                       ; $29C1
         ld a, [hl+]
@@ -7590,6 +9207,14 @@ jr_000_29fb:
     jp Jump_000_29bd                              ; $2A08
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode15
+; -- cross-references, generated from the code --
+; Calls: Copy_Pages
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 15 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode15::
     ld hl, $a100                                  ; $2A0B
@@ -7599,6 +9224,14 @@ ImageCopy_Mode15::
     ret                                           ; $2A16
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode16
+; -- cross-references, generated from the code --
+; Calls: Copy_Pages
+; Takes the address of: wImageCopy_Mode03_D700
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 16 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode16::
     ld hl, $a800                                  ; $2A17
@@ -7608,18 +9241,40 @@ ImageCopy_Mode16::
     ret                                           ; $2A22
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode17
+; -- cross-references, generated from the code --
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 17 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode17::
     ld de, wB_ADR                                 ; $2A23
     jp ImageCopy_Common2C4B                       ; $2A26
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode18
+; -- cross-references, generated from the code --
+; Takes the address of: wImageCopy_Mode01_D080
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 18 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode18::
     ld de, wImageCopy_Mode01_D080                 ; $2A29
     jp ImageCopy_Common2C4B                       ; $2A2C
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode19
+; -- cross-references, generated from the code --
+; Calls: Copy_Pages
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 19 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode19::
     ld hl, $a100                                  ; $2A2F
@@ -7629,6 +9284,14 @@ ImageCopy_Mode19::
     ret                                           ; $2A3A
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode20
+; -- cross-references, generated from the code --
+; Calls: Copy_Pages
+; Takes the address of: wImageCopy_Mode20_DA00
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 20 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode20::
     ld hl, $ab00                                  ; $2A3B
@@ -7638,6 +9301,14 @@ ImageCopy_Mode20::
     ret                                           ; $2A46
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode21
+; -- cross-references, generated from the code --
+; Calls: Copy_Pages
+; Takes the address of: wB_ADR
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 21 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode21::
     ld hl, $a100                                  ; $2A47
@@ -7647,6 +9318,14 @@ ImageCopy_Mode21::
     ret                                           ; $2A52
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode22
+; -- cross-references, generated from the code --
+; Calls: Copy_Pages
+; Takes the address of: wImageCopy_Mode22_D400
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 22 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode22::
     ld hl, $a500                                  ; $2A53
@@ -7656,6 +9335,14 @@ ImageCopy_Mode22::
     ret                                           ; $2A5E
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode23
+; -- cross-references, generated from the code --
+; Writes: hR0
+; Takes the address of: wImageCopy_Mode23_D340
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 23 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF)
 ImageCopy_Mode23::
     ld hl, $a440                                  ; $2A5F
@@ -7663,10 +9350,25 @@ ImageCopy_Mode23::
     ld a, $09                                     ; $2A65
     ldh [hR0], a                                  ; $2A67
 
+
+; ================================================================================================================
+; Jump_000_2a69
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_2a6d
+; Writes: hR1
+; ================================================================================================================
 Jump_000_2a69:
     ld a, $08                                     ; $2A69
     ldh [hR1], a                                  ; $2A6B
 
+
+; ================================================================================================================
+; Jump_000_2a6d
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1
+; Writes: hR0, hR1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_2a6d:
     REPT 16                                       ; $2A6D
         ld a, [hl+]
@@ -7696,46 +9398,101 @@ jr_000_2aa7:
     jp Jump_000_2a69                              ; $2AB5
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode24_None
+; -- cross-references, generated from the code --
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 24 of ImageCopy_ModeTable: a lone ret (no copy)
 ImageCopy_Mode24_None::
     ret                                           ; $2AB8
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode25_None
+; -- cross-references, generated from the code --
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 25 of ImageCopy_ModeTable: a lone ret (no copy)
 ImageCopy_Mode25_None::
     ret                                           ; $2AB9
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode26_None
+; -- cross-references, generated from the code --
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 26 of ImageCopy_ModeTable: a lone ret (no copy)
 ImageCopy_Mode26_None::
     ret                                           ; $2ABA
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode27_None
+; -- cross-references, generated from the code --
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 27 of ImageCopy_ModeTable: a lone ret (no copy)
 ImageCopy_Mode27_None::
     ret                                           ; $2ABB
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode28_None
+; -- cross-references, generated from the code --
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 28 of ImageCopy_ModeTable: a lone ret (no copy)
 ImageCopy_Mode28_None::
     ret                                           ; $2ABC
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode29_None
+; -- cross-references, generated from the code --
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 29 of ImageCopy_ModeTable: a lone ret (no copy)
 ImageCopy_Mode29_None::
     ret                                           ; $2ABD
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode30_None
+; -- cross-references, generated from the code --
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 30 of ImageCopy_ModeTable: a lone ret (no copy)
 ImageCopy_Mode30_None::
     ret                                           ; $2ABE
 
 
+
+; ================================================================================================================
+; ImageCopy_Mode31_None
+; -- cross-references, generated from the code --
+; Listed in: ImageCopy_ModeTable
+; ================================================================================================================
 ; C: entry 31 of ImageCopy_ModeTable: a lone ret (no copy)
 ImageCopy_Mode31_None::
     ret                                           ; $2ABF
 
 
+
+; ================================================================================================================
+; ImageCopy_Common2AC0
+; -- cross-references, generated from the code --
+; Jumped to from: ImageCopy_Mode09, ImageCopy_Mode10, ImageCopy_Mode11, ImageCopy_Mode12
+; Writes: hR0
+; ================================================================================================================
 ; C: shared tail of the image-copy modes 9-12 (each sets DE and jumps here: jp $2AC0)
 ImageCopy_Common2AC0::
     ld hl, $a100                                  ; $2AC0
@@ -7743,10 +9500,25 @@ ImageCopy_Common2AC0::
     ld a, $07                                     ; $2AC5
     ldh [hR0], a                                  ; $2AC7
 
+
+; ================================================================================================================
+; Jump_000_2ac9
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_2acd
+; Writes: hR1
+; ================================================================================================================
 Jump_000_2ac9:
     ld a, $08                                     ; $2AC9
     ldh [hR1], a                                  ; $2ACB
 
+
+; ================================================================================================================
+; Jump_000_2acd
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1, hR2
+; Writes: hR0, hR1, hR2
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_2acd:
     ld c, [hl]                                    ; $2ACD
     ld a, [bc]                                    ; $2ACE
@@ -8045,11 +9817,25 @@ jr_000_2c39:
     jp Jump_000_2ac9                              ; $2C47
 
 
+
+; ================================================================================================================
+; Unreached_00_2C4A
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: a ret after jp $2AC9 (ImageCopy_Common2AC0): an instruction no path reaches (the trace and the L2 runs never
 ; reach it)
 Unreached_00_2C4A::
     db $c9
 
+
+; ================================================================================================================
+; ImageCopy_Common2C4B
+; -- cross-references, generated from the code --
+; Jumped to from: ImageCopy_Mode17, ImageCopy_Mode18
+; Writes: hR0
+; ================================================================================================================
 ; C: shared tail of the image-copy modes 17 and 18 (each sets DE and jumps here: jp $2C4B)
 ImageCopy_Common2C4B::
     ld hl, $a100                                  ; $2C4B
@@ -8057,10 +9843,25 @@ ImageCopy_Common2C4B::
     ld a, $07                                     ; $2C50
     ldh [hR0], a                                  ; $2C52
 
+
+; ================================================================================================================
+; Jump_000_2c54
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_2c58
+; Writes: hR1
+; ================================================================================================================
 Jump_000_2c54:
     ld a, $08                                     ; $2C54
     ldh [hR1], a                                  ; $2C56
 
+
+; ================================================================================================================
+; Jump_000_2c58
+; -- cross-references, generated from the code --
+; Reads: hR0, hR1, hR2
+; Writes: hR0, hR1, hR2
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_2c58:
     ld c, [hl]                                    ; $2C58
     ld a, [bc]                                    ; $2C59
@@ -8583,6 +10384,13 @@ jr_000_2ee4:
     jp Jump_000_2c54                              ; $2EF2
 
 
+
+; ================================================================================================================
+; Copy_Pages
+; -- cross-references, generated from the code --
+; Called by: ImageCopy_Mode00, ImageCopy_Mode15, ImageCopy_Mode16, ImageCopy_Mode19, ImageCopy_Mode20,
+;     ImageCopy_Mode21, ImageCopy_Mode22, MAKE_EMI (+ 1 more)
+; ================================================================================================================
 ; C: unrolled copy: B pages of 256 bytes from HL to DE (ld a,[hl+]; ld [de],a; inc e; ... inc d; dec b; jp nz)
 Copy_Pages::
     REPT 256                                      ; $2EF5
@@ -8597,6 +10405,15 @@ Copy_Pages::
     ret                                           ; $31FA
 
 
+
+; ================================================================================================================
+; MAKE_EMI
+; -- cross-references, generated from the code --
+; Called by: MAIN_MENU
+; Calls: Copy_Pages, DATA_MOV, DMACLR, LCDCOFF, VRAM_CLR
+; Reads: hBANK_BUF
+; Writes: hBANK_BUF, hBGPW, hOBP0W, hOBP1W, hSCXW, hSCYW, wGAME_SEQ, wGAME_SSEQ (+ 3 more)
+; ================================================================================================================
 ; C: developers' name: same code as MAKE_EMI in the old build of table 2A at old 29ED (115 bytes, masked match)
 MAKE_EMI::
     call LCDCOFF                                  ; $31FB
@@ -8652,6 +10469,15 @@ MAKE_EMI::
     ret                                           ; $326D
 
 
+
+; ================================================================================================================
+; EMI_MAIN
+; -- cross-references, generated from the code --
+; Called by: MAIN_SUB
+; Calls: MAKE_MENU, N_KEY_INPUT, N_OBJ_HYOUJI
+; Reads: hTRG1, wGAME_SSEQ, wN_COM_FLG
+; Writes: wGAME_SSEQ, wINF_CUR
+; ================================================================================================================
 ; C: developers' name: same code as EMI_MAIN in the old build of table 2A at old 2A60 (39 bytes, masked match)
 EMI_MAIN::
     ldh a, [hTRG1]                                ; $326E
@@ -8680,6 +10506,14 @@ jr_000_327d:
     ret                                           ; $3294
 
 
+
+; ================================================================================================================
+; N_TU_SIN
+; -- cross-references, generated from the code --
+; Jumped to from: EMI_MAIN
+; Calls: N_OBJ_HYOUJI2
+; Reads: wN_COM_FLG
+; ================================================================================================================
 ; C: developers' name: same code as N_TU_SIN in the old build of table 2A at old 2A87 (19 bytes, masked match)
 N_TU_SIN::
     ld a, [wN_COM_FLG]                            ; $3295
@@ -8696,6 +10530,13 @@ N_TU_SIN::
     ret                                           ; $32A7
 
 
+
+; ================================================================================================================
+; N_KEY_INPUT
+; -- cross-references, generated from the code --
+; Called by: EMI_MAIN
+; Reads: hTRG1
+; ================================================================================================================
 ; C: developers' name: same code as N_KEY_INPUT in the old build of table 2A at old 2A9A (16 bytes, exact match)
 N_KEY_INPUT::
     ldh a, [hTRG1]                                ; $32A8
@@ -8713,6 +10554,13 @@ jr_000_32af:
     ret                                           ; $32B7
 
 
+
+; ================================================================================================================
+; N_OBJ_HYOUJI
+; -- cross-references, generated from the code --
+; Called by: EMI_MAIN
+; Takes the address of: wOBJRAM
+; ================================================================================================================
 ; C: developers' name: same code as N_OBJ_HYOUJI in the old build of table 2A at old 2AAA (14 bytes, exact match);
 ; code read (roadmap step 12, 2026-11-15): writes OAM entry 0 (Y $54, X $50, tile 0, attributes 0): puts one sprite on
 ; screen (hyouji: display)
@@ -8728,6 +10576,14 @@ N_OBJ_HYOUJI::
     ret                                           ; $32C5
 
 
+
+; ================================================================================================================
+; N_OBJ_HYOUJI2
+; -- cross-references, generated from the code --
+; Called by: N_TU_SIN
+; Reads: wR_DATA
+; Takes the address of: wDOG_ANIME_C002
+; ================================================================================================================
 ; C: developers' name: same code as N_OBJ_HYOUJI2 in the old build of table 2A at old 2AB8 (29 bytes, exact match)
 N_OBJ_HYOUJI2::
     ld hl, wDOG_ANIME_C002                        ; $32C6
@@ -8748,6 +10604,16 @@ N_OBJ_HYOUJI2::
     ret                                           ; $32E2
 
 
+
+; ================================================================================================================
+; Akarusa_Apply
+; -- cross-references, generated from the code --
+; Called by: GET_A_IMMAGE
+; Calls: SCREEN_CHECK
+; Reads: wAKARUSA, wB_CNTR2, wB_CNTR3, wB_MODE
+; Writes: wAKARUSA, wB_CNTR2, wB_CNTR3, wTEST, wTEST1, wTEST2
+; Takes the address of: hAkarusa_Apply_FFDF
+; ================================================================================================================
 ; C: code read (roadmap step 12, 2026-11-15): stores A in wAKARUSA ($C164, AKARUSA in table $2A: brightness), returns
 ; in mode 6, else selects SRAM bank 0 and ROM bank 4, runs SCREEN_CHECK on the picture at $A000 and compares the dark-
 ; pixel count with wAKARUSA, with the exposure wB_CNTR2 / wB_CNTR3 at ...
@@ -8884,6 +10750,13 @@ jr_000_3394:
     ret                                           ; $33A5
 
 
+
+; ================================================================================================================
+; LINE_CHECK
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: developers' name: LINE_CHECK of table $2A (old $3117), 52 bytes before SCREEN_CHECK (old $314B -> 00:33DA) as
 ; here, and its eight calls go to BIT_COUNT (00:342E), 84 bytes after SCREEN_CHECK as old $319F is after old $314B;
 ; nothing in this build calls it
@@ -8893,6 +10766,15 @@ LINE_CHECK::
     db $2e, $34, $13, $13, $cd, $2e, $34, $13, $13, $cd, $2e, $34, $f0, $88, $3d, $c8
     db $e0, $88, $18, $d0
 
+
+; ================================================================================================================
+; SCREEN_CHECK
+; -- cross-references, generated from the code --
+; Called by: Akarusa_Apply
+; Calls: BIT_COUNT
+; Reads: hR0
+; Writes: hR0
+; ================================================================================================================
 ; C: developers' name: same code as SCREEN_CHECK in the old build of table 2A at old 314B (84 bytes, masked match)
 SCREEN_CHECK::
     ld a, $1c                                     ; $33DA
@@ -8946,6 +10828,12 @@ jr_000_33de:
     ldh [hR0], a                                  ; $342A
     jr jr_000_33de                                ; $342C
 
+
+; ================================================================================================================
+; BIT_COUNT
+; -- cross-references, generated from the code --
+; Called by: SCREEN_CHECK
+; ================================================================================================================
 ; C: C: positional (roadmap step 12, 2026-11-15): in table $2A BIT_COUNT (old 319F) lies between SCREEN_CHECK (old
 ; 314B -> 33DA) and SET_DITH_MATRIX (old 31B8 -> 3447), both matched by their code with the same shift +$28F, and 319F
 ; + $28F = 342E; code read: adds popcount(byte) + 2 x popcount(next byte) ...
@@ -8972,6 +10860,15 @@ BIT_COUNT::
     ret                                           ; $3446
 
 
+
+; ================================================================================================================
+; SET_DITH_MATRIX
+; -- cross-references, generated from the code --
+; Called by: GAME_INIT, PARA_SET, Seq06_MovieMain_Part101F
+; Reads: wB_TH000, wB_TH001, wB_TH002, wB_TH010, wB_TH011, wB_TH012, wB_TH020, wB_TH021 (+ 48 more)
+; Writes: wLOOP_COUNT, wRAM_BANK_BUF
+; Takes the address of: hSET_DITH_MATRIX_FFF0, wB_TH000, wS0
+; ================================================================================================================
 ; C: developers' name: same code as SET_DITH_MATRIX in the old build of table 2A at old 31B8 (374 bytes, masked match)
 SET_DITH_MATRIX::
     ld hl, CONTRAST_ROWS                          ; $3447
@@ -9212,6 +11109,12 @@ jr_000_34d6:
     ret                                           ; $35BC
 
 
+
+; ================================================================================================================
+; ParaSet_ByMode
+; -- cross-references, generated from the code --
+; Called by: CONF_SET_OBJ, Jump_000_13d3, Jump_000_1461, PARA_SET
+; ================================================================================================================
 ; C: code read (roadmap step 12, 2026-11-15): dispatches on the low nibble of A (cp 0, 1, 2, 3 ...) to per-mode camera
 ; register settings; called by PARA_SET (00:0F0D), Seq09_ConfigMain (00:1409, 00:1498) and CONF_SET_OBJ (00:159C)
 ParaSet_ByMode::
@@ -9238,10 +11141,25 @@ ParaSet_ByMode::
     jp Jump_000_370c                              ; $35DB
 
 
+
+; ================================================================================================================
+; Unreached_00_35DE
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: a ret after jp $370C (ParaSet_ByMode): an instruction no path reaches (the trace and the L2 runs never reach it)
 Unreached_00_35DE::
     db $c9
 
+
+; ================================================================================================================
+; ParaSet_ByMode_Part35DF
+; -- cross-references, generated from the code --
+; Jumped to from: ParaSet_ByMode
+; Reads: wB_CNTR5
+; Writes: wB_CNTR0, wB_CNTR1, wB_CNTR4, wB_CNTR5
+; ================================================================================================================
 ; C: continuation of ParaSet_ByMode after a data label or a never-traced byte
 ParaSet_ByMode_Part35DF::
     ld a, $02                                     ; $35DF
@@ -9310,6 +11228,14 @@ jr_000_3634:
     ret                                           ; $3657
 
 
+
+; ================================================================================================================
+; Jump_000_3658
+; -- cross-references, generated from the code --
+; Jumped to from: ParaSet_ByMode
+; Reads: wB_CNTR5
+; Writes: wB_CNTR0, wB_CNTR1, wB_CNTR4, wB_CNTR5
+; ================================================================================================================
 Jump_000_3658:
     ld a, $00                                     ; $3658
     ld [wB_CNTR0], a                              ; $365A
@@ -9350,6 +11276,14 @@ jr_000_3682:
     ret                                           ; $3693
 
 
+
+; ================================================================================================================
+; Jump_000_3694
+; -- cross-references, generated from the code --
+; Jumped to from: ParaSet_ByMode
+; Reads: wB_CNTR5
+; Writes: wB_CNTR0, wB_CNTR1, wB_CNTR4, wB_CNTR5
+; ================================================================================================================
 Jump_000_3694:
     ld a, $00                                     ; $3694
     ld [wB_CNTR0], a                              ; $3696
@@ -9390,6 +11324,14 @@ jr_000_36be:
     ret                                           ; $36CF
 
 
+
+; ================================================================================================================
+; Jump_000_36d0
+; -- cross-references, generated from the code --
+; Jumped to from: ParaSet_ByMode
+; Reads: wB_CNTR5
+; Writes: wB_CNTR0, wB_CNTR1, wB_CNTR4, wB_CNTR5
+; ================================================================================================================
 Jump_000_36d0:
     ld a, $00                                     ; $36D0
     ld [wB_CNTR0], a                              ; $36D2
@@ -9430,6 +11372,14 @@ jr_000_36fa:
     ret                                           ; $370B
 
 
+
+; ================================================================================================================
+; Jump_000_370c
+; -- cross-references, generated from the code --
+; Jumped to from: ParaSet_ByMode
+; Reads: wB_CNTR5
+; Writes: wB_CNTR0, wB_CNTR1, wB_CNTR4, wB_CNTR5
+; ================================================================================================================
 Jump_000_370c:
     ld a, $00                                     ; $370C
     ld [wB_CNTR0], a                              ; $370E
@@ -9449,6 +11399,15 @@ Jump_000_370c:
     ret                                           ; $3731
 
 
+
+; ================================================================================================================
+; Sensor_FillDitherFlat
+; -- cross-references, generated from the code --
+; Called by: PARA_SET
+; Calls: CHECK_BLACK, OFFSET_DOWN
+; Reads: wB_CNTR0, wB_CNTR2, wB_CNTR3, wB_CNTR5, wB_MODE
+; Writes: wB_CNTR5
+; ================================================================================================================
 ; C: SRAM bank $10 (camera registers): writes $80, or $55 when the mode in $C0F2 is 6, to the 48 dither registers from
 ; $A006
 Sensor_FillDitherFlat::
@@ -9532,6 +11491,12 @@ jr_000_37ab:
     ret                                           ; $37B7
 
 
+
+; ================================================================================================================
+; CHECK_BLACK
+; -- cross-references, generated from the code --
+; Called by: Sensor_FillDitherFlat
+; ================================================================================================================
 ; C: developers' name: same code as CHECK_BLACK in the old build of table 2A at old 3478 (32 bytes, exact match)
 CHECK_BLACK::
     xor a                                         ; $37B8
@@ -9560,6 +11525,14 @@ jr_000_37d1:
     ret                                           ; $37D7
 
 
+
+; ================================================================================================================
+; OFFSET_DOWN
+; -- cross-references, generated from the code --
+; Called by: Sensor_FillDitherFlat
+; Reads: wB_CNTR5
+; Writes: wB_CNTR5
+; ================================================================================================================
 ; C: developers' name: same code as OFFSET_DOWN in the old build of table 2A at old 3498 (52 bytes, exact match)
 OFFSET_DOWN::
     ld a, [wB_CNTR5]                              ; $37D8
@@ -9602,6 +11575,12 @@ jr_000_37fd:
     ret                                           ; $380B
 
 
+
+; ================================================================================================================
+; ImageCopy_Dispatch
+; -- cross-references, generated from the code --
+; Called by: GET_A_IMMAGE
+; ================================================================================================================
 ; C: A (BUNKATU_MODE $C167, from GET_A_IMMAGE 00:10A7) and $1F, x2: jp through ImageCopy_ModeTable to one of 32 SRAM-
 ; to-WRAM copies
 ImageCopy_Dispatch::
@@ -9622,6 +11601,13 @@ ImageCopy_Dispatch::
     jp hl                                         ; $3821
 
 
+
+; ================================================================================================================
+; ImageCopy_ModeTable
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: ImageCopy_Dispatch
+; ================================================================================================================
 ; C: the 32 words of ImageCopy_Dispatch (00:380C): BUNKATU_MODE ($C167) and $1F, x2, selects the SRAM-to-WRAM copy
 ; routine ImageCopy_Mode00-1F
 ImageCopy_ModeTable::
@@ -9658,41 +11644,98 @@ ImageCopy_ModeTable::
     dw ImageCopy_Mode30_None
     dw ImageCopy_Mode31_None
 
+
+; ================================================================================================================
+; CONTRAST_ROWS
+; -- cross-references, generated from the code --
+; Data: binary (1080 bytes, INCBIN)
+; Address taken by: SET_DITH_MATRIX
+; ================================================================================================================
 ; C: SET_DITH_MATRIX (00:3447) takes row C (1-131, the CONTRAST value $C165) of this table, 6 bytes per row (three
 ; bases, three widths; docs §18.14): $3862-$3B73
 CONTRAST_ROWS::
     INCBIN "data/bank_00/CONTRAST_ROWS.bin" ; $3862, 1080 bytes
+
+; ================================================================================================================
+; NO_DITHER_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: SET_DITH_MATRIX
+; Listed in: Leftover_25_41FE_AsmSource, Unused_TCRF_AsmSource2_Part2
+; ================================================================================================================
 ; C: C: positional (roadmap step 12, 2026-11-15): in table $2A NO_DITHER_PAT (old 37F6) is 16 bytes before BAYER_PAT
 ; (old 3806 -> 3CAA, shift +$4A4, with HARF_PAT and SCREW_PAT after it at the same shift), and 37F6 + $4A4 = 3C9A;
 ; code read: SET_DITH_MATRIX takes its order patterns from the table base ...
 NO_DITHER_PAT::
     db $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
 
+
+; ================================================================================================================
+; BAYER_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Listed in: Leftover_25_41FE_AsmSource, Unused_TCRF_AsmSource2_Part2
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label BAYER_PAT in the old build of table 2A at old 3806 (16 bytes,
 ; data match)
 BAYER_PAT::
     db $00, $08, $02, $0a, $0c, $04, $0e, $06, $03, $0b, $01, $09, $0f, $07, $0d, $05
 
+
+; ================================================================================================================
+; HARF_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Listed in: Leftover_25_41FE_AsmSource, Unused_TCRF_AsmSource2_Part2
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label HARF_PAT in the old build of table 2A at old 3816 (16 bytes,
 ; data match)
 HARF_PAT::
     db $0a, $04, $06, $08, $0c, $00, $01, $0e, $07, $09, $0b, $05, $03, $0f, $0d, $01
 
+
+; ================================================================================================================
+; SCREW_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Listed in: Leftover_25_41FE_AsmSource, Unused_TCRF_AsmSource2_Part2
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SCREW_PAT in the old build of table 2A at old 3826 (16 bytes,
 ; data match)
 SCREW_PAT::
     db $0d, $07, $06, $0c, $08, $01, $00, $05, $09, $02, $03, $04, $0e, $0a, $0b, $0f
 
+
+; ================================================================================================================
+; SCREW2_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Listed in: Leftover_25_41FE_AsmSource, Unused_TCRF_AsmSource2_Part2
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SCREW2_PAT in the old build of table 2A at old 3836 (16 bytes,
 ; data match)
 SCREW2_PAT::
     db $0f, $04, $08, $0c, $0b, $00, $01, $05, $07, $03, $02, $09, $0e, $0a, $06, $0d
 
+
+; ================================================================================================================
+; TYUUKAN_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Listed in: Leftover_25_41FE_AsmSource, Unused_TCRF_AsmSource2_Part2
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label TYUUKAN_PAT in the old build of table 2A at old 3846 (16
 ; bytes, data match)
 TYUUKAN_PAT::
     db $0c, $04, $08, $0e, $0b, $00, $02, $06, $07, $03, $01, $0a, $0f, $09, $05, $0d
 
+
+; ================================================================================================================
+; CONCENT_PAT
+; -- cross-references, generated from the code --
+; Data: 96 bytes
+; Listed in: Leftover_25_41FE_AsmSource, Unused_TCRF_AsmSource2_Part2
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label CONCENT_PAT in the old build of table 2A at old 3856 (96
 ; bytes, data match)
 CONCENT_PAT::
@@ -9703,6 +11746,12 @@ CONCENT_PAT::
     db $07, $03, $07, $0b, $03, $00, $03, $07, $07, $03, $07, $0b, $0b, $07, $0b, $0f
     db $08, $08, $08, $00, $08, $0f, $08, $00, $08, $08, $08, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; CHG_TIME_TBL_U
+; -- cross-references, generated from the code --
+; Address taken by: Akarusa_Apply
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label CHG_TIME_TBL_U in the old build of table 2A at old 38B6 (169
 ; bytes, data match)
 CHG_TIME_TBL_U::
@@ -9717,10 +11766,24 @@ CHG_TIME_TBL_U::
     ; padding
     ds $41, $00
 
+
+; ================================================================================================================
+; CHG_TIME_TBL_D
+; -- cross-references, generated from the code --
+; Data: binary (508 bytes, INCBIN)
+; Address taken by: Akarusa_Apply
+; ================================================================================================================
 ; C: developers' name: the same bytes as the data label CHG_TIME_TBL_D in the old build of table 2A at old 395F (256
 ; bytes, data match)
 CHG_TIME_TBL_D::
     INCBIN "data/bank_00/CHG_TIME_TBL_D.bin" ; $3E03, 508 bytes
+
+; ================================================================================================================
+; BankNumber_00_3FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number of bank 0 ($00) in its last byte, as every bank holds its own at $7FFF (BankNumber_BB_7FFF); no
 ; code reads it
 BankNumber_00_3FFF::

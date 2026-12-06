@@ -4,10 +4,24 @@
 
 SECTION "ROM Bank $030", ROMX[$4000], BANK[$30]
 
+
+; ================================================================================================================
+; StampCat10_11_LettersD_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 512 tiles (8192 bytes, INCBIN)
+; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
+; ================================================================================================================
 ; C: stamp category 10/11 (letters, set D): the stamp tiles, 64 bytes per stamp; block to 30:6000, room for 128 stamps
 ; (an upper bound)
 StampCat10_11_LettersD_Gfx::
     INCBIN "data/bank_30/StampCat10_11_LettersD_Gfx.2bpp" ; $4000, 8192 bytes
+
+; ================================================================================================================
+; StampCat08_09_LettersC_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 512 tiles (8192 bytes, INCBIN)
+; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
+; ================================================================================================================
 ; C: stamp category 8/9 (letters, set C): the stamp tiles, 64 bytes per stamp; block to 30:8000, room for 128 stamps
 ; (an upper bound)
 StampCat08_09_LettersC_Gfx::

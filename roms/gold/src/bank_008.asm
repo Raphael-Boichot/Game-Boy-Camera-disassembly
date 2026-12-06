@@ -4,17 +4,39 @@
 
 SECTION "ROM Bank $008", ROMX[$4000], BANK[$8]
 
+
+; ================================================================================================================
+; Mode1B_PrintMenu
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 1B: printer menu (Left = mode 1C; Right = mode 1E)
 Mode1B_PrintMenu::
     ld a, [wState]                                ; $4000
     rst Rst18_JumpTable                           ; $4003
 
+
+; ================================================================================================================
+; Mode1B_StateTable
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C
 Mode1B_StateTable::
     dw Mode1B_State00_Init
     dw Mode1B_State01_Choose
     dw Mode1B_State02_Leave
 
+
+; ================================================================================================================
+; Mode1B_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Pal_FadeIn
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Listed in: Mode1B_StateTable
+; ================================================================================================================
 ; C
 Mode1B_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $400A
@@ -36,6 +58,15 @@ Mode1B_State00_Init::
     ret                                           ; $405A
 
 
+
+; ================================================================================================================
+; Mode1B_State01_Choose
+; -- cross-references, generated from the code --
+; Calls: Mode1B_DrawCursor, Mode1B_ReadChoice
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode1B_StateTable
+; ================================================================================================================
 ; C
 Mode1B_State01_Choose::
     call Mode1B_ReadChoice                        ; $405B
@@ -49,6 +80,15 @@ Mode1B_State01_Choose::
     ret                                           ; $406D
 
 
+
+; ================================================================================================================
+; Mode1B_State02_Leave
+; -- cross-references, generated from the code --
+; Reads: wAbResult, wYesnoH8
+; Writes: wMode, wState
+; Takes the address of: wPrintSelectBitmap, wState
+; Listed in: Mode1B_StateTable
+; ================================================================================================================
 ; C: B -> mode 6; A -> Mode1B_TargetModeTbl[choice]
 Mode1B_State02_Leave::
     ld a, [wAbResult]                             ; $406E
@@ -93,10 +133,25 @@ jr_008_40a6:
     ret                                           ; $40B0
 
 
+
+; ================================================================================================================
+; Mode1B_TargetModeTbl
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Mode1B_State02_Leave
+; ================================================================================================================
 ; C: $1C; $1E
 Mode1B_TargetModeTbl::
     db MODE_PRINT_PHOTO_PICKER, MODE_PRINT_OPTION
 
+
+; ================================================================================================================
+; Mode1B_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode1B_State01_Choose
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hKeysNew, wYesnoH8
+; ================================================================================================================
 ; C: sprite $F6 at table 40D8; nudged by Up/Down
 Mode1B_DrawCursor::
     ld a, [wYesnoH8]                              ; $40B3
@@ -129,10 +184,25 @@ jr_008_40d2:
     ret                                           ; $40D7
 
 
+
+; ================================================================================================================
+; Mode1B_CursorPosTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode1B_DrawCursor
+; ================================================================================================================
 ; C: (x;y) = ($08;$30) / ($39;$30)
 Mode1B_CursorPosTbl::
     db $30, $08, $30, $39
 
+
+; ================================================================================================================
+; Mode1B_ReadChoice
+; -- cross-references, generated from the code --
+; Called by: Mode1B_State01_Choose
+; Reads: hKeysNew
+; Takes the address of: wYesnoH8
+; ================================================================================================================
 ; C: Left/Right toggles D5FA
 Mode1B_ReadChoice::
     ldh a, [hKeysNew]                             ; $40DC
@@ -158,11 +228,25 @@ jr_008_40ea:
     ret                                           ; $40F7
 
 
+
+; ================================================================================================================
+; Mode1C_PrintPhotoPicker
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 1C: print one photo (picker; layout; density; border)
 Mode1C_PrintPhotoPicker::
     ld a, [wState]                                ; $40F8
     rst Rst18_JumpTable                           ; $40FB
 
+
+; ================================================================================================================
+; Mode1C_StateTable
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 15 states
 Mode1C_StateTable::
     dw Mode1C_State00_Init
@@ -181,6 +265,14 @@ Mode1C_StateTable::
     dw Mode1C_State0D_WildFramePicker
     dw Mode1C_State0E_AfterWildFrame
 
+
+; ================================================================================================================
+; Mode1C_State00_Init
+; -- cross-references, generated from the code --
+; Writes: wBorderNormalised, wCallerCode, wIconSel, wMsgStripSel, wPrintExtraFlag, wPrintLayoutFlag,
+;     wStockNavAllowed, wSubstate
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: clears the print flags
 Mode1C_State00_Init::
     ld a, $09                                     ; $411A
@@ -199,6 +291,14 @@ Mode1C_State00_Init::
     ret                                           ; $413D
 
 
+
+; ================================================================================================================
+; Mode1C_State01_PickPhoto
+; -- cross-references, generated from the code --
+; Calls: PhotoPicker_Far
+; Writes: hFarcallAArg
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: far call 04:4000 (PhotoPicker_Far)
 Mode1C_State01_PickPhoto::
     ldh [hFarcallAArg], a                         ; $413E
@@ -206,6 +306,19 @@ Mode1C_State01_PickPhoto::
     ret                                           ; $4148
 
 
+
+; ================================================================================================================
+; Mode1C_State02_ShowPrintScreen
+; -- cross-references, generated from the code --
+; Jumped to from: Mode1C_State0B_AfterBorder, Mode1C_State0E_AfterWildFrame
+; Calls: Border_LoadMap_LcdOff, Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn,
+;     Photo_LoadBorder_Far, Photo_LoadToVram_Far (+ 1 more)
+; Reads: wAbResult, wBorderNormalised, wBorderNumber, wCopyPhotoIdxB, wPhotoIndex, wPrintLayoutFlag
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex,
+;     wBorderNormalised (+ 4 more)
+; Takes the address of: hStatShadow
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: loads photo; border and layout; also re-entered from states 0B / 0E
 Mode1C_State02_ShowPrintScreen::
     ld a, [wAbResult]                             ; $4149
@@ -300,6 +413,15 @@ jr_008_4257:
     ret                                           ; $4290
 
 
+
+; ================================================================================================================
+; Mode1C_State03_PrintMain
+; -- cross-references, generated from the code --
+; Calls: Mode1C_DrawJitterSprite, Mode1C_DrawOptionScreen, Snd_Sfx1
+; Reads: hKeysHeld, hKeysNew, wPrintExtraFlag
+; Writes: wAbResult, wPrintExtraFlag
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: Select = option page; Start = toggle extra copy; A/B = leave; BGB watchpoint pass 2026-10-25: ran only in mode 1C
 ; and state 03 (21106 hits in 22 runs: 1C:03 x21106; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_State03_PrintMain::
@@ -349,6 +471,15 @@ jr_008_42c5:
     ret                                           ; $42E2
 
 
+
+; ================================================================================================================
+; Mode1C_DrawJitterSprite
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State03_PrintMain
+; Calls: Oam_AddMeta_B02_52D4, Rng_Next
+; Reads: hFrameCounter, wJitterX, wJitterY, wPrintExtraFlag
+; Writes: wJitterX, wJitterY
+; ================================================================================================================
 ; C: random 1-px jitter of sprite $79/$7A; BGB watchpoint pass 2026-10-25: ran only in mode 1C (10553 hits in 22 runs:
 ; 1C:03 x10553; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_DrawJitterSprite::
@@ -389,6 +520,16 @@ jr_008_42f5:
     ret                                           ; $4328
 
 
+
+; ================================================================================================================
+; Mode1C_State04_OptionsMenu
+; -- cross-references, generated from the code --
+; Calls: Mode1C_DrawPrintScreen, Oam_AddMeta_B01_4000, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, hKeysNewRepeat, hScyShadow, wBlinkCounter
+; Writes: hLycShadowSplit1, hScyShadow, wArrowAnimFrame, wArrowAnimTick, wBlinkCounter
+; Takes the address of: wState
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: Up -> density; Down -> second option; B/Select back; BGB watchpoint pass 2026-10-25: ran only in mode 1C and
 ; state 04 (5627 hits in 13 runs: 1C:04 x5627; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_State04_OptionsMenu::
@@ -485,6 +626,16 @@ jr_008_43c8:
     ret                                           ; $43E0
 
 
+
+; ================================================================================================================
+; Mode1C_State05_OptionDensity
+; -- cross-references, generated from the code --
+; Calls: Counters_Store_Far, Mode1C_DrawDensityMarker, Mode1C_DrawPrintScreen, Mode1C_ReadDensityKeys,
+;     Oam_ClearShadow, Snd_Sfx1
+; Reads: hKeysNew, hScyShadow
+; Writes: hFarcallAArg, hLycShadowSplit1, hScyShadow
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: Left/Right = print_intensity
 Mode1C_State05_OptionDensity::
     call Mode1C_ReadDensityKeys                   ; $43E1
@@ -545,6 +696,15 @@ jr_008_4438:
     ret                                           ; $4440
 
 
+
+; ================================================================================================================
+; Mode1C_ReadDensityKeys
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State05_OptionDensity
+; Reads: hKeysNewRepeat, wPrintIntensity
+; Writes: wPrintIntensity
+; Takes the address of: hKeysHeld
+; ================================================================================================================
 ; C: cap $7F; sound $22
 Mode1C_ReadDensityKeys::
     ld a, [wPrintIntensity]                       ; $4441
@@ -577,6 +737,14 @@ jr_008_4457:
     ret                                           ; $4466
 
 
+
+; ================================================================================================================
+; Mode1C_DrawDensityMarker
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State05_OptionDensity
+; Calls: Math_MulAL, Oam_AddMeta_B02_52D4
+; Reads: hKeysHeld, wPrintIntensity
+; ================================================================================================================
 ; C
 Mode1C_DrawDensityMarker::
     ld a, [wPrintIntensity]                       ; $4467
@@ -603,6 +771,17 @@ jr_008_4485:
     ret                                           ; $4488
 
 
+
+; ================================================================================================================
+; Mode1C_State06_OptionToggle
+; -- cross-references, generated from the code --
+; Calls: Mode1C_DrawToggleArrow, Mode1C_LoadToggleTiles, Mode1C_ReadToggleKeys, Oam_ClearShadow, Oam_HideUnused,
+;     Snd_Sfx1
+; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wChoiceCursorA
+; Writes: hLycShadowSplit1, hScyShadow
+; Takes the address of: wArrowAnimFrame
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: Left/Right toggles D674; two tile variants; BGB watchpoint pass 2026-10-25: ran only in mode 1C and state 06
 ; (3256 hits in 10 runs: 1C:06 x3256; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_State06_OptionToggle::
@@ -689,6 +868,14 @@ jr_008_4502:
     ret                                           ; $4507
 
 
+
+; ================================================================================================================
+; Mode1C_LoadToggleTiles
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State06_OptionToggle
+; Calls: Vram_CopyFromBank
+; Reads: wChoiceCursorA
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 1C (7 hits in 7 runs: 1C:06 x7;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_LoadToggleTiles::
@@ -705,6 +892,14 @@ jr_008_451d:
     ret                                           ; $452B
 
 
+
+; ================================================================================================================
+; Mode1C_ReadToggleKeys
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State06_OptionToggle
+; Reads: hKeysNew
+; Writes: wChoiceCursorA
+; ================================================================================================================
 ; C
 Mode1C_ReadToggleKeys::
     ldh a, [hKeysNew]                             ; $452C
@@ -726,6 +921,16 @@ jr_008_453a:
     ret                                           ; $4544
 
 
+
+; ================================================================================================================
+; Mode1C_DrawToggleArrow
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State06_OptionToggle
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wArrowAnimFrame, wArrowAnimTick, wChoiceCursorA
+; Writes: wArrowAnimTick
+; Takes the address of: wArrowAnimFrame, wArrowAnimTick
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 1C (1712 hits in 10 runs: 1C:06 x1712;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_DrawToggleArrow::
@@ -772,17 +977,39 @@ jr_008_4579:
     ret                                           ; $4582
 
 
+
+; ================================================================================================================
+; Mode1C_ToggleArrowPosTbl
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode1C_DrawToggleArrow
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 1C (710 hits in 2 runs: 1C:06 x710;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_ToggleArrowPosTbl::
     db $80, $28, $80, $78
 
+
+; ================================================================================================================
+; Mode1C_ToggleArrowAnimTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode1C_DrawToggleArrow
+; ================================================================================================================
 ; C: 3 x {OAM list id; ticks}: frame 0 = $BC (resting, no tick), frame 1 = $BD for $0B ticks, frame 2 = $BD, $FF;
 ; frame wArrowAnimFrame, tick $D51F; Mode1C_DrawToggleArrow (08:4560); the A-press loop of Mode1C_State06_OptionToggle
 ; (08:44B4) runs frames 1 to 2 (read 2026-10-25)
 Mode1C_ToggleArrowAnimTbl::
     db $bc, $10, $bd, $0b, $bd, $ff
 
+
+; ================================================================================================================
+; Mode1C_State07_Leave
+; -- cross-references, generated from the code --
+; Reads: wAbResult, wCallerCode
+; Writes: wAbResult, wMode, wPrintAbortFlag, wPrintFirstPhotoFlag, wPrintJobIndex
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: A -> print job (state 8); B -> back
 Mode1C_State07_Leave::
     screen_off                                    ; $458D
@@ -828,6 +1055,17 @@ jr_008_45d0:
     ret                                           ; $45DF
 
 
+
+; ================================================================================================================
+; Mode1C_State08_PrintJob
+; -- cross-references, generated from the code --
+; Calls: Border_FillPrintSource, Photo_GetSramAddress_Far, WildFrame_LoadForPrintJob
+; Reads: wCopyPhotoIdxB, wPrintAbortFlag, wPrintExtraFlag, wPrintJobIndex, wPrintLayoutFlag
+; Writes: hFarcallAArg, wMode, wPrintCustomMargin, wPrintLayoutType, wPrintMarginByte, wPrintPages,
+;     wPrintReturnIdx, wPrintSrcTable
+; Takes the address of: wPrintJobIndex
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: builds the print job and sends it
 Mode1C_State08_PrintJob::
     ld a, [wPrintAbortFlag]                       ; $45E0
@@ -925,6 +1163,19 @@ jr_008_4698:
     ret                                           ; $46A2
 
 
+
+; ================================================================================================================
+; Mode1C_State08_PrintJob_CommentCard
+; -- cross-references, generated from the code --
+; Jumped to from: Mode1C_State08_PrintJob
+; Calls: CommentCard_DrawBirthDate_Far, CommentCard_DrawBlood_Far, CommentCard_DrawComment_Far,
+;     CommentCard_DrawCopyBadge_Far, CommentCard_DrawCounters_Far, CommentCard_DrawGender_Far,
+;     CommentCard_DrawOwnerName_Far, CommentCard_DrawPhotoNumber_Far (+ 5 more)
+; Reads: wCopyPhotoIdxB
+; Writes: hFarcallAArg, wCmtPhotoIndex, wMode, wPrintCustomMargin, wPrintLayoutType, wPrintMarginByte,
+;     wPrintPages, wPrintReturnIdx (+ 1 more)
+; Takes the address of: wPrintJobIndex, wPrintReadback
+; ================================================================================================================
 ; C: branch taken when $D806 bit 0 is set: the comment-card print job (08:46A3-4777; card layout routines in bank 9)
 ; (branch target; code read 2026-10-19)
 Mode1C_State08_PrintJob_CommentCard::
@@ -986,6 +1237,13 @@ Mode1C_State08_PrintJob_CommentCard::
     ret                                           ; $477E
 
 
+
+; ================================================================================================================
+; Mode1C_State09_FadeToBorderPicker
+; -- cross-references, generated from the code --
+; Writes: wSubstate
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C
 Mode1C_State09_FadeToBorderPicker::
     screen_off                                    ; $477F
@@ -996,6 +1254,14 @@ Mode1C_State09_FadeToBorderPicker::
     ret                                           ; $4797
 
 
+
+; ================================================================================================================
+; Mode1C_State0A_BorderPicker
+; -- cross-references, generated from the code --
+; Calls: BorderPicker_Far
+; Writes: hFarcallAArg
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: far call 08:4DF2
 Mode1C_State0A_BorderPicker::
     ldh [hFarcallAArg], a                         ; $4798
@@ -1003,6 +1269,15 @@ Mode1C_State0A_BorderPicker::
     ret                                           ; $47A2
 
 
+
+; ================================================================================================================
+; Mode1C_State0B_AfterBorder
+; -- cross-references, generated from the code --
+; Calls: Photo_StoreBorder_Far
+; Reads: wCopyPhotoIdxB
+; Writes: hFarcallAArg, wAbResult, wPrintLayoutFlag
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: far 02:48F7; then state 2 again
 Mode1C_State0B_AfterBorder::
     ld a, [wCopyPhotoIdxB]                        ; $47A3
@@ -1015,6 +1290,13 @@ Mode1C_State0B_AfterBorder::
     jp Mode1C_State02_ShowPrintScreen             ; $47B9
 
 
+
+; ================================================================================================================
+; Mode1C_State0C_FadeToWildPicker
+; -- cross-references, generated from the code --
+; Writes: wSubstate
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C
 Mode1C_State0C_FadeToWildPicker::
     screen_off                                    ; $47BC
@@ -1025,6 +1307,14 @@ Mode1C_State0C_FadeToWildPicker::
     ret                                           ; $47D4
 
 
+
+; ================================================================================================================
+; Mode1C_State0D_WildFramePicker
+; -- cross-references, generated from the code --
+; Calls: WildFramePicker_Far
+; Writes: hFarcallAArg
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: far call 08:5191
 Mode1C_State0D_WildFramePicker::
     ldh [hFarcallAArg], a                         ; $47D5
@@ -1032,6 +1322,13 @@ Mode1C_State0D_WildFramePicker::
     ret                                           ; $47DF
 
 
+
+; ================================================================================================================
+; Mode1C_State0E_AfterWildFrame
+; -- cross-references, generated from the code --
+; Writes: wAbResult, wPrintLayoutFlag
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: print_layout_flag := 1; then state 2
 Mode1C_State0E_AfterWildFrame::
     ld a, $01                                     ; $47E0
@@ -1041,6 +1338,16 @@ Mode1C_State0E_AfterWildFrame::
     jp Mode1C_State02_ShowPrintScreen             ; $47EA
 
 
+
+; ================================================================================================================
+; Mode1C_DrawPrintScreen
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State04_OptionsMenu, Mode1C_State05_OptionDensity
+; Calls: Border_LoadMap_Safe, Oam_ClearShadow, Photo_LoadBorder_Far, Vram_CopyFromBank,
+;     WildFrame_LoadForOptionScreen
+; Reads: wBorderNormalised, wBorderNumber, wCopyPhotoIdxB, wPrintLayoutFlag
+; Writes: hFarcallAArg, wBorderNormalised, wBorderNumber
+; ================================================================================================================
 ; C: tilemap 27:4472 and border tiles; BGB watchpoint pass 2026-10-25: ran only in mode 1C (4 hits in 2 runs: 1C:05
 ; x4; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -1081,6 +1388,13 @@ jr_008_484e:
     ret                                           ; $4858
 
 
+
+; ================================================================================================================
+; Mode1C_DrawOptionScreen
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State03_PrintMain
+; Calls: Oam_ClearShadow, Vram_CopyFromBank
+; ================================================================================================================
 ; C: BGB watchpoint pass 2026-10-25: ran only in mode 1C (30 hits in 13 runs: 1C:03 x30;
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -1095,17 +1409,45 @@ Mode1C_DrawOptionScreen::
     ret                                           ; $48B0
 
 
+
+; ================================================================================================================
+; Gfx_08_48B1_Mode1C_DrawPrintScreen
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; Copied by: Mode1C_DrawOptionScreen (to $8ff0, $0010 bytes), Mode1C_DrawPrintScreen (to $8ff0, $0010 bytes)
+; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 08:47FB: Gfx $10 bytes to $8FF0 (this build's trace)
 Gfx_08_48B1_Mode1C_DrawPrintScreen::
     INCBIN "data/bank_08/Gfx_08_48B1_Mode1C_DrawPrintScreen.2bpp" ; $48B1, 16 bytes
+
+; ================================================================================================================
+; Gfx_08_48C1_Mode1C_DrawOptionScreen
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
+; Copied by: Mode1C_DrawOptionScreen (to $8ff0, $0010 bytes)
+; ================================================================================================================
 ; C: loaded by Vram_CopyFromBank at 08:48AD: Gfx $10 bytes to $8FF0 (this build's trace)
 Gfx_08_48C1_Mode1C_DrawOptionScreen::
     INCBIN "data/bank_08/Gfx_08_48C1_Mode1C_DrawOptionScreen.2bpp" ; $48C1, 16 bytes
+
+; ================================================================================================================
+; Mode1E_PrintOption
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 1E: multi-photo print (margin; selection bitmap; job)
 Mode1E_PrintOption::
     ld a, [wState]                                ; $48D1
     rst Rst18_JumpTable                           ; $48D4
 
+
+; ================================================================================================================
+; Mode1E_StateTable
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 6 states; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through
 ; the byte map)
 Mode1E_StateTable::
@@ -1116,6 +1458,15 @@ Mode1E_StateTable::
     dw Mode1E_State04_Leave
     dw Mode1E_State05_PrintJob
 
+
+; ================================================================================================================
+; Mode1E_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Counters_Load_Far, Mem_CopyFromBank, Pal_FadeIn, Print_DrawMarginDigit, Print_DrawPageArrow,
+;     Print_DrawPageIcon, Print_DrawPageNumbers, Print_DrawSelectedCount (+ 2 more)
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wPrintCursor
+; Listed in: Mode1E_StateTable
+; ================================================================================================================
 ; C
 Mode1E_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $48E1
@@ -1149,6 +1500,16 @@ Mode1E_State00_Init::
     ret                                           ; $495C
 
 
+
+; ================================================================================================================
+; Mode1E_State01_Page1Margin
+; -- cross-references, generated from the code --
+; Calls: Mode1E_ReadMarginKeys, Print_DrawBlinkingCursor, Print_DrawPageArrow, Print_DrawPageIcon,
+;     Print_IdleThumbnailRefresh, Snd_Sfx1
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode1E_StateTable
+; ================================================================================================================
 ; C: margin lines 0..9
 Mode1E_State01_Page1Margin::
     call Print_IdleThumbnailRefresh               ; $495D
@@ -1187,6 +1548,15 @@ jr_008_4992:
     ret                                           ; $49A1
 
 
+
+; ================================================================================================================
+; Mode1E_ReadMarginKeys
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State01_Page1Margin
+; Calls: Print_DrawMarginDigit
+; Reads: hKeysNewRepeat, wPrintMarginLines
+; Takes the address of: wPrintMarginLines
+; ================================================================================================================
 ; C
 Mode1E_ReadMarginKeys::
     ldh a, [hKeysNewRepeat]                       ; $49A2
@@ -1221,6 +1591,17 @@ jr_008_49b8:
     ret                                           ; $49C8
 
 
+
+; ================================================================================================================
+; Mode1E_State02_Page2SelectPhotos
+; -- cross-references, generated from the code --
+; Calls: Mode1E_MoveCursor, Mode1E_ToggleSelection, Print_DrawBlinkingCursor, Print_DrawCursorMarker,
+;     Print_DrawPageArrow, Print_DrawPageIcon, Print_DrawSelectedMarker, Print_IdleThumbnailRefresh
+; Reads: hKeysNew, wPrintCursor
+; Writes: wAbResult
+; Takes the address of: wState
+; Listed in: Mode1E_StateTable
+; ================================================================================================================
 ; C: cursor 0..29 and selection bitmap D808
 Mode1E_State02_Page2SelectPhotos::
     call Print_IdleThumbnailRefresh               ; $49C9
@@ -1267,6 +1648,15 @@ jr_008_4a13:
     ret                                           ; $4A22
 
 
+
+; ================================================================================================================
+; Mode1E_ToggleSelection
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State02_Page2SelectPhotos
+; Calls: Print_DrawSelectedCount, Print_DrawSelectionDigits, Print_ToggleSelectBit
+; Reads: hKeysNewSticky, wPrintCursor
+; Takes the address of: wPhotoCount
+; ================================================================================================================
 ; C: A toggles the photo under the cursor
 Mode1E_ToggleSelection::
     ldh a, [hKeysNewSticky]                       ; $4A23
@@ -1299,6 +1689,15 @@ jr_008_4a4e:
     ret                                           ; $4A57
 
 
+
+; ================================================================================================================
+; Mode1E_MoveCursor
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State02_Page2SelectPhotos
+; Calls: Print_LoadCursorThumbnail, Print_LoadSelectedDigit
+; Reads: hKeysRepeatSticky, wPrintCursor
+; Takes the address of: wPrintCursor
+; ================================================================================================================
 ; C
 Mode1E_MoveCursor::
     ldh a, [hKeysRepeatSticky]                    ; $4A58
@@ -1334,6 +1733,16 @@ jr_008_4a6e:
     ret                                           ; $4A81
 
 
+
+; ================================================================================================================
+; Mode1E_State03_Page3Confirm
+; -- cross-references, generated from the code --
+; Calls: Print_DrawBlinkingCursor, Print_DrawPageArrow, Print_DrawPageIcon, Print_IdleThumbnailRefresh
+; Reads: hKeysNew
+; Writes: wAbResult
+; Takes the address of: wState
+; Listed in: Mode1E_StateTable
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Mode1E_State03_Page3Confirm::
@@ -1373,6 +1782,14 @@ jr_008_4ab9:
     ret                                           ; $4AC7
 
 
+
+; ================================================================================================================
+; Mode1E_State04_Leave
+; -- cross-references, generated from the code --
+; Reads: wAbResult
+; Writes: wMode, wPrintAbortFlag, wPrintFirstPhotoFlag, wPrintJobIndex
+; Listed in: Mode1E_StateTable
+; ================================================================================================================
 ; C: A starts the job: print_job_index := 0
 Mode1E_State04_Leave::
     screen_off                                    ; $4AC8
@@ -1396,6 +1813,17 @@ jr_008_4ae6:
     ret                                           ; $4AF0
 
 
+
+; ================================================================================================================
+; Mode1E_State05_PrintJob
+; -- cross-references, generated from the code --
+; Calls: Border_FillPrintSource, Photo_GetSramAddress_Far, Photo_LoadBorder_Far, Print_TestSelectBit
+; Reads: wPrintAbortFlag, wPrintFirstPhotoFlag, wPrintJobIndex, wPrintMarginLines
+; Writes: hFarcallAArg, wMode, wPrintCustomMargin, wPrintFirstPhotoFlag, wPrintLayoutType, wPrintMarginByte,
+;     wPrintPages, wPrintReturnIdx (+ 1 more)
+; Takes the address of: wPrintJobIndex, wPrintSelectBitmap
+; Listed in: Mode1E_StateTable
+; ================================================================================================================
 ; C
 Mode1E_State05_PrintJob::
     ld a, [wPrintAbortFlag]                       ; $4AF1
@@ -1484,10 +1912,25 @@ jr_008_4b8d:
     ret                                           ; $4B91
 
 
+
+; ================================================================================================================
+; Print_BitMaskTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode1E_State05_PrintJob, Print_DrawSelectedMarker, Print_ToggleSelectBit
+; ================================================================================================================
 ; C: $80 $40 .. $01
 Print_BitMaskTbl::
     db $80, $40, $20, $10, $08, $04, $02, $01
 
+
+; ================================================================================================================
+; Print_DrawPageArrow
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State00_Init, Mode1E_State01_Page1Margin, Mode1E_State02_Page2SelectPhotos,
+;     Mode1E_State03_Page3Confirm
+; Calls: Oam_AddMeta_B02_52D4
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawPageArrow::
@@ -1498,6 +1941,14 @@ Print_DrawPageArrow::
     ret                                           ; $4BA3
 
 
+
+; ================================================================================================================
+; Print_DrawPageIcon
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State00_Init, Mode1E_State01_Page1Margin, Mode1E_State02_Page2SelectPhotos,
+;     Mode1E_State03_Page3Confirm
+; Calls: Oam_AddMeta_B02_52D4
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawPageIcon::
@@ -1507,6 +1958,15 @@ Print_DrawPageIcon::
     ret                                           ; $4BAC
 
 
+
+; ================================================================================================================
+; Print_DrawBlinkingCursor
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State01_Page1Margin, Mode1E_State02_Page2SelectPhotos, Mode1E_State03_Page3Confirm
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: wPrintCursorBlink
+; Writes: wPrintCursorBlink
+; ================================================================================================================
 ; C: blink phase mod 10; shown while < 6
 Print_DrawBlinkingCursor::
     ld a, [wPrintCursorBlink]                     ; $4BAD
@@ -1536,11 +1996,26 @@ jr_008_4bb6:
     ret                                           ; $4BCD
 
 
+
+; ================================================================================================================
+; Print_CursorSpriteTbl
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: Print_DrawBlinkingCursor
+; ================================================================================================================
 ; C: 3 x (x; y; sprite). L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_CursorSpriteTbl::
     db $40, $19, $b0, $60, $1a, $b0, $74, $65, $b1
 
+
+; ================================================================================================================
+; Print_DrawDigitTiles
+; -- cross-references, generated from the code --
+; Called by: Print_DrawSelectedCount
+; Jumped to from: Print_DrawMarginDigit, Print_DrawSelectedCount
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: A = digit; copies 2 tiles from 20:7180. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus,
 ; modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawDigitTiles::
@@ -1557,6 +2032,13 @@ Print_DrawDigitTiles::
     ret                                           ; $4BEC
 
 
+
+; ================================================================================================================
+; Print_DrawMarginDigit
+; -- cross-references, generated from the code --
+; Called by: Mode1E_ReadMarginKeys, Mode1E_State00_Init
+; Reads: wPrintMarginLines
+; ================================================================================================================
 ; C
 Print_DrawMarginDigit::
     ld de, $88a0                                  ; $4BED
@@ -1564,6 +2046,13 @@ Print_DrawMarginDigit::
     jp Print_DrawDigitTiles                       ; $4BF3
 
 
+
+; ================================================================================================================
+; Print_DrawSelectedCount
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State00_Init, Mode1E_ToggleSelection
+; Calls: Print_CountSelectedBits, Print_DrawDigitTiles
+; ================================================================================================================
 ; C: two-digit count of selected photos
 Print_DrawSelectedCount::
     call Print_CountSelectedBits                  ; $4BF6
@@ -1586,6 +2075,13 @@ jr_008_4c04:
     jp Print_DrawDigitTiles                       ; $4C0D
 
 
+
+; ================================================================================================================
+; Print_CountSelectedBits
+; -- cross-references, generated from the code --
+; Called by: Print_DrawSelectedCount
+; Takes the address of: wPrintSelectBitmap
+; ================================================================================================================
 ; C: counts the bits of D808..D80F
 Print_CountSelectedBits::
     ld hl, wPrintSelectBitmap                     ; $4C10
@@ -1648,6 +2144,14 @@ jr_008_4c3e:
     ret                                           ; $4C43
 
 
+
+; ================================================================================================================
+; Print_DrawPageNumbers
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State00_Init
+; Calls: Print_DrawSelectionDigits
+; Reads: wPrintCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawPageNumbers::
@@ -1673,6 +2177,16 @@ jr_008_4c51:
     ret                                           ; $4C5B
 
 
+
+; ================================================================================================================
+; Print_DrawSelectionDigits
+; -- cross-references, generated from the code --
+; Called by: Mode1E_ToggleSelection, Print_DrawPageNumbers
+; Calls: Vram_WriteByteSafe
+; Reads: hScratchA
+; Writes: hScratchA
+; Takes the address of: wPrintSelectBitmap
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawSelectionDigits::
@@ -1736,17 +2250,39 @@ jr_008_4c9d:
     ret                                           ; $4CB0
 
 
+
+; ================================================================================================================
+; Print_SelectMarkTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Print_DrawSelectionDigits
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_SelectMarkTbl::
     db $c0, $c0, $30, $30, $0c, $0c, $03, $03
 
+
+; ================================================================================================================
+; Print_DrawSelectionDigits_PtrTbl4CB9
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Print_DrawSelectionDigits
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by Print_DrawSelectionDigits. L3 pass 2026-10-26: read in BGB in 1
 ; replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawSelectionDigits_PtrTbl4CB9::
     dw $5256
     dw $5450
 
+
+; ================================================================================================================
+; Print_ToggleSelectBit
+; -- cross-references, generated from the code --
+; Called by: Mode1E_ToggleSelection
+; Reads: wPrintCursor
+; Takes the address of: wPrintSelectBitmap
+; ================================================================================================================
 ; C
 Print_ToggleSelectBit::
     ld a, [wPrintCursor]                          ; $4CBD
@@ -1774,6 +2310,14 @@ Print_ToggleSelectBit::
     ret                                           ; $4CE1
 
 
+
+; ================================================================================================================
+; Print_TestSelectBit
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State05_PrintJob
+; Reads: wPrintJobIndex
+; Takes the address of: wPrintSelectBitmap
+; ================================================================================================================
 ; C
 Print_TestSelectBit::
     ld a, [wPrintJobIndex]                        ; $4CE2
@@ -1810,11 +2354,27 @@ jr_008_4d03:
     ret                                           ; $4D0E
 
 
+
+; ================================================================================================================
+; Print_ShiftMaskTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Print_TestSelectBit
+; ================================================================================================================
 ; C: $7F $3F .. $00. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz, first read in mode 1E)
 Print_ShiftMaskTbl::
     db $7f, $3f, $1f, $0f, $07, $03, $01, $00
 
+
+; ================================================================================================================
+; Print_LoadCursorThumbnail
+; -- cross-references, generated from the code --
+; Called by: Mode1E_MoveCursor, Mode1E_State00_Init
+; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: wPrintCursor
+; Writes: hFarcallAArg, wPrintIdleCounter
+; ================================================================================================================
 ; C: far call 02:517B; tiles to $8CA0
 Print_LoadCursorThumbnail::
     xor a                                         ; $4D17
@@ -1870,6 +2430,16 @@ jr_008_4d56:
     ret                                           ; $4D5F
 
 
+
+; ================================================================================================================
+; Print_IdleThumbnailRefresh
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State01_Page1Margin, Mode1E_State02_Page2SelectPhotos, Mode1E_State03_Page3Confirm
+; Calls: Img_ReduceTo64x56, Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: hKeysHeld, hKeysHeldSticky, hKeysNewSticky, hKeysRepeatSticky, wPrintCursor, wPrintIdleCounter
+; Writes: hFarcallAArg, hKeysHeld, hKeysNew, hKeysNewRepeat, wPrintIdleCounter
+; Takes the address of: wPrintReadback
+; ================================================================================================================
 ; C: after 10 idle frames the big thumbnail is rebuilt
 Print_IdleThumbnailRefresh::
     ldh a, [hKeysHeld]                            ; $4D60
@@ -1924,6 +2494,15 @@ jr_008_4da5:
     ret                                           ; $4DB3
 
 
+
+; ================================================================================================================
+; Print_LoadSelectedDigit
+; -- cross-references, generated from the code --
+; Called by: Mode1E_MoveCursor, Mode1E_State00_Init
+; Calls: Print_LoadDigitTile
+; Reads: wPrintCursor
+; Writes: wPrintMarkerBlinkA, wPrintMarkerBlinkB
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_LoadSelectedDigit::
@@ -1955,6 +2534,13 @@ jr_008_4dd0:
     call Print_LoadDigitTile                      ; $4DD5
     pop af                                        ; $4DD8
 
+
+; ================================================================================================================
+; Print_LoadDigitTile
+; -- cross-references, generated from the code --
+; Called by: Print_LoadSelectedDigit
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_LoadDigitTile::
@@ -1969,6 +2555,15 @@ Print_LoadDigitTile::
     ret                                           ; $4DEA
 
 
+
+; ================================================================================================================
+; Print_DrawCursorMarker
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State02_Page2SelectPhotos
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: wPrintMarkerBlinkA
+; Writes: wPrintMarkerBlinkA
+; ================================================================================================================
 ; C: blinking marker sprite $AE
 Print_DrawCursorMarker::
     ld a, [wPrintMarkerBlinkA]                    ; $4DEB
@@ -1989,6 +2584,16 @@ jr_008_4df4:
     ret                                           ; $4E02
 
 
+
+; ================================================================================================================
+; Print_DrawSelectedMarker
+; -- cross-references, generated from the code --
+; Called by: Mode1E_State02_Page2SelectPhotos
+; Calls: Oam_AddMeta_B02_52D4
+; Reads: wPrintCursor, wPrintMarkerBlinkB
+; Writes: wPrintMarkerBlinkB
+; Takes the address of: wPrintSelectBitmap
+; ================================================================================================================
 ; C: marker sprite $B2 when the photo is selected
 Print_DrawSelectedMarker::
     ld a, [wPrintCursor]                          ; $4E03
@@ -2029,11 +2634,26 @@ jr_008_4e2d:
     ret                                           ; $4E3B
 
 
+
+; ================================================================================================================
+; BorderPicker_Far
+; -- cross-references, generated from the code --
+; Called by: Mode09_State09_FrameEdit, Mode0A_State0B_FrameEdit, Mode12_State21_FarBorderPicker,
+;     Mode1C_State0A_BorderPicker
+; Reads: wSubstate
+; ================================================================================================================
 ; C: print border (frame) chooser; 3 substates
 BorderPicker_Far::
     ld a, [wSubstate]                             ; $4E3C
     rst Rst18_JumpTable                           ; $4E3F
 
+
+; ================================================================================================================
+; BorderPicker_SubstateTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte
 ; map)
 BorderPicker_SubstateTbl::
@@ -2041,6 +2661,15 @@ BorderPicker_SubstateTbl::
     dw BorderPicker_Substate1_Browse
     dw BorderPicker_Substate2_Exit
 
+
+; ================================================================================================================
+; BorderPicker_Substate0_Init
+; -- cross-references, generated from the code --
+; Calls: Border_LoadMap_LcdOff, BorderPicker_AnimateIcon, Mem_CopyFromBank, Pal_FadeIn
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wSpriteAnimFrame, wSpriteAnimTick
+; Takes the address of: wSubstate
+; Listed in: BorderPicker_SubstateTbl
+; ================================================================================================================
 ; C
 BorderPicker_Substate0_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4E46
@@ -2105,11 +2734,28 @@ jr_008_4e94:
     jp Far_Call_Return                            ; $4EBB
 
 
+
+; ================================================================================================================
+; BorderPicker_FillPatternTbl
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: BorderPicker_Substate0_Init
+; ================================================================================================================
 ; C: one 32-byte background map row: 20 x $FE then 12 x $FF; Substate0_Init copies it 18 times to $9800 and $9C00 (ld
 ; a,$20 loop); the 20 + 12 split was a typing artefact
 BorderPicker_FillPatternTbl::
     db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
 
+
+; ================================================================================================================
+; BorderPicker_Substate1_Browse
+; -- cross-references, generated from the code --
+; Calls: BorderPicker_AnimateIcon, BorderPicker_DrawNumber, BorderPicker_ReadKeys
+; Reads: hKeysNew
+; Writes: wAbResult
+; Takes the address of: wSubstate
+; Listed in: BorderPicker_SubstateTbl
+; ================================================================================================================
 ; C
 BorderPicker_Substate1_Browse::
     call BorderPicker_ReadKeys                    ; $4EDE
@@ -2125,6 +2771,12 @@ BorderPicker_Substate1_Browse::
     jp Far_Call_Return                            ; $4EF5
 
 
+
+; ================================================================================================================
+; BorderPicker_Substate2_Exit
+; -- cross-references, generated from the code --
+; Listed in: BorderPicker_SubstateTbl
+; ================================================================================================================
 ; C
 BorderPicker_Substate2_Exit::
     screen_off                                    ; $4EF8
@@ -2132,6 +2784,17 @@ BorderPicker_Substate2_Exit::
     jp Far_Call_Return                            ; $4F02
 
 
+
+; ================================================================================================================
+; BorderPicker_AnimateIcon
+; -- cross-references, generated from the code --
+; Called by: BorderPicker_SlideToNext, BorderPicker_SlideToPrevious, BorderPicker_Substate0_Init,
+;     BorderPicker_Substate1_Browse
+; Calls: Mem_CopyFromBank, Vq_Push
+; Reads: wSpriteAnimFrame
+; Writes: wPrintAnimPacket, wSpriteAnimFrame
+; Takes the address of: wPrintAnimPacket
+; ================================================================================================================
 ; C: 16-byte tile packet from 21:7BB0 to the VRAM queue
 BorderPicker_AnimateIcon::
     ld a, [wSpriteAnimFrame]                      ; $4F05
@@ -2167,6 +2830,14 @@ jr_008_4f3f:
     ret                                           ; $4F42
 
 
+
+; ================================================================================================================
+; BorderPicker_DrawNumber
+; -- cross-references, generated from the code --
+; Called by: BorderPicker_SlideToNext, BorderPicker_SlideToPrevious, BorderPicker_Substate1_Browse
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wBorderNumber, wMode
+; ================================================================================================================
 ; C: D7C1+1 as two digits; sprites $26 / $27
 BorderPicker_DrawNumber::
     ld a, [wMode]                                 ; $4F43
@@ -2216,6 +2887,14 @@ jr_008_4f6b:
     ret                                           ; $4F8E
 
 
+
+; ================================================================================================================
+; BorderPicker_ReadKeys
+; -- cross-references, generated from the code --
+; Called by: BorderPicker_Substate1_Browse
+; Calls: BorderPicker_SlideToNext, BorderPicker_SlideToPrevious
+; Reads: hKeysNewRepeat, wBorderNumber
+; ================================================================================================================
 ; C: Left/Right with repeat; sound $38
 BorderPicker_ReadKeys::
     ldh a, [hKeysNewRepeat]                       ; $4F8F
@@ -2252,6 +2931,16 @@ jr_008_4fbb:
     ret                                           ; $4FBE
 
 
+
+; ================================================================================================================
+; BorderPicker_SlideToPrevious
+; -- cross-references, generated from the code --
+; Called by: BorderPicker_ReadKeys
+; Calls: Border_LoadMap_Safe, Border_LoadMapRect, BorderPicker_AnimateIcon, BorderPicker_DrawNumber,
+;     Oam_HideUnused
+; Reads: hLcdcShadow, wBorderNumber
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hWxShadow, hWyShadow, wBorderNumber
+; ================================================================================================================
 ; C: page slide. L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 0A 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 BorderPicker_SlideToPrevious::
@@ -2299,12 +2988,29 @@ jr_008_4ff0:
     ret                                           ; $500D
 
 
+
+; ================================================================================================================
+; BorderPicker_SlideTblA
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Address taken by: BorderPicker_SlideToPrevious
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 0A 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 BorderPicker_SlideTblA::
     db $a8, $00, $3f, $78, $00, $6f, $50, $00, $97, $30, $20, $00, $18, $00, $00, $08
     db $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; BorderPicker_SlideToNext
+; -- cross-references, generated from the code --
+; Called by: BorderPicker_ReadKeys
+; Calls: Border_LoadMap_Safe, Border_LoadMapRect, BorderPicker_AnimateIcon, BorderPicker_DrawNumber,
+;     Oam_HideUnused
+; Reads: hLcdcShadow
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hWxShadow, hWyShadow, wBorderNumber
+; ================================================================================================================
 ; C: page slide. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 BorderPicker_SlideToNext::
@@ -2352,6 +3058,13 @@ jr_008_502f:
     ret                                           ; $5068
 
 
+
+; ================================================================================================================
+; BorderPicker_SlideTblB
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: BorderPicker_SlideToNext
+; ================================================================================================================
 ; C: 24 bytes = 8 records of 3 bytes (38 00 00 / 68 20 7F / 90 00 57 / B0 00 37 / C8 00 1F / D8 00 17 / E0 00 07 / 00
 ; 20 00); the last record was cut off by a false label at 5033 (`ld bc,$5033`, a sprite position). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the ...
@@ -2361,6 +3074,15 @@ BorderPicker_SlideTblB::
     db $c8, $00, $1f, $d8, $00, $17
     db $e0, $00, $07, $00, $20, $00
 
+
+; ================================================================================================================
+; Border_LoadMap_LcdOff
+; -- cross-references, generated from the code --
+; Called by: BorderPicker_Substate0_Init, Mode0A_State02_Setup, Mode0F_State05_ConfirmInit,
+;     Mode12_State11_TestStart, Mode13_State03_PlayPrepare, Mode1C_State02_ShowPrintScreen
+; Calls: Border_CopyFrameAddTile_LcdOff, Mem_CopyFromBank
+; Reads: hScxShadow, hScyShadow, wBorderNumber
+; ================================================================================================================
 ; C: far: border tilemap with the LCD off
 Border_LoadMap_LcdOff::
     ld a, [wBorderNumber]                         ; $5081
@@ -2410,6 +3132,15 @@ Border_LoadMap_LcdOff::
     jp Far_Call_Return                            ; $50C6
 
 
+
+; ================================================================================================================
+; Border_LoadMap_Safe
+; -- cross-references, generated from the code --
+; Called by: Album_LoadSliderScreen, BorderPicker_SlideToNext, BorderPicker_SlideToPrevious,
+;     Mode0A_State03_SliderBrowse, Mode1C_DrawPrintScreen
+; Calls: Border_CopyFrameAddTile_Safe, Vram_CopyFromBank
+; Reads: hScxShadow, hScyShadow, wBorderNumber
+; ================================================================================================================
 ; C: far: border tilemap during VBlank
 Border_LoadMap_Safe::
     ld a, [wBorderNumber]                         ; $50C9
@@ -2459,6 +3190,13 @@ Border_LoadMap_Safe::
     jp Far_Call_Return                            ; $510E
 
 
+
+; ================================================================================================================
+; Border_LoadMapRect
+; -- cross-references, generated from the code --
+; Called by: BorderPicker_SlideToNext, BorderPicker_SlideToPrevious
+; Calls: Border_CopyFrameAddTile_Safe, Vram_CopyFromBank
+; ================================================================================================================
 ; C
 Border_LoadMapRect::
     sla a                                         ; $5111
@@ -2494,6 +3232,14 @@ Border_LoadMapRect::
     ret                                           ; $513F
 
 
+
+; ================================================================================================================
+; Border_FillPrintSource
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State08_PrintJob, Mode1E_State05_PrintJob
+; Reads: wBorderNumber
+; Takes the address of: wPrintSrcTable, wPrintSrcTable2
+; ================================================================================================================
 ; C: far: print_src_table2 from Border_SrcTbl
 Border_FillPrintSource::
     ld a, [wBorderNumber]                         ; $5140
@@ -2526,6 +3272,13 @@ Border_FillPrintSource::
     jp Far_Call_Return                            ; $5166
 
 
+
+; ================================================================================================================
+; Border_SrcTbl
+; -- cross-references, generated from the code --
+; Data: 114 bytes
+; Address taken by: Border_FillPrintSource, Border_LoadMap_LcdOff, Border_LoadMap_Safe, Border_LoadMapRect
+; ================================================================================================================
 ; C: 19 entries x 2 {lo;hi;bank}: tiles; map; entry $12 = plain
 Border_SrcTbl::
     dwb Border00_Tiles
@@ -2567,11 +3320,25 @@ Border_SrcTbl::
     dwb Border18_Tiles
     dwb Border18_Map
 
+
+; ================================================================================================================
+; WildFramePicker_Far
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State0D_WildFramePicker
+; Reads: wSubstate
+; ================================================================================================================
 ; C: wild-frame page chooser (6 pages; 8 with the CoroCoro flag); 3 substates
 WildFramePicker_Far::
     ld a, [wSubstate]                             ; $51DB
     rst Rst18_JumpTable                           ; $51DE
 
+
+; ================================================================================================================
+; WildFramePicker_SubstateTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte
 ; map)
 WildFramePicker_SubstateTbl::
@@ -2579,6 +3346,16 @@ WildFramePicker_SubstateTbl::
     dw WildFramePicker_Substate1_Browse
     dw WildFramePicker_Substate2_Exit
 
+
+; ================================================================================================================
+; WildFramePicker_Substate0_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Pal_FadeIn, Wild_FillBytes4, WildFramePicker_AnimateIcon, WildFramePicker_LoadPage
+; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex, wPaletteTarget,
+;     wSpriteAnimFrame (+ 1 more)
+; Takes the address of: hStatShadow, wSubstate
+; Listed in: WildFramePicker_SubstateTbl
+; ================================================================================================================
 ; C
 WildFramePicker_Substate0_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $51E5
@@ -2625,6 +3402,12 @@ WildFramePicker_Substate0_Init::
     jp Far_Call_Return                            ; $5270
 
 
+
+; ================================================================================================================
+; Wild_FillBytes4
+; -- cross-references, generated from the code --
+; Called by: WildFramePicker_Substate0_Init
+; ================================================================================================================
 ; C: fills 4*B bytes with A. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 1C
 ; (roms/jp_rev_a/experiments/l3_names/)
 Wild_FillBytes4::
@@ -2638,6 +3421,16 @@ Wild_FillBytes4::
     ret                                           ; $527A
 
 
+
+; ================================================================================================================
+; WildFramePicker_Substate1_Browse
+; -- cross-references, generated from the code --
+; Calls: WildFramePicker_AnimateIcon, WildFramePicker_DrawPageNumber, WildFramePicker_ReadKeys
+; Reads: hKeysNew
+; Writes: wAbResult
+; Takes the address of: wSubstate
+; Listed in: WildFramePicker_SubstateTbl
+; ================================================================================================================
 ; C
 WildFramePicker_Substate1_Browse::
     call WildFramePicker_ReadKeys                 ; $527B
@@ -2653,6 +3446,12 @@ WildFramePicker_Substate1_Browse::
     jp Far_Call_Return                            ; $5292
 
 
+
+; ================================================================================================================
+; WildFramePicker_Substate2_Exit
+; -- cross-references, generated from the code --
+; Listed in: WildFramePicker_SubstateTbl
+; ================================================================================================================
 ; C
 WildFramePicker_Substate2_Exit::
     screen_off                                    ; $5295
@@ -2661,6 +3460,17 @@ WildFramePicker_Substate2_Exit::
     jp Far_Call_Return                            ; $52A9
 
 
+
+; ================================================================================================================
+; WildFramePicker_AnimateIcon
+; -- cross-references, generated from the code --
+; Called by: WildFramePicker_SlideLeft, WildFramePicker_SlideRight, WildFramePicker_Substate0_Init,
+;     WildFramePicker_Substate1_Browse
+; Calls: Mem_CopyFromBank, Vq_Push
+; Reads: wSpriteAnimFrame
+; Writes: wPrintAnimPacket, wSpriteAnimFrame
+; Takes the address of: wPrintAnimPacket
+; ================================================================================================================
 ; C: same as BorderPicker_AnimateIcon
 WildFramePicker_AnimateIcon::
     ld a, [wSpriteAnimFrame]                      ; $52AC
@@ -2696,6 +3506,14 @@ jr_008_52e6:
     ret                                           ; $52E9
 
 
+
+; ================================================================================================================
+; WildFramePicker_DrawPageNumber
+; -- cross-references, generated from the code --
+; Called by: WildFramePicker_SlideLeft, WildFramePicker_SlideRight, WildFramePicker_Substate1_Browse
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wPageIndex8
+; ================================================================================================================
 ; C
 WildFramePicker_DrawPageNumber::
     ld bc, $5033                                  ; $52EA
@@ -2733,6 +3551,14 @@ jr_008_5301:
     ret                                           ; $5324
 
 
+
+; ================================================================================================================
+; WildFramePicker_ReadKeys
+; -- cross-references, generated from the code --
+; Called by: WildFramePicker_Substate1_Browse
+; Calls: WildFramePicker_SlideLeft, WildFramePicker_SlideRight
+; Reads: hKeysNewRepeat, wCoroFlag, wPageIndex8
+; ================================================================================================================
 ; C: page count: 6, or 7 when wCoroFlag = 1 (the Japanese build: 6 or 8); wCoroFlag is set to 1 at every start in this
 ; build (08:72FF), so the 7th page (Mario Kart 64, 33:5000) is always offered and the 8th (33:6800) never
 WildFramePicker_ReadKeys::
@@ -2779,6 +3605,16 @@ jr_008_535b:
     ret                                           ; $535E
 
 
+
+; ================================================================================================================
+; WildFramePicker_SlideRight
+; -- cross-references, generated from the code --
+; Called by: WildFramePicker_ReadKeys
+; Calls: Oam_HideUnused, Wild_WaitLY39, WildFramePicker_AnimateIcon, WildFramePicker_DrawPageNumber,
+;     WildFramePicker_LoadPage
+; Reads: hLcdcShadow
+; Writes: hLcdcShadow, hScxShadow, hWxShadow, hWyShadow, wPageIndex8
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 WildFramePicker_SlideRight::
@@ -2815,12 +3651,29 @@ jr_008_536a:
     ret                                           ; $5390
 
 
+
+; ================================================================================================================
+; WildFramePicker_SlideTblA
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: WildFramePicker_SlideRight
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1C)
 WildFramePicker_SlideTblA::
     db $00, $68, $57, $00, $00, $9f, $a8, $48, $5f, $a8, $00, $5f, $78, $00, $8f, $50
     db $20, $07, $30, $00, $07, $18, $00, $07, $08, $00, $07, $00, $00, $07
 
+
+; ================================================================================================================
+; WildFramePicker_SlideLeft
+; -- cross-references, generated from the code --
+; Called by: WildFramePicker_ReadKeys
+; Calls: Oam_HideUnused, Wild_WaitLY39, WildFramePicker_AnimateIcon, WildFramePicker_DrawPageNumber,
+;     WildFramePicker_LoadPage
+; Reads: hLcdcShadow
+; Writes: hLcdcShadow, hScxShadow, hWxShadow, hWyShadow, wPageIndex8
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 WildFramePicker_SlideLeft::
@@ -2857,12 +3710,25 @@ jr_008_53ba:
     ret                                           ; $53E0
 
 
+
+; ================================================================================================================
+; WildFramePicker_SlideTblB
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: WildFramePicker_SlideLeft
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1C)
 WildFramePicker_SlideTblB::
     db $50, $20, $57, $98, $00, $0f, $00, $68, $07, $00, $00, $07, $00, $20, $7f, $00
     db $00, $57, $00, $00, $37, $00, $00, $1f, $00, $00, $0f, $00, $68, $07
 
+
+; ================================================================================================================
+; Wild_WaitLY39
+; -- cross-references, generated from the code --
+; Called by: WildFramePicker_SlideLeft, WildFramePicker_SlideRight
+; ================================================================================================================
 ; C: waits for LY >= $39. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the
 ; core emulator (coverage/results/merged_state/cov.npz)
 Wild_WaitLY39::
@@ -2873,6 +3739,14 @@ Wild_WaitLY39::
     ret                                           ; $5405
 
 
+
+; ================================================================================================================
+; WildFramePicker_LoadPage
+; -- cross-references, generated from the code --
+; Called by: WildFramePicker_SlideLeft, WildFramePicker_SlideRight, WildFramePicker_Substate0_Init
+; Calls: Wild_CopyBlockAdvance
+; Reads: wPageIndex8
+; ================================================================================================================
 ; C: tiles and map of the current page
 WildFramePicker_LoadPage::
     ld a, [wPageIndex8]                           ; $5406
@@ -2908,6 +3782,13 @@ WildFramePicker_LoadPage::
     ret                                           ; $5448
 
 
+
+; ================================================================================================================
+; Wild_CopyBlockAdvance
+; -- cross-references, generated from the code --
+; Called by: WildFramePicker_LoadPage
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: Vram_CopyFromBank then bank++ on address wrap. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic
 ; corpus, modes 1C (roms/jp_rev_a/experiments/l3_names/)
 Wild_CopyBlockAdvance::
@@ -2923,6 +3804,14 @@ Wild_CopyBlockAdvance::
     ret                                           ; $5456
 
 
+
+; ================================================================================================================
+; WildFrame_LoadForPrintJob
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State08_PrintJob
+; Reads: wPageIndex8
+; Takes the address of: wPrintSrcTable
+; ================================================================================================================
 ; C: far: called from the print job (08:4675). L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic
 ; corpus, modes 1C (roms/jp_rev_a/experiments/l3_names/)
 WildFrame_LoadForPrintJob::
@@ -2964,6 +3853,14 @@ jr_008_5480:
     jp Far_Call_Return                            ; $5483
 
 
+
+; ================================================================================================================
+; WildFrame_LoadForPrintScreen
+; -- cross-references, generated from the code --
+; Called by: Mode1C_State02_ShowPrintScreen
+; Calls: Mem_CopyFromBank, Wild_MemCopyAdvance
+; Reads: wPageIndex8
+; ================================================================================================================
 ; C: far: called from state 2 (08:4254). L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus,
 ; modes 1C (roms/jp_rev_a/experiments/l3_names/)
 WildFrame_LoadForPrintScreen::
@@ -2991,6 +3888,13 @@ WildFrame_LoadForPrintScreen::
     jp Far_Call_Return                            ; $54BA
 
 
+
+; ================================================================================================================
+; Wild_MemCopyAdvance
+; -- cross-references, generated from the code --
+; Called by: WildFrame_LoadForPrintScreen
+; Calls: Mem_CopyFromBank
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1C
 ; (roms/jp_rev_a/experiments/l3_names/)
 Wild_MemCopyAdvance::
@@ -3006,6 +3910,14 @@ Wild_MemCopyAdvance::
     ret                                           ; $54CA
 
 
+
+; ================================================================================================================
+; WildFrame_LoadForOptionScreen
+; -- cross-references, generated from the code --
+; Called by: Mode1C_DrawPrintScreen
+; Calls: Vram_CopyFromBank, Wild_VramCopyAdvance
+; Reads: wPageIndex8
+; ================================================================================================================
 ; C: far: called from 08:4847. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
 ; the core emulator (coverage/results/merged_state/cov.npz)
 WildFrame_LoadForOptionScreen::
@@ -3033,6 +3945,13 @@ WildFrame_LoadForOptionScreen::
     jp Far_Call_Return                            ; $54FF
 
 
+
+; ================================================================================================================
+; Wild_VramCopyAdvance
+; -- cross-references, generated from the code --
+; Called by: WildFrame_LoadForOptionScreen
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Wild_VramCopyAdvance::
@@ -3048,6 +3967,14 @@ Wild_VramCopyAdvance::
     ret                                           ; $550F
 
 
+
+; ================================================================================================================
+; WildFrame_PageSrcTbl
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: WildFrame_LoadForOptionScreen, WildFrame_LoadForPrintJob, WildFrame_LoadForPrintScreen,
+;     WildFramePicker_LoadPage
+; ================================================================================================================
 ; C: 3-byte {lo;hi;bank} per page: $4000 bank $31 ... | 8 x {lo,hi,bank}: 31:4000, 31:5800, 31:7000, 32:4800, 32:6000,
 ; 32:7800, 33:5000, 33:6800 (24 bytes, a page is 6 KiB = three 2 KiB chunks); Print_ProgressPackets follows
 WildFrame_PageSrcTbl::
@@ -3060,6 +3987,13 @@ WildFrame_PageSrcTbl::
     dwb WildFrame6_Tiles
     dwb Unused_WildFrame7_Tiles
 
+
+; ================================================================================================================
+; Print_ProgressPackets
+; -- cross-references, generated from the code --
+; Data: 80 bytes
+; Address taken by: Mode1D_AdvanceProgress
+; ================================================================================================================
 ; C: 16 VRAM-queue streams of 5 bytes {dest hi, dest lo, control $01 = 1 byte, tile, $00 end}: cell k of the progress
 ; bar at $9A22 + k gets tile $A9 (k = 0), $AA (1-14) or $AB (15); Mode1D_AdvanceProgress (00:3515) selects record a =
 ; min(hi byte of print_progress_acc >> 3, 15) with BC = $54DE + 5 x a ...
@@ -3081,37 +4015,87 @@ Print_ProgressPackets::
     db $9a, $30, $01, $aa, $00
     db $9a, $31, $01, $ab, $00
 
+
+; ================================================================================================================
+; Print_Layout0_Plain
+; -- cross-references, generated from the code --
+; Data: binary (720 bytes, INCBIN)
+; Listed in: Mode1D_LayoutScriptPtrs
+; ================================================================================================================
 ; C: layout script 0 of Mode1D_LayoutScriptPtrs (00:32E8, index print_layout_type $DB6D = 0, the plain print): 360
 ; two-byte descriptors {tile, flags} = 20 x 18 tiles = 9 bands of 40 = ONE printer page (720 B). Rows 2-15: 16 photo
 ; tiles $00-$DF of source 0 between two border tiles each side; border tiles ...
 Print_Layout0_Plain::
     INCBIN "data/bank_08/Print_Layout0_Plain.bin" ; $5578, 720 bytes
+
+; ================================================================================================================
+; Print_Layout1_Framed
+; -- cross-references, generated from the code --
+; Data: binary (1200 bytes, INCBIN)
+; Listed in: Mode1D_LayoutScriptPtrs
+; ================================================================================================================
 ; C: layout script 1 (print_layout_type 1, the framed print): 600 descriptors = 30 tile rows in THREE printer pages of
 ; 3 / 7 / 5 bands (6 / 14 / 10 rows, 1,200 B; the pages end on the words $8163, $834F, $C800): page 1 = a blank row
 ; ($4000 = blank tile) and source 1 tiles $00-$63; page 2 = the photo ...
 Print_Layout1_Framed::
     INCBIN "data/bank_08/Print_Layout1_Framed.bin" ; $5848, 1200 bytes
+
+; ================================================================================================================
+; Print_Layout2_FourPhotos
+; -- cross-references, generated from the code --
+; Data: binary (2240 bytes, INCBIN)
+; Listed in: Mode1D_LayoutScriptPtrs
+; ================================================================================================================
 ; C: layout script 2 (print_layout_type 2 = ($D5EA xor 1) + 2 at 06:5B22, the 4-photo SHOOT print): 4 printer pages of
 ; 7 bands (14 rows, 560 B each, 2,240 B): page k holds photo k (source k, tiles $00-$DF, 16 per row) between two blank
 ; tiles ($4000) each side; pages end on $C000, the last on $C800 (last ...
 Print_Layout2_FourPhotos::
     INCBIN "data/bank_08/Print_Layout2_FourPhotos.bin" ; $5CF8, 2240 bytes
+
+; ================================================================================================================
+; Print_Layout3_FourPhotosRotated
+; -- cross-references, generated from the code --
+; Data: binary (2560 bytes, INCBIN)
+; Listed in: Mode1D_LayoutScriptPtrs
+; ================================================================================================================
 ; C: layout script 3 (print_layout_type 3, the other 4-photo layout): 4 printer pages of 8 bands (16 rows, 640 B each,
 ; 2,560 B): photo k (source k) turned by 90 degrees, i.e. descriptors with flags $10 | k (bit 4: 00:3249 rotates each
 ; 8 x 8 tile) in transposed order $x0D0, $x0C0 ... $x000, $x0D1 ..., 14 ...
 Print_Layout3_FourPhotosRotated::
     INCBIN "data/bank_08/Print_Layout3_FourPhotosRotated.bin" ; $65B8, 2560 bytes
+
+; ================================================================================================================
+; Print_Layout4_InfoPage
+; -- cross-references, generated from the code --
+; Data: binary (720 bytes, INCBIN)
+; Listed in: Mode1D_LayoutScriptPtrs
+; ================================================================================================================
 ; C: layout script 4 (print_layout_type 4 = the info page of 08:475F, source 0 = the page built at $C000 of bank 0):
 ; one page of 9 bands, 360 descriptors (720 B), tiles $00-$BB and $C0 / $C1 (the end word $C8C0 = last band, blank
 ; tile, last page); progress word $5B at 00:3112 (C); ends at 08:723D, ...
 Print_Layout4_InfoPage::
     INCBIN "data/bank_08/Print_Layout4_InfoPage.bin" ; $6FB8, 720 bytes
+
+; ================================================================================================================
+; Mode19_TitleScreens
+; -- cross-references, generated from the code --
+; Calls: Rng_Next
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 19: copyright; title scene
 Mode19_TitleScreens::
     call Rng_Next                                 ; $7288
     ld a, [wState]                                ; $728B
     rst Rst18_JumpTable                           ; $728E
 
+
+; ================================================================================================================
+; Mode19_StateTable
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 5 states; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through
 ; the byte map)
 Mode19_StateTable::
@@ -3121,6 +4105,15 @@ Mode19_StateTable::
     dw Mode19_State03_TitleWait
     dw Mode19_State04_Leave
 
+
+; ================================================================================================================
+; Mode19_State00_CopyrightScreens
+; -- cross-references, generated from the code --
+; Calls: Lcd_On, Mem_CopyFromBank, Oam_ClearShadow, Pal_AllWhite, Pal_FadeIn, Sgb_MaskCancel,
+;     Title_BgpFadeToBlack, Title_BuildAnimScript (+ 2 more)
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wCoroFlag, wPaletteTarget, wStockPictureCount
+; Listed in: Mode19_StateTable
+; ================================================================================================================
 ; C: 2nd copyright screen if the CoroCoro tag matches; C: the routine is executed in this build's coverage run and at
 ; most a quarter of its Japanese instructions are unpaired
 Mode19_State00_CopyrightScreens::
@@ -3157,6 +4150,12 @@ Mode19_State00_CopyrightScreens::
     ret                                           ; $730D
 
 
+
+; ================================================================================================================
+; Title_CheckCoroTag
+; -- cross-references, generated from the code --
+; Called by: Mode19_State00_CopyrightScreens
+; ================================================================================================================
 ; C: SRAM $BFFD-$BFFF vs 56 56 53: carry when >= 2 bytes match
 Title_CheckCoroTag::
     ld a, $00                                     ; $730E
@@ -3205,10 +4204,25 @@ jr_008_7339:
     ret                                           ; $7346
 
 
+
+; ================================================================================================================
+; Title_CoroTagConst
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: Title_CheckCoroTag
+; ================================================================================================================
 ; C: 56 56 53
 Title_CoroTagConst::
     db $56, $56, $53
 
+
+; ================================================================================================================
+; Title_BgpFadeToBlack
+; -- cross-references, generated from the code --
+; Called by: Mode19_State00_CopyrightScreens
+; Calls: Wait_Frames
+; Writes: hBgpShadow
+; ================================================================================================================
 ; C: BGP $F9; $FE; $FF
 Title_BgpFadeToBlack::
     ld a, DMGPAL_1233_DARKER1                     ; $734A
@@ -3226,6 +4240,14 @@ Title_BgpFadeToBlack::
     ret                                           ; $7368
 
 
+
+; ================================================================================================================
+; Title_BgpFadeToNormal
+; -- cross-references, generated from the code --
+; Called by: Mode19_State01_TitleFirst
+; Calls: Wait_Frames
+; Writes: hBgpShadow
+; ================================================================================================================
 ; C: BGP $FE; $F9; $E4
 Title_BgpFadeToNormal::
     ld a, DMGPAL_2333_DARKER2                     ; $7369
@@ -3243,6 +4265,16 @@ Title_BgpFadeToNormal::
     ret                                           ; $7387
 
 
+
+; ================================================================================================================
+; Mode19_State01_TitleFirst
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, Title_BgpFadeToNormal, Title_StepAnimScript, Vram_CopyFromBank
+; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex,
+;     wSpriteAnimFrame, wSpriteAnimTick (+ 1 more)
+; Takes the address of: hStatShadow
+; Listed in: Mode19_StateTable
+; ================================================================================================================
 ; C: title scene after the copyright screens; music 1
 Mode19_State01_TitleFirst::
     ld a, LCDCF_ON | LCDCF_WIN9C00 | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON ; $7388
@@ -3284,6 +4316,16 @@ jr_008_73ec:
     ret                                           ; $73FA
 
 
+
+; ================================================================================================================
+; Mode19_State02_TitleFromMenu
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Oam_ClearShadow, Pal_FadeIn, Title_BuildAnimScript, Title_StepAnimScript
+; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex, wPaletteTarget,
+;     wSpriteAnimFrame (+ 2 more)
+; Takes the address of: hStatShadow
+; Listed in: Mode19_StateTable
+; ================================================================================================================
 ; C: B in the main menu enters here
 Mode19_State02_TitleFromMenu::
     ld a, LCDCF_WIN9C00 | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON ; $73FB
@@ -3319,6 +4361,15 @@ Mode19_State02_TitleFromMenu::
     ret                                           ; $7472
 
 
+
+; ================================================================================================================
+; Mode19_State03_TitleWait
+; -- cross-references, generated from the code --
+; Calls: Title_StepAnimScript
+; Reads: hKeysHeld, hKeysNewSticky
+; Writes: wAbResult, wSpriteAnimTick
+; Listed in: Mode19_StateTable
+; ================================================================================================================
 ; C: Up = faster; Down = slower; any key -> state 4
 Mode19_State03_TitleWait::
     call Title_StepAnimScript                     ; $7473
@@ -3348,6 +4399,13 @@ jr_008_7489:
     ret                                           ; $7495
 
 
+
+; ================================================================================================================
+; Mode19_State04_Leave
+; -- cross-references, generated from the code --
+; Writes: wMode
+; Listed in: Mode19_StateTable
+; ================================================================================================================
 ; C: mode := 0
 Mode19_State04_Leave::
     screen_off                                    ; $7496
@@ -3358,6 +4416,16 @@ Mode19_State04_Leave::
     ret                                           ; $74B0
 
 
+
+; ================================================================================================================
+; Title_StepAnimScript
+; -- cross-references, generated from the code --
+; Called by: Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu, Mode19_State03_TitleWait
+; Calls: Title_LoadScene
+; Reads: wSpriteAnimFrame, wSpriteAnimTick, wTitleSceneId
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; Takes the address of: wAnimScript
+; ================================================================================================================
 ; C: frame / tick script at $C000
 Title_StepAnimScript::
     ld a, [wSpriteAnimFrame]                      ; $74B1
@@ -3393,6 +4461,14 @@ jr_008_74d9:
     ret                                           ; $74DD
 
 
+
+; ================================================================================================================
+; Title_LoadScene
+; -- cross-references, generated from the code --
+; Called by: Title_StepAnimScript
+; Calls: Vram_CopyFromBank
+; Writes: wTitleSceneId
+; ================================================================================================================
 ; C: tiles of scene D815 from Title_SceneTbl
 Title_LoadScene::
     ld [wTitleSceneId], a                         ; $74DE
@@ -3423,6 +4499,13 @@ Title_LoadScene::
     ret                                           ; $7509
 
 
+
+; ================================================================================================================
+; Title_SceneTbl
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Address taken by: Title_LoadScene
+; ================================================================================================================
 ; C: 3-byte {lo;hi;bank}: 3E:4000. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic corpus, modes 19
 ; (roms/jp_rev_a/experiments/l3_names/)
 Title_SceneTbl::
@@ -3434,6 +4517,14 @@ Title_SceneTbl::
     dwb Gfx_3F_4E00_TitleScene
     dwb Gfx_3F_5C00_TitleScene
 
+
+; ================================================================================================================
+; Title_BuildAnimScript
+; -- cross-references, generated from the code --
+; Called by: Mode19_State00_CopyrightScreens, Mode19_State02_TitleFromMenu
+; Writes: wAnimScript
+; Takes the address of: wAnimScript
+; ================================================================================================================
 ; C: 12 map entries x 4 rows from VRAM $9814 / $9834 to $C000
 Title_BuildAnimScript::
     ld hl, $9814                                  ; $751F

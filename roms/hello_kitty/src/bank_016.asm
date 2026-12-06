@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $016", ROMX[$4000], BANK[$16]
 
+
+; ================================================================================================================
+; Leftover_16_4000_Tiles
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 6144 bytes (16:4000-57FF) 384 2bpp tiles, mostly blank, with parts of frames and of kana glyphs (seen
 ; as tiles); nothing points at them, never read
 Leftover_16_4000_Tiles::
@@ -173,22 +179,57 @@ Leftover_16_4000_Tiles::
     ; padding
     ds $90, $00
 
+
+; ================================================================================================================
+; Gfx_16_5800_Mode04_PlayMenu_State00
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode04_PlayMenu_State00
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_16_5800_Mode04_PlayMenu_State00::
     INCBIN "data/bank_16/Gfx_16_5800_Mode04_PlayMenu_State00.2bpp" ; $5800, 6144 bytes
+
+; ================================================================================================================
+; Leftover_16_7000_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 1024 bytes (16:7000-73FF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
 ; rest $FF: tile number 255, the $FF runs are map data, owner 2026-11-22); no run reads it and no code names it
 Leftover_16_7000_Map::
     INCBIN "data/bank_16/Leftover_16_7000_Map.tilemap" ; $7000, 1024 bytes
+
+; ================================================================================================================
+; Leftover_16_7400_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 1024 bytes (16:7400-77FF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
 ; rest $FF: tile number 255, the $FF runs are map data, owner 2026-11-22); no run reads it and no code names it
 Leftover_16_7400_Map::
     INCBIN "data/bank_16/Leftover_16_7400_Map.tilemap" ; $7400, 1024 bytes
+
+; ================================================================================================================
+; Leftover_16_7800_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 1024 bytes (16:7800-7BFF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
 ; rest $FF: tile number 255, the $FF runs are map data, owner 2026-11-22); no run reads it and no code names it
 Leftover_16_7800_Map::
     INCBIN "data/bank_16/Leftover_16_7800_Map.tilemap" ; $7800, 1024 bytes
+
+; ================================================================================================================
+; Leftover_16_7C00_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 1024 bytes (16:7C00-7FFF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
 ; rest $FF: tile number 255, the $FF runs are map data, owner 2026-11-22); no run reads it and no code names it
 Leftover_16_7C00_Map::

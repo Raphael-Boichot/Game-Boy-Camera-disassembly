@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $03f", ROMX[$4000], BANK[$3f]
 
+
+; ================================================================================================================
+; Gfx_3F_4000_Mode11_StrawberryChannel_State07
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_3F_4000_Mode11_StrawberryChannel_State07::

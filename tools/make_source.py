@@ -576,7 +576,7 @@ def main():
             if os.path.exists(os.path.join(lst, inc)): shutil.copy(os.path.join(lst, inc), os.path.join(out, ren.get(inc, inc)))
         import source_comments                    # the comment layer (ROADMAP item 16): disasm/comments_<tag>.csv, merged after the includes are in place so a regen keeps it
         cs = source_comments.apply(out, os.path.join(T['dir'], 'disasm', 'comments_%s.csv' % T.get('suffix', 'jp')))
-        if cs['comment_rows']: print('make_source: comment layer: %(comment_rows)d rows (%(comment_headers)d headers, %(comment_steps)d steps, %(comment_trailing)d trailing)' % cs)
+        print('make_source: comment layer: %(comment_rows)d rows (%(comment_headers)d headers, %(comment_steps)d steps, %(comment_trailing)d trailing); generated cross-references on %(xref_headers)d labels' % cs)
         g = open(os.path.join(lst, 'game.asm'), encoding='utf-8').read().split('\n')
         g = [re.sub(r'INCLUDE "(ram_jp|const_jp)\.inc"', lambda m: 'INCLUDE "%s"' % ren[m.group(1) + '.inc'], l) for l in g]
         g = ['; %s%s, md5 %s.' % (T['title'], '' if T.get('nofix') else ' (SGB Enhanced)', MD5),

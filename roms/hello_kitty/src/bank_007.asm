@@ -4,6 +4,16 @@
 
 SECTION "ROM Bank $007", ROMX[$4000], BANK[$7]
 
+
+; ================================================================================================================
+; Mode1A_State00
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
+;     Oam_ClearShadow (+ 3 more)
+; Reads: wMode06_State00_D931, wSlotTagBorder
+; Writes: wMode06_State00_D931
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: handler of state $00 of mode $1A (word 0 of Mode1A_StateTable)
 Mode1A_State00::
     di                                            ; $4000
@@ -50,6 +60,14 @@ Mode1A_State00::
     ret                                           ; $4069
 
 
+
+; ================================================================================================================
+; Mode1A_State01
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Reads: wKeysNew
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: handler of state $01 of mode $1A (word 1 of Mode1A_StateTable)
 Mode1A_State01::
     ld a, [wKeysNew]                              ; $406A
@@ -64,6 +82,14 @@ jr_007_4078:
     ret                                           ; $4078
 
 
+
+; ================================================================================================================
+; Mode1A_EmptyFrame1A
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; I: ModeTable entry $1A: forced BGB screen (an empty photo frame)
 Mode1A_EmptyFrame1A::
     ldh a, [hState]                               ; $4079
@@ -72,11 +98,28 @@ Mode1A_EmptyFrame1A::
     jp Far_Return                                 ; $4081
 
 
+
+; ================================================================================================================
+; Mode1A_StateTable
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode1A_EmptyFrame1A
+; ================================================================================================================
 ; C: state table of mode $1A, read by $0189 with hFF8E
 Mode1A_StateTable::
     dw Mode1A_State00
     dw Mode1A_State01
 
+
+; ================================================================================================================
+; Mode1B_State00
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow,
+;     Object_Create (+ 1 more)
+; Reads: wMode06_State23_D94F, wPrintGameRecord
+; Writes: wMode06_State10_D950, wMode06_State23_D94F, wMode07_StateTable_D8E0, wSndMusicReq
+; Listed in: Mode1B_StateTable
+; ================================================================================================================
 ; C: handler of state $00 of mode $1B (word 0 of Mode1B_StateTable)
 Mode1B_State00::
     di                                            ; $4088
@@ -139,6 +182,14 @@ Mode1B_State00::
     ret                                           ; $4117
 
 
+
+; ================================================================================================================
+; Mode1B_State01
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Reads: wKeysNew, wMode07_StateTable_D8E0
+; Listed in: Mode1B_StateTable
+; ================================================================================================================
 ; C: handler of state $01 of mode $1B (word 1 of Mode1B_StateTable)
 Mode1B_State01::
     ld a, [wMode07_StateTable_D8E0]               ; $4118
@@ -166,6 +217,14 @@ jr_007_4136:
     ret                                           ; $4136
 
 
+
+; ================================================================================================================
+; Mode1B_PrintingAppleGame
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; I: ModeTable entry $1B: forced BGB screen (printing: catch the apples while the printer works)
 Mode1B_PrintingAppleGame::
     ldh a, [hState]                               ; $4137
@@ -174,11 +233,28 @@ Mode1B_PrintingAppleGame::
     jp Far_Return                                 ; $413F
 
 
+
+; ================================================================================================================
+; Mode1B_StateTable
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode1B_PrintingAppleGame
+; ================================================================================================================
 ; C: state table of mode $1B, read by $0189 with hFF8E
 Mode1B_StateTable::
     dw Mode1B_State00
     dw Mode1B_State01
 
+
+; ================================================================================================================
+; Mode1C_State00
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
+;     Oam_ClearShadow (+ 3 more)
+; Reads: wMode06_State00_D931, wSlotTagBorder
+; Writes: wMode06_State00_D931
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: handler of state $00 of mode $1C (word 0 of Mode1C_StateTable)
 Mode1C_State00::
     di                                            ; $4146
@@ -225,6 +301,14 @@ Mode1C_State00::
     ret                                           ; $41AF
 
 
+
+; ================================================================================================================
+; Mode1C_State01
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Reads: wKeysNew
+; Listed in: Mode1C_StateTable
+; ================================================================================================================
 ; C: handler of state $01 of mode $1C (word 1 of Mode1C_StateTable)
 Mode1C_State01::
     ld a, [wKeysNew]                              ; $41B0
@@ -239,6 +323,14 @@ jr_007_41be:
     ret                                           ; $41BE
 
 
+
+; ================================================================================================================
+; Mode1C_EmptyFrame1C
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; I: ModeTable entry $1C: forced BGB screen (an empty photo frame)
 Mode1C_EmptyFrame1C::
     ldh a, [hState]                               ; $41BF
@@ -247,15 +339,40 @@ Mode1C_EmptyFrame1C::
     jp Far_Return                                 ; $41C7
 
 
+
+; ================================================================================================================
+; Mode1C_StateTable
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode1C_EmptyFrame1C
+; ================================================================================================================
 ; C: state table of mode $1C, read by $0189 with hFF8E
 Mode1C_StateTable::
     dw Mode1C_State00
     dw Mode1C_State01
 
+
+; ================================================================================================================
+; FrameCorner_Draw_Tbl41CE
+; -- cross-references, generated from the code --
+; Data: binary (324 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by FrameCorner_Draw; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz)
 FrameCorner_Draw_Tbl41CE::
     INCBIN "data/bank_07/FrameCorner_Draw_Tbl41CE.bin" ; $41CE, 324 bytes
+
+; ================================================================================================================
+; FrameAnim_StepA
+; -- cross-references, generated from the code --
+; Called by: CameraFrame_Type00to03, CameraFrame_Type04, CameraFrame_Type05, CameraFrame_Type06,
+;     CameraFrame_Type08, CameraFrame_Type09, CameraFrame_Type10, CameraFrame_Type12 (+ 4 more)
+; Calls: FrameAnim_KeyAddrA
+; Reads: wFrameAnim_StepA_D8FF
+; Writes: wFrameAnim_StepA_D8FF, wFrameAnim_StepA_D903
+; Takes the address of: wFrameAnim_StepA_D903
+; ================================================================================================================
 ; C: animation channel A of the camera frame: timer $D903 - 1; at 0 the index $D8FF + 1 and the next 5-byte keyframe
 ; (DE + 5 x index) gives the new timer, $FF loops to 0; HL = the keyframe
 FrameAnim_StepA::
@@ -288,6 +405,14 @@ jr_007_4330:
     ld [wFrameAnim_StepA_D8FF], a                 ; $4331
     jr jr_007_431f                                ; $4334
 
+
+; ================================================================================================================
+; FrameAnim_KeyAddrA
+; -- cross-references, generated from the code --
+; Called by: FrameAnim_StepA
+; Calls: Mul_8x8
+; Reads: wFrameAnim_StepA_D8FF
+; ================================================================================================================
 ; C: HL = DE + 5 x [$D8FF]
 FrameAnim_KeyAddrA::
     ld a, [wFrameAnim_StepA_D8FF]                 ; $4336
@@ -297,6 +422,17 @@ FrameAnim_KeyAddrA::
     ret                                           ; $433F
 
 
+
+; ================================================================================================================
+; FrameAnim_StepB
+; -- cross-references, generated from the code --
+; Called by: CameraFrame_Type12, CameraFrame_Type13, CameraFrame_Type14, CameraFrame_Type16, CameraFrame_Type17,
+;     CameraFrame_Type18, CameraFrame_Type19, CameraFrame_Type20 (+ 1 more)
+; Calls: FrameAnim_KeyAddrB
+; Reads: wFrameAnim_StepB_D900
+; Writes: wFrameAnim_StepB_D900, wFrameAnim_StepB_D904
+; Takes the address of: wFrameAnim_StepB_D904
+; ================================================================================================================
 ; C: animation channel B of the camera frame: timer $D904 - 1; at 0 the index $D900 + 1 and the next 5-byte keyframe
 ; (DE + 5 x index) gives the new timer, $FF loops to 0; HL = the keyframe
 FrameAnim_StepB::
@@ -329,6 +465,14 @@ jr_007_435e:
     ld [wFrameAnim_StepB_D900], a                 ; $435F
     jr jr_007_434d                                ; $4362
 
+
+; ================================================================================================================
+; FrameAnim_KeyAddrB
+; -- cross-references, generated from the code --
+; Called by: FrameAnim_StepB
+; Calls: Mul_8x8
+; Reads: wFrameAnim_StepB_D900
+; ================================================================================================================
 ; C: HL = DE + 5 x [$D900]
 FrameAnim_KeyAddrB::
     ld a, [wFrameAnim_StepB_D900]                 ; $4364
@@ -338,6 +482,16 @@ FrameAnim_KeyAddrB::
     ret                                           ; $436D
 
 
+
+; ================================================================================================================
+; FrameAnim_StepC
+; -- cross-references, generated from the code --
+; Called by: CameraFrame_Type20, CameraFrame_Type21, CameraFrame_Type22
+; Calls: FrameAnim_KeyAddrC
+; Reads: wFrameAnim_StepC_D901
+; Writes: wFrameAnim_StepC_D901, wFrameAnim_StepC_D905
+; Takes the address of: wFrameAnim_StepC_D905
+; ================================================================================================================
 ; C: animation channel C of the camera frame: timer $D905 - 1; at 0 the index $D901 + 1 and the next 5-byte keyframe
 ; (DE + 5 x index) gives the new timer, $FF loops to 0; HL = the keyframe
 FrameAnim_StepC::
@@ -370,6 +524,14 @@ jr_007_438c:
     ld [wFrameAnim_StepC_D901], a                 ; $438D
     jr jr_007_437b                                ; $4390
 
+
+; ================================================================================================================
+; FrameAnim_KeyAddrC
+; -- cross-references, generated from the code --
+; Called by: FrameAnim_StepC
+; Calls: Mul_8x8
+; Reads: wFrameAnim_StepC_D901
+; ================================================================================================================
 ; C: HL = DE + 5 x [$D901]
 FrameAnim_KeyAddrC::
     ld a, [wFrameAnim_StepC_D901]                 ; $4392
@@ -379,6 +541,16 @@ FrameAnim_KeyAddrC::
     ret                                           ; $439B
 
 
+
+; ================================================================================================================
+; FrameAnim_StepD
+; -- cross-references, generated from the code --
+; Called by: CameraFrame_Type20, CameraFrame_Type21, CameraFrame_Type22, CameraFrame_Type23
+; Calls: FrameAnim_KeyAddrD
+; Reads: wFrameAnim_StepD_D902
+; Writes: wFrameAnim_StepD_D902, wFrameAnim_StepD_D906
+; Takes the address of: wFrameAnim_StepD_D906
+; ================================================================================================================
 ; C: animation channel D of the camera frame: timer $D906 - 1; at 0 the index $D902 + 1 and the next 5-byte keyframe
 ; (DE + 5 x index) gives the new timer, $FF loops to 0; HL = the keyframe
 FrameAnim_StepD::
@@ -411,6 +583,14 @@ jr_007_43ba:
     ld [wFrameAnim_StepD_D902], a                 ; $43BB
     jr jr_007_43a9                                ; $43BE
 
+
+; ================================================================================================================
+; FrameAnim_KeyAddrD
+; -- cross-references, generated from the code --
+; Called by: FrameAnim_StepD
+; Calls: Mul_8x8
+; Reads: wFrameAnim_StepD_D902
+; ================================================================================================================
 ; C: HL = DE + 5 x [$D902]
 FrameAnim_KeyAddrD::
     ld a, [wFrameAnim_StepD_D902]                 ; $43C0
@@ -420,6 +600,14 @@ FrameAnim_KeyAddrD::
     ret                                           ; $43C9
 
 
+
+; ================================================================================================================
+; FrameCorner_DrawTopLeft
+; -- cross-references, generated from the code --
+; Called by: CameraFrame_Type00to03, CameraFrame_Type06, CameraFrame_Type10, CameraFrame_Type16,
+;     CameraFrame_Type20, FrameCorner_DrawSet, StrawberryCh_PageAddr
+; Calls: FrameCorner_Draw
+; ================================================================================================================
 ; C: FrameCorner_Draw at $C000 of the photo buffer
 FrameCorner_DrawTopLeft::
     push hl                                       ; $43CA
@@ -429,6 +617,14 @@ FrameCorner_DrawTopLeft::
     ret                                           ; $43D2
 
 
+
+; ================================================================================================================
+; FrameCorner_DrawTopRight
+; -- cross-references, generated from the code --
+; Called by: CameraFrame_Type00to03, CameraFrame_Type04, CameraFrame_Type05, CameraFrame_Type10,
+;     CameraFrame_Type12, CameraFrame_Type13, CameraFrame_Type20, CameraFrame_Type21 (+ 2 more)
+; Calls: FrameCorner_Draw
+; ================================================================================================================
 ; C: FrameCorner_Draw at $C080 of the photo buffer
 FrameCorner_DrawTopRight::
     push hl                                       ; $43D3
@@ -438,6 +634,14 @@ FrameCorner_DrawTopRight::
     ret                                           ; $43DB
 
 
+
+; ================================================================================================================
+; FrameCorner_DrawBottomLeft
+; -- cross-references, generated from the code --
+; Called by: CameraFrame_Type00to03, CameraFrame_Type06, CameraFrame_Type08, CameraFrame_Type09,
+;     CameraFrame_Type12, CameraFrame_Type13, CameraFrame_Type14, CameraFrame_Type20 (+ 4 more)
+; Calls: FrameCorner_Draw
+; ================================================================================================================
 ; C: FrameCorner_Draw at $C700 of the photo buffer
 FrameCorner_DrawBottomLeft::
     push hl                                       ; $43DC
@@ -447,6 +651,14 @@ FrameCorner_DrawBottomLeft::
     ret                                           ; $43E4
 
 
+
+; ================================================================================================================
+; FrameCorner_DrawBottomRight
+; -- cross-references, generated from the code --
+; Called by: CameraFrame_Type00to03, CameraFrame_Type04, CameraFrame_Type05, CameraFrame_Type08,
+;     CameraFrame_Type09, CameraFrame_Type16, CameraFrame_Type17, CameraFrame_Type18 (+ 7 more)
+; Calls: FrameCorner_Draw
+; ================================================================================================================
 ; C: FrameCorner_Draw at $C780 of the photo buffer
 FrameCorner_DrawBottomRight::
     push hl                                       ; $43E5
@@ -456,6 +668,15 @@ FrameCorner_DrawBottomRight::
     ret                                           ; $43ED
 
 
+
+; ================================================================================================================
+; FrameCorner_Draw
+; -- cross-references, generated from the code --
+; Called by: FrameCorner_DrawBottomLeft, FrameCorner_DrawBottomRight, FrameCorner_DrawTopLeft,
+;     FrameCorner_DrawTopRight
+; Calls: Copy_PictureHalfRows, Mul_8x8
+; Reads: wTakePhotos_ResetFrameState_D92D, wTakePhotos_ResetFrameState_D92E
+; ================================================================================================================
 ; C: piece A at HL: $FC-$FF fill the corner with shade 0-3 (07:4461), else the 3-byte record A of [$D92D] (address,
 ; bank) drawn by 00:0B7B
 FrameCorner_Draw::
@@ -489,6 +710,13 @@ FrameCorner_Draw::
     ret                                           ; $441A
 
 
+
+; ================================================================================================================
+; Jump_007_441b
+; -- cross-references, generated from the code --
+; Jumped to from: FrameCorner_Draw
+; Calls: Fill_CornerBlock
+; ================================================================================================================
 Jump_007_441b:
     pop hl                                        ; $441B
     ld de, $0000                                  ; $441C
@@ -496,6 +724,13 @@ Jump_007_441b:
     ret                                           ; $4422
 
 
+
+; ================================================================================================================
+; Jump_007_4423
+; -- cross-references, generated from the code --
+; Jumped to from: FrameCorner_Draw
+; Calls: Fill_CornerBlock
+; ================================================================================================================
 Jump_007_4423:
     pop hl                                        ; $4423
     ld de, $00ff                                  ; $4424
@@ -503,6 +738,13 @@ Jump_007_4423:
     ret                                           ; $442A
 
 
+
+; ================================================================================================================
+; Jump_007_442b
+; -- cross-references, generated from the code --
+; Jumped to from: FrameCorner_Draw
+; Calls: Fill_CornerBlock
+; ================================================================================================================
 Jump_007_442b:
     pop hl                                        ; $442B
     ld de, $ff00                                  ; $442C
@@ -510,6 +752,13 @@ Jump_007_442b:
     ret                                           ; $4432
 
 
+
+; ================================================================================================================
+; Jump_007_4433
+; -- cross-references, generated from the code --
+; Jumped to from: FrameCorner_Draw
+; Calls: Fill_CornerBlock
+; ================================================================================================================
 Jump_007_4433:
     pop hl                                        ; $4433
     ld de, $ffff                                  ; $4434
@@ -517,6 +766,12 @@ Jump_007_4433:
     ret                                           ; $443A
 
 
+
+; ================================================================================================================
+; Fill_PatternRow
+; -- cross-references, generated from the code --
+; Called by: Fill_CornerBlock
+; ================================================================================================================
 ; C: 8 x 16 bytes of the 2-byte pattern DE at HL
 Fill_PatternRow::
     ld c, $08                                     ; $443B
@@ -560,6 +815,13 @@ jr_007_443d:
     ret                                           ; $4460
 
 
+
+; ================================================================================================================
+; Fill_CornerBlock
+; -- cross-references, generated from the code --
+; Called by: Jump_007_441b, Jump_007_4423, Jump_007_442b, Jump_007_4433
+; Calls: Fill_PatternRow
+; ================================================================================================================
 ; C: seven Fill_PatternRow, $80 bytes apart
 Fill_CornerBlock::
     call Fill_PatternRow                          ; $4461
@@ -584,6 +846,12 @@ Fill_CornerBlock::
     ret                                           ; $448E
 
 
+
+; ================================================================================================================
+; CameraFrame_RunType
+; -- cross-references, generated from the code --
+; Address taken by: Cam_ApplyEffectOrFrame
+; ================================================================================================================
 ; C: jump table 07:449C of 31 handlers by A (the frame type)
 CameraFrame_RunType::
     sla a                                         ; $448F
@@ -597,6 +865,13 @@ CameraFrame_RunType::
     jp hl                                         ; $449B
 
 
+
+; ================================================================================================================
+; CameraFrame_RunType_JumpTbl449C
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: CameraFrame_RunType
+; ================================================================================================================
 ; C: named by the code of CameraFrame_RunType (07:4494); read in the runs by CameraFrame_RunType; first read on the
 ; screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 CameraFrame_RunType_JumpTbl449C::
@@ -633,6 +908,15 @@ CameraFrame_RunType_JumpTbl449C::
     dw CameraFrame_Type30
     dw CameraFrame_Type31
 
+
+; ================================================================================================================
+; CameraFrame_Type00to03
+; -- cross-references, generated from the code --
+; Calls: FrameAnim_StepA, FrameCorner_DrawBottomLeft, FrameCorner_DrawBottomRight, FrameCorner_DrawTopLeft,
+;     FrameCorner_DrawTopRight
+; Reads: wTakePhotos_FrameCallback_D92F
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame types 0-3: steps channel A over the keyframes of 07:4501 by [$D92F], draws the four corners
 CameraFrame_Type00to03::
     ld a, [wTakePhotos_FrameCallback_D92F]        ; $44DC
@@ -658,43 +942,105 @@ jr_007_44eb:
     jp Far_Return                                 ; $44FE
 
 
+
+; ================================================================================================================
+; CameraFrame_Type00to03_Tbl4501
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: CameraFrame_Type00to03
+; ================================================================================================================
 ; C: named by the code of CameraFrame_Type00to03 (07:44E4); read in the runs by CameraFrame_Type00to03; first read on
 ; the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 CameraFrame_Type00to03_Tbl4501::
     db $d6, $6c
 
+
+; ================================================================================================================
+; CameraFrame_Type24
+; -- cross-references, generated from the code --
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 24: jr back into CameraFrame_Type00to03 (not run in the core)
 CameraFrame_Type24::
     jr jr_007_44eb                                ; $4503
 
+
+; ================================================================================================================
+; CameraFrame_Type25
+; -- cross-references, generated from the code --
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 25: jr back into CameraFrame_Type00to03 (not run in the core)
 CameraFrame_Type25::
     jr jr_007_44eb                                ; $4505
 
+
+; ================================================================================================================
+; CameraFrame_Type26
+; -- cross-references, generated from the code --
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 26: jr back into CameraFrame_Type00to03 (not run in the core)
 CameraFrame_Type26::
     jr jr_007_44eb                                ; $4507
 
+
+; ================================================================================================================
+; CameraFrame_Type27
+; -- cross-references, generated from the code --
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 27: jr back into CameraFrame_Type00to03 (not run in the core)
 CameraFrame_Type27::
     jr jr_007_44eb                                ; $4509
 
+
+; ================================================================================================================
+; CameraFrame_Type28
+; -- cross-references, generated from the code --
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 28: jr back into CameraFrame_Type00to03 (not run in the core)
 CameraFrame_Type28::
     jr jr_007_44eb                                ; $450B
 
+
+; ================================================================================================================
+; CameraFrame_Type29
+; -- cross-references, generated from the code --
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 29: jr back into CameraFrame_Type00to03 (not run in the core)
 CameraFrame_Type29::
     jr jr_007_44eb                                ; $450D
 
+
+; ================================================================================================================
+; CameraFrame_Type30
+; -- cross-references, generated from the code --
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 30: jr back into CameraFrame_Type00to03 (not run in the core)
 CameraFrame_Type30::
     jr jr_007_44eb                                ; $450F
 
+
+; ================================================================================================================
+; CameraFrame_Type31
+; -- cross-references, generated from the code --
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: entry 31 of the frame type table 07:449C (32 words): a jr into CameraFrame_Type00to03 like types 24-30; code read
 CameraFrame_Type31::
     jr jr_007_44eb                                ; $4511
 
+
+; ================================================================================================================
+; CameraFrame_Type04
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepA, FrameCorner_DrawBottomRight, FrameCorner_DrawTopRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 4 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type04::
@@ -711,6 +1057,13 @@ CameraFrame_Type04::
     jp Far_Return                                 ; $452B
 
 
+
+; ================================================================================================================
+; CameraFrame_Type05
+; -- cross-references, generated from the code --
+; Calls: FrameAnim_StepA, FrameCorner_DrawBottomRight, FrameCorner_DrawTopRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 5 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type05::
@@ -723,6 +1076,13 @@ CameraFrame_Type05::
     jp Far_Return                                 ; $453C
 
 
+
+; ================================================================================================================
+; CameraFrame_Type06
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepA, FrameCorner_DrawBottomLeft, FrameCorner_DrawTopLeft
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 6 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type06::
@@ -739,6 +1099,13 @@ CameraFrame_Type06::
     jp Far_Return                                 ; $4557
 
 
+
+; ================================================================================================================
+; CameraFrame_Type07
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 7 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type07::
@@ -749,6 +1116,13 @@ CameraFrame_Type07::
     jp Far_Return                                 ; $4564
 
 
+
+; ================================================================================================================
+; CameraFrame_Type08
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepA, FrameCorner_DrawBottomLeft, FrameCorner_DrawBottomRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 8 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type08::
@@ -765,6 +1139,13 @@ CameraFrame_Type08::
     jp Far_Return                                 ; $457F
 
 
+
+; ================================================================================================================
+; CameraFrame_Type09
+; -- cross-references, generated from the code --
+; Calls: FrameAnim_StepA, FrameCorner_DrawBottomLeft, FrameCorner_DrawBottomRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 9 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type09::
@@ -777,6 +1158,13 @@ CameraFrame_Type09::
     jp Far_Return                                 ; $4590
 
 
+
+; ================================================================================================================
+; CameraFrame_Type10
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepA, FrameCorner_DrawTopLeft, FrameCorner_DrawTopRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 10 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type10::
@@ -793,6 +1181,13 @@ CameraFrame_Type10::
     jp Far_Return                                 ; $45AB
 
 
+
+; ================================================================================================================
+; CameraFrame_Type11
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 11 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type11::
@@ -803,6 +1198,13 @@ CameraFrame_Type11::
     jp Far_Return                                 ; $45B8
 
 
+
+; ================================================================================================================
+; CameraFrame_Type12
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepA, FrameAnim_StepB, FrameCorner_DrawBottomLeft, FrameCorner_DrawTopRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 12 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type12::
@@ -821,6 +1223,13 @@ CameraFrame_Type12::
     jp Far_Return                                 ; $45D9
 
 
+
+; ================================================================================================================
+; CameraFrame_Type13
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepA, FrameAnim_StepB, FrameCorner_DrawBottomLeft, FrameCorner_DrawTopRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 13 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type13::
@@ -839,6 +1248,13 @@ CameraFrame_Type13::
     jp Far_Return                                 ; $45FA
 
 
+
+; ================================================================================================================
+; CameraFrame_Type14
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepB, FrameCorner_DrawBottomLeft
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 14 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type14::
@@ -853,6 +1269,13 @@ CameraFrame_Type14::
     jp Far_Return                                 ; $4611
 
 
+
+; ================================================================================================================
+; CameraFrame_Type15
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 15 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type15::
@@ -863,6 +1286,13 @@ CameraFrame_Type15::
     jp Far_Return                                 ; $461E
 
 
+
+; ================================================================================================================
+; CameraFrame_Type16
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepA, FrameAnim_StepB, FrameCorner_DrawBottomRight, FrameCorner_DrawTopLeft
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 16 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type16::
@@ -881,6 +1311,13 @@ CameraFrame_Type16::
     jp Far_Return                                 ; $463F
 
 
+
+; ================================================================================================================
+; CameraFrame_Type17
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepB, FrameCorner_DrawBottomRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 17 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type17::
@@ -895,6 +1332,13 @@ CameraFrame_Type17::
     jp Far_Return                                 ; $4656
 
 
+
+; ================================================================================================================
+; CameraFrame_Type18
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, FrameAnim_StepB, FrameCorner_DrawBottomRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 18 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type18::
@@ -909,6 +1353,13 @@ CameraFrame_Type18::
     jp Far_Return                                 ; $466D
 
 
+
+; ================================================================================================================
+; CameraFrame_Type19
+; -- cross-references, generated from the code --
+; Calls: FrameAnim_StepB, FrameCorner_DrawBottomRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 19 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type19::
@@ -919,6 +1370,14 @@ CameraFrame_Type19::
     jp Far_Return                                 ; $467A
 
 
+
+; ================================================================================================================
+; CameraFrame_Type20
+; -- cross-references, generated from the code --
+; Calls: FrameAnim_StepA, FrameAnim_StepB, FrameAnim_StepC, FrameAnim_StepD, FrameCorner_DrawBottomLeft,
+;     FrameCorner_DrawBottomRight, FrameCorner_DrawTopLeft, FrameCorner_DrawTopRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 20 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type20::
@@ -941,6 +1400,14 @@ CameraFrame_Type20::
     jp Far_Return                                 ; $46A5
 
 
+
+; ================================================================================================================
+; CameraFrame_Type21
+; -- cross-references, generated from the code --
+; Calls: FrameAnim_StepB, FrameAnim_StepC, FrameAnim_StepD, FrameCorner_DrawBottomLeft,
+;     FrameCorner_DrawBottomRight, FrameCorner_DrawTopRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 21 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type21::
@@ -959,6 +1426,13 @@ CameraFrame_Type21::
     jp Far_Return                                 ; $46C6
 
 
+
+; ================================================================================================================
+; CameraFrame_Type22
+; -- cross-references, generated from the code --
+; Calls: FrameAnim_StepC, FrameAnim_StepD, FrameCorner_DrawBottomLeft, FrameCorner_DrawBottomRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 22 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type22::
@@ -973,6 +1447,13 @@ CameraFrame_Type22::
     jp Far_Return                                 ; $46DD
 
 
+
+; ================================================================================================================
+; CameraFrame_Type23
+; -- cross-references, generated from the code --
+; Calls: FrameAnim_StepD, FrameCorner_DrawBottomRight
+; Listed in: CameraFrame_RunType_JumpTbl449C
+; ================================================================================================================
 ; C: frame type 23 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type23::
@@ -983,6 +1464,14 @@ CameraFrame_Type23::
     jp Far_Return                                 ; $46EA
 
 
+
+; ================================================================================================================
+; FrameCorner_DrawSet
+; -- cross-references, generated from the code --
+; Calls: FrameCorner_DrawBottomLeft, FrameCorner_DrawBottomRight, FrameCorner_DrawTopLeft,
+;     FrameCorner_DrawTopRight
+; Address taken by: Mode0F_State02, Puzzle15_LoadPicture
+; ================================================================================================================
 ; C: the four corner pieces of record A (4 bytes) of 07:470B; first run in the 15 puzzle
 FrameCorner_DrawSet::
     sla a                                         ; $46ED
@@ -1002,18 +1491,41 @@ FrameCorner_DrawSet::
     jp Far_Return                                 ; $4708
 
 
+
+; ================================================================================================================
+; FrameCorner_DrawSet_Tbl470B
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: FrameCorner_DrawSet
+; ================================================================================================================
 ; C: named by the code of FrameCorner_DrawSet (07:46F4); read in the runs by FrameCorner_DrawSet; first read on the
 ; screen Mode0F_FifteenPuzzle_State00 (trace/read_screens_kitty*.npz)
 FrameCorner_DrawSet_Tbl470B::
     db $68, $69, $6a, $6b, $4c, $4d, $4e, $4f, $54, $55, $56, $57, $3c, $3d, $3e, $3f
     db $0c, $0d, $0e, $0f
 
+
+; ================================================================================================================
+; Menu07_CursorCallback
+; -- cross-references, generated from the code --
+; Calls: Menu07_CursorUpdate
+; Address taken by: Obj_Menu07Cursor
+; ================================================================================================================
 ; C: 07:4725 then Far_Return
 Menu07_CursorCallback::
     call Menu07_CursorUpdate                      ; $471F
     jp Far_Return                                 ; $4722
 
 
+
+; ================================================================================================================
+; Menu07_CursorUpdate
+; -- cross-references, generated from the code --
+; Called by: Menu07_CursorCallback
+; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysNew, wKeysNewRepeat,
+;     wMenu07_CursorUpdate_D8F4
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; ================================================================================================================
 ; C: menu cursor object: the D-pad picks the next item from the 8-byte item records, A selects (as 02:4CFD)
 Menu07_CursorUpdate::
     ld a, [wFadeRunning]                          ; $4725
@@ -1064,6 +1576,14 @@ jr_007_4751:
     ret                                           ; $4770
 
 
+
+; ================================================================================================================
+; Jump_007_4771
+; -- cross-references, generated from the code --
+; Jumped to from: Menu07_CursorUpdate
+; Reads: wMenu07_CursorUpdate_D8F4, wMenu07_CursorUpdate_D907
+; Writes: wMenu07_CursorUpdate_D907, wMenu07_CursorUpdate_D908, wSndSfx1
+; ================================================================================================================
 Jump_007_4771:
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $4771
     and a                                         ; $4774
@@ -1095,6 +1615,14 @@ jr_007_478b:
     ret                                           ; $4796
 
 
+
+; ================================================================================================================
+; Jump_007_4797
+; -- cross-references, generated from the code --
+; Jumped to from: Menu07_CursorUpdate
+; Reads: wMenu07_CursorUpdate_D8F4, wMenu07_CursorUpdate_D907
+; Writes: wMenu07_CursorUpdate_D907, wMenu07_CursorUpdate_D908, wSndSfx1
+; ================================================================================================================
 Jump_007_4797:
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $4797
     and a                                         ; $479A
@@ -1126,6 +1654,16 @@ jr_007_47b2:
     ret                                           ; $47BE
 
 
+
+; ================================================================================================================
+; Jump_007_47bf
+; -- cross-references, generated from the code --
+; Jumped to from: Menu07_CursorUpdate
+; Calls: Obj_Sound
+; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wMenu07_CursorUpdate_D8F4
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wMenu07_CursorUpdate_D8F4
+; Takes the address of: wObjCmd_SetDC61
+; ================================================================================================================
 Jump_007_47bf:
     ldh a, [hMode07_StateTable_FFD1]              ; $47BF
     ld c, a                                       ; $47C1
@@ -1167,6 +1705,16 @@ jr_007_47fd:
     ret                                           ; $47FD
 
 
+
+; ================================================================================================================
+; Jump_007_47fe
+; -- cross-references, generated from the code --
+; Jumped to from: Menu07_CursorUpdate
+; Calls: Obj_ClearCallback, Obj_Sound
+; Reads: wMenu07_CursorUpdate_D8F4
+; Writes: wMode07_StateTable_D8E0
+; Takes the address of: wObjCmd_SetDC63
+; ================================================================================================================
 Jump_007_47fe:
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $47FE
     and a                                         ; $4801
@@ -1180,6 +1728,13 @@ Jump_007_47fe:
     ret                                           ; $4811
 
 
+
+; ================================================================================================================
+; Menu07_CursorUpdate_Tbl4812
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Menu07_CursorUpdate; first read on the screen Mode12_SlideShow_State01
 ; (trace/read_screens_kitty*.npz)
 Menu07_CursorUpdate_Tbl4812::
@@ -1188,6 +1743,13 @@ Menu07_CursorUpdate_Tbl4812::
 
     db $00
 
+
+; ================================================================================================================
+; Leftover_07_4829
+; -- cross-references, generated from the code --
+; Data: 107 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 107 bytes (07:4829-4893) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_07_4829::
     db $00, $21, $09, $d9, $3e, $ff, $0e, $1e, $22, $0d, $20, $fc, $c3, $73, $01, $fa
@@ -1198,6 +1760,14 @@ Leftover_07_4829::
     db $21, $29, $d9, $be, $28, $10, $21, $09, $d9, $06, $1e, $be, $28, $06, $23, $05
     db $20, $f9, $a7, $c9, $37, $c9, $3e, $ff, $77, $37, $c9
 
+
+; ================================================================================================================
+; SlideShow_SetInterval
+; -- cross-references, generated from the code --
+; Reads: wMenu07_CursorUpdate_D907
+; Writes: wSlideShow_SetInterval_D927
+; Address taken by: Mode12_State03
+; ================================================================================================================
 ; C: $D927 = byte [$D907] of 07:48A5; slide show settings (mode $12 state $02); runs on its screen (12:02) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 SlideShow_SetInterval::
@@ -1211,11 +1781,28 @@ SlideShow_SetInterval::
     jp Far_Return                                 ; $48A2
 
 
+
+; ================================================================================================================
+; SlideShow_SetInterval_Tbl48A5
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: SlideShow_SetInterval
+; ================================================================================================================
 ; C: named by the code of SlideShow_SetInterval (07:489A); read in the runs by SlideShow_SetInterval; first read on
 ; the screen Mode12_SlideShow_State02 (trace/read_screens_kitty*.npz)
 SlideShow_SetInterval_Tbl48A5::
     db $5b, $41, $29, $15, $03
 
+
+; ================================================================================================================
+; Mode12_State00
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_Create,
+;     Serial_SetFarCallback (+ 1 more)
+; Reads: wMode12_State01_D8FB
+; Writes: wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0, wSndMusicReq
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: handler of state $00 of mode $12 (word 0 of Mode12_StateTable)
 Mode12_State00::
     di                                            ; $48AA
@@ -1269,6 +1856,15 @@ Mode12_State00::
     ret                                           ; $4922
 
 
+
+; ================================================================================================================
+; Mode12_State01
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Reads: wKeysNew, wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0
+; Writes: wMode12_State01_D8FB, wSndSfx1
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: handler of state $01 of mode $12 (word 1 of Mode12_StateTable)
 Mode12_State01::
     ld a, [wMode07_StateTable_D8E0]               ; $4923
@@ -1304,6 +1900,16 @@ jr_007_4954:
     ret                                           ; $4954
 
 
+
+; ================================================================================================================
+; Mode12_State02
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
+;     Mode12_State03 (+ 3 more)
+; Reads: wAlbum_SlotOp6D18_D932, wSlotTagBorder
+; Writes: wMode07_StateTable_D8E0, wMode12_State03_D928, wSndMusicReq
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: handler of state $02 of mode $12 (word 2 of Mode12_StateTable)
 Mode12_State02::
     di                                            ; $4955
@@ -1367,6 +1973,15 @@ jr_007_49c0:
     ret                                           ; $49D0
 
 
+
+; ================================================================================================================
+; SlideShow_FrameCallback
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Serial_SetFarCallback
+; Reads: wFadeRunning, wKeysNew
+; Writes: wMode07_StateTable_D8E0, wSndSfx1
+; Listed in: Mode12_State02
+; ================================================================================================================
 ; C: 00:1AC5 then B (sound $1A) leaves; frame callback set during the fade into the slide show; runs on its screen
 ; (12:04) in the core replays (port/entry_modes_kitty.csv); code read
 SlideShow_FrameCallback::
@@ -1398,6 +2013,18 @@ jr_007_49fb:
     jp Far_Return                                 ; $49FB
 
 
+
+; ================================================================================================================
+; Mode12_State03
+; -- cross-references, generated from the code --
+; Called by: Mode12_State02
+; Jumped to from: Mode12_State04
+; Calls: Fade_GoToB, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Photo_LoadEmptyPicture, Rng_Scaled
+; Reads: wAlbum_SlotOp6D18_D932, wMenu07_CursorUpdate_D908, wMode07_StateTable_D8E0, wMode12_State03_D928
+; Writes: hState, wMode12_State03_D928
+; Takes the address of: wAlbum_SlotOp6D18_D932, wMode12_State03_D929
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: handler of state $03 of mode $12 (word 3 of Mode12_StateTable)
 Mode12_State03::
     ld b, BANK(SlideShow_SetInterval)             ; $49FE
@@ -1468,6 +2095,15 @@ jr_007_4a5b:
     ret                                           ; $4A5F
 
 
+
+; ================================================================================================================
+; Mode12_State04
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Reads: wMode07_StateTable_D8E0
+; Takes the address of: wSlideShow_SetInterval_D927
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: handler of state $04 of mode $12 (word 4 of Mode12_StateTable)
 Mode12_State04::
     ld a, [wMode07_StateTable_D8E0]               ; $4A60
@@ -1494,6 +2130,14 @@ jr_007_4a7d:
     ret                                           ; $4A7D
 
 
+
+; ================================================================================================================
+; Mode12_SlideShow
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; C: ModeTable entry $12: BGB screens 12:01 (settings) and 12:04 (playing)
 Mode12_SlideShow::
     ldh a, [hState]                               ; $4A7E
@@ -1502,6 +2146,13 @@ Mode12_SlideShow::
     jp Far_Return                                 ; $4A86
 
 
+
+; ================================================================================================================
+; Mode12_StateTable
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Mode12_SlideShow
+; ================================================================================================================
 ; C: state table of mode $12, read by $0189 with hFF8E
 Mode12_StateTable::
     dw Mode12_State00
@@ -1510,11 +2161,25 @@ Mode12_StateTable::
     dw Mode12_State03
     dw Mode12_State04
 
+
+; ================================================================================================================
+; Mode13_State00
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: handler of state $00 of mode $13 (word 0 of Mode13_StateTable)
 Mode13_State00::
     ret                                           ; $4A93
 
 
+
+; ================================================================================================================
+; Mode13_BackToMainMenu13
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; I: ModeTable entry $13: forced: returns to mode 01 at once (no screen of its own)
 Mode13_BackToMainMenu13::
     ldh a, [hState]                               ; $4A94
@@ -1523,6 +2188,13 @@ Mode13_BackToMainMenu13::
     jp Far_Return                                 ; $4A9C
 
 
+
+; ================================================================================================================
+; Mode13_StateTable
+; -- cross-references, generated from the code --
+; Data: 950 bytes
+; Address taken by: Mode13_BackToMainMenu13, StrawberryCh_SetCornerTable
+; ================================================================================================================
 ; C: state table of mode $13, read by $0189 with hFF8E
 Mode13_StateTable::
 dw Mode13_State00
@@ -1624,6 +2296,14 @@ dw Mode13_State00
     db $4b, $a3, $4a, $17, $4c, $97, $4d
 
 
+
+; ================================================================================================================
+; StrawberryCh_SetCornerTable
+; -- cross-references, generated from the code --
+; Reads: wStrawberryCh_LockedNoticeCallback_D92A
+; Writes: wTakePhotos_ResetFrameState_D92D, wTakePhotos_ResetFrameState_D92E
+; Address taken by: Mode11_State00, Mode11_State04
+; ================================================================================================================
 ; C: $D92D-$D92E = word [$D92A] (the channel) of 07:4E4B: the corner pieces of the channel
 StrawberryCh_SetCornerTable::
     ld a, [wStrawberryCh_LockedNoticeCallback_D92A] ; $4E59
@@ -1639,6 +2319,13 @@ StrawberryCh_SetCornerTable::
     jp Far_Return                                 ; $4E6D
 
 
+
+; ================================================================================================================
+; StrawberryCh_PageAddr_Tbl4E70
+; -- cross-references, generated from the code --
+; Data: 133 bytes
+; Address taken by: StrawberryCh_PageAddr, StrawberryCh_PickRandomPage
+; ================================================================================================================
 ; C: read in the runs by StrawberryCh_PageAddr, StrawberryCh_PickRandomPage; first read on the screen
 ; Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz)
 StrawberryCh_PageAddr_Tbl4E70::
@@ -1653,6 +2340,15 @@ StrawberryCh_PageAddr_Tbl4E70::
     db $80, $4e, $90, $4e, $a0, $4e, $b0, $4e, $c0, $4e, $d0, $4e, $08, $08, $08, $08
     db $08, $08, $08
 
+
+; ================================================================================================================
+; StrawberryCh_PickRandomPage
+; -- cross-references, generated from the code --
+; Calls: Rng_Scaled
+; Reads: wStrawberryCh_LockedNoticeCallback_D92A
+; Writes: wStrawberryCh_PickRandomPage_D92B
+; Address taken by: Mode11_State00, Mode11_State04
+; ================================================================================================================
 ; C: $D92B = Rng_Scaled of byte [$D92A] of 07:4EEE: a random story page of the channel
 StrawberryCh_PickRandomPage::
     ld a, [wStrawberryCh_LockedNoticeCallback_D92A] ; $4EF5
@@ -1666,6 +2362,15 @@ StrawberryCh_PickRandomPage::
     jp Far_Return                                 ; $4F06
 
 
+
+; ================================================================================================================
+; StrawberryCh_PageAddr
+; -- cross-references, generated from the code --
+; Calls: FrameAnim_StepA, FrameCorner_DrawBottomLeft, FrameCorner_DrawBottomRight, FrameCorner_DrawTopLeft,
+;     FrameCorner_DrawTopRight
+; Reads: wStrawberryCh_LockedNoticeCallback_D92A, wStrawberryCh_PickRandomPage_D92B
+; Address taken by: Mode11_State07
+; ================================================================================================================
 ; C: HL = word [$D92B] of the page table of channel [$D92A] (07:4EE0)
 StrawberryCh_PageAddr::
     ld a, [wStrawberryCh_LockedNoticeCallback_D92A] ; $4F09
@@ -1697,11 +2402,26 @@ StrawberryCh_PageAddr::
     jp Far_Return                                 ; $4F37
 
 
+
+; ================================================================================================================
+; StrawberryCh_CheckAfford_Tbl4F3A
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: StrawberryCh_CheckAfford
+; ================================================================================================================
 ; C: named by the code of StrawberryCh_CheckAfford (07:4F50); read in the runs by StrawberryCh_CheckAfford; first read
 ; on the screen Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz)
 StrawberryCh_CheckAfford_Tbl4F3A::
     db $50, $00, $00, $08, $00, $01, $00, $04, $00, $02, $00, $20, $00, $00
 
+
+; ================================================================================================================
+; StrawberryCh_CheckAfford
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Reads: wStrawberryCh_LockedNoticeCallback_D92A
+; Address taken by: Mode11_State01, Mode11_State04, Mode11_State0A
+; ================================================================================================================
 ; C: Kitts_CheckAfford with the price of channel [$D92A] (word of 07:4F3A)
 StrawberryCh_CheckAfford::
     ld a, [wStrawberryCh_LockedNoticeCallback_D92A] ; $4F48
@@ -1719,6 +2439,17 @@ StrawberryCh_CheckAfford::
     jp Far_ReturnSramBank                         ; $4F5F
 
 
+
+; ================================================================================================================
+; Mode11_State00
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline, Mem_FillWord,
+;     Mode11_State07 (+ 6 more)
+; Writes: wFrameAnim_StepA_D8FF, wFrameAnim_StepA_D903, wMode07_StateTable_D8E0, wSndMusicReq,
+;     wStrawberryCh_DotTick_D92C, wStrawberryCh_PickRandomPage_D92B
+; Takes the address of: wMode11_State00_DFDF
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $00 of mode $11 (word 0 of Mode11_StateTable)
 Mode11_State00::
     di                                            ; $4F62
@@ -1793,6 +2524,15 @@ Mode11_State00::
     ret                                           ; $5012
 
 
+
+; ================================================================================================================
+; Mode11_State01
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Serial_SetFarCallback
+; Reads: wFadeRunning
+; Writes: hState, wMode07_StateTable_D8E0
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $01 of mode $11 (word 1 of Mode11_StateTable)
 Mode11_State01::
     ld a, [wFadeRunning]                          ; $5013
@@ -1836,6 +2576,15 @@ jr_007_503f:
     ret                                           ; $5055
 
 
+
+; ================================================================================================================
+; Mode11_State02
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Object_Create
+; Reads: wMode07_StateTable_D8E0
+; Writes: hState
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $02 of mode $11 (word 2 of Mode11_StateTable)
 Mode11_State02::
     ld a, [wMode07_StateTable_D8E0]               ; $5056
@@ -1854,6 +2603,15 @@ Mode11_State02::
     ret                                           ; $5073
 
 
+
+; ================================================================================================================
+; Mode11_State03
+; -- cross-references, generated from the code --
+; Calls: Object_Create
+; Reads: wMode07_StateTable_D8E0
+; Writes: hState, wSndMusicReq
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $03 of mode $11 (word 3 of Mode11_StateTable)
 Mode11_State03::
     ld a, [wMode07_StateTable_D8E0]               ; $5074
@@ -1873,11 +2631,26 @@ Mode11_State03::
     ret                                           ; $5090
 
 
+
+; ================================================================================================================
+; StrawberryCh_StartMusic
+; -- cross-references, generated from the code --
+; Calls: JumpTable_Inline
+; Reads: wStrawberryCh_LockedNoticeCallback_D92A
+; Address taken by: Mode11_State02, Mode11_State04, Mode11_State0A
+; ================================================================================================================
 ; C: jump table by channel [$D92A] to the 7 sound requests below
 StrawberryCh_StartMusic::
     ld a, [wStrawberryCh_LockedNoticeCallback_D92A] ; $5091
     call JumpTable_Inline                         ; $5094
 
+
+; ================================================================================================================
+; StrawberryCh_StartMusic_JumpTbl5097
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode11_StrawberryChannel_State04
 ; (trace/read_screens_kitty*.npz)
 StrawberryCh_StartMusic_JumpTbl5097::
@@ -1889,6 +2662,13 @@ StrawberryCh_StartMusic_JumpTbl5097::
     dw StrawberryCh_Music5
     dw StrawberryCh_Music6
 
+
+; ================================================================================================================
+; StrawberryCh_Music0
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: StrawberryCh_StartMusic_JumpTbl5097
+; ================================================================================================================
 ; C: channel 0: sound $0C into the request $D068
 StrawberryCh_Music0::
     push af                                       ; $50A5
@@ -1898,6 +2678,13 @@ StrawberryCh_Music0::
     jp Far_Return                                 ; $50AC
 
 
+
+; ================================================================================================================
+; StrawberryCh_Music1
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: StrawberryCh_StartMusic_JumpTbl5097
+; ================================================================================================================
 ; C: channel 1: sound $0A into the request $D068
 StrawberryCh_Music1::
     push af                                       ; $50AF
@@ -1907,6 +2694,13 @@ StrawberryCh_Music1::
     jp Far_Return                                 ; $50B6
 
 
+
+; ================================================================================================================
+; StrawberryCh_Music2
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: StrawberryCh_StartMusic_JumpTbl5097
+; ================================================================================================================
 ; C: channel 2: sound $09 into the request $D068
 StrawberryCh_Music2::
     push af                                       ; $50B9
@@ -1916,6 +2710,13 @@ StrawberryCh_Music2::
     jp Far_Return                                 ; $50C0
 
 
+
+; ================================================================================================================
+; StrawberryCh_Music3
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: StrawberryCh_StartMusic_JumpTbl5097
+; ================================================================================================================
 ; C: channel 3: sound $0B into the request $D068
 StrawberryCh_Music3::
     push af                                       ; $50C3
@@ -1925,6 +2726,13 @@ StrawberryCh_Music3::
     jp Far_Return                                 ; $50CA
 
 
+
+; ================================================================================================================
+; StrawberryCh_Music4
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: StrawberryCh_StartMusic_JumpTbl5097
+; ================================================================================================================
 ; C: channel 4: sound $08 into the request $D068
 StrawberryCh_Music4::
     push af                                       ; $50CD
@@ -1934,6 +2742,13 @@ StrawberryCh_Music4::
     jp Far_Return                                 ; $50D4
 
 
+
+; ================================================================================================================
+; StrawberryCh_Music5
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: StrawberryCh_StartMusic_JumpTbl5097
+; ================================================================================================================
 ; C: channel 5: sound $22 into the request $D068
 StrawberryCh_Music5::
     push af                                       ; $50D7
@@ -1943,6 +2758,13 @@ StrawberryCh_Music5::
     jp Far_Return                                 ; $50DE
 
 
+
+; ================================================================================================================
+; StrawberryCh_Music6
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: StrawberryCh_StartMusic_JumpTbl5097
+; ================================================================================================================
 ; C: channel 6: sound $0F into the request $D068
 StrawberryCh_Music6::
     push af                                       ; $50E1
@@ -1952,6 +2774,14 @@ StrawberryCh_Music6::
     jp Far_Return                                 ; $50E8
 
 
+
+; ================================================================================================================
+; Mode11_State05
+; -- cross-references, generated from the code --
+; Calls: Serial_SetFarCallback, Vram_CopyHBlankFar
+; Writes: hState, wStrawberryCh_DotTick_D92C
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $05 of mode $11 (word 5 of Mode11_StateTable)
 Mode11_State05::
     xor a                                         ; $50EB
@@ -1971,6 +2801,14 @@ Mode11_State05::
     ret                                           ; $5108
 
 
+
+; ================================================================================================================
+; Mode11_State04
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Mode11_State07, Object_Create, Serial_SetFarCallback
+; Writes: hState, wFrameAnim_StepA_D8FF, wFrameAnim_StepA_D903, wMode07_StateTable_D8E0, wSndMusicReq
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $04 of mode $11 (word 4 of Mode11_StateTable)
 Mode11_State04::
     ld a, $ff                                     ; $5109
@@ -2029,6 +2867,14 @@ jr_007_515f:
     ret                                           ; $517B
 
 
+
+; ================================================================================================================
+; Mode11_State07
+; -- cross-references, generated from the code --
+; Called by: Mode11_State00, Mode11_State04
+; Calls: Far_Call, Vram_CopyHBlank
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $07 of mode $11 (word 7 of Mode11_StateTable)
 Mode11_State07::
     ld b, BANK(StrawberryCh_PageAddr)             ; $517C
@@ -2043,11 +2889,25 @@ Mode11_State07::
     ld bc, $0600                                  ; $5196
     call Vram_CopyHBlank                          ; $5199
 
+
+; ================================================================================================================
+; Mode11_State08
+; -- cross-references, generated from the code --
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $08 of mode $11 (word 8 of Mode11_StateTable)
 Mode11_State08::
     ret                                           ; $519C
 
 
+
+; ================================================================================================================
+; Mode11_State0B
+; -- cross-references, generated from the code --
+; Calls: Copy_DEtoHL, Far_Call, Lcd_Off, Oam_ClearShadow
+; Takes the address of: wMode0B_State04_D400
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $0B of mode $11 (word 11 of Mode11_StateTable)
 Mode11_State0B::
     di                                            ; $519D
@@ -2069,6 +2929,16 @@ Mode11_State0B::
     call Copy_DEtoHL                              ; $51C9
     jr jr_007_51e5                                ; $51CC
 
+
+; ================================================================================================================
+; Mode11_State0A
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
+;     Oam_ClearShadow (+ 5 more)
+; Writes: wSndMusicReq, wStrawberryCh_DotTick_D92C
+; Takes the address of: wLcdcShadow
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $0A of mode $11 (word 10 of Mode11_StateTable)
 Mode11_State0A::
     di                                            ; $51CE
@@ -2157,6 +3027,15 @@ jr_007_528a:
     ret                                           ; $5291
 
 
+
+; ================================================================================================================
+; Mode11_State09
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Writes: hState, wKeysNew
+; Takes the address of: wLcdcShadow
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $09 of mode $11 (word 9 of Mode11_StateTable)
 Mode11_State09::
     rst Rst08_WaitVBlank                          ; $5292
@@ -2173,6 +3052,16 @@ Mode11_State09::
     ret                                           ; $52AA
 
 
+
+; ================================================================================================================
+; Mode11_State0C
+; -- cross-references, generated from the code --
+; Calls: Copy_Inline, Fade_GoToB, Far_Call, Mem_ZeroInline
+; Reads: wAlbum_SlotOp6D18_D932, wMode06_State0A_D8DF
+; Writes: wSlotTagBorder
+; Takes the address of: wMode06_State0A_D896
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $0C of mode $11 (word 12 of Mode11_StateTable)
 Mode11_State0C::
     ld a, [wMode06_State0A_D8DF]                  ; $52AB
@@ -2223,6 +3112,16 @@ jr_007_52c2:
     pop hl                                        ; $5306
     jr jr_007_5310                                ; $5307
 
+
+; ================================================================================================================
+; Jump_007_5309
+; -- cross-references, generated from the code --
+; Jumped to from: Mode11_State0C
+; Calls: Copy_DEtoHL, Fade_GoToB, Mode_SaveReturnD93D
+; Reads: wMode06_State0A_D8DF
+; Writes: hState
+; Takes the address of: wLcdcShadow, wMode0B_State04_D400
+; ================================================================================================================
 Jump_007_5309:
     ld a, [wMode06_State0A_D8DF]                  ; $5309
     bit 1, a                                      ; $530C
@@ -2262,6 +3161,15 @@ jr_007_5348:
     ret                                           ; $5348
 
 
+
+; ================================================================================================================
+; Mode11_State0D
+; -- cross-references, generated from the code --
+; Calls: Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow,
+;     Serial_SetFarCallback (+ 1 more)
+; Writes: wSndMusicReq
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $0D of mode $11 (word 13 of Mode11_StateTable)
 Mode11_State0D::
     di                                            ; $5349
@@ -2306,6 +3214,15 @@ Mode11_State0D::
     ret                                           ; $53A7
 
 
+
+; ================================================================================================================
+; Mode11_State0E
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB, Far_Call, Far_CallKeepA, Serial_SetFarCallback
+; Reads: wMode06_State0A_D8DF
+; Takes the address of: wLcdcShadow, wMode06_State0A_D896
+; Listed in: Mode11_StateTable
+; ================================================================================================================
 ; C: handler of state $0E of mode $11 (word 14 of Mode11_StateTable)
 Mode11_State0E::
     ld a, [wMode06_State0A_D8DF]                  ; $53A8
@@ -2373,6 +3290,14 @@ jr_007_5413:
     ret                                           ; $5413
 
 
+
+; ================================================================================================================
+; Mode11_StrawberryChannel
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; C: ModeTable entry $11: BGB screens 11:07 (photo story) and 11:0C (paused: print / keep / cancel)
 Mode11_StrawberryChannel::
     ldh a, [hState]                               ; $5414
@@ -2381,6 +3306,13 @@ Mode11_StrawberryChannel::
     jp Far_Return                                 ; $541C
 
 
+
+; ================================================================================================================
+; Mode11_StateTable
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: Mode11_StrawberryChannel
+; ================================================================================================================
 ; C: state table of mode $11, read by $0189 with hFF8E
 Mode11_StateTable::
     dw Mode11_State00
@@ -2399,6 +3331,15 @@ Mode11_StateTable::
     dw Mode11_State0D
     dw Mode11_State0E
 
+
+; ================================================================================================================
+; StrawberryCh_FrameCallbackA
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Serial_SetFarCallback
+; Reads: wFadeRunning, wKeysNew, wMode07_StateTable_D8E0
+; Writes: hState, wSndSfx1, wStrawberryCh_DotTick_D92C
+; Listed in: Mode11_State01, Mode11_State04, Mode11_State05
+; ================================================================================================================
 ; C: 00:1AC5, then the keys unless $D8E0 or $D8D4 is set (A, ...); mode $11 state $02; runs on its screen (11:02) in
 ; the core replays (port/entry_modes_kitty.csv); code read
 StrawberryCh_FrameCallbackA::
@@ -2432,10 +3373,25 @@ StrawberryCh_FrameCallbackA::
     jp Far_Return                                 ; $5471
 
 
+
+; ================================================================================================================
+; Jump_007_5474
+; -- cross-references, generated from the code --
+; Jumped to from: StrawberryCh_FrameCallbackA
+; ================================================================================================================
 Jump_007_5474:
     jp Jump_007_54f9                              ; $5474
 
 
+
+; ================================================================================================================
+; StrawberryCh_LockedCallback
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Serial_SetFarCallback
+; Reads: wFadeRunning, wKeysNew, wMode07_StateTable_D8E0
+; Writes: wMode07_StateTable_D8E0, wSndSfx1
+; Listed in: Mode11_State01, Mode11_State04, StrawberryCh_LockedNoticeCallback
+; ================================================================================================================
 ; C: frame callback of a channel the Kitts do not pay for (StrawberryCh_CheckAfford sets carry; mode $11 states $03 /
 ; $08): A shows the notice (StrawberryCh_LockedNoticeCallback); BGB 2026-11-08 with 0 Kitts: the snow screen
 StrawberryCh_LockedCallback::
@@ -2471,10 +3427,25 @@ StrawberryCh_LockedCallback::
     jp Far_Return                                 ; $54B2
 
 
+
+; ================================================================================================================
+; Jump_007_54b5
+; -- cross-references, generated from the code --
+; Jumped to from: StrawberryCh_LockedCallback
+; ================================================================================================================
 Jump_007_54b5:
     jp Jump_007_54f9                              ; $54B5
 
 
+
+; ================================================================================================================
+; StrawberryCh_LockedNoticeCallback
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Serial_SetFarCallback
+; Reads: wFadeRunning, wKeysNew, wMode07_StateTable_D8E0
+; Writes: wMode07_StateTable_D8E0, wSndSfx1
+; Listed in: StrawberryCh_LockedCallback
+; ================================================================================================================
 ; C: frame callback while the notice is shown ("this channel can be watched with 50 Kitts"): a key goes back to
 ; StrawberryCh_LockedCallback; BGB 2026-11-08 with 0 Kitts
 StrawberryCh_LockedNoticeCallback::
@@ -2510,10 +3481,25 @@ StrawberryCh_LockedNoticeCallback::
     jp Far_Return                                 ; $54F3
 
 
+
+; ================================================================================================================
+; Jump_007_54f6
+; -- cross-references, generated from the code --
+; Jumped to from: StrawberryCh_LockedNoticeCallback
+; ================================================================================================================
 Jump_007_54f6:
     jp Jump_007_54f9                              ; $54F6
 
 
+
+; ================================================================================================================
+; Jump_007_54f9
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_007_5474, Jump_007_54b5, Jump_007_54f6
+; Calls: Fade_GoToB, Serial_SetFarCallback
+; Reads: wKeysNew, wStrawberryCh_LockedNoticeCallback_D92A
+; Writes: hState, wSndSfx1, wStrawberryCh_LockedNoticeCallback_D92A
+; ================================================================================================================
 Jump_007_54f9:
     ld a, [wKeysNew]                              ; $54F9
     bit PADB_B, a                                 ; $54FC
@@ -2587,11 +3573,24 @@ jr_007_555c:
     jp Far_Return                                 ; $5563
 
 
+
+; ================================================================================================================
+; Jump_007_5566
+; -- cross-references, generated from the code --
+; Jumped to from: StrawberryCh_FrameCallbackA, StrawberryCh_LockedCallback, StrawberryCh_LockedNoticeCallback
+; ================================================================================================================
 Jump_007_5566:
 jr_007_5566:
     jp Far_Return                                 ; $5566
 
 
+
+; ================================================================================================================
+; Puzzle15_ResetBoard
+; -- cross-references, generated from the code --
+; Takes the address of: wPuzzleBoard
+; Address taken by: Mode0F_State00
+; ================================================================================================================
 ; C: the 16 cells $D960-$D96F = 0, 1, ... 15 (solved)
 Puzzle15_ResetBoard::
     ld hl, wPuzzleBoard                           ; $5569
@@ -2606,6 +3605,13 @@ jr_007_556d:
     jp Far_Return                                 ; $5573
 
 
+
+; ================================================================================================================
+; Puzzle15_IsSolved
+; -- cross-references, generated from the code --
+; Takes the address of: wPuzzleBoard
+; Address taken by: Puzzle15_FrameCallback2
+; ================================================================================================================
 ; C: Z when $D960-$D96F hold 0 ... 15 in order
 Puzzle15_IsSolved::
     ld hl, wPuzzleBoard                           ; $5576
@@ -2624,6 +3630,14 @@ jr_007_5583:
     jp Far_ReturnSramBank                         ; $5583
 
 
+
+; ================================================================================================================
+; Puzzle15_SavePos
+; -- cross-references, generated from the code --
+; Reads: wPuzzleEmptyX, wPuzzleEmptyY
+; Writes: wPuzzle15_SavePos_D972, wPuzzle15_SavePos_D973
+; Address taken by: Jump_002_5115, Jump_002_5138, Jump_002_515a, Jump_002_517d
+; ================================================================================================================
 ; C: $D972-$D973 = $D970-$D971 (x, y of the empty cell)
 Puzzle15_SavePos::
     ld a, [wPuzzleEmptyX]                         ; $5586
@@ -2633,6 +3647,14 @@ Puzzle15_SavePos::
     jp Far_Return                                 ; $5592
 
 
+
+; ================================================================================================================
+; Puzzle15_CellAddr
+; -- cross-references, generated from the code --
+; Reads: wPuzzleEmptyX, wPuzzleEmptyY
+; Takes the address of: wPuzzleBoard
+; Address taken by: Puzzle15_DrawCell, Puzzle15_ObjArrived
+; ================================================================================================================
 ; C: HL = $D960 + x + 4 y of $D970-$D971
 Puzzle15_CellAddr::
     ld a, [wPuzzleEmptyX]                         ; $5595
@@ -2648,6 +3670,14 @@ Puzzle15_CellAddr::
     jp Far_Return                                 ; $55A8
 
 
+
+; ================================================================================================================
+; Puzzle15_CellAddrPrev
+; -- cross-references, generated from the code --
+; Reads: wPuzzle15_SavePos_D972, wPuzzle15_SavePos_D973
+; Takes the address of: wPuzzleBoard
+; Address taken by: Puzzle15_ObjArrived, Puzzle15_ScriptSetMapPtrPrev
+; ================================================================================================================
 ; C: HL = $D960 + x + 4 y of $D972-$D973
 Puzzle15_CellAddrPrev::
     ld a, [wPuzzle15_SavePos_D972]                ; $55AB
@@ -2663,6 +3693,13 @@ Puzzle15_CellAddrPrev::
     jp Far_Return                                 ; $55BE
 
 
+
+; ================================================================================================================
+; Puzzle15_DrawCell
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Vram_CopyHBlankFar
+; Address taken by: Puzzle15_ObjDrawCell
+; ================================================================================================================
 ; C: the piece of the cell at the cursor (value x 32 into 07:55FB) drawn into the map; runs on its screen (0F:05) in
 ; the core replays (port/entry_modes_kitty.csv); code read
 Puzzle15_DrawCell::
@@ -2708,21 +3745,50 @@ jr_007_55de:
     jp Far_Return                                 ; $55F8
 
 
+
+; ================================================================================================================
+; Puzzle15_DrawCell_Tbl55FB
+; -- cross-references, generated from the code --
+; Data: binary (480 bytes, INCBIN)
+; Address taken by: Puzzle15_DrawCell
+; ================================================================================================================
 ; C: named by the code of Puzzle15_DrawCell (07:55D3); read in the runs by Puzzle15_DrawCell; first read on the screen
 ; Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz)
 Puzzle15_DrawCell_Tbl55FB::
     INCBIN "data/bank_07/Puzzle15_DrawCell_Tbl55FB.bin" ; $55FB, 480 bytes
+
+; ================================================================================================================
+; Leftover_07_57DB
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 32 bytes (07:57DB-57FA) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_07_57DB::
     db $c0, $cb, $c0, $cc, $d0, $cb, $d0, $cc, $e0, $cb, $e0, $cc, $f0, $cb, $f0, $cc
     db $c0, $cd, $00, $cf, $d0, $cd, $10, $cf, $e0, $cd, $30, $cf, $f0, $cd, $80, $cf
 
+
+; ================================================================================================================
+; Puzzle15_PosRecord_Tbl57FB
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: Puzzle15_PosRecord
+; ================================================================================================================
 ; C: named by the code of Puzzle15_PosRecord (07:582E); read in the runs by Puzzle15_PosRecord; first read on the
 ; screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz)
 Puzzle15_PosRecord_Tbl57FB::
     db $f0, $48, $f8, $48, $f8, $48, $04, $49, $0c, $49, $e0, $48, $e0, $48, $18, $49
     db $0c, $49, $e0, $48, $e0, $48, $18, $49, $24, $49, $2c, $49, $2c, $49, $38, $49
 
+
+; ================================================================================================================
+; Puzzle15_PosRecord
+; -- cross-references, generated from the code --
+; Reads: wPuzzleEmptyX, wPuzzleEmptyY
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD0
+; Address taken by: Puzzle15_ObjTick
+; ================================================================================================================
 ; C: HL = 07:57FB + 2 x + 8 y of $D970-$D971
 Puzzle15_PosRecord::
     ld a, [wPuzzleEmptyX]                         ; $581B
@@ -2744,12 +3810,26 @@ Puzzle15_PosRecord::
     jp Far_Return                                 ; $5838
 
 
+
+; ================================================================================================================
+; Puzzle15_ScreenPosAddrPrev_Tbl583B
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: Puzzle15_ScreenPosAddrPrev
+; ================================================================================================================
 ; C: named by the code of Puzzle15_ScreenPosAddrPrev (07:5877); read in the runs by Puzzle15_CursorToCell; first read
 ; on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz)
 Puzzle15_ScreenPosAddrPrev_Tbl583B::
     db $20, $18, $40, $18, $60, $18, $80, $18, $20, $38, $40, $38, $60, $38, $80, $38
     db $20, $58, $40, $58, $60, $58, $80, $58, $20, $78, $40, $78, $60, $78, $80, $78
 
+
+; ================================================================================================================
+; Puzzle15_ScreenPosAddr
+; -- cross-references, generated from the code --
+; Reads: wPuzzleEmptyX, wPuzzleEmptyY
+; Address taken by: Puzzle15_CursorToCell
+; ================================================================================================================
 ; C: HL = 07:583B + 2 x + 8 y of $D970-$D971
 Puzzle15_ScreenPosAddr::
     ld a, [wPuzzleEmptyX]                         ; $585B
@@ -2757,6 +3837,13 @@ Puzzle15_ScreenPosAddr::
     ld a, [wPuzzleEmptyY]                         ; $585F
     jr jr_007_586b                                ; $5862
 
+
+; ================================================================================================================
+; Puzzle15_ScreenPosAddrPrev
+; -- cross-references, generated from the code --
+; Reads: wPuzzle15_SavePos_D972, wPuzzle15_SavePos_D973
+; Address taken by: Puzzle15_ScreenPosPrev
+; ================================================================================================================
 ; C: the same of $D972-$D973
 Puzzle15_ScreenPosAddrPrev::
     ld a, [wPuzzle15_SavePos_D972]                ; $5864
@@ -2776,6 +3863,14 @@ jr_007_586b:
     jp Far_Return                                 ; $587B
 
 
+
+; ================================================================================================================
+; Puzzle15_CursorToCell
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Address taken by: Jump_002_5115, Jump_002_5138, Jump_002_515a, Jump_002_517d, Puzzle15_ObjToCell
+; ================================================================================================================
 ; C: hFFD2 / hFFD4 (object position) from Puzzle15_ScreenPosAddr
 Puzzle15_CursorToCell::
     ld b, BANK(Puzzle15_ScreenPosAddr)            ; $587E
@@ -2795,6 +3890,13 @@ jr_007_5890:
 
     db $06, $07, $21, $5b, $58, $cd, $5b, $01, $18, $08
 
+
+; ================================================================================================================
+; Puzzle15_ScreenPosPrev
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Address taken by: Puzzle15_ObjArrived
+; ================================================================================================================
 ; C: BC from Puzzle15_ScreenPosAddrPrev
 Puzzle15_ScreenPosPrev::
     ld b, BANK(Puzzle15_ScreenPosAddrPrev)        ; $58A3
@@ -2806,6 +3908,13 @@ Puzzle15_ScreenPosPrev::
     jp Far_Return                                 ; $58AE
 
 
+
+; ================================================================================================================
+; Puzzle15_MapAddrPrev_Tbl58B1
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: Puzzle15_DrawBoard, Puzzle15_EmptyCellMapAddr, Puzzle15_MapAddrPrev
+; ================================================================================================================
 ; C: named by the code of Puzzle15_MapAddrPrev, Puzzle15_DrawBoard, Puzzle15_EmptyCellMapAddr (07:58ED 07:5957
 ; 07:5982); read in the runs by Puzzle15_SetMapPtrPrev; first read on the screen Mode0F_FifteenPuzzle_State05
 ; (trace/read_screens_kitty*.npz)
@@ -2813,6 +3922,13 @@ Puzzle15_MapAddrPrev_Tbl58B1::
     db $22, $00, $26, $00, $2a, $00, $2e, $00, $a2, $00, $a6, $00, $aa, $00, $ae, $00
     db $22, $01, $26, $01, $2a, $01, $2e, $01, $a2, $01, $a6, $01, $aa, $01, $ae, $01
 
+
+; ================================================================================================================
+; Puzzle15_MapAddr
+; -- cross-references, generated from the code --
+; Reads: wPuzzleEmptyX, wPuzzleEmptyY
+; Address taken by: Puzzle15_SetMapPtr
+; ================================================================================================================
 ; C: HL = 07:58B1 + 2 x + 8 y of $D970-$D971
 Puzzle15_MapAddr::
     ld a, [wPuzzleEmptyX]                         ; $58D1
@@ -2820,6 +3936,13 @@ Puzzle15_MapAddr::
     ld a, [wPuzzleEmptyY]                         ; $58D5
     jr jr_007_58e1                                ; $58D8
 
+
+; ================================================================================================================
+; Puzzle15_MapAddrPrev
+; -- cross-references, generated from the code --
+; Reads: wPuzzle15_SavePos_D972, wPuzzle15_SavePos_D973
+; Address taken by: Puzzle15_SetMapPtrPrev
+; ================================================================================================================
 ; C: the same of $D972-$D973
 Puzzle15_MapAddrPrev::
     ld a, [wPuzzle15_SavePos_D972]                ; $58DA
@@ -2839,6 +3962,13 @@ jr_007_58e1:
     jp Far_Return                                 ; $58F1
 
 
+
+; ================================================================================================================
+; Puzzle15_SetMapPtr
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Address taken by: Puzzle15_ScriptSetMapPtr
+; ================================================================================================================
 ; C: hFFE3-hFFE4 from Puzzle15_MapAddr
 Puzzle15_SetMapPtr::
     ld b, BANK(Puzzle15_MapAddr)                  ; $58F4
@@ -2846,6 +3976,14 @@ Puzzle15_SetMapPtr::
     call Far_Call                                 ; $58F9
     jr jr_007_5906                                ; $58FC
 
+
+; ================================================================================================================
+; Puzzle15_SetMapPtrPrev
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Writes: hScriptCmd_AddE3_B_FFE4, hScriptCmd_AddE3_FFE3
+; Address taken by: Puzzle15_ScriptSetMapPtrPrev
+; ================================================================================================================
 ; C: hFFE3-hFFE4 from Puzzle15_MapAddrPrev
 Puzzle15_SetMapPtrPrev::
     ld b, BANK(Puzzle15_MapAddrPrev)              ; $58FE
@@ -2863,6 +4001,13 @@ jr_007_5906:
     db $06, $07, $21, $d1, $58, $cd, $5b, $01, $18, $08, $06, $07, $21, $da, $58, $cd
     db $5b, $01, $2a, $4f, $46, $c3, $73, $01
 
+
+; ================================================================================================================
+; Puzzle15_CopyPiece
+; -- cross-references, generated from the code --
+; Called by: Puzzle15_DrawBoard, Puzzle15_EmptyCellMapAddr
+; Calls: Copy_FarDEtoHL
+; ================================================================================================================
 ; C: 4 rows of 4 bytes from bank $26 at DE into the map at HL (rows $20 apart)
 Puzzle15_CopyPiece::
     ld c, $04                                     ; $5927
@@ -2881,6 +4026,14 @@ jr_007_5929:
     ret                                           ; $593A
 
 
+
+; ================================================================================================================
+; Puzzle15_DrawBoard
+; -- cross-references, generated from the code --
+; Calls: Puzzle15_CopyPiece
+; Takes the address of: wPuzzleBoard
+; Address taken by: Mode0F_State01
+; ================================================================================================================
 ; C: the tiles of each cell value (7C20 + 32 x value) for the 16 cells of $D960
 Puzzle15_DrawBoard::
     ld hl, wPuzzleBoard                           ; $593B
@@ -2922,6 +4075,14 @@ jr_007_593f:
     jp Far_Return                                 ; $596C
 
 
+
+; ================================================================================================================
+; Puzzle15_EmptyCellMapAddr
+; -- cross-references, generated from the code --
+; Calls: Puzzle15_CopyPiece
+; Reads: wPuzzleEmptyX, wPuzzleEmptyY
+; Address taken by: Mode0F_State01
+; ================================================================================================================
 ; C: the map address of the empty cell from 07:58B1 by $D970-$D971; runs on its screen (0F:01) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_EmptyCellMapAddr::
@@ -2947,6 +4108,15 @@ Puzzle15_EmptyCellMapAddr::
     jp Far_Return                                 ; $5993
 
 
+
+; ================================================================================================================
+; Puzzle15_ScriptedKey
+; -- cross-references, generated from the code --
+; Reads: wPuzzle15_ScriptedKey_D979
+; Writes: wKeysNew
+; Takes the address of: wPuzzle15_ScriptedKey_D979
+; Address taken by: Puzzle15_ShuffleScriptedKey
+; ================================================================================================================
 ; C: the next key of the shuffle script 07:59AF + 16 x A + [$D979] written into $D8D9 (new keys), $D979 + 1: the board
 ; is shuffled by played moves
 Puzzle15_ScriptedKey::
@@ -2965,11 +4135,25 @@ Puzzle15_ScriptedKey::
     jp Far_Return                                 ; $59AC
 
 
+
+; ================================================================================================================
+; Puzzle15_ScriptedKey_Tbl59AF
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Puzzle15_ScriptedKey
+; ================================================================================================================
 ; C: named by the code of Puzzle15_ScriptedKey (07:599B); read in the runs by Puzzle15_ScriptedKey; first read on the
 ; screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz)
 Puzzle15_ScriptedKey_Tbl59AF::
     db $80, $80, $80, $10, $40, $40, $40, $10, $80, $80, $80, $10, $40, $40, $40
 
+
+; ================================================================================================================
+; Leftover_07_59BE
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 49 bytes (07:59BE-59EE) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_07_59BE::
     db $00, $10, $10, $10, $80, $20, $20, $20, $80, $10, $10, $10, $80, $20, $20, $20
@@ -2977,6 +4161,15 @@ Leftover_07_59BE::
     db $00, $10, $10, $10, $80, $80, $80, $20, $20, $20, $40, $40, $10, $10, $80, $20
     db $00
 
+
+; ================================================================================================================
+; Mode0F_State02
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Far_CallKeepA, Rng_Scaled
+; Reads: wPuzzleDrawingsDone
+; Writes: wPuzzlePicture
+; Listed in: Mode0F_StateTable, Puzzle15_DispatchA_JumpTbl5AB8
+; ================================================================================================================
 ; C: handler of state $02 of mode $0F (word 2 of Mode0F_StateTable)
 Mode0F_State02::
     ld b, BANK(Counters_Load)                     ; $59EF
@@ -2996,6 +4189,14 @@ jr_007_5a03:
     call Far_CallKeepA                            ; $5A0B
     jr jr_007_5a1b                                ; $5A0E
 
+
+; ================================================================================================================
+; Puzzle15_LoadPicture
+; -- cross-references, generated from the code --
+; Calls: Copy_Inline, Far_CallKeepA, Lcd_SetupInline
+; Reads: wPuzzlePicture
+; Listed in: Puzzle15_DispatchB_JumpTbl5AC4
+; ================================================================================================================
 ; C: FrameCorner_DrawSet with $D97A, then copies; mode $0F state $01; runs on its screen (0F:01) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_LoadPicture::
@@ -3016,6 +4217,15 @@ jr_007_5a1b:
     ret                                           ; $5A32
 
 
+
+; ================================================================================================================
+; Mode0F_State03
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, Lcd_SetupInline, Rng_Scaled
+; Reads: wAlbum_SlotOp6D18_D932
+; Writes: wPuzzlePicture
+; Listed in: Mode0F_StateTable, Puzzle15_DispatchA_JumpTbl5AB8
+; ================================================================================================================
 ; C: handler of state $03 of mode $0F (word 3 of Mode0F_StateTable)
 Mode0F_State03::
     call Lcd_SetupInline                          ; $5A33
@@ -3035,6 +4245,14 @@ Mode0F_State03::
     ret                                           ; $5A5B
 
 
+
+; ================================================================================================================
+; Puzzle15_InitScreen
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, Lcd_SetupInline
+; Reads: wPuzzlePicture
+; Listed in: Puzzle15_DispatchB_JumpTbl5AC4
+; ================================================================================================================
 ; C: Lcd_SetupInline and the screen set-up of the 15 puzzle; runs on its screen (0F:01) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_InitScreen::
@@ -3052,6 +4270,15 @@ Puzzle15_InitScreen::
     ret                                           ; $5A7D
 
 
+
+; ================================================================================================================
+; Mode0F_State04
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, Lcd_SetupInline, Mode0F_State0C
+; Reads: wCamGainSel, wTakePhotos_FrameCallback2_DA1F
+; Writes: wMode02_State00_DA20, wTakePhotos_FrameCallback2_DA1E, wTakePhotos_FrameCallback2_DA1F
+; Listed in: Mode0F_StateTable, Puzzle15_DispatchA_JumpTbl5AB8, Puzzle15_DispatchB_JumpTbl5AC4
+; ================================================================================================================
 ; C: handler of state $04 of mode $0F (word 4 of Mode0F_StateTable)
 Mode0F_State04::
     ld a, $07                                     ; $5A7E
@@ -3077,12 +4304,27 @@ Mode0F_State04::
     ret                                           ; $5AB1
 
 
+
+; ================================================================================================================
+; Puzzle15_DispatchA
+; -- cross-references, generated from the code --
+; Called by: Mode0F_State00
+; Calls: JumpTable_Inline
+; Reads: wPuzzleKind
+; ================================================================================================================
 ; C: jump by $D974 (inline table); runs on its screen (0F:00) in the core replays (port/entry_modes_kitty.csv); code
 ; read
 Puzzle15_DispatchA::
     ld a, [wPuzzleKind]                           ; $5AB2
     call JumpTable_Inline                         ; $5AB5
 
+
+; ================================================================================================================
+; Puzzle15_DispatchA_JumpTbl5AB8
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode0F_FifteenPuzzle_State00
 ; (trace/read_screens_kitty*.npz)
 Puzzle15_DispatchA_JumpTbl5AB8::
@@ -3090,12 +4332,27 @@ Puzzle15_DispatchA_JumpTbl5AB8::
     dw Mode0F_State03
     dw Mode0F_State04
 
+
+; ================================================================================================================
+; Puzzle15_DispatchB
+; -- cross-references, generated from the code --
+; Called by: Mode0F_State01
+; Calls: JumpTable_Inline
+; Reads: wPuzzleKind
+; ================================================================================================================
 ; C: jump by $D974 (inline table); runs on its screen (0F:01) in the core replays (port/entry_modes_kitty.csv); code
 ; read
 Puzzle15_DispatchB::
     ld a, [wPuzzleKind]                           ; $5ABE
     call JumpTable_Inline                         ; $5AC1
 
+
+; ================================================================================================================
+; Puzzle15_DispatchB_JumpTbl5AC4
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode0F_FifteenPuzzle_State01
 ; (trace/read_screens_kitty*.npz)
 Puzzle15_DispatchB_JumpTbl5AC4::
@@ -3103,6 +4360,14 @@ Puzzle15_DispatchB_JumpTbl5AC4::
     dw Puzzle15_InitScreen
     dw Mode0F_State04
 
+
+; ================================================================================================================
+; Puzzle15_LoadGfx
+; -- cross-references, generated from the code --
+; Called by: Mode0F_State00, Mode0F_State01
+; Calls: Copy_FarInline
+; Writes: wSndMusicReq
+; ================================================================================================================
 ; C: Copy_FarInline of the puzzle graphics; runs on its screen (0F:00) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_LoadGfx::
@@ -3133,6 +4398,17 @@ Puzzle15_LoadGfx::
     ret                                           ; $5B03
 
 
+
+; ================================================================================================================
+; Mode0F_State00
+; -- cross-references, generated from the code --
+; Calls: Far_Call, JumpTable_Inline, Lcd_Off, Oam_ClearShadow, Object_CreateWithParam, Puzzle15_DispatchA,
+;     Puzzle15_LoadGfx, Serial_SetFarCallback
+; Reads: wPuzzleKind
+; Writes: wMode07_StateTable_D8E0, wMode0F_State0F_D93F, wMode10_State03_D940, wPuzzle15_ObjSetCC_D977,
+;     wPuzzle15_ObjSetCC_D978, wPuzzle15_SavePos_D972, wPuzzle15_SavePos_D973, wPuzzleEmptyX (+ 5 more)
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $00 of mode $0F (word 0 of Mode0F_StateTable)
 Mode0F_State00::
     di                                            ; $5B04
@@ -3183,6 +4459,13 @@ Mode0F_State00::
     ld a, [wPuzzleKind]                           ; $5B77
     call JumpTable_Inline                         ; $5B7A
 
+
+; ================================================================================================================
+; Mode0F_State00_JumpTbl5B7D
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode0F_FifteenPuzzle_State05
 ; (trace/read_screens_kitty*.npz)
 Mode0F_State00_JumpTbl5B7D::
@@ -3190,6 +4473,13 @@ Mode0F_State00_JumpTbl5B7D::
     dw Puzzle15_FadeToState05
     dw Puzzle15_FadeToState0C
 
+
+; ================================================================================================================
+; Puzzle15_FadeToState05
+; -- cross-references, generated from the code --
+; Calls: Fade_GoTo
+; Listed in: Mode0F_State00_JumpTbl5B7D
+; ================================================================================================================
 ; C: ei, fade to mode $0F state $05 ($0B16)
 Puzzle15_FadeToState05::
     ei                                            ; $5B83
@@ -3199,6 +4489,13 @@ Puzzle15_FadeToState05::
     ret                                           ; $5B8B
 
 
+
+; ================================================================================================================
+; Puzzle15_FadeToState0C
+; -- cross-references, generated from the code --
+; Calls: Fade_GoTo, Serial_SetFarCallback
+; Listed in: Mode0F_State00_JumpTbl5B7D
+; ================================================================================================================
 ; C: frame callback 07:5BDB, fade to mode $0F state $0C
 Puzzle15_FadeToState0C::
     call Serial_SetFarCallback                    ; $5B8C
@@ -3212,6 +4509,15 @@ Puzzle15_FadeToState0C::
     ret                                           ; $5B9A
 
 
+
+; ================================================================================================================
+; Mode0F_State01
+; -- cross-references, generated from the code --
+; Calls: Fade_GoTo, Far_Call, Lcd_Off, Oam_ClearShadow, Puzzle15_DispatchB, Puzzle15_LoadGfx,
+;     Serial_SetFarCallback
+; Writes: wMode07_StateTable_D8E0
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $01 of mode $0F (word 1 of Mode0F_StateTable)
 Mode0F_State01::
     di                                            ; $5B9B
@@ -3244,6 +4550,15 @@ Mode0F_State01::
     ret                                           ; $5BDA
 
 
+
+; ================================================================================================================
+; Puzzle15_FrameCallback
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Oam_HideUnused, Objects_DrawAll, Serial_SetFarCallback
+; Reads: wMode07_StateTable_D8E0
+; Writes: hState, wPuzzle15_ObjSetCC_D977, wPuzzle15_ObjSetCC_D978
+; Listed in: Puzzle15_FadeToState0C
+; ================================================================================================================
 ; C: Object_RunAll, ScriptSlots_Run, 00:21BE, 00:03D5, then a callback change when $D8E0 bit 2 is set
 Puzzle15_FrameCallback::
     ld b, $00                                     ; $5BDB
@@ -3275,6 +4590,14 @@ jr_007_5c0f:
     jp Far_Return                                 ; $5C0F
 
 
+
+; ================================================================================================================
+; Mode0F_State05
+; -- cross-references, generated from the code --
+; Reads: wMode07_StateTable_D8E0
+; Writes: hState, wPuzzle15_ObjSetCC_D977, wPuzzle15_ObjSetCC_D978
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $05 of mode $0F (word 5 of Mode0F_StateTable)
 Mode0F_State05::
     ld a, [wMode07_StateTable_D8E0]               ; $5C12
@@ -3294,6 +4617,13 @@ jr_007_5c28:
     ret                                           ; $5C28
 
 
+
+; ================================================================================================================
+; Mode0F_State06
+; -- cross-references, generated from the code --
+; Calls: Far_Call, ModeState_Set, Oam_ClearShadow, Object_CreateWithParam
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $06 of mode $0F (word 6 of Mode0F_StateTable)
 Mode0F_State06::
     call Oam_ClearShadow                          ; $5C29
@@ -3309,6 +4639,14 @@ Mode0F_State06::
     ret                                           ; $5C44
 
 
+
+; ================================================================================================================
+; Mode0F_State07
+; -- cross-references, generated from the code --
+; Reads: wMode07_StateTable_D8E0
+; Writes: hState
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $07 of mode $0F (word 7 of Mode0F_StateTable)
 Mode0F_State07::
     ld a, [wMode07_StateTable_D8E0]               ; $5C45
@@ -3322,6 +4660,15 @@ jr_007_5c50:
     ret                                           ; $5C50
 
 
+
+; ================================================================================================================
+; Mode0F_State08
+; -- cross-references, generated from the code --
+; Calls: Far_Call, JumpTable_Inline, Oam_ClearShadow, Object_CreateWithParam, Serial_SetFarCallback,
+;     Vram_CopyHBlankFar
+; Reads: wPuzzleKind
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $08 of mode $0F (word 8 of Mode0F_StateTable)
 Mode0F_State08::
     di                                            ; $5C51
@@ -3360,6 +4707,13 @@ Mode0F_State08::
     ld a, [wPuzzleKind]                           ; $5CA8
     call JumpTable_Inline                         ; $5CAB
 
+
+; ================================================================================================================
+; Mode0F_State08_JumpTbl5CAE
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode0F_FifteenPuzzle_State0A
 ; (trace/read_screens_kitty*.npz)
 Mode0F_State08_JumpTbl5CAE::
@@ -3367,6 +4721,13 @@ Mode0F_State08_JumpTbl5CAE::
     dw Puzzle15_SetState0B
     dw Puzzle15_SetState0C
 
+
+; ================================================================================================================
+; Puzzle15_SetState0A
+; -- cross-references, generated from the code --
+; Calls: ModeState_Set
+; Listed in: Mode0F_State08_JumpTbl5CAE
+; ================================================================================================================
 ; C: ModeState_Set $0F / $0A
 Puzzle15_SetState0A::
     ld b, MODE_FIFTEEN_PUZZLE                     ; $5CB4
@@ -3376,6 +4737,13 @@ Puzzle15_SetState0A::
     ret                                           ; $5CBC
 
 
+
+; ================================================================================================================
+; Puzzle15_SetState0B
+; -- cross-references, generated from the code --
+; Calls: ModeState_Set
+; Listed in: Mode0F_State08_JumpTbl5CAE
+; ================================================================================================================
 ; C: ModeState_Set $0F / $0B
 Puzzle15_SetState0B::
     ld b, MODE_FIFTEEN_PUZZLE                     ; $5CBD
@@ -3385,6 +4753,13 @@ Puzzle15_SetState0B::
     ret                                           ; $5CC5
 
 
+
+; ================================================================================================================
+; Puzzle15_SetState0C
+; -- cross-references, generated from the code --
+; Calls: ModeState_Set
+; Listed in: Mode0F_State08_JumpTbl5CAE
+; ================================================================================================================
 ; C: ModeState_Set $0F / $0C
 Puzzle15_SetState0C::
     ld b, MODE_FIFTEEN_PUZZLE                     ; $5CC6
@@ -3394,6 +4769,15 @@ Puzzle15_SetState0C::
     ret                                           ; $5CCE
 
 
+
+; ================================================================================================================
+; Puzzle15_FrameCallback2
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB, Far_Call, ModeState_Set, Oam_HideUnused, Objects_DrawAll, Serial_SetFarCallback
+; Reads: wFadeRunning, wMode07_StateTable_D8E0, wPuzzle15_ObjWaitMove_D975
+; Writes: wMode0E_State1E_D943, wSndSfx1
+; Listed in: Mode0F_State01, Mode0F_State08
+; ================================================================================================================
 ; C: Object_RunAll, ScriptSlots_Run, 00:21BE, 00:03D5, then the keys unless $D8D4 is set; runs on its screen (0F:0A
 ; 0F:0B) in the core replays (port/entry_modes_kitty.csv); code read
 Puzzle15_FrameCallback2::
@@ -3461,11 +4845,28 @@ jr_007_5d39:
     jp Far_Return                                 ; $5D39
 
 
+
+; ================================================================================================================
+; Mode0F_State0A
+; -- cross-references, generated from the code --
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $0A of mode $0F (word 10 of Mode0F_StateTable)
 Mode0F_State0A::
     ret                                           ; $5D3C
 
 
+
+; ================================================================================================================
+; Mode0F_State0C
+; -- cross-references, generated from the code --
+; Called by: Mode0F_State04
+; Calls: Far_CallKeepA, Vram_CopyHBlank
+; Reads: wCamA000Shadow, wCamBrightnessSetpoint, wCamContrastRow, wCamGainSel, wMode02_State00_DA20,
+;     wTakePhotos_FrameCallback2_DA1E, wTakePhotos_FrameCallback2_DA1F
+; Writes: hSram_Format_FF8C, wCamBrightnessSetpoint, wCamContrastRow, wCamDitherMode
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $0C of mode $0F (word 12 of Mode0F_StateTable)
 Mode0F_State0C::
     ld a, [wTakePhotos_FrameCallback2_DA1E]       ; $5D3D
@@ -3511,6 +4912,15 @@ jr_007_5d7a:
     ret                                           ; $5D9C
 
 
+
+; ================================================================================================================
+; Mode0F_State0D
+; -- cross-references, generated from the code --
+; Calls: Far_Call, ModeState_Set, Oam_ClearShadow, Object_CreateWithParam, Vram_CopyHBlankFar, Vram_WaitHBlankLine
+; Reads: wScript_SetD97C
+; Writes: wSndMusicReq
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $0D of mode $0F (word 13 of Mode0F_StateTable)
 Mode0F_State0D::
     call Oam_ClearShadow                          ; $5D9D
@@ -3562,6 +4972,14 @@ jr_007_5dd6:
     ret                                           ; $5DF4
 
 
+
+; ================================================================================================================
+; Mode0F_State0E
+; -- cross-references, generated from the code --
+; Calls: ModeState_Set
+; Reads: wMode07_StateTable_D8E0
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $0E of mode $0F (word 14 of Mode0F_StateTable)
 Mode0F_State0E::
     ld a, [wMode07_StateTable_D8E0]               ; $5DF5
@@ -3576,6 +4994,16 @@ jr_007_5e03:
     ret                                           ; $5E03
 
 
+
+; ================================================================================================================
+; Mode0F_State0F
+; -- cross-references, generated from the code --
+; Calls: Bcd_Add, Fade_GoToB
+; Reads: wKeysNew, wScript_SetD97C
+; Writes: wMode0E_State1E_D943, wSndSfx1
+; Takes the address of: wMode0F_State0F_D93F
+; Listed in: Mode0F_StateTable
+; ================================================================================================================
 ; C: handler of state $0F of mode $0F (word 15 of Mode0F_StateTable)
 Mode0F_State0F::
     ld a, [wKeysNew]                              ; $5E04
@@ -3615,6 +5043,14 @@ jr_007_5e3f:
     ret                                           ; $5E3F
 
 
+
+; ================================================================================================================
+; Mode0F_FifteenPuzzle
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; C: ModeTable entry $0F: forced BGB screen (15 puzzle board); reached in the core runs (from the Play menu)
 Mode0F_FifteenPuzzle::
     ldh a, [hState]                               ; $5E40
@@ -3623,6 +5059,13 @@ Mode0F_FifteenPuzzle::
     jp Far_Return                                 ; $5E48
 
 
+
+; ================================================================================================================
+; Mode0F_StateTable
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: Mode0F_FifteenPuzzle
+; ================================================================================================================
 ; C: state table of mode $0F, read by $0189 with hFF8E
 Mode0F_StateTable::
     dw Mode0F_State00
@@ -3642,6 +5085,13 @@ Mode0F_StateTable::
     dw Mode0F_State0E
     dw Mode0F_State0F
 
+
+; ================================================================================================================
+; Scratch_ClearSpots
+; -- cross-references, generated from the code --
+; Takes the address of: wScratch_CursorUpdate_D952
+; Address taken by: Mode10_State00
+; ================================================================================================================
 ; C: the 6 spots $D952-$D957 = 0
 Scratch_ClearSpots::
     ld hl, wScratch_CursorUpdate_D952             ; $5E6B
@@ -3656,6 +5106,13 @@ jr_007_5e71:
     jp Far_Return                                 ; $5E75
 
 
+
+; ================================================================================================================
+; Scratch_HasPrize3
+; -- cross-references, generated from the code --
+; Takes the address of: wScratch_CursorUpdate_D952
+; Address taken by: Mode10_State00, Mode10_State01
+; ================================================================================================================
 ; C: looks for a spot whose low nibble is 3; runs on its screen (10:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Scratch_HasPrize3::
@@ -3680,6 +5137,16 @@ jr_007_5e8b:
     jp Far_ReturnSramBank                         ; $5E8C
 
 
+
+; ================================================================================================================
+; Scratch_DealSpots
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Rng_Next, Scratch_PickFreeSpot, Scratch_PrizeTable, Scratch_PrizeTableB
+; Reads: wScratch_DealSpots_D959, wScratch_DealSpots_D95A
+; Writes: wScratch_DealSpots_D959, wScratch_DealSpots_D95A
+; Takes the address of: wScratch_DealSpots_D959
+; Address taken by: Mode10_State00
+; ================================================================================================================
 ; C: counters loaded, a random prize from the table of 07:5F05 into $D959, then free spots by 07:5EF1; runs on its
 ; screen (10:00) in the core replays (port/entry_modes_kitty.csv); code read
 Scratch_DealSpots::
@@ -3736,6 +5203,14 @@ jr_007_5eee:
     jp Far_Return                                 ; $5EEE
 
 
+
+; ================================================================================================================
+; Scratch_PickFreeSpot
+; -- cross-references, generated from the code --
+; Called by: Scratch_DealSpots
+; Calls: Rng_Scaled
+; Takes the address of: wScratch_CursorUpdate_D952
+; ================================================================================================================
 ; C: a random spot (Rng_Scaled 6) of $D952 that is still 0
 Scratch_PickFreeSpot::
     push af                                       ; $5EF1
@@ -3756,6 +5231,13 @@ jr_007_5ef2:
     ret                                           ; $5F04
 
 
+
+; ================================================================================================================
+; Scratch_PrizeTable
+; -- cross-references, generated from the code --
+; Called by: Scratch_DealSpots
+; Reads: wNameCardMade
+; ================================================================================================================
 ; C: HL = 07:5F41, or 07:5F21 when $DADA is not 0
 Scratch_PrizeTable::
     ld a, [wNameCardMade]                         ; $5F05
@@ -3771,6 +5253,13 @@ jr_007_5f0f:
     ret                                           ; $5F12
 
 
+
+; ================================================================================================================
+; Scratch_PrizeTableB
+; -- cross-references, generated from the code --
+; Called by: Scratch_DealSpots
+; Reads: wNameCardMade
+; ================================================================================================================
 ; C: HL = 07:5F51, or 07:5F31 when $DADA is not 0
 Scratch_PrizeTableB::
     ld a, [wNameCardMade]                         ; $5F13
@@ -3783,6 +5272,13 @@ Scratch_PrizeTableB::
 
     db $21, $31, $5f, $c9
 
+
+; ================================================================================================================
+; Scratch_PrizeTable_Tbl5F21
+; -- cross-references, generated from the code --
+; Data: 76 bytes
+; Address taken by: Scratch_PickCardArt, Scratch_PrizeTable, Scratch_ReloadCardArt
+; ================================================================================================================
 ; C: named by the code of Scratch_PrizeTable (07:5F0F); read in the runs by Scratch_DealSpots, Scratch_PickCardArt;
 ; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz)
 Scratch_PrizeTable_Tbl5F21::
@@ -3792,6 +5288,14 @@ Scratch_PrizeTable_Tbl5F21::
     db $10, $10, $10, $10, $10, $10, $10, $11, $11, $11, $11, $12, $12, $12, $14, $14
     db $00, $5c, $30, $5e, $60, $60, $90, $62, $c0, $64, $f0, $66
 
+
+; ================================================================================================================
+; Scratch_PickCardArt
+; -- cross-references, generated from the code --
+; Calls: Copy_FarDEtoHL, Rng_Next
+; Writes: wScratch_PickCardArt_D95B, wScratch_PickCardArt_D95C, wScratch_PickCardArt_D95D
+; Address taken by: Mode10_State00
+; ================================================================================================================
 ; C: one of two card pictures at random ($D95B), $230 bytes of bank $33 into $8F40
 Scratch_PickCardArt::
     call Rng_Next                                 ; $5F6D
@@ -3839,6 +5343,14 @@ Scratch_PickCardArt::
     jp Far_Return                                 ; $5FC4
 
 
+
+; ================================================================================================================
+; Scratch_ReloadCardArt
+; -- cross-references, generated from the code --
+; Calls: Copy_FarDEtoHL
+; Reads: wScratch_PickCardArt_D95B, wScratch_PickCardArt_D95C, wScratch_PickCardArt_D95D
+; Address taken by: Mode10_State01
+; ================================================================================================================
 ; C: the card picture $D95B again into $8F40
 Scratch_ReloadCardArt::
     ld a, [wScratch_PickCardArt_D95B]             ; $5FC7
@@ -3880,6 +5392,15 @@ Scratch_ReloadCardArt::
     jp Far_Return                                 ; $600F
 
 
+
+; ================================================================================================================
+; Scratch_FirstMarkedSpot
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Writes: wMenu07_CursorUpdate_D8F4
+; Takes the address of: wScratch_CursorUpdate_D952
+; Address taken by: Mode10_State01
+; ================================================================================================================
 ; C: the first spot with bit 7 set into $D8F4
 Scratch_FirstMarkedSpot::
     xor a                                         ; $6012
@@ -3906,6 +5427,15 @@ jr_007_6023:
     jp Far_Return                                 ; $6031
 
 
+
+; ================================================================================================================
+; Scratch_DrawSpots
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Writes: wMenu07_CursorUpdate_D8F4, wScratch_CursorUpdate_D95F
+; Takes the address of: wScratch_CursorUpdate_D952
+; Address taken by: Mode10_State03
+; ================================================================================================================
 ; C: for spot 5 down to 0: the prize (low nibble) into $D95F and its drawing; runs on its screen (10:03) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 Scratch_DrawSpots::
@@ -3934,6 +5464,16 @@ jr_007_6036:
     jp Far_Return                                 ; $6059
 
 
+
+; ================================================================================================================
+; Mode10_State00
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_Create,
+;     Serial_SetFarCallback
+; Writes: wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0, wMode0F_State0F_D93F, wMode10_State03_D940,
+;     wScratch_CursorUpdate_D95E, wSndMusicReq
+; Listed in: Mode10_StateTable
+; ================================================================================================================
 ; C: handler of state $00 of mode $10 (word 0 of Mode10_StateTable)
 Mode10_State00::
     di                                            ; $605C
@@ -4006,6 +5546,15 @@ jr_007_60eb:
     ret                                           ; $60FE
 
 
+
+; ================================================================================================================
+; Mode10_State01
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_Create,
+;     Serial_SetFarCallback
+; Writes: wMode07_StateTable_D8E0, wSndMusicReq
+; Listed in: Mode10_StateTable
+; ================================================================================================================
 ; C: handler of state $01 of mode $10 (word 1 of Mode10_StateTable)
 Mode10_State01::
     di                                            ; $60FF
@@ -4070,6 +5619,15 @@ jr_007_6178:
     ret                                           ; $618B
 
 
+
+; ================================================================================================================
+; Mode10_State02
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Reads: wMode07_StateTable_D8E0
+; Writes: hState, wMode0E_State1E_D943, wSndSfx1
+; Listed in: Mode10_StateTable
+; ================================================================================================================
 ; C: handler of state $02 of mode $10 (word 2 of Mode10_StateTable)
 Mode10_State02::
     ld a, [wMode07_StateTable_D8E0]               ; $618C
@@ -4100,6 +5658,14 @@ jr_007_61b2:
     ret                                           ; $61B2
 
 
+
+; ================================================================================================================
+; Mode10_State03
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Object_CreateWithParam, Scratch_FindMarkedBack, Scratch_FindMarkedFwd, Scratch_PrizeWord
+; Writes: hState, wMode0F_State0F_D93F, wMode10_State03_D940, wSndSfx1
+; Listed in: Mode10_StateTable
+; ================================================================================================================
 ; C: handler of state $03 of mode $10 (word 3 of Mode10_StateTable)
 Mode10_State03::
     call Scratch_FindMarkedFwd                    ; $61B3
@@ -4176,11 +5742,25 @@ jr_007_6209:
     ret                                           ; $6239
 
 
+
+; ================================================================================================================
+; Mode10_State03_Tbl623A
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Mode10_State03
+; ================================================================================================================
 ; C: named by the code of Mode10_State03 (07:61D3); read in the runs by Mode10_State03; first read on the screen
 ; Mode10_ScratchCard_State03 (trace/read_screens_kitty*.npz)
 Mode10_State03_Tbl623A::
     db $20, $00, $40, $00, $60, $00, $00, $01
 
+
+; ================================================================================================================
+; Scratch_FindMarkedFwd
+; -- cross-references, generated from the code --
+; Called by: Mode10_State03
+; Takes the address of: wScratch_CursorUpdate_D952
+; ================================================================================================================
 ; C: B = index of the first spot of $D952 with bit 7 set (NZ), searching up
 Scratch_FindMarkedFwd::
     ld c, $06                                     ; $6242
@@ -4196,6 +5776,13 @@ jr_007_6249:
     dec c                                         ; $624E
     jr nz, jr_007_6249                            ; $624F
 
+
+; ================================================================================================================
+; Scratch_FindMarkedBack
+; -- cross-references, generated from the code --
+; Called by: Mode10_State03
+; Takes the address of: wScratch_FindMarkedBack_D957
+; ================================================================================================================
 ; C: the same searching down from $D957
 Scratch_FindMarkedBack::
     ld c, $06                                     ; $6251
@@ -4211,6 +5798,12 @@ jr_007_6258:
     dec c                                         ; $625D
     jr nz, jr_007_6258                            ; $625E
 
+
+; ================================================================================================================
+; Scratch_PrizeWord
+; -- cross-references, generated from the code --
+; Called by: Mode10_State03
+; ================================================================================================================
 ; C: BC = word (A & $F) of 07:626F
 Scratch_PrizeWord::
     and $0f                                       ; $6260
@@ -4225,11 +5818,27 @@ Scratch_PrizeWord::
     ret                                           ; $626E
 
 
+
+; ================================================================================================================
+; Scratch_PrizeWord_Tbl626F
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Scratch_PrizeWord
+; ================================================================================================================
 ; C: named by the code of Scratch_PrizeWord (07:6267); read in the runs by Scratch_PrizeWord; first read on the screen
 ; Mode10_ScratchCard_State03 (trace/read_screens_kitty*.npz)
 Scratch_PrizeWord_Tbl626F::
     db $10, $08, $40, $08, $70, $08, $10, $50, $40, $50, $70, $50
 
+
+; ================================================================================================================
+; Mode10_State04
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Reads: wMode07_StateTable_D8E0, wMode0F_State0F_D93F, wMode10_State03_D940
+; Writes: wMode0E_State1E_D943
+; Listed in: Mode10_StateTable
+; ================================================================================================================
 ; C: handler of state $04 of mode $10 (word 4 of Mode10_StateTable)
 Mode10_State04::
     ld a, [wMode07_StateTable_D8E0]               ; $627B
@@ -4266,6 +5875,15 @@ jr_007_62a5:
     ret                                           ; $62A5
 
 
+
+; ================================================================================================================
+; Mode10_State05
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Reads: wMode07_StateTable_D8E0
+; Writes: wMode0E_State1E_D943
+; Listed in: Mode10_StateTable
+; ================================================================================================================
 ; C: handler of state $05 of mode $10 (word 5 of Mode10_StateTable)
 Mode10_State05::
     ld a, [wMode07_StateTable_D8E0]               ; $62A6
@@ -4284,6 +5902,14 @@ jr_007_62ba:
     ret                                           ; $62BA
 
 
+
+; ================================================================================================================
+; Mode10_ScratchCard
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; C: ModeTable entry $10: BGB screen 10:02 (scratch card board)
 Mode10_ScratchCard::
     ldh a, [hState]                               ; $62BB
@@ -4292,6 +5918,13 @@ Mode10_ScratchCard::
     jp Far_Return                                 ; $62C3
 
 
+
+; ================================================================================================================
+; Mode10_StateTable
+; -- cross-references, generated from the code --
+; Data: 185 bytes
+; Address taken by: Mode10_ScratchCard
+; ================================================================================================================
 ; C: state table of mode $10, read by $0189 with hFF8E
 Mode10_StateTable::
     dw Mode10_State00
@@ -4313,12 +5946,26 @@ Mode10_StateTable::
     db $fd, $04, $23, $4b, $7c, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $fd
     db $b4, $d0, $db, $db, $32, $86, $0f, $29, $14, $01, $25, $27, $ff
 
+
+; ================================================================================================================
+; KittHost_TextStep_Tbl637F
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; Listed in: Mode0E_State00_Tbl668C
+; ================================================================================================================
 ; C: a text script of the Kitt host, read by KittHost_TextStep (a word of Mode0E_State00_Tbl668C points to it); kept
 ; as a label since the puzzle runs of 2026-11-14 joined the read spans 07:62C6-6476 into one block
 KittHost_TextStep_Tbl637F::
     db $fd, $0e, $2b, $38, $4c, $00, $86, $1e, $0f, $06, $12, $17, $27, $86, $86, $fd
     db $96, $56, $96, $56, $7b, $ff
 
+
+; ================================================================================================================
+; KittHost_TextStep_Tbl6395
+; -- cross-references, generated from the code --
+; Data: 89 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the 15 puzzle's text script of the Kitt host (the word at 07:669C of Mode0E_State00_Tbl668C), read by
 ; KittHost_TextStep since the puzzle runs of 2026-11-14 (tools/kitty_puzzle.py); was Mode0E_State00_Tbl668C_Entry6395,
 ; never read
@@ -4330,6 +5977,13 @@ KittHost_TextStep_Tbl6395::
     db $86, $00, $0f, $28, $0b, $07, $86, $86, $86, $86, $fd, $4f, $5a, $76, $7d, $4f
     db $86, $32, $03, $28, $44, $2a, $25, $27, $ff
 
+
+; ================================================================================================================
+; KittHost_TextStep_Tbl63EE
+; -- cross-references, generated from the code --
+; Data: 53 bytes
+; Listed in: Mode0E_State00_Tbl668C
+; ================================================================================================================
 ; C: a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs of 2026-11-14
 ; joined the read spans
 KittHost_TextStep_Tbl63EE::
@@ -4338,10 +5992,25 @@ KittHost_TextStep_Tbl63EE::
     db $86, $0b, $4c, $0b, $2f, $2e, $86, $fd, $13, $4b, $0f, $29, $0c, $2a, $13, $86
     db $01, $01, $25, $27, $ff
 
+
+; ================================================================================================================
+; KittHost_TextStep_Tbl6423
+; -- cross-references, generated from the code --
+; Data: binary (344 bytes, INCBIN)
+; Listed in: Mode0E_State00_Tbl668C
+; ================================================================================================================
 ; C: a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs of 2026-11-14
 ; joined the read spans
 KittHost_TextStep_Tbl6423::
     INCBIN "data/bank_07/KittHost_TextStep_Tbl6423.bin" ; $6423, 344 bytes
+
+; ================================================================================================================
+; KittHost_TextStep
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State03
+; Reads: hFrameCounter, wKittHost_TextStep_D944, wKittHost_TextStep_D945, wKittHost_TextStep_D946,
+;     wKittHost_TextStep_D947
+; ================================================================================================================
 ; C: when hFF9D bit 0 is clear: the text of entry [$D946] of the pointer table [$D944]; runs on its screen (0E:03) in
 ; the core replays (port/entry_modes_kitty.csv); code read
 KittHost_TextStep::
@@ -4391,6 +6060,14 @@ jr_007_6580:
     jp Jump_007_660e                              ; $65BF
 
 
+
+; ================================================================================================================
+; Jump_007_65c2
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_TextStep
+; Writes: wMode14_State01_D8EF, wMode14_State01_D8F0, wMode14_State01_D8F1
+; Takes the address of: wKittHost_TextStep_D947
+; ================================================================================================================
 Jump_007_65c2:
     ld hl, wKittHost_TextStep_D947                ; $65C2
     inc [hl]                                      ; $65C5
@@ -4402,6 +6079,14 @@ Jump_007_65c2:
     ld [wMode14_State01_D8F1], a                  ; $65D2
     jr jr_007_6580                                ; $65D5
 
+
+; ================================================================================================================
+; Jump_007_65d7
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_TextStep
+; Writes: wMode14_State01_D8EF, wMode14_State01_D8F0, wMode14_State01_D8F1
+; Takes the address of: wKittHost_TextStep_D947
+; ================================================================================================================
 Jump_007_65d7:
     ld hl, wKittHost_TextStep_D947                ; $65D7
     inc [hl]                                      ; $65DA
@@ -4413,16 +6098,36 @@ Jump_007_65d7:
     ld [wMode14_State01_D8F1], a                  ; $65E7
     jr jr_007_6580                                ; $65EA
 
+
+; ================================================================================================================
+; Jump_007_65ec
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_TextStep
+; ================================================================================================================
 Jump_007_65ec:
     xor a                                         ; $65EC
     ret                                           ; $65ED
 
 
+
+; ================================================================================================================
+; Jump_007_65ee
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_TextStep
+; Reads: wMode10_State03_D940
+; ================================================================================================================
 Jump_007_65ee:
     ld a, [wMode10_State03_D940]                  ; $65EE
     swap a                                        ; $65F1
     jr jr_007_660a                                ; $65F3
 
+
+; ================================================================================================================
+; Jump_007_65f5
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_TextStep
+; Reads: wMode10_State03_D940
+; ================================================================================================================
 Jump_007_65f5:
     ld a, [wMode10_State03_D940]                  ; $65F5
     and $0f                                       ; $65F8
@@ -4431,11 +6136,25 @@ Jump_007_65f5:
     ld a, $86                                     ; $65FC
     jr jr_007_660e                                ; $65FE
 
+
+; ================================================================================================================
+; Jump_007_6600
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_TextStep
+; Reads: wMode0F_State0F_D93F
+; ================================================================================================================
 Jump_007_6600:
     ld a, [wMode0F_State0F_D93F]                  ; $6600
     swap a                                        ; $6603
     jr jr_007_660a                                ; $6605
 
+
+; ================================================================================================================
+; Jump_007_6607
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_TextStep
+; Reads: wMode0F_State0F_D93F
+; ================================================================================================================
 Jump_007_6607:
     ld a, [wMode0F_State0F_D93F]                  ; $6607
 
@@ -4443,6 +6162,16 @@ jr_007_660a:
     and $0f                                       ; $660A
     add $e6                                       ; $660C
 
+
+; ================================================================================================================
+; Jump_007_660e
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_TextStep
+; Calls: Vram_CopyHBlankFar
+; Reads: wKittHost_TextStep_D947, wKittHost_TextStep_D948, wMode14_State01_D8EF, wMode14_State01_D8F0,
+;     wMode14_State01_D8F1
+; Writes: wKittHost_TextStep_D947, wKittHost_TextStep_D948
+; ================================================================================================================
 Jump_007_660e:
 jr_007_660e:
     ld c, a                                       ; $660E
@@ -4492,6 +6221,13 @@ jr_007_660e:
     ret                                           ; $6667
 
 
+
+; ================================================================================================================
+; KittHost_SetTextPtr
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State00, Mode0E_State01
+; Writes: wKittHost_SetTextPtr_D941, wKittHost_SetTextPtr_D942
+; ================================================================================================================
 ; C: $D941-$D942 = DE
 KittHost_SetTextPtr::
     ld a, e                                       ; $6668
@@ -4501,6 +6237,13 @@ KittHost_SetTextPtr::
     ret                                           ; $6670
 
 
+
+; ================================================================================================================
+; KittHost_SetTablePtr
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State00, Mode0E_State01
+; Writes: wKittHost_TextStep_D944, wKittHost_TextStep_D945
+; ================================================================================================================
 ; C: $D944-$D945 = DE
 KittHost_SetTablePtr::
     ld a, e                                       ; $6671
@@ -4510,6 +6253,14 @@ KittHost_SetTablePtr::
     ret                                           ; $6679
 
 
+
+; ================================================================================================================
+; KittHost_NextTextByte
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State02, Mode0E_State03, Mode0E_State05
+; Reads: wKittHost_SetTextPtr_D941, wKittHost_SetTextPtr_D942
+; Takes the address of: wMode0E_State1E_D943
+; ================================================================================================================
 ; C: A = byte [$D943] of the text [$D941], $D943 + 1
 KittHost_NextTextByte::
     ld hl, wMode0E_State1E_D943                   ; $667A
@@ -4525,6 +6276,13 @@ KittHost_NextTextByte::
     ret                                           ; $668B
 
 
+
+; ================================================================================================================
+; Mode0E_State00_Tbl668C
+; -- cross-references, generated from the code --
+; Data: 156 bytes
+; Address taken by: Mode0E_State00
+; ================================================================================================================
 ; C: named by the code of Mode0E_State00 (07:67A8); read in the runs by KittHost_NextTextByte, KittHost_TextStep;
 ; first read on the screen Mode0E_KittGamesHost_State03 (trace/read_screens_kitty*.npz)
 Mode0E_State00_Tbl668C::
@@ -4544,6 +6302,15 @@ Mode0E_State00_Tbl668C::
     db $09, $15, $ff, $fc, $0a, $04, $ff, $10, $0b, $18, $ff, $fc, $0c, $18, $ff, $fc
 
 
+
+; ================================================================================================================
+; KittHost_InitScreen
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State00, Mode0E_State01
+; Calls: Copy_FarInline, Far_Call, Lcd_Off, Mem_FillWord, Oam_ClearShadow, Serial_SetFarCallback
+; Writes: wKittHost_TextStep_D946, wKittHost_TextStep_D947, wKittHost_TextStep_D948, wMode07_StateTable_D8E0,
+;     wMode14_State01_D8EF, wMode14_State01_D8F0, wMode14_State01_D8F1
+; ================================================================================================================
 ; C: screen off, objects and slots cleared, $D8E0 / $D946 / $D947 = 0, ...; mode $0E state $01; runs on its screen
 ; (0E:01) in the core replays (port/entry_modes_kitty.csv); code read
 KittHost_InitScreen::
@@ -4585,6 +6352,15 @@ KittHost_InitScreen::
     ret                                           ; $677F
 
 
+
+; ================================================================================================================
+; Mode0E_State00
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, KittHost_InitScreen, KittHost_SetTablePtr, KittHost_SetTextPtr,
+;     Lcd_SetupInline
+; Writes: wSndMusicReq
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $00 of mode $0E (word 0 of Mode0E_StateTable)
 Mode0E_State00::
     call KittHost_InitScreen                      ; $6780
@@ -4611,6 +6387,15 @@ Mode0E_State00::
     ret                                           ; $67B6
 
 
+
+; ================================================================================================================
+; Mode0E_State01
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, KittHost_InitScreen, KittHost_SetTablePtr, KittHost_SetTextPtr,
+;     Lcd_SetupInline
+; Writes: wSndMusicReq
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $01 of mode $0E (word 1 of Mode0E_StateTable)
 Mode0E_State01::
     call KittHost_InitScreen                      ; $67B7
@@ -4641,6 +6426,14 @@ Mode0E_State01::
     ret                                           ; $67F7
 
 
+
+; ================================================================================================================
+; Mode0E_State02
+; -- cross-references, generated from the code --
+; Calls: KittHost_NextTextByte, Vram_FillSafe
+; Writes: hState, wKittHost_TextStep_D946, wKittHost_TextStep_D947, wKittHost_TextStep_D948
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $02 of mode $0E (word 2 of Mode0E_StateTable)
 Mode0E_State02::
     ld hl, $9480                                  ; $67F8
@@ -4657,6 +6450,14 @@ Mode0E_State02::
     ret                                           ; $6815
 
 
+
+; ================================================================================================================
+; Mode0E_State03
+; -- cross-references, generated from the code --
+; Calls: KittHost_NextTextByte, KittHost_TextStep
+; Writes: hState
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $03 of mode $0E (word 3 of Mode0E_StateTable)
 Mode0E_State03::
     call KittHost_TextStep                        ; $6816
@@ -4667,6 +6468,14 @@ Mode0E_State03::
     ret                                           ; $681F
 
 
+
+; ================================================================================================================
+; Mode0E_State04
+; -- cross-references, generated from the code --
+; Calls: Object_CreateWithParam
+; Writes: hState
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $04 of mode $0E (word 4 of Mode0E_StateTable)
 Mode0E_State04::
     ld bc, $4890                                  ; $6820
@@ -4677,6 +6486,15 @@ Mode0E_State04::
     ret                                           ; $682D
 
 
+
+; ================================================================================================================
+; Mode0E_State05
+; -- cross-references, generated from the code --
+; Calls: KittHost_NextTextByte
+; Reads: wKeysNew
+; Writes: hState, wMode0E_State1E_D943, wSndSfx1
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $05 of mode $0E (word 5 of Mode0E_StateTable)
 Mode0E_State05::
     ld a, [wKeysNew]                              ; $682E
@@ -4697,6 +6515,14 @@ jr_007_6849:
     ret                                           ; $6849
 
 
+
+; ================================================================================================================
+; Mode0E_State06
+; -- cross-references, generated from the code --
+; Calls: Object_CreateWithParam
+; Writes: hState, wMenu07_CursorUpdate_D8F4
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $06 of mode $0E (word 6 of Mode0E_StateTable)
 Mode0E_State06::
     xor a                                         ; $684A
@@ -4712,6 +6538,14 @@ Mode0E_State06::
     ret                                           ; $6864
 
 
+
+; ================================================================================================================
+; Mode0E_State07
+; -- cross-references, generated from the code --
+; Calls: JumpTable_Inline
+; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $07 of mode $0E (word 7 of Mode0E_StateTable)
 Mode0E_State07::
     ld a, [wMode07_StateTable_D8E0]               ; $6865
@@ -4721,12 +6555,28 @@ Mode0E_State07::
     ldh a, [hMenuMode]                            ; $686C
     call JumpTable_Inline                         ; $686E
 
+
+; ================================================================================================================
+; Mode0E_State07_JumpTbl6871
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode0E_KittGamesHost_State08
 ; (trace/read_screens_kitty*.npz)
 Mode0E_State07_JumpTbl6871::
     dw KittHost_PayPuzzle
     dw KittHost_Text1C
 
+
+; ================================================================================================================
+; KittHost_PayPuzzle
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Object_CreateWithParam
+; Writes: hState
+; Takes the address of: wMode06_State0A_D896
+; Listed in: Mode0E_State07_JumpTbl6871
+; ================================================================================================================
 ; C: Kitts_CheckAfford $0025, then Kitts_Subtract $0025 (25 Kitts, the 15 puzzle)
 KittHost_PayPuzzle::
     ld de, $0025                                  ; $6875
@@ -4770,6 +6620,14 @@ jr_007_68a9:
     ld a, $18                                     ; $68BF
     jr jr_007_68c5                                ; $68C1
 
+
+; ================================================================================================================
+; KittHost_Text1C
+; -- cross-references, generated from the code --
+; Calls: Rng_Next
+; Writes: hState, wMode0E_State1E_D943
+; Listed in: Mode0E_State07_JumpTbl6871
+; ================================================================================================================
 ; C: $D943 = $1C, state 2
 KittHost_Text1C::
     ld a, $1c                                     ; $68C3
@@ -4786,6 +6644,14 @@ jr_007_68cd:
     ret                                           ; $68D0
 
 
+
+; ================================================================================================================
+; Mode0E_State08
+; -- cross-references, generated from the code --
+; Reads: wMode07_StateTable_D8E0
+; Writes: hState, wMode0E_State1E_D943
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $08 of mode $0E (word 8 of Mode0E_StateTable)
 Mode0E_State08::
     ld a, [wMode07_StateTable_D8E0]               ; $68D1
@@ -4801,6 +6667,15 @@ jr_007_68e1:
     ret                                           ; $68E1
 
 
+
+; ================================================================================================================
+; Mode0E_State09
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Object_CreateWithParam
+; Reads: wAlbum_SlotOp6D18_D932, wPuzzleDrawingsDone
+; Writes: hState, wMenu07_CursorUpdate_D8F4
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $09 of mode $0E (word 9 of Mode0E_StateTable)
 Mode0E_State09::
     xor a                                         ; $68E2
@@ -4850,6 +6725,14 @@ jr_007_6921:
     ret                                           ; $6933
 
 
+
+; ================================================================================================================
+; Mode0E_State0A
+; -- cross-references, generated from the code --
+; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Writes: hState, wMode0E_State1E_D943, wPuzzleKind
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $0A of mode $0E (word 10 of Mode0E_StateTable)
 Mode0E_State0A::
     ld a, [wMode07_StateTable_D8E0]               ; $6934
@@ -4867,6 +6750,13 @@ jr_007_6949:
     ret                                           ; $6949
 
 
+
+; ================================================================================================================
+; Mode0E_State0B
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $0B of mode $0E (word 11 of Mode0E_StateTable)
 Mode0E_State0B::
     ld b, $3c                                     ; $694A
@@ -4882,6 +6772,13 @@ jr_007_694c:
     ret                                           ; $6957
 
 
+
+; ================================================================================================================
+; Mode0E_State0C
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $0C of mode $0E (word 12 of Mode0E_StateTable)
 Mode0E_State0C::
     ld b, $3c                                     ; $6958
@@ -4897,6 +6794,14 @@ jr_007_695a:
     ret                                           ; $6965
 
 
+
+; ================================================================================================================
+; Mode0E_State10
+; -- cross-references, generated from the code --
+; Calls: Object_CreateWithParam
+; Writes: hState, wMenu07_CursorUpdate_D8F4
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $10 of mode $0E (word 16 of Mode0E_StateTable)
 Mode0E_State10::
     di                                            ; $6966
@@ -4914,6 +6819,14 @@ Mode0E_State10::
     ret                                           ; $6983
 
 
+
+; ================================================================================================================
+; Mode0E_State11
+; -- cross-references, generated from the code --
+; Calls: JumpTable_Inline
+; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $11 of mode $0E (word 17 of Mode0E_StateTable)
 Mode0E_State11::
     ld a, [wMode07_StateTable_D8E0]               ; $6984
@@ -4923,12 +6836,26 @@ Mode0E_State11::
     ldh a, [hMenuMode]                            ; $698B
     call JumpTable_Inline                         ; $698D
 
+
+; ================================================================================================================
+; Mode0E_State11_JumpTbl6990
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode0E_KittGamesHost_State03
 ; (trace/read_screens_kitty*.npz)
 Mode0E_State11_JumpTbl6990::
     dw KittHost_Text1C_B
     dw KittHost_StartPuzzle
 
+
+; ================================================================================================================
+; KittHost_Text1C_B
+; -- cross-references, generated from the code --
+; Writes: hState, wMode0E_State1E_D943
+; Listed in: Mode0E_State11_JumpTbl6990
+; ================================================================================================================
 ; C: $D943 = $1C, state 2
 KittHost_Text1C_B::
     ld a, $1c                                     ; $6994
@@ -4938,6 +6865,13 @@ KittHost_Text1C_B::
     ret                                           ; $699D
 
 
+
+; ================================================================================================================
+; KittHost_StartPuzzle
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Listed in: Mode0E_State11_JumpTbl6990
+; ================================================================================================================
 ; C: fade to mode $0F state $01 (the 15 puzzle)
 KittHost_StartPuzzle::
     ld b, MODE_FIFTEEN_PUZZLE                     ; $699E
@@ -4950,6 +6884,14 @@ jr_007_69a6:
     ret                                           ; $69A6
 
 
+
+; ================================================================================================================
+; Mode0E_State0D
+; -- cross-references, generated from the code --
+; Calls: Object_CreateWithParam
+; Writes: hState
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $0D of mode $0E (word 13 of Mode0E_StateTable)
 Mode0E_State0D::
     ld bc, $4890                                  ; $69A7
@@ -4960,6 +6902,16 @@ Mode0E_State0D::
     ret                                           ; $69B4
 
 
+
+; ================================================================================================================
+; Mode0E_State0E
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Object_CreateWithParam
+; Reads: wKeysNew, wMode0F_State0F_D93F, wMode10_State03_D940
+; Writes: hState, wSndSfx1
+; Takes the address of: wMode06_State0A_D896
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $0E of mode $0E (word 14 of Mode0E_StateTable)
 Mode0E_State0E::
     ld a, [wKeysNew]                              ; $69B5
@@ -4995,6 +6947,16 @@ jr_007_69ee:
     ret                                           ; $69EE
 
 
+
+; ================================================================================================================
+; Mode0E_State0F
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Reads: wMode07_StateTable_D8E0, wPuzzleDrawingsDone, wPuzzleKind
+; Writes: hState, wMode0E_State1E_D943, wPuzzleDrawingsDone
+; Takes the address of: wMode06_State0A_D896
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $0F of mode $0E (word 15 of Mode0E_StateTable)
 Mode0E_State0F::
     ld a, [wMode07_StateTable_D8E0]               ; $69EF
@@ -5044,6 +7006,14 @@ jr_007_6a3a:
     ret                                           ; $6A3A
 
 
+
+; ================================================================================================================
+; Mode0E_State12
+; -- cross-references, generated from the code --
+; Calls: Object_CreateWithParam
+; Writes: hState, wMenu07_CursorUpdate_D8F4
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $12 of mode $0E (word 18 of Mode0E_StateTable)
 Mode0E_State12::
     xor a                                         ; $6A3B
@@ -5059,6 +7029,14 @@ Mode0E_State12::
     ret                                           ; $6A55
 
 
+
+; ================================================================================================================
+; Mode0E_State13
+; -- cross-references, generated from the code --
+; Calls: JumpTable_Inline
+; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $13 of mode $0E (word 19 of Mode0E_StateTable)
 Mode0E_State13::
     ld a, [wMode07_StateTable_D8E0]               ; $6A56
@@ -5068,12 +7046,28 @@ Mode0E_State13::
     ldh a, [hMenuMode]                            ; $6A5D
     call JumpTable_Inline                         ; $6A5F
 
+
+; ================================================================================================================
+; Mode0E_State13_JumpTbl6A62
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode0E_KittGamesHost_State14
 ; (trace/read_screens_kitty*.npz)
 Mode0E_State13_JumpTbl6A62::
     dw KittHost_PayScratch
     dw KittHost_Text10
 
+
+; ================================================================================================================
+; KittHost_PayScratch
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Object_CreateWithParam
+; Writes: hState
+; Takes the address of: wMode06_State0A_D896
+; Listed in: Mode0E_State13_JumpTbl6A62
+; ================================================================================================================
 ; C: Kitts_CheckAfford $0010, then Kitts_Subtract $0010 (10 Kitts, the scratch card)
 KittHost_PayScratch::
     ld de, $0010                                  ; $6A66
@@ -5117,6 +7111,14 @@ jr_007_6a9a:
     ld a, $0c                                     ; $6AB0
     jr jr_007_6ab6                                ; $6AB2
 
+
+; ================================================================================================================
+; KittHost_Text10
+; -- cross-references, generated from the code --
+; Calls: Rng_Next
+; Writes: hState, wMode0E_State1E_D943
+; Listed in: Mode0E_State13_JumpTbl6A62
+; ================================================================================================================
 ; C: $D943 = $10, state 2
 KittHost_Text10::
     ld a, $10                                     ; $6AB4
@@ -5133,6 +7135,14 @@ jr_007_6abe:
     ret                                           ; $6AC1
 
 
+
+; ================================================================================================================
+; Mode0E_State14
+; -- cross-references, generated from the code --
+; Reads: wMode07_StateTable_D8E0
+; Writes: hState, wMode0E_State1E_D943
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $14 of mode $0E (word 20 of Mode0E_StateTable)
 Mode0E_State14::
     ld a, [wMode07_StateTable_D8E0]               ; $6AC2
@@ -5148,6 +7158,14 @@ jr_007_6ad2:
     ret                                           ; $6AD2
 
 
+
+; ================================================================================================================
+; Mode0E_State15
+; -- cross-references, generated from the code --
+; Calls: Object_CreateWithParam
+; Writes: hState
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $15 of mode $0E (word 21 of Mode0E_StateTable)
 Mode0E_State15::
     ld bc, $4890                                  ; $6AD3
@@ -5158,6 +7176,15 @@ Mode0E_State15::
     ret                                           ; $6AE0
 
 
+
+; ================================================================================================================
+; Mode0E_State16
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Reads: wKeysNew
+; Writes: wSndSfx1
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $16 of mode $0E (word 22 of Mode0E_StateTable)
 Mode0E_State16::
     ld a, [wKeysNew]                              ; $6AE1
@@ -5176,6 +7203,14 @@ jr_007_6af6:
     ret                                           ; $6AF6
 
 
+
+; ================================================================================================================
+; Mode0E_State1F
+; -- cross-references, generated from the code --
+; Calls: Object_CreateWithParam
+; Writes: hState, wMenu07_CursorUpdate_D8F4
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $1F of mode $0E (word 31 of Mode0E_StateTable)
 Mode0E_State1F::
     di                                            ; $6AF7
@@ -5193,6 +7228,14 @@ Mode0E_State1F::
     ret                                           ; $6B14
 
 
+
+; ================================================================================================================
+; Mode0E_State20
+; -- cross-references, generated from the code --
+; Calls: JumpTable_Inline
+; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $20 of mode $0E (word 32 of Mode0E_StateTable)
 Mode0E_State20::
     ld a, [wMode07_StateTable_D8E0]               ; $6B15
@@ -5202,12 +7245,26 @@ Mode0E_State20::
     ldh a, [hMenuMode]                            ; $6B1C
     call JumpTable_Inline                         ; $6B1E
 
+
+; ================================================================================================================
+; Mode0E_State20_JumpTbl6B21
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode0E_KittGamesHost_State03
 ; (trace/read_screens_kitty*.npz)
 Mode0E_State20_JumpTbl6B21::
     dw KittHost_Text10_B
     dw KittHost_StartScratch
 
+
+; ================================================================================================================
+; KittHost_Text10_B
+; -- cross-references, generated from the code --
+; Writes: hState, wMode0E_State1E_D943
+; Listed in: Mode0E_State20_JumpTbl6B21
+; ================================================================================================================
 ; C: $D943 = $10, state 2
 KittHost_Text10_B::
     ld a, $10                                     ; $6B25
@@ -5217,6 +7274,13 @@ KittHost_Text10_B::
     ret                                           ; $6B2E
 
 
+
+; ================================================================================================================
+; KittHost_StartScratch
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB
+; Listed in: Mode0E_State20_JumpTbl6B21
+; ================================================================================================================
 ; C: fade to mode $10 state $01 (the scratch card)
 KittHost_StartScratch::
     ld b, MODE_SCRATCH_CARD                       ; $6B2F
@@ -5229,6 +7293,14 @@ jr_007_6b37:
     ret                                           ; $6B37
 
 
+
+; ================================================================================================================
+; Mode0E_State18
+; -- cross-references, generated from the code --
+; Calls: Object_CreateWithParam
+; Writes: hState
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $18 of mode $0E (word 24 of Mode0E_StateTable)
 Mode0E_State18::
     ld bc, $4890                                  ; $6B38
@@ -5239,6 +7311,16 @@ Mode0E_State18::
     ret                                           ; $6B45
 
 
+
+; ================================================================================================================
+; Mode0E_State19
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Object_CreateWithParam
+; Reads: wKeysNew, wMode0F_State0F_D93F, wMode10_State03_D940
+; Writes: hState, wSndSfx1
+; Takes the address of: wMode06_State0A_D896
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $19 of mode $0E (word 25 of Mode0E_StateTable)
 Mode0E_State19::
     ld a, [wKeysNew]                              ; $6B46
@@ -5274,6 +7356,14 @@ jr_007_6b7f:
     ret                                           ; $6B7F
 
 
+
+; ================================================================================================================
+; Mode0E_State1A
+; -- cross-references, generated from the code --
+; Reads: wMode07_StateTable_D8E0
+; Writes: hState, wMode0E_State1E_D943
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $1A of mode $0E (word 26 of Mode0E_StateTable)
 Mode0E_State1A::
     ld a, [wMode07_StateTable_D8E0]               ; $6B80
@@ -5289,6 +7379,14 @@ jr_007_6b90:
     ret                                           ; $6B90
 
 
+
+; ================================================================================================================
+; Mode0E_State1D
+; -- cross-references, generated from the code --
+; Calls: Object_CreateWithParam
+; Writes: hState
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $1D of mode $0E (word 29 of Mode0E_StateTable)
 Mode0E_State1D::
     ld bc, $4890                                  ; $6B91
@@ -5299,6 +7397,15 @@ Mode0E_State1D::
     ret                                           ; $6B9E
 
 
+
+; ================================================================================================================
+; Mode0E_State1E
+; -- cross-references, generated from the code --
+; Calls: Rng_Next
+; Reads: wKeysNew
+; Writes: hState, wMode0E_State1E_D943, wSndSfx1
+; Listed in: Mode0E_StateTable
+; ================================================================================================================
 ; C: handler of state $1E of mode $0E (word 30 of Mode0E_StateTable)
 Mode0E_State1E::
     ld a, [wKeysNew]                              ; $6B9F
@@ -5332,6 +7439,14 @@ jr_007_6bc8:
     ret                                           ; $6BC8
 
 
+
+; ================================================================================================================
+; Mode0E_KittGamesHost
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; C: ModeTable entry $0E: BGB screens 0E:03-16 (the host who asks for the Kitts of the scratch card and the 15 puzzle)
 Mode0E_KittGamesHost::
     ldh a, [hState]                               ; $6BC9
@@ -5340,6 +7455,13 @@ Mode0E_KittGamesHost::
     jp Far_Return                                 ; $6BD1
 
 
+
+; ================================================================================================================
+; Mode0E_StateTable
+; -- cross-references, generated from the code --
+; Data: 66 bytes
+; Address taken by: Mode0E_KittGamesHost
+; ================================================================================================================
 ; C: state table of mode $0E, read by $0189 with hFF8E
 Mode0E_StateTable::
     dw Mode0E_State00
@@ -5376,6 +7498,16 @@ Mode0E_StateTable::
     dw Mode0E_State1F
     dw Mode0E_State20
 
+
+; ================================================================================================================
+; Mode04_State00
+; -- cross-references, generated from the code --
+; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Mode_SaveReturnD8F2, Object_Create,
+;     Serial_SetFarCallback
+; Reads: wMode04_State01_D8F8
+; Writes: wMenu07_CursorUpdate_D8F4, wSndMusicReq
+; Listed in: Mode04_StateTable
+; ================================================================================================================
 ; C: handler of state $00 of mode $04 (word 0 of Mode04_StateTable)
 Mode04_State00::
     di                                            ; $6C16
@@ -5422,6 +7554,16 @@ Mode04_State00::
     ret                                           ; $6C7A
 
 
+
+; ================================================================================================================
+; Mode04_State01
+; -- cross-references, generated from the code --
+; Calls: Fade_GoToB, Message_Show
+; Reads: hMenuMode, hMenuState, wAlbum_SlotOp6D18_D932, wKeysNew, wMenu07_CursorUpdate_D8F4,
+;     wMode07_StateTable_D8E0
+; Writes: hMode, hState, wMode04_State01_D8F8, wMode0E_State1E_D943, wSndSfx3
+; Listed in: Mode04_StateTable
+; ================================================================================================================
 ; C: handler of state $01 of mode $04 (word 1 of Mode04_StateTable)
 Mode04_State01::
     ld a, [wMode07_StateTable_D8E0]               ; $6C7B
@@ -5476,6 +7618,14 @@ jr_007_6cc6:
     ret                                           ; $6CC6
 
 
+
+; ================================================================================================================
+; Mode04_PlayMenu
+; -- cross-references, generated from the code --
+; Calls: JumpTable_ByA
+; Reads: hState
+; Listed in: ModeTable
+; ================================================================================================================
 ; C: ModeTable entry $04: BGB screen 04:01 (scratch card / 15 puzzle / slide show / Strawberry Channel)
 Mode04_PlayMenu::
     ldh a, [hState]                               ; $6CC7
@@ -5484,6 +7634,12 @@ Mode04_PlayMenu::
     jp Far_Return                                 ; $6CCF
 
 
+
+; ================================================================================================================
+; Mode04_StateTable
+; -- cross-references, generated from the code --
+; Address taken by: Mode04_PlayMenu
+; ================================================================================================================
 ; C: state table of mode $04, read by $0189 with hFF8E
 Mode04_StateTable::
     dw Mode04_State00

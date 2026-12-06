@@ -4,49 +4,126 @@
 
 SECTION "ROM Bank $029", ROMX[$4000], BANK[$29]
 
+
+; ================================================================================================================
+; Credits_ScrollRowTbl
+; -- cross-references, generated from the code --
+; Data: binary (6848 bytes, INCBIN)
+; Address taken by: ScrollEngine_Sub1_FetchRow
+; ================================================================================================================
 ; C: 214 records of 32 bytes (5-byte header + tile numbers, $FF/$FE = blank): the English staff roll;
 ; ScrollEngine_Sub1_FetchRow loads bank $29 at $4000 + row*32 (ScrollEngine_RowToOffset); the Japanese table at the
 ; same address has 234 rows
 Credits_ScrollRowTbl::
     INCBIN "data/bank_29/Credits_ScrollRowTbl.bin" ; $4000, 6848 bytes
+
+; ================================================================================================================
+; Credits_ScrollRowTbl_ZeroRows
+; -- cross-references, generated from the code --
+; Data: binary (1344 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 42 zero records after the 214 rows (29:5AC0-6000); read past the end of the table in forced runs, so not padding
 Credits_ScrollRowTbl_ZeroRows::
     INCBIN "data/bank_29/Credits_ScrollRowTbl_ZeroRows.bin" ; $5AC0, 1344 bytes
+
+; ================================================================================================================
+; Gfx_29_6000_StockFace6_Expr0
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 6, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 6/0); not in the Japanese ROM;
 ; used as: Run! Run! Run!, first face option (Run_CharacterToGfxIndex_Tbl72C6 = 6, 3, 8)
 Gfx_29_6000_StockFace6_Expr0::
     INCBIN "data/bank_29/Gfx_29_6000_StockFace6_Expr0.2bpp" ; $6000, 896 bytes
+
+; ================================================================================================================
+; Gfx_29_6380_StockFace6_Expr1
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 6, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 6/1); not in the Japanese ROM;
 ; used as: Run! Run! Run!, first face option (Run_CharacterToGfxIndex_Tbl72C6 = 6, 3, 8)
 Gfx_29_6380_StockFace6_Expr1::
     INCBIN "data/bank_29/Gfx_29_6380_StockFace6_Expr1.2bpp" ; $6380, 896 bytes
+
+; ================================================================================================================
+; Gfx_29_6700_StockFace6_Expr2
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 6, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 6/2); not in the Japanese ROM;
 ; used as: Run! Run! Run!, first face option (Run_CharacterToGfxIndex_Tbl72C6 = 6, 3, 8)
 Gfx_29_6700_StockFace6_Expr2::
     INCBIN "data/bank_29/Gfx_29_6700_StockFace6_Expr2.2bpp" ; $6700, 896 bytes
+
+; ================================================================================================================
+; Gfx_29_6A80_StockFace6_Expr3
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 6, expression 3 (StockFace_GfxTbl entry 6/3; $380 B): the face shown when the ball is missed
 ; (Mode20_State06_GameOver: Ball_LoadGfx8D80 with C = 3); not in the Japanese ROM
 Gfx_29_6A80_StockFace6_Expr3::
     INCBIN "data/bank_29/Gfx_29_6A80_StockFace6_Expr3.2bpp" ; $6A80, 896 bytes
+
+; ================================================================================================================
+; Gfx_29_6E00_StockFace7_Expr0
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 7, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 7/0); not in the Japanese ROM;
 ; used as: Ball, second face option, the drawn heads (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8); the owner's "default Ball
 ; head" in bank $29
 Gfx_29_6E00_StockFace7_Expr0::
     INCBIN "data/bank_29/Gfx_29_6E00_StockFace7_Expr0.2bpp" ; $6E00, 896 bytes
+
+; ================================================================================================================
+; Gfx_29_7180_StockFace7_Expr1
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 7, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 7/1); not in the Japanese ROM;
 ; used as: Ball, second face option, the drawn heads (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8); the owner's "default Ball
 ; head" in bank $29
 Gfx_29_7180_StockFace7_Expr1::
     INCBIN "data/bank_29/Gfx_29_7180_StockFace7_Expr1.2bpp" ; $7180, 896 bytes
+
+; ================================================================================================================
+; Gfx_29_7500_StockFace7_Expr2
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 7, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 7/2); not in the Japanese ROM;
 ; used as: Ball, second face option, the drawn heads (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8); the owner's "default Ball
 ; head" in bank $29
 Gfx_29_7500_StockFace7_Expr2::
     INCBIN "data/bank_29/Gfx_29_7500_StockFace7_Expr2.2bpp" ; $7500, 896 bytes
+
+; ================================================================================================================
+; Gfx_29_7880_StockFace7_Expr3
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
+; Listed in: StockFace_GfxTbl
+; ================================================================================================================
 ; C: stock face set 7, expression 3 (StockFace_GfxTbl entry 7/3; $380 B): the face shown when the ball is missed
 ; (Mode20_State06_GameOver: Ball_LoadGfx8D80 with C = 3); not in the Japanese ROM
 Gfx_29_7880_StockFace7_Expr3::
     INCBIN "data/bank_29/Gfx_29_7880_StockFace7_Expr3.2bpp" ; $7880, 896 bytes
+
+; ================================================================================================================
+; DjPresetTune0_29_7C00
+; -- cross-references, generated from the code --
+; Data: 89 bytes
+; Listed in: DjEd_SetFieldCursor_Tbl6257
+; ================================================================================================================
 ; C: entry 0 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
 ; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
 ; ...), here they moved to the end of the bank, after the stock faces
@@ -141,6 +218,13 @@ DjPresetTune0_29_7C00::
     db $00
     db $78
 
+
+; ================================================================================================================
+; DjPresetTune1_29_7C59
+; -- cross-references, generated from the code --
+; Data: 89 bytes
+; Listed in: DjEd_SetFieldCursor_Tbl6257
+; ================================================================================================================
 ; C: entry 1 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
 ; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
 ; ...), here they moved to the end of the bank, after the stock faces
@@ -235,6 +319,13 @@ DjPresetTune1_29_7C59::
     db $4b
     db $78
 
+
+; ================================================================================================================
+; DjPresetTune4_29_7CB2
+; -- cross-references, generated from the code --
+; Data: 89 bytes
+; Listed in: DjEd_SetFieldCursor_Tbl6257
+; ================================================================================================================
 ; C: entry 4 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
 ; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
 ; ...), here they moved to the end of the bank, after the stock faces
@@ -329,6 +420,13 @@ DjPresetTune4_29_7CB2::
     db $00
     db $3c
 
+
+; ================================================================================================================
+; DjPresetTune3_29_7D0B
+; -- cross-references, generated from the code --
+; Data: 89 bytes
+; Listed in: DjEd_SetFieldCursor_Tbl6257
+; ================================================================================================================
 ; C: entry 3 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
 ; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
 ; ...), here they moved to the end of the bank, after the stock faces
@@ -423,6 +521,12 @@ DjPresetTune3_29_7D0B::
     db $28
     db $3c
 
+
+; ================================================================================================================
+; DjPresetTune2_29_7D64
+; -- cross-references, generated from the code --
+; Listed in: DjEd_SetFieldCursor_Tbl6257
+; ================================================================================================================
 ; C: entry 2 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
 ; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
 ; ...), here they moved to the end of the bank, after the stock faces

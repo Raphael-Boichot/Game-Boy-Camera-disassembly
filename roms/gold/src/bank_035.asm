@@ -4,57 +4,182 @@
 
 SECTION "ROM Bank $035", ROMX[$4000], BANK[$35]
 
+
+; ================================================================================================================
+; Border09_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 9 of Border_SrcTbl (08:511F)
 Border09_Tiles::
     INCBIN "data/bank_35/Border09_Tiles.2bpp" ; $4000, 1536 bytes
+
+; ================================================================================================================
+; Border09_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 9 of Border_SrcTbl (08:511F)
 Border09_Map::
     INCBIN "data/bank_35/Border09_Map.tilemap" ; $4600, 136 bytes
+
+; ================================================================================================================
+; Border10_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 10 of Border_SrcTbl (08:511F)
 Border10_Tiles::
     INCBIN "data/bank_35/Border10_Tiles.2bpp" ; $4688, 1536 bytes
+
+; ================================================================================================================
+; Border10_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 10 of Border_SrcTbl (08:511F)
 Border10_Map::
     INCBIN "data/bank_35/Border10_Map.tilemap" ; $4C88, 136 bytes
+
+; ================================================================================================================
+; Border11_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 11 of Border_SrcTbl (08:511F)
 Border11_Tiles::
     INCBIN "data/bank_35/Border11_Tiles.2bpp" ; $4D10, 1536 bytes
+
+; ================================================================================================================
+; Border11_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 11 of Border_SrcTbl (08:511F)
 Border11_Map::
     INCBIN "data/bank_35/Border11_Map.tilemap" ; $5310, 136 bytes
+
+; ================================================================================================================
+; Border12_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 12 of Border_SrcTbl (08:511F)
 Border12_Tiles::
     INCBIN "data/bank_35/Border12_Tiles.2bpp" ; $5398, 1536 bytes
+
+; ================================================================================================================
+; Border12_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 12 of Border_SrcTbl (08:511F)
 Border12_Map::
     INCBIN "data/bank_35/Border12_Map.tilemap" ; $5998, 136 bytes
+
+; ================================================================================================================
+; Border13_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 13 of Border_SrcTbl (08:511F)
 Border13_Tiles::
     INCBIN "data/bank_35/Border13_Tiles.2bpp" ; $5A20, 1536 bytes
+
+; ================================================================================================================
+; Border13_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 13 of Border_SrcTbl (08:511F)
 Border13_Map::
     INCBIN "data/bank_35/Border13_Map.tilemap" ; $6020, 136 bytes
+
+; ================================================================================================================
+; Border14_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 14 of Border_SrcTbl (08:511F)
 Border14_Tiles::
     INCBIN "data/bank_35/Border14_Tiles.2bpp" ; $60A8, 1536 bytes
+
+; ================================================================================================================
+; Border14_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 14 of Border_SrcTbl (08:511F)
 Border14_Map::
     INCBIN "data/bank_35/Border14_Map.tilemap" ; $66A8, 136 bytes
+
+; ================================================================================================================
+; Border15_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 15 of Border_SrcTbl (08:511F)
 Border15_Tiles::
     INCBIN "data/bank_35/Border15_Tiles.2bpp" ; $6730, 1536 bytes
+
+; ================================================================================================================
+; Border15_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 15 of Border_SrcTbl (08:511F)
 Border15_Map::
     INCBIN "data/bank_35/Border15_Map.tilemap" ; $6D30, 136 bytes
+
+; ================================================================================================================
+; Border16_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 16 of Border_SrcTbl (08:511F)
 Border16_Tiles::
     INCBIN "data/bank_35/Border16_Tiles.2bpp" ; $6DB8, 1536 bytes
+
+; ================================================================================================================
+; Border16_Map
+; -- cross-references, generated from the code --
+; Data: tile map, 136 bytes (136 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 16 of Border_SrcTbl (08:511F)
 Border16_Map::
     INCBIN "data/bank_35/Border16_Map.tilemap" ; $73B8, 136 bytes
+
+; ================================================================================================================
+; Border17_Tiles
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 17 of Border_SrcTbl (08:511F)
 Border17_Tiles::
     INCBIN "data/bank_35/Border17_Tiles.2bpp" ; $7440, 1536 bytes
+
+; ================================================================================================================
+; Border17_Map
+; -- cross-references, generated from the code --
+; Listed in: Border_SrcTbl
+; ================================================================================================================
 ; C: entry 17 of Border_SrcTbl (08:511F)
 Border17_Map::
     db $00, $01, $02, $03, $04, $05, $06, $07

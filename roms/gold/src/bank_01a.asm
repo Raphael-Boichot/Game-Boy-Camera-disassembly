@@ -4,30 +4,71 @@
 
 SECTION "ROM Bank $01a", ROMX[$4000], BANK[$1a]
 
+
+; ================================================================================================================
+; Gfx_1A_4000_Mode1F_State04_PerformanceSetup
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 214 tiles (3424 bytes, INCBIN)
+; Copied by: Mode1F_State04_PerformanceSetup (to $8000, $0d80 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State04_PerformanceSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the bytes changed but ...
 Gfx_1A_4000_Mode1F_State04_PerformanceSetup::
     INCBIN "data/bank_1a/Gfx_1A_4000_Mode1F_State04_PerformanceSetup.2bpp" ; $4000, 3424 bytes
+
+; ================================================================================================================
+; Gfx_1A_4D60_DjPerf_DrawTempo
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
+; Address taken by: DjPerf_DrawLevelDigit, DjPerf_DrawTempo
+; ================================================================================================================
 ; C: digit table: DjPerf_DrawTempo (05:56F4) and DjPerf_DrawLevelDigit copy 16 bytes (1 tile) from $4D60 + digit x 16;
 ; 10 entries = 4D60-4E00, rendered as the digits 0-9; was followed by Gfx_1A_4D80_DjPerf_DrawTempo_Aux
 Gfx_1A_4D60_DjPerf_DrawTempo::
     INCBIN "data/bank_1a/Gfx_1A_4D60_DjPerf_DrawTempo.2bpp" ; $4D60, 160 bytes
+
+; ================================================================================================================
+; Gfx_1A_4E00_Mode1F_State05_Performance
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 42 tiles (672 bytes, INCBIN)
+; Copied by: Mode1F_State05_Performance (to $8d60, $02a0 bytes)
+; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State05_Performance (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 672
 ; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz, first read in mode ...
 Gfx_1A_4E00_Mode1F_State05_Performance::
     INCBIN "data/bank_1a/Gfx_1A_4E00_Mode1F_State05_Performance.2bpp" ; $4E00, 672 bytes
+
+; ================================================================================================================
+; Gfx_1A_50A0_Mode20_State00_MenuInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State06_SavePanel (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 192
 ; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); ...
 Gfx_1A_50A0_Mode20_State00_MenuInit::
     INCBIN "data/bank_1a/Gfx_1A_50A0_Mode20_State00_MenuInit.2bpp" ; $50A0, 192 bytes
+
+; ================================================================================================================
+; TileGap_1A_5160
+; -- cross-references, generated from the code --
+; Data: binary (34 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: 34 bytes of tile pieces (by eye) after the block 1A:50A0 that Mode1F_State06_SavePanel copies and before 1A:5182;
 ; bytes equal to the Japanese ones; nothing in the code points to it (no instruction operand with its address after a
 ; load of its bank, no table word, no copy whose range covers it; ...
 TileGap_1A_5160::
     INCBIN "data/bank_1a/TileGap_1A_5160.bin" ; $5160, 34 bytes
+
+; ================================================================================================================
+; Gfx_1A_5182_Unref
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
 ; Owner (review page, 2026-10-13): graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never
 ; loaded; that something is never used rests on the absence of evidence (the ...
@@ -42,16 +83,36 @@ Gfx_1A_5182_Unref::
     ; padding
     ds $24, $00
 
+
+; ================================================================================================================
+; Gfx_1A_5200_Mode08_State03_CardInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode08_State03_CardInit (to $9000, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State03_CardInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
 ; Mode08_State03_CardInit reads them in this build (coverage call site ...
 Gfx_1A_5200_Mode08_State03_CardInit::
     INCBIN "data/bank_1a/Gfx_1A_5200_Mode08_State03_CardInit.2bpp" ; $5200, 2048 bytes
+
+; ================================================================================================================
+; Gfx_1A_5A00_Mode08_State03_CardInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode08_State03_CardInit (to $8800, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State03_CardInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
 ; Mode08_State03_CardInit reads them in this build (coverage call site ...
 Gfx_1A_5A00_Mode08_State03_CardInit::
     INCBIN "data/bank_1a/Gfx_1A_5A00_Mode08_State03_CardInit.2bpp" ; $5A00, 2048 bytes
+
+; ================================================================================================================
+; Gfx_1A_6200_Mode08_State03_CardInit
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State03_CardInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1A_6200_Mode08_State03_CardInit::
@@ -81,34 +142,82 @@ Gfx_1A_6200_Mode08_State03_CardInit::
     ; padding
     ds $a0, $00
 
+
+; ================================================================================================================
+; Gfx_1A_6400_Mode20_State00_MenuInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode20_State00_MenuInit (to $9000, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode20_State00_MenuInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 6 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1A_6400_Mode20_State00_MenuInit::
     INCBIN "data/bank_1a/Gfx_1A_6400_Mode20_State00_MenuInit.2bpp" ; $6400, 2048 bytes
+
+; ================================================================================================================
+; Gfx_1A_6C00_Mode20_State00_MenuInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode20_State00_MenuInit (to $8800, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode20_State00_MenuInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 6 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
 ; Mode20_State00_MenuInit reads them in this build (coverage call site ...
 Gfx_1A_6C00_Mode20_State00_MenuInit::
     INCBIN "data/bank_1a/Gfx_1A_6C00_Mode20_State00_MenuInit.2bpp" ; $6C00, 2048 bytes
+
+; ================================================================================================================
+; Gfx_1A_7400_Mode20_State00_MenuInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
+; Copied by: Mode20_State00_MenuInit (to $8000, $0200 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode20_State00_MenuInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 6 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
 ; Mode20_State00_MenuInit reads them in this build (coverage call site ...
 Gfx_1A_7400_Mode20_State00_MenuInit::
     INCBIN "data/bank_1a/Gfx_1A_7400_Mode20_State00_MenuInit.2bpp" ; $7400, 512 bytes
+
+; ================================================================================================================
+; Gfx_1A_7600_Album_ShowPageScreenB
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 105 tiles (1680 bytes, INCBIN)
+; Copied by: Album_LoadBorderScreen (to $8900, $0700 bytes), Album_ShowPageScreenB (to $8900, $0700 bytes)
+; ================================================================================================================
 ; C: far pointer loaded by Album_LoadBorderScreen, Album_ShowPageScreenB (ld a,BANK; ld hl,ADDR; call banked copy/far
 ; call); length 1792 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 71 replay(s) of the organic corpus,
 ; modes 09 0A (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed ...
 Gfx_1A_7600_Album_ShowPageScreenB::
     INCBIN "data/bank_1a/Gfx_1A_7600_Album_ShowPageScreenB.2bpp" ; $7600, 1680 bytes
+
+; ================================================================================================================
+; Gfx_1A_7C90_Album_ShowPageScreenB_ArrowGlyph
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: two 8 x 8 tiles that make one 16 x 8 px glyph (a small arrow: a triangle over a dash tail, by eye) between the
 ; two choice icons of the Right page of the photo-option menu. Album_ShowPageScreenB (04:6E3D, copy site 04:6E61)
 ; copies 1A:7600-7CFF to $8900, so the two tiles sit in VRAM at $8F90 / $8FA0 ...
 Gfx_1A_7C90_Album_ShowPageScreenB_ArrowGlyph::
     INCBIN "data/bank_1a/Gfx_1A_7C90_Album_ShowPageScreenB_ArrowGlyph.2bpp" ; $7C90, 32 bytes
+
+; ================================================================================================================
+; Gfx_1A_7600_Album_ShowPageScreenB_Cont
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 13 tiles (208 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: continues Gfx_1A_7600_Album_ShowPageScreenB (after the arrow glyph at 1A:7C90). L3 pass 2026-10-26: read in BGB
 ; in 71 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1A_7600_Album_ShowPageScreenB_Cont::
     INCBIN "data/bank_1a/Gfx_1A_7600_Album_ShowPageScreenB_Cont.2bpp" ; $7CB0, 208 bytes
+
+; ================================================================================================================
+; Unused_TCRF_PhotoOption_BCancel_Gfx
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: TCRF unused graphic "B CANCEL" (circled B + the word CANCEL, 6 tiles): exact match of the TCRF image (2x upscale,
 ; 0 differing pixels of 384); never on screen in any replay and never read in an organic run (README 16.24); evidence
 ; I (2026-11-02): the name says it is unused / never loaded; that ...
@@ -123,6 +232,12 @@ Unused_TCRF_PhotoOption_BCancel_Gfx::
     ; padding
     ds $20, $00
 
+
+; ================================================================================================================
+; Gfx_1A_7E00_Unref
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
 ; Owner (review page, 2026-10-13): graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never
 ; loaded; that something is never used rests on the absence of evidence (the ...

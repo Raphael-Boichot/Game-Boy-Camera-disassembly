@@ -4,11 +4,25 @@
 
 SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
 
+
+; ================================================================================================================
+; Mode1F_DjEditor
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 1F: D.J. (TRIPY-H) music editor
 Mode1F_DjEditor::
     ld a, [wState]                                ; $4000
     rst Rst18_JumpTable                           ; $4003
 
+
+; ================================================================================================================
+; Mode1F_StateTable
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 13 states; L3 dispatch: Mode_Table entry $1F points to 05:4000, whose ld a,[wState] / rst $18 is followed by this
 ; table
 Mode1F_StateTable::
@@ -26,6 +40,15 @@ Mode1F_StateTable::
     dw Mode1F_State0B_PageNoise
     dw Mode1F_State0C_Restart
 
+
+; ================================================================================================================
+; Mode1F_State00_TitleInit
+; -- cross-references, generated from the code --
+; Calls: Dj_LoadTune_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn
+; Reads: wGamefacePresent, wSavedTunePresent
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wStartPerformerSet, wStartTuneSource
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: title screen graphics; music; performer / source defaults
 Mode1F_State00_TitleInit::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $401E
@@ -67,6 +90,15 @@ jr_005_405e:
     ret                                           ; $4091
 
 
+
+; ================================================================================================================
+; Mode1F_State01_MenuSource
+; -- cross-references, generated from the code --
+; Calls: DjTitle_DrawMenu1, DjTitle_DrawSongNumber, DjTitle_ReadSourceKeys
+; Reads: hKeysNew, wSavedTunePresent, wStartTuneSource
+; Writes: wMode
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: start menu 1: source of the tune (factory songs / blank / saved)
 Mode1F_State01_MenuSource::
     call DjTitle_ReadSourceKeys                   ; $4092
@@ -114,6 +146,14 @@ jr_005_40cb:
     ret                                           ; $40E5
 
 
+
+; ================================================================================================================
+; DjTitle_ReadSourceKeys
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State01_MenuSource
+; Reads: hKeysNewRepeat, wStartTuneSource
+; Writes: wStartTuneSource
+; ================================================================================================================
 ; C: Left / Right changes start_menu_1 (0..2; saved only if present)
 DjTitle_ReadSourceKeys::
     ldh a, [hKeysNewRepeat]                       ; $40E6
@@ -143,6 +183,13 @@ jr_005_40fc:
     ret                                           ; $4106
 
 
+
+; ================================================================================================================
+; DjTitle_DrawMenu1
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State01_MenuSource
+; Calls: DjTitle_DrawArrowLeft, DjTitle_DrawArrowRight, DjTitle_DrawPerformer, DjTitle_DrawSourceSprite
+; ================================================================================================================
 ; C
 DjTitle_DrawMenu1::
     call DjTitle_DrawSourceSprite                 ; $4107
@@ -152,6 +199,15 @@ DjTitle_DrawMenu1::
     ret                                           ; $4113
 
 
+
+; ================================================================================================================
+; DjTitle_DrawSourceSprite
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu1
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: hFrameCounter
+; Takes the address of: wStartTuneSource
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -169,6 +225,14 @@ DjTitle_DrawSourceSprite::
     ret                                           ; $4129
 
 
+
+; ================================================================================================================
+; DjTitle_DrawArrowLeft
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu1
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: hFrameCounter, wStartTuneSource
+; ================================================================================================================
 ; C: left arrow of the tune-source selector ($D9D5 = 0 factory songs / 1 blank / 2 saved): drawn when $D9D5 >= 1 at x
 ; = $13 (value 1) or $2B (value 2), y = $59, meta $60 + frame; the sprite alternates between two frames every 4 frames
 ; ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B; C: the routine is ...
@@ -192,6 +256,14 @@ jr_005_4137:
     ret                                           ; $4144
 
 
+
+; ================================================================================================================
+; DjTitle_DrawArrowRight
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu1
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: hFrameCounter, wStartTuneSource
+; ================================================================================================================
 ; C: right arrow of the tune-source selector: drawn when $D9D5 < 2 at x = $2D (value 0) or $45 (value 1), y = $59,
 ; meta $5E + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through
 ; Oam_AddMeta_B02_6E4B; C: the routine is executed in this build's coverage run and at most ...
@@ -216,6 +288,14 @@ jr_005_4154:
     ret                                           ; $4161
 
 
+
+; ================================================================================================================
+; DjTitle_DrawPerformer
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu1
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: wStartPerformerSet
+; ================================================================================================================
 ; C: performer sprite from start_menu_performer_character. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz); C: the routine is
 ; executed in this build's coverage run and at most a quarter of its Japanese ...
@@ -227,6 +307,15 @@ DjTitle_DrawPerformer::
     ret                                           ; $416D
 
 
+
+; ================================================================================================================
+; Mode1F_State02_MenuSong
+; -- cross-references, generated from the code --
+; Calls: DjTitle_DrawMenu2, DjTitle_ReadSongKeys
+; Reads: hKeysNew
+; Takes the address of: wState
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: start menu 2: factory song number (4 songs)
 Mode1F_State02_MenuSong::
     call DjTitle_ReadSongKeys                     ; $416E
@@ -250,6 +339,15 @@ jr_005_4186:
     ret                                           ; $4194
 
 
+
+; ================================================================================================================
+; DjTitle_ReadSongKeys
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State02_MenuSong
+; Calls: DjTitle_DrawSongNumber
+; Reads: hKeysNewRepeat, wStartFactorySong
+; Writes: wStartFactorySong
+; ================================================================================================================
 ; C
 DjTitle_ReadSongKeys::
     ldh a, [hKeysNewRepeat]                       ; $4195
@@ -280,6 +378,14 @@ jr_005_41ab:
     ret                                           ; $41B8
 
 
+
+; ================================================================================================================
+; DjTitle_DrawMenu2
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State02_MenuSong
+; Calls: DjTitle_DrawArrowDown2, DjTitle_DrawArrowUp2, DjTitle_DrawFrame2, DjTitle_DrawPerformer2,
+;     DjTitle_DrawSourceSprite2
+; ================================================================================================================
 ; C
 DjTitle_DrawMenu2::
     call DjTitle_DrawFrame2                       ; $41B9
@@ -290,6 +396,13 @@ DjTitle_DrawMenu2::
     ret                                           ; $41C8
 
 
+
+; ================================================================================================================
+; DjTitle_DrawFrame2
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu2
+; Calls: Oam_AddMeta_B02_6F16
+; ================================================================================================================
 ; C: two sprites $6E / $6F. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
 ; the core emulator (coverage/results/merged_state/cov.npz); C: called from an instruction that the port pairs with a
 ; Japanese call to the Japanese routine (same callee, same context)
@@ -303,6 +416,14 @@ DjTitle_DrawFrame2::
     ret                                           ; $41D9
 
 
+
+; ================================================================================================================
+; DjTitle_DrawArrowUp2
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu2
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: hFrameCounter, wStartFactorySong
+; ================================================================================================================
 ; C: up arrow of the factory-song selector ($D9D6 = 0-3): drawn when $D9D6 >= 1 at x = $3E, y = $54, meta $6A + frame;
 ; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B; C: the
 ; routine is executed in this build's coverage run and at most a quarter of ...
@@ -321,6 +442,14 @@ DjTitle_DrawArrowUp2::
     ret                                           ; $41F0
 
 
+
+; ================================================================================================================
+; DjTitle_DrawArrowDown2
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu2
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: hFrameCounter, wStartFactorySong
+; ================================================================================================================
 ; C: down arrow of the factory-song selector: drawn when $D9D6 < 3 at x = $4E, y = $54, meta $6C + frame; the sprite
 ; alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B; C: the routine is
 ; executed in this build's coverage run and at most a quarter of its Japanese ...
@@ -339,6 +468,14 @@ DjTitle_DrawArrowDown2::
     ret                                           ; $4207
 
 
+
+; ================================================================================================================
+; DjTitle_DrawSourceSprite2
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu2
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: wStartTuneSource
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -351,6 +488,14 @@ DjTitle_DrawSourceSprite2::
     ret                                           ; $4215
 
 
+
+; ================================================================================================================
+; DjTitle_DrawPerformer2
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu2
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: wStartPerformerSet
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -362,6 +507,14 @@ DjTitle_DrawPerformer2::
     ret                                           ; $4221
 
 
+
+; ================================================================================================================
+; DjTitle_DrawSongNumber
+; -- cross-references, generated from the code --
+; Called by: DjTitle_ReadSongKeys, Mode1F_State01_MenuSource, Mode1F_State03_MenuPerformer
+; Calls: DjTitle_LoadNumeralTile
+; Reads: wStartFactorySong
+; ================================================================================================================
 ; C: song number as two numeral tiles at $8800
 DjTitle_DrawSongNumber::
     ld a, [wStartFactorySong]                     ; $4222
@@ -383,6 +536,13 @@ jr_005_4231:
     call DjTitle_LoadNumeralTile                  ; $4236
     pop af                                        ; $4239
 
+
+; ================================================================================================================
+; DjTitle_LoadNumeralTile
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawSongNumber
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: 32-byte numeral tile from 10:7400
 DjTitle_LoadNumeralTile::
     swap a                                        ; $423A
@@ -398,6 +558,17 @@ DjTitle_LoadNumeralTile::
     ret                                           ; $424F
 
 
+
+; ================================================================================================================
+; Mode1F_State03_MenuPerformer
+; -- cross-references, generated from the code --
+; Calls: Dj_LoadTune_Far, DjEd_ResetCursors, DjEd_SetFieldCursor, DjSnd_BuildWaveStaging, DjSnd_LoadWaveRam,
+;     DjTitle_DrawMenu3, DjTitle_DrawSongNumber, DjTitle_ReadPerformerKeys
+; Reads: hKeysNew, wStartFactorySong, wStartTuneSource
+; Writes: hFarcallAArg, wDirtyFlag
+; Takes the address of: wState
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: start menu 3: performer character; A loads the tune and starts the editor
 Mode1F_State03_MenuPerformer::
     call DjTitle_ReadPerformerKeys                ; $4250
@@ -467,6 +638,14 @@ jr_005_42c5:
     ret                                           ; $42CA
 
 
+
+; ================================================================================================================
+; DjTitle_ReadPerformerKeys
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State03_MenuPerformer
+; Reads: hKeysNewRepeat, wStartPerformerSet
+; Writes: wStartPerformerSet
+; ================================================================================================================
 ; C
 DjTitle_ReadPerformerKeys::
     ldh a, [hKeysNewRepeat]                       ; $42CB
@@ -496,6 +675,14 @@ jr_005_42e1:
     ret                                           ; $42EB
 
 
+
+; ================================================================================================================
+; DjTitle_DrawMenu3
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State03_MenuPerformer
+; Calls: DjTitle_DrawArrowLeft3, DjTitle_DrawArrowRight3, DjTitle_DrawFrame3, DjTitle_DrawPerformerBlink,
+;     DjTitle_DrawSourceSprite3
+; ================================================================================================================
 ; C
 DjTitle_DrawMenu3::
     call DjTitle_DrawSourceSprite3                ; $42EC
@@ -506,6 +693,14 @@ DjTitle_DrawMenu3::
     ret                                           ; $42FB
 
 
+
+; ================================================================================================================
+; DjTitle_DrawSourceSprite3
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu3
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: wStartTuneSource
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -518,6 +713,15 @@ DjTitle_DrawSourceSprite3::
     ret                                           ; $4309
 
 
+
+; ================================================================================================================
+; DjTitle_DrawPerformerBlink
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu3
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: hFrameCounter
+; Takes the address of: wStartPerformerSet
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -538,6 +742,14 @@ jr_005_4318:
     ret                                           ; $4320
 
 
+
+; ================================================================================================================
+; DjTitle_DrawArrowLeft3
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu3
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: hFrameCounter, wStartPerformerSet
+; ================================================================================================================
 ; C: left arrow of the performer-set selector ($D9D3 = 0-2): drawn when $D9D3 >= 1 at x = $1E, y = $8D, meta $66 +
 ; frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B; C: the
 ; routine is executed in this build's coverage run and at most a quarter ...
@@ -556,6 +768,14 @@ DjTitle_DrawArrowLeft3::
     ret                                           ; $4337
 
 
+
+; ================================================================================================================
+; DjTitle_DrawArrowRight3
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu3
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: hFrameCounter, wStartPerformerSet
+; ================================================================================================================
 ; C: right arrow of the performer-set selector: drawn when $D9D3 < 2 at x = $42, y = $8D, meta $68 + frame; the sprite
 ; alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B; C: the routine is
 ; executed in this build's coverage run and at most a quarter of its Japanese ...
@@ -574,6 +794,14 @@ DjTitle_DrawArrowRight3::
     ret                                           ; $434E
 
 
+
+; ================================================================================================================
+; DjTitle_DrawFrame3
+; -- cross-references, generated from the code --
+; Called by: DjTitle_DrawMenu3
+; Calls: Oam_AddMeta_B02_6F16
+; Reads: wStartTuneSource
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
@@ -591,6 +819,17 @@ DjTitle_DrawFrame3::
     ret                                           ; $4364
 
 
+
+; ================================================================================================================
+; Mode1F_State04_PerformanceSetup
+; -- cross-references, generated from the code --
+; Calls: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State, DjPerf_DrawLevelDigit,
+;     DjPerf_DrawTempo, DjPerf_Init, DjTitle_LoadPerformerGfx, GameFace_LoadTiles_Far (+ 2 more)
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxBand1, hScxBand2, hScxShadow, hScyBand1, hScyBand2 (+ 6
+;     more)
+; Takes the address of: hStatShadow
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: performance screen: graphics; three channel indicators; tempo and level digits; C: the routine is executed in
 ; this build's coverage run and at most a quarter of its Japanese instructions are unpaired
 Mode1F_State04_PerformanceSetup::
@@ -651,6 +890,15 @@ Mode1F_State04_PerformanceSetup::
     ret                                           ; $4418
 
 
+
+; ================================================================================================================
+; Mode1F_State05_Performance
+; -- cross-references, generated from the code --
+; Calls: DjEd_LoadPerformerTiles9480, DjEd_Tick, DjPanel_SlideOut, DjPanel_WaitLine, DjPerf_Animate,
+;     DjPerf_ChannelFade, DjPerf_Input, DjPerf_NR51MaskAll (+ 5 more)
+; Reads: hKeysNew, wDirtyFlag, wState
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: plays the tune; Select goes to the edit pages (state 08)
 Mode1F_State05_Performance::
     call DjEd_Tick                                ; $4419
@@ -701,6 +949,16 @@ jr_005_446d:
     ret                                           ; $44A7
 
 
+
+; ================================================================================================================
+; Mode1F_State06_SavePanel
+; -- cross-references, generated from the code --
+; Calls: Dj_StoreTune_Far, DjPanel_SlideIn, DjPanel_SlideOut, DjPanel_WaitLine, DjPerf_AnimateSprites,
+;     DjPerf_UpdatePerformerTiles, Oam_ClearShadow, Oam_HideUnused (+ 1 more)
+; Reads: hKeysNew
+; Writes: hFarcallAArg
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: A: stores the tune (02:4A6B); slides the panel away; BGB watchpoint pass 2026-10-25: ran only in mode 1F and
 ; state 06 (5044 hits in 2 runs: 1F:06 x5044; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in
 ; this build's coverage run and at most a quarter of its Japanese ...
@@ -736,6 +994,15 @@ jr_005_44ce:
     ret                                           ; $44F9
 
 
+
+; ================================================================================================================
+; Mode1F_State07_QuitPanel
+; -- cross-references, generated from the code --
+; Calls: DjEd_LoadPerformerTiles8D80, DjEd_LoadPerformerTiles9480, DjPanel_SlideIn, DjPerf_AnimateSprites,
+;     DjPerf_NR51MaskFromChannels, DjPerf_UpdatePerformerTiles, Oam_HideUnused
+; Reads: hKeysNew
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: A: back to the title; B: back to the performance; BGB watchpoint pass 2026-10-25: ran only in mode 1F and state
 ; 07 (4322 hits in 1 runs: 1F:07 x4322; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this
 ; build's coverage run and at most a quarter of its Japanese instructions ...
@@ -778,6 +1045,18 @@ jr_005_4534:
     ret                                           ; $4560
 
 
+
+; ================================================================================================================
+; Mode1F_State08_EditPagesSetup
+; -- cross-references, generated from the code --
+; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabs, DjPerf_Init, DjSnd_BuildWaveStaging, Lcd_On, Mem_CopyFromBank,
+;     Mem_FillBc1, Oam_ClearShadow (+ 3 more)
+; Reads: wSound1DutyLen, wSound1Envelope, wSound1Modulation
+; Writes: hLcdcShadow, hLycShadowSplit1, hScxBand1, hScxShadow, hScyBand1, hScyShadow, hSplit1Latch,
+;     hStatHandlerIndex (+ 7 more)
+; Takes the address of: hStatShadow, wDirtyFlag, wSound1Notes
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: builds the SOUND I / SOUND II / NOISE pages; wave graph and cursors
 Mode1F_State08_EditPagesSetup::
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $4561
@@ -874,6 +1153,14 @@ Mode1F_State08_EditPagesSetup::
     ret                                           ; $46BC
 
 
+
+; ================================================================================================================
+; DjEd_DrawPageTabs
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State08_EditPagesSetup, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
+;     Mode1F_State0B_PageNoise
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: page tab sprites $A5 / $A7
 DjEd_DrawPageTabs::
     ld bc, $0084                                  ; $46BD
@@ -885,6 +1172,17 @@ DjEd_DrawPageTabs::
     ret                                           ; $46CD
 
 
+
+; ================================================================================================================
+; Mode1F_State09_PageSound1
+; -- cross-references, generated from the code --
+; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabs, DjEd_Tick, DjS1_DrawAllValues, DjS1_DrawModAndLoop,
+;     DjS1_FieldDispatch, DjS2_DrawValueRow, DjSnd_Tick (+ 3 more)
+; Reads: hKeysHeld, hKeysNew, wSound2Modulation, wSound2WaveLen
+; Writes: wSound2FieldCursor
+; Takes the address of: wSound2Notes
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: SOUND I page: field editor; redraw; page keys
 Mode1F_State09_PageSound1::
     call DjEd_DrawPageTabs                        ; $46CE
@@ -951,11 +1249,25 @@ jr_005_475e:
     jp DjPrint_Job                                ; $4768
 
 
+
+; ================================================================================================================
+; DjS1_FieldDispatch
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State09_PageSound1
+; Reads: wSound1FieldCursor
+; ================================================================================================================
 ; C: rst $18 on the SOUND I field cursor
 DjS1_FieldDispatch::
     ld a, [wSound1FieldCursor]                    ; $476B
     rst Rst18_JumpTable                           ; $476E
 
+
+; ================================================================================================================
+; DjS1_FieldTbl
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 12 SOUND I field handlers; C: the Japanese bytes with relocated pointers only (every differing byte is in a word
 ; that maps through the byte map)
 DjS1_FieldTbl::
@@ -972,6 +1284,17 @@ DjS1_FieldTbl::
     dw DjS1_Field0A_NoteEdit
     dw DjS1_Field0B_StereoEdit
 
+
+; ================================================================================================================
+; Mode1F_State0A_PageSound2
+; -- cross-references, generated from the code --
+; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabNoise, DjEd_DrawPageTabs, DjEd_Tick, DjS2_DrawAllValues,
+;     DjS2_FieldDispatch, DjS2_RedrawWaveGraphStep, DjS2_WaveGraphToVram (+ 6 more)
+; Reads: hKeysNew, wNoiseEnvelope
+; Writes: wNoiseFieldCursor
+; Takes the address of: wNoiseNotes
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: SOUND II page
 Mode1F_State0A_PageSound2::
     call DjEd_DrawPageTabs                        ; $4787
@@ -1016,11 +1339,25 @@ jr_005_4809:
     ret                                           ; $4811
 
 
+
+; ================================================================================================================
+; DjS2_FieldDispatch
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0A_PageSound2
+; Reads: wSound2FieldCursor
+; ================================================================================================================
 ; C: rst $18 on the SOUND II field cursor
 DjS2_FieldDispatch::
     ld a, [wSound2FieldCursor]                    ; $4812
     rst Rst18_JumpTable                           ; $4815
 
+
+; ================================================================================================================
+; DjS2_FieldTbl
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 10 SOUND II field handlers; C: the Japanese bytes with relocated pointers only (every differing byte is in a word
 ; that maps through the byte map)
 DjS2_FieldTbl::
@@ -1035,6 +1372,17 @@ DjS2_FieldTbl::
     dw DjS2_Field08_NoteEdit
     dw DjS2_Field09_StereoEdit
 
+
+; ================================================================================================================
+; Mode1F_State0B_PageNoise
+; -- cross-references, generated from the code --
+; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabNoise, DjEd_DrawPageTabs, DjEd_Tick, DjNs_DrawAllValues,
+;     DjNs_DrawPlayCursor, DjNs_FieldDispatch, DjSnd_Tick (+ 3 more)
+; Reads: hKeysNew, wSound1DutyLen, wSound1Envelope, wSound1Modulation
+; Writes: wSound1FieldCursor
+; Takes the address of: wSound1Notes
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: NOISE page
 Mode1F_State0B_PageNoise::
     call DjEd_DrawPageTabs                        ; $482A
@@ -1094,6 +1442,13 @@ jr_005_48be:
     ret                                           ; $48C6
 
 
+
+; ================================================================================================================
+; DjEd_DrawPageTabNoise
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0A_PageSound2, Mode1F_State0B_PageNoise
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: tab sprite $A6. L3 pass 2026-10-26: executed in BGB in the scenarios dj_perf_start_noise 1F:0A,
 ; dj_perf_start_noise 1F:0B, dj_print_noise 1F:0A, dj_print_noise 1F:0B
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
@@ -1104,11 +1459,25 @@ DjEd_DrawPageTabNoise::
     ret                                           ; $48CF
 
 
+
+; ================================================================================================================
+; DjNs_FieldDispatch
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0B_PageNoise
+; Reads: wNoiseFieldCursor
+; ================================================================================================================
 ; C: rst $18 on the NOISE field cursor
 DjNs_FieldDispatch::
     ld a, [wNoiseFieldCursor]                     ; $48D0
     rst Rst18_JumpTable                           ; $48D3
 
+
+; ================================================================================================================
+; DjNs_FieldTbl
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 8 NOISE field handlers; C: the Japanese bytes with relocated pointers only (every differing byte is in a word
 ; that maps through the byte map)
 DjNs_FieldTbl::
@@ -1121,6 +1490,12 @@ DjNs_FieldTbl::
     dw DjNs_Field06_NoteEdit
     dw DjNs_Field07_StereoEdit
 
+
+; ================================================================================================================
+; Mode1F_State0C_Restart
+; -- cross-references, generated from the code --
+; Listed in: Mode1F_StateTable
+; ================================================================================================================
 ; C: back to state 04 with a fade
 Mode1F_State0C_Restart::
     set_state STATE_1F_PERFORMANCE_SETUP          ; $48E4
@@ -1129,6 +1504,14 @@ Mode1F_State0C_Restart::
     ret                                           ; $48F9
 
 
+
+; ================================================================================================================
+; DjEd_StepValue_Right
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field01_Edit, DjNs_Field02_Edit, DjNs_Field03_Edit, DjNs_Field04_Edit, DjS1_Field02_Edit,
+;     DjS1_Field03_Edit, DjS1_Field04_Edit, DjS1_Field05_Edit (+ 7 more)
+; Takes the address of: hKeysHeld, hKeysNewRepeat
+; ================================================================================================================
 ; C: A held: Left / Right steps A within [B;C] with auto repeat and a blip (variant 1)
 DjEd_StepValue_Right::
     ld hl, hKeysHeld                              ; $48FA
@@ -1169,6 +1552,14 @@ jr_005_4923:
     ret                                           ; $4934
 
 
+
+; ================================================================================================================
+; DjEd_StepValue_Up
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field00_Edit, DjS1_Field00_Edit, DjS1_Field01_Edit, DjS1_Field07_Edit, DjS2_Field00_Edit,
+;     DjS2_Field05_Edit
+; Takes the address of: hKeysHeld, hKeysNewRepeat
+; ================================================================================================================
 ; C: same for Up / Down (bits 6 / 7)
 DjEd_StepValue_Up::
     ld hl, hKeysHeld                              ; $4935
@@ -1209,6 +1600,13 @@ jr_005_495e:
     ret                                           ; $496F
 
 
+
+; ================================================================================================================
+; DjEd_StepValue_LeftRight
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field04_Edit, DjS1_Field08_Edit, DjS2_Field01_Edit, DjS2_Field06_Edit
+; Takes the address of: hKeysHeld, hKeysNewRepeat
+; ================================================================================================================
 ; C: same for Left / Right (bits 5 / 4)
 DjEd_StepValue_LeftRight::
     ld hl, hKeysHeld                              ; $4970
@@ -1249,6 +1647,14 @@ jr_005_4999:
     ret                                           ; $49AA
 
 
+
+; ================================================================================================================
+; DjEd_StepLeftRight
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field05_Edit, DjNs_Field06_Edit, DjNs_Field07_Edit, DjPerf_Input, DjS1_Field09_Edit,
+;     DjS1_Field0A_Edit, DjS1_Field0B_Edit, DjS2_Field07_Edit (+ 2 more)
+; Takes the address of: hKeysNewRepeat
+; ================================================================================================================
 ; C: Left / Right step A between B and C (no A held needed)
 DjEd_StepLeftRight::
     ld hl, hKeysNewRepeat                         ; $49AB
@@ -1275,6 +1681,13 @@ jr_005_49bd:
     ret                                           ; $49CA
 
 
+
+; ================================================================================================================
+; DjEd_StepUpDown
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field06_Edit
+; Takes the address of: hKeysNewRepeat
+; ================================================================================================================
 ; C: Up / Down step A between B and C
 DjEd_StepUpDown::
     ld hl, hKeysNewRepeat                         ; $49CB
@@ -1301,6 +1714,13 @@ jr_005_49dd:
     ret                                           ; $49EA
 
 
+
+; ================================================================================================================
+; DjEd_StepDownUp
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Input_LevelKeys, DjPerf_Input_Tbl54F7
+; Takes the address of: hKeysNewRepeat
+; ================================================================================================================
 ; C: Down / Up step with auto repeat
 DjEd_StepDownUp::
     ld hl, hKeysNewRepeat                         ; $49EB
@@ -1327,6 +1747,16 @@ jr_005_49fd:
     ret                                           ; $4A0A
 
 
+
+; ================================================================================================================
+; DjEd_Tick
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State05_Performance, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
+;     Mode1F_State0B_PageNoise
+; Reads: wPerfPaused, wTempo
+; Writes: wTickFlag
+; Takes the address of: wTempoAcc, wTickFlag
+; ================================================================================================================
 ; C: tempo accumulator: +tempo each frame; tick at 900; advances the three playback steps; C: called from an
 ; instruction that the port pairs with a Japanese call to the Japanese routine (same callee, same context)
 DjEd_Tick::
@@ -1366,6 +1796,14 @@ jr_005_4a29:
     ret                                           ; $4A34
 
 
+
+; ================================================================================================================
+; DjEd_ResetCursors
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State03_MenuPerformer
+; Writes: wNoiseFieldCursor, wNoisePlayStep, wSound1FieldCursor, wSound1PlayStep, wSound2FieldCursor,
+;     wSound2PlayStep
+; ================================================================================================================
 ; C: field cursors to their first fields and steps to 0
 DjEd_ResetCursors::
     ld a, $ff                                     ; $4A35
@@ -1389,10 +1827,24 @@ DjEd_ResetCursors::
     ret                                           ; $4A63
 
 
+
+; ================================================================================================================
+; DjEd_StepAndDrawPlayCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_DrawPlayCursor, DjS2_DrawValueRow, DjS2_WaveRedrawTick
+; Calls: DjEd_ApplyStepIncrement
+; ================================================================================================================
 ; C: calls DjEd_ApplyStepIncrement, then falls into DjEd_DrawPlayCursor; new in this build (3 callers); code read
 DjEd_StepAndDrawPlayCursor::
     call DjEd_ApplyStepIncrement                  ; $4A64
 
+
+; ================================================================================================================
+; DjEd_DrawPlayCursor
+; -- cross-references, generated from the code --
+; Calls: Oam_AddMeta_B01_5D2B
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: playback step cursor sprite
 DjEd_DrawPlayCursor::
     push af                                       ; $4A67
@@ -1417,6 +1869,15 @@ jr_005_4a7e:
     ret                                           ; $4A81
 
 
+
+; ================================================================================================================
+; DjEd_DrawNoteStepCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field05_DrawCursor, DjNs_Field06_DrawCursor, DjNs_Field07_DrawCursor, DjS1_Field09_DrawCursor,
+;     DjS1_Field0A_DrawCursor, DjS1_Field0B_DrawCursor, DjS2_Field07_DrawCursor, DjS2_Field08_DrawCursor (+ 1
+;     more)
+; Calls: DjEd_ColumnVisible, Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C
 DjEd_DrawNoteStepCursor::
     ld c, a                                       ; $4A82
@@ -1440,6 +1901,13 @@ DjEd_DrawNoteStepCursor::
     ret                                           ; $4A9D
 
 
+
+; ================================================================================================================
+; DjEd_ColumnVisible
+; -- cross-references, generated from the code --
+; Called by: DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor
+; Takes the address of: hScxBand1
+; ================================================================================================================
 ; C: tests whether a column is inside the scrolled window. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 DjEd_ColumnVisible::
@@ -1494,6 +1962,12 @@ jr_005_4ac7:
     ret                                           ; $4ACD
 
 
+
+; ================================================================================================================
+; DjEd_DrawNoteMarker
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field05_DrawCursor, DjS1_Field09_DrawCursor, DjS2_Field07_DrawCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjEd_DrawNoteMarker::
@@ -1508,6 +1982,13 @@ DjEd_DrawNoteMarker::
     jp DjEd_DrawNoteCursor_BlinkTail              ; $4ADD
 
 
+
+; ================================================================================================================
+; DjEd_DrawNoteCursorBlink
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field06_DrawCursor, DjS1_Field0A_DrawCursor, DjS2_Field08_DrawCursor
+; Calls: DjEd_ColumnVisible
+; ================================================================================================================
 ; C: blinking cursor on the note grid (blink table at 4B84)
 DjEd_DrawNoteCursorBlink::
     ld c, a                                       ; $4AE0
@@ -1527,6 +2008,16 @@ DjEd_DrawNoteCursorBlink::
     call DjEd_ColumnVisible                       ; $4AF3
     ld de, $0025                                  ; $4AF6
 
+
+; ================================================================================================================
+; DjEd_DrawNoteCursor_BlinkTail
+; -- cross-references, generated from the code --
+; Jumped to from: DjEd_DrawNoteMarker
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: wSndNoteBlinkCounter, wSndNoteBlinkPhase
+; Writes: wSndNoteBlinkCounter
+; Takes the address of: wSndNoteBlinkPhase
+; ================================================================================================================
 ; C: shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B84 by the phase
 ; $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter $D892 / phase $D893 (branch
 ; target; code read 2026-10-19)
@@ -1575,12 +2066,28 @@ jr_005_4b29:
     ret                                           ; $4B2D
 
 
+
+; ================================================================================================================
+; DjEd_DrawNoteCursorBlink_Tbl4B2E
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: DjEd_DrawNoteCursor_BlinkTail
+; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by DjEd_DrawNoteCursorBlink. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
 DjEd_DrawNoteCursorBlink_Tbl4B2E::
     db $8c, $15, $8d, $04, $8c, $05, $8d, $02
 
+
+; ================================================================================================================
+; DjEd_DrawNoteColumn
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field05_DrawCursor, DjNs_Field06_DrawCursor, DjNs_Field07_DrawCursor, DjS1_Field09_DrawCursor,
+;     DjS1_Field0A_DrawCursor, DjS1_Field0B_DrawCursor, DjS2_Field07_DrawCursor, DjS2_Field08_DrawCursor (+ 1
+;     more)
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C
 DjEd_DrawNoteColumn::
     ld c, a                                       ; $4B36
@@ -1619,6 +2126,13 @@ jr_005_4b50:
     ret                                           ; $4B5B
 
 
+
+; ================================================================================================================
+; DjEd_DrawNoteColumn_Tbl4B5C
+; -- cross-references, generated from the code --
+; Data: 102 bytes
+; Address taken by: DjEd_DrawNoteColumn
+; ================================================================================================================
 ; C: auto: 102 bytes, bytes; referenced by DjEd_DrawNoteColumn. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
@@ -1631,6 +2145,13 @@ DjEd_DrawNoteColumn_Tbl4B5C::
     db $6f, $6f, $84, $7d, $00, $aa, $88, $86, $74, $75, $78, $86, $70, $70, $92, $86
     db $6f, $6f, $84, $7d, $00, $ab
 
+
+; ================================================================================================================
+; DjEd_DrawWidthFlag
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field05_DrawCursor, DjNs_Field06_DrawCursor, DjNs_Field07_DrawCursor
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: NOISE width flag sprite. L3 pass 2026-10-26: executed in BGB in the scenarios dj_perf_start_noise 1F:0B,
 ; dj_print_noise 1F:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjEd_DrawWidthFlag::
@@ -1648,6 +2169,14 @@ DjEd_DrawWidthFlag::
     ret                                           ; $4BD5
 
 
+
+; ================================================================================================================
+; DjEd_DrawLoopBar
+; -- cross-references, generated from the code --
+; Called by: DjNs_DrawPlayCursor, DjNs_Field04_LoopLength, DjS1_Field08_LoopLength, DjS2_DrawValueRow,
+;     DjS2_Field06_LoopLength, DjS2_WaveRedrawTick
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: loop-length bar sprites $74 / $6E
 DjEd_DrawLoopBar::
     ld bc, $8486                                  ; $4BD6
@@ -1662,6 +2191,13 @@ DjEd_DrawLoopBar::
     ret                                           ; $4BEE
 
 
+
+; ================================================================================================================
+; DjEd_DrawLoopBarNoise
+; -- cross-references, generated from the code --
+; Called by: DjNs_DrawPlayCursor, DjNs_Field04_LoopLength
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; draws the loop bar sprite of the NOISE page (meta $74 at $8073)
 DjEd_DrawLoopBarNoise::
@@ -1671,12 +2207,26 @@ DjEd_DrawLoopBarNoise::
     ret                                           ; $4BF7
 
 
+
+; ================================================================================================================
+; DjEd_DrawNoteStepCursor_Tbl4BF8
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; Address taken by: DjEd_DrawNoteStepCursor
+; ================================================================================================================
 ; C: auto: 1 bytes, bytes; referenced by DjEd_DrawNoteStepCursor. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
 DjEd_DrawNoteStepCursor_Tbl4BF8::
     db $77
 
+
+; ================================================================================================================
+; DjEd_DrawNoteCursorBlink_Tbl4BF9
+; -- cross-references, generated from the code --
+; Data: 113 bytes
+; Address taken by: DjEd_DrawNoteCursorBlink
+; ================================================================================================================
 ; C: auto: 113 bytes, bytes; referenced by DjEd_DrawNoteCursorBlink. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
@@ -1690,6 +2240,14 @@ DjEd_DrawNoteCursorBlink_Tbl4BF9::
     db $80, $d7, $76, $72, $dc, $77, $80, $e1, $76, $72, $e6, $77, $80, $eb, $77, $80
     db $f6
 
+
+; ================================================================================================================
+; DjEd_DrawNoteRow
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State08_EditPagesSetup, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
+;     Mode1F_State0B_PageNoise
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C: one row of 16 notes to the BG at $9923
 DjEd_DrawNoteRow::
     ld hl, $9923                                  ; $4C6A
@@ -1729,6 +2287,14 @@ jr_005_4c93:
     ret                                           ; $4C9A
 
 
+
+; ================================================================================================================
+; DjEd_DrawNoteRowOffset
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field05_Edit, DjNs_Field06_DrawMarker, DjS1_Field09_Edit, DjS1_Field0A_DrawMarker,
+;     DjS2_Field07_Edit, DjS2_Field08_DrawMarker
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C
 DjEd_DrawNoteRowOffset::
     ld c, a                                       ; $4C9B
@@ -1761,6 +2327,17 @@ jr_005_4cb6:
     ret                                           ; $4CC8
 
 
+
+; ================================================================================================================
+; DjEd_DrawFieldCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field00_DrawCursor, DjNs_Field01_DrawCursor, DjNs_Field02_DrawCursor, DjNs_Field03_DrawCursor,
+;     DjNs_Field04_DrawCursor, DjNs_Field05_DrawCursor, DjNs_Field06_DrawCursor, DjNs_Field07_DrawCursor (+ 22
+;     more)
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: wSndCursorPopFrames
+; Writes: wSndCursorPopFrames
+; ================================================================================================================
 ; C: pop-in cursor for the highlighted field (frame counter D891)
 DjEd_DrawFieldCursor::
     push af                                       ; $4CC9
@@ -1784,11 +2361,27 @@ jr_005_4cd4:
     ret                                           ; $4CE4
 
 
+
+; ================================================================================================================
+; DjEd_DrawFieldCursor_Tbl4CE5
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; Address taken by: DjEd_DrawFieldCursor
+; ================================================================================================================
 ; C: auto: 7 bytes, bytes; referenced by DjEd_DrawFieldCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjEd_DrawFieldCursor_Tbl4CE5::
     db $00, $01, $01, $02, $02, $01, $02
 
+
+; ================================================================================================================
+; DjPerf_Init
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State04_PerformanceSetup, Mode1F_State08_EditPagesSetup
+; Reads: wPerfLevel, wTempo
+; Writes: wNoiseVolAtten, wPerfChannelState, wPerfControlCursor, wPerfLevel, wPerfLevelAtRelease, wPerfNr51Mask,
+;     wPerformerBeatPhase, wPerformerBounceCounter (+ 14 more)
+; ================================================================================================================
 ; C: performance state: pose; channel states; NR51 mask; animation slots
 DjPerf_Init::
     ld a, $01                                     ; $4CEC
@@ -1824,6 +2417,14 @@ DjPerf_Init::
     ret                                           ; $4D41
 
 
+
+; ================================================================================================================
+; DjPerf_Animate
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State05_Performance
+; Calls: DjPerf_AnimateControlCursor, DjPerf_AnimateSpeakerBlink, DjPerf_BounceOffset, DjPerf_DrawLevelSlider,
+;     DjPerf_DrawPlayIcon, DjPerf_DrawSpeakingIcon, DjPerf_DrawTempoNeedle, DjPerf_Equaliser (+ 5 more)
+; ================================================================================================================
 ; C: performer; equaliser; speaker and control sprites
 DjPerf_Animate::
     call DjPerf_AnimateControlCursor              ; $4D42
@@ -1842,6 +2443,14 @@ DjPerf_Animate::
     ret                                           ; $4D69
 
 
+
+; ================================================================================================================
+; DjPerf_AnimateSprites
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State06_SavePanel, Mode1F_State07_QuitPanel
+; Calls: DjPerf_AnimateControlCursor, DjPerf_AnimateSpeakerBlink, DjPerf_DrawLevelSlider, DjPerf_DrawPlayIcon,
+;     DjPerf_DrawSpeakingIcon, DjPerf_DrawTempoNeedle, DjPerf_UpdatePerformerTiles
+; ================================================================================================================
 ; C: sprites only
 DjPerf_AnimateSprites::
     call DjPerf_AnimateControlCursor              ; $4D6A
@@ -1854,6 +2463,15 @@ DjPerf_AnimateSprites::
     ret                                           ; $4D7F
 
 
+
+; ================================================================================================================
+; DjPerf_AnimateControlCursor
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate, DjPerf_AnimateSprites
+; Calls: DjPerf_Animator
+; Reads: wPerfChannelState, wPerfControlCursor
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C
 DjPerf_AnimateControlCursor::
     ld a, [wPerfControlCursor]                    ; $4D80
@@ -1909,6 +2527,13 @@ jr_005_4dbf:
     ret                                           ; $4DC9
 
 
+
+; ================================================================================================================
+; DjPerf_AnimateControlCursor_Tbl4DCA
+; -- cross-references, generated from the code --
+; Data: 45 bytes
+; Address taken by: DjPerf_AnimateControlCursor
+; ================================================================================================================
 ; C: auto: 45 bytes, bytes; referenced by DjPerf_AnimateControlCursor. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
@@ -1917,6 +2542,15 @@ DjPerf_AnimateControlCursor_Tbl4DCA::
     db $19, $21, $90, $02, $13, $16, $49, $90, $02, $16, $19, $41, $90, $02, $13, $16
     db $69, $90, $02, $16, $19, $61, $90, $02, $0e, $13, $91, $90, $02
 
+
+; ================================================================================================================
+; DjPerf_UpdatePose
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate
+; Reads: wPerformerTilesShown, wTickFlag
+; Writes: wPerformerPose
+; Takes the address of: wPerformerBeatAcc
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_UpdatePose::
@@ -1957,11 +2591,26 @@ jr_005_4e12:
     ret                                           ; $4E29
 
 
+
+; ================================================================================================================
+; DjPerf_UpdatePose_Tbl4E2A
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: DjPerf_UpdatePose
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_UpdatePose. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_UpdatePose_Tbl4E2A::
     db $00, $01, $02, $01
 
+
+; ================================================================================================================
+; DjPerf_ScrollPerformer
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate
+; Reads: wPerformerPose
+; Writes: hScxBand1, hScyBand2
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_ScrollPerformer::
@@ -1978,12 +2627,29 @@ DjPerf_ScrollPerformer::
     ret                                           ; $4E40
 
 
+
+; ================================================================================================================
+; DjPerf_ScrollPerformer_Tbl4E41
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: DjPerf_ScrollPerformer
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by DjPerf_ScrollPerformer. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
 DjPerf_ScrollPerformer_Tbl4E41::
     db $08, $88, $00, $30, $f8, $70
 
+
+; ================================================================================================================
+; DjPerf_StepBeatPhase
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate
+; Reads: wNoisePlayStep, wPerfChannelState, wPerformerBeatPhase, wPerformerBounceCounter, wPerformerPose,
+;     wPerformerScriptId
+; Writes: wPerformerBeatPhase, wPerformerBounceCounter, wPerformerFrameGroup
+; Takes the address of: wNoiseNotes
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_StepBeatPhase::
@@ -2046,17 +2712,39 @@ jr_005_4e80:
     ret                                           ; $4E9E
 
 
+
+; ================================================================================================================
+; DjPerf_StepBeatPhase_Tbl4E9F
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: DjPerf_StepBeatPhase
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjPerf_StepBeatPhase. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_StepBeatPhase_Tbl4E9F::
     db $01, $04, $01
 
+
+; ================================================================================================================
+; DjPerf_StepBeatPhase_Tbl4EA2
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: DjPerf_StepBeatPhase
+; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by DjPerf_StepBeatPhase. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
 DjPerf_StepBeatPhase_Tbl4EA2::
     db $00, $01, $01, $02, $02, $00, $01, $00, $02, $01, $00, $02
 
+
+; ================================================================================================================
+; DjPerf_BounceOffset
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate
+; Reads: wPerformerBounceCounter, wPerformerFrameGroup
+; Writes: hScyBand1
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_BounceOffset::
@@ -2071,11 +2759,27 @@ DjPerf_BounceOffset::
     ret                                           ; $4EBE
 
 
+
+; ================================================================================================================
+; DjPerf_BounceOffset_Tbl4EBF
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: DjPerf_BounceOffset
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjPerf_BounceOffset. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_BounceOffset_Tbl4EBF::
     db $00, $48, $90
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate
+; Reads: wPerfChannelState, wPerformerScriptId, wSound1PlayStep, wSound2PlayStep
+; Writes: wPerformerSpeakingIcon, wPerformerTilesTarget, wPerformerTilesTarget2
+; Takes the address of: wPerformerPose, wSound1Notes, wSound2Notes
+; ================================================================================================================
 ; C: runs the performer animation script ids 0..8
 DjPerf_PerformerScript::
     xor a                                         ; $4EC2
@@ -2173,6 +2877,13 @@ jr_005_4f2a:
     ret                                           ; $4F47
 
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl4F48
+; -- cross-references, generated from the code --
+; Data: 78 bytes
+; Address taken by: DjPerf_PerformerScript
+; ================================================================================================================
 ; C: auto: 78 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F
 ; 20)
@@ -2183,6 +2894,16 @@ DjPerf_PerformerScript_Tbl4F48::
     db $08, $06, $06, $06, $06, $08, $00, $04, $00, $00, $04, $00, $0a, $06, $0a, $0a
     db $0a, $06, $06, $02, $02, $08, $0a, $06, $04, $06, $04, $04, $06, $04
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Id1
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_PerformerScript
+; Calls: DjPerf_Animator
+; Reads: wAnimSlotDone
+; Writes: wAnimSlotDone, wPerformerScriptId
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C: case 1 of the performer script dispatch (script id in $D897 = 1) (branch target; code read 2026-10-19)
 DjPerf_PerformerScript_Id1::
     ld a, [wAnimSlotDone + $3]                    ; $4F96
@@ -2203,12 +2924,29 @@ jr_005_4fa4:
     ret                                           ; $4FAF
 
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl4FB0
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: DjPerf_PerformerScript_Id1
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
 DjPerf_PerformerScript_Tbl4FB0::
     db $19, $1c, $50, $60, $03
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Id2
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_PerformerScript
+; Calls: DjPerf_Animator
+; Reads: wAnimSlotDone
+; Writes: wAnimSlotDone, wPerformerScriptId
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C: case 2 of the performer script dispatch (script id in $D897 = 2) (branch target; code read 2026-10-19)
 DjPerf_PerformerScript_Id2::
     ld a, [wAnimSlotDone + $3]                    ; $4FB5
@@ -2229,12 +2967,29 @@ jr_005_4fc3:
     ret                                           ; $4FCE
 
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl4FCF
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: DjPerf_PerformerScript_Id2
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
 ; replays, BGB scenarios, core organic runs); C from the code: frame list of performer script 3, same layout as the
 ; scripts BGB ran (Tbl5006, Tbl50D3)
 DjPerf_PerformerScript_Tbl4FCF::
     db $22, $25, $50, $60, $03
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Id3
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_PerformerScript
+; Calls: DjPerf_Animator
+; Reads: wAnimSlotDone
+; Writes: wAnimSlotDone, wPerformerScriptId
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C: case 3 of the performer script dispatch (script id in $D897 = 3) (branch target; code read 2026-10-19)
 DjPerf_PerformerScript_Id3::
     ld a, [wAnimSlotDone + $3]                    ; $4FD4
@@ -2255,12 +3010,29 @@ jr_005_4fe2:
     ret                                           ; $4FED
 
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl4FEE
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: DjPerf_PerformerScript_Id3
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_PerformerScript | 5 bytes 22 25 50 60 03 (the last one was cut off by
 ; a false label at 5048 = `ld bc,$5048` in Ball_DrawPauseText, a sprite position); the code of DjPerf_PerformerScript
 ; starts at 5049. L3 pass 2026-10-26: no organic run reached it (BGB ...
 DjPerf_PerformerScript_Tbl4FEE::
     db $22, $25, $50, $60, $03
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Id4
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_PerformerScript
+; Calls: DjPerf_Animator
+; Reads: wAnimSlotDone
+; Writes: wAnimSlotDone, wPerformerScriptId
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C: case 4 of the performer script dispatch (script id in $D897 = 4) (branch target; code read 2026-10-19)
 DjPerf_PerformerScript_Id4::
     ld a, [wAnimSlotDone + $3]                    ; $4FF3
@@ -2281,12 +3053,29 @@ jr_005_5001:
     ret                                           ; $500C
 
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl500D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: DjPerf_PerformerScript_Id4
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
 ; replays, BGB scenarios, core organic runs); C from the code: frame list of performer script 5, same layout as the
 ; scripts BGB ran
 DjPerf_PerformerScript_Tbl500D::
     db $22, $25, $50, $60, $03
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Id5
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_PerformerScript
+; Calls: DjPerf_Animator
+; Reads: wAnimSlotDone
+; Writes: wAnimSlotDone, wPerformerScriptId
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C: case 5 of the performer script dispatch (script id in $D897 = 5) (branch target; code read 2026-10-19)
 DjPerf_PerformerScript_Id5::
     ld a, [wAnimSlotDone + $3]                    ; $5012
@@ -2307,12 +3096,29 @@ jr_005_5020:
     ret                                           ; $502B
 
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl502C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: DjPerf_PerformerScript_Id5
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
 ; replays, BGB scenarios, core organic runs); C from the code: frame list of performer script 6, same layout as the
 ; scripts BGB ran
 DjPerf_PerformerScript_Tbl502C::
     db $25, $28, $50, $60, $03
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Id6
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_PerformerScript
+; Calls: DjPerf_Animator
+; Reads: hKeysHeld, wAnimSlotDone, wAnimSlotFrame
+; Writes: wAnimSlotDone, wAnimSlotFrame, wAnimSlotTimer, wPerformerScriptId, wPerformerSpeakingIcon
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C: case 6 of the performer script dispatch (script id in $D897 = 6): sets $D8B8 = 1 and runs the longer step with
 ; the $D8A6 counter (branch target; code read 2026-10-19)
 DjPerf_PerformerScript_Id6::
@@ -2364,18 +3170,42 @@ jr_005_5071:
     ret                                           ; $507C
 
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl507D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: DjPerf_PerformerScript_Id6
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
 DjPerf_PerformerScript_Tbl507D::
     db $1c, $20, $50, $60, $03
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl5082
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: DjPerf_PerformerScript_Id6
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_editor 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_PerformerScript_Tbl5082::
     db $20, $22, $50, $60, $03
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Id7
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_PerformerScript
+; Calls: DjPerf_Animator
+; Reads: wAnimSlotDone, wPerfPaused
+; Writes: wAnimSlotDone, wPerformerScriptId, wPerfPausedIcon
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C: case 7 of the performer script dispatch (script id in $D897 = 7) (branch target; code read 2026-10-19)
 DjPerf_PerformerScript_Id7::
     ld a, [wAnimSlotDone + $3]                    ; $5087
@@ -2398,12 +3228,29 @@ jr_005_509b:
     ret                                           ; $50A6
 
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl50A7
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: DjPerf_PerformerScript_Id7
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
 ; replays, BGB scenarios, core organic runs); C from the code: frame list of performer script 7, same layout as the
 ; scripts BGB ran
 DjPerf_PerformerScript_Tbl50A7::
     db $28, $2b, $50, $60, $03
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Id8
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_PerformerScript
+; Calls: DjPerf_Animator
+; Reads: wAnimSlotDone
+; Writes: wAnimSlotDone, wPerformerScriptId
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C: case 8 of the performer script dispatch (script id in $D897 = 8) (branch target; code read 2026-10-19)
 DjPerf_PerformerScript_Id8::
     ld a, [wAnimSlotDone + $3]                    ; $50AC
@@ -2425,12 +3272,31 @@ jr_005_50be:
     ret                                           ; $50C9
 
 
+
+; ================================================================================================================
+; DjPerf_PerformerScript_Tbl50CA
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: DjPerf_PerformerScript_Id8
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
 DjPerf_PerformerScript_Tbl50CA::
     db $2b, $2e, $50, $60, $03
 
+
+; ================================================================================================================
+; DjPerf_UpdatePerformerTiles
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate, DjPerf_AnimateSprites, Mode1F_State05_Performance, Mode1F_State06_SavePanel,
+;     Mode1F_State07_QuitPanel
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: wPerformerTilesShown, wPerformerTilesShown2, wPerformerTilesTarget, wPerformerTilesTarget2,
+;     wPerformerUpdateFrames
+; Writes: wPerformerTilesShown2, wPerformerUpdateFrames
+; Takes the address of: hScxBand1, wPerformerTilesShown
+; ================================================================================================================
 ; C: performer sprite tile change at most every 4 frames
 DjPerf_UpdatePerformerTiles::
     ld a, [wPerformerUpdateFrames]                ; $50CF
@@ -2480,6 +3346,16 @@ jr_005_510b:
     ret                                           ; $5120
 
 
+
+; ================================================================================================================
+; DjPerf_AnimateSpeakerBlink
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate, DjPerf_AnimateSprites
+; Calls: DjPerf_Animator
+; Reads: wAnimSlotFrame
+; Writes: wAnimSlotFrame
+; Takes the address of: wAnimSlotFrame
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_AnimateSpeakerBlink::
@@ -2524,18 +3400,41 @@ jr_005_5153:
     ret                                           ; $515E
 
 
+
+; ================================================================================================================
+; DjPerf_AnimateSpeakerBlink_Tbl515F
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: DjPerf_AnimateSpeakerBlink
+; ================================================================================================================
 ; C: auto: 10 bytes, bytes; referenced by DjPerf_AnimateSpeakerBlink. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_editor 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_AnimateSpeakerBlink_Tbl515F::
     db $2e, $37, $78, $73, $00, $09, $0e, $80, $7a, $01
 
+
+; ================================================================================================================
+; DjPerf_AnimateSpeakerBlink_Tbl5169
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: DjPerf_AnimateSpeakerBlink
+; ================================================================================================================
 ; C: auto: 10 bytes, bytes; referenced by DjPerf_AnimateSpeakerBlink. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
 DjPerf_AnimateSpeakerBlink_Tbl5169::
     db $00, $09, $78, $73, $00, $09, $0e, $80, $7a, $01
 
+
+; ================================================================================================================
+; DjPerf_Equaliser
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate
+; Calls: DjPerf_CopyEqualiserRow, Mem_CopyFromBank, Vram_CopyFromBank
+; Reads: wNoisePlayStep, wPerfChannelState, wSound1PlayStep, wSound2PlayStep, wTickFlag
+; Takes the address of: wBgRowBuffer, wNoiseNotes, wPerfEqualiserPhase, wSound1Notes, wSound2Notes
+; ================================================================================================================
 ; C: equaliser animation phase built in D000..D013; C: the routine is executed in this build's coverage run and at
 ; most a quarter of its Japanese instructions are unpaired
 DjPerf_Equaliser::
@@ -2627,6 +3526,12 @@ jr_005_5202:
     ret                                           ; $5210
 
 
+
+; ================================================================================================================
+; DjPerf_CopyEqualiserRow
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Equaliser
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_CopyEqualiserRow::
@@ -2638,6 +3543,13 @@ DjPerf_CopyEqualiserRow::
     ret                                           ; $521D
 
 
+
+; ================================================================================================================
+; DjPerf_Equaliser_PtrTbl521E
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: DjPerf_Equaliser
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F)
@@ -2645,6 +3557,13 @@ DjPerf_Equaliser_PtrTbl521E::
     dw $4140
     dw $4342
 
+
+; ================================================================================================================
+; DjPerf_Equaliser_PtrTbl5222
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: DjPerf_Equaliser
+; ================================================================================================================
 ; C: auto: 4 bytes, word table; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_editor 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
@@ -2652,24 +3571,53 @@ DjPerf_Equaliser_PtrTbl5222::
     dw $5150
     dw $5352
 
+
+; ================================================================================================================
+; DjPerf_Equaliser_Tbl5226
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: DjPerf_Equaliser
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
 ; 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_Equaliser_Tbl5226::
     db $50, $51, $52, $20
 
+
+; ================================================================================================================
+; DjPerf_Equaliser_Tbl522A
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: DjPerf_Equaliser
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
 ; 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_Equaliser_Tbl522A::
     db $1c, $1d, $24, $2d
 
+
+; ================================================================================================================
+; DjPerf_Equaliser_Map522E
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: DjPerf_Equaliser
+; ================================================================================================================
 ; C: auto: 4 bytes, tile map; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_editor 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_Equaliser_Map522E::
     db $14, $15, $6e, $6e
 
+
+; ================================================================================================================
+; DjPerf_DrawPlayIcon
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate, DjPerf_AnimateSprites
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: wPerfPausedIcon
+; ================================================================================================================
 ; C
 DjPerf_DrawPlayIcon::
     ld a, [wPerfPausedIcon]                       ; $5232
@@ -2689,6 +3637,14 @@ jr_005_5241:
     ret                                           ; $5249
 
 
+
+; ================================================================================================================
+; DjPerf_DrawTempoNeedle
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate, DjPerf_AnimateSprites
+; Calls: Math_MulAL, Oam_AddMeta_B01_5D2B
+; Reads: wPerfTempoAtRelease
+; ================================================================================================================
 ; C
 DjPerf_DrawTempoNeedle::
     ld a, [wPerfTempoAtRelease]                   ; $524A
@@ -2721,6 +3677,14 @@ DjPerf_DrawTempoNeedle::
     ret                                           ; $527E
 
 
+
+; ================================================================================================================
+; DjPerf_DrawSpeakingIcon
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate, DjPerf_AnimateSprites
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: wPerformerSpeakingIcon
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_DrawSpeakingIcon::
@@ -2741,6 +3705,14 @@ jr_005_528e:
     ret                                           ; $5296
 
 
+
+; ================================================================================================================
+; DjPerf_DrawLevelSlider
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animate, DjPerf_AnimateSprites
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: wPerfLevelAtRelease
+; ================================================================================================================
 ; C
 DjPerf_DrawLevelSlider::
     ld a, [wPerfLevelAtRelease]                   ; $5297
@@ -2752,6 +3724,15 @@ DjPerf_DrawLevelSlider::
     ret                                           ; $52A4
 
 
+
+; ================================================================================================================
+; DjPerf_Animator
+; -- cross-references, generated from the code --
+; Called by: DjPerf_AnimateControlCursor, DjPerf_AnimateSpeakerBlink, DjPerf_PerformerScript_Id1,
+;     DjPerf_PerformerScript_Id2, DjPerf_PerformerScript_Id3, DjPerf_PerformerScript_Id4,
+;     DjPerf_PerformerScript_Id5, DjPerf_PerformerScript_Id6 (+ 2 more)
+; Calls: DjPerf_AnimatorDraw
+; ================================================================================================================
 ; C: animation slot stepper
 DjPerf_Animator::
     push bc                                       ; $52A5
@@ -2807,6 +3788,15 @@ jr_005_52c4:
     ret                                           ; $52D3
 
 
+
+; ================================================================================================================
+; DjPerf_AnimatorDraw
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Animator
+; Calls: Oam_AddMeta_B01_5D2B
+; Writes: wPerformerTilesTarget
+; Takes the address of: wAnimSlotDone, wAnimSlotFrame, wAnimSlotTimer, wAnimSlotX, wAnimSlotY
+; ================================================================================================================
 ; C: draws one animation slot
 DjPerf_AnimatorDraw::
     ld d, $00                                     ; $52D4
@@ -2875,6 +3865,13 @@ jr_005_5324:
     ret                                           ; $532A
 
 
+
+; ================================================================================================================
+; DjPerf_AnimatorDraw_Tbl532B
+; -- cross-references, generated from the code --
+; Data: 110 bytes
+; Address taken by: DjPerf_AnimatorDraw
+; ================================================================================================================
 ; C: auto: 110 bytes, bytes; referenced by DjPerf_AnimatorDraw. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F
 ; 20)
@@ -2887,6 +3884,19 @@ DjPerf_AnimatorDraw_Tbl532B::
     db $e3, $08, $e6, $08, $ff, $29, $e7, $0b, $e8, $0b, $ff, $2c, $d0, $0a, $cf, $08
     db $ce, $08, $cd, $0a, $cc, $0a, $cb, $08, $ca, $08, $c9, $0a, $ff, $2e
 
+
+; ================================================================================================================
+; DjPerf_Input
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State05_Performance
+; Calls: DjEd_StepLeftRight, DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State,
+;     DjPerf_NR51MaskAll, DjPerf_NR51MaskFromChannels, Snd_PlayFromList
+; Reads: hKeysHeld, hKeysNew, hKeysReleased, wPerfControlCursor, wPerfLevel, wPerformerScriptId, wPerfPaused,
+;     wPerfPausedAtStart (+ 2 more)
+; Writes: wAnimSlotFrame, wAnimSlotTimer, wNoisePlayStep, wPerformerScriptId, wPerformerSpeakingIcon, wPerfPaused,
+;     wPerfPausedAtStart, wPerfPitchShift (+ 4 more)
+; Takes the address of: wPerfControlCursor, wPerfStartHold
+; ================================================================================================================
 ; C: performance screen control: tempo / channels / level; Start; A; B; Left / Right pitch
 DjPerf_Input::
     ld a, $01                                     ; $5399
@@ -3121,6 +4131,16 @@ jr_005_54df:
     jp DjPerf_Input_LevelKeys                     ; $54F4
 
 
+
+; ================================================================================================================
+; DjPerf_Input_Tbl54F7
+; -- cross-references, generated from the code --
+; Calls: DjEd_StepDownUp, DjPerf_DrawTempo
+; Reads: hKeysNewRepeat, hKeysReleased, wPerformerScriptId, wTempo
+; Writes: wAnimSlotFrame, wAnimSlotTimer, wPerformerScriptId
+; Takes the address of: wDirtyFlag, wPerfTempoAtRelease, wTempo
+; Address taken by: DjPerf_Input
+; ================================================================================================================
 ; C: auto: 18 bytes, bytes; referenced by DjPerf_Input. L3 pass 2026-10-26: not reached by the 206 BGB replays; read
 ; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F 20); C: the
 ; Japanese bytes with relocated pointers only (every differing byte is in ...
@@ -3178,6 +4198,16 @@ jr_005_5526:
     ret                                           ; $5547
 
 
+
+; ================================================================================================================
+; DjPerf_Input_Channel1Keys
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_Input
+; Calls: DjPerf_ChannelToggleKeys, DjPerf_DrawChannel1State
+; Reads: hKeysNewRepeat, wPerfChannelState, wPerformerScriptId
+; Writes: wAnimSlotFrame, wAnimSlotTimer, wPerformerScriptId
+; Takes the address of: wPerfChannelState
+; ================================================================================================================
 ; C: selector $D8B3 = 1: Up / Down held ($FFA3 and $C0) step channel 1 ($D8B4) and redraw its state; restarts the
 ; performer script when idle (branch target; code read 2026-10-19)
 DjPerf_Input_Channel1Keys::
@@ -3206,6 +4236,16 @@ DjPerf_Input_Channel1Keys::
     ret                                           ; $556F
 
 
+
+; ================================================================================================================
+; DjPerf_Input_Channel2Keys
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_Input
+; Calls: DjPerf_ChannelToggleKeys, DjPerf_DrawChannel2State
+; Reads: hKeysNewRepeat, wPerfChannelState, wPerformerScriptId
+; Writes: wAnimSlotFrame, wAnimSlotTimer, wPerformerScriptId
+; Takes the address of: wPerfChannelState
+; ================================================================================================================
 ; C: selector $D8B3 = 2: Up / Down step channel 2 ($D8B5) (branch target; code read 2026-10-19)
 DjPerf_Input_Channel2Keys::
     ldh a, [hKeysNewRepeat]                       ; $5570
@@ -3233,6 +4273,16 @@ DjPerf_Input_Channel2Keys::
     ret                                           ; $5597
 
 
+
+; ================================================================================================================
+; DjPerf_Input_Channel3Keys
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_Input
+; Calls: DjPerf_ChannelToggleKeys, DjPerf_DrawChannel3State
+; Reads: hKeysNewRepeat, wPerfChannelState, wPerformerScriptId
+; Writes: wAnimSlotFrame, wAnimSlotTimer, wPerformerScriptId
+; Takes the address of: wPerfChannelState
+; ================================================================================================================
 ; C: selector $D8B3 = 3: Up / Down step channel 3 ($D8B6) (branch target; code read 2026-10-19)
 DjPerf_Input_Channel3Keys::
     ldh a, [hKeysNewRepeat]                       ; $5598
@@ -3260,6 +4310,16 @@ DjPerf_Input_Channel3Keys::
     ret                                           ; $55BF
 
 
+
+; ================================================================================================================
+; DjPerf_Input_LevelKeys
+; -- cross-references, generated from the code --
+; Jumped to from: DjPerf_Input
+; Calls: DjEd_StepDownUp, DjPerf_DrawLevelDigit
+; Reads: hKeysNewRepeat, hKeysReleased, wPerfLevel, wPerformerScriptId
+; Writes: wAnimSlotFrame, wAnimSlotTimer, wPerformerScriptId
+; Takes the address of: wPerfLevel, wPerfLevelAtRelease
+; ================================================================================================================
 ; C: any other selector value: Up / Down step the level $D8B7 (DjEd_StepDownUp, 8 steps) and redraw the level digit
 ; (branch target; code read 2026-10-19)
 DjPerf_Input_LevelKeys::
@@ -3303,6 +4363,13 @@ jr_005_55d9:
     ret                                           ; $55FA
 
 
+
+; ================================================================================================================
+; DjPerf_ChannelToggleKeys
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Input_Channel1Keys, DjPerf_Input_Channel2Keys, DjPerf_Input_Channel3Keys
+; Takes the address of: hKeysNew, wPerfPaused
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; Up / Down step the channel state 0-3 on the performance screen (paused: A / B shortcuts to 3 / 2)
 DjPerf_ChannelToggleKeys::
@@ -3348,6 +4415,16 @@ jr_005_561f:
     ret                                           ; $5624
 
 
+
+; ================================================================================================================
+; DjPerf_ChannelFade
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State05_Performance
+; Calls: DjPerf_ChannelStep, DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State,
+;     DjSnd_BuildWaveStaging
+; Reads: wTickFlag
+; Takes the address of: wNoiseVolAtten, wPerfChannelState, wSound1VolAtten, wSound2VolAtten
+; ================================================================================================================
 ; C: fades the three channels in and out on each tick
 DjPerf_ChannelFade::
     ld a, [wTickFlag]                             ; $5625
@@ -3373,6 +4450,14 @@ DjPerf_ChannelFade::
     ret                                           ; $5657
 
 
+
+; ================================================================================================================
+; DjPerf_ChannelStep
+; -- cross-references, generated from the code --
+; Called by: DjPerf_ChannelFade
+; Reads: wPerfNr51Mask
+; Writes: wPerfNr51Mask
+; ================================================================================================================
 ; C: one channel state machine (0 off .. 3 fading in)
 DjPerf_ChannelStep::
     ld a, [de]                                    ; $5658
@@ -3445,6 +4530,14 @@ jr_005_569a:
     ret                                           ; $569D
 
 
+
+; ================================================================================================================
+; DjPerf_DrawTempo
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Input_Tbl54F7, Mode1F_State04_PerformanceSetup
+; Calls: Vram_CopyFromBank
+; Reads: wTempo
+; ================================================================================================================
 ; C: tempo digits to VRAM
 DjPerf_DrawTempo::
     ld a, [wTempo]                                ; $569E
@@ -3500,6 +4593,14 @@ jr_005_56b6:
     ret                                           ; $56F5
 
 
+
+; ================================================================================================================
+; DjPerf_ToggleBlink
+; -- cross-references, generated from the code --
+; Called by: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State
+; Reads: hScratchA
+; Writes: hScratchA
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_ToggleBlink::
@@ -3532,11 +4633,25 @@ jr_005_5709:
     ret                                           ; $5714
 
 
+
+; ================================================================================================================
+; DjPerf_ToggleBlink_Tbl5715
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: DjPerf_ToggleBlink
+; ================================================================================================================
 ; C: auto: 15 bytes, bytes; referenced by DjPerf_ToggleBlink. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_ToggleBlink_Tbl5715::
     db $7a, $7c, $7c, $7e, $7a, $7b, $75, $76, $77, $7e, $78, $79, $7e, $7e, $7e
 
+
+; ================================================================================================================
+; DjPerf_Write2Tiles
+; -- cross-references, generated from the code --
+; Called by: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_Write2Tiles::
@@ -3553,6 +4668,16 @@ DjPerf_Write2Tiles::
     ret                                           ; $5734
 
 
+
+; ================================================================================================================
+; DjPerf_DrawChannel1State
+; -- cross-references, generated from the code --
+; Called by: DjPerf_ChannelFade, DjPerf_Input, DjPerf_Input_Channel1Keys, Mode1F_State04_PerformanceSetup
+; Calls: DjPerf_ToggleBlink, DjPerf_Write2Tiles, Vram_WriteByteSafe
+; Reads: wPerfChannelState, wPerfPaused
+; Writes: wPerfChannelBlink
+; Takes the address of: wPerfChannelBlink
+; ================================================================================================================
 ; C: indicator tiles of SOUND I
 DjPerf_DrawChannel1State::
     ld a, [wPerfChannelState]                     ; $5735
@@ -3584,6 +4709,16 @@ jr_005_5751:
     ret                                           ; $5760
 
 
+
+; ================================================================================================================
+; DjPerf_DrawChannel2State
+; -- cross-references, generated from the code --
+; Called by: DjPerf_ChannelFade, DjPerf_Input, DjPerf_Input_Channel2Keys, Mode1F_State04_PerformanceSetup
+; Calls: DjPerf_ToggleBlink, DjPerf_Write2Tiles, Vram_WriteByteSafe
+; Reads: wPerfChannelState, wPerfPaused
+; Writes: wPerfChannelBlink
+; Takes the address of: wPerfChannelBlink
+; ================================================================================================================
 ; C
 DjPerf_DrawChannel2State::
     ld a, [wPerfChannelState + $1]                ; $5761
@@ -3615,6 +4750,16 @@ jr_005_577d:
     ret                                           ; $578C
 
 
+
+; ================================================================================================================
+; DjPerf_DrawChannel3State
+; -- cross-references, generated from the code --
+; Called by: DjPerf_ChannelFade, DjPerf_Input, DjPerf_Input_Channel3Keys, Mode1F_State04_PerformanceSetup
+; Calls: DjPerf_ToggleBlink, DjPerf_Write2Tiles, Vram_WriteByteSafe
+; Reads: wPerfChannelState, wPerfPaused
+; Writes: wPerfChannelBlink
+; Takes the address of: wPerfChannelBlink
+; ================================================================================================================
 ; C
 DjPerf_DrawChannel3State::
     ld a, [wPerfChannelState + $2]                ; $578D
@@ -3646,6 +4791,14 @@ jr_005_57a9:
     ret                                           ; $57B8
 
 
+
+; ================================================================================================================
+; DjPerf_DrawLevelDigit
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Input_LevelKeys, Mode1F_State04_PerformanceSetup
+; Calls: Vram_CopyFromBank
+; Reads: wPerfLevel
+; ================================================================================================================
 ; C
 DjPerf_DrawLevelDigit::
     ld a, [wPerfLevel]                            ; $57B9
@@ -3662,6 +4815,13 @@ DjPerf_DrawLevelDigit::
     ret                                           ; $57D1
 
 
+
+; ================================================================================================================
+; DjPerf_NR51MaskAll
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Input, Mode1F_State05_Performance
+; Writes: wPerfNr51Mask
+; ================================================================================================================
 ; C: NR51 mask = $11
 DjPerf_NR51MaskAll::
     ld a, $11                                     ; $57D2
@@ -3669,6 +4829,14 @@ DjPerf_NR51MaskAll::
     ret                                           ; $57D7
 
 
+
+; ================================================================================================================
+; DjPerf_NR51MaskFromChannels
+; -- cross-references, generated from the code --
+; Called by: DjPerf_Input, Mode1F_State07_QuitPanel
+; Reads: wPerfChannelState
+; Writes: wPerfNr51Mask
+; ================================================================================================================
 ; C
 DjPerf_NR51MaskFromChannels::
     ld b, $11                                     ; $57D8
@@ -3701,6 +4869,15 @@ jr_005_57f8:
     ret                                           ; $57FC
 
 
+
+; ================================================================================================================
+; DjPanel_SlideIn
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State06_SavePanel, Mode1F_State07_QuitPanel
+; Calls: DjPanel_WaitLine
+; Reads: hWyShadow
+; Writes: hWyShadow
+; ================================================================================================================
 ; C: sound $12 and window slide
 DjPanel_SlideIn::
     play_sfx1 SFX1_PANEL_OPEN                     ; $57FD
@@ -3724,6 +4901,15 @@ jr_005_5809:
     ret                                           ; $581A
 
 
+
+; ================================================================================================================
+; DjPanel_SlideOut
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State05_Performance, Mode1F_State06_SavePanel
+; Calls: DjPanel_WaitLine
+; Reads: hWyShadow
+; Writes: hWyShadow
+; ================================================================================================================
 ; C: sound $13 and window slide back
 DjPanel_SlideOut::
     play_sfx1 SFX1_PANEL_CLOSE                    ; $581B
@@ -3747,6 +4933,12 @@ jr_005_5827:
     ret                                           ; $5838
 
 
+
+; ================================================================================================================
+; DjPanel_WaitLine
+; -- cross-references, generated from the code --
+; Called by: DjPanel_SlideIn, DjPanel_SlideOut, Mode1F_State05_Performance, Mode1F_State06_SavePanel
+; ================================================================================================================
 ; C: waits for LY to pass the window line. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the
 ; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 DjPanel_WaitLine::
@@ -3776,6 +4968,12 @@ jr_005_584a:
     ret                                           ; $5855
 
 
+
+; ================================================================================================================
+; DjEd_DivMod10
+; -- cross-references, generated from the code --
+; Called by: DjEd_DrawLoopDigitsAndPrint, DjEd_DrawModDepthDigits, DjEd_DrawModSpeedDigits, DjEd_DrawVolumeDigits
+; ================================================================================================================
 ; C: C = A / 10; A = A mod 10
 DjEd_DivMod10::
     ld c, $00                                     ; $5856
@@ -3788,6 +4986,13 @@ jr_005_5858:
     inc c                                         ; $585D
     jr jr_005_5858                                ; $585E
 
+
+; ================================================================================================================
+; DjEd_DrawVolumeDigits
+; -- cross-references, generated from the code --
+; Called by: DjNs_DrawAllValues, DjS1_DrawAllValues
+; Calls: DjEd_DivMod10, Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C
 DjEd_DrawVolumeDigits::
     call DjEd_DivMod10                            ; $5860
@@ -3808,6 +5013,13 @@ jr_005_5870:
     ret                                           ; $5879
 
 
+
+; ================================================================================================================
+; DjEd_DrawEnvPeriodDigit
+; -- cross-references, generated from the code --
+; Called by: DjNs_DrawAllValues, DjS1_DrawAllValues
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C
 DjEd_DrawEnvPeriodDigit::
     ld bc, $4030                                  ; $587A
@@ -3822,6 +5034,13 @@ jr_005_5882:
     ret                                           ; $5887
 
 
+
+; ================================================================================================================
+; DjEd_DrawLengthDigit
+; -- cross-references, generated from the code --
+; Called by: DjNs_DrawAllValues, DjS1_DrawAllValues
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C
 DjEd_DrawLengthDigit::
     push af                                       ; $5888
@@ -3844,6 +5063,13 @@ jr_005_5891:
     ret                                           ; $58A2
 
 
+
+; ================================================================================================================
+; DjEd_DrawModDepthDigits
+; -- cross-references, generated from the code --
+; Called by: DjS1_DrawAllValues, DjS1_DrawModAndLoop, DjS2_RedrawWaveGraphStep
+; Calls: DjEd_DivMod10, Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C
 DjEd_DrawModDepthDigits::
     call DjEd_DivMod10                            ; $58A3
@@ -3864,6 +5090,13 @@ jr_005_58b3:
     ret                                           ; $58BC
 
 
+
+; ================================================================================================================
+; DjEd_DrawModSpeedDigits
+; -- cross-references, generated from the code --
+; Called by: DjS1_DrawAllValues, DjS1_DrawModAndLoop, DjS2_RedrawWaveGraphStep
+; Calls: DjEd_DivMod10, Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C
 DjEd_DrawModSpeedDigits::
     call DjEd_DivMod10                            ; $58BD
@@ -3884,6 +5117,14 @@ jr_005_58cd:
     ret                                           ; $58D6
 
 
+
+; ================================================================================================================
+; DjEd_DrawLoopDigitsAndPrint
+; -- cross-references, generated from the code --
+; Called by: DjNs_DrawAllValues, DjS1_DrawAllValues, DjS1_DrawModAndLoop, DjS2_DrawAllValues,
+;     DjS2_RedrawWaveGraphStep
+; Calls: DjEd_DivMod10, Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: loop digits; during print also the printer loop (A / rows)
 DjEd_DrawLoopDigitsAndPrint::
     push af                                       ; $58D7
@@ -3914,6 +5155,17 @@ jr_005_58e8:
     ret                                           ; $5902
 
 
+
+; ================================================================================================================
+; DjPrint_Job
+; -- cross-references, generated from the code --
+; Jumped to from: Mode1F_State09_PageSound1
+; Calls: DjPrint_BeginSerial, DjPrint_EndSerial, DjPrint_RowDispatch, DjPrint_SendBand, DjPrint_SendInitWait,
+;     DjPrint_SendPrint, DjPrint_WaitDone, Prn_EngineStop
+; Reads: hKeysNewSticky, wPerfPrintRow
+; Writes: hKeysNewSticky, wPerfPrintRow
+; Takes the address of: wPerfPrintBandFlags
+; ================================================================================================================
 ; C: the TRIPY-H score print job (reached by A on Start-held in the editor, 05:4758): DjPrint_BeginSerial, INIT, bands
 ; of 9 rows (DjPrint_RowDispatch, DjPrint_SendBand), PRINT, wait, repeated until row $27 or B; ends with
 ; DjPrint_EndSerial (branch target; code read 2026-10-19)
@@ -3996,6 +5248,13 @@ jr_005_5969:
     ret                                           ; $596F
 
 
+
+; ================================================================================================================
+; DjPrint_BeginSerial
+; -- cross-references, generated from the code --
+; Called by: DjPrint_Job
+; Writes: hSerialHandlerIndex, wPrnPollEnable
+; ================================================================================================================
 ; C: enables the serial IRQ and the printer poll
 DjPrint_BeginSerial::
     ld hl, rIE                                    ; $5970
@@ -4007,6 +5266,14 @@ DjPrint_BeginSerial::
     ret                                           ; $597E
 
 
+
+; ================================================================================================================
+; DjPrint_SendInitWait
+; -- cross-references, generated from the code --
+; Called by: DjPrint_Job
+; Calls: Prn_SendInit
+; Reads: wPrnDevId
+; ================================================================================================================
 ; C: Prn_SendInit until the answer is not $F0; C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 DjPrint_SendInitWait::
@@ -4034,6 +5301,16 @@ jr_005_5996:
     ret                                           ; $5997
 
 
+
+; ================================================================================================================
+; DjPrint_SendBand
+; -- cross-references, generated from the code --
+; Called by: DjPrint_Job
+; Calls: Prn_SendData
+; Reads: hScratchA
+; Writes: hScratchA, wPrnLastChunk
+; Takes the address of: wBandBuffer
+; ================================================================================================================
 ; C: one band of 40 rows
 DjPrint_SendBand::
     ldh [hScratchA], a                            ; $5998
@@ -4060,6 +5337,15 @@ jr_005_59b2:
     ret                                           ; $59B3
 
 
+
+; ================================================================================================================
+; DjPrint_SendPrint
+; -- cross-references, generated from the code --
+; Called by: DjPrint_Job
+; Calls: Prn_SendPrint
+; Writes: wPrnMargin, wPrnPalette, wPrnSheets
+; Takes the address of: wPerfPrintBandFlags
+; ================================================================================================================
 ; C: print command with the margins of the band
 DjPrint_SendPrint::
     ld a, $01                                     ; $59B4
@@ -4103,6 +5389,14 @@ jr_005_59e5:
     ret                                           ; $59E6
 
 
+
+; ================================================================================================================
+; DjPrint_WaitDone
+; -- cross-references, generated from the code --
+; Called by: DjPrint_Job
+; Calls: Wait_Frames
+; Reads: wPrnStatus
+; ================================================================================================================
 ; C: waits for the printer status
 DjPrint_WaitDone::
     ld bc, $000c                                  ; $59E7
@@ -4126,6 +5420,13 @@ jr_005_59fb:
     ret                                           ; $59FC
 
 
+
+; ================================================================================================================
+; DjPrint_EndSerial
+; -- cross-references, generated from the code --
+; Called by: DjPrint_Job
+; Writes: wPrnPollEnable
+; ================================================================================================================
 ; C
 DjPrint_EndSerial::
     ld hl, rIE                                    ; $59FD
@@ -4135,6 +5436,14 @@ DjPrint_EndSerial::
     ret                                           ; $5A06
 
 
+
+; ================================================================================================================
+; DjPrint_RowDispatch
+; -- cross-references, generated from the code --
+; Called by: DjPrint_Job
+; Reads: wPerfPrintRow
+; Writes: wPerfPrintRow
+; ================================================================================================================
 ; C: jumps through the 39-entry row table at 5A67
 DjPrint_RowDispatch::
     ld a, [wPerfPrintRow]                         ; $5A07
@@ -4151,6 +5460,13 @@ DjPrint_RowDispatch::
     jp hl                                         ; $5A1A
 
 
+
+; ================================================================================================================
+; DjPrint_RowTbl
+; -- cross-references, generated from the code --
+; Data: 78 bytes
+; Address taken by: DjPrint_RowDispatch
+; ================================================================================================================
 ; C: 39 code pointers: one per printed line; C: the Japanese bytes with relocated pointers only (every differing byte
 ; is in a word that maps through the byte map)
 DjPrint_RowTbl::
@@ -4194,6 +5510,12 @@ DjPrint_RowTbl::
     dw DjPrintRow_NsLoop
     dw DjPrintRow_Text6
 
+
+; ================================================================================================================
+; DjPrintRow_Text0
+; -- cross-references, generated from the code --
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: fixed text line of the score sheet (rows 0 / 4). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print
 ; 1F:09, err_dj_dataFF 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text0::
@@ -4201,10 +5523,23 @@ DjPrintRow_Text0::
     jp DjPrint_RenderTextRow                      ; $5A6C
 
 
+
+; ================================================================================================================
+; DjPrintRow_Text0_Tbl5A6F
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_Text0
+; ================================================================================================================
 ; C: row table of DjPrintRow_Text0 (ld hl,5ABB; jp 60EE): 20 x $8B (blank row); was typed as padding
 DjPrintRow_Text0_Tbl5A6F::
     db $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b
 
+
+; ================================================================================================================
+; DjPrintRow_Text1
+; -- cross-references, generated from the code --
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: fixed text line (rows 1 / 3). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text1::
@@ -4212,11 +5547,24 @@ DjPrintRow_Text1::
     jp DjPrint_RenderTextRow                      ; $5A86
 
 
+
+; ================================================================================================================
+; DjPrintRow_Text1_Tbl5A89
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_Text1
+; ================================================================================================================
 ; C: row table of DjPrintRow_Text1: $8B, 18 x $9F, $8B (20 tile codes); the 1 + 18 + 1 byte split was a typing
 ; artefact
 DjPrintRow_Text1_Tbl5A89::
     db $8b, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $8b
 
+
+; ================================================================================================================
+; DjPrintRow_Text2
+; -- cross-references, generated from the code --
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: fixed text line (row 2). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text2::
@@ -4224,6 +5572,13 @@ DjPrintRow_Text2::
     jp DjPrint_RenderTextRow                      ; $5AA0
 
 
+
+; ================================================================================================================
+; DjPrintRow_Text2_Tbl5AA3
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_Text2
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text2. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); L3 owner: named after its reader DjPrintRow_Text2, which
 ; reads it here
@@ -4231,6 +5586,12 @@ DjPrintRow_Text2_Tbl5AA3::
     db $8b, $9f, $9f, $9f, $9f, $9f, $83, $81, $68, $6f, $6f, $88, $4d, $67, $9f, $9f
     db $9f, $9f, $9f, $8b
 
+
+; ================================================================================================================
+; DjPrintRow_Text3
+; -- cross-references, generated from the code --
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: fixed text line (row 6). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text3::
@@ -4238,12 +5599,25 @@ DjPrintRow_Text3::
     jp DjPrint_RenderTextRow                      ; $5ABA
 
 
+
+; ================================================================================================================
+; DjPrintRow_Text3_Tbl5ABD
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_Text3
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text3. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text3_Tbl5ABD::
     db $4d, $4d, $4d, $4d, $4d, $4d, $4d, $00, $01, $02, $03, $04, $07, $4d, $4d, $4d
     db $4d, $4d, $4d, $4d
 
+
+; ================================================================================================================
+; DjPrintRow_Text4
+; -- cross-references, generated from the code --
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: fixed text line (row 16). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text4::
@@ -4251,12 +5625,25 @@ DjPrintRow_Text4::
     jp DjPrint_RenderTextRow                      ; $5AD4
 
 
+
+; ================================================================================================================
+; DjPrintRow_Text4_Tbl5AD7
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_Text4
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text4. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text4_Tbl5AD7::
     db $4d, $4d, $4d, $4d, $4d, $4d, $4d, $00, $01, $02, $03, $04, $08, $4d, $4d, $4d
     db $4d, $4d, $4d, $4d
 
+
+; ================================================================================================================
+; DjPrintRow_Text5
+; -- cross-references, generated from the code --
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: fixed text line (row 30). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text5::
@@ -4264,12 +5651,25 @@ DjPrintRow_Text5::
     jp DjPrint_RenderTextRow                      ; $5AEE
 
 
+
+; ================================================================================================================
+; DjPrintRow_Text5_Tbl5AF1
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_Text5
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text5. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text5_Tbl5AF1::
     db $4d, $4d, $4d, $4d, $4d, $4d, $4d, $03, $01, $05, $00, $06, $4d, $4d, $4d, $4d
     db $4d, $4d, $4d, $4d
 
+
+; ================================================================================================================
+; DjPrintRow_Text6
+; -- cross-references, generated from the code --
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: fixed text line (row 38). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text6::
@@ -4277,10 +5677,23 @@ DjPrintRow_Text6::
     jp DjPrint_RenderTextRow                      ; $5B08
 
 
+
+; ================================================================================================================
+; DjPrintRow_Text6_Tbl5B0B
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_Text6
+; ================================================================================================================
 ; C: row table of DjPrintRow_Text6 (ld hl,5B57; jp 60EE): 20 x $4D; was typed as padding
 DjPrintRow_Text6_Tbl5B0B::
     db $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d
 
+
+; ================================================================================================================
+; DjPrintRow_Text7
+; -- cross-references, generated from the code --
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: fixed text line (rows 7 / 17 / 31). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text7::
@@ -4288,12 +5701,26 @@ DjPrintRow_Text7::
     jp DjPrint_RenderTextRow                      ; $5B22
 
 
+
+; ================================================================================================================
+; DjPrintRow_Text7_Tbl5B25
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_Text7
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text7. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text7_Tbl5B25::
     db $6d, $6e, $83, $64, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_S1Notes0
+; -- cross-references, generated from the code --
+; Takes the address of: wSound1Notes, wSound1Stereo
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND I notes 0-3 and their stereo codes
 DjPrintRow_S1Notes0::
     ld hl, wSound1Notes                           ; $5B39
@@ -4302,6 +5729,13 @@ DjPrintRow_S1Notes0::
     jp DjPrintRow_NsNotes_Build                   ; $5B41
 
 
+
+; ================================================================================================================
+; DjPrintRow_S1Notes1
+; -- cross-references, generated from the code --
+; Takes the address of: wSound1Notes, wSound1Stereo
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND I notes 4-7
 DjPrintRow_S1Notes1::
     ld hl, wSound1Notes + $4                      ; $5B44
@@ -4310,6 +5744,13 @@ DjPrintRow_S1Notes1::
     jp DjPrintRow_NsNotes_Build                   ; $5B4C
 
 
+
+; ================================================================================================================
+; DjPrintRow_S1Notes2
+; -- cross-references, generated from the code --
+; Takes the address of: wSound1Notes, wSound1Stereo
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND I notes 8-11
 DjPrintRow_S1Notes2::
     ld hl, wSound1Notes + $8                      ; $5B4F
@@ -4318,6 +5759,13 @@ DjPrintRow_S1Notes2::
     jp DjPrintRow_NsNotes_Build                   ; $5B57
 
 
+
+; ================================================================================================================
+; DjPrintRow_S1Notes3
+; -- cross-references, generated from the code --
+; Takes the address of: wSound1Notes, wSound1Stereo
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND I notes 12-15
 DjPrintRow_S1Notes3::
     ld hl, wSound1Notes + $c                      ; $5B5A
@@ -4326,6 +5774,13 @@ DjPrintRow_S1Notes3::
     jp DjPrintRow_NsNotes_Build                   ; $5B62
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2Notes0
+; -- cross-references, generated from the code --
+; Takes the address of: wSound2Notes, wSound2Stereo
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND II notes 0-3
 DjPrintRow_S2Notes0::
     ld hl, wSound2Notes                           ; $5B65
@@ -4334,6 +5789,13 @@ DjPrintRow_S2Notes0::
     jp DjPrintRow_NsNotes_Build                   ; $5B6D
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2Notes1
+; -- cross-references, generated from the code --
+; Takes the address of: wSound2Notes, wSound2Stereo
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND II notes 4-7
 DjPrintRow_S2Notes1::
     ld hl, wSound2Notes + $4                      ; $5B70
@@ -4342,6 +5804,13 @@ DjPrintRow_S2Notes1::
     jp DjPrintRow_NsNotes_Build                   ; $5B78
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2Notes2
+; -- cross-references, generated from the code --
+; Takes the address of: wSound2Notes, wSound2Stereo
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND II notes 8-11
 DjPrintRow_S2Notes2::
     ld hl, wSound2Notes + $8                      ; $5B7B
@@ -4350,6 +5819,13 @@ DjPrintRow_S2Notes2::
     jp DjPrintRow_NsNotes_Build                   ; $5B83
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2Notes3
+; -- cross-references, generated from the code --
+; Takes the address of: wSound2Notes, wSound2Stereo
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND II notes 12-15
 DjPrintRow_S2Notes3::
     ld hl, wSound2Notes + $c                      ; $5B86
@@ -4358,6 +5834,13 @@ DjPrintRow_S2Notes3::
     jp DjPrintRow_NsNotes_Build                   ; $5B8E
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsNotes0
+; -- cross-references, generated from the code --
+; Takes the address of: wNoiseNotes, wNoiseStereoWidth
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: NOISE notes 0-3
 DjPrintRow_NsNotes0::
     ld hl, wNoiseNotes                            ; $5B91
@@ -4366,6 +5849,13 @@ DjPrintRow_NsNotes0::
     jp DjPrintRow_NsNotes_Build                   ; $5B99
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsNotes1
+; -- cross-references, generated from the code --
+; Takes the address of: wNoiseNotes, wNoiseStereoWidth
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: NOISE notes 4-7
 DjPrintRow_NsNotes1::
     ld hl, wNoiseNotes + $4                       ; $5B9C
@@ -4374,6 +5864,13 @@ DjPrintRow_NsNotes1::
     jp DjPrintRow_NsNotes_Build                   ; $5BA4
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsNotes2
+; -- cross-references, generated from the code --
+; Takes the address of: wNoiseNotes, wNoiseStereoWidth
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: NOISE notes 8-11
 DjPrintRow_NsNotes2::
     ld hl, wNoiseNotes + $8                       ; $5BA7
@@ -4382,6 +5879,13 @@ DjPrintRow_NsNotes2::
     jp DjPrintRow_NsNotes_Build                   ; $5BAF
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsNotes3
+; -- cross-references, generated from the code --
+; Takes the address of: wNoiseNotes, wNoiseStereoWidth
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: NOISE notes 12-15; followed by the shared note-row renderer
 DjPrintRow_NsNotes3::
     ld hl, wNoiseNotes + $c                       ; $5BB2
@@ -4390,6 +5894,16 @@ DjPrintRow_NsNotes3::
     jp DjPrintRow_NsNotes_Build                   ; $5BBA
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsNotes_Build
+; -- cross-references, generated from the code --
+; Jumped to from: DjPrintRow_NsNotes0, DjPrintRow_NsNotes1, DjPrintRow_NsNotes2, DjPrintRow_NsNotes3,
+;     DjPrintRow_S1Notes0, DjPrintRow_S1Notes1, DjPrintRow_S1Notes2, DjPrintRow_S1Notes3 (+ 4 more)
+; Reads: hScratchA
+; Writes: hScratchA
+; Takes the address of: wTextLineSrc
+; ================================================================================================================
 ; C: shared tail of the five noise-step note rows (callers 5B8D-5BB9): copies the 20-byte template Tbl5C7E to $C480,
 ; then writes the notes of one 4-note group (branch target; code read 2026-10-19)
 DjPrintRow_NsNotes_Build::
@@ -4493,18 +6007,40 @@ jr_005_5c12:
     jp DjPrint_RenderTextRow                      ; $5C2F
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsNotes3_Tbl5C32
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_NsNotes_Build
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_NsNotes3. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_NsNotes3_Tbl5C32::
     db $9f, $9f, $9f, $9f, $9f, $4f, $9f, $9f, $9f, $9f, $4f, $9f, $9f, $9f, $9f, $4f
     db $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_NsNotes3_Tbl5C46
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: DjPrintRow_NsNotes_Build
+; ================================================================================================================
 ; C: auto: 24 bytes, bytes; referenced by DjPrintRow_NsNotes3. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_NsNotes3_Tbl5C46::
     db $09, $9f, $09, $20, $0a, $9f, $0a, $20, $0b, $9f, $0c, $9f, $0c, $20, $0d, $9f
     db $0d, $20, $0e, $9f, $0e, $20, $0f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_S1Duty
+; -- cross-references, generated from the code --
+; Reads: wSound1DutyLen
+; Takes the address of: wTextLineSrc
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND I duty and length line
 DjPrintRow_S1Duty::
     ld hl, DjPrintRow_S1Duty_Tbl5C84              ; $5C5E
@@ -4533,17 +6069,39 @@ jr_005_5c66:
     jp DjPrint_RenderTextRow                      ; $5C81
 
 
+
+; ================================================================================================================
+; DjPrintRow_S1Duty_Tbl5C84
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_S1Duty
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S1Duty. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S1Duty_Tbl5C84::
     db $63, $84, $83, $88, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_S1Duty_Tbl5C98
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: DjPrintRow_S1Duty
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjPrintRow_S1Duty. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S1Duty_Tbl5C98::
     db $2c, $2e, $40
 
+
+; ================================================================================================================
+; DjPrintRow_S1Envelope
+; -- cross-references, generated from the code --
+; Reads: wSound1DutyLen, wSound1Envelope
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND I envelope line
 DjPrintRow_S1Envelope::
     ld a, [wSound1Envelope]                       ; $5C9B
@@ -4557,6 +6115,14 @@ DjPrintRow_S1Envelope::
     jp DjPrintRow_NsEnvelope_Build                ; $5CAF
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsEnvelope
+; -- cross-references, generated from the code --
+; Reads: wNoiseEnvelope, wNoiseGateLoop
+; Writes: hScratchA, hScratchB, hScratchC, hScratchD
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: NOISE envelope line
 DjPrintRow_NsEnvelope::
     ld a, [wNoiseEnvelope]                        ; $5CB2
@@ -4570,6 +6136,15 @@ DjPrintRow_NsEnvelope::
     jp DjPrintRow_NsEnvelope_Build                ; $5CC6
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsEnvelope_Build
+; -- cross-references, generated from the code --
+; Jumped to from: DjPrintRow_NsEnvelope, DjPrintRow_S1Envelope
+; Calls: DjPrint_PutDash, DjPrint_PutDigitOrBlank, DjPrint_PutNumber2
+; Reads: hScratchA, hScratchB, hScratchC, hScratchD
+; Takes the address of: wTextLineSrc
+; ================================================================================================================
 ; C: shared tail of the two envelope rows (callers 5CFB, 5D12): copies the template Tbl5D4A to $C480 and writes the
 ; step number, the dash and the envelope values (branch target; code read 2026-10-19)
 DjPrintRow_NsEnvelope_Build::
@@ -4602,12 +6177,28 @@ jr_005_5cd1:
     jp DjPrint_RenderTextRow                      ; $5CFB
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsEnvelope_Tbl5CFE
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_NsEnvelope_Build
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_NsEnvelope. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_NsEnvelope_Tbl5CFE::
     db $64, $6d, $85, $5f, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_S2WavePattern
+; -- cross-references, generated from the code --
+; Calls: DjPrint_PutDigitOrBlank
+; Reads: wSound2WaveLen
+; Takes the address of: wTextLineSrc
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND II wave pattern line
 DjPrintRow_S2WavePattern::
     ld hl, DjPrintRow_S2WavePattern_Tbl5D2F       ; $5D12
@@ -4628,12 +6219,27 @@ jr_005_5d1a:
     jp DjPrint_RenderTextRow                      ; $5D2C
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2WavePattern_Tbl5D2F
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_S2WavePattern
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S2WavePattern. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2WavePattern_Tbl5D2F::
     db $64, $6d, $85, $5f, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_S1Modulation
+; -- cross-references, generated from the code --
+; Reads: wSound1Modulation
+; Writes: hScratchA, hScratchB, hScratchC
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND I modulation line
 DjPrintRow_S1Modulation::
     ld a, [wSound1Modulation]                     ; $5D43
@@ -4645,6 +6251,14 @@ DjPrintRow_S1Modulation::
     jp DjPrintRow_S2Modulation_Build              ; $5D52
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2Modulation
+; -- cross-references, generated from the code --
+; Reads: wSound2Modulation
+; Writes: hScratchA, hScratchB, hScratchC
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND II modulation line
 DjPrintRow_S2Modulation::
     ld a, [wSound2Modulation]                     ; $5D55
@@ -4656,6 +6270,15 @@ DjPrintRow_S2Modulation::
     jp DjPrintRow_S2Modulation_Build              ; $5D64
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2Modulation_Build
+; -- cross-references, generated from the code --
+; Jumped to from: DjPrintRow_S1Modulation, DjPrintRow_S2Modulation
+; Calls: DjPrint_PutDash, DjPrint_PutNumber2
+; Reads: hScratchA, hScratchB, hScratchC
+; Takes the address of: wTextLineSrc
+; ================================================================================================================
 ; C: shared tail of the two modulation rows (callers 5D9E, 5DB0): copies the template Tbl5DE8 to $C480, then the
 ; numbers with DjPrint_PutNumber2 / DjPrint_PutDash (branch target; code read 2026-10-19)
 DjPrintRow_S2Modulation_Build::
@@ -4691,17 +6314,39 @@ jr_005_5d6f:
     jp DjPrint_RenderTextRow                      ; $5D99
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2Modulation_Tbl5D9C
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_S2Modulation_Build
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S2Modulation. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2Modulation_Tbl5D9C::
     db $6c, $6e, $63, $5f, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_S2Modulation_Tbl5DB0
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: DjPrintRow_S2Modulation_Build
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjPrintRow_S2Modulation. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2Modulation_Tbl5DB0::
     db $46, $44, $4a
 
+
+; ================================================================================================================
+; DjPrintRow_S1Loop
+; -- cross-references, generated from the code --
+; Reads: wLoopLengths
+; Writes: hScratchA
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND I loop length line
 DjPrintRow_S1Loop::
     ld a, [wLoopLengths]                          ; $5DB3
@@ -4709,6 +6354,14 @@ DjPrintRow_S1Loop::
     jp DjPrintRow_NsLoop_Build                    ; $5DB8
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2Loop
+; -- cross-references, generated from the code --
+; Reads: wLoopLengths
+; Writes: hScratchA
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND II loop length line
 DjPrintRow_S2Loop::
     ld a, [wLoopLengths + $1]                     ; $5DBB
@@ -4716,6 +6369,14 @@ DjPrintRow_S2Loop::
     jp DjPrintRow_NsLoop_Build                    ; $5DC0
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsLoop
+; -- cross-references, generated from the code --
+; Reads: wNoiseGateLoop
+; Writes: hScratchA
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: NOISE loop length line
 DjPrintRow_NsLoop::
     ld a, [wNoiseGateLoop + $1]                   ; $5DC3
@@ -4723,6 +6384,15 @@ DjPrintRow_NsLoop::
     jp DjPrintRow_NsLoop_Build                    ; $5DC8
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsLoop_Build
+; -- cross-references, generated from the code --
+; Jumped to from: DjPrintRow_NsLoop, DjPrintRow_S1Loop, DjPrintRow_S2Loop
+; Calls: DjPrint_PutNumber2
+; Reads: hScratchA
+; Takes the address of: wTextLineSrc
+; ================================================================================================================
 ; C: shared tail of the three loop rows (callers 5E04, 5E0C, 5E14): template Tbl5E33 to $C480, step number, then
 ; DjPrint_RenderTextRow (branch target; code read 2026-10-19)
 DjPrintRow_NsLoop_Build::
@@ -4744,12 +6414,28 @@ jr_005_5dd3:
     jp DjPrint_RenderTextRow                      ; $5DE4
 
 
+
+; ================================================================================================================
+; DjPrintRow_NsLoop_Tbl5DE7
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_NsLoop_Build
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_NsLoop. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_NsLoop_Tbl5DE7::
     db $6b, $6e, $6e, $6f, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_Tempo
+; -- cross-references, generated from the code --
+; Calls: DjPrint_PutTempo
+; Reads: wTempo
+; Takes the address of: wTextLineSrc
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: tempo line
 DjPrintRow_Tempo::
     ld hl, DjPrintRow_Tempo_Tbl5E18               ; $5DFB
@@ -4770,12 +6456,28 @@ jr_005_5e03:
     jp DjPrint_RenderTextRow                      ; $5E15
 
 
+
+; ================================================================================================================
+; DjPrintRow_Tempo_Tbl5E18
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_Tempo
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Tempo. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Tempo_Tbl5E18::
     db $83, $64, $6c, $6f, $6e, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_S2WaveTitle
+; -- cross-references, generated from the code --
+; Reads: wPerfPrintRow, wSound2WaveLen
+; Writes: wPerfPrintRow
+; Takes the address of: wTextLineSrc
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: SOUND II wave title line. L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2WaveTitle::
@@ -4813,18 +6515,40 @@ jr_005_5e58:
     jp DjPrint_RenderTextRow                      ; $5E5B
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2WaveTitle_Tbl5E5E
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjPrintRow_S2WaveTitle
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S2WaveTitle. L3 pass 2026-10-26: read in BGB in the scenarios
 ; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2WaveTitle_Tbl5E5E::
     db $86, $60, $85, $64, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjPrintRow_S2WaveTitle_Tbl5E72
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: DjPrintRow_S2WaveTitle
+; ================================================================================================================
 ; C: auto: 2 bytes, bytes; referenced by DjPrintRow_S2WaveTitle. L3 pass 2026-10-26: no organic run reached it (BGB
 ; replays, BGB scenarios, core organic runs); C from the code: second table of DjPrintRow_S2WaveTitle (the first,
 ; Tbl5EAA, was read by the D.J. print in BGB)
 DjPrintRow_S2WaveTitle_Tbl5E72::
     dw $4844
 
+
+; ================================================================================================================
+; DjPrintRow_S2WaveGraph0
+; -- cross-references, generated from the code --
+; Calls: DjPrint_ClearBand, DjPrint_DrawRuler, DjPrint_FillCol, DjPrint_FillRow, DjPrint_PlotBars4
+; Takes the address of: wBandBuffer, wSound2UserWave
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C: wave graph band 0 (never run until the printer runs)
 DjPrintRow_S2WaveGraph0::
     call DjPrint_ClearBand                        ; $5E74
@@ -4872,6 +6596,14 @@ jr_005_5eaf:
     ret                                           ; $5EB2
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2WaveGraph1
+; -- cross-references, generated from the code --
+; Calls: DjPrint_ClearBand, DjPrint_DrawRuler, DjPrint_FillRow, DjPrint_PlotBars4
+; Takes the address of: wBandBuffer, wSound2UserWave
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C
 DjPrintRow_S2WaveGraph1::
     call DjPrint_ClearBand                        ; $5EB3
@@ -4917,6 +6649,14 @@ jr_005_5ee8:
     ret                                           ; $5EEB
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2WaveGraph2
+; -- cross-references, generated from the code --
+; Calls: DjPrint_ClearBand, DjPrint_DrawRuler, DjPrint_FillRow, DjPrint_PlotBars4B
+; Takes the address of: wBandBuffer, wSound2UserWave
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C
 DjPrintRow_S2WaveGraph2::
     call DjPrint_ClearBand                        ; $5EEC
@@ -4964,6 +6704,14 @@ jr_005_5f23:
     ret                                           ; $5F26
 
 
+
+; ================================================================================================================
+; DjPrintRow_S2WaveGraph3
+; -- cross-references, generated from the code --
+; Calls: DjPrint_ClearBand, DjPrint_DrawRuler, DjPrint_FillCol, DjPrint_PlotBars4B
+; Takes the address of: wBandBuffer, wSound2UserWave
+; Listed in: DjPrint_RowTbl
+; ================================================================================================================
 ; C
 DjPrintRow_S2WaveGraph3::
     call DjPrint_ClearBand                        ; $5F27
@@ -5011,6 +6759,13 @@ jr_005_5f5e:
     ret                                           ; $5F61
 
 
+
+; ================================================================================================================
+; DjPrint_ClearBand
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1, DjPrintRow_S2WaveGraph2, DjPrintRow_S2WaveGraph3
+; Takes the address of: wBandBuffer
+; ================================================================================================================
 ; C: clears the 20x2 tile band buffer
 DjPrint_ClearBand::
     xor a                                         ; $5F62
@@ -5028,6 +6783,14 @@ jr_005_5f68:
     ret                                           ; $5F6F
 
 
+
+; ================================================================================================================
+; DjPrint_DrawRuler
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1, DjPrintRow_S2WaveGraph2, DjPrintRow_S2WaveGraph3
+; Calls: DjPrint_RulerLong, DjPrint_RulerShort
+; Takes the address of: wBandBuffer
+; ================================================================================================================
 ; C: ruler marks in the band
 DjPrint_DrawRuler::
     ld a, $01                                     ; $5F70
@@ -5041,6 +6804,12 @@ DjPrint_DrawRuler::
     call DjPrint_RulerShort                       ; $5F87
     ld hl, wBandBuffer + $110                     ; $5F8A
 
+
+; ================================================================================================================
+; DjPrint_RulerLong
+; -- cross-references, generated from the code --
+; Called by: DjPrint_DrawRuler
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_RulerLong::
@@ -5065,6 +6834,12 @@ jr_005_5f9a:
     ret                                           ; $5F9F
 
 
+
+; ================================================================================================================
+; DjPrint_RulerShort
+; -- cross-references, generated from the code --
+; Called by: DjPrint_DrawRuler
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_RulerShort::
@@ -5089,6 +6864,12 @@ jr_005_5fad:
     ret                                           ; $5FB2
 
 
+
+; ================================================================================================================
+; DjPrint_FillCol
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph3
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_FillCol::
@@ -5106,6 +6887,12 @@ jr_005_5fba:
     ret                                           ; $5FC0
 
 
+
+; ================================================================================================================
+; DjPrint_FillRow
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1, DjPrintRow_S2WaveGraph2
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_FillRow::
@@ -5122,6 +6909,13 @@ jr_005_5fc8:
     ret                                           ; $5FCD
 
 
+
+; ================================================================================================================
+; DjPrint_PlotBars4
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1
+; Calls: DjPrint_OrC3
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PlotBars4::
@@ -5168,6 +6962,13 @@ jr_005_5fff:
     ret                                           ; $6000
 
 
+
+; ================================================================================================================
+; DjPrint_PlotBars4B
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_S2WaveGraph2, DjPrintRow_S2WaveGraph3
+; Calls: DjPrint_OrC3
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PlotBars4B::
@@ -5214,6 +7015,12 @@ jr_005_6032:
     ret                                           ; $6033
 
 
+
+; ================================================================================================================
+; DjPrint_OrC3
+; -- cross-references, generated from the code --
+; Called by: DjPrint_PlotBars4, DjPrint_PlotBars4B
+; ================================================================================================================
 ; C: ORs C into three bytes at HL. L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_OrC3::
@@ -5238,6 +7045,12 @@ DjPrint_OrC3::
     ret                                           ; $6046
 
 
+
+; ================================================================================================================
+; DjPrint_PutDash
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_NsEnvelope_Build, DjPrintRow_S2Modulation_Build
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutDash::
@@ -5247,6 +7060,12 @@ DjPrint_PutDash::
     ret                                           ; $604B
 
 
+
+; ================================================================================================================
+; DjPrint_PutDigitOrBlank
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_NsEnvelope_Build, DjPrintRow_S2WavePattern
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutDigitOrBlank::
@@ -5266,6 +7085,12 @@ jr_005_6054:
     ret                                           ; $6058
 
 
+
+; ================================================================================================================
+; DjPrint_PutNumber2
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_NsEnvelope_Build, DjPrintRow_NsLoop_Build, DjPrintRow_S2Modulation_Build
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutNumber2::
@@ -5297,6 +7122,12 @@ jr_005_606d:
     ret                                           ; $6072
 
 
+
+; ================================================================================================================
+; DjPrint_PutTempo
+; -- cross-references, generated from the code --
+; Called by: DjPrintRow_Tempo
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutTempo::
@@ -5348,12 +7179,28 @@ jr_005_609c:
     ret                                           ; $60A1
 
 
+
+; ================================================================================================================
+; DjPrint_RenderTextRow
+; -- cross-references, generated from the code --
+; Jumped to from: DjPrintRow_NsEnvelope_Build, DjPrintRow_NsLoop_Build, DjPrintRow_NsNotes_Build,
+;     DjPrintRow_S1Duty, DjPrintRow_S2Modulation_Build, DjPrintRow_S2WavePattern, DjPrintRow_S2WaveTitle,
+;     DjPrintRow_Tempo (+ 8 more)
+; Takes the address of: wBandBuffer
+; ================================================================================================================
 ; C: HL = 20-character row of print glyph codes: expands it into the band at $C200 (space, digit, $4F/$9F, $F0+
 ; cases); entry used by every DjPrintRow_* builder (branch target; code read 2026-10-19)
 DjPrint_RenderTextRow::
     ld de, wBandBuffer                            ; $60A2
     ld b, $14                                     ; $60A5
 
+
+; ================================================================================================================
+; DjPrint_RenderTextRow_CharLoop
+; -- cross-references, generated from the code --
+; Calls: Gfx_Copy16FromBank10
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: per-character loop top of DjPrint_RenderTextRow (B counts the 20 characters) (branch target; code read
 ; 2026-10-19)
 DjPrint_RenderTextRow_CharLoop::
@@ -5489,12 +7336,28 @@ jr_005_6155:
     ret                                           ; $6159
 
 
+
+; ================================================================================================================
+; DjPrint_PutTempo_Tbl615A
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: DjPrint_RenderTextRow_CharLoop
+; ================================================================================================================
 ; C: auto: 32 bytes, bytes; referenced by DjPrint_PutTempo. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
 ; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutTempo_Tbl615A::
     db $9f, $2b, $9f, $9f, $9f, $3b, $9f, $9f, $4c, $2b, $4c, $9f, $4c, $3b, $9f, $9f
     db $5c, $2b, $5c, $9f, $5c, $3b, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
 
+
+; ================================================================================================================
+; DjTitle_LoadPerformerGfx
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State04_PerformanceSetup
+; Calls: DjTitle_PickGraphicsBank, Mem_CopyFromBank, StockFace_GetGfxPart_Far
+; Reads: wDjTitlePerformerToggle
+; Writes: hFarcallAArg, wDjTitlePerformerToggle
+; ================================================================================================================
 ; C: toggles the double buffer and loads the performer tiles; C: the routine is executed in this build's coverage run
 ; and at most a quarter of its Japanese instructions are unpaired
 DjTitle_LoadPerformerGfx::
@@ -5528,6 +7391,14 @@ DjTitle_LoadPerformerGfx::
     ret                                           ; $61C9
 
 
+
+; ================================================================================================================
+; DjEd_LoadPerformerTiles8D80
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State07_QuitPanel
+; Calls: DjTitle_PickGraphicsBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 DjEd_LoadPerformerTiles8D80::
@@ -5540,6 +7411,14 @@ DjEd_LoadPerformerTiles8D80::
     ret                                           ; $61E0
 
 
+
+; ================================================================================================================
+; Unused_DjEd_LoadPerformerTiles9100
+; -- cross-references, generated from the code --
+; Calls: DjTitle_PickGraphicsBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
+; Writes: hFarcallAArg
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label
 ; Unused_DjEd_LoadPerformerTiles9100 (05:622D) is I; that something is never used rests on the absence of evidence
 ; (the Japanese convention)
@@ -5553,6 +7432,14 @@ Unused_DjEd_LoadPerformerTiles9100::
     ret                                           ; $61F7
 
 
+
+; ================================================================================================================
+; DjEd_LoadPerformerTiles9480
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State05_Performance, Mode1F_State07_QuitPanel
+; Calls: DjTitle_PickGraphicsBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 DjEd_LoadPerformerTiles9480::
@@ -5565,6 +7452,15 @@ DjEd_LoadPerformerTiles9480::
     ret                                           ; $620E
 
 
+
+; ================================================================================================================
+; DjTitle_PickGraphicsBank
+; -- cross-references, generated from the code --
+; Called by: DjEd_LoadPerformerTiles8D80, DjEd_LoadPerformerTiles9480, DjTitle_LoadPerformerGfx,
+;     Unused_DjEd_LoadPerformerTiles9100
+; Reads: wDjTitlePerformerToggle, wStartPerformerSet
+; Takes the address of: wGamefacePresent
+; ================================================================================================================
 ; C: bank for the performer set (hidden Game Face set when present)
 DjTitle_PickGraphicsBank::
     push bc                                       ; $620F
@@ -5588,12 +7484,28 @@ jr_005_6221:
     ret                                           ; $622A
 
 
+
+; ================================================================================================================
+; DjTitle_PickGraphicsBank_Tbl622B
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: DjTitle_PickGraphicsBank
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by DjTitle_PickGraphicsBank. L3 pass 2026-10-26: not reached by the 206 BGB
 ; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
 ; 1F); L3 owner: named after its reader DjTitle_PickGraphicsBank, which reads ...
 DjTitle_PickGraphicsBank_Tbl622B::
     db $01, $02, $08
 
+
+; ================================================================================================================
+; DjEd_SetFieldCursor
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State03_MenuPerformer
+; Calls: Dj_LoadTune_FromDE_Far, Mem_CopyFromBank
+; Writes: hFarcallAArg
+; Takes the address of: wSettingsPreset
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjEd_SetFieldCursor::
@@ -5620,6 +7532,13 @@ DjEd_SetFieldCursor::
     ret                                           ; $6256
 
 
+
+; ================================================================================================================
+; DjEd_SetFieldCursor_Tbl6257
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: DjEd_SetFieldCursor
+; ================================================================================================================
 ; C: auto: 15 bytes, bytes; referenced by DjEd_SetFieldCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); L3
 ; owner: named after its reader DjEd_SetFieldCursor, which reads it here
@@ -5630,6 +7549,14 @@ DjEd_SetFieldCursor_Tbl6257::
     dwb DjPresetTune3_29_7D0B
     dwb DjPresetTune4_29_7CB2
 
+
+; ================================================================================================================
+; DjEd_ApplyStepIncrement
+; -- cross-references, generated from the code --
+; Called by: DjEd_StepAndDrawPlayCursor
+; Reads: wTickFlag
+; Takes the address of: wPerfStepIncrement
+; ================================================================================================================
 ; C: A = step: unless wTickFlag, subtracts wPerfStepIncrement, wrapping below 0 to C; new in this build; code read
 DjEd_ApplyStepIncrement::
     ld b, a                                       ; $6266
@@ -5658,6 +7585,15 @@ jr_005_627c:
     ret                                           ; $627C
 
 
+
+; ================================================================================================================
+; DjS1_DrawAllValues
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State09_PageSound1
+; Calls: DjEd_DrawEnvPeriodDigit, DjEd_DrawLengthDigit, DjEd_DrawLoopDigitsAndPrint, DjEd_DrawModDepthDigits,
+;     DjEd_DrawModSpeedDigits, DjEd_DrawVolumeDigits
+; Reads: wLoopLengths, wSound1DutyLen, wSound1Envelope, wSound1Modulation
+; ================================================================================================================
 ; C
 DjS1_DrawAllValues::
     ld a, [wSound1Envelope + $2]                  ; $627D
@@ -5675,6 +7611,14 @@ DjS1_DrawAllValues::
     ret                                           ; $62A1
 
 
+
+; ================================================================================================================
+; DjS1_DrawModAndLoop
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State09_PageSound1
+; Calls: DjEd_DrawLoopDigitsAndPrint, DjEd_DrawModDepthDigits, DjEd_DrawModSpeedDigits
+; Reads: wLoopLengths, wSound1Modulation
+; ================================================================================================================
 ; C
 DjS1_DrawModAndLoop::
     ld a, [wSound1Modulation]                     ; $62A2
@@ -5686,6 +7630,15 @@ DjS1_DrawModAndLoop::
     ret                                           ; $62B4
 
 
+
+; ================================================================================================================
+; DjS1_Field00_Duty
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field00_DrawCursor, DjS1_Field00_DrawMarker, DjS1_Field00_Edit, DjS1_Field00_SyncCursor
+; Reads: hKeysNew, wSound1FieldCursor
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 0
 DjS1_Field00_Duty::
     call DjS1_Field00_SyncCursor                  ; $62B5
@@ -5719,6 +7672,15 @@ jr_005_62d8:
     ret                                           ; $62F4
 
 
+
+; ================================================================================================================
+; DjS1_Field00_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field00_Duty
+; Calls: Vram_WriteByteSafe
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field00_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $62F5
@@ -5739,6 +7701,15 @@ DjS1_Field00_SyncCursor::
     ret                                           ; $6316
 
 
+
+; ================================================================================================================
+; DjS1_Field00_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field00_Duty
+; Calls: DjEd_StepValue_Up
+; Reads: wSound1DutyLen
+; Takes the address of: wSound1DutyLen
+; ================================================================================================================
 ; C
 DjS1_Field00_Edit::
     ld a, [wSound1DutyLen]                        ; $6317
@@ -5752,6 +7723,14 @@ DjS1_Field00_Edit::
     ret                                           ; $6326
 
 
+
+; ================================================================================================================
+; DjS1_Field00_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field00_Duty
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound1DutyLen
+; ================================================================================================================
 ; C
 DjS1_Field00_DrawCursor::
     ld bc, $051c                                  ; $6327
@@ -5772,6 +7751,14 @@ DjS1_Field00_DrawCursor::
     ret                                           ; $6345
 
 
+
+; ================================================================================================================
+; DjS1_Field00_DrawMarker
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field00_Duty
+; Calls: Vram_WriteByteSafe
+; Reads: wSound1DutyLen
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; draws the SOUND I duty marker (tile $C9 in the row of wSound1DutyLen)
 DjS1_Field00_DrawMarker::
@@ -5787,6 +7774,15 @@ DjS1_Field00_DrawMarker::
     ret                                           ; $6359
 
 
+
+; ================================================================================================================
+; DjS1_Field01_EnvDir
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field01_DrawCursor, DjS1_Field01_Edit, DjS1_Field01_SyncCursor
+; Reads: hKeysNew, wSound1FieldCursor
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 1
 DjS1_Field01_EnvDir::
     call DjS1_Field01_SyncCursor                  ; $635A
@@ -5828,6 +7824,14 @@ jr_005_638b:
     ret                                           ; $63A4
 
 
+
+; ================================================================================================================
+; DjS1_Field01_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field01_EnvDir
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field01_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $63A5
@@ -5839,6 +7843,15 @@ DjS1_Field01_SyncCursor::
     ret                                           ; $63AE
 
 
+
+; ================================================================================================================
+; DjS1_Field01_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field01_EnvDir
+; Calls: DjEd_StepValue_Up, Vram_WriteByteSafe
+; Reads: wSound1Envelope
+; Takes the address of: wSound1Envelope
+; ================================================================================================================
 ; C
 DjS1_Field01_Edit::
     ld a, [wSound1Envelope]                       ; $63AF
@@ -5855,6 +7868,14 @@ DjS1_Field01_Edit::
     ret                                           ; $63C6
 
 
+
+; ================================================================================================================
+; DjS1_Field01_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field01_EnvDir
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound1Envelope
+; ================================================================================================================
 ; C
 DjS1_Field01_DrawCursor::
     ld bc, $1c1c                                  ; $63C7
@@ -5875,6 +7896,15 @@ DjS1_Field01_DrawCursor::
     ret                                           ; $63E5
 
 
+
+; ================================================================================================================
+; DjS1_Field02_Volume
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field02_DrawCursor, DjS1_Field02_Edit, DjS1_Field02_SyncCursor
+; Reads: hKeysNew, wSound1FieldCursor
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 2
 DjS1_Field02_Volume::
     call DjS1_Field02_SyncCursor                  ; $63E6
@@ -5914,6 +7944,14 @@ jr_005_6413:
     ret                                           ; $642C
 
 
+
+; ================================================================================================================
+; DjS1_Field02_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field02_Volume
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field02_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $642D
@@ -5925,6 +7963,15 @@ DjS1_Field02_SyncCursor::
     ret                                           ; $6436
 
 
+
+; ================================================================================================================
+; DjS1_Field02_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field02_Volume
+; Calls: DjEd_StepValue_Right
+; Reads: wSound1Envelope
+; Takes the address of: wSound1Envelope
+; ================================================================================================================
 ; C
 DjS1_Field02_Edit::
     ld a, [wSound1Envelope + $2]                  ; $6437
@@ -5938,6 +7985,14 @@ DjS1_Field02_Edit::
     ret                                           ; $6446
 
 
+
+; ================================================================================================================
+; DjS1_Field02_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field02_Volume
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS1_Field02_DrawCursor::
     ld bc, $1c1c                                  ; $6447
@@ -5953,6 +8008,15 @@ DjS1_Field02_DrawCursor::
     ret                                           ; $645C
 
 
+
+; ================================================================================================================
+; DjS1_Field03_EnvPeriod
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field03_DrawCursor, DjS1_Field03_Edit, DjS1_Field03_SyncCursor
+; Reads: hKeysNew, wSound1FieldCursor
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 3
 DjS1_Field03_EnvPeriod::
     call DjS1_Field03_SyncCursor                  ; $645D
@@ -5992,6 +8056,14 @@ jr_005_648a:
     ret                                           ; $64A3
 
 
+
+; ================================================================================================================
+; DjS1_Field03_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field03_EnvPeriod
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field03_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $64A4
@@ -6003,6 +8075,15 @@ DjS1_Field03_SyncCursor::
     ret                                           ; $64AD
 
 
+
+; ================================================================================================================
+; DjS1_Field03_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field03_EnvPeriod
+; Calls: DjEd_StepValue_Right
+; Reads: wSound1Envelope
+; Takes the address of: wSound1Envelope
+; ================================================================================================================
 ; C
 DjS1_Field03_Edit::
     ld a, [wSound1Envelope + $1]                  ; $64AE
@@ -6016,6 +8097,14 @@ DjS1_Field03_Edit::
     ret                                           ; $64BD
 
 
+
+; ================================================================================================================
+; DjS1_Field03_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field03_EnvPeriod
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS1_Field03_DrawCursor::
     ld bc, $1c1c                                  ; $64BE
@@ -6031,6 +8120,15 @@ DjS1_Field03_DrawCursor::
     ret                                           ; $64D3
 
 
+
+; ================================================================================================================
+; DjS1_Field04_Length
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field04_DrawCursor, DjS1_Field04_Edit, DjS1_Field04_SyncCursor
+; Reads: hKeysNew, wSound1FieldCursor
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 4
 DjS1_Field04_Length::
     call DjS1_Field04_SyncCursor                  ; $64D4
@@ -6072,6 +8170,14 @@ jr_005_6505:
     ret                                           ; $651E
 
 
+
+; ================================================================================================================
+; DjS1_Field04_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field04_Length
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field04_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $651F
@@ -6083,6 +8189,15 @@ DjS1_Field04_SyncCursor::
     ret                                           ; $6528
 
 
+
+; ================================================================================================================
+; DjS1_Field04_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field04_Length
+; Calls: DjEd_StepValue_Right
+; Reads: wSound1DutyLen
+; Takes the address of: wSound1DutyLen
+; ================================================================================================================
 ; C
 DjS1_Field04_Edit::
     ld a, [wSound1DutyLen + $1]                   ; $6529
@@ -6096,6 +8211,14 @@ DjS1_Field04_Edit::
     ret                                           ; $6538
 
 
+
+; ================================================================================================================
+; DjS1_Field04_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field04_Length
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS1_Field04_DrawCursor::
     ld bc, $1c1c                                  ; $6539
@@ -6111,6 +8234,15 @@ DjS1_Field04_DrawCursor::
     ret                                           ; $654E
 
 
+
+; ================================================================================================================
+; DjS1_Field05_ModDepth
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field05_DrawCursor, DjS1_Field05_Edit, DjS1_Field05_SyncCursor
+; Reads: hKeysNew, wSound1FieldCursor
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 5
 DjS1_Field05_ModDepth::
     call DjS1_Field05_SyncCursor                  ; $654F
@@ -6152,6 +8284,14 @@ jr_005_6580:
     ret                                           ; $6599
 
 
+
+; ================================================================================================================
+; DjS1_Field05_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field05_ModDepth
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field05_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $659A
@@ -6163,6 +8303,15 @@ DjS1_Field05_SyncCursor::
     ret                                           ; $65A3
 
 
+
+; ================================================================================================================
+; DjS1_Field05_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field05_ModDepth
+; Calls: DjEd_StepValue_Right
+; Reads: wSound1Modulation
+; Writes: wSound1Modulation
+; ================================================================================================================
 ; C
 DjS1_Field05_Edit::
     ld a, [wSound1Modulation]                     ; $65A4
@@ -6172,6 +8321,14 @@ DjS1_Field05_Edit::
     ret                                           ; $65B0
 
 
+
+; ================================================================================================================
+; DjS1_Field05_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field05_ModDepth
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS1_Field05_DrawCursor::
     ld bc, $661c                                  ; $65B1
@@ -6187,6 +8344,15 @@ DjS1_Field05_DrawCursor::
     ret                                           ; $65C6
 
 
+
+; ================================================================================================================
+; DjS1_Field06_ModSpeed
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field06_DrawCursor, DjS1_Field06_Edit, DjS1_Field06_SyncCursor
+; Reads: hKeysNew, wSound1FieldCursor
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 6
 DjS1_Field06_ModSpeed::
     call DjS1_Field06_SyncCursor                  ; $65C7
@@ -6226,6 +8392,14 @@ jr_005_65f4:
     ret                                           ; $660D
 
 
+
+; ================================================================================================================
+; DjS1_Field06_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field06_ModSpeed
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field06_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $660E
@@ -6237,6 +8411,15 @@ DjS1_Field06_SyncCursor::
     ret                                           ; $6617
 
 
+
+; ================================================================================================================
+; DjS1_Field06_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field06_ModSpeed
+; Calls: DjEd_StepValue_Right
+; Reads: wSound1Modulation
+; Writes: wSound1Modulation
+; ================================================================================================================
 ; C
 DjS1_Field06_Edit::
     ld a, [wSound1Modulation + $1]                ; $6618
@@ -6246,6 +8429,14 @@ DjS1_Field06_Edit::
     ret                                           ; $6624
 
 
+
+; ================================================================================================================
+; DjS1_Field06_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field06_ModSpeed
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS1_Field06_DrawCursor::
     ld bc, $661c                                  ; $6625
@@ -6261,6 +8452,15 @@ DjS1_Field06_DrawCursor::
     ret                                           ; $663A
 
 
+
+; ================================================================================================================
+; DjS1_Field07_ModMode
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field07_DrawCursor, DjS1_Field07_DrawMarker, DjS1_Field07_Edit, DjS1_Field07_SyncCursor
+; Reads: hKeysNew, wSound1FieldCursor
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 7
 DjS1_Field07_ModMode::
     call DjS1_Field07_SyncCursor                  ; $663B
@@ -6292,6 +8492,15 @@ jr_005_665a:
     ret                                           ; $6676
 
 
+
+; ================================================================================================================
+; DjS1_Field07_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field07_ModMode
+; Calls: Vram_WriteByteSafe
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field07_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $6677
@@ -6312,6 +8521,15 @@ DjS1_Field07_SyncCursor::
     ret                                           ; $6698
 
 
+
+; ================================================================================================================
+; DjS1_Field07_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field07_ModMode
+; Calls: DjEd_StepValue_Up
+; Reads: wSound1Modulation
+; Writes: wSound1Modulation
+; ================================================================================================================
 ; C
 DjS1_Field07_Edit::
     ld a, [wSound1Modulation + $2]                ; $6699
@@ -6321,6 +8539,14 @@ DjS1_Field07_Edit::
     ret                                           ; $66A5
 
 
+
+; ================================================================================================================
+; DjS1_Field07_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field07_ModMode
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound1Modulation
+; ================================================================================================================
 ; C
 DjS1_Field07_DrawCursor::
     ld bc, $661c                                  ; $66A6
@@ -6341,6 +8567,14 @@ DjS1_Field07_DrawCursor::
     ret                                           ; $66C4
 
 
+
+; ================================================================================================================
+; DjS1_Field07_DrawMarker
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field07_ModMode
+; Calls: Vram_WriteByteSafe
+; Reads: wSound1Modulation
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; draws the marker of SOUND I field 7 (modulation mode)
 DjS1_Field07_DrawMarker::
@@ -6356,6 +8590,15 @@ DjS1_Field07_DrawMarker::
     ret                                           ; $66D8
 
 
+
+; ================================================================================================================
+; DjS1_Field08_LoopLength
+; -- cross-references, generated from the code --
+; Calls: DjEd_DrawLoopBar, DjS1_Field08_DrawCursor, DjS1_Field08_Edit, DjS1_Field08_SyncCursor
+; Reads: hKeysNew, wSound1FieldCursor
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 8
 DjS1_Field08_LoopLength::
     call DjS1_Field08_SyncCursor                  ; $66D9
@@ -6386,6 +8629,14 @@ jr_005_66fa:
     ret                                           ; $6710
 
 
+
+; ================================================================================================================
+; DjS1_Field08_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field08_LoopLength
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field08_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $6711
@@ -6397,6 +8648,15 @@ DjS1_Field08_SyncCursor::
     ret                                           ; $671A
 
 
+
+; ================================================================================================================
+; DjS1_Field08_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field08_LoopLength
+; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right
+; Reads: wLoopLengths
+; Writes: wLoopLengths
+; ================================================================================================================
 ; C
 DjS1_Field08_Edit::
     ld a, [wLoopLengths]                          ; $671B
@@ -6410,6 +8670,14 @@ DjS1_Field08_Edit::
     ret                                           ; $6733
 
 
+
+; ================================================================================================================
+; DjS1_Field08_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field08_LoopLength
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS1_Field08_DrawCursor::
     ld bc, $053d                                  ; $6734
@@ -6425,6 +8693,15 @@ DjS1_Field08_DrawCursor::
     ret                                           ; $6749
 
 
+
+; ================================================================================================================
+; DjS1_Field09_NoteGrid
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field09_DrawCursor, DjS1_Field09_Edit, DjS1_Field09_SyncCursor
+; Reads: hKeysNew
+; Writes: wSndCursorPopFrames, wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 9
 DjS1_Field09_NoteGrid::
     call DjS1_Field09_SyncCursor                  ; $674A
@@ -6462,6 +8739,14 @@ jr_005_677b:
     ret                                           ; $678A
 
 
+
+; ================================================================================================================
+; DjS1_Field09_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field09_NoteGrid
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field09_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $678B
@@ -6473,6 +8758,16 @@ DjS1_Field09_SyncCursor::
     ret                                           ; $6794
 
 
+
+; ================================================================================================================
+; DjS1_Field09_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field09_NoteGrid
+; Calls: DjEd_DrawNoteRowOffset, DjEd_StepLeftRight
+; Reads: hKeysNew, wSound1NoteCursor
+; Writes: wSound1NoteCursor
+; Takes the address of: wSound1Notes
+; ================================================================================================================
 ; C
 DjS1_Field09_Edit::
     ld a, [wSound1NoteCursor]                     ; $6795
@@ -6496,6 +8791,16 @@ DjS1_Field09_Edit::
     ret                                           ; $67BB
 
 
+
+; ================================================================================================================
+; DjS1_Field09_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field09_NoteGrid
+; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteMarker, DjEd_DrawNoteStepCursor,
+;     Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound1NoteCursor
+; Takes the address of: wSound1Notes, wSound1Stereo
+; ================================================================================================================
 ; C
 DjS1_Field09_DrawCursor::
     ld bc, $0557                                  ; $67BC
@@ -6528,6 +8833,15 @@ jr_005_67dd:
     ret                                           ; $67F7
 
 
+
+; ================================================================================================================
+; DjS1_Field0A_NoteEdit
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field0A_DrawCursor, DjS1_Field0A_DrawMarker, DjS1_Field0A_Edit, DjS1_Field0A_SyncCursor
+; Reads: hKeysHeld
+; Writes: wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 10
 DjS1_Field0A_NoteEdit::
     call DjS1_Field0A_SyncCursor                  ; $67F8
@@ -6544,6 +8858,14 @@ DjS1_Field0A_NoteEdit::
     ret                                           ; $6815
 
 
+
+; ================================================================================================================
+; DjS1_Field0A_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field0A_NoteEdit
+; Reads: wSound1FieldCursor
+; Takes the address of: wSound1FieldCursor
+; ================================================================================================================
 ; C
 DjS1_Field0A_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $6816
@@ -6555,6 +8877,15 @@ DjS1_Field0A_SyncCursor::
     ret                                           ; $681F
 
 
+
+; ================================================================================================================
+; DjS1_Field0A_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field0A_NoteEdit
+; Calls: DjEd_StepLeftRight, DjS1_Field0A_DrawMarker
+; Reads: wSound1NoteCursor
+; Takes the address of: wSound1Notes
+; ================================================================================================================
 ; C
 DjS1_Field0A_Edit::
     ld a, [wSound1NoteCursor]                     ; $6820
@@ -6575,6 +8906,16 @@ DjS1_Field0A_Edit::
     ret                                           ; $6839
 
 
+
+; ================================================================================================================
+; DjS1_Field0A_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field0A_NoteEdit
+; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor,
+;     Oam_AddMeta_B01_5D2B
+; Reads: hKeysHeld, wSound1NoteCursor
+; Takes the address of: wSound1Notes, wSound1Stereo
+; ================================================================================================================
 ; C
 DjS1_Field0A_DrawCursor::
     ld bc, $0557                                  ; $683A
@@ -6604,6 +8945,15 @@ DjS1_Field0A_DrawCursor::
     ret                                           ; $6876
 
 
+
+; ================================================================================================================
+; DjS1_Field0A_DrawMarker
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field0A_Edit, DjS1_Field0A_NoteEdit
+; Calls: DjEd_DrawNoteRowOffset
+; Reads: wSound1NoteCursor
+; Takes the address of: wSound1Notes
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; draws the marker of SOUND I field 10 (note edit)
 DjS1_Field0A_DrawMarker::
@@ -6613,6 +8963,15 @@ DjS1_Field0A_DrawMarker::
     ret                                           ; $6880
 
 
+
+; ================================================================================================================
+; DjS1_Field0B_StereoEdit
+; -- cross-references, generated from the code --
+; Calls: DjS1_Field0B_DrawCursor, DjS1_Field0B_Edit, DjS1_Field0B_SyncCursor
+; Reads: hKeysHeld
+; Writes: wSound1FieldCursor
+; Listed in: DjS1_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 11
 DjS1_Field0B_StereoEdit::
     call DjS1_Field0B_SyncCursor                  ; $6881
@@ -6628,6 +8987,15 @@ DjS1_Field0B_StereoEdit::
     ret                                           ; $689B
 
 
+
+; ================================================================================================================
+; DjS1_Field0B_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field0B_StereoEdit
+; Reads: wSound1FieldCursor, wSound1NoteCursor
+; Writes: wSound1StereoEdit
+; Takes the address of: wSound1FieldCursor, wSound1Stereo
+; ================================================================================================================
 ; C
 DjS1_Field0B_SyncCursor::
     ld a, [wSound1FieldCursor]                    ; $689C
@@ -6647,6 +9015,16 @@ DjS1_Field0B_SyncCursor::
     ret                                           ; $68B5
 
 
+
+; ================================================================================================================
+; DjS1_Field0B_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field0B_StereoEdit
+; Calls: DjEd_StepLeftRight
+; Reads: wSound1NoteCursor, wSound1StereoEdit
+; Writes: wSound1StereoEdit
+; Takes the address of: wSound1Stereo
+; ================================================================================================================
 ; C
 DjS1_Field0B_Edit::
     ld a, [wSound1StereoEdit]                     ; $68B6
@@ -6663,6 +9041,15 @@ DjS1_Field0B_Edit::
     ret                                           ; $68D0
 
 
+
+; ================================================================================================================
+; DjS1_Field0B_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS1_Field0B_StereoEdit
+; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteStepCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound1NoteCursor
+; Takes the address of: wSound1Notes, wSound1Stereo
+; ================================================================================================================
 ; C
 DjS1_Field0B_DrawCursor::
     ld bc, $0557                                  ; $68D1
@@ -6692,6 +9079,14 @@ DjS1_Field0B_DrawCursor::
     ret                                           ; $6909
 
 
+
+; ================================================================================================================
+; DjS2_DrawValueRow
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State09_PageSound1
+; Calls: DjEd_DrawLoopBar, DjEd_StepAndDrawPlayCursor
+; Reads: wLoopLengths, wSound1FieldCursor, wSound1PlayStep
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjS2_DrawValueRow::
@@ -6713,6 +9108,14 @@ DjS2_DrawValueRow::
     ret                                           ; $6923
 
 
+
+; ================================================================================================================
+; DjS2_RedrawWaveGraphStep
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0A_PageSound2
+; Calls: DjEd_DrawLoopDigitsAndPrint, DjEd_DrawModDepthDigits, DjEd_DrawModSpeedDigits, Oam_AddMeta_B01_5D2B
+; Reads: wLoopLengths, wSound2FieldCursor, wSound2Modulation, wSound2WaveLen
+; ================================================================================================================
 ; C
 DjS2_RedrawWaveGraphStep::
     ld a, [wSound2WaveLen + $1]                   ; $6924
@@ -6741,6 +9144,14 @@ jr_005_692f:
     ret                                           ; $6954
 
 
+
+; ================================================================================================================
+; DjS2_DrawAllValues
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0A_PageSound2
+; Calls: DjEd_DrawLoopDigitsAndPrint
+; Reads: wLoopLengths
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise 1F:0A
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjS2_DrawAllValues::
@@ -6749,6 +9160,15 @@ DjS2_DrawAllValues::
     ret                                           ; $695B
 
 
+
+; ================================================================================================================
+; DjS2_Field00_WavePattern
+; -- cross-references, generated from the code --
+; Calls: DjS2_Field00_DrawCursor, DjS2_Field00_DrawMarker, DjS2_Field00_Edit, DjS2_Field00_SyncCursor
+; Reads: hKeysHeld, hKeysNew, wSound2FieldCursor, wSound2WaveLen
+; Writes: wSndCursorPopFrames, wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 0
 DjS2_Field00_WavePattern::
     call DjS2_Field00_SyncCursor                  ; $695C
@@ -6798,6 +9218,15 @@ jr_005_699c:
     ret                                           ; $69B8
 
 
+
+; ================================================================================================================
+; DjS2_Field00_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field00_WavePattern
+; Calls: DjS2_WaveRedrawStart, DjSnd_BuildWaveStaging, Vram_WriteByteSafe
+; Reads: wSound2FieldCursor
+; Takes the address of: wSound2FieldCursor
+; ================================================================================================================
 ; C
 DjS2_Field00_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $69B9
@@ -6823,6 +9252,15 @@ DjS2_Field00_SyncCursor::
     ret                                           ; $69E8
 
 
+
+; ================================================================================================================
+; DjS2_Field00_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field00_WavePattern
+; Calls: DjEd_StepValue_Up, DjS2_WaveRedrawStart, DjSnd_BuildWaveStaging
+; Reads: wSound2WaveLen
+; Takes the address of: wSound2WaveLen
+; ================================================================================================================
 ; C
 DjS2_Field00_Edit::
     ld a, [wSound2WaveLen]                        ; $69E9
@@ -6838,6 +9276,14 @@ DjS2_Field00_Edit::
     ret                                           ; $69FE
 
 
+
+; ================================================================================================================
+; DjS2_Field00_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field00_WavePattern
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound2WaveLen
+; ================================================================================================================
 ; C
 DjS2_Field00_DrawCursor::
     ld bc, $051c                                  ; $69FF
@@ -6877,6 +9323,14 @@ jr_005_6a26:
     ret                                           ; $6A3C
 
 
+
+; ================================================================================================================
+; DjS2_Field00_DrawMarker
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field00_WavePattern
+; Calls: Vram_WriteByteSafe
+; Reads: wSound2WaveLen
+; ================================================================================================================
 ; C: wave pattern marker tile $CB
 DjS2_Field00_DrawMarker::
     ld a, [wSound2WaveLen]                        ; $6A3D
@@ -6891,6 +9345,15 @@ DjS2_Field00_DrawMarker::
     ret                                           ; $6A50
 
 
+
+; ================================================================================================================
+; DjS2_Field01_WaveGrid
+; -- cross-references, generated from the code --
+; Calls: DjS2_Field01_DrawCursor, DjS2_Field01_DrawMarker, DjS2_Field01_Edit, DjS2_Field01_SyncCursor
+; Reads: hKeysHeld, wSound2WaveCursor
+; Writes: wSndCursorPopFrames, wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 1
 DjS2_Field01_WaveGrid::
     call DjS2_Field01_SyncCursor                  ; $6A51
@@ -6913,6 +9376,16 @@ jr_005_6a66:
     ret                                           ; $6A72
 
 
+
+; ================================================================================================================
+; DjS2_Field01_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field01_WaveGrid
+; Calls: DjS2_WaveRedrawStart, Vram_WriteByteSafe
+; Reads: wSound2FieldCursor
+; Writes: wSound2WaveCursor
+; Takes the address of: wSound2FieldCursor
+; ================================================================================================================
 ; C
 DjS2_Field01_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $6A73
@@ -6930,6 +9403,15 @@ DjS2_Field01_SyncCursor::
     ret                                           ; $6A8B
 
 
+
+; ================================================================================================================
+; DjS2_Field01_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field01_WaveGrid
+; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right, DjS2_WaveGraphColumn
+; Reads: wSound2WaveCursor
+; Takes the address of: wSound2UserWave, wSound2WaveCursor, wWaveStaging
+; ================================================================================================================
 ; C
 DjS2_Field01_Edit::
     ld a, [wSound2WaveCursor]                     ; $6A8C
@@ -6964,6 +9446,14 @@ jr_005_6a9c:
     ret                                           ; $6AB9
 
 
+
+; ================================================================================================================
+; DjS2_Field01_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field01_WaveGrid
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound2WaveCursor
+; ================================================================================================================
 ; C
 DjS2_Field01_DrawCursor::
     ld bc, $051c                                  ; $6ABA
@@ -6983,6 +9473,13 @@ DjS2_Field01_DrawCursor::
     ret                                           ; $6AD6
 
 
+
+; ================================================================================================================
+; DjS2_Field01_DrawMarker
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field01_WaveGrid
+; Calls: DjEd_DrawFieldCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; draws the cursor of SOUND II field 1 (DjEd_DrawFieldCursor $A1 at $051C)
 DjS2_Field01_DrawMarker::
@@ -6992,6 +9489,15 @@ DjS2_Field01_DrawMarker::
     ret                                           ; $6ADF
 
 
+
+; ================================================================================================================
+; DjS2_Field02_Length
+; -- cross-references, generated from the code --
+; Calls: DjS2_Field02_DrawCursor, DjS2_Field02_Edit, DjS2_Field02_SyncCursor
+; Reads: hKeysNew, wSound2FieldCursor
+; Writes: wSndCursorPopFrames, wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 2
 DjS2_Field02_Length::
     call DjS2_Field02_SyncCursor                  ; $6AE0
@@ -7035,6 +9541,14 @@ jr_005_6b15:
     ret                                           ; $6B2E
 
 
+
+; ================================================================================================================
+; DjS2_Field02_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field02_Length
+; Reads: wSound2FieldCursor
+; Takes the address of: wSound2FieldCursor
+; ================================================================================================================
 ; C
 DjS2_Field02_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $6B2F
@@ -7044,6 +9558,15 @@ DjS2_Field02_SyncCursor::
 
     ld [hl], a                                    ; $6B37
 
+
+; ================================================================================================================
+; DjS2_Field02_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field02_Length
+; Calls: DjEd_StepValue_Right
+; Reads: wSound2WaveLen
+; Takes the address of: wSound2WaveLen
+; ================================================================================================================
 ; C
 DjS2_Field02_Edit::
     ld a, [wSound2WaveLen + $1]                   ; $6B38
@@ -7057,6 +9580,14 @@ DjS2_Field02_Edit::
     ret                                           ; $6B47
 
 
+
+; ================================================================================================================
+; DjS2_Field02_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field02_Length
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS2_Field02_DrawCursor::
     ld bc, $541c                                  ; $6B48
@@ -7072,6 +9603,15 @@ DjS2_Field02_DrawCursor::
     ret                                           ; $6B5D
 
 
+
+; ================================================================================================================
+; DjS2_Field03_ModDepth
+; -- cross-references, generated from the code --
+; Calls: DjS2_Field03_DrawCursor, DjS2_Field03_Edit, DjS2_Field03_SyncCursor
+; Reads: hKeysNew, wSound2FieldCursor
+; Writes: wSndCursorPopFrames, wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 3
 DjS2_Field03_ModDepth::
     call DjS2_Field03_SyncCursor                  ; $6B5E
@@ -7113,6 +9653,15 @@ jr_005_6b8f:
     ret                                           ; $6BA8
 
 
+
+; ================================================================================================================
+; DjS2_Field03_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field03_ModDepth
+; Reads: wSound2FieldCursor
+; Writes: wSound2FieldCursor
+; Takes the address of: wSound2FieldCursor
+; ================================================================================================================
 ; C
 DjS2_Field03_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $6BA9
@@ -7125,6 +9674,15 @@ DjS2_Field03_SyncCursor::
     ret                                           ; $6BB5
 
 
+
+; ================================================================================================================
+; DjS2_Field03_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field03_ModDepth
+; Calls: DjEd_StepValue_Right
+; Reads: wSound2Modulation
+; Writes: wSound2Modulation
+; ================================================================================================================
 ; C
 DjS2_Field03_Edit::
     ld a, [wSound2Modulation]                     ; $6BB6
@@ -7134,6 +9692,14 @@ DjS2_Field03_Edit::
     ret                                           ; $6BC2
 
 
+
+; ================================================================================================================
+; DjS2_Field03_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field03_ModDepth
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS2_Field03_DrawCursor::
     ld bc, $661c                                  ; $6BC3
@@ -7149,6 +9715,15 @@ DjS2_Field03_DrawCursor::
     ret                                           ; $6BD8
 
 
+
+; ================================================================================================================
+; DjS2_Field04_ModSpeed
+; -- cross-references, generated from the code --
+; Calls: DjS2_Field04_DrawCursor, DjS2_Field04_Edit, DjS2_Field04_SyncCursor
+; Reads: hKeysNew, wSound2FieldCursor
+; Writes: wSndCursorPopFrames, wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 4
 DjS2_Field04_ModSpeed::
     call DjS2_Field04_SyncCursor                  ; $6BD9
@@ -7188,6 +9763,15 @@ jr_005_6c06:
     ret                                           ; $6C1F
 
 
+
+; ================================================================================================================
+; DjS2_Field04_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field04_ModSpeed
+; Reads: wSound2FieldCursor
+; Writes: wSound2FieldCursor
+; Takes the address of: wSound2FieldCursor
+; ================================================================================================================
 ; C
 DjS2_Field04_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $6C20
@@ -7200,6 +9784,15 @@ DjS2_Field04_SyncCursor::
     ret                                           ; $6C2C
 
 
+
+; ================================================================================================================
+; DjS2_Field04_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field04_ModSpeed
+; Calls: DjEd_StepValue_Right
+; Reads: wSound2Modulation
+; Writes: wSound2Modulation
+; ================================================================================================================
 ; C
 DjS2_Field04_Edit::
     ld a, [wSound2Modulation + $1]                ; $6C2D
@@ -7209,6 +9802,14 @@ DjS2_Field04_Edit::
     ret                                           ; $6C39
 
 
+
+; ================================================================================================================
+; DjS2_Field04_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field04_ModSpeed
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS2_Field04_DrawCursor::
     ld bc, $661c                                  ; $6C3A
@@ -7224,6 +9825,15 @@ DjS2_Field04_DrawCursor::
     ret                                           ; $6C4F
 
 
+
+; ================================================================================================================
+; DjS2_Field05_ModMode
+; -- cross-references, generated from the code --
+; Calls: DjS2_Field05_DrawCursor, DjS2_Field05_DrawMarker, DjS2_Field05_Edit, DjS2_Field05_SyncCursor
+; Reads: hKeysNew, wSound2FieldCursor
+; Writes: wSndCursorPopFrames, wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 5
 DjS2_Field05_ModMode::
     call DjS2_Field05_SyncCursor                  ; $6C50
@@ -7255,6 +9865,16 @@ jr_005_6c6f:
     ret                                           ; $6C8B
 
 
+
+; ================================================================================================================
+; DjS2_Field05_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field05_ModMode
+; Calls: Vram_WriteByteSafe
+; Reads: wSound2FieldCursor
+; Writes: wSound2FieldCursor
+; Takes the address of: wSound2FieldCursor
+; ================================================================================================================
 ; C
 DjS2_Field05_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $6C8C
@@ -7276,6 +9896,15 @@ DjS2_Field05_SyncCursor::
     ret                                           ; $6CB0
 
 
+
+; ================================================================================================================
+; DjS2_Field05_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field05_ModMode
+; Calls: DjEd_StepValue_Up
+; Reads: wSound2Modulation
+; Writes: wSound2Modulation
+; ================================================================================================================
 ; C
 DjS2_Field05_Edit::
     ld a, [wSound2Modulation + $2]                ; $6CB1
@@ -7285,6 +9914,14 @@ DjS2_Field05_Edit::
     ret                                           ; $6CBD
 
 
+
+; ================================================================================================================
+; DjS2_Field05_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field05_ModMode
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound2Modulation
+; ================================================================================================================
 ; C
 DjS2_Field05_DrawCursor::
     ld bc, $661c                                  ; $6CBE
@@ -7305,6 +9942,14 @@ DjS2_Field05_DrawCursor::
     ret                                           ; $6CDC
 
 
+
+; ================================================================================================================
+; DjS2_Field05_DrawMarker
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field05_ModMode
+; Calls: Vram_WriteByteSafe
+; Reads: wSound2Modulation
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; draws the marker of SOUND II field 5 (modulation mode)
 DjS2_Field05_DrawMarker::
@@ -7320,6 +9965,15 @@ DjS2_Field05_DrawMarker::
     ret                                           ; $6CF0
 
 
+
+; ================================================================================================================
+; DjS2_Field06_LoopLength
+; -- cross-references, generated from the code --
+; Calls: DjEd_DrawLoopBar, DjS2_Field06_DrawCursor, DjS2_Field06_Edit, DjS2_Field06_SyncCursor
+; Reads: hKeysNew, wSound2FieldCursor
+; Writes: wSndCursorPopFrames, wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 6
 DjS2_Field06_LoopLength::
     call DjS2_Field06_SyncCursor                  ; $6CF1
@@ -7350,6 +10004,14 @@ jr_005_6d12:
     ret                                           ; $6D28
 
 
+
+; ================================================================================================================
+; DjS2_Field06_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field06_LoopLength
+; Reads: wSound2FieldCursor
+; Takes the address of: wSound2FieldCursor
+; ================================================================================================================
 ; C
 DjS2_Field06_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $6D29
@@ -7361,6 +10023,15 @@ DjS2_Field06_SyncCursor::
     ret                                           ; $6D32
 
 
+
+; ================================================================================================================
+; DjS2_Field06_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field06_LoopLength
+; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right
+; Reads: wLoopLengths
+; Writes: wLoopLengths
+; ================================================================================================================
 ; C
 DjS2_Field06_Edit::
     ld a, [wLoopLengths + $1]                     ; $6D33
@@ -7374,6 +10045,14 @@ DjS2_Field06_Edit::
     ret                                           ; $6D4B
 
 
+
+; ================================================================================================================
+; DjS2_Field06_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field06_LoopLength
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjS2_Field06_DrawCursor::
     ld bc, $053d                                  ; $6D4C
@@ -7389,6 +10068,15 @@ DjS2_Field06_DrawCursor::
     ret                                           ; $6D61
 
 
+
+; ================================================================================================================
+; DjS2_Field07_NoteGrid
+; -- cross-references, generated from the code --
+; Calls: DjS2_Field07_DrawCursor, DjS2_Field07_Edit, DjS2_Field07_SyncCursor
+; Reads: hKeysNew
+; Writes: wSndCursorPopFrames, wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 7
 DjS2_Field07_NoteGrid::
     call DjS2_Field07_SyncCursor                  ; $6D62
@@ -7426,6 +10114,14 @@ jr_005_6d93:
     ret                                           ; $6DA2
 
 
+
+; ================================================================================================================
+; DjS2_Field07_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field07_NoteGrid
+; Reads: wSound2FieldCursor
+; Takes the address of: wSound2FieldCursor
+; ================================================================================================================
 ; C
 DjS2_Field07_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $6DA3
@@ -7437,6 +10133,16 @@ DjS2_Field07_SyncCursor::
     ret                                           ; $6DAC
 
 
+
+; ================================================================================================================
+; DjS2_Field07_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field07_NoteGrid
+; Calls: DjEd_DrawNoteRowOffset, DjEd_StepLeftRight
+; Reads: hKeysNew, wSound2NoteCursor
+; Writes: wSound2NoteCursor
+; Takes the address of: wSound2Notes
+; ================================================================================================================
 ; C
 DjS2_Field07_Edit::
     ld a, [wSound2NoteCursor]                     ; $6DAD
@@ -7460,6 +10166,16 @@ DjS2_Field07_Edit::
     ret                                           ; $6DD3
 
 
+
+; ================================================================================================================
+; DjS2_Field07_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field07_NoteGrid
+; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteMarker, DjEd_DrawNoteStepCursor,
+;     Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound2NoteCursor
+; Takes the address of: wSound2Notes, wSound2Stereo
+; ================================================================================================================
 ; C
 DjS2_Field07_DrawCursor::
     ld bc, $0557                                  ; $6DD4
@@ -7492,6 +10208,15 @@ jr_005_6df5:
     ret                                           ; $6E0F
 
 
+
+; ================================================================================================================
+; DjS2_Field08_NoteEdit
+; -- cross-references, generated from the code --
+; Calls: DjS2_Field08_DrawCursor, DjS2_Field08_DrawMarker, DjS2_Field08_Edit, DjS2_Field08_SyncCursor
+; Reads: hKeysHeld
+; Writes: wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 8
 DjS2_Field08_NoteEdit::
     call DjS2_Field08_SyncCursor                  ; $6E10
@@ -7508,6 +10233,14 @@ DjS2_Field08_NoteEdit::
     ret                                           ; $6E2D
 
 
+
+; ================================================================================================================
+; DjS2_Field08_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field08_NoteEdit
+; Reads: wSound2FieldCursor
+; Takes the address of: wSound2FieldCursor
+; ================================================================================================================
 ; C
 DjS2_Field08_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $6E2E
@@ -7519,6 +10252,15 @@ DjS2_Field08_SyncCursor::
     ret                                           ; $6E37
 
 
+
+; ================================================================================================================
+; DjS2_Field08_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field08_NoteEdit
+; Calls: DjEd_StepLeftRight, DjS2_Field08_DrawMarker
+; Reads: wSound2NoteCursor
+; Takes the address of: wSound2Notes
+; ================================================================================================================
 ; C
 DjS2_Field08_Edit::
     ld a, [wSound2NoteCursor]                     ; $6E38
@@ -7539,6 +10281,16 @@ DjS2_Field08_Edit::
     ret                                           ; $6E51
 
 
+
+; ================================================================================================================
+; DjS2_Field08_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field08_NoteEdit
+; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor,
+;     Oam_AddMeta_B01_5D2B
+; Reads: hKeysHeld, wSound2NoteCursor
+; Takes the address of: wSound2Notes, wSound2Stereo
+; ================================================================================================================
 ; C
 DjS2_Field08_DrawCursor::
     ld bc, $0557                                  ; $6E52
@@ -7568,6 +10320,15 @@ DjS2_Field08_DrawCursor::
     ret                                           ; $6E8E
 
 
+
+; ================================================================================================================
+; DjS2_Field08_DrawMarker
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field08_Edit, DjS2_Field08_NoteEdit
+; Calls: DjEd_DrawNoteRowOffset
+; Reads: wSound2NoteCursor
+; Takes the address of: wSound2Notes
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; draws the marker of SOUND II field 8 (note edit)
 DjS2_Field08_DrawMarker::
@@ -7577,6 +10338,15 @@ DjS2_Field08_DrawMarker::
     ret                                           ; $6E98
 
 
+
+; ================================================================================================================
+; DjS2_Field09_StereoEdit
+; -- cross-references, generated from the code --
+; Calls: DjS2_Field09_DrawCursor, DjS2_Field09_Edit, DjS2_Field09_SyncCursor
+; Reads: hKeysHeld
+; Writes: wSound2FieldCursor
+; Listed in: DjS2_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 9
 DjS2_Field09_StereoEdit::
     call DjS2_Field09_SyncCursor                  ; $6E99
@@ -7592,6 +10362,15 @@ DjS2_Field09_StereoEdit::
     ret                                           ; $6EB3
 
 
+
+; ================================================================================================================
+; DjS2_Field09_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field09_StereoEdit
+; Reads: wSound2FieldCursor, wSound2NoteCursor
+; Writes: wSound2StereoEdit
+; Takes the address of: wSound2FieldCursor, wSound2Stereo
+; ================================================================================================================
 ; C
 DjS2_Field09_SyncCursor::
     ld a, [wSound2FieldCursor]                    ; $6EB4
@@ -7611,6 +10390,16 @@ DjS2_Field09_SyncCursor::
     ret                                           ; $6ECD
 
 
+
+; ================================================================================================================
+; DjS2_Field09_Edit
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field09_StereoEdit
+; Calls: DjEd_StepLeftRight
+; Reads: wSound2NoteCursor, wSound2StereoEdit
+; Writes: wSound2StereoEdit
+; Takes the address of: wSound2Stereo
+; ================================================================================================================
 ; C
 DjS2_Field09_Edit::
     ld a, [wSound2StereoEdit]                     ; $6ECE
@@ -7627,6 +10416,15 @@ DjS2_Field09_Edit::
     ret                                           ; $6EE8
 
 
+
+; ================================================================================================================
+; DjS2_Field09_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field09_StereoEdit
+; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteStepCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wSound2NoteCursor
+; Takes the address of: wSound2Notes, wSound2Stereo
+; ================================================================================================================
 ; C
 DjS2_Field09_DrawCursor::
     ld bc, $0557                                  ; $6EE9
@@ -7656,6 +10454,14 @@ DjS2_Field09_DrawCursor::
     ret                                           ; $6F21
 
 
+
+; ================================================================================================================
+; DjS2_WaveRedrawTick
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0A_PageSound2
+; Calls: DjEd_DrawLoopBar, DjEd_StepAndDrawPlayCursor
+; Reads: wLoopLengths, wSound2FieldCursor, wSound2PlayStep
+; ================================================================================================================
 ; C
 DjS2_WaveRedrawTick::
     ld a, [wLoopLengths + $1]                     ; $6F22
@@ -7676,6 +10482,13 @@ DjS2_WaveRedrawTick::
     ret                                           ; $6F3B
 
 
+
+; ================================================================================================================
+; DjS2_WaveRedrawStart
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field00_Edit, DjS2_Field00_SyncCursor, DjS2_Field01_SyncCursor
+; Writes: wWaveGraphPhase
+; ================================================================================================================
 ; C: D8F1 = 4
 DjS2_WaveRedrawStart::
     ld a, $04                                     ; $6F3C
@@ -7683,6 +10496,16 @@ DjS2_WaveRedrawStart::
     ret                                           ; $6F41
 
 
+
+; ================================================================================================================
+; DjS2_WaveRedrawColumns
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0A_PageSound2
+; Calls: DjS2_WaveGraphColumn
+; Reads: wWaveGraphPhase
+; Writes: wWaveGraphPhase
+; Takes the address of: wWaveStaging
+; ================================================================================================================
 ; C: 8 columns per frame
 DjS2_WaveRedrawColumns::
     ld a, [wWaveGraphPhase]                       ; $6F42
@@ -7712,6 +10535,13 @@ jr_005_6f5a:
     ret                                           ; $6F64
 
 
+
+; ================================================================================================================
+; DjS2_WaveGraphColumn
+; -- cross-references, generated from the code --
+; Called by: DjS2_Field01_Edit, DjS2_WaveRedrawColumns
+; Takes the address of: wLevelTileStaging
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjS2_WaveGraphColumn::
@@ -7730,6 +10560,13 @@ DjS2_WaveGraphColumn::
     pop af                                        ; $6F77
     ld b, $0f                                     ; $6F78
 
+
+; ================================================================================================================
+; DjS2_WaveGraphColumn_RowLoop
+; -- cross-references, generated from the code --
+; Writes: wWaveRedrawCountdown
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: per-row loop top of one wave-graph column (B counts down, bit 3 of B selects the compare direction) (branch
 ; target; code read 2026-10-19)
 DjS2_WaveGraphColumn_RowLoop::
@@ -7801,16 +10638,40 @@ jr_005_6fb5:
     ret                                           ; $6FC4
 
 
+
+; ================================================================================================================
+; DjS2_WaveGraphColumn_Tbl6FC5
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: DjS2_WaveGraphColumn_RowLoop
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjS2_WaveGraphColumn. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjS2_WaveGraphColumn_Tbl6FC5::
     db $c0, $30, $0c, $03
 
+
+; ================================================================================================================
+; DjS2_WaveGraphColumn_Tbl6FC9
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: DjS2_WaveGraphColumn_RowLoop
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjS2_WaveGraphColumn. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjS2_WaveGraphColumn_Tbl6FC9::
     db $3f, $cf, $f3, $fc
 
+
+; ================================================================================================================
+; DjS2_WaveGraphToVram
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0A_PageSound2
+; Calls: Vram_CopyFromBank
+; Reads: wWaveRedrawCountdown
+; Writes: wWaveRedrawCountdown
+; Takes the address of: wLevelTileStaging
+; ================================================================================================================
 ; C: copies the wave graph to VRAM $9200 / $9300
 DjS2_WaveGraphToVram::
     ld a, [wWaveRedrawCountdown]                  ; $6FCD
@@ -7851,6 +10712,14 @@ jr_005_6ff5:
     ret                                           ; $7014
 
 
+
+; ================================================================================================================
+; DjNs_DrawAllValues
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0B_PageNoise
+; Calls: DjEd_DrawEnvPeriodDigit, DjEd_DrawLengthDigit, DjEd_DrawLoopDigitsAndPrint, DjEd_DrawVolumeDigits
+; Reads: wNoiseEnvelope, wNoiseGateLoop
+; ================================================================================================================
 ; C
 DjNs_DrawAllValues::
     ld a, [wNoiseEnvelope + $2]                   ; $7015
@@ -7864,6 +10733,15 @@ DjNs_DrawAllValues::
     ret                                           ; $702D
 
 
+
+; ================================================================================================================
+; DjNs_Field00_EnvDir
+; -- cross-references, generated from the code --
+; Calls: DjNs_Field00_DrawCursor, DjNs_Field00_Edit, DjNs_Field00_SyncCursor
+; Reads: hKeysNew, wNoiseFieldCursor
+; Writes: wNoiseFieldCursor, wSndCursorPopFrames
+; Listed in: DjNs_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjNs field cursor value 0
 DjNs_Field00_EnvDir::
     call DjNs_Field00_SyncCursor                  ; $702E
@@ -7893,6 +10771,14 @@ jr_005_704a:
     ret                                           ; $7063
 
 
+
+; ================================================================================================================
+; DjNs_Field00_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field00_EnvDir
+; Reads: wNoiseFieldCursor
+; Takes the address of: wNoiseFieldCursor
+; ================================================================================================================
 ; C
 DjNs_Field00_SyncCursor::
     ld a, [wNoiseFieldCursor]                     ; $7064
@@ -7904,6 +10790,15 @@ DjNs_Field00_SyncCursor::
     ret                                           ; $706D
 
 
+
+; ================================================================================================================
+; DjNs_Field00_Edit
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field00_EnvDir
+; Calls: DjEd_StepValue_Up, Vram_WriteByteSafe
+; Reads: wNoiseEnvelope
+; Takes the address of: wNoiseEnvelope
+; ================================================================================================================
 ; C
 DjNs_Field00_Edit::
     ld a, [wNoiseEnvelope]                        ; $706E
@@ -7920,6 +10815,14 @@ DjNs_Field00_Edit::
     ret                                           ; $7085
 
 
+
+; ================================================================================================================
+; DjNs_Field00_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field00_EnvDir
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wNoiseEnvelope
+; ================================================================================================================
 ; C
 DjNs_Field00_DrawCursor::
     ld bc, $1c1c                                  ; $7086
@@ -7940,6 +10843,15 @@ DjNs_Field00_DrawCursor::
     ret                                           ; $70A4
 
 
+
+; ================================================================================================================
+; DjNs_Field01_Volume
+; -- cross-references, generated from the code --
+; Calls: DjNs_Field01_DrawCursor, DjNs_Field01_Edit, DjNs_Field01_SyncCursor
+; Reads: hKeysNew, wNoiseFieldCursor
+; Writes: wNoiseFieldCursor, wSndCursorPopFrames
+; Listed in: DjNs_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjNs field cursor value 1
 DjNs_Field01_Volume::
     call DjNs_Field01_SyncCursor                  ; $70A5
@@ -7979,6 +10891,14 @@ jr_005_70d2:
     ret                                           ; $70EB
 
 
+
+; ================================================================================================================
+; DjNs_Field01_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field01_Volume
+; Reads: wNoiseFieldCursor
+; Takes the address of: wNoiseFieldCursor
+; ================================================================================================================
 ; C
 DjNs_Field01_SyncCursor::
     ld a, [wNoiseFieldCursor]                     ; $70EC
@@ -7990,6 +10910,15 @@ DjNs_Field01_SyncCursor::
     ret                                           ; $70F5
 
 
+
+; ================================================================================================================
+; DjNs_Field01_Edit
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field01_Volume
+; Calls: DjEd_StepValue_Right
+; Reads: wNoiseEnvelope
+; Takes the address of: wNoiseEnvelope
+; ================================================================================================================
 ; C
 DjNs_Field01_Edit::
     ld a, [wNoiseEnvelope + $2]                   ; $70F6
@@ -8003,6 +10932,14 @@ DjNs_Field01_Edit::
     ret                                           ; $7105
 
 
+
+; ================================================================================================================
+; DjNs_Field01_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field01_Volume
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjNs_Field01_DrawCursor::
     ld bc, $1c1c                                  ; $7106
@@ -8018,6 +10955,15 @@ DjNs_Field01_DrawCursor::
     ret                                           ; $711B
 
 
+
+; ================================================================================================================
+; DjNs_Field02_EnvPeriod
+; -- cross-references, generated from the code --
+; Calls: DjNs_Field02_DrawCursor, DjNs_Field02_Edit, DjNs_Field02_SyncCursor
+; Reads: hKeysNew, wNoiseFieldCursor
+; Writes: wNoiseFieldCursor, wSndCursorPopFrames
+; Listed in: DjNs_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjNs field cursor value 2
 DjNs_Field02_EnvPeriod::
     call DjNs_Field02_SyncCursor                  ; $711C
@@ -8057,6 +11003,15 @@ jr_005_7149:
     ret                                           ; $7162
 
 
+
+; ================================================================================================================
+; DjNs_Field02_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field02_EnvPeriod
+; Reads: wNoiseFieldCursor
+; Writes: wNoiseFieldCursor
+; Takes the address of: wNoiseFieldCursor
+; ================================================================================================================
 ; C
 DjNs_Field02_SyncCursor::
     ld a, [wNoiseFieldCursor]                     ; $7163
@@ -8069,6 +11024,15 @@ DjNs_Field02_SyncCursor::
     ret                                           ; $716F
 
 
+
+; ================================================================================================================
+; DjNs_Field02_Edit
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field02_EnvPeriod
+; Calls: DjEd_StepValue_Right
+; Reads: wNoiseEnvelope
+; Takes the address of: wNoiseEnvelope
+; ================================================================================================================
 ; C
 DjNs_Field02_Edit::
     ld a, [wNoiseEnvelope + $1]                   ; $7170
@@ -8082,6 +11046,14 @@ DjNs_Field02_Edit::
     ret                                           ; $717F
 
 
+
+; ================================================================================================================
+; DjNs_Field02_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field02_EnvPeriod
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjNs_Field02_DrawCursor::
     ld bc, $1c1c                                  ; $7180
@@ -8097,6 +11069,15 @@ DjNs_Field02_DrawCursor::
     ret                                           ; $7195
 
 
+
+; ================================================================================================================
+; DjNs_Field03_Gate
+; -- cross-references, generated from the code --
+; Calls: DjNs_Field03_DrawCursor, DjNs_Field03_Edit, DjNs_Field03_SyncCursor
+; Reads: hKeysNew, wNoiseFieldCursor
+; Writes: wNoiseFieldCursor, wSndCursorPopFrames
+; Listed in: DjNs_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjNs field cursor value 3
 DjNs_Field03_Gate::
     call DjNs_Field03_SyncCursor                  ; $7196
@@ -8126,6 +11107,15 @@ jr_005_71b2:
     ret                                           ; $71CB
 
 
+
+; ================================================================================================================
+; DjNs_Field03_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field03_Gate
+; Reads: wNoiseFieldCursor
+; Writes: wNoiseFieldCursor
+; Takes the address of: wNoiseFieldCursor
+; ================================================================================================================
 ; C
 DjNs_Field03_SyncCursor::
     ld a, [wNoiseFieldCursor]                     ; $71CC
@@ -8138,6 +11128,15 @@ DjNs_Field03_SyncCursor::
     ret                                           ; $71D8
 
 
+
+; ================================================================================================================
+; DjNs_Field03_Edit
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field03_Gate
+; Calls: DjEd_StepValue_Right
+; Reads: wNoiseGateLoop
+; Takes the address of: wNoiseGateLoop
+; ================================================================================================================
 ; C
 DjNs_Field03_Edit::
     ld a, [wNoiseGateLoop]                        ; $71D9
@@ -8151,6 +11150,14 @@ DjNs_Field03_Edit::
     ret                                           ; $71E8
 
 
+
+; ================================================================================================================
+; DjNs_Field03_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field03_Gate
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjNs_Field03_DrawCursor::
     ld bc, $1c1c                                  ; $71E9
@@ -8166,6 +11173,16 @@ DjNs_Field03_DrawCursor::
     ret                                           ; $71FE
 
 
+
+; ================================================================================================================
+; DjNs_Field04_LoopLength
+; -- cross-references, generated from the code --
+; Calls: DjEd_DrawLoopBar, DjEd_DrawLoopBarNoise, DjNs_Field04_DrawCursor, DjNs_Field04_Edit,
+;     DjNs_Field04_SyncCursor
+; Reads: hKeysNew, wNoiseFieldCursor
+; Writes: wNoiseFieldCursor, wSndCursorPopFrames
+; Listed in: DjNs_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjNs field cursor value 4
 DjNs_Field04_LoopLength::
     call DjNs_Field04_SyncCursor                  ; $71FF
@@ -8197,6 +11214,14 @@ jr_005_7220:
     ret                                           ; $7239
 
 
+
+; ================================================================================================================
+; DjNs_Field04_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field04_LoopLength
+; Reads: wNoiseFieldCursor
+; Takes the address of: wNoiseFieldCursor
+; ================================================================================================================
 ; C
 DjNs_Field04_SyncCursor::
     ld a, [wNoiseFieldCursor]                     ; $723A
@@ -8208,6 +11233,15 @@ DjNs_Field04_SyncCursor::
     ret                                           ; $7243
 
 
+
+; ================================================================================================================
+; DjNs_Field04_Edit
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field04_LoopLength
+; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right
+; Reads: wNoiseGateLoop
+; Writes: wNoiseGateLoop
+; ================================================================================================================
 ; C
 DjNs_Field04_Edit::
     ld a, [wNoiseGateLoop + $1]                   ; $7244
@@ -8221,6 +11255,14 @@ DjNs_Field04_Edit::
     ret                                           ; $725C
 
 
+
+; ================================================================================================================
+; DjNs_Field04_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field04_LoopLength
+; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter
+; ================================================================================================================
 ; C
 DjNs_Field04_DrawCursor::
     ld bc, $053d                                  ; $725D
@@ -8236,6 +11278,15 @@ DjNs_Field04_DrawCursor::
     ret                                           ; $7272
 
 
+
+; ================================================================================================================
+; DjNs_Field05_NoteGrid
+; -- cross-references, generated from the code --
+; Calls: DjNs_Field05_DrawCursor, DjNs_Field05_Edit, DjNs_Field05_SyncCursor
+; Reads: hKeysNew
+; Writes: wNoiseFieldCursor, wSndCursorPopFrames
+; Listed in: DjNs_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjNs field cursor value 5
 DjNs_Field05_NoteGrid::
     call DjNs_Field05_SyncCursor                  ; $7273
@@ -8273,6 +11324,14 @@ jr_005_72a4:
     ret                                           ; $72B3
 
 
+
+; ================================================================================================================
+; DjNs_Field05_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field05_NoteGrid
+; Reads: wNoiseFieldCursor
+; Takes the address of: wNoiseFieldCursor
+; ================================================================================================================
 ; C
 DjNs_Field05_SyncCursor::
     ld a, [wNoiseFieldCursor]                     ; $72B4
@@ -8284,6 +11343,16 @@ DjNs_Field05_SyncCursor::
     ret                                           ; $72BD
 
 
+
+; ================================================================================================================
+; DjNs_Field05_Edit
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field05_NoteGrid
+; Calls: DjEd_DrawNoteRowOffset, DjEd_StepLeftRight
+; Reads: hKeysNew, wNoiseNoteCursor
+; Writes: wNoiseNoteCursor
+; Takes the address of: wNoiseNotes
+; ================================================================================================================
 ; C
 DjNs_Field05_Edit::
     ld a, [wNoiseNoteCursor]                      ; $72BE
@@ -8307,6 +11376,16 @@ DjNs_Field05_Edit::
     ret                                           ; $72E4
 
 
+
+; ================================================================================================================
+; DjNs_Field05_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field05_NoteGrid
+; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteMarker, DjEd_DrawNoteStepCursor,
+;     DjEd_DrawWidthFlag, Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wNoiseNoteCursor
+; Takes the address of: wNoiseNotes, wNoiseStereoWidth
+; ================================================================================================================
 ; C
 DjNs_Field05_DrawCursor::
     ld bc, $0557                                  ; $72E5
@@ -8343,6 +11422,15 @@ jr_005_7306:
     ret                                           ; $732B
 
 
+
+; ================================================================================================================
+; DjNs_Field06_NoteEdit
+; -- cross-references, generated from the code --
+; Calls: DjNs_Field06_DrawCursor, DjNs_Field06_DrawMarker, DjNs_Field06_Edit, DjNs_Field06_SyncCursor
+; Reads: hKeysHeld
+; Writes: wNoiseFieldCursor
+; Listed in: DjNs_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjNs field cursor value 6
 DjNs_Field06_NoteEdit::
     call DjNs_Field06_SyncCursor                  ; $732C
@@ -8359,6 +11447,14 @@ DjNs_Field06_NoteEdit::
     ret                                           ; $7349
 
 
+
+; ================================================================================================================
+; DjNs_Field06_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field06_NoteEdit
+; Reads: wNoiseFieldCursor
+; Takes the address of: wNoiseFieldCursor
+; ================================================================================================================
 ; C
 DjNs_Field06_SyncCursor::
     ld a, [wNoiseFieldCursor]                     ; $734A
@@ -8370,6 +11466,15 @@ DjNs_Field06_SyncCursor::
     ret                                           ; $7353
 
 
+
+; ================================================================================================================
+; DjNs_Field06_Edit
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field06_NoteEdit
+; Calls: DjEd_StepLeftRight, DjEd_StepUpDown, DjNs_Field06_DrawMarker
+; Reads: wNoiseNoteCursor
+; Takes the address of: wNoiseNotes, wNoiseStereoWidth
+; ================================================================================================================
 ; C
 DjNs_Field06_Edit::
     ld a, [wNoiseNoteCursor]                      ; $7354
@@ -8414,6 +11519,16 @@ jr_005_736e:
     ret                                           ; $7390
 
 
+
+; ================================================================================================================
+; DjNs_Field06_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field06_NoteEdit
+; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor,
+;     DjEd_DrawWidthFlag, Oam_AddMeta_B01_5D2B
+; Reads: hKeysHeld, wNoiseNoteCursor
+; Takes the address of: wNoiseNotes, wNoiseStereoWidth
+; ================================================================================================================
 ; C
 DjNs_Field06_DrawCursor::
     ld bc, $0557                                  ; $7391
@@ -8447,6 +11562,15 @@ DjNs_Field06_DrawCursor::
     ret                                           ; $73D8
 
 
+
+; ================================================================================================================
+; DjNs_Field06_DrawMarker
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field06_Edit, DjNs_Field06_NoteEdit
+; Calls: DjEd_DrawNoteRowOffset
+; Reads: wNoiseNoteCursor
+; Takes the address of: wNoiseNotes
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; draws the marker of NOISE field 6 (note edit)
 DjNs_Field06_DrawMarker::
@@ -8456,6 +11580,15 @@ DjNs_Field06_DrawMarker::
     ret                                           ; $73E2
 
 
+
+; ================================================================================================================
+; DjNs_Field07_StereoEdit
+; -- cross-references, generated from the code --
+; Calls: DjNs_Field07_DrawCursor, DjNs_Field07_Edit, DjNs_Field07_SyncCursor
+; Reads: hKeysHeld
+; Writes: wNoiseFieldCursor
+; Listed in: DjNs_FieldTbl
+; ================================================================================================================
 ; C: handler of the DjNs field cursor value 7
 DjNs_Field07_StereoEdit::
     call DjNs_Field07_SyncCursor                  ; $73E3
@@ -8471,6 +11604,15 @@ DjNs_Field07_StereoEdit::
     ret                                           ; $73FD
 
 
+
+; ================================================================================================================
+; DjNs_Field07_SyncCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field07_StereoEdit
+; Reads: wNoiseFieldCursor, wNoiseNoteCursor
+; Writes: wNoiseStereoEdit
+; Takes the address of: wNoiseFieldCursor, wNoiseStereoWidth
+; ================================================================================================================
 ; C
 DjNs_Field07_SyncCursor::
     ld a, [wNoiseFieldCursor]                     ; $73FE
@@ -8490,6 +11632,16 @@ DjNs_Field07_SyncCursor::
     ret                                           ; $7417
 
 
+
+; ================================================================================================================
+; DjNs_Field07_Edit
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field07_StereoEdit
+; Calls: DjEd_StepLeftRight
+; Reads: wNoiseNoteCursor, wNoiseStereoEdit
+; Writes: wNoiseStereoEdit
+; Takes the address of: wNoiseStereoEdit, wNoiseStereoWidth
+; ================================================================================================================
 ; C
 DjNs_Field07_Edit::
     ld a, [wNoiseStereoEdit]                      ; $7418
@@ -8511,6 +11663,16 @@ DjNs_Field07_Edit::
     ret                                           ; $7438
 
 
+
+; ================================================================================================================
+; DjNs_Field07_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: DjNs_Field07_StereoEdit
+; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteStepCursor, DjEd_DrawWidthFlag,
+;     Oam_AddMeta_B01_5D2B
+; Reads: hFrameCounter, wNoiseNoteCursor
+; Takes the address of: wNoiseNotes, wNoiseStereoWidth
+; ================================================================================================================
 ; C
 DjNs_Field07_DrawCursor::
     ld bc, $0557                                  ; $7439
@@ -8549,6 +11711,14 @@ DjNs_Field07_DrawCursor::
     ret                                           ; $7485
 
 
+
+; ================================================================================================================
+; DjNs_DrawPlayCursor
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State0B_PageNoise
+; Calls: DjEd_DrawLoopBar, DjEd_DrawLoopBarNoise, DjEd_StepAndDrawPlayCursor
+; Reads: wNoiseFieldCursor, wNoiseGateLoop, wNoisePlayStep
+; ================================================================================================================
 ; C
 DjNs_DrawPlayCursor::
     ld a, [wNoiseGateLoop + $1]                   ; $7486
@@ -8570,11 +11740,25 @@ DjNs_DrawPlayCursor::
     ret                                           ; $74A2
 
 
+
+; ================================================================================================================
+; Mode20_Ball
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: mode 20: BALL
 Mode20_Ball::
     ld a, [wState]                                ; $74A3
     rst Rst18_JumpTable                           ; $74A6
 
+
+; ================================================================================================================
+; Mode20_StateTable
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 12 states; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps
 ; through the byte map)
 Mode20_StateTable::
@@ -8591,6 +11775,15 @@ Mode20_StateTable::
     dw Mode20_State0A_ResultKeys
     dw Mode20_State0B_ResultLeave
 
+
+; ================================================================================================================
+; Mode20_State00_MenuInit
+; -- cross-references, generated from the code --
+; Calls: Ball_DrawMenuBall, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn
+; Reads: wGamefacePresent
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wMenuRow, wPaletteTarget, wPickCharacter
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C: character / music pick menu
 Mode20_State00_MenuInit::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $74BF
@@ -8627,6 +11820,16 @@ jr_005_74ed:
     ret                                           ; $7540
 
 
+
+; ================================================================================================================
+; Mode20_State01_Menu
+; -- cross-references, generated from the code --
+; Calls: Ball_DrawMenuBall, Ball_MenuAnimA, Ball_MenuAnimate, Ball_MenuBlinkSelection, Ball_MenuDrawCursor,
+;     Ball_MenuInput
+; Reads: hKeysNew, wMode
+; Writes: wMode, wMode20Caller
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C
 Mode20_State01_Menu::
     call Ball_MenuInput                           ; $7541
@@ -8663,6 +11866,15 @@ jr_005_7574:
     ret                                           ; $7593
 
 
+
+; ================================================================================================================
+; Ball_MenuInput
+; -- cross-references, generated from the code --
+; Called by: Mode20_State01_Menu
+; Calls: Ball_MenuLoadRow
+; Reads: hKeysNew, wMenuRow
+; Takes the address of: wMenuRow, wPickMusic
+; ================================================================================================================
 ; C
 Ball_MenuInput::
     ldh a, [hKeysNew]                             ; $7594
@@ -8721,6 +11933,15 @@ jr_005_75d2:
     ret                                           ; $75DA
 
 
+
+; ================================================================================================================
+; Ball_MenuDrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode20_State01_Menu
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: hFrameCounter, wMenuRow
+; Takes the address of: wPickMusic
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuDrawCursor::
@@ -8750,11 +11971,25 @@ Ball_MenuDrawCursor::
     ret                                           ; $7601
 
 
+
+; ================================================================================================================
+; Ball_MenuDrawCursor_Tbl7602
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Ball_MenuDrawCursor
+; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by Ball_MenuDrawCursor. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuDrawCursor_Tbl7602::
     db $08, $60, $08, $70, $08, $80, $88, $60, $88, $70, $88, $80
 
+
+; ================================================================================================================
+; Ball_MenuAnimate
+; -- cross-references, generated from the code --
+; Called by: Mode20_State01_Menu
+; Calls: Ball_MenuAnimB, Ball_MenuAnimC
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimate::
@@ -8763,6 +11998,15 @@ Ball_MenuAnimate::
     ret                                           ; $7614
 
 
+
+; ================================================================================================================
+; Ball_MenuAnimB
+; -- cross-references, generated from the code --
+; Called by: Ball_MenuAnimate
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: wMenuAnimBPhase, wMenuAnimBTick, wMenuRow, wPickMusic
+; Writes: wMenuAnimBPhase, wMenuAnimBTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimB::
@@ -8815,16 +12059,39 @@ jr_005_763a:
     ret                                           ; $7657
 
 
+
+; ================================================================================================================
+; Ball_MenuAnimB_Tbl7658
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Ball_MenuAnimB
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Ball_MenuAnimB. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
 ; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimB_Tbl7658::
     db $18, $60, $18, $70, $18, $80
 
+
+; ================================================================================================================
+; Ball_MenuAnimB_Tbl765E
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Ball_MenuAnimB
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimB. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
 ; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimB_Tbl765E::
     db $84, $85, $86, $85
 
+
+; ================================================================================================================
+; Ball_MenuAnimC
+; -- cross-references, generated from the code --
+; Called by: Ball_MenuAnimate
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: wMenuAnimCPhase, wMenuAnimCTick, wMenuRow, wPickCharacter
+; Writes: wMenuAnimCPhase, wMenuAnimCTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimC::
@@ -8877,16 +12144,39 @@ jr_005_7687:
     ret                                           ; $76A4
 
 
+
+; ================================================================================================================
+; Ball_MenuAnimC_Tbl76A5
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Ball_MenuAnimC
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Ball_MenuAnimC. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
 ; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimC_Tbl76A5::
     db $80, $60, $80, $70, $80, $80
 
+
+; ================================================================================================================
+; Ball_MenuAnimC_Tbl76AB
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Ball_MenuAnimC
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimC. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
 ; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimC_Tbl76AB::
     db $81, $82, $83, $82
 
+
+; ================================================================================================================
+; Ball_MenuAnimA
+; -- cross-references, generated from the code --
+; Called by: Mode20_State01_Menu
+; Calls: Oam_AddMeta_B02_52BD
+; Reads: wMenuAnimAPhase, wMenuAnimATick, wMenuRow
+; Writes: wMenuAnimAPhase, wMenuAnimATick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimA::
@@ -8928,16 +12218,37 @@ jr_005_76c4:
     ret                                           ; $76E5
 
 
+
+; ================================================================================================================
+; Ball_MenuAnimA_Tbl76E6
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Ball_MenuAnimA
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimA. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
 ; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimA_Tbl76E6::
     db $11, $30, $91, $30
 
+
+; ================================================================================================================
+; Ball_MenuAnimA_Tbl76EA
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Ball_MenuAnimA
+; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by Ball_MenuAnimA. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimA_Tbl76EA::
     db $87, $88, $89, $8a, $8b, $8c, $8d, $8c, $8b, $8a, $89, $88
 
+
+; ================================================================================================================
+; Ball_DrawMenuBall
+; -- cross-references, generated from the code --
+; Called by: Ball_MenuBlinkSelection, Mode20_State00_MenuInit, Mode20_State01_Menu
+; Calls: Oam_AddMeta_B02_52BD
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawMenuBall::
@@ -8947,6 +12258,15 @@ Ball_DrawMenuBall::
     ret                                           ; $76FE
 
 
+
+; ================================================================================================================
+; Ball_MenuBlinkSelection
+; -- cross-references, generated from the code --
+; Called by: Mode20_State01_Menu
+; Calls: Ball_DrawMenuBall, Oam_HideUnused
+; Reads: hScratchA
+; Writes: hScratchA
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuBlinkSelection::
@@ -8986,6 +12306,14 @@ jr_005_770f:
     ret                                           ; $7726
 
 
+
+; ================================================================================================================
+; Ball_MenuLoadRow
+; -- cross-references, generated from the code --
+; Called by: Ball_MenuInput
+; Calls: Vram_CopyFromBank
+; Reads: wMenuRow
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Ball_MenuLoadRow::
@@ -9002,6 +12330,16 @@ jr_005_773c:
     ret                                           ; $774A
 
 
+
+; ================================================================================================================
+; Mode20_State02_GameSetup
+; -- cross-references, generated from the code --
+; Calls: Ball_DrawHud, Ball_LoadCharacterGfx, Counters_Load_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxBand1, hScxBand2, hScxShadow, hScyBand1, hScyBand2 (+ 4
+;     more)
+; Takes the address of: hStatShadow
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C
 Mode20_State02_GameSetup::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $774B
@@ -9043,6 +12381,14 @@ Mode20_State02_GameSetup::
     ret                                           ; $77D2
 
 
+
+; ================================================================================================================
+; Mode20_State03_GameStart
+; -- cross-references, generated from the code --
+; Calls: Ball_DrawHud, Ball_DrawScore, Ball_LoadGfx8D80, Ball_ResetGame, Pal_FadeIn, Snd_PlayFromList
+; Reads: wPickMusic
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C
 Mode20_State03_GameStart::
     ld a, [wPickMusic]                            ; $77D3
@@ -9058,12 +12404,28 @@ Mode20_State03_GameStart::
     ret                                           ; $77F1
 
 
+
+; ================================================================================================================
+; Mode20_State03_GameStart_Tbl77F2
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Mode20_State03_GameStart, Mode20_State07_Pause
+; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by Mode20_State03_GameStart, Mode20_State07_Pause. L3 pass 2026-10-26: read in
 ; BGB in 4 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Mode20_State03_GameStart_Tbl77F2::
     db MUSIC_BALL_BGM_1, SNDCH_MUSIC  ; #1
     db MUSIC_BALL_BGM_2, SNDCH_MUSIC  ; #2
 
+
+; ================================================================================================================
+; Mode20_State04_Play
+; -- cross-references, generated from the code --
+; Calls: Ball_Animate, Ball_Collide, Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer, Ball_PlayerInput,
+;     Ball_PoseScroll, Ball_ScrollBg (+ 2 more)
+; Reads: hKeysNew
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C
 Mode20_State04_Play::
     call Ball_DrawHud                             ; $77F6
@@ -9087,6 +12449,15 @@ Mode20_State04_Play::
     ret                                           ; $782F
 
 
+
+; ================================================================================================================
+; Mode20_State05_PlayDemo
+; -- cross-references, generated from the code --
+; Calls: Ball_Animate, Ball_Collide, Ball_DemoInput, Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer,
+;     Ball_PlayerInput, Ball_PoseScroll (+ 3 more)
+; Reads: hKeysNew
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C: input from the demo / autopilot (7DCC)
 Mode20_State05_PlayDemo::
     ldh a, [hKeysNew]                             ; $7830
@@ -9119,6 +12490,17 @@ jr_005_7863:
     ret                                           ; $786D
 
 
+
+; ================================================================================================================
+; Mode20_State06_GameOver
+; -- cross-references, generated from the code --
+; Calls: Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer, Ball_DrawScore, Ball_FlipPalettes, Ball_LoadGfx8D80,
+;     Ball_ResetGame
+; Reads: hFrameCounter, hKeysNew, wBallGameoverBlink, wBallGameoverTimeout
+; Writes: wBallGameoverBlink, wBallGameoverTimeout
+; Takes the address of: wBallGameoverDelay
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C
 Mode20_State06_GameOver::
     call Ball_DrawHud                             ; $786E
@@ -9179,6 +12561,14 @@ jr_005_78ba:
     ret                                           ; $78D9
 
 
+
+; ================================================================================================================
+; Mode20_State07_Pause
+; -- cross-references, generated from the code --
+; Calls: Ball_DrawHud, Ball_DrawPauseText, Ball_DrawPlayer, Snd_PlayFromList, Wait_Frames
+; Reads: hKeysNew, wPickMusic
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Mode20_State07_Pause::
@@ -9212,6 +12602,13 @@ jr_005_7909:
     ret                                           ; $7918
 
 
+
+; ================================================================================================================
+; Ball_DrawPauseText
+; -- cross-references, generated from the code --
+; Called by: Mode20_State07_Pause
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawPauseText::
@@ -9221,6 +12618,15 @@ Ball_DrawPauseText::
     ret                                           ; $7921
 
 
+
+; ================================================================================================================
+; Mode20_State08_Leave
+; -- cross-references, generated from the code --
+; Calls: Ball_DrawHud
+; Reads: wMode20Caller
+; Writes: wMode
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C
 Mode20_State08_Leave::
     call Ball_DrawHud                             ; $7922
@@ -9240,6 +12646,14 @@ jr_005_7945:
     ret                                           ; $794A
 
 
+
+; ================================================================================================================
+; Mode20_State09_ResultInit
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Pal_FadeIn
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C
 Mode20_State09_ResultInit::
     ld a, LCDCF_WIN9C00 | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON ; $794B
@@ -9260,6 +12674,14 @@ Mode20_State09_ResultInit::
     ret                                           ; $798D
 
 
+
+; ================================================================================================================
+; Mode20_State0A_ResultKeys
+; -- cross-references, generated from the code --
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C
 Mode20_State0A_ResultKeys::
     ldh a, [hKeysNew]                             ; $798E
@@ -9281,6 +12703,14 @@ jr_005_79a6:
     ret                                           ; $79B1
 
 
+
+; ================================================================================================================
+; Mode20_State0B_ResultLeave
+; -- cross-references, generated from the code --
+; Reads: wAbResult, wMode20Caller
+; Writes: wMode
+; Listed in: Mode20_StateTable
+; ================================================================================================================
 ; C
 Mode20_State0B_ResultLeave::
     screen_off                                    ; $79B2
@@ -9308,6 +12738,14 @@ jr_005_79db:
     ret                                           ; $79DB
 
 
+
+; ================================================================================================================
+; Ball_ResetGame
+; -- cross-references, generated from the code --
+; Called by: Mode20_State03_GameStart, Mode20_State06_GameOver
+; Writes: wBallBlinkCounter, wBallBlinkPhase, wBallDir, wBallNextIndex, wBallPlayerPos, wBallPos, wBallPose,
+;     wBallScoreBcd (+ 1 more)
+; ================================================================================================================
 ; C: score; positions; directions; speed
 Ball_ResetGame::
     ld a, $ff                                     ; $79DC
@@ -9332,6 +12770,15 @@ Ball_ResetGame::
     ret                                           ; $7A0F
 
 
+
+; ================================================================================================================
+; Ball_PlayerInput
+; -- cross-references, generated from the code --
+; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
+; Reads: wBallPlayerPos
+; Writes: wBallPlayerPos
+; Takes the address of: hKeysNew
+; ================================================================================================================
 ; C
 Ball_PlayerInput::
     ld a, [wBallPlayerPos]                        ; $7A10
@@ -9369,6 +12816,14 @@ jr_005_7a3c:
     ret                                           ; $7A3F
 
 
+
+; ================================================================================================================
+; Ball_DrawPlayer
+; -- cross-references, generated from the code --
+; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo, Mode20_State06_GameOver, Mode20_State07_Pause
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: wBallPlayerPos
+; ================================================================================================================
 ; C
 Ball_DrawPlayer::
     ld a, [wBallPlayerPos]                        ; $7A40
@@ -9393,11 +12848,26 @@ Ball_DrawPlayer::
     ret                                           ; $7A60
 
 
+
+; ================================================================================================================
+; Ball_DrawPlayer_Tbl7A61
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Ball_DrawPlayer
+; ================================================================================================================
 ; C: auto: 12 bytes, bytes; referenced by Ball_DrawPlayer. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawPlayer_Tbl7A61::
     db $20, $b5, $70, $b4, $28, $b1, $78, $b2, $30, $b3, $80, $b6
 
+
+; ================================================================================================================
+; Ball_ScrollBg
+; -- cross-references, generated from the code --
+; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
+; Reads: wBallPlayerPos
+; Writes: hScxBand2, hScyBand2
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_ScrollBg::
@@ -9414,11 +12884,26 @@ Ball_ScrollBg::
     ret                                           ; $7A7F
 
 
+
+; ================================================================================================================
+; Ball_ScrollBg_Tbl7A80
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Ball_ScrollBg
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by Ball_ScrollBg. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic
 ; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_ScrollBg_Tbl7A80::
     db $e8, $08, $98, $00, $c0, $f8
 
+
+; ================================================================================================================
+; Ball_PoseScroll
+; -- cross-references, generated from the code --
+; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
+; Reads: wBallPlayerPos, wBallPose
+; Writes: hScxBand1, hScyBand1
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_PoseScroll::
@@ -9439,16 +12924,41 @@ Ball_PoseScroll::
     ret                                           ; $7AA0
 
 
+
+; ================================================================================================================
+; Ball_PoseScroll_Tbl7AA1
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: Ball_PoseScroll
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Ball_PoseScroll. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_PoseScroll_Tbl7AA1::
     db $08, $00, $f8
 
+
+; ================================================================================================================
+; Ball_PoseScroll_Tbl7AA4
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: Ball_PoseScroll
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Ball_PoseScroll. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_PoseScroll_Tbl7AA4::
     db $00, $48, $90
 
+
+; ================================================================================================================
+; Ball_StepObjects
+; -- cross-references, generated from the code --
+; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
+; Calls: Ball_StoreBest, Snd_Sfx1
+; Reads: wBallNextIndex, wBallScoreBcd, wBallSpeedAcc
+; Writes: wBallAnimTick, wBallGameoverBlink, wBallGameoverDelay, wBallGameoverTimeout, wBallNextIndex, wBallPose,
+;     wBallSpeedAcc, wBallStepFlag
+; Takes the address of: wBallDir, wBallPos
+; ================================================================================================================
 ; C: speed table 05:7B6D; objects 0..2; bounce / miss; end of game
 Ball_StepObjects::
     xor a                                         ; $7AA7
@@ -9560,11 +13070,25 @@ jr_005_7b32:
     ret                                           ; $7B54
 
 
+
+; ================================================================================================================
+; Ball_StepObjects_Tbl7B55
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Ball_StepObjects
+; ================================================================================================================
 ; C: auto: 2 bytes, bytes; referenced by Ball_StepObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_StepObjects_Tbl7B55::
     dw $0c30
 
+
+; ================================================================================================================
+; Ball_StepObjects_Tbl7B57
+; -- cross-references, generated from the code --
+; Data: 100 bytes
+; Address taken by: Ball_StepObjects
+; ================================================================================================================
 ; C: auto: 100 bytes, bytes; referenced by Ball_StepObjects. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F 20)
 Ball_StepObjects_Tbl7B57::
@@ -9576,11 +13100,26 @@ Ball_StepObjects_Tbl7B57::
     db $d2, $20, $8e, $23, $ca, $26, $ab, $2a, $68, $2f, $55, $35, $55, $35, $55, $35
     db $55, $35, $55, $35
 
+
+; ================================================================================================================
+; Ball_StepObjects_Tbl7BBB
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: Ball_StepObjects
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Ball_StepObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_StepObjects_Tbl7BBB::
     db $08, $0a, $0c
 
+
+; ================================================================================================================
+; Ball_DrawObjects
+; -- cross-references, generated from the code --
+; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo, Mode20_State06_GameOver
+; Calls: Ball_DrawObject
+; Reads: wBallPos
+; ================================================================================================================
 ; C
 Ball_DrawObjects::
     ld a, [wBallPos]                              ; $7BBE
@@ -9595,6 +13134,15 @@ Ball_DrawObjects::
     ret                                           ; $7BD9
 
 
+
+; ================================================================================================================
+; Ball_DrawObject
+; -- cross-references, generated from the code --
+; Called by: Ball_DrawObjects
+; Calls: Oam_AddMeta_B01_5D2B
+; Reads: wBallBlinkCounter, wBallBlinkPhase
+; Writes: wBallBlinkCounter, wBallBlinkPhase
+; ================================================================================================================
 ; C
 Ball_DrawObject::
     inc a                                         ; $7BDA
@@ -9632,24 +13180,55 @@ jr_005_7c06:
     ret                                           ; $7C0A
 
 
+
+; ================================================================================================================
+; Ball_DrawObjects_Tbl7C0B
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Ball_DrawObjects
+; ================================================================================================================
 ; C: auto: 20 bytes, bytes; referenced by Ball_DrawObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawObjects_Tbl7C0B::
     db $88, $17, $63, $28, $4a, $2b, $32, $33, $20, $44, $20, $5c, $32, $6d, $4a, $75
     db $63, $78, $88, $7e
 
+
+; ================================================================================================================
+; Ball_DrawObjects_Tbl7C1F
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: Ball_DrawObjects
+; ================================================================================================================
 ; C: auto: 24 bytes, bytes; referenced by Ball_DrawObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawObjects_Tbl7C1F::
     db $88, $17, $63, $18, $4a, $1b, $32, $22, $1d, $2f, $12, $44, $12, $5c, $1d, $71
     db $32, $7e, $4a, $85, $63, $88, $88, $7e
 
+
+; ================================================================================================================
+; Ball_DrawObjects_Tbl7C37
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; Address taken by: Ball_DrawObjects
+; ================================================================================================================
 ; C: auto: 28 bytes, bytes; referenced by Ball_DrawObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawObjects_Tbl7C37::
     db $88, $17, $63, $08, $48, $0b, $30, $12, $1a, $1d, $09, $2d, $05, $44, $05, $5c
     db $09, $73, $1a, $83, $30, $8e, $48, $95, $63, $98, $88, $7e
 
+
+; ================================================================================================================
+; Ball_Collide
+; -- cross-references, generated from the code --
+; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
+; Calls: Ball_AddPoint
+; Reads: wBallPlayerPos, wBallPos
+; Writes: wBallBounceFlag
+; Takes the address of: wBallDir
+; ================================================================================================================
 ; C
 Ball_Collide::
     xor a                                         ; $7C53
@@ -9759,6 +13338,15 @@ jr_005_7cd6:
     ret                                           ; $7CEB
 
 
+
+; ================================================================================================================
+; Ball_Animate
+; -- cross-references, generated from the code --
+; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
+; Reads: hKeysNew, wBallAnimTick, wBallIdleFrames
+; Writes: wBallAnimTick, wBallIdleFrames, wBallPose
+; Takes the address of: wBallStepFlag
+; ================================================================================================================
 ; C
 Ball_Animate::
     ld a, [wBallAnimTick]                         ; $7CEC
@@ -9811,6 +13399,14 @@ jr_005_7d26:
     ret                                           ; $7D34
 
 
+
+; ================================================================================================================
+; Ball_AddPoint
+; -- cross-references, generated from the code --
+; Called by: Ball_Collide
+; Calls: Bcd_AddSaturate
+; Takes the address of: wBallScoreBcd
+; ================================================================================================================
 ; C: sound $23 and +1 on the BCD score (saturating at 9999)
 Ball_AddPoint::
     play_sfx1 SFX1_BALL_POINT                     ; $7D35
@@ -9819,6 +13415,14 @@ Ball_AddPoint::
     ld b, $02                                     ; $7D41
     call Bcd_AddSaturate                          ; $7D43
 
+
+; ================================================================================================================
+; Ball_DrawScore
+; -- cross-references, generated from the code --
+; Called by: Mode20_State03_GameStart, Mode20_State06_GameOver
+; Calls: Vram_WriteByteSafe
+; Takes the address of: wBallScoreBcd
+; ================================================================================================================
 ; C
 Ball_DrawScore::
     ld de, wBallScoreBcd + $1                     ; $7D46
@@ -9884,6 +13488,14 @@ jr_005_7d81:
     ret                                           ; $7D98
 
 
+
+; ================================================================================================================
+; Ball_DrawHud
+; -- cross-references, generated from the code --
+; Called by: Mode20_State02_GameSetup, Mode20_State03_GameStart, Mode20_State04_Play, Mode20_State05_PlayDemo,
+;     Mode20_State06_GameOver, Mode20_State07_Pause, Mode20_State08_Leave
+; Calls: Oam_AddMeta_B01_5D2B
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawHud::
@@ -9893,6 +13505,14 @@ Ball_DrawHud::
     ret                                           ; $7DA1
 
 
+
+; ================================================================================================================
+; Ball_FlipPalettes
+; -- cross-references, generated from the code --
+; Called by: Mode20_State06_GameOver
+; Reads: hBgpShadow, hObp0Shadow, hObp1Shadow
+; Writes: hBgpShadow, hObp0Shadow, hObp1Shadow
+; ================================================================================================================
 ; C: game-over blink. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_FlipPalettes::
@@ -9910,6 +13530,14 @@ Ball_FlipPalettes::
     ret                                           ; $7DB3
 
 
+
+; ================================================================================================================
+; Ball_DemoInput
+; -- cross-references, generated from the code --
+; Called by: Mode20_State05_PlayDemo
+; Reads: hFrameCounter, wBallDir, wBallNextIndex, wBallPlayerPos, wBallPos, wDemoInputHoldoff
+; Writes: hKeysNew, wDemoInputHoldoff
+; ================================================================================================================
 ; C: autopilot
 Ball_DemoInput::
     xor a                                         ; $7DB4
@@ -10060,6 +13688,13 @@ jr_005_7e56:
     ret                                           ; $7E6A
 
 
+
+; ================================================================================================================
+; Ball_DemoInput_SetHoldoff
+; -- cross-references, generated from the code --
+; Jumped to from: Ball_DemoInput
+; Writes: wDemoInputHoldoff
+; ================================================================================================================
 ; C: sets wDemoInputHoldoff ($D9EA) = 1 and returns: the autopilot waits one more frame; shared by the cases where
 ; $D9D7 (ball player position) fits no move (branch target; code read 2026-10-19)
 Ball_DemoInput_SetHoldoff::
@@ -10068,6 +13703,15 @@ Ball_DemoInput_SetHoldoff::
     ret                                           ; $7E70
 
 
+
+; ================================================================================================================
+; Ball_StoreBest
+; -- cross-references, generated from the code --
+; Called by: Ball_StepObjects
+; Calls: Counters_Store_Far
+; Writes: hFarcallAArg
+; Takes the address of: wBallScoreBcd, wBestBall
+; ================================================================================================================
 ; C: best score compare and far store
 Ball_StoreBest::
     ld de, wBallScoreBcd + $1                     ; $7E71
@@ -10106,6 +13750,15 @@ jr_005_7e8c:
     ret                                           ; $7E9C
 
 
+
+; ================================================================================================================
+; Ball_LoadCharacterGfx
+; -- cross-references, generated from the code --
+; Called by: Mode20_State02_GameSetup
+; Calls: Ball_PickGfxBank, Mem_CopyFromBank, StockFace_GetGfxPart_Far
+; Reads: wPickGfxToggle
+; Writes: hFarcallAArg, wPickGfxToggle
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Ball_LoadCharacterGfx::
@@ -10139,6 +13792,14 @@ Ball_LoadCharacterGfx::
     ret                                           ; $7EEC
 
 
+
+; ================================================================================================================
+; Ball_LoadGfx8D80
+; -- cross-references, generated from the code --
+; Called by: Mode20_State03_GameStart, Mode20_State06_GameOver
+; Calls: Ball_PickGfxBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Ball_LoadGfx8D80::
@@ -10151,6 +13812,14 @@ Ball_LoadGfx8D80::
     ret                                           ; $7F03
 
 
+
+; ================================================================================================================
+; Unused_Ball_LoadGfx9100
+; -- cross-references, generated from the code --
+; Calls: Ball_PickGfxBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
+; Writes: hFarcallAArg
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label
 ; Unused_Ball_LoadGfx9100 (05:7F1C) is I; that something is never used rests on the absence of evidence (the Japanese
 ; convention)
@@ -10164,6 +13833,14 @@ Unused_Ball_LoadGfx9100::
     ret                                           ; $7F1A
 
 
+
+; ================================================================================================================
+; Unused_Ball_LoadGfx9480
+; -- cross-references, generated from the code --
+; Calls: Ball_PickGfxBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
+; Writes: hFarcallAArg
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label
 ; Unused_Ball_LoadGfx9480 (05:7F33) is I; that something is never used rests on the absence of evidence (the Japanese
 ; convention)
@@ -10177,6 +13854,14 @@ Unused_Ball_LoadGfx9480::
     ret                                           ; $7F31
 
 
+
+; ================================================================================================================
+; Ball_PickGfxBank
+; -- cross-references, generated from the code --
+; Called by: Ball_LoadCharacterGfx, Ball_LoadGfx8D80, Unused_Ball_LoadGfx9100, Unused_Ball_LoadGfx9480
+; Reads: wPickCharacter, wPickGfxToggle
+; Takes the address of: wGamefacePresent
+; ================================================================================================================
 ; C
 Ball_PickGfxBank::
     push bc                                       ; $7F32
@@ -10200,6 +13885,12 @@ jr_005_7f44:
     ret                                           ; $7F4D
 
 
+
+; ================================================================================================================
+; Ball_PickGfxBank_Tbl7F4E
+; -- cross-references, generated from the code --
+; Address taken by: Ball_PickGfxBank
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Ball_PickGfxBank. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Ball_PickGfxBank,
 ; which reads it here

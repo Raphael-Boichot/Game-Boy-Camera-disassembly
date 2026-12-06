@@ -4,11 +4,25 @@
 
 SECTION "ROM Bank $002", ROMX[$4000], BANK[$2]
 
+
+; ================================================================================================================
+; Leftover_02_4000_ObjScript
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 8 bytes (02:4000-4007) an object script of the form of the next one (02:4008): two words, then the
 ; command $1F1E (ObjCmd_Jump) back to $4000, a loop; nothing points at it and no run reads it
 Leftover_02_4000_ObjScript::
     db $10, $80, $1c, $46, $1e, $1f, $00, $40
 
+
+; ================================================================================================================
+; ObjScript_02_4008_Mode0F_FifteenPuzzle_State0A
+; -- cross-references, generated from the code --
+; Data: 192 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode0F_FifteenPuzzle_State0A
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4008_Mode0F_FifteenPuzzle_State0A::
@@ -25,6 +39,13 @@ ObjScript_02_4008_Mode0F_FifteenPuzzle_State0A::
     db $10, $80, $50, $48, $1e, $1f, $a8, $40, $10, $80, $40, $49, $1e, $1f, $b0, $40
     db $10, $80, $68, $49, $1e, $1f, $b8, $40, $10, $80, $a8, $49, $1e, $1f, $c0, $40
 
+
+; ================================================================================================================
+; Leftover_02_40C8
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 72 bytes (02:40C8-410F) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_40C8::
     db $0a, $80, $f0, $48, $1e, $1f, $c8, $40, $0a, $80, $f8, $48, $1e, $1f, $d0, $40
@@ -33,10 +54,24 @@ Leftover_02_40C8::
     db $0a, $80, $2c, $49, $1e, $1f, $f8, $40, $0a, $80, $38, $49, $1e, $1f, $00, $41
     db $10, $80, $04, $4b, $1e, $1f, $08, $41
 
+
+; ================================================================================================================
+; ObjScript_02_4110_Mode00_BootAndTitle_State00
+; -- cross-references, generated from the code --
+; Data: binary (484 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode00_BootAndTitle_State00
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4110_Mode00_BootAndTitle_State00::
     INCBIN "data/bank_02/ObjScript_02_4110_Mode00_BootAndTitle_State00.bin" ; $4110, 484 bytes
+
+; ================================================================================================================
+; ObjScript_02_42F4_Mode01_MainMenu_State02
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode01_MainMenu_State02
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_42F4_Mode01_MainMenu_State02::
@@ -45,6 +80,13 @@ ObjScript_02_42F4_Mode01_MainMenu_State02::
     db $08, $80, $c0, $50, $28, $80, $a0, $50, $08, $80, $c0, $50, $08, $80, $d8, $50
     db $1e, $1f, $fc, $42
 
+
+; ================================================================================================================
+; ObjScript_02_4310_Mode01_MainMenu_State05
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode01_MainMenu_State05
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4310_Mode01_MainMenu_State05::
@@ -52,12 +94,26 @@ ObjScript_02_4310_Mode01_MainMenu_State05::
     db $18, $80, $20, $51, $1e, $1f, $18, $43, $17, $80, $38, $51, $17, $80, $4c, $51
     db $1e, $1f, $28, $43
 
+
+; ================================================================================================================
+; Leftover_02_4334
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 36 bytes (02:4334-4357) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_4334::
     db $05, $80, $60, $51, $04, $80, $70, $51, $03, $80, $80, $51, $01, $80, $90, $51
     db $03, $80, $a0, $51, $04, $80, $b0, $51, $1e, $1f, $34, $43, $10, $80, $c0, $51
     db $1e, $1f, $50, $43
 
+
+; ================================================================================================================
+; ObjScript_02_4358_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4358_Mode02_TakePhotos_State01::
@@ -68,6 +124,13 @@ ObjScript_02_4358_Mode02_TakePhotos_State01::
     db $03, $80, $80, $52, $20, $80, $98, $52, $06, $80, $80, $52, $06, $80, $68, $52
     db $1e, $1f, $7c, $43
 
+
+; ================================================================================================================
+; ObjScript_02_4398_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 44 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4398_Mode02_TakePhotos_State01::
@@ -77,10 +140,24 @@ ObjScript_02_4398_Mode02_TakePhotos_State01::
     db $08, $80, $00, $53, $05, $80, $e0, $52, $09, $80, $f0, $52, $1e, $1f, $a8, $43
     db $10, $80, $00, $53, $1e, $1f, $bc, $43
 
+
+; ================================================================================================================
+; ObjScript_02_43C4_Mode04_PlayMenu_State01
+; -- cross-references, generated from the code --
+; Data: binary (436 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode04_PlayMenu_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_43C4_Mode04_PlayMenu_State01::
     INCBIN "data/bank_02/ObjScript_02_43C4_Mode04_PlayMenu_State01.bin" ; $43C4, 436 bytes
+
+; ================================================================================================================
+; Leftover_02_4578
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 72 bytes (02:4578-45BF) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_4578::
     db $80, $80, $f0, $5b, $06, $80, $10, $5c, $05, $80, $34, $5c, $30, $80, $58, $5c
@@ -89,6 +166,13 @@ Leftover_02_4578::
     db $30, $80, $fc, $5c, $07, $80, $1c, $5d, $07, $80, $fc, $5c, $07, $80, $1c, $5d
     db $50, $80, $fc, $5c, $1e, $1f, $9c, $45
 
+
+; ================================================================================================================
+; ObjScript_02_45C0_Mode06_Printing_State0D
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode06_Printing_State0D
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_45C0_Mode06_Printing_State0D::
@@ -98,6 +182,13 @@ ObjScript_02_45C0_Mode06_Printing_State0D::
     db $08, $80, $34, $5e, $08, $80, $70, $5e, $08, $80, $cc, $5e, $08, $80, $d8, $5d
     db $1e, $1f, $e0, $45
 
+
+; ================================================================================================================
+; ObjScript_02_45F4_Mode06_Printing_State1F
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode06_Printing_State1F
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_45F4_Mode06_Printing_State1F::
@@ -106,12 +197,26 @@ ObjScript_02_45F4_Mode06_Printing_State1F::
     db $0c, $80, $14, $60, $0c, $80, $24, $60, $0c, $80, $34, $60, $0c, $80, $44, $60
     db $1e, $1f, $14, $46
 
+
+; ================================================================================================================
+; Leftover_02_4628
+; -- cross-references, generated from the code --
+; Data: 44 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 44 bytes (02:4628-4653) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_4628::
     db $06, $80, $54, $60, $06, $80, $58, $60, $05, $80, $54, $60, $05, $80, $58, $60
     db $04, $80, $54, $60, $04, $80, $58, $60, $03, $80, $5c, $60, $03, $80, $6c, $60
     db $03, $80, $7c, $60, $03, $80, $8c, $60, $1e, $1f, $28, $46
 
+
+; ================================================================================================================
+; ObjScript_02_4654_Mode07_Exchange_State02
+; -- cross-references, generated from the code --
+; Data: 212 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode07_Exchange_State02
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4654_Mode07_Exchange_State02::
@@ -130,6 +235,13 @@ ObjScript_02_4654_Mode07_Exchange_State02::
     db $26, $80, $1c, $65, $10, $80, $14, $65, $0d, $80, $0c, $65, $09, $80, $04, $65
     db $1e, $1f, $e4, $46
 
+
+; ================================================================================================================
+; Leftover_02_4728
+; -- cross-references, generated from the code --
+; Data: 104 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 104 bytes (02:4728-478F) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_4728::
     db $05, $80, $6c, $65, $07, $80, $b4, $65, $11, $80, $fc, $65, $07, $80, $b4, $65
@@ -140,6 +252,13 @@ Leftover_02_4728::
     db $1e, $1f, $70, $47, $10, $80, $ec, $67, $1e, $1f, $7c, $47, $0c, $80, $5c, $68
     db $80, $80, $cc, $68, $1e, $1f, $84, $47
 
+
+; ================================================================================================================
+; ObjScript_02_4790_Mode08_ExchangePhotoTrain_State05
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode08_ExchangePhotoTrain_State05
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_4790_Mode08_ExchangePhotoTrain_State05::
@@ -149,6 +268,13 @@ ObjScript_02_4790_Mode08_ExchangePhotoTrain_State05::
     db $05, $80, $94, $6a, $0a, $80, $f4, $6a, $05, $80, $94, $6a, $0a, $80, $54, $6b
     db $1e, $1f, $a4, $47
 
+
+; ================================================================================================================
+; ObjScript_02_47B8_Mode08_ExchangePhotoTrain_State02
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode08_ExchangePhotoTrain_State02
 ; (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange)
 ObjScript_02_47B8_Mode08_ExchangePhotoTrain_State02::
@@ -158,6 +284,13 @@ ObjScript_02_47B8_Mode08_ExchangePhotoTrain_State02::
     db $03, $80, $24, $6c, $05, $80, $ec, $6b, $03, $80, $24, $6c, $1e, $1f, $d4, $47
     db $03, $80, $24, $6c, $1e, $1f, $e4, $47
 
+
+; ================================================================================================================
+; ObjScript_02_47EC_Mode09_ExchangeCommunicating_State07
+; -- cross-references, generated from the code --
+; Data: 56 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode09_ExchangeCommunicating_State07
 ; (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange)
 ObjScript_02_47EC_Mode09_ExchangeCommunicating_State07::
@@ -166,12 +299,26 @@ ObjScript_02_47EC_Mode09_ExchangeCommunicating_State07::
     db $1e, $1f, $ec, $47, $01, $80, $5c, $6c, $01, $80, $64, $6c, $01, $80, $6c, $6c
     db $01, $80, $70, $6c, $1e, $1f, $10, $48
 
+
+; ================================================================================================================
+; Leftover_02_4824
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 40 bytes (02:4824-484B) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_4824::
     db $03, $80, $84, $6d, $03, $80, $a4, $6d, $03, $80, $d4, $6d, $50, $80, $e4, $6c
     db $1e, $1f, $24, $48, $03, $80, $84, $6d, $03, $80, $a4, $6d, $03, $80, $d4, $6d
     db $50, $80, $34, $6d, $1e, $1f, $38, $48
 
+
+; ================================================================================================================
+; ObjScript_02_484C_AlbumText_ObjCursor
+; -- cross-references, generated from the code --
+; Data: 92 bytes
+; Address taken by: AlbumText_ObjCursor
+; ================================================================================================================
 ; C: named by the code of AlbumText_ObjCursor (02:7816); read in the runs by Object_RunAll, ObjCmd_Jump; first read on
 ; the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -185,6 +332,13 @@ ObjScript_02_484C_AlbumText_ObjCursor::
     db $07, $80, $b8, $6e, $05, $80, $c8, $6e, $0a, $80, $d8, $6e, $06, $80, $c8, $6e
     db $1e, $1f, $94, $48
 
+
+; ================================================================================================================
+; ObjScript_02_48A8_Mode0B_NameCardEdit_State10
+; -- cross-references, generated from the code --
+; Data: 68 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode0B_NameCardEdit_State10
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_48A8_Mode0B_NameCardEdit_State10::
@@ -194,6 +348,13 @@ ObjScript_02_48A8_Mode0B_NameCardEdit_State10::
     db $1e, $1f, $d0, $48, $04, $80, $54, $6f, $03, $80, $74, $6f, $03, $80, $94, $6f
     db $1e, $1f, $dc, $48
 
+
+; ================================================================================================================
+; Leftover_02_48EC
+; -- cross-references, generated from the code --
+; Data: 96 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 96 bytes (02:48EC-494B) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_48EC::
     db $10, $80, $b4, $6f, $1e, $1f, $ec, $48, $10, $80, $c8, $6f, $1e, $1f, $f4, $48
@@ -203,11 +364,25 @@ Leftover_02_48EC::
     db $10, $80, $a8, $70, $1e, $1f, $2c, $49, $10, $80, $e8, $70, $1e, $1f, $34, $49
     db $10, $80, $f8, $70, $1e, $1f, $3c, $49, $10, $80, $18, $71, $1e, $1f, $44, $49
 
+
+; ================================================================================================================
+; ObjScript_02_494C_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_494C_Mode02_TakePhotos_State01::
     db $10, $80, $48, $71, $1e, $1f, $4c, $49
 
+
+; ================================================================================================================
+; Leftover_02_4954
+; -- cross-references, generated from the code --
+; Data: 96 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 96 bytes (02:4954-49B3) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_4954::
     db $10, $80, $88, $71, $1e, $1f, $54, $49, $10, $80, $90, $71, $1e, $1f, $5c, $49
@@ -217,11 +392,25 @@ Leftover_02_4954::
     db $10, $80, $a8, $72, $1e, $1f, $94, $49, $10, $80, $ac, $72, $1e, $1f, $9c, $49
     db $10, $80, $b4, $72, $1e, $1f, $a4, $49, $10, $80, $c0, $72, $1e, $1f, $ac, $49
 
+
+; ================================================================================================================
+; ObjScript_02_49B4_Mode02_TakePhotos_State06
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_49B4_Mode02_TakePhotos_State06::
     db $10, $80, $d0, $72, $1e, $1f, $b4, $49
 
+
+; ================================================================================================================
+; Leftover_02_49BC
+; -- cross-references, generated from the code --
+; Data: 88 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 88 bytes (02:49BC-4A13) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_49BC::
     db $10, $80, $e4, $72, $1e, $1f, $bc, $49, $10, $80, $fc, $72, $1e, $1f, $c4, $49
@@ -231,6 +420,13 @@ Leftover_02_49BC::
     db $10, $80, $8c, $73, $1e, $1f, $fc, $49, $10, $80, $94, $73, $1e, $1f, $04, $4a
     db $10, $80, $a0, $73, $1e, $1f, $0c, $4a
 
+
+; ================================================================================================================
+; ObjScript_02_4A14_Mode02_TakePhotos_State06
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4A14_Mode02_TakePhotos_State06::
@@ -239,12 +435,27 @@ ObjScript_02_4A14_Mode02_TakePhotos_State06::
     db $10, $80, $c4, $73, $1e, $1f, $1c, $4a, $10, $80, $dc, $73, $1e, $1f, $24, $4a
     db $10, $80, $f8, $73, $1e, $1f, $2c, $4a
 
+
+; ================================================================================================================
+; ObjScript_02_4A34_Mode02_TakePhotos_State06
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4A34_Mode02_TakePhotos_State06::
     db $10, $80, $18, $74, $1e, $1f, $34, $4a, $10, $80, $38, $74, $1e, $1f, $3c, $4a
     db $10, $80, $58, $74, $1e, $1f, $44, $4a, $10, $80, $7c, $74, $1e, $1f, $4c, $4a
 
+
+; ================================================================================================================
+; Obj_CopyD4ToD7
+; -- cross-references, generated from the code --
+; Reads: hStamp_ObjSlideIn_FFD4
+; Writes: hObjCmd_Loop_FFD7
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD7 = hFFD4 (script command)
 Obj_CopyD4ToD7::
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $4A54
@@ -253,6 +464,16 @@ Obj_CopyD4ToD7::
     ret                                           ; $4A59
 
 
+
+; ================================================================================================================
+; Obj_AdvanceFrame30
+; -- cross-references, generated from the code --
+; Called by: Exchange_ObjFollowD9FD, KeyPrompt_TickA, KeyPrompt_TickB, KeyPrompt_TickC, KeyPrompt_TickD,
+;     KeyPrompt_TickE, KeyPrompt_TickF, KeyPrompt_TickG
+; Calls: Rng_Next
+; Reads: hCopyReqSrcDstCnt, hObjCmd_Loop_FFD7, hStamp_ObjSlideIn_FFD4
+; Writes: hCopyReqSrcDstCnt
+; ================================================================================================================
 ; C: hFFCD-hFFCE + $30: the next animation frame of the object
 Obj_AdvanceFrame30::
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $4A5A
@@ -283,6 +504,15 @@ jr_002_4a7e:
     ret                                           ; $4A7E
 
 
+
+; ================================================================================================================
+; KeyPrompt_Accept
+; -- cross-references, generated from the code --
+; Jumped to from: KeyPrompt_Keys4ADB, KeyPrompt_Keys4AF0, KeyPrompt_Keys4B06, KeyPrompt_Keys4B1C,
+;     KeyPrompt_Keys4B3A
+; Calls: JumpTable_Inline
+; Writes: hScratch_CursorUpdate_FFD9, wKeysNew
+; ================================================================================================================
 ; C: stores the key, takes {sound id, channel} at HL ($D8E6 ...) and posts the sound on channel 0-3, then waits 15
 ; frames (02:4ABB)
 KeyPrompt_Accept::
@@ -293,6 +523,13 @@ KeyPrompt_Accept::
     ld a, [hl]                                    ; $4A86
     call JumpTable_Inline                         ; $4A87
 
+
+; ================================================================================================================
+; KeyPrompt_Accept_JumpTbl4A8A
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz)
 KeyPrompt_Accept_JumpTbl4A8A::
@@ -301,24 +538,52 @@ KeyPrompt_Accept_JumpTbl4A8A::
     dw KeyPrompt_SoundCh2
     dw KeyPrompt_SoundCh3
 
+
+; ================================================================================================================
+; KeyPrompt_SoundCh0
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: KeyPrompt_Accept_JumpTbl4A8A
+; ================================================================================================================
 ; C: channel 0 of KeyPrompt_Accept: sound into $D060
 KeyPrompt_SoundCh0::
     pop af                                        ; $4A92
     ld [wSndSfx1], a                              ; $4A93
     jr jr_002_4aa8                                ; $4A96
 
+
+; ================================================================================================================
+; KeyPrompt_SoundCh1
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: KeyPrompt_Accept_JumpTbl4A8A
+; ================================================================================================================
 ; C: channel 1 of KeyPrompt_Accept: sound into $D068
 KeyPrompt_SoundCh1::
     pop af                                        ; $4A98
     ld [wSndMusicReq], a                          ; $4A99
     jr jr_002_4aa8                                ; $4A9C
 
+
+; ================================================================================================================
+; KeyPrompt_SoundCh2
+; -- cross-references, generated from the code --
+; Writes: wSndSfx3
+; Listed in: KeyPrompt_Accept_JumpTbl4A8A
+; ================================================================================================================
 ; C: channel 2 of KeyPrompt_Accept: sound into $D070
 KeyPrompt_SoundCh2::
     pop af                                        ; $4A9E
     ld [wSndSfx3], a                              ; $4A9F
     jr jr_002_4aa8                                ; $4AA2
 
+
+; ================================================================================================================
+; KeyPrompt_SoundCh3
+; -- cross-references, generated from the code --
+; Writes: hCopyReqSrcDstCnt, hExchange_ObjFollowD9FD_FFD8, wSndSfx4
+; Listed in: KeyPrompt_Accept_JumpTbl4A8A
+; ================================================================================================================
 ; C: channel 3 of KeyPrompt_Accept: sound into $D078
 KeyPrompt_SoundCh3::
     pop af                                        ; $4AA4
@@ -336,6 +601,16 @@ jr_002_4aa8:
     jp Obj_SetCallback                            ; $4AB8
 
 
+
+; ================================================================================================================
+; KeyPrompt_Wait
+; -- cross-references, generated from the code --
+; Calls: Obj_End
+; Reads: hFrameCounter, hScratch_CursorUpdate_FFD9
+; Writes: hObject_RunAll_FFC9, hObject_RunAll_FFCA, wMode06_State0A_D8DF
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; Address taken by: KeyPrompt_SoundCh3
+; ================================================================================================================
 ; C: hFFD8 - 1; at 0 the key into $D8DF and the object ends (00:2212)
 KeyPrompt_Wait::
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $4ABB
@@ -364,6 +639,14 @@ jr_002_4ad3:
     ret                                           ; $4ADA
 
 
+
+; ================================================================================================================
+; KeyPrompt_Keys4ADB
+; -- cross-references, generated from the code --
+; Called by: KeyPrompt_TickA
+; Reads: wKeysNew
+; Takes the address of: wKeyPrompt_Keys4ADB_D8E6
+; ================================================================================================================
 ; C: key check of a button prompt: A accepts with the sound of $D8E6, B ends
 KeyPrompt_Keys4ADB::
     ld a, [wKeysNew]                              ; $4ADB
@@ -379,6 +662,14 @@ KeyPrompt_Keys4ADB::
     ret                                           ; $4AEF
 
 
+
+; ================================================================================================================
+; KeyPrompt_Keys4AF0
+; -- cross-references, generated from the code --
+; Called by: KeyPrompt_TickB
+; Reads: wKeysNew
+; Takes the address of: wKeyPrompt_Keys4AF0_D8E8
+; ================================================================================================================
 ; C: key check of a button prompt: B accepts with the sound of $D8E8, A ends
 KeyPrompt_Keys4AF0::
     ld a, [wKeysNew]                              ; $4AF0
@@ -394,6 +685,14 @@ KeyPrompt_Keys4AF0::
     ret                                           ; $4B05
 
 
+
+; ================================================================================================================
+; KeyPrompt_Keys4B06
+; -- cross-references, generated from the code --
+; Called by: KeyPrompt_TickC
+; Reads: wKeysNew
+; Takes the address of: wKeyPrompt_Keys4ADB_D8E6
+; ================================================================================================================
 ; C: key check of a button prompt: A accepts ($D8E6), B or Start end
 KeyPrompt_Keys4B06::
     ld a, [wKeysNew]                              ; $4B06
@@ -409,6 +708,14 @@ KeyPrompt_Keys4B06::
     ret                                           ; $4B1B
 
 
+
+; ================================================================================================================
+; KeyPrompt_Keys4B1C
+; -- cross-references, generated from the code --
+; Called by: KeyPrompt_TickD
+; Reads: wKeysNew
+; Takes the address of: wKeyPrompt_Keys4AF0_D8E8
+; ================================================================================================================
 ; C: key check of a button prompt: B accepts ($D8E8), A or Start end
 KeyPrompt_Keys4B1C::
     ld a, [wKeysNew]                              ; $4B1C
@@ -428,6 +735,14 @@ KeyPrompt_Keys4B1C::
     ret                                           ; $4B39
 
 
+
+; ================================================================================================================
+; KeyPrompt_Keys4B3A
+; -- cross-references, generated from the code --
+; Called by: KeyPrompt_TickE
+; Reads: wKeysNew
+; Takes the address of: wKeyPrompt_Keys4B3A_D8EA
+; ================================================================================================================
 ; C: key check of a button prompt: Start accepts ($D8EA), A or B end
 KeyPrompt_Keys4B3A::
     ld a, [wKeysNew]                              ; $4B3A
@@ -443,6 +758,13 @@ KeyPrompt_Keys4B3A::
     ret                                           ; $4B4F
 
 
+
+; ================================================================================================================
+; KeyPrompt_Keys4B50
+; -- cross-references, generated from the code --
+; Called by: KeyPrompt_TickF
+; Reads: wKeysNew
+; ================================================================================================================
 ; C: key check of a button prompt: A, B or Start end
 KeyPrompt_Keys4B50::
     ld a, [wKeysNew]                              ; $4B50
@@ -452,6 +774,13 @@ KeyPrompt_Keys4B50::
     ret                                           ; $4B58
 
 
+
+; ================================================================================================================
+; KeyPrompt_Keys4B59
+; -- cross-references, generated from the code --
+; Called by: KeyPrompt_TickG
+; Reads: wKeysNew
+; ================================================================================================================
 ; C: key check of a button prompt: A or B end
 KeyPrompt_Keys4B59::
     ld a, [wKeysNew]                              ; $4B59
@@ -461,12 +790,26 @@ KeyPrompt_Keys4B59::
     ret                                           ; $4B61
 
 
+
+; ================================================================================================================
+; KeyPrompt_StartA
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: sets the object callback to 02:4B68 (00:2225)
 KeyPrompt_StartA::
     ld de, KeyPrompt_TickA                        ; $4B62
     jp Obj_SetCallback                            ; $4B65
 
 
+
+; ================================================================================================================
+; KeyPrompt_TickA
+; -- cross-references, generated from the code --
+; Calls: KeyPrompt_Keys4ADB, Obj_AdvanceFrame30
+; Reads: wKeyPrompt_TickA_D8E1
+; Address taken by: KeyPrompt_StartA
+; ================================================================================================================
 ; C: button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check
 KeyPrompt_TickA::
     ld a, [wKeyPrompt_TickA_D8E1]                 ; $4B68
@@ -478,12 +821,26 @@ KeyPrompt_TickA::
     ret                                           ; $4B76
 
 
+
+; ================================================================================================================
+; KeyPrompt_StartB
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: sets the object callback to 02:4B7D (00:2225)
 KeyPrompt_StartB::
     ld de, KeyPrompt_TickB                        ; $4B77
     jp Obj_SetCallback                            ; $4B7A
 
 
+
+; ================================================================================================================
+; KeyPrompt_TickB
+; -- cross-references, generated from the code --
+; Calls: KeyPrompt_Keys4AF0, Obj_AdvanceFrame30
+; Reads: wKeyPrompt_TickA_D8E1
+; Address taken by: KeyPrompt_StartB
+; ================================================================================================================
 ; C: button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check
 KeyPrompt_TickB::
     ld a, [wKeyPrompt_TickA_D8E1]                 ; $4B7D
@@ -495,12 +852,26 @@ KeyPrompt_TickB::
     ret                                           ; $4B8B
 
 
+
+; ================================================================================================================
+; KeyPrompt_StartC
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: sets the object callback to 02:4B92 (00:2225)
 KeyPrompt_StartC::
     ld de, KeyPrompt_TickC                        ; $4B8C
     jp Obj_SetCallback                            ; $4B8F
 
 
+
+; ================================================================================================================
+; KeyPrompt_TickC
+; -- cross-references, generated from the code --
+; Calls: KeyPrompt_Keys4B06, Obj_AdvanceFrame30
+; Reads: wKeyPrompt_TickA_D8E1
+; Address taken by: KeyPrompt_StartC
+; ================================================================================================================
 ; C: button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check
 KeyPrompt_TickC::
     ld a, [wKeyPrompt_TickA_D8E1]                 ; $4B92
@@ -512,12 +883,26 @@ KeyPrompt_TickC::
     ret                                           ; $4BA0
 
 
+
+; ================================================================================================================
+; KeyPrompt_StartD
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: sets the object callback to 02:4BA7 (00:2225)
 KeyPrompt_StartD::
     ld de, KeyPrompt_TickD                        ; $4BA1
     jp Obj_SetCallback                            ; $4BA4
 
 
+
+; ================================================================================================================
+; KeyPrompt_TickD
+; -- cross-references, generated from the code --
+; Calls: KeyPrompt_Keys4B1C, Obj_AdvanceFrame30
+; Reads: wKeyPrompt_TickA_D8E1
+; Address taken by: KeyPrompt_StartD
+; ================================================================================================================
 ; C: button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check
 KeyPrompt_TickD::
     ld a, [wKeyPrompt_TickA_D8E1]                 ; $4BA7
@@ -529,12 +914,26 @@ KeyPrompt_TickD::
     ret                                           ; $4BB5
 
 
+
+; ================================================================================================================
+; KeyPrompt_StartE
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: sets the object callback to 02:4BBC (00:2225)
 KeyPrompt_StartE::
     ld de, KeyPrompt_TickE                        ; $4BB6
     jp Obj_SetCallback                            ; $4BB9
 
 
+
+; ================================================================================================================
+; KeyPrompt_TickE
+; -- cross-references, generated from the code --
+; Calls: KeyPrompt_Keys4B3A, Obj_AdvanceFrame30
+; Reads: wKeyPrompt_TickA_D8E1
+; Address taken by: KeyPrompt_StartE
+; ================================================================================================================
 ; C: button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check
 KeyPrompt_TickE::
     ld a, [wKeyPrompt_TickA_D8E1]                 ; $4BBC
@@ -546,12 +945,26 @@ KeyPrompt_TickE::
     ret                                           ; $4BCA
 
 
+
+; ================================================================================================================
+; KeyPrompt_StartF
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: sets the object callback to 02:4BD1 (00:2225)
 KeyPrompt_StartF::
     ld de, KeyPrompt_TickF                        ; $4BCB
     jp Obj_SetCallback                            ; $4BCE
 
 
+
+; ================================================================================================================
+; KeyPrompt_TickF
+; -- cross-references, generated from the code --
+; Calls: KeyPrompt_Keys4B50, Obj_AdvanceFrame30
+; Reads: wKeyPrompt_TickA_D8E1
+; Address taken by: KeyPrompt_StartF
+; ================================================================================================================
 ; C: button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check
 KeyPrompt_TickF::
     ld a, [wKeyPrompt_TickA_D8E1]                 ; $4BD1
@@ -563,12 +976,26 @@ KeyPrompt_TickF::
     ret                                           ; $4BDF
 
 
+
+; ================================================================================================================
+; KeyPrompt_StartG
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: sets the object callback to 02:4BE6 (00:2225)
 KeyPrompt_StartG::
     ld de, KeyPrompt_TickG                        ; $4BE0
     jp Obj_SetCallback                            ; $4BE3
 
 
+
+; ================================================================================================================
+; KeyPrompt_TickG
+; -- cross-references, generated from the code --
+; Calls: KeyPrompt_Keys4B59, Obj_AdvanceFrame30
+; Reads: wKeyPrompt_TickA_D8E1
+; Address taken by: KeyPrompt_StartG
+; ================================================================================================================
 ; C: button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check
 KeyPrompt_TickG::
     ld a, [wKeyPrompt_TickA_D8E1]                 ; $4BE6
@@ -580,6 +1007,14 @@ KeyPrompt_TickG::
     ret                                           ; $4BF4
 
 
+
+; ================================================================================================================
+; Obj_DrawPhotoCountPlus1
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wAlbum_SlotOp6D18_D932
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Photo_DrawNumber with [$D932] + 1 (script callback)
 Obj_DrawPhotoCountPlus1::
     push hl                                       ; $4BF5
@@ -593,6 +1028,14 @@ Obj_DrawPhotoCountPlus1::
     ret                                           ; $4C04
 
 
+
+; ================================================================================================================
+; Obj_DrawPhotoCount
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wAlbum_SlotOp6D18_D932
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Photo_DrawNumber with [$D932] (script callback)
 Obj_DrawPhotoCount::
     push hl                                       ; $4C05
@@ -605,6 +1048,14 @@ Obj_DrawPhotoCount::
     ret                                           ; $4C13
 
 
+
+; ================================================================================================================
+; Obj_DrawPhotoIndex
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wMode03_State02_D933, wMode07_StateTable_D9FB
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Photo_DrawNumber with [$D933] (script callback)
 Obj_DrawPhotoIndex::
     push hl                                       ; $4C14
@@ -639,6 +1090,13 @@ Obj_DrawPhotoIndex::
 
     db $e5, $3e, $01, $06, $05, $21, $5c, $6e, $cd, $65, $01, $e1, $37, $c9
 
+
+; ================================================================================================================
+; ObjScript_02_4C4F_Mode02_TakePhotos_State06
+; -- cross-references, generated from the code --
+; Data: 174 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen
 ; Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4C4F_Mode02_TakePhotos_State06::
@@ -654,6 +1112,18 @@ ObjScript_02_4C4F_Mode02_TakePhotos_State06::
     db $97, $4c, $e0, $4b, $b9, $7f, $85, $4c, $62, $4b, $b9, $7f, $8b, $4c, $77, $4b
     db $b9, $7f, $85, $4c, $62, $4b, $b9, $7f, $8b, $4c, $77, $4b, $b9, $7f
 
+
+; ================================================================================================================
+; PlayMenu_CursorUpdate
+; -- cross-references, generated from the code --
+; Called by: MainMenu_CursorTick, MainMenu_CursorTickB
+; Calls: Obj_ClearCallback, Obj_Sound
+; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysNew, wKeysNewRepeat,
+;     wMenu07_CursorUpdate_D8F4
+; Writes: hMenuMode, hMenuState, hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wMenu07_CursorUpdate_D8F4,
+;     wMode07_StateTable_D8E0
+; Takes the address of: wObjCmd_SetDC61, wObjCmd_SetDC63
+; ================================================================================================================
 ; C: menu cursor object of the Play menu: D-pad through the 8-byte item records (table 02:5AB7), A copies the target
 ; mode and state into hFF95-hFF96 and sets $D8E0 = 1
 PlayMenu_CursorUpdate::
@@ -774,6 +1244,13 @@ jr_002_4d83:
     ret                                           ; $4DB1
 
 
+
+; ================================================================================================================
+; Obj_ClearD8E0
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = 0
 Obj_ClearD8E0::
     xor a                                         ; $4DB2
@@ -781,6 +1258,13 @@ Obj_ClearD8E0::
     ret                                           ; $4DB6
 
 
+
+; ================================================================================================================
+; ObjScript_02_4DB7_Mode01_MainMenu_State02
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by PlayMenu_CursorUpdate, Object_RunAll, ObjCmd_Wait; first read on the screen
 ; Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4DB7_Mode01_MainMenu_State02::
@@ -789,6 +1273,13 @@ ObjScript_02_4DB7_Mode01_MainMenu_State02::
     db $e4, $1e, $16, $00, $ee, $1e, $05, $00, $3a, $1f, $16, $2b, $65, $1f, $b7, $4d
     db $1e, $1f, $ba, $7f
 
+
+; ================================================================================================================
+; MainMenu_CursorTick
+; -- cross-references, generated from the code --
+; Calls: Menu_EndOnStart, PlayMenu_CursorUpdate
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 02:5BED then PlayMenu_CursorUpdate (a menu cursor that Start ends); runs on its screen (01:02) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 MainMenu_CursorTick::
@@ -797,6 +1288,13 @@ MainMenu_CursorTick::
     ret                                           ; $4DF1
 
 
+
+; ================================================================================================================
+; ObjScript_02_4DF2_Mode01_MainMenu_State00
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Mode01_State00, Mode01_State01
+; ================================================================================================================
 ; C: named by the code of Mode01_State00 (05:4591); read in the runs by PlayMenu_CursorUpdate, Object_RunAll,
 ; Object_CreateWithParam; first read on the screen Mode01_MainMenu_State05 (trace/read_screens_kitty*.npz); kind OAM
 ; from the evidence of tools/kitty_layout_kinds.py
@@ -806,6 +1304,13 @@ ObjScript_02_4DF2_Mode01_MainMenu_State00::
     db $01, $00, $07, $00, $3a, $1f, $c0, $b0, $10, $1f, $10, $00, $16, $1f, $32, $4e
     db $e4, $1e, $07, $00, $ee, $1e, $05, $00, $65, $1f, $fe, $4d, $1e, $1f, $28, $43
 
+
+; ================================================================================================================
+; MainMenu_CursorTickB
+; -- cross-references, generated from the code --
+; Calls: Menu_EndOnB, PlayMenu_CursorUpdate
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 02:5BFE then PlayMenu_CursorUpdate (a menu cursor that B ends); runs on its screen (01:05) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 MainMenu_CursorTickB::
@@ -814,11 +1319,30 @@ MainMenu_CursorTickB::
     ret                                           ; $4E38
 
 
+
+; ================================================================================================================
+; ObjScript_02_4E39_Mode01_MainMenu_State03
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Mode01_State03, Mode01_State04
+; ================================================================================================================
 ; C: named by the code of Mode01_State03 (05:4716); read in the runs by Object_CreateWithParam; first read on the
 ; screen Mode01_MainMenu_State05 (trace/read_screens_kitty*.npz)
 ObjScript_02_4E39_Mode01_MainMenu_State03::
     db $22, $4e, $32, $4e, $b2, $4d, $16, $4e, $b9, $7f, $b2, $4d
 
+
+; ================================================================================================================
+; Album_CursorUpdate
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, Obj_ClearCallback, Obj_Sound
+; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysHeld, wKeysNew, wKeysNewRepeat,
+;     wMenu07_CursorUpdate_D8F4, wMode03_State02_D933
+; Writes: hMenuMode, hMenuState, hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wFadeRunning,
+;     wMenu07_CursorUpdate_D8F4, wSndSfx1
+; Takes the address of: wObjCmd_SetDC61, wObjCmd_SetDC63
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: menu cursor like PlayMenu_CursorUpdate, ignored while Start is held; runs in the album (mode $03 state $02)
 Album_CursorUpdate::
     ld a, [wFadeRunning]                          ; $4E45
@@ -956,6 +1480,13 @@ jr_002_4eda:
     ret                                           ; $4F14
 
 
+
+; ================================================================================================================
+; ObjScript_02_4F15_Mode03_ViewAlbum_State02
+; -- cross-references, generated from the code --
+; Data: 68 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Album_CursorUpdate, Object_RunAll, ObjCmd_SetDC61; first read on the screen
 ; Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_4F15_Mode03_ViewAlbum_State02::
@@ -965,6 +1496,14 @@ ObjScript_02_4F15_Mode03_ViewAlbum_State02::
     db $e4, $1e, $03, $00, $ee, $1e, $08, $00, $3a, $1f, $70, $0b, $65, $1f, $15, $4f
     db $1e, $1f, $44, $44
 
+
+; ================================================================================================================
+; Album_MenuItemGfx
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyHBlankFar
+; Reads: wMenu07_CursorUpdate_D8F4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the 4-byte record [$D8F4] of 02:4F7A: $C0 bytes of tiles from bank $0D into VRAM (the graphic of the selected
 ; item; script callback); runs in the album (mode $03)
 Album_MenuItemGfx::
@@ -991,6 +1530,13 @@ Album_MenuItemGfx::
     ret                                           ; $4F79
 
 
+
+; ================================================================================================================
+; Album_MenuItemGfx_Tbl4F7A
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: Album_MenuItemGfx
+; ================================================================================================================
 ; C: named by the code of Album_MenuItemGfx (02:4F64); read in the runs by Album_MenuItemGfx; first read on the screen
 ; Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz)
 Album_MenuItemGfx_Tbl4F7A::
@@ -1007,6 +1553,13 @@ Album_MenuItemGfx_Tbl4F7A::
     dw Gfx_0D_4B00_Album_LoadTilesBank0D
     db $40, $86
 
+
+; ================================================================================================================
+; Obj_SetD8E0One
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = 1 (script callback)
 Obj_SetD8E0One::
     ld a, $01                                     ; $4F92
@@ -1015,6 +1568,13 @@ Obj_SetD8E0One::
     ret                                           ; $4F98
 
 
+
+; ================================================================================================================
+; ObjScript_02_4F99_Album_CursorUpdate
+; -- cross-references, generated from the code --
+; Data: 63 bytes
+; Address taken by: Album_CursorUpdate, Mode03_State00, Mode03_State01, Mode11_State00, Mode11_State0A
+; ================================================================================================================
 ; C: named by the code of Album_CursorUpdate (02:4F08); read in the runs by ObjCmd_CopyAtLine20, Object_RunAll,
 ; Object_CreateWithParam; first read on the screen Mode11_StrawberryChannel_State02 (trace/read_screens_kitty*.npz);
 ; kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -1024,6 +1584,14 @@ ObjScript_02_4F99_Album_CursorUpdate::
     db $1f, $04, $00, $c0, $65, $a0, $8f, $10, $00, $25, $cc, $1f, $04, $00, $d0, $65
     db $a0, $8f, $10, $00, $25, $1e, $1f, $ad, $4f, $ad, $4f, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; StrawberryCh_DotPosition
+; -- cross-references, generated from the code --
+; Called by: StrawberryCh_DotTick
+; Reads: wStrawberryCh_LockedNoticeCallback_D92A
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; ================================================================================================================
 ; C: hFFD2 = the x of channel [$D92A] (02:4FEB): the dot under the channel; runs on its screen (11:02) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 StrawberryCh_DotPosition::
@@ -1040,11 +1608,27 @@ StrawberryCh_DotPosition::
     ret                                           ; $4FEA
 
 
+
+; ================================================================================================================
+; StrawberryCh_DotPosition_Tbl4FEB
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: StrawberryCh_DotPosition
+; ================================================================================================================
 ; C: named by the code of StrawberryCh_DotPosition (02:4FE0); read in the runs by StrawberryCh_DotPosition; first read
 ; on the screen Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz)
 StrawberryCh_DotPosition_Tbl4FEB::
     db $2c, $88, $38, $88, $44, $88, $50, $88, $5c, $88, $68, $88, $74, $88
 
+
+; ================================================================================================================
+; StrawberryCh_DotTick
+; -- cross-references, generated from the code --
+; Calls: StrawberryCh_DotPosition
+; Reads: wStrawberryCh_DotTick_D92C
+; Writes: hMode07_StateTable_FFD2
+; Address taken by: StrawberryCh_DotHidden
+; ================================================================================================================
 ; C: StrawberryCh_DotPosition; hidden ($C0) while $D92C is set; runs on its screen (11:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 StrawberryCh_DotTick::
@@ -1059,6 +1643,13 @@ StrawberryCh_DotTick::
     jp Obj_SetCallback                            ; $5008
 
 
+
+; ================================================================================================================
+; StrawberryCh_DotHidden
+; -- cross-references, generated from the code --
+; Reads: wStrawberryCh_DotTick_D92C
+; Address taken by: StrawberryCh_DotTick
+; ================================================================================================================
 ; C: waits for $D92C = 0, then back to 02:4FF9; runs on its screen (11:09) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 StrawberryCh_DotHidden::
@@ -1070,11 +1661,27 @@ StrawberryCh_DotHidden::
     jp Obj_SetCallback                            ; $5013
 
 
+
+; ================================================================================================================
+; ObjScript_02_5016_Mode11_StrawberryChannel_State00
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode11_State00, Mode11_State0A
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode11_StrawberryChannel_State00
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_5016_Mode11_StrawberryChannel_State00::
     db $94, $41, $f9, $4f, $b9, $7f
 
+
+; ================================================================================================================
+; StrawberryCh_HintTick
+; -- cross-references, generated from the code --
+; Calls: Obj_End
+; Reads: wKeysNew
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD8 - 1 ends it; a key ($D8D9 & $33) ends it early; runs on its screen (11:04 11:07) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 StrawberryCh_HintTick::
@@ -1091,6 +1698,13 @@ StrawberryCh_HintTick::
     jp Jump_000_2205                              ; $502F
 
 
+
+; ================================================================================================================
+; ObjScript_02_5032_Mode11_StrawberryChannel_State04
+; -- cross-references, generated from the code --
+; Data: 62 bytes
+; Address taken by: Mode0F_State08, Mode11_State02, Mode11_State03, Mode11_State04
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_JumpByByte; first read on the screen
 ; Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -1100,6 +1714,14 @@ ObjScript_02_5032_Mode11_StrawberryChannel_State04::
     db $50, $b9, $7f, $3a, $1f, $28, $31, $16, $1f, $1c, $50, $75, $1f, $78, $1e, $1f
     db $a0, $41, $55, $50, $23, $50, $b9, $7f, $80, $40, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; Puzzle15_ObjFrameByD97C
+; -- cross-references, generated from the code --
+; Reads: wScript_SetD97C
+; Writes: hMode07_StateTable_FFD2
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD2 = byte [$D97C] of 02:507E
 Puzzle15_ObjFrameByD97C::
     ld a, [wScript_SetD97C]                       ; $5070
@@ -1114,6 +1736,13 @@ Puzzle15_ObjFrameByD97C::
 
     db $c0, $18, $20, $28, $30, $38, $40, $48, $50
 
+
+; ================================================================================================================
+; ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: Mode0F_State08
+; ================================================================================================================
 ; C: read in the runs by Puzzle15_ObjFrameByD97C, Object_CreateWithParam, Object_RunAll; first read on the screen
 ; Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -1121,6 +1750,14 @@ ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A::
     db $58, $60, $68, $70, $78, $80, $88, $90, $1e, $1f, $94, $40, $8f, $50, $70, $50
     db $b9, $7f
 
+
+; ================================================================================================================
+; Puzzle15_ObjWaitMove
+; -- cross-references, generated from the code --
+; Calls: Obj_SetCallback
+; Reads: wPuzzle15_ObjWaitMove_D975
+; Address taken by: Puzzle15_ObjMoving
+; ================================================================================================================
 ; C: waits for $D975 bit 0, then 02:50AB; runs on its screen (0F:0A 0F:0B) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_ObjWaitMove::
@@ -1134,6 +1771,16 @@ Puzzle15_ObjWaitMove::
     jp Jump_000_2205                              ; $50A8
 
 
+
+; ================================================================================================================
+; Puzzle15_ObjMoving
+; -- cross-references, generated from the code --
+; Calls: Obj_SetCallback
+; Reads: wPuzzle15_ObjWaitMove_D975
+; Writes: hExchange_ObjFollowD9FD_FFD8
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; Address taken by: Puzzle15_ObjWaitMove
+; ================================================================================================================
 ; C: while $D975 bit 0 is clear counts hFFD8 down, then back to 02:5099; runs on its screen (0F:0A 0F:0B) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 Puzzle15_ObjMoving::
@@ -1157,11 +1804,27 @@ jr_002_50c3:
     ret                                           ; $50C7
 
 
+
+; ================================================================================================================
+; ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode0F_State08
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0F_FifteenPuzzle_State0A
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A::
     db $a8, $40, $99, $50, $b9, $7f
 
+
+; ================================================================================================================
+; Puzzle15_ObjTick
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Reads: hFrameCounter, wFadeRunning, wKeysNew, wMode07_StateTable_D8E0
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ends when $D8E0 bit 2 is set; animates on hFF9D bit 3; runs on its screen (0F:05) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_ObjTick::
@@ -1207,12 +1870,28 @@ jr_002_50f0:
     ret                                           ; $510C
 
 
+
+; ================================================================================================================
+; Jump_002_510d
+; -- cross-references, generated from the code --
+; Jumped to from: Puzzle15_ObjTick
+; Writes: wMode07_StateTable_D8E0
+; ================================================================================================================
 Jump_002_510d:
     ld a, $02                                     ; $510D
     ld [wMode07_StateTable_D8E0], a               ; $510F
     jp Obj_End                                    ; $5112
 
 
+
+; ================================================================================================================
+; Jump_002_5115
+; -- cross-references, generated from the code --
+; Jumped to from: Puzzle15_ObjTick
+; Calls: Call_000_2205, Far_Call
+; Reads: wPuzzleEmptyX
+; Takes the address of: wPuzzleEmptyX
+; ================================================================================================================
 Jump_002_5115:
     ld a, [wPuzzleEmptyX]                         ; $5115
     cp $03                                        ; $5118
@@ -1231,6 +1910,15 @@ Jump_002_5115:
     jp Jump_002_519c                              ; $5135
 
 
+
+; ================================================================================================================
+; Jump_002_5138
+; -- cross-references, generated from the code --
+; Jumped to from: Puzzle15_ObjTick
+; Calls: Call_000_2205, Far_Call
+; Reads: wPuzzleEmptyX
+; Takes the address of: wPuzzleEmptyX
+; ================================================================================================================
 Jump_002_5138:
     ld a, [wPuzzleEmptyX]                         ; $5138
     and a                                         ; $513B
@@ -1249,6 +1937,15 @@ Jump_002_5138:
     jp Jump_002_519c                              ; $5157
 
 
+
+; ================================================================================================================
+; Jump_002_515a
+; -- cross-references, generated from the code --
+; Jumped to from: Puzzle15_ObjTick
+; Calls: Call_000_2205, Far_Call
+; Reads: wPuzzleEmptyY
+; Takes the address of: wPuzzleEmptyY
+; ================================================================================================================
 Jump_002_515a:
     ld a, [wPuzzleEmptyY]                         ; $515A
     cp $03                                        ; $515D
@@ -1267,6 +1964,15 @@ Jump_002_515a:
     jp Jump_002_519c                              ; $517A
 
 
+
+; ================================================================================================================
+; Jump_002_517d
+; -- cross-references, generated from the code --
+; Jumped to from: Puzzle15_ObjTick
+; Calls: Call_000_2205, Far_Call
+; Reads: wPuzzleEmptyY
+; Takes the address of: wPuzzleEmptyY
+; ================================================================================================================
 Jump_002_517d:
     ld a, [wPuzzleEmptyY]                         ; $517D
     and a                                         ; $5180
@@ -1283,6 +1989,14 @@ Jump_002_517d:
     ld de, ObjScript_02_526F_Puzzle15_ObjTick     ; $5196
     call Call_000_2205                            ; $5199
 
+
+; ================================================================================================================
+; Jump_002_519c
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_002_5115, Jump_002_5138, Jump_002_515a
+; Reads: hState
+; Writes: wSndSfx1
+; ================================================================================================================
 Jump_002_519c:
     ldh a, [hState]                               ; $519C
     cp $05                                        ; $519E
@@ -1297,6 +2011,15 @@ jr_002_51a9:
     ret                                           ; $51A9
 
 
+
+; ================================================================================================================
+; Puzzle15_ObjArrived
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD0, hMode07_StateTable_FFD1, hMode07_StateTable_FFD3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: compares the object position with Puzzle15_ScreenPosPrev (script callback); runs on its screen (0F:05) in the
 ; core replays (port/entry_modes_kitty.csv); code read
 Puzzle15_ObjArrived::
@@ -1338,12 +2061,27 @@ Puzzle15_ObjArrived::
     jp Jump_000_2205                              ; $51E9
 
 
+
+; ================================================================================================================
+; ObjScript_02_51EC_Puzzle15_ObjArrived
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Puzzle15_ObjArrived
+; ================================================================================================================
 ; C: named by the code of Puzzle15_ObjArrived (02:51E6); read in the runs by Object_RunAll, ObjCmd_SetCallback,
 ; ObjCmd_SetSpeed; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz); kind OAM
 ; from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_51EC_Puzzle15_ObjArrived::
     db $16, $1f, $ce, $50, $6d, $1f, $00, $00, $7f, $1f, $00, $00, $fc, $51, $09, $1f
 
+
+; ================================================================================================================
+; Puzzle15_ObjToCell
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Takes the address of: wPuzzle15_ObjWaitMove_D975
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D975 bit 0 cleared, Puzzle15_CursorToCell (script callback)
 Puzzle15_ObjToCell::
     push hl                                       ; $51FC
@@ -1357,6 +2095,14 @@ Puzzle15_ObjToCell::
     ret                                           ; $520C
 
 
+
+; ================================================================================================================
+; Puzzle15_ObjDrawCell
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Takes the address of: wPuzzle15_ObjWaitMove_D975
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D975 bit 0 set, Puzzle15_DrawCell (script callback)
 Puzzle15_ObjDrawCell::
     push hl                                       ; $520D
@@ -1370,6 +2116,13 @@ Puzzle15_ObjDrawCell::
     ret                                           ; $521D
 
 
+
+; ================================================================================================================
+; ObjScript_02_521E_Puzzle15_ObjTick
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Jump_002_5115
+; ================================================================================================================
 ; C: named by the code of Puzzle15_ObjTick (02:512F); read in the runs by Object_RunAll, ObjCmd_StartSlotScript,
 ; ObjCmd_SetCallback; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz); kind OAM
 ; from the evidence of tools/kitty_layout_kinds.py
@@ -1377,6 +2130,14 @@ ObjScript_02_521E_Puzzle15_ObjTick::
     db $0d, $52, $4a, $20, $74, $50, $16, $1f, $aa, $51, $32, $52, $7f, $1f, $00, $00
     db $1e, $1f, $b8, $40
 
+
+; ================================================================================================================
+; Puzzle15_ObjSetCC_D978
+; -- cross-references, generated from the code --
+; Reads: wPuzzle15_ObjSetCC_D978
+; Writes: hCopyReqSrcDstCnt
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFCC = $D978 (script callback)
 Puzzle15_ObjSetCC_D978::
     ld a, [wPuzzle15_ObjSetCC_D978]               ; $5232
@@ -1385,6 +2146,13 @@ Puzzle15_ObjSetCC_D978::
     ret                                           ; $5238
 
 
+
+; ================================================================================================================
+; ObjScript_02_5239_Puzzle15_ObjTick
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Jump_002_5138
+; ================================================================================================================
 ; C: named by the code of Puzzle15_ObjTick (02:5151); read in the runs by Object_RunAll, ObjCmd_StartSlotScript,
 ; ObjCmd_SetCallback; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz); kind OAM
 ; from the evidence of tools/kitty_layout_kinds.py
@@ -1392,6 +2160,14 @@ ObjScript_02_5239_Puzzle15_ObjTick::
     db $0d, $52, $4a, $20, $74, $50, $16, $1f, $aa, $51, $4d, $52, $7f, $1f, $00, $00
     db $1e, $1f, $b8, $40
 
+
+; ================================================================================================================
+; Puzzle15_ObjSetCC_D977
+; -- cross-references, generated from the code --
+; Reads: wPuzzle15_ObjSetCC_D977
+; Writes: hCopyReqSrcDstCnt
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFCC = $D977 (script callback)
 Puzzle15_ObjSetCC_D977::
     ld a, [wPuzzle15_ObjSetCC_D977]               ; $524D
@@ -1400,6 +2176,13 @@ Puzzle15_ObjSetCC_D977::
     ret                                           ; $5253
 
 
+
+; ================================================================================================================
+; ObjScript_02_5254_Puzzle15_ObjTick
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Jump_002_515a
+; ================================================================================================================
 ; C: named by the code of Puzzle15_ObjTick (02:5174); read in the runs by Object_RunAll, ObjCmd_StartSlotScript,
 ; ObjCmd_SetCallback; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz); kind OAM
 ; from the evidence of tools/kitty_layout_kinds.py
@@ -1407,6 +2190,14 @@ ObjScript_02_5254_Puzzle15_ObjTick::
     db $0d, $52, $4a, $20, $74, $50, $16, $1f, $aa, $51, $6d, $1f, $00, $00, $68, $52
     db $1e, $1f, $b8, $40
 
+
+; ================================================================================================================
+; Puzzle15_ObjSetCE_D978
+; -- cross-references, generated from the code --
+; Reads: wPuzzle15_ObjSetCC_D978
+; Writes: hCopyReqSrcDstCnt
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFCE = $D978 (script callback)
 Puzzle15_ObjSetCE_D978::
     ld a, [wPuzzle15_ObjSetCC_D978]               ; $5268
@@ -1415,6 +2206,13 @@ Puzzle15_ObjSetCE_D978::
     ret                                           ; $526E
 
 
+
+; ================================================================================================================
+; ObjScript_02_526F_Puzzle15_ObjTick
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Jump_002_517d
+; ================================================================================================================
 ; C: named by the code of Puzzle15_ObjTick (02:5196); read in the runs by Object_RunAll, ObjCmd_StartSlotScript,
 ; ObjCmd_SetCallback; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz); kind OAM
 ; from the evidence of tools/kitty_layout_kinds.py
@@ -1422,6 +2220,14 @@ ObjScript_02_526F_Puzzle15_ObjTick::
     db $0d, $52, $4a, $20, $74, $50, $16, $1f, $aa, $51, $6d, $1f, $00, $00, $83, $52
     db $1e, $1f, $b8, $40
 
+
+; ================================================================================================================
+; Puzzle15_ObjSetCE_D977
+; -- cross-references, generated from the code --
+; Reads: wPuzzle15_ObjSetCC_D977
+; Writes: hCopyReqSrcDstCnt
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFCE = $D977 (script callback)
 Puzzle15_ObjSetCE_D977::
     ld a, [wPuzzle15_ObjSetCC_D977]               ; $5283
@@ -1430,16 +2236,37 @@ Puzzle15_ObjSetCE_D977::
     ret                                           ; $5289
 
 
+
+; ================================================================================================================
+; Puzzle15_ObjRet528A
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ret
 Puzzle15_ObjRet528A::
     ret                                           ; $528A
 
 
+
+; ================================================================================================================
+; ObjScript_02_528B_Mode0F_FifteenPuzzle_State05
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode0F_State00, Mode0F_State08
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0F_FifteenPuzzle_State05
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_528B_Mode0F_FifteenPuzzle_State05::
     db $ec, $51, $b9, $7f, $8a, $52
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleTick
+; -- cross-references, generated from the code --
+; Reads: hFrameCounter
+; Writes: wKeysHeld, wKeysNew, wSndSfx1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: every 8 frames sound $02 on channel 0 and the next shuffle move; runs on its screen (0F:05) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_ShuffleTick::
@@ -1459,6 +2286,13 @@ jr_002_529e:
     ret                                           ; $52A5
 
 
+
+; ================================================================================================================
+; ObjScript_02_52A6_Mode0F_FifteenPuzzle_State05
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Wait, ObjCmd_Jump; first read on the screen
 ; Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -1469,6 +2303,13 @@ ObjScript_02_52A6_Mode0F_FifteenPuzzle_State05::
     db $00, $2a, $1f, $d1, $52, $16, $1f, $9e, $52, $10, $1f, $3c, $00, $74, $53, $02
     db $1f
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleStartScript
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ScriptSlots_Add with the script 02:5074 (script callback)
 Puzzle15_ShuffleStartScript::
     push hl                                       ; $52E7
@@ -1481,6 +2322,14 @@ Puzzle15_ShuffleStartScript::
     ret                                           ; $52F5
 
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleScriptedKey
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Puzzle15_ScriptedKey with hFFD8 (script callback)
 Puzzle15_ShuffleScriptedKey::
     push hl                                       ; $52F6
@@ -1493,6 +2342,13 @@ Puzzle15_ShuffleScriptedKey::
     ret                                           ; $5303
 
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleRandomDir
+; -- cross-references, generated from the code --
+; Calls: JumpTable_Inline, Rng_Next
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: a random direction (Rng_Next & 3) other than the last one ($D976) into $D8D9
 Puzzle15_ShuffleRandomDir::
     push hl                                       ; $5304
@@ -1502,6 +2358,13 @@ jr_002_5305:
     and $03                                       ; $5308
     call JumpTable_Inline                         ; $530A
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleRandomDir_JumpTbl530D
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode0F_FifteenPuzzle_State05
 ; (trace/read_screens_kitty*.npz)
 Puzzle15_ShuffleRandomDir_JumpTbl530D::
@@ -1510,21 +2373,48 @@ Puzzle15_ShuffleRandomDir_JumpTbl530D::
     dw Puzzle15_ShuffleDirLeft
     dw Puzzle15_ShuffleDirRight
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleDirUp
+; -- cross-references, generated from the code --
+; Listed in: Puzzle15_ShuffleRandomDir_JumpTbl530D
+; ================================================================================================================
 ; C: direction $40 of 02:5304
 Puzzle15_ShuffleDirUp::
     ld a, $40                                     ; $5315
     jr jr_002_5323                                ; $5317
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleDirDown
+; -- cross-references, generated from the code --
+; Listed in: Puzzle15_ShuffleRandomDir_JumpTbl530D
+; ================================================================================================================
 ; C: direction $80 of 02:5304
 Puzzle15_ShuffleDirDown::
     ld a, $80                                     ; $5319
     jr jr_002_5323                                ; $531B
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleDirLeft
+; -- cross-references, generated from the code --
+; Listed in: Puzzle15_ShuffleRandomDir_JumpTbl530D
+; ================================================================================================================
 ; C: direction $20 of 02:5304
 Puzzle15_ShuffleDirLeft::
     ld a, $20                                     ; $531D
     jr jr_002_5323                                ; $531F
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleDirRight
+; -- cross-references, generated from the code --
+; Calls: Puzzle15_ShuffleCheckDir
+; Writes: wKeysNew
+; Takes the address of: wPuzzle15_ShuffleCheckDir_D976
+; Listed in: Puzzle15_ShuffleRandomDir_JumpTbl530D
+; ================================================================================================================
 ; C: direction $10 of 02:5304
 Puzzle15_ShuffleDirRight::
     ld a, $10                                     ; $5321
@@ -1543,6 +2433,14 @@ jr_002_5323:
     ret                                           ; $5333
 
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleCheckDir
+; -- cross-references, generated from the code --
+; Called by: Puzzle15_ShuffleDirRight
+; Reads: wPuzzleEmptyX, wPuzzleEmptyY
+; Writes: wPuzzle15_ShuffleCheckDir_D976
+; ================================================================================================================
 ; C: tests whether the direction in A can move the empty cell; runs on its screen (0F:05) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_ShuffleCheckDir::
@@ -1602,6 +2500,13 @@ jr_002_5369:
     ret                                           ; $5373
 
 
+
+; ================================================================================================================
+; Obj_SetD8E0Four
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = 4 (script callback)
 Obj_SetD8E0Four::
     ld a, $04                                     ; $5374
@@ -1610,6 +2515,14 @@ Obj_SetD8E0Four::
     ret                                           ; $537A
 
 
+
+; ================================================================================================================
+; Puzzle15_ShuffleInit
+; -- cross-references, generated from the code --
+; Calls: Rng_Next
+; Writes: hExchange_ObjFollowD9FD_FFD8, wPuzzle15_ScriptedKey_D979
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD8 = Rng_Next & 3, $D979 = 0
 Puzzle15_ShuffleInit::
     call Rng_Next                                 ; $537B
@@ -1620,11 +2533,26 @@ Puzzle15_ShuffleInit::
     ret                                           ; $5386
 
 
+
+; ================================================================================================================
+; ObjScript_02_5387_Mode0F_FifteenPuzzle_State05
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode0F_State00
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0F_FifteenPuzzle_State05
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_5387_Mode0F_FifteenPuzzle_State05::
     db $a6, $52, $9e, $52, $7b, $53
 
+
+; ================================================================================================================
+; Puzzle15_ObjEndAtCA
+; -- cross-references, generated from the code --
+; Reads: hMode07_StateTable_FFD2
+; Writes: hCopyReqSrcDstCnt, wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: when hFFD2 reaches $CA: $D8E0 = 1 and the object stops
 Puzzle15_ObjEndAtCA::
     ldh a, [hMode07_StateTable_FFD2]              ; $538D
@@ -1639,6 +2567,13 @@ Puzzle15_ObjEndAtCA::
     jp Obj_End                                    ; $539C
 
 
+
+; ================================================================================================================
+; ObjScript_02_539F_Mode0F_FifteenPuzzle_State07
+; -- cross-references, generated from the code --
+; Data: 60 bytes
+; Address taken by: Mode0F_State06, Mode0F_State0D
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetSpeed, Object_CreateWithParam; first read on the screen
 ; Mode0F_FifteenPuzzle_State07 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -1648,6 +2583,18 @@ ObjScript_02_539F_Mode0F_FifteenPuzzle_State07::
     db $00, $fe, $38, $80, $a8, $49, $6d, $1f, $00, $00, $10, $1f, $3c, $00, $6d, $1f
     db $00, $fe, $1e, $1f, $c0, $40, $bd, $53, $8d, $53, $b2, $4d
 
+
+; ================================================================================================================
+; Scratch_CursorUpdate
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, Obj_Sound
+; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysNew, wKeysNewRepeat,
+;     wMenu07_CursorUpdate_D8F4
+; Writes: hExchange_ObjFollowD9FD_FFD8, hMode07_StateTable_FFD2, hScratch_CursorUpdate_FFD9,
+;     hStamp_ObjSlideIn_FFD4, wMenu07_CursorUpdate_D8F4
+; Takes the address of: wObjCmd_SetDC61
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: menu cursor like PlayMenu_CursorUpdate (another menu); runs on the scratch card (mode $10 state $02)
 Scratch_CursorUpdate::
     ld a, [wFadeRunning]                          ; $53DB
@@ -1758,6 +2705,16 @@ jr_002_547f:
     ret                                           ; $547F
 
 
+
+; ================================================================================================================
+; Jump_002_5480
+; -- cross-references, generated from the code --
+; Jumped to from: Scratch_CursorUpdate
+; Calls: Call_000_2205, Far_Call, Obj_ClearCallback, Obj_Sound
+; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wMenu07_CursorUpdate_D8F4
+; Writes: hMenuMode, hMenuState, wMode07_StateTable_D8E0, wScratch_CursorUpdate_D95F
+; Takes the address of: wObjCmd_SetDC63, wScratch_CursorUpdate_D952, wScratch_CursorUpdate_D95E
+; ================================================================================================================
 Jump_002_5480:
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $5480
     ld c, a                                       ; $5483
@@ -1810,17 +2767,38 @@ jr_002_54da:
     ret                                           ; $54DA
 
 
+
+; ================================================================================================================
+; Jump_002_54db
+; -- cross-references, generated from the code --
+; Jumped to from: Scratch_CursorUpdate
+; Writes: wMode07_StateTable_D8E0
+; ================================================================================================================
 Jump_002_54db:
     ld a, $02                                     ; $54DB
     ld [wMode07_StateTable_D8E0], a               ; $54DD
     jp Obj_End                                    ; $54E0
 
 
+
+; ================================================================================================================
+; ObjScript_02_54E3_Scratch_CursorUpdate
+; -- cross-references, generated from the code --
+; Data: binary (352 bytes, INCBIN)
+; Address taken by: Mode10_State00, Mode10_State01, Scratch_CursorUpdate
+; ================================================================================================================
 ; C: named by the code of Scratch_CursorUpdate (02:546F); read in the runs by Object_RunAll, ObjCmd_Wait,
 ; ObjCmd_SetPosRel; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind OAM from
 ; the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_54E3_Scratch_CursorUpdate::
     INCBIN "data/bank_02/ObjScript_02_54E3_Scratch_CursorUpdate.bin" ; $54E3, 352 bytes
+
+; ================================================================================================================
+; Obj_SetD8E0Four_B
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = 4 (script callback)
 Obj_SetD8E0Four_B::
     ld a, $04                                     ; $5643
@@ -1829,6 +2807,15 @@ Obj_SetD8E0Four_B::
     ret                                           ; $5649
 
 
+
+; ================================================================================================================
+; Scratch_ObjPlace
+; -- cross-references, generated from the code --
+; Jumped to from: Scratch_ObjTick
+; Reads: wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Takes the address of: hScratch_ObjPlace_FFF8
+; ================================================================================================================
 ; C: position from the record at [$DC5E] - 8; runs on its screen (10:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Scratch_ObjPlace::
@@ -1846,12 +2833,28 @@ Scratch_ObjPlace::
     ret                                           ; $565D
 
 
+
+; ================================================================================================================
+; ObjScript_02_565E_Scratch_ObjTick
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Scratch_ObjTick
+; ================================================================================================================
 ; C: named by the code of Scratch_ObjTick (02:5676); read in the runs by Object_RunAll, ObjCmd_Jump; first read on the
 ; screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_565E_Scratch_ObjTick::
     db $1e, $1f, $10, $41
 
+
+; ================================================================================================================
+; Scratch_ObjTick
+; -- cross-references, generated from the code --
+; Calls: Obj_SetCallback
+; Reads: wMode07_StateTable_D8E0
+; Writes: hExchange_ObjFollowD9FD_FFD8
+; Address taken by: Scratch_ObjCountdown
+; ================================================================================================================
 ; C: waits for $D8E0 bit 0, then a $6C-frame countdown (02:567C); runs on its screen (10:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Scratch_ObjTick::
@@ -1871,6 +2874,15 @@ jr_002_566c:
     jp Jump_000_2205                              ; $5679
 
 
+
+; ================================================================================================================
+; Scratch_ObjCountdown
+; -- cross-references, generated from the code --
+; Calls: Obj_SetCallback
+; Writes: wMode07_StateTable_D8E0
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; Address taken by: Scratch_ObjTick
+; ================================================================================================================
 ; C: hFFD8 - 1; at 0 $D8E0 = 0 and back to 02:5662; runs on its screen (10:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Scratch_ObjCountdown::
@@ -1886,12 +2898,27 @@ Scratch_ObjCountdown::
     jp Jump_000_2205                              ; $568E
 
 
+
+; ================================================================================================================
+; ObjScript_02_5691_Mode10_ScratchCard_State03
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Address taken by: Mode10_State00, Mode10_State01
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen
 ; Mode10_ScratchCard_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_5691_Mode10_ScratchCard_State03::
     db $ba, $7f, $62, $56, $b2, $4d, $75, $1f, $78, $1e, $1f, $50, $41
 
+
+; ================================================================================================================
+; Scratch_ObjEndCountdown
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD8 - 1; at 0 $D8E0 = 8; runs on its screen (10:03) in the core replays (port/entry_modes_kitty.csv); code read
 Scratch_ObjEndCountdown::
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $569E
@@ -1903,6 +2930,12 @@ Scratch_ObjEndCountdown::
     ret                                           ; $56A8
 
 
+
+; ================================================================================================================
+; ObjScript_02_56A9_Mode10_ScratchCard_State02
+; -- cross-references, generated from the code --
+; Address taken by: Mode10_State00, Mode10_State01, Mode10_State03
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_CreateWithParam, Object_RunAll; first read on the screen
 ; Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -1917,6 +2950,13 @@ ObjScript_02_56A9_Mode10_ScratchCard_State02::
     ret                                           ; $5701
 
 
+
+; ================================================================================================================
+; ObjScript_02_5702_Mode10_ScratchCard_State02
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Address taken by: Mode10_State00, Mode10_State01
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode10_ScratchCard_State02
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_5702_Mode10_ScratchCard_State02::
@@ -1924,6 +2964,14 @@ ObjScript_02_5702_Mode10_ScratchCard_State02::
 
     db $c9, $00, $40, $08, $57, $b9, $7f
 
+
+; ================================================================================================================
+; KittHost_ObjBlink
+; -- cross-references, generated from the code --
+; Reads: hExchange_ObjFollowD9FD_FFD8, hFrameCounter, wKeysNew
+; Writes: hMode07_StateTable_FFD2
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: blinks on hFF9D bit 3 ($C0 = hidden); runs on its screen (0E:05) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 KittHost_ObjBlink::
@@ -1946,12 +2994,27 @@ jr_002_571b:
     ret                                           ; $5725
 
 
+
+; ================================================================================================================
+; ObjScript_02_5726_Mode0E_KittGamesHost_State05
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetCallback, ObjCmd_Jump; first read on the screen
 ; Mode0E_KittGamesHost_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_5726_Mode0E_KittGamesHost_State05::
     db $30, $57, $16, $1f, $0f, $57, $1e, $1f, $08, $40
 
+
+; ================================================================================================================
+; KittHost_ObjSaveD2
+; -- cross-references, generated from the code --
+; Reads: hMode07_StateTable_FFD2
+; Writes: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD8 = hFFD2 (script callback)
 KittHost_ObjSaveD2::
     ldh a, [hMode07_StateTable_FFD2]              ; $5730
@@ -1960,11 +3023,26 @@ KittHost_ObjSaveD2::
     ret                                           ; $5735
 
 
+
+; ================================================================================================================
+; ObjScript_02_5736_Mode0E_KittGamesHost_State15
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode0E_State04, Mode0E_State0D, Mode0E_State15, Mode0E_State18, Mode0E_State1D
+; ================================================================================================================
 ; C: named by the code of Mode0E_State15, Mode0E_State1D (07:6AD6 07:6B94); read in the runs by
 ; Object_CreateWithParam; first read on the screen Mode0E_KittGamesHost_State05 (trace/read_screens_kitty*.npz)
 ObjScript_02_5736_Mode0E_KittGamesHost_State15::
     db $26, $57, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; KittHost_ObjCountdown
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; Address taken by: Jump_002_57f2
+; ================================================================================================================
 ; C: hFFD8 - 1; at 0 $D8E0 = 1 and the object ends
 KittHost_ObjCountdown::
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $573C
@@ -1976,6 +3054,17 @@ KittHost_ObjCountdown::
     jp Obj_End                                    ; $5746
 
 
+
+; ================================================================================================================
+; KittHost_YesNoCursor
+; -- cross-references, generated from the code --
+; Calls: Obj_Sound
+; Reads: hFrameCounter, hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysNew, wKeysNewRepeat,
+;     wMenu07_CursorUpdate_D8F4
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wMenu07_CursorUpdate_D8F4
+; Takes the address of: wObjCmd_SetDC61
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: menu cursor like PlayMenu_CursorUpdate (the yes / no choice of the Kitt games); runs on its screen (0E:13) in the
 ; core replays (port/entry_modes_kitty.csv); code read
 KittHost_YesNoCursor::
@@ -2083,6 +3172,15 @@ jr_002_57e3:
     ret                                           ; $57E3
 
 
+
+; ================================================================================================================
+; Jump_002_57e4
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_YesNoCursor
+; Calls: Obj_Sound
+; Reads: wMenu07_CursorUpdate_D8F4
+; Takes the address of: wObjCmd_SetDC63
+; ================================================================================================================
 Jump_002_57e4:
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $57E4
     and a                                         ; $57E7
@@ -2092,6 +3190,16 @@ Jump_002_57e4:
     call Obj_Sound                                ; $57ED
     jr jr_002_57f8                                ; $57F0
 
+
+; ================================================================================================================
+; Jump_002_57f2
+; -- cross-references, generated from the code --
+; Jumped to from: KittHost_YesNoCursor
+; Calls: Call_000_2205, KittHost_ItemRecord, Obj_SetCallback, Obj_Sound
+; Writes: hExchange_ObjFollowD9FD_FFD8, hMenuMode, hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4,
+;     wMode07_StateTable_D8E0
+; Takes the address of: wObjCmd_SetDC65
+; ================================================================================================================
 Jump_002_57f2:
 jr_002_57f2:
     ld hl, wObjCmd_SetDC65                        ; $57F2
@@ -2130,6 +3238,13 @@ jr_002_57f8:
     ret                                           ; $582E
 
 
+
+; ================================================================================================================
+; KittHost_ItemRecord
+; -- cross-references, generated from the code --
+; Called by: Jump_002_57f2
+; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wMenu07_CursorUpdate_D8F4
+; ================================================================================================================
 ; C: the item record [$D8F4] of the table at hFFD1-hFFD3; runs on its screen (0E:13) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 KittHost_ItemRecord::
@@ -2151,6 +3266,13 @@ KittHost_ItemRecord::
     ret                                           ; $5849
 
 
+
+; ================================================================================================================
+; ObjScript_02_584A_KittHost_YesNoCursor
+; -- cross-references, generated from the code --
+; Data: 250 bytes
+; Address taken by: Jump_002_57f2, Mode0E_State06, Mode0E_State09, Mode0E_State10, Mode0E_State12, Mode0E_State1F
+; ================================================================================================================
 ; C: named by the code of KittHost_YesNoCursor (02:580D); read in the runs by KittHost_YesNoCursor, Object_RunAll,
 ; Object_CreateWithParam; first read on the screen Mode0E_KittGamesHost_State13 (trace/read_screens_kitty*.npz); kind
 ; OAM from the evidence of tools/kitty_layout_kinds.py
@@ -2172,6 +3294,13 @@ ObjScript_02_584A_KittHost_YesNoCursor::
     db $ff, $ff, $20, $ff, $65, $1f, $26, $59, $ee, $1e, $19, $00, $f8, $1e, $19, $00
     db $1e, $1f, $74, $58, $2e, $59, $b9, $7f, $b2, $4d
 
+
+; ================================================================================================================
+; KittHost_ObjEndOnD8E0Bit2
+; -- cross-references, generated from the code --
+; Reads: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ends when $D8E0 bit 2 is set
 KittHost_ObjEndOnD8E0Bit2::
     ld a, [wMode07_StateTable_D8E0]               ; $5944
@@ -2181,6 +3310,13 @@ KittHost_ObjEndOnD8E0Bit2::
     ret                                           ; $594C
 
 
+
+; ================================================================================================================
+; ObjScript_02_594D_Mode0E_KittGamesHost_State13
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; Address taken by: Mode0E_State06, Mode0E_State09, Mode0E_State10, Mode0E_State12, Mode0E_State1F
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0E_KittGamesHost_State13
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_594D_Mode0E_KittGamesHost_State13::
@@ -2188,6 +3324,14 @@ ObjScript_02_594D_Mode0E_KittGamesHost_State13::
     db $b9, $7f, $68, $40, $44, $59, $b9, $7f, $70, $40, $44, $59, $b9, $7f, $78, $40
     db $44, $59, $b9, $7f
 
+
+; ================================================================================================================
+; KittHost_ObjShowKitts
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Writes: wSndSfx1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: sound $05, then Kitts_DrawAt9420Vram (script callback); runs on its screen (0E:08 0E:14) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 KittHost_ObjShowKitts::
@@ -2204,6 +3348,13 @@ KittHost_ObjShowKitts::
     ret                                           ; $5983
 
 
+
+; ================================================================================================================
+; Obj_SetD8E0One_B
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = 1 (script callback)
 Obj_SetD8E0One_B::
     ld a, $01                                     ; $5984
@@ -2212,11 +3363,26 @@ Obj_SetD8E0One_B::
     ret                                           ; $598A
 
 
+
+; ================================================================================================================
+; ObjScript_02_598B_Mode0E_KittGamesHost_State08
+; -- cross-references, generated from the code --
+; Data: binary (358 bytes, INCBIN)
+; Address taken by: KittHost_PayPuzzle, KittHost_PayScratch, Mode04_State00, Mode0E_State0E, Mode0E_State19
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, PlayMenu_CursorUpdate; first read on the screen
 ; Mode0E_KittGamesHost_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_598B_Mode0E_KittGamesHost_State08::
     INCBIN "data/bank_02/ObjScript_02_598B_Mode0E_KittGamesHost_State08.bin" ; $598B, 358 bytes
+
+; ================================================================================================================
+; PlayMenu_ObjFollowItem
+; -- cross-references, generated from the code --
+; Reads: wMenu07_CursorUpdate_D8F4
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: restarts the object script 02:5AFF when $D8F4 changes; runs in the Play menu (mode $04)
 PlayMenu_ObjFollowItem::
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $5AF1
@@ -2228,12 +3394,28 @@ PlayMenu_ObjFollowItem::
     ret                                           ; $5AFE
 
 
+
+; ================================================================================================================
+; ObjScript_02_5AFF_PlayMenu_ObjFollowItem
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: PlayMenu_ObjFollowItem
+; ================================================================================================================
 ; C: named by the code of PlayMenu_ObjFollowItem (02:5AF8); read in the runs by ObjCmd_JumpByByte, Object_RunAll;
 ; first read on the screen Mode04_PlayMenu_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_5AFF_PlayMenu_ObjFollowItem::
     db $0d, $5b, $09, $20, $f4, $d8, $88, $44, $ac, $44, $64, $44, $d0, $44
 
+
+; ================================================================================================================
+; PlayMenu_ObjItemRecord
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyHBlankFar
+; Reads: wMenu07_CursorUpdate_D8F4
+; Writes: hExchange_ObjFollowD9FD_FFD8, hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD8 = $D8F4, the position from the 4-byte record of that item (02:5B35) and its $240-byte BG map from bank $1A
 ; into $9800 (the Play menu picture of the item); runs in the Play menu (mode $04)
 PlayMenu_ObjItemRecord::
@@ -2262,6 +3444,13 @@ PlayMenu_ObjItemRecord::
     ret                                           ; $5B34
 
 
+
+; ================================================================================================================
+; ObjScript_02_5B35_PlayMenu_ObjItemRecord
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; Address taken by: Mode00_State07, Mode04_State00, PlayMenu_ObjItemRecord
+; ================================================================================================================
 ; C: named by the code of PlayMenu_ObjItemRecord (02:5B1A); read in the runs by PlayMenu_ObjItemRecord,
 ; Object_CreateWithParam; first read on the screen Mode04_PlayMenu_State01 (trace/read_screens_kitty*.npz)
 ObjScript_02_5B35_PlayMenu_ObjItemRecord::
@@ -2273,6 +3462,14 @@ ObjScript_02_5B35_PlayMenu_ObjItemRecord::
     dw Map_1A_7C00_Mode04_PlayMenu_State01
     db $ff, $5a, $f1, $5a, $b9, $7f, $a0, $42, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; Title_ObjKeys
+; -- cross-references, generated from the code --
+; Reads: wKeysNew
+; Writes: wSndSfx1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: A or Start ($D8D9 & 9): sound $03 and the next step of the title; runs on its screen (00:05 00:08) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 Title_ObjKeys::
@@ -2288,16 +3485,36 @@ Title_ObjKeys::
     jp Jump_000_2205                              ; $5B63
 
 
+
+; ================================================================================================================
+; Jump_002_5b66
+; -- cross-references, generated from the code --
+; Jumped to from: Title_ObjKeys
+; ================================================================================================================
 Jump_002_5b66:
     ret                                           ; $5B66
 
 
+
+; ================================================================================================================
+; ObjScript_02_5B67_Title_ObjKeys
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Title_ObjKeys
+; ================================================================================================================
 ; C: named by the code of Title_ObjKeys (02:5B60); read in the runs by Object_RunAll, ObjCmd_SetCallback; first read
 ; on the screen Mode00_BootAndTitle_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_5B67_Title_ObjKeys::
     db $16, $1f, $b9, $7f, $02, $80, $34, $50, $30, $80, $38, $50, $77, $5b, $09, $1f
 
+
+; ================================================================================================================
+; Obj_SetD8E0Four_C
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = 4 (script callback)
 Obj_SetD8E0Four_C::
     ld a, $04                                     ; $5B77
@@ -2306,6 +3523,13 @@ Obj_SetD8E0Four_C::
     ret                                           ; $5B7D
 
 
+
+; ================================================================================================================
+; Obj_ClearD8E0_B
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = 0
 Obj_ClearD8E0_B::
     xor a                                         ; $5B7E
@@ -2313,6 +3537,13 @@ Obj_ClearD8E0_B::
     ret                                           ; $5B82
 
 
+
+; ================================================================================================================
+; ObjScript_02_5B83_Mode00_BootAndTitle_State00
+; -- cross-references, generated from the code --
+; Data: 86 bytes
+; Address taken by: Mode00_State07
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen
 ; Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -2324,6 +3555,13 @@ ObjScript_02_5B83_Mode00_BootAndTitle_State00::
     db $b9, $7f, $1e, $1f, $6c, $42, $c5, $5b, $b9, $7f, $b9, $7f, $1e, $1f, $7c, $42
     db $cf, $5b, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; Menu_ObjSkipIfSameItem
+; -- cross-references, generated from the code --
+; Reads: hExchange_ObjFollowD9FD_FFD8, wMenu07_CursorUpdate_D8F4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: skips two script bytes when $D8F4 equals hFFD8; code read; runs on the title and the main menu
 Menu_ObjSkipIfSameItem::
     ldh a, [hExchange_ObjFollowD9FD_FFD8]         ; $5BD9
@@ -2348,6 +3586,13 @@ jr_002_5be6:
     ret                                           ; $5BEC
 
 
+
+; ================================================================================================================
+; Menu_EndOnStart
+; -- cross-references, generated from the code --
+; Called by: MainMenu_CursorTick, MainMenu_ObjTick, MainMenu_ObjTickB
+; Reads: wFadeRunning, wKeysNew
+; ================================================================================================================
 ; C: ends the object on Start ($D8D9 bit 3) unless $D8D4 is set
 Menu_EndOnStart::
     ld a, [wFadeRunning]                          ; $5BED
@@ -2365,6 +3610,13 @@ jr_002_5bfd:
     ret                                           ; $5BFD
 
 
+
+; ================================================================================================================
+; Menu_EndOnB
+; -- cross-references, generated from the code --
+; Called by: MainMenu_CursorTickB
+; Reads: wFadeRunning, wKeysNew
+; ================================================================================================================
 ; C: ends the object on B ($D8D9 bit 1) unless $D8D4 is set
 Menu_EndOnB::
     ld a, [wFadeRunning]                          ; $5BFE
@@ -2382,6 +3634,14 @@ jr_002_5c0e:
     ret                                           ; $5C0E
 
 
+
+; ================================================================================================================
+; MainMenu_ObjTick
+; -- cross-references, generated from the code --
+; Calls: Menu_EndOnStart
+; Reads: hExchange_ObjFollowD9FD_FFD8, wMenu07_CursorUpdate_D8F4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 MainMenu_ObjTick::
@@ -2406,6 +3666,13 @@ jr_002_5c29:
     ret                                           ; $5C29
 
 
+
+; ================================================================================================================
+; ObjScript_02_5C2A_MainMenu_ObjTick
+; -- cross-references, generated from the code --
+; Data: 137 bytes
+; Address taken by: MainMenu_ObjTick, Mode01_State00, Mode01_State01
+; ================================================================================================================
 ; C: named by the code of MainMenu_ObjTick (02:5C1F); read in the runs by Object_RunAll, Object_CreateWithParam,
 ; ObjCmd_SetCallback; first read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind OAM from
 ; the evidence of tools/kitty_layout_kinds.py
@@ -2420,6 +3687,14 @@ ObjScript_02_5C2A_MainMenu_ObjTick::
     db $80, $f0, $50, $18, $80, $08, $51, $18, $80, $20, $51, $d9, $5b, $8a, $5c, $1e
     db $1f, $99, $5c, $8a, $5c, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; MainMenu_ObjTickB
+; -- cross-references, generated from the code --
+; Calls: Menu_EndOnStart
+; Reads: hExchange_ObjFollowD9FD_FFD8, wMenu07_CursorUpdate_D8F4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 MainMenu_ObjTickB::
@@ -2444,6 +3719,13 @@ jr_002_5ccd:
     ret                                           ; $5CCD
 
 
+
+; ================================================================================================================
+; ObjScript_02_5CCE_MainMenu_ObjTickB
+; -- cross-references, generated from the code --
+; Data: 165 bytes
+; Address taken by: MainMenu_ObjTickB, Mode01_State00, Mode01_State01
+; ================================================================================================================
 ; C: named by the code of MainMenu_ObjTickB (02:5CC3); read in the runs by ObjCmd_CopyAtLine20, Object_RunAll,
 ; MainMenu_ObjTickB; first read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind OAM from
 ; the evidence of tools/kitty_layout_kinds.py
@@ -2460,6 +3742,13 @@ ObjScript_02_5CCE_MainMenu_ObjTickB::
     db $cc, $1f, $08, $00, $10, $76, $60, $99, $a0, $00, $2f, $1e, $1f, $53, $5d, $d4
     db $5c, $b3, $5c, $b9, $7f
 
+
+; ================================================================================================================
+; Obj_BlockKeys
+; -- cross-references, generated from the code --
+; Writes: wFadeRunning, wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D4 = 1, $D8E0 = 0
 Obj_BlockKeys::
     ld a, $01                                     ; $5D73
@@ -2469,6 +3758,13 @@ Obj_BlockKeys::
     ret                                           ; $5D7C
 
 
+
+; ================================================================================================================
+; MainMenu_PickMode01
+; -- cross-references, generated from the code --
+; Writes: hMenuMode, hMenuState, wFadeRunning, wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFF95-hFF96 = mode $01 state $01, $D8E0 = 1
 MainMenu_PickMode01::
     ld a, MODE_MAIN_MENU                          ; $5D7D
@@ -2483,6 +3779,13 @@ MainMenu_PickMode01::
     ret                                           ; $5D8F
 
 
+
+; ================================================================================================================
+; Obj_UnblockKeys
+; -- cross-references, generated from the code --
+; Writes: wFadeRunning
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D4 = 0 (script callback)
 Obj_UnblockKeys::
     xor a                                         ; $5D90
@@ -2491,6 +3794,13 @@ Obj_UnblockKeys::
     ret                                           ; $5D95
 
 
+
+; ================================================================================================================
+; ObjScript_02_5D96_Mode01_MainMenu_State05
+; -- cross-references, generated from the code --
+; Data: 185 bytes
+; Address taken by: Mode01_State04, Mode01_State05
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode01_MainMenu_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_5D96_Mode01_MainMenu_State05::
@@ -2507,6 +3817,14 @@ ObjScript_02_5D96_Mode01_MainMenu_State05::
     db $98, $c0, $00, $26, $cc, $1f, $01, $00, $00, $65, $60, $98, $80, $00, $26, $7d
     db $5d, $02, $1f, $03, $5e, $b9, $7f, $73, $5d
 
+
+; ================================================================================================================
+; TakePhotos_ObjCursor
+; -- cross-references, generated from the code --
+; Reads: hStamp_ObjSlideIn_FFD4, wKeysNew, wKeysNewRepeat
+; Writes: hCopyReqSrcDstCnt
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: an object of the camera view that moves to y $48 and reads the keys; runs on its screen (02:01) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 TakePhotos_ObjCursor::
@@ -2530,6 +3848,13 @@ jr_002_5e5a:
     ret                                           ; $5E6A
 
 
+
+; ================================================================================================================
+; ObjScript_02_5E6B_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 41 bytes
+; Address taken by: TakePhotos_LoadFrameTiles
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_5E6B_Mode02_TakePhotos_State01::
@@ -2539,6 +3864,15 @@ ObjScript_02_5E6B_Mode02_TakePhotos_State01::
 
     db $03
 
+
+; ================================================================================================================
+; TakePhotos_ObjPosDelta
+; -- cross-references, generated from the code --
+; Called by: TakePhotos_ObjMoveA, TakePhotos_ObjMoveB
+; Calls: Mul_8x16
+; Reads: hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wKeysHeld, wTakePhotos_FrameCallback2_DA1E
+; Writes: hCopyReqSrcDstCnt
+; ================================================================================================================
 ; C: ends unless Start is held; the distance to the target position; runs on its screen (02:01 02:0B) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 TakePhotos_ObjPosDelta::
@@ -2575,6 +3909,13 @@ TakePhotos_ObjPosDelta::
     ret                                           ; $5ECA
 
 
+
+; ================================================================================================================
+; TakePhotos_ObjMoveA
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, TakePhotos_ObjPosDelta
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: moves while the distance is not 0 (script 02:5F08); runs on its screen (02:01 02:0B) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_ObjMoveA::
@@ -2590,6 +3931,13 @@ jr_002_5ed8:
     ret                                           ; $5ED8
 
 
+
+; ================================================================================================================
+; TakePhotos_ObjMoveB
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, TakePhotos_ObjPosDelta
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: moves once the distance is 0 (script 02:5F00); runs on its screen (02:0B) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_ObjMoveB::
@@ -2605,6 +3953,15 @@ jr_002_5ee6:
     ret                                           ; $5EE6
 
 
+
+; ================================================================================================================
+; TakePhotos_ObjPosFromDA1E
+; -- cross-references, generated from the code --
+; Calls: Mul_8x16
+; Reads: wTakePhotos_FrameCallback2_DA1E
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: position from [$DA1E] - 1 (00:0C25); runs on its screen (02:01 02:0B) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_ObjPosFromDA1E::
@@ -2623,12 +3980,28 @@ TakePhotos_ObjPosFromDA1E::
     ret                                           ; $5EFD
 
 
+
+; ================================================================================================================
+; ObjScript_02_5EFE_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: Mode02_State09
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_5EFE_Mode02_TakePhotos_State01::
     db $e7, $5e, $16, $1f, $cb, $5e, $1e, $1f, $7c, $43, $16, $1f, $d9, $5e, $1e, $1f
     db $98, $43, $fe, $5e, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; TakePhotos_ObjPosFromDA1F
+; -- cross-references, generated from the code --
+; Calls: Mul_8x16
+; Reads: wKeysHeld, wTakePhotos_FrameCallback2_DA1F
+; Writes: hMode07_StateTable_FFD2
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ends unless Start is held; position from [$DA1F] - 1 x $666; runs on its screen (02:01 02:0B) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_ObjPosFromDA1F::
@@ -2646,11 +4019,28 @@ TakePhotos_ObjPosFromDA1F::
     ret                                           ; $5F2D
 
 
+
+; ================================================================================================================
+; ObjScript_02_5F2E_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: Mode02_State09
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_SetPos; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_5F2E_Mode02_TakePhotos_State01::
     db $3a, $1f, $c0, $88, $1e, $1f, $a8, $43, $2e, $5f, $16, $5f, $b9, $7f
 
+
+; ================================================================================================================
+; TakePhotos_FrameCursorTick
+; -- cross-references, generated from the code --
+; Calls: Obj_HideSprite
+; Reads: wKeysHeld, wKeysNew, wMode02_State01_D8FC, wTakePhotos_FrameCallback3_D8FE,
+;     wTakePhotos_FrameCallback_D8FD
+; Writes: hObject_RunAll_FFC9, hObject_RunAll_FFCA
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ends at frame $08 ($D8FD); follows $D8FE / $D8FC; runs on its screen (02:01) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_FrameCursorTick::
@@ -2685,6 +4075,13 @@ jr_002_5f5c:
     ret                                           ; $5F6A
 
 
+
+; ================================================================================================================
+; ObjScript_02_5F6B_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: TakePhotos_PlaceFrameObjects
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_5F6B_Mode02_TakePhotos_State01::
@@ -2692,6 +4089,13 @@ ObjScript_02_5F6B_Mode02_TakePhotos_State01::
 
     db $c9, $70, $43, $3c, $5f, $b9, $7f
 
+
+; ================================================================================================================
+; FramePick_UnhideWindow
+; -- cross-references, generated from the code --
+; Takes the address of: wMode06_State0E_D8D3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D3 bit 7 cleared
 FramePick_UnhideWindow::
     ld hl, wMode06_State0E_D8D3                   ; $5F7F
@@ -2699,6 +4103,14 @@ FramePick_UnhideWindow::
     ret                                           ; $5F84
 
 
+
+; ================================================================================================================
+; FramePick_Prev
+; -- cross-references, generated from the code --
+; Reads: wMode06_State00_D931
+; Writes: wMode06_State00_D931
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D931 - 1, wrapping to $18: 25 frames (script callback)
 FramePick_Prev::
     ld a, [wMode06_State00_D931]                  ; $5F85
@@ -2714,6 +4126,14 @@ jr_002_5f8f:
     ret                                           ; $5F93
 
 
+
+; ================================================================================================================
+; FramePick_Next
+; -- cross-references, generated from the code --
+; Reads: wMode06_State00_D931
+; Writes: wMode06_State00_D931
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D931 + 1, wrapping to 0 (script callback)
 FramePick_Next::
     ld a, [wMode06_State00_D931]                  ; $5F94
@@ -2729,6 +4149,14 @@ jr_002_5f9e:
     ret                                           ; $5FA2
 
 
+
+; ================================================================================================================
+; FramePick_DrawLeftBg
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wMode06_State00_D931
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TakePhotos_DrawRowsLeftBg with $D931 (script callback)
 FramePick_DrawLeftBg::
     push hl                                       ; $5FA3
@@ -2741,6 +4169,14 @@ FramePick_DrawLeftBg::
     ret                                           ; $5FB1
 
 
+
+; ================================================================================================================
+; FramePick_Load
+; -- cross-references, generated from the code --
+; Calls: FrameRec_LoadTiles
+; Reads: wMode06_State00_D931
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 00:077D with $D931 (script callback); runs on its screen (02:08) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 FramePick_Load::
@@ -2752,6 +4188,14 @@ FramePick_Load::
     ret                                           ; $5FBB
 
 
+
+; ================================================================================================================
+; FramePick_DrawRightBg
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wMode06_State00_D931
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TakePhotos_DrawRowsRightBg with $D931 (script callback)
 FramePick_DrawRightBg::
     push hl                                       ; $5FBC
@@ -2764,6 +4208,14 @@ FramePick_DrawRightBg::
     ret                                           ; $5FCA
 
 
+
+; ================================================================================================================
+; FramePick_DrawLeftWin
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wMode06_State00_D931
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TakePhotos_DrawRowsLeftWin with $D931 (script callback)
 FramePick_DrawLeftWin::
     push hl                                       ; $5FCB
@@ -2776,6 +4228,14 @@ FramePick_DrawLeftWin::
     ret                                           ; $5FD9
 
 
+
+; ================================================================================================================
+; FramePick_DrawRightWin
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wMode06_State00_D931
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TakePhotos_DrawRowsRightWin with $D931 (script callback)
 FramePick_DrawRightWin::
     push hl                                       ; $5FDA
@@ -2788,6 +4248,15 @@ FramePick_DrawRightWin::
     ret                                           ; $5FE8
 
 
+
+; ================================================================================================================
+; FramePick_LoadAndHide
+; -- cross-references, generated from the code --
+; Calls: FrameRec_LoadMap
+; Reads: wMode06_State00_D931
+; Takes the address of: wMode06_State0E_D8D3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 00:07CE with $D931, $D8D3 bit 7 set (script callback); runs on its screen (02:08) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 FramePick_LoadAndHide::
@@ -2801,6 +4270,13 @@ FramePick_LoadAndHide::
     ret                                           ; $5FF7
 
 
+
+; ================================================================================================================
+; ObjScript_02_5FF8_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: 208 bytes
+; Address taken by: Jump_005_5159, Mode03_State07, Mode06_State03
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode02_TakePhotos_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_5FF8_Mode02_TakePhotos_State08::
@@ -2818,6 +4294,14 @@ ObjScript_02_5FF8_Mode02_TakePhotos_State08::
     db $00, $9c, $80, $02, $19, $cb, $5f, $9f, $1c, $cc, $1f, $00, $00, $f0, $75, $00
     db $98, $80, $02, $31, $e9, $5f, $93, $1c, $02, $1f, $60, $60, $b9, $7f, $7f, $5f
 
+
+; ================================================================================================================
+; Obj_Timeout78
+; -- cross-references, generated from the code --
+; Reads: hExchange_ObjFollowD9FD_FFD8, wKeysHeld
+; Writes: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD8 + 1; ends at $78 frames or on a key; code read; runs in the camera view
 Obj_Timeout78::
     ldh a, [hExchange_ObjFollowD9FD_FFD8]         ; $60C8
@@ -2833,6 +4317,13 @@ Obj_Timeout78::
     ret                                           ; $60D9
 
 
+
+; ================================================================================================================
+; ObjScript_02_60DA_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 112 bytes
+; Address taken by: Mode02_State00, Mode03_State04, Mode03_State06, Mode06_State00, Mode0A_State00
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_SetPos; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_60DA_Mode02_TakePhotos_State01::
@@ -2844,6 +4335,13 @@ ObjScript_02_60DA_Mode02_TakePhotos_State01::
     db $3a, $1f, $51, $74, $1e, $1f, $f4, $43, $12, $61, $c8, $60, $b9, $7f, $1a, $61
     db $c8, $60, $b9, $7f, $22, $61, $c8, $60, $b9, $7f, $2a, $61, $c8, $60, $b9, $7f
 
+
+; ================================================================================================================
+; Album_Arrow614A
+; -- cross-references, generated from the code --
+; Reads: wMode03_State02_D933
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 is not 0; runs on its screen (03:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Album_Arrow614A::
@@ -2855,12 +4353,26 @@ Album_Arrow614A::
     jp Jump_000_2205                              ; $6152
 
 
+
+; ================================================================================================================
+; ObjScript_02_6155_Album_Arrow615F
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Album_Arrow615F
+; ================================================================================================================
 ; C: named by the code of Album_Arrow615F (02:6164); read in the runs by Object_RunAll, ObjCmd_SetCallback; first read
 ; on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_6155_Album_Arrow615F::
     db $16, $1f, $4a, $61, $08, $80, $00, $00, $09, $1f
 
+
+; ================================================================================================================
+; Album_Arrow615F
+; -- cross-references, generated from the code --
+; Reads: wMode03_State02_D933
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 is 0; runs on its screen (03:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Album_Arrow615F::
@@ -2872,6 +4384,13 @@ Album_Arrow615F::
     jp Jump_000_2205                              ; $6167
 
 
+
+; ================================================================================================================
+; ObjScript_02_616A_Album_Arrow614A
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: Album_Arrow614A, Mode03_State00, Mode03_State01
+; ================================================================================================================
 ; C: named by the code of Album_Arrow614A (02:614F); read in the runs by Object_RunAll, Object_CreateWithParam,
 ; ObjCmd_SetPos; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the
 ; evidence of tools/kitty_layout_kinds.py
@@ -2879,6 +4398,14 @@ ObjScript_02_616A_Album_Arrow614A::
     db $3a, $1f, $10, $0c, $16, $1f, $5f, $61, $1e, $1f, $c4, $43, $6a, $61, $b9, $7f
     db $b9, $7f
 
+
+; ================================================================================================================
+; Album_Arrow617C
+; -- cross-references, generated from the code --
+; Reads: wMode03_State02_D933
+; Takes the address of: wAlbum_SlotOp6D18_D932
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 differs from $D932; runs on its screen (03:02) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 Album_Arrow617C::
@@ -2891,12 +4418,27 @@ Album_Arrow617C::
     jp Jump_000_2205                              ; $6187
 
 
+
+; ================================================================================================================
+; ObjScript_02_618A_Album_Arrow6194
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Album_Arrow6194
+; ================================================================================================================
 ; C: named by the code of Album_Arrow6194 (02:619C); read in the runs by Object_RunAll, ObjCmd_SetCallback; first read
 ; on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_618A_Album_Arrow6194::
     db $16, $1f, $7c, $61, $08, $80, $00, $00, $09, $1f
 
+
+; ================================================================================================================
+; Album_Arrow6194
+; -- cross-references, generated from the code --
+; Reads: wMode03_State02_D933
+; Takes the address of: wAlbum_SlotOp6D18_D932
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 equals $D932; runs on its screen (03:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Album_Arrow6194::
@@ -2909,6 +4451,13 @@ Album_Arrow6194::
     jp Jump_000_2205                              ; $619F
 
 
+
+; ================================================================================================================
+; ObjScript_02_61A2_Album_Arrow617C
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: Album_Arrow617C, Mode03_State00, Mode03_State01
+; ================================================================================================================
 ; C: named by the code of Album_Arrow617C (02:6184); read in the runs by Object_RunAll, Object_CreateWithParam,
 ; ObjCmd_SetPos; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the
 ; evidence of tools/kitty_layout_kinds.py
@@ -2916,6 +4465,13 @@ ObjScript_02_61A2_Album_Arrow617C::
     db $3a, $1f, $60, $0c, $16, $1f, $94, $61, $1e, $1f, $d4, $43, $a2, $61, $b9, $7f
     db $b9, $7f
 
+
+; ================================================================================================================
+; Album_ObjOnLeftRight
+; -- cross-references, generated from the code --
+; Reads: wKeysNewRepeat
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: restarts the script 02:61CF on Left / Right ($D8DA & $30)
 Album_ObjOnLeftRight::
     ld a, [wKeysNewRepeat]                        ; $61B4
@@ -2926,6 +4482,14 @@ Album_ObjOnLeftRight::
     jp Jump_000_2205                              ; $61BD
 
 
+
+; ================================================================================================================
+; Album_ObjDrawIndex
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wMode03_State02_D933
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Photo_DrawNumber with [$D933] (script callback)
 Album_ObjDrawIndex::
     push hl                                       ; $61C0
@@ -2938,6 +4502,13 @@ Album_ObjDrawIndex::
     ret                                           ; $61CE
 
 
+
+; ================================================================================================================
+; ObjScript_02_61CF_Album_ObjOnLeftRight
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; Address taken by: Album_ObjOnLeftRight, Mode03_State04
+; ================================================================================================================
 ; C: named by the code of Album_ObjOnLeftRight (02:61BA); read in the runs by Object_RunAll, Object_CreateWithParam,
 ; ObjCmd_SetPos; first read on the screen Mode03_ViewAlbum_State05 (trace/read_screens_kitty*.npz); kind OAM from the
 ; evidence of tools/kitty_layout_kinds.py
@@ -2945,6 +4516,13 @@ ObjScript_02_61CF_Album_ObjOnLeftRight::
     db $10, $1f, $01, $00, $c0, $61, $3a, $1f, $20, $20, $78, $80, $c0, $51, $3a, $1f
     db $c0, $20, $09, $1f, $d5, $61, $b4, $61, $c0, $61
 
+
+; ================================================================================================================
+; Album_ObjEndOnKey
+; -- cross-references, generated from the code --
+; Reads: wKeysNewRepeat
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ends on any held key ($D8DA)
 Album_ObjEndOnKey::
     ld a, [wKeysNewRepeat]                        ; $61E9
@@ -2954,11 +4532,25 @@ Album_ObjEndOnKey::
     ret                                           ; $61F1
 
 
+
+; ================================================================================================================
+; ObjScript_02_61F2_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Mode03_State06, Mode05_State00, Mode06_State00
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_61F2_Mode05_StampWindow_State06::
     db $78, $80, $e8, $5b, $02, $1f, $f2, $61, $e9, $61, $c0, $61
 
+
+; ================================================================================================================
+; Album_Arrow61FE
+; -- cross-references, generated from the code --
+; Reads: wMode03_State02_D933
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 is not 0 (second arrow); runs on its screen (03:02) in the
 ; core replays (port/entry_modes_kitty.csv); code read
 Album_Arrow61FE::
@@ -2970,12 +4562,26 @@ Album_Arrow61FE::
     jp Jump_000_2205                              ; $6206
 
 
+
+; ================================================================================================================
+; ObjScript_02_6209_Album_Arrow6213
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Album_Arrow6213
+; ================================================================================================================
 ; C: named by the code of Album_Arrow6213 (02:6218); read in the runs by Object_RunAll, ObjCmd_SetCallback; first read
 ; on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_6209_Album_Arrow6213::
     db $16, $1f, $fe, $61, $08, $80, $00, $00, $09, $1f
 
+
+; ================================================================================================================
+; Album_Arrow6213
+; -- cross-references, generated from the code --
+; Reads: wMode03_State02_D933
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 is 0 (second arrow); runs on its screen (03:02) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 Album_Arrow6213::
@@ -2987,12 +4593,27 @@ Album_Arrow6213::
     jp Jump_000_2205                              ; $621B
 
 
+
+; ================================================================================================================
+; ObjScript_02_621E_Album_Arrow61FE
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Album_Arrow61FE, Mode03_State00, Mode03_State01
+; ================================================================================================================
 ; C: named by the code of Album_Arrow61FE (02:6203); read in the runs by Object_RunAll, Object_CreateWithParam,
 ; ObjCmd_SetCallback; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from
 ; the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_621E_Album_Arrow61FE::
     db $16, $1f, $13, $62, $08, $80, $c0, $51, $09, $1f, $1e, $62, $b9, $7f, $c0, $61
 
+
+; ================================================================================================================
+; Obj_BlockKeysHideWindow
+; -- cross-references, generated from the code --
+; Writes: wFadeRunning
+; Takes the address of: wMode06_State0E_D8D3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D4 = 1, $D8D3 bit 7 cleared
 Obj_BlockKeysHideWindow::
     ld a, $01                                     ; $622E
@@ -3002,6 +4623,14 @@ Obj_BlockKeysHideWindow::
     ret                                           ; $6238
 
 
+
+; ================================================================================================================
+; Obj_UnblockKeysShowWindow
+; -- cross-references, generated from the code --
+; Writes: wFadeRunning
+; Takes the address of: wMode06_State0E_D8D3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D4 = 0, $D8D3 bit 7 set (script callback)
 Obj_UnblockKeysShowWindow::
     xor a                                         ; $6239
@@ -3014,6 +4643,13 @@ Obj_UnblockKeysShowWindow::
     ret                                           ; $6245
 
 
+
+; ================================================================================================================
+; ObjScript_02_6246_Mode03_ViewAlbum_State03
+; -- cross-references, generated from the code --
+; Data: 100 bytes
+; Address taken by: Jump_005_7269
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode03_ViewAlbum_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_6246_Mode03_ViewAlbum_State03::
@@ -3025,6 +4661,13 @@ ObjScript_02_6246_Mode03_ViewAlbum_State03::
     db $1f, $01, $00, $40, $5a, $00, $98, $00, $04, $22, $39, $62, $02, $1f, $46, $62
     db $b9, $7f, $2e, $62
 
+
+; ================================================================================================================
+; Leftover_02_62AA
+; -- cross-references, generated from the code --
+; Data: 98 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 98 bytes (02:62AA-630B) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_62AA::
     db $cc, $1f, $01, $00, $00, $70, $00, $98, $40, $02, $15, $cc, $1f, $01, $00, $00
@@ -3035,6 +4678,13 @@ Leftover_02_62AA::
     db $00, $40, $5a, $00, $98, $00, $04, $22, $39, $62, $02, $1f, $aa, $62, $b9, $7f
     db $2e, $62
 
+
+; ================================================================================================================
+; ObjScript_02_630C_Mode03_ViewAlbum_State03
+; -- cross-references, generated from the code --
+; Data: 95 bytes
+; Address taken by: Jump_005_7269
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode03_ViewAlbum_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_630C_Mode03_ViewAlbum_State03::
@@ -3045,6 +4695,14 @@ ObjScript_02_630C_Mode03_ViewAlbum_State03::
     db $1f, $01, $00, $00, $7c, $00, $98, $40, $02, $21, $cc, $1f, $01, $00, $40, $5e
     db $00, $98, $00, $04, $22, $39, $62, $02, $1f, $0c, $63, $b9, $7f, $2e, $62
 
+
+; ================================================================================================================
+; Album_ObjDrawIndexB
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wMode03_State02_D933
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Photo_DrawNumber with [$D933] (script callback)
 Album_ObjDrawIndexB::
     push hl                                       ; $636B
@@ -3057,6 +4715,15 @@ Album_ObjDrawIndexB::
     ret                                           ; $6379
 
 
+
+; ================================================================================================================
+; Album_ObjLoadSlot
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Far_CallKeepA, Photo_LoadEmptyThumb
+; Reads: wMode03_State02_D933, wSlotTagBorder
+; Writes: wMode06_State00_D931
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Photo_FindSlotA with [$D933], then a photo load (script callback); runs on its screen (03:03) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Album_ObjLoadSlot::
@@ -3093,6 +4760,13 @@ jr_002_63a1:
     ret                                           ; $63B5
 
 
+
+; ================================================================================================================
+; ObjScript_02_63B6_Mode03_ViewAlbum_State03
+; -- cross-references, generated from the code --
+; Data: 190 bytes
+; Address taken by: Jump_005_7269
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode03_ViewAlbum_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_63B6_Mode03_ViewAlbum_State03::
@@ -3109,6 +4783,13 @@ ObjScript_02_63B6_Mode03_ViewAlbum_State03::
     db $01, $00, $00, $7c, $00, $98, $40, $02, $1f, $cc, $1f, $01, $00, $40, $5e, $00
     db $98, $00, $04, $22, $39, $62, $02, $1f, $15, $64, $b9, $7f, $2e, $62
 
+
+; ================================================================================================================
+; Album_ObjEndOnLeftRight
+; -- cross-references, generated from the code --
+; Reads: wKeysNewRepeat
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ends on Left / Right
 Album_ObjEndOnLeftRight::
     ld a, [wKeysNewRepeat]                        ; $6474
@@ -3118,6 +4799,15 @@ Album_ObjEndOnLeftRight::
     ret                                           ; $647C
 
 
+
+; ================================================================================================================
+; Album_ObjFollowDAA6
+; -- cross-references, generated from the code --
+; Calls: FrameRec_LoadDefault
+; Reads: wSlotTagBorder
+; Takes the address of: wAlbum_ObjFollowDAA6_D936
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: follows $DAA6 into $D936 and redraws (00:0924); runs on its screen (03:05) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Album_ObjFollowDAA6::
@@ -3136,11 +4826,26 @@ jr_002_648b:
     ret                                           ; $648D
 
 
+
+; ================================================================================================================
+; ObjScript_02_648E_Mode03_ViewAlbum_State05
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: Mode03_State05
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State05
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_648E_Mode03_ViewAlbum_State05::
     db $14, $80, $00, $00, $7d, $64, $02, $1f, $8e, $64, $74, $64, $b9, $7f
 
+
+; ================================================================================================================
+; Printing_ObjWaitAorStart
+; -- cross-references, generated from the code --
+; Reads: wFadeRunning, wKeysNew, wKeysNewRepeat
+; Writes: hObject_RunAll_FFC9, hObject_RunAll_FFCA
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: unless the keys are blocked ($D8D4), A or Start ($D8D9 & 9) ends the wait (hFFC9 = 1, callback cleared); in an
 ; object script of the printing screens (02:6576), runs in mode $06 state $04
 Printing_ObjWaitAorStart::
@@ -3173,6 +4878,14 @@ jr_002_64b2:
     ret                                           ; $64C8
 
 
+
+; ================================================================================================================
+; Obj_ShowBgClearD8E0
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; Takes the address of: wMode06_State0E_D8D3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D3 bit 6 cleared, $D8E0 = 0
 Obj_ShowBgClearD8E0::
     ld hl, wMode06_State0E_D8D3                   ; $64C9
@@ -3182,6 +4895,13 @@ Obj_ShowBgClearD8E0::
     ret                                           ; $64D2
 
 
+
+; ================================================================================================================
+; Printing_ObjToState05
+; -- cross-references, generated from the code --
+; Writes: hState, wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: state 5, $D8E0 = 2 (script callback)
 Printing_ObjToState05::
     ld a, $05                                     ; $64D3
@@ -3192,6 +4912,13 @@ Printing_ObjToState05::
     ret                                           ; $64DD
 
 
+
+; ================================================================================================================
+; Printing_ObjCall1918
+; -- cross-references, generated from the code --
+; Calls: Stat_SetTileToggleAt4F
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 00:1918 (script callback); runs on its screen (06:05) in the core replays (port/entry_modes_kitty.csv); code read
 Printing_ObjCall1918::
     push hl                                       ; $64DE
@@ -3201,6 +4928,13 @@ Printing_ObjCall1918::
     ret                                           ; $64E4
 
 
+
+; ================================================================================================================
+; Printing_ObjPhotoToVram
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyHBlank, Vram_CopyHBlankFar
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $C000 into tiles $9000 ($800) and $C800 into $8000 (script callback)
 Printing_ObjPhotoToVram::
     push hl                                       ; $64E5
@@ -3222,6 +4956,13 @@ Printing_ObjPhotoToVram::
     ret                                           ; $650E
 
 
+
+; ================================================================================================================
+; Obj_SetD8D3Bit6
+; -- cross-references, generated from the code --
+; Takes the address of: wMode06_State0E_D8D3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D3 bit 6 set (script callback)
 Obj_SetD8D3Bit6::
     push hl                                       ; $650F
@@ -3232,6 +4973,13 @@ Obj_SetD8D3Bit6::
     ret                                           ; $6517
 
 
+
+; ================================================================================================================
+; ObjScript_02_6518_Mode06_Printing_State05
+; -- cross-references, generated from the code --
+; Data: 98 bytes
+; Address taken by: Mode06_State02, Mode06_State07
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode06_Printing_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_6518_Mode06_Printing_State05::
@@ -3243,11 +4991,24 @@ ObjScript_02_6518_Mode06_Printing_State05::
     db $de, $64, $10, $1f, $01, $00, $e5, $64, $0f, $65, $02, $1f, $18, $65, $9c, $64
     db $c9, $64
 
+
+; ================================================================================================================
+; Obj_Ret657A
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ret
 Obj_Ret657A::
     ret                                           ; $657A
 
 
+
+; ================================================================================================================
+; Printing_ObjCall1A80
+; -- cross-references, generated from the code --
+; Calls: Stat_SetTileToggleAt27
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 00:1A80 (script callback); runs on its screen (06:08 06:09) in the core replays (port/entry_modes_kitty.csv);
 ; code read
 Printing_ObjCall1A80::
@@ -3258,6 +5019,14 @@ Printing_ObjCall1A80::
     ret                                           ; $6581
 
 
+
+; ================================================================================================================
+; Printing_ObjFrameTiles
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wPrintFrame_Next_D935
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: PrintFrame_LoadTiles with [$D935] (script callback)
 Printing_ObjFrameTiles::
     push hl                                       ; $6582
@@ -3270,6 +5039,13 @@ Printing_ObjFrameTiles::
     ret                                           ; $6590
 
 
+
+; ================================================================================================================
+; Obj_ClearD8D3Bit6
+; -- cross-references, generated from the code --
+; Takes the address of: wMode06_State0E_D8D3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D3 bit 6 cleared (script callback)
 Obj_ClearD8D3Bit6::
     push hl                                       ; $6591
@@ -3280,6 +5056,13 @@ Obj_ClearD8D3Bit6::
     ret                                           ; $6599
 
 
+
+; ================================================================================================================
+; ObjScript_02_659A_Mode06_Printing_State08
+; -- cross-references, generated from the code --
+; Data: 103 bytes
+; Address taken by: Mode06_State06
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode06_Printing_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_659A_Mode06_Printing_State08::
@@ -3291,6 +5074,14 @@ ObjScript_02_659A_Mode06_Printing_State08::
     db $01, $20, $cc, $1f, $01, $00, $60, $7a, $62, $99, $20, $01, $20, $91, $65, $02
     db $1f, $9a, $65, $b9, $7f, $7a, $65
 
+
+; ================================================================================================================
+; Obj_CallClearD882Bit4
+; -- cross-references, generated from the code --
+; Calls: Call_HL
+; Takes the address of: wLcdcShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: calls the word at HL, then $D882 bit 4 cleared (script callback)
 Obj_CallClearD882Bit4::
     push hl                                       ; $6601
@@ -3307,6 +5098,14 @@ Obj_CallClearD882Bit4::
     ret                                           ; $6611
 
 
+
+; ================================================================================================================
+; Obj_CallSetD882Bit4
+; -- cross-references, generated from the code --
+; Calls: Call_HL
+; Takes the address of: wLcdcShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: calls the word at HL, then $D882 bit 4 set (script callback)
 Obj_CallSetD882Bit4::
     push hl                                       ; $6612
@@ -3323,6 +5122,15 @@ Obj_CallSetD882Bit4::
     ret                                           ; $6622
 
 
+
+; ================================================================================================================
+; PrintFrame_Next
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wPrintFrame_Next_D935
+; Writes: wPrintFrame_Next_D935
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D935 + 1, wrapping at 6 (script callback)
 PrintFrame_Next::
     push hl                                       ; $6623
@@ -3344,6 +5152,15 @@ jr_002_662d:
     ret                                           ; $663D
 
 
+
+; ================================================================================================================
+; PrintFrame_Prev
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA
+; Reads: wPrintFrame_Next_D935
+; Writes: wPrintFrame_Next_D935
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D935 - 1, wrapping to 5 (script callback)
 PrintFrame_Prev::
     push hl                                       ; $663E
@@ -3365,6 +5182,13 @@ jr_002_6649:
     ret                                           ; $6659
 
 
+
+; ================================================================================================================
+; Obj_SetD8D3Bit7
+; -- cross-references, generated from the code --
+; Takes the address of: wMode06_State0E_D8D3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D3 bit 7 set (script callback)
 Obj_SetD8D3Bit7::
     push hl                                       ; $665A
@@ -3375,10 +5199,26 @@ Obj_SetD8D3Bit7::
     ret                                           ; $6662
 
 
+
+; ================================================================================================================
+; ObjScript_02_6663_Mode06_Printing_State07
+; -- cross-references, generated from the code --
+; Data: binary (994 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Obj_CallClearD882Bit4; first read on the screen
 ; Mode06_Printing_State07 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_6663_Mode06_Printing_State07::
     INCBIN "data/bank_02/ObjScript_02_6663_Mode06_Printing_State07.bin" ; $6663, 994 bytes
+
+; ================================================================================================================
+; PrintFrame_Show
+; -- cross-references, generated from the code --
+; Calls: Far_CallKeepA, Stat_SetTileToggleAt27
+; Reads: wPrintFrame_Next_D935
+; Takes the address of: wMode06_State0E_D8D3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D3 bit 7 cleared, 00:1A80, PrintFrame_LoadTiles with [$D935]; runs on its screen (06:04 06:08) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 PrintFrame_Show::
@@ -3392,11 +5232,26 @@ PrintFrame_Show::
     ret                                           ; $6A58
 
 
+
+; ================================================================================================================
+; ObjScript_02_6A59_Mode06_Printing_State08
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; Address taken by: Mode06_State04, Mode06_State08, Mode06_State09
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State08
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_6A59_Mode06_Printing_State08::
     db $63, $66, $b9, $7f, $45, $6a, $54, $68, $b9, $7f, $45, $6a
 
+
+; ================================================================================================================
+; Stamp_ObjLoadSelected
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Takes the address of: wStamp_ObjPlaceOnStart_D993
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Stamp_LoadSelected, $D993 bit 1 cleared (script callback)
 Stamp_ObjLoadSelected::
     push hl                                       ; $6A65
@@ -3410,6 +5265,13 @@ Stamp_ObjLoadSelected::
     ret                                           ; $6A75
 
 
+
+; ================================================================================================================
+; Stamp_ObjSelectCategory
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Stamp_SelectCategory and Stamp_LoadWindowMapDefault (script callback)
 Stamp_ObjSelectCategory::
     push hl                                       ; $6A76
@@ -3430,6 +5292,13 @@ Stamp_ObjSelectCategory::
     ret                                           ; $6A99
 
 
+
+; ================================================================================================================
+; Stamp_ObjCursorCallback
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Stamp_CursorCallback
 Stamp_ObjCursorCallback::
     ld b, BANK(Stamp_CursorCallback)              ; $6A9A
@@ -3442,6 +5311,13 @@ Stamp_ObjCursorCallback::
     db $e0, $d4, $fa, $d8, $d9, $ea, $c4, $d9, $6f, $fa, $d9, $d9, $ea, $c5, $d9, $67
     db $37, $c9, $a3, $6a, $1e, $1f, $40, $45
 
+
+; ================================================================================================================
+; Stamp_ObjSelectCategoryB
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Stamp_SelectCategory
 Stamp_ObjSelectCategoryB::
     ld b, BANK(Stamp_SelectCategory)              ; $6ACB
@@ -3450,11 +5326,25 @@ Stamp_ObjSelectCategoryB::
     ret                                           ; $6AD3
 
 
+
+; ================================================================================================================
+; ObjScript_02_6AD4_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode05_State00
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_6AD4_Mode05_StampWindow_State06::
     db $c5, $6a, $9a, $6a, $cb, $6a
 
+
+; ================================================================================================================
+; Stamp_ObjPlaceOnStart
+; -- cross-references, generated from the code --
+; Reads: wKeysNew
+; Address taken by: Stamp_ObjWaitState06
+; ================================================================================================================
 ; C: Start ($D8D9 bit 3): copies the stamp choice $D996-$D997 into $D9AF ...; runs on its screen (05:06) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 Stamp_ObjPlaceOnStart::
@@ -3462,6 +5352,19 @@ Stamp_ObjPlaceOnStart::
     bit PADB_START, a                             ; $6ADD
     jr z, jr_002_6b20                             ; $6ADF
 
+
+; ================================================================================================================
+; Jump_002_6ae1
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, Copy_DEtoHL, Far_Call, Obj_SetCallback
+; Reads: hCopyReqSrcDstCnt, hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wKeysHeld, wKeysNew,
+;     wStamp_CursorUpdate_D996, wStamp_CursorUpdate_D997, wStamp_CursorUpdate_D9A8 (+ 4 more)
+; Writes: hCopyReqSrcDstCnt, hState, wSndSfx4, wStamp_CursorUpdate_D9A9, wStamp_CursorUpdate_D9AA,
+;     wStamp_ObjPlaceOnStart_D9AB, wStamp_ObjPlaceOnStart_D9AC, wStamp_ObjPlaceOnStart_D9AF (+ 2 more)
+; Takes the address of: hStamp_ObjPlaceOnStart_FFF0, wStamp_CursorUpdate_D998, wStamp_ObjPlaceOnStart_D993,
+;     wStamp_ObjPlaceOnStart_D9B1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_002_6ae1:
     ld a, [wStamp_CursorUpdate_D996]              ; $6AE1
     ld [wStamp_ObjPlaceOnStart_D9AF], a           ; $6AE4
@@ -3629,6 +5532,13 @@ jr_002_6bee:
     ret                                           ; $6BEE
 
 
+
+; ================================================================================================================
+; Stamp_ObjWaitState06
+; -- cross-references, generated from the code --
+; Reads: hState
+; Address taken by: Jump_002_6ae1
+; ================================================================================================================
 ; C: moves on to 02:6ADA once the state hFF8E is 6
 Stamp_ObjWaitState06::
     ldh a, [hState]                               ; $6BEF
@@ -3643,6 +5553,13 @@ jr_002_6bfb:
     ret                                           ; $6BFB
 
 
+
+; ================================================================================================================
+; Stamp_ObjStep0
+; -- cross-references, generated from the code --
+; Reads: wStamp_ObjSlideIn_D994
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: restarts the script 02:6C4A when $D994 is 0
 Stamp_ObjStep0::
     ld a, [wStamp_ObjSlideIn_D994]                ; $6BFC
@@ -3657,6 +5574,14 @@ jr_002_6c09:
     ret                                           ; $6C09
 
 
+
+; ================================================================================================================
+; Stamp_ObjClampX
+; -- cross-references, generated from the code --
+; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wStamp_ObjPlaceOnStart_D9AD, wStamp_ObjPlaceOnStart_D9AE
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: keeps the stamp x inside the photo ($D9AD); runs on its screen (05:06) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Stamp_ObjClampX::
@@ -3708,6 +5633,13 @@ jr_002_6c3b:
     ret                                           ; $6C3D
 
 
+
+; ================================================================================================================
+; ObjScript_02_6C3E_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; Address taken by: Mode05_State00
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetCallback, Object_CreateWithParam; first read on the screen
 ; Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -3718,6 +5650,17 @@ ObjScript_02_6C3E_Mode05_StampWindow_State06::
     db $01, $80, $00, $00, $16, $1f, $fc, $6b, $08, $80, $00, $00, $09, $1f, $1e, $1f
     db $ba, $7f, $3e, $6c, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; Stamp_ObjStepNot0
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205
+; Reads: hState, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F,
+;     wStamp_ObjPlaceOnStart_D9AD, wStamp_ObjPlaceOnStart_D9AE, wStamp_ObjSlideIn_D994
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Takes the address of: hScratch_ObjPlace_FFF8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: restarts the script 02:6D05 when $D994 is not 0
 Stamp_ObjStepNot0::
     ld a, [wStamp_ObjSlideIn_D994]                ; $6C86
@@ -3759,6 +5702,13 @@ jr_002_6ca2:
     ret                                           ; $6CBF
 
 
+
+; ================================================================================================================
+; Stamp_ObjAtState06
+; -- cross-references, generated from the code --
+; Reads: hState
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: restarts the script 02:6CF3 when the state is 6
 Stamp_ObjAtState06::
     ldh a, [hState]                               ; $6CC0
@@ -3773,6 +5723,13 @@ jr_002_6ccc:
     ret                                           ; $6CCC
 
 
+
+; ================================================================================================================
+; Stamp_ObjStep0B
+; -- cross-references, generated from the code --
+; Reads: wStamp_ObjSlideIn_D994
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: restarts the script 02:6CE3 when $D994 is 0
 Stamp_ObjStep0B::
     ld a, [wStamp_ObjSlideIn_D994]                ; $6CCD
@@ -3787,6 +5744,13 @@ jr_002_6cda:
     ret                                           ; $6CDA
 
 
+
+; ================================================================================================================
+; ObjScript_02_6CDB_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: 62 bytes
+; Address taken by: Mode05_State00
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetCallback, ObjCmd_Jump; first read on the screen
 ; Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -3796,6 +5760,16 @@ ObjScript_02_6CDB_Mode05_StampWindow_State06::
     db $16, $1f, $c0, $6c, $08, $80, $00, $00, $09, $1f, $01, $80, $00, $00, $16, $1f
     db $cd, $6c, $08, $80, $00, $00, $09, $1f, $db, $6c, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; Stamp_ObjSlideIn
+; -- cross-references, generated from the code --
+; Calls: Obj_ClearCallback
+; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4, wLcdcShadow
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wDoodleFromShutterbug, wLcdcShadow,
+;     wStamp_ObjSlideIn_D994
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D882 bit 2 cleared, $D994 = 1, slides in until y $F0; runs on its screen (05:06) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Stamp_ObjSlideIn::
@@ -3858,6 +5832,16 @@ jr_002_6d5c:
     ret                                           ; $6D73
 
 
+
+; ================================================================================================================
+; Stamp_ObjSlideOut
+; -- cross-references, generated from the code --
+; Calls: Obj_ClearCallback
+; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4, wLcdcShadow
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wDoodleFromShutterbug, wLcdcShadow,
+;     wStamp_ObjSlideIn_D994
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D994 = 3, slides until y $38; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code
 ; read
 Stamp_ObjSlideOut::
@@ -3921,6 +5905,13 @@ jr_002_6db8:
     ret                                           ; $6DCF
 
 
+
+; ================================================================================================================
+; ObjScript_02_6DD0_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: 54 bytes
+; Address taken by: Mode05_State00, Mode19_State00, Mode1A_State00, Mode1C_State00
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen
 ; Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -3930,6 +5921,15 @@ ObjScript_02_6DD0_Mode05_StampWindow_State06::
     db $74, $6d, $7f, $1f, $00, $00, $10, $1f, $01, $00, $1e, $1f, $d4, $6d, $09, $1f
     db $d0, $6d, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; Printing_ObjPosDelta
+; -- cross-references, generated from the code --
+; Called by: Printing_ObjMoveA, Printing_ObjMoveB
+; Calls: Mul_8x16, Obj_ClearCallback, Obj_End
+; Reads: hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wKeysHeld, wPrintIntensity
+; Writes: hCopyReqSrcDstCnt
+; ================================================================================================================
 ; C: the distance between the object position and its target; runs on its screen (06:0D) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Printing_ObjPosDelta::
@@ -3972,6 +5972,13 @@ jr_002_6e46:
     ret                                           ; $6E46
 
 
+
+; ================================================================================================================
+; Printing_ObjMoveA
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, Printing_ObjPosDelta
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: moves while the distance is not 0 (script 02:6E7F); runs on its screen (06:0D) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Printing_ObjMoveA::
@@ -3987,6 +5994,13 @@ jr_002_6e54:
     ret                                           ; $6E54
 
 
+
+; ================================================================================================================
+; Printing_ObjMoveB
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, Printing_ObjPosDelta
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: moves once the distance is 0 (script 02:6E87); runs on its screen (06:0D) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Printing_ObjMoveB::
@@ -4002,6 +6016,15 @@ jr_002_6e62:
     ret                                           ; $6E62
 
 
+
+; ================================================================================================================
+; Printing_ObjPosFromDAD6
+; -- cross-references, generated from the code --
+; Calls: Mul_8x16
+; Reads: wPrintIntensity
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: y = [$DAD6] x $CC + $18; runs on its screen (06:0D) in the core replays (port/entry_modes_kitty.csv); code read
 Printing_ObjPosFromDAD6::
     push hl                                       ; $6E63
@@ -4018,12 +6041,26 @@ Printing_ObjPosFromDAD6::
     ret                                           ; $6E78
 
 
+
+; ================================================================================================================
+; ObjScript_02_6E79_Mode06_Printing_State0D
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; Address taken by: Mode06_State0C
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen
 ; Mode06_Printing_State0D (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_6E79_Mode06_Printing_State0D::
     db $63, $6e, $02, $80, $00, $00, $16, $1f, $55, $6e, $1e, $1f, $c0, $45, $16, $1f
     db $47, $6e, $1e, $1f, $cc, $45, $79, $6e, $33, $6e, $b9, $7f
 
+
+; ================================================================================================================
+; Leftover_02_6E95
+; -- cross-references, generated from the code --
+; Data: 106 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 106 bytes (02:6E95-6EFE) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_6E95::
     db $fa, $d8, $d8, $cb, $5f, $20, $03, $c3, $12, $22, $c9, $cd, $95, $6e, $fa, $d9
@@ -4034,22 +6071,50 @@ Leftover_02_6E95::
     db $16, $1f, $a0, $6e, $1e, $1f, $78, $45, $3a, $1f, $78, $88, $16, $1f, $b6, $6e
     db $1e, $1f, $9c, $45, $df, $6e, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; ObjScript_02_6EFF_Mode06_Printing_State1F
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, ObjCmd_Jump; first read on the screen
 ; Mode06_Printing_State1F (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_6EFF_Mode06_Printing_State1F::
     db $cc, $1f, $08, $00, $70, $69, $00, $9c, $80, $00, $2f, $cc, $1f, $08, $00, $f0
     db $69, $00, $9c, $80, $00, $2f, $1e, $1f, $ff, $6e
 
+
+; ================================================================================================================
+; Obj_Ret6F19
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ret
 Obj_Ret6F19::
     ret                                           ; $6F19
 
 
+
+; ================================================================================================================
+; ObjScript_02_6F1A_Mode06_Printing_State1F
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode06_State1A
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State1F
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_6F1A_Mode06_Printing_State1F::
     db $ff, $6e, $19, $6f, $b9, $7f
 
+
+; ================================================================================================================
+; Printing_ObjSpeedFromD939
+; -- cross-references, generated from the code --
+; Reads: wMode06_State1A_D939, wMode06_State1A_D93A
+; Writes: hCopyReqSrcDstCnt
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFCB-hFFCC = $D939-$D93A (script callback)
 Printing_ObjSpeedFromD939::
     push hl                                       ; $6F20
@@ -4062,11 +6127,26 @@ Printing_ObjSpeedFromD939::
     ret                                           ; $6F2D
 
 
+
+; ================================================================================================================
+; ObjScript_02_6F2E_Mode06_Printing_State1F
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetPos, ObjCmd_Jump; first read on the screen Mode06_Printing_State1F
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_6F2E_Mode06_Printing_State1F::
     db $3a, $1f, $cc, $14, $20, $6f, $1e, $1f, $08, $46
 
+
+; ================================================================================================================
+; AppleGame_ObjKeys
+; -- cross-references, generated from the code --
+; Reads: hMode07_StateTable_FFD2, wKeysNew
+; Writes: hCopyReqSrcDstCnt, hObject_RunAll_FFC9, hObject_RunAll_FFCA
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: B ($D8D9 bit 1) stops the object (speed 0), ... (the falling-fruit game while printing); runs on its screen
 ; (06:1B) in the core replays (port/entry_modes_kitty.csv); code read
 AppleGame_ObjKeys::
@@ -4102,6 +6182,13 @@ jr_002_6f5f:
     ret                                           ; $6F5F
 
 
+
+; ================================================================================================================
+; ObjScript_02_6F60_Mode06_Printing_State1F
+; -- cross-references, generated from the code --
+; Data: 62 bytes
+; Address taken by: Mode06_State1A
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen
 ; Mode06_Printing_State1F (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_6F60_Mode06_Printing_State1F::
@@ -4110,6 +6197,14 @@ ObjScript_02_6F60_Mode06_Printing_State1F::
     db $dc, $6f, $08, $80, $34, $5e, $08, $80, $70, $5e, $08, $80, $cc, $5e, $08, $80
     db $d8, $5d, $1e, $1f, $76, $6f, $16, $1f, $a8, $6f, $1e, $1f, $00, $46
 
+
+; ================================================================================================================
+; AppleGame_ObjSetD886
+; -- cross-references, generated from the code --
+; Called by: AppleGame_ObjCatch, PrintGame_ObjCheckLanded
+; Reads: hMode07_StateTable_FFD2
+; Writes: wScxShadow
+; ================================================================================================================
 ; C: $D886 = $49 - hFFD2; runs on its screen (06:1B) in the core replays (port/entry_modes_kitty.csv); code read
 AppleGame_ObjSetD886::
     ldh a, [hMode07_StateTable_FFD2]              ; $6F9E
@@ -4119,6 +6214,14 @@ AppleGame_ObjSetD886::
     ret                                           ; $6FA7
 
 
+
+; ================================================================================================================
+; AppleGame_ObjFruitKind
+; -- cross-references, generated from the code --
+; Reads: hMode07_StateTable_FFD2
+; Writes: hCopyReqSrcDstCnt, wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: by the frame hFFD2 ($C0, $C1, $C2 ...); runs on its screen (06:20) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 AppleGame_ObjFruitKind::
@@ -4148,6 +6251,15 @@ jr_002_6fc7:
     ret                                           ; $6FC7
 
 
+
+; ================================================================================================================
+; AppleGame_ObjCatch
+; -- cross-references, generated from the code --
+; Calls: AppleGame_ObjSetD886, Call_000_2205
+; Reads: hCopyReqSrcDstCnt, hMode07_StateTable_FFD2, wKeysNew
+; Writes: hCopyReqSrcDstCnt, wMode07_StateTable_D8E0, wSndSfx3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: A ($D8D9 bit 0): sound $03 on channel 2 ...; runs on its screen (06:1B) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 AppleGame_ObjCatch::
@@ -4207,6 +6319,13 @@ jr_002_701d:
     ret                                           ; $701D
 
 
+
+; ================================================================================================================
+; Obj_ClearD8E0_C
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = 0
 Obj_ClearD8E0_C::
     xor a                                         ; $701E
@@ -4214,11 +6333,27 @@ Obj_ClearD8E0_C::
     ret                                           ; $7022
 
 
+
+; ================================================================================================================
+; ObjScript_02_7023_Mode06_Printing_State1F
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode06_State1A
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State1F
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_7023_Mode06_Printing_State1F::
     db $6c, $6f, $b9, $7f, $1e, $70
 
+
+; ================================================================================================================
+; PrintGame_ObjCheckLanded
+; -- cross-references, generated from the code --
+; Calls: AppleGame_ObjSetD886
+; Reads: hMode07_StateTable_FFD2
+; Writes: hCopyReqSrcDstCnt, wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the falling fruit at the bottom (hFFD2 = $D0 / $D1): $D8E0 = 8, speed 0, callback cleared; first run in the core
 ; replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06
 ; states $23 / $24); code read
@@ -4244,6 +6379,13 @@ jr_002_7043:
     ret                                           ; $7043
 
 
+
+; ================================================================================================================
+; ObjScript_02_7044_Mode06_Printing_State1F
+; -- cross-references, generated from the code --
+; Data: 34 bytes
+; Address taken by: Call_002_7066, Mode06_State1A, Mode06_State23, Mode1B_State00
+; ================================================================================================================
 ; C: read in the runs by PrintGame_ObjCheckLanded, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode06_Printing_State1F (trace/read_screens_kitty*.npz)
 ObjScript_02_7044_Mode06_Printing_State1F::
@@ -4251,6 +6393,16 @@ ObjScript_02_7044_Mode06_Printing_State1F::
     db $b9, $7f, $1e, $70, $3a, $1f, $08, $10, $1e, $1f, $14, $46, $58, $70, $b9, $7f
     db $b9, $7f
 
+
+; ================================================================================================================
+; Call_002_7066
+; -- cross-references, generated from the code --
+; Called by: Call_002_7066
+; Calls: Call_002_7066, Far_CallKeepA, Obj_GetSpriteBC, Obj_SetSpriteBC
+; Reads: hStamp_ObjSlideIn_FFD4, wMode06_State23_D94F
+; Writes: hExchange_ObjFollowD9FD_FFD8, wMode06_State23_D94F
+; Takes the address of: hStamp_ObjPlaceOnStart_FFF0
+; ================================================================================================================
 Call_002_7066:
     ld hl, hStamp_ObjPlaceOnStart_FFF0            ; $7066
     add hl, bc                                    ; $7069
@@ -4294,6 +6446,13 @@ Call_002_7066:
 
     db $04
 
+
+; ================================================================================================================
+; ObjScript_02_70A8_Mode06_Printing_State24
+; -- cross-references, generated from the code --
+; Data: 54 bytes
+; Address taken by: PrintGame_ObjFall
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_JumpByByte, PrintGame_ObjCheckLanded, Img_ExpandThumb; first read on the screen
 ; Mode06_Printing_State24 (trace/read_screens_kitty*.npz)
 ObjScript_02_70A8_Mode06_Printing_State24::
@@ -4302,6 +6461,14 @@ ObjScript_02_70A8_Mode06_Printing_State24::
     db $88, $46, $7c, $46, $7c, $46, $7c, $46, $70, $46, $70, $46, $70, $46, $70, $46
     db $b4, $70, $6d, $70, $b9, $7f
 
+
+; ================================================================================================================
+; PrintGame_ObjCheckCatch
+; -- cross-references, generated from the code --
+; Called by: PrintGame_ObjFall
+; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wPrintGame_ObjCheckCatch_D94D,
+;     wPrintGame_ObjCheckCatch_D94E
+; ================================================================================================================
 ; C: is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays of tools/kitty_core_paths.py
 ; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_ObjCheckCatch::
@@ -4337,6 +6504,12 @@ jr_002_7102:
     ret                                           ; $7103
 
 
+
+; ================================================================================================================
+; PrintGame_AddGravity
+; -- cross-references, generated from the code --
+; Called by: PrintGame_ObjFall
+; ================================================================================================================
 ; C: BC + $20 (the fall speed grows); first run in the core replays of tools/kitty_core_paths.py
 ; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_AddGravity::
@@ -4347,6 +6520,12 @@ PrintGame_AddGravity::
     ret                                           ; $710A
 
 
+
+; ================================================================================================================
+; PrintGame_ClampSpeed
+; -- cross-references, generated from the code --
+; Called by: PrintGame_ObjFall
+; ================================================================================================================
 ; C: BC kept between -$180 and +$180; first run in the core replays of tools/kitty_core_paths.py
 ; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_ClampSpeed::
@@ -4370,6 +6549,16 @@ jr_002_7118:
     ret                                           ; $7120
 
 
+
+; ================================================================================================================
+; PrintGame_ObjFall
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, Obj_End, Obj_GetSpriteBC, Obj_SetSpriteBC, Object_CreateWithParam, PrintGame_AddGravity,
+;     PrintGame_ClampSpeed, PrintGame_ObjCheckCatch
+; Reads: hExchange_ObjFollowD9FD_FFD8, hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Writes: hExchange_ObjFollowD9FD_FFD8, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wSndSfx1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: per-frame fall: speed + gravity, clamped; at y $78 the fruit bounces (hFFD8 counts the bounces up to 3); first
 ; run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit
 ; game, mode $06 states $23 / $24); code read
@@ -4428,6 +6617,15 @@ jr_002_7174:
     ret                                           ; $7174
 
 
+
+; ================================================================================================================
+; PrintGame_ObjRandomStart
+; -- cross-references, generated from the code --
+; Calls: Rng_Next
+; Reads: wPrintGame_SaveKittyPos_D94C
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: a random start: x = [$D94C] + rnd(0-$7F) + $10, y = $28 + rnd(0-$0F); first run in the core replays of
 ; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
@@ -4449,6 +6647,13 @@ PrintGame_ObjRandomStart::
     ret                                           ; $718F
 
 
+
+; ================================================================================================================
+; ObjScript_02_7190_Mode06_Printing_State24
+; -- cross-references, generated from the code --
+; Data: 90 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_JumpRandom, Object_CreateWithParam; first read on the screen
 ; Mode06_Printing_State24 (trace/read_screens_kitty*.npz)
 ObjScript_02_7190_Mode06_Printing_State24::
@@ -4459,6 +6664,13 @@ ObjScript_02_7190_Mode06_Printing_State24::
     db $a0, $46, $10, $1f, $1e, $00, $02, $1f, $90, $71, $b9, $7f, $b9, $7f, $30, $20
     db $d8, $71, $10, $1f, $28, $00, $1e, $1f, $de, $71
 
+
+; ================================================================================================================
+; PrintGame_ObjEndIfNoneLeft
+; -- cross-references, generated from the code --
+; Reads: wMode06_State10_D950
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Obj_End when no fruit is left ([$D950] = 0); first run in the core replays of tools/kitty_core_paths.py
 ; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_ObjEndIfNoneLeft::
@@ -4469,15 +6681,35 @@ PrintGame_ObjEndIfNoneLeft::
     ret                                           ; $71F1
 
 
+
+; ================================================================================================================
+; ObjScript_02_71F2_Mode06_Printing_State24
+; -- cross-references, generated from the code --
+; Data: binary (339 bytes, INCBIN)
+; Address taken by: Mode06_State23, Mode1B_State00
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, Vram_CopyHBlank; first read on the screen
 ; Mode06_Printing_State24 (trace/read_screens_kitty*.npz)
 ObjScript_02_71F2_Mode06_Printing_State24::
     INCBIN "data/bank_02/ObjScript_02_71F2_Mode06_Printing_State24.bin" ; $71F2, 339 bytes
+
+; ================================================================================================================
+; ObjScript_02_7345_Mode06_Printing_State24
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode06_State23, Mode1B_State00
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State24
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_7345_Mode06_Printing_State24::
     db $0a, $72, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; Obj_ScriptNop
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: push hl / pop hl, carry set: a script command that does nothing; first run in the core replays of
 ; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
@@ -4488,6 +6720,13 @@ Obj_ScriptNop::
     ret                                           ; $734E
 
 
+
+; ================================================================================================================
+; ObjScript_02_734F_Mode06_Printing_State2A
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Address taken by: Mode06_State23
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen
 ; Mode06_Printing_State2A (trace/read_screens_kitty*.npz)
 ObjScript_02_734F_Mode06_Printing_State2A::
@@ -4496,6 +6735,13 @@ ObjScript_02_734F_Mode06_Printing_State2A::
     db $09, $1f, $f0, $44, $fe, $10, $20, $fa, $fa, $4c, $d9, $e0, $43, $c9, $c9, $5f
     db $73, $61, $73, $6d, $73
 
+
+; ================================================================================================================
+; Obj_GetSpeed
+; -- cross-references, generated from the code --
+; Called by: Call_002_7570, PrintGame_ObjKitty, PrintGame_ObjKittyJumpStep, PrintGame_SaveKittyPos
+; Reads: hCopyReqSrcDstCnt
+; ================================================================================================================
 ; C: BC = hFFCB-hFFCC; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the
 ; prints that end with the fruit game, mode $06 states $23 / $24); code read
 Obj_GetSpeed::
@@ -4506,6 +6752,14 @@ Obj_GetSpeed::
     ret                                           ; $737A
 
 
+
+; ================================================================================================================
+; PrintGame_ClampX
+; -- cross-references, generated from the code --
+; Called by: Call_002_7570, PrintGame_ObjKitty, PrintGame_ObjKittyJumpStep, PrintGame_SaveKittyPos
+; Reads: hMode07_StateTable_FFD2
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD1, hMode07_StateTable_FFD2
+; ================================================================================================================
 ; C: Kitty kept between x $08 and $98 (the fraction cleared at the edges); first run in the core replays of
 ; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
@@ -4538,6 +6792,13 @@ jr_002_739b:
     ret                                           ; $73A1
 
 
+
+; ================================================================================================================
+; Obj_GetSpriteBC
+; -- cross-references, generated from the code --
+; Called by: Call_002_7066, Call_002_7570, PrintGame_ObjFall
+; Reads: hCopyReqSrcDstCnt
+; ================================================================================================================
 ; C: BC = hFFCD-hFFCE; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the
 ; prints that end with the fruit game, mode $06 states $23 / $24); code read
 Obj_GetSpriteBC::
@@ -4548,6 +6809,13 @@ Obj_GetSpriteBC::
     ret                                           ; $73A8
 
 
+
+; ================================================================================================================
+; Obj_SetSpriteBC
+; -- cross-references, generated from the code --
+; Called by: Call_002_7066, Call_002_7570, PrintGame_ObjFall, PrintGame_ObjKittyJump
+; Writes: hCopyReqSrcDstCnt
+; ================================================================================================================
 ; C: hFFCD-hFFCE = BC; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the
 ; prints that end with the fruit game, mode $06 states $23 / $24); code read
 Obj_SetSpriteBC::
@@ -4558,6 +6826,12 @@ Obj_SetSpriteBC::
     ret                                           ; $73AF
 
 
+
+; ================================================================================================================
+; Call_002_73b0
+; -- cross-references, generated from the code --
+; Called by: PrintGame_ObjKitty
+; ================================================================================================================
 Call_002_73b0:
     bit 7, b                                      ; $73B0
     jr z, jr_002_73bd                             ; $73B2
@@ -4579,6 +6853,14 @@ jr_002_73bd:
     ret                                           ; $73C5
 
 
+
+; ================================================================================================================
+; PrintGame_SpeedFromKeys
+; -- cross-references, generated from the code --
+; Called by: PrintGame_ObjKitty, PrintGame_SaveKittyPos
+; Reads: wKeysHeld
+; Takes the address of: hScratch_ObjPlace_FFF8, hStamp_ObjPlaceOnStart_FFF0
+; ================================================================================================================
 ; C: Left / Right held ($D8D8 bits 5 / 4): the speed BC - 8 / + 8, kept in range; first run in the core replays of
 ; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
@@ -4645,6 +6927,14 @@ jr_002_7400:
     db $09, $d0, $01, $80, $01, $c9, $cb, $78, $28, $09, $21, $80, $01, $09, $d8, $01
     db $80, $fe, $c9, $21, $80, $fe, $09, $d0, $01, $80, $01, $c9
 
+
+; ================================================================================================================
+; Call_002_7430
+; -- cross-references, generated from the code --
+; Called by: Call_002_7570, PrintGame_ObjKittyJumpStep
+; Reads: wKeysHeld
+; Takes the address of: hStamp_ObjPlaceOnStart_FFF0
+; ================================================================================================================
 Call_002_7430:
     ld a, [wKeysHeld]                             ; $7430
     bit PADB_LEFT, a                              ; $7433
@@ -4673,6 +6963,15 @@ jr_002_744c:
     ret                                           ; $744C
 
 
+
+; ================================================================================================================
+; PrintGame_SaveKittyPos
+; -- cross-references, generated from the code --
+; Called by: Call_002_7570, PrintGame_ObjKitty, PrintGame_ObjKittyJumpStep, PrintGame_SaveKittyPos
+; Calls: Call_000_2205, Obj_GetSpeed, PrintGame_ClampX, PrintGame_SaveKittyPos, PrintGame_SpeedFromKeys
+; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wKeysNew
+; Writes: wPrintGame_ObjCheckCatch_D94D, wPrintGame_ObjCheckCatch_D94E, wPrintGame_SaveKittyPos_D94C, wSndSfx1
+; ================================================================================================================
 ; C: Kitty position into $D94D / $D94E, and [$D94C] = x - $50 kept in 0-$5F (where the next fruit falls); first run in
 ; the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game,
 ; mode $06 states $23 / $24); code read
@@ -4745,6 +7044,16 @@ jr_002_74aa:
     ret                                           ; $74AA
 
 
+
+; ================================================================================================================
+; PrintGame_ObjKitty
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, Call_002_73b0, Obj_GetSpeed, PrintGame_ClampX, PrintGame_SaveKittyPos,
+;     PrintGame_SpeedFromKeys
+; Reads: wKeysHeld, wKeysNew
+; Writes: wSndSfx1
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Kitty: speed from the keys, x clamped, position saved; A ($D8D9 bit 0) jumps (sound $3A on channel 1, script
 ; 02:7686); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end
 ; with the fruit game, mode $06 states $23 / $24); code read
@@ -4882,6 +7191,16 @@ jr_002_756f:
     ret                                           ; $756F
 
 
+
+; ================================================================================================================
+; Call_002_7570
+; -- cross-references, generated from the code --
+; Called by: Call_002_7570
+; Calls: Call_000_2205, Call_002_7430, Call_002_7570, Obj_GetSpeed, Obj_GetSpriteBC, Obj_SetSpriteBC,
+;     PrintGame_ClampX, PrintGame_SaveKittyPos
+; Reads: hStamp_ObjSlideIn_FFD4, wKeysHeld
+; Writes: hStamp_ObjSlideIn_FFD4
+; ================================================================================================================
 Call_002_7570:
     ld hl, $0040                                  ; $7570
     add hl, bc                                    ; $7573
@@ -4943,12 +7262,26 @@ jr_002_75c2:
     ld de, $760e                                  ; $75CF
     call Call_000_2205                            ; $75D2
 
+
+; ================================================================================================================
+; PrintGame_ObjKittyJump
+; -- cross-references, generated from the code --
+; Jumped to from: Call_002_7570
+; Calls: Obj_SetSpriteBC
+; ================================================================================================================
 ; C: object callback of Kitty's jump in the fruit game (script 02:7686, started by A in PrintGame_ObjKitty):
 ; Obj_SetSpriteBC, then the rest of PrintGame_ObjKittyJumpStep; first run in the core path album_print_fruit_A
 ; (tools/kitty_core_paths.py, 2026-11-15); code read
 PrintGame_ObjKittyJump::
     call Obj_SetSpriteBC                          ; $75D5
 
+
+; ================================================================================================================
+; PrintGame_ObjKittyJumpStep
+; -- cross-references, generated from the code --
+; Calls: Call_002_7430, Obj_GetSpeed, PrintGame_ClampX, PrintGame_SaveKittyPos
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the jump step: Obj_GetSpeed, 02:7430, PrintGame_ClampX, PrintGame_SaveKittyPos (the moves of PrintGame_ObjKitty
 ; without the keys), ret; first run in the core path album_print_fruit_A (2026-11-15); code read
 PrintGame_ObjKittyJumpStep::
@@ -4959,6 +7292,13 @@ PrintGame_ObjKittyJumpStep::
     ret                                           ; $75E4
 
 
+
+; ================================================================================================================
+; Obj_SetD94D
+; -- cross-references, generated from the code --
+; Writes: wPrintGame_ObjCheckCatch_D94D, wPrintGame_ObjCheckCatch_D94E
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D94D = $80, $D94E = $78 (not run in the core)
 Obj_SetD94D::
     ld a, $80                                     ; $75E5
@@ -4968,10 +7308,24 @@ Obj_SetD94D::
     ret                                           ; $75EF
 
 
+
+; ================================================================================================================
+; ObjScript_02_75F0_Mode06_Printing_State24
+; -- cross-references, generated from the code --
+; Data: binary (309 bytes, INCBIN)
+; Address taken by: Mode06_State23, Mode1B_State00
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Jump, ObjCmd_SetCallback; first read on the screen
 ; Mode06_Printing_State24 (trace/read_screens_kitty*.npz)
 ObjScript_02_75F0_Mode06_Printing_State24::
     INCBIN "data/bank_02/ObjScript_02_75F0_Mode06_Printing_State24.bin" ; $75F0, 309 bytes
+
+; ================================================================================================================
+; ObjScript_02_7725_PrintGame_ShowResult
+; -- cross-references, generated from the code --
+; Data: 110 bytes
+; Address taken by: PrintGame_ShowResult
+; ================================================================================================================
 ; C: named by the code of PrintGame_ShowResult (02:77CF); read in the runs by Object_RunAll, Img_ExpandThumb,
 ; ObjCmd_Jump; first read on the screen Mode06_Printing_State2A (trace/read_screens_kitty*.npz)
 ObjScript_02_7725_PrintGame_ShowResult::
@@ -4985,6 +7339,16 @@ ObjScript_02_7725_PrintGame_ShowResult::
 
     db $06, $80, $bc, $63, $f0, $80, $9c, $63, $1e, $1f, $77, $77
 
+
+; ================================================================================================================
+; PrintGame_ShowResult
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Reads: wMode06_State23_D94F
+; Writes: wPrintGameRecord
+; Takes the address of: wMode06_State0A_D896, wPrintGameRecord
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the apples caught [$D94F] against the record [$DAD8] (Counters_Load first): a new record, 50 or more, 30 or more,
 ; or less pick the message (02:7777 ...); first run in the core replays of tools/kitty_core_paths.py
 ; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states ...
@@ -5037,11 +7401,27 @@ jr_002_77d4:
 
     db $21, $67, $77, $37, $c9
 
+
+; ================================================================================================================
+; ObjScript_02_77DE_Mode06_Printing_State2A
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Mode06_State23
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen
 ; Mode06_Printing_State2A (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_77DE_Mode06_Printing_State2A::
     db $3a, $1f, $50, $78, $93, $77, $de, $77, $b9, $7f, $b9, $7f, $1e, $1f, $4c, $48
 
+
+; ================================================================================================================
+; AlbumText_ObjCursor
+; -- cross-references, generated from the code --
+; Reads: wAlbumText_CursorUpdate_D98C, wStamp_ObjSlideIn_D994
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: in step 2 ($D994) follows the text cursor $D98C, else hidden at y $A0; runs in the album text window (mode $03
 ; state $0B)
 AlbumText_ObjCursor::
@@ -5079,6 +7459,13 @@ jr_002_781c:
     ret                                           ; $781C
 
 
+
+; ================================================================================================================
+; AlbumText_ObjCursor_Tbl781D
+; -- cross-references, generated from the code --
+; Data: 54 bytes
+; Address taken by: AlbumText_ObjCursor
+; ================================================================================================================
 ; C: named by the code of AlbumText_ObjCursor (02:7802); read in the runs by AlbumText_ObjCursor; first read on the
 ; screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz)
 AlbumText_ObjCursor_Tbl781D::
@@ -5087,16 +7474,38 @@ AlbumText_ObjCursor_Tbl781D::
     db $80, $20, $90, $20, $10, $38, $20, $38, $30, $38, $40, $38, $50, $38, $60, $38
     db $70, $38, $80, $38, $90, $38
 
+
+; ================================================================================================================
+; Obj_Ret7853
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ret
 Obj_Ret7853::
     ret                                           ; $7853
 
 
+
+; ================================================================================================================
+; ObjScript_02_7854_Mode03_ViewAlbum_State0B
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode03_State0A
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State0B
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_7854_Mode03_ViewAlbum_State0B::
     db $ea, $77, $ee, $77, $53, $78
 
+
+; ================================================================================================================
+; AlbumText_ObjSlideIn
+; -- cross-references, generated from the code --
+; Calls: Obj_ClearCallback
+; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wStamp_ObjSlideIn_D994, wWyShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D994 = 1, slides in until y $F0; runs on its screen (03:0B) in the core replays (port/entry_modes_kitty.csv);
 ; code read
 AlbumText_ObjSlideIn::
@@ -5156,6 +7565,15 @@ jr_002_7895:
     ret                                           ; $78AC
 
 
+
+; ================================================================================================================
+; AlbumText_ObjSlideOut
+; -- cross-references, generated from the code --
+; Calls: Obj_ClearCallback
+; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wStamp_ObjSlideIn_D994, wWyShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D994 = 3, slides until y $38; runs on its screen (03:0B) in the core replays (port/entry_modes_kitty.csv); code
 ; read
 AlbumText_ObjSlideOut::
@@ -5216,6 +7634,13 @@ jr_002_78e9:
     ret                                           ; $7900
 
 
+
+; ================================================================================================================
+; ObjScript_02_7901_Mode03_ViewAlbum_State0B
+; -- cross-references, generated from the code --
+; Data: 58 bytes
+; Address taken by: Mode03_State0A
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_Sound; first read on the screen
 ; Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_7901_Mode03_ViewAlbum_State0B::
@@ -5224,6 +7649,13 @@ ObjScript_02_7901_Mode03_ViewAlbum_State0B::
     db $31, $00, $16, $1f, $ad, $78, $7f, $1f, $00, $00, $10, $1f, $01, $00, $1e, $1f
     db $05, $79, $09, $1f, $01, $79, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; AlbumText_ObjCursorCallback
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Cursor_Callback61FF
 AlbumText_ObjCursorCallback::
     ld b, BANK(Cursor_Callback61FF)               ; $793B
@@ -5232,6 +7664,14 @@ AlbumText_ObjCursorCallback::
     ret                                           ; $7943
 
 
+
+; ================================================================================================================
+; AlbumText_ObjPosFromD990
+; -- cross-references, generated from the code --
+; Reads: wAlbumText_CursorUpdate_D991, wAlbumText_ObjPosFromD990
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD2 / hFFD4 = $D990 / $D991, HL = 02:4858 (script callback)
 AlbumText_ObjPosFromD990::
     ld a, [wAlbumText_ObjPosFromD990]             ; $7944
@@ -5243,11 +7683,25 @@ AlbumText_ObjPosFromD990::
     ret                                           ; $7952
 
 
+
+; ================================================================================================================
+; ObjScript_02_7953_Mode03_ViewAlbum_State0B
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll; first read on the screen Mode03_ViewAlbum_State0B
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_7953_Mode03_ViewAlbum_State0B::
     db $44, $79, $1e, $1f, $40, $45
 
+
+; ================================================================================================================
+; AlbumText_ObjLoadGlyphPage
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Text_LoadBigGlyphPage
 AlbumText_ObjLoadGlyphPage::
     ld b, BANK(Text_LoadBigGlyphPage)             ; $7959
@@ -5256,6 +7710,13 @@ AlbumText_ObjLoadGlyphPage::
     ret                                           ; $7961
 
 
+
+; ================================================================================================================
+; ObjScript_02_7962_Mode0A_NameCard_State01
+; -- cross-references, generated from the code --
+; Data: 55 bytes
+; Address taken by: Mode03_State0A
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode0A_NameCard_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_7962_Mode0A_NameCard_State01::
@@ -5264,6 +7725,13 @@ ObjScript_02_7962_Mode0A_NameCard_State01::
     db $8b, $30, $02, $00, $99, $79, $02, $00, $cc, $1f, $08, $00, $90, $c6, $b0, $8b
     db $30, $02, $00, $1e, $1f, $68, $79
 
+
+; ================================================================================================================
+; Obj_SetD98B
+; -- cross-references, generated from the code --
+; Writes: wPrint_LoadItemPicture_D98B
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D98B = the next byte, skip one (script callback)
 Obj_SetD98B::
     ld a, [hl+]                                   ; $7999
@@ -5279,6 +7747,13 @@ jr_002_799f:
     ret                                           ; $79A3
 
 
+
+; ================================================================================================================
+; Obj_EndOnA
+; -- cross-references, generated from the code --
+; Reads: wKeysNew
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ends on A ($D8D9 bit 0)
 Obj_EndOnA::
     ld a, [wKeysNew]                              ; $79A4
@@ -5292,6 +7767,13 @@ jr_002_79ae:
     ret                                           ; $79AE
 
 
+
+; ================================================================================================================
+; Obj_ClearD98B
+; -- cross-references, generated from the code --
+; Writes: wPrint_LoadItemPicture_D98B
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D98B = 0
 Obj_ClearD98B::
     xor a                                         ; $79AF
@@ -5299,11 +7781,25 @@ Obj_ClearD98B::
     ret                                           ; $79B3
 
 
+
+; ================================================================================================================
+; ObjScript_02_79B4_Mode0A_NameCard_State01
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode0A_State00, Mode0A_State02
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0A_NameCard_State01
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_79B4_Mode0A_NameCard_State01::
     db $68, $79, $a4, $79, $af, $79
 
+
+; ================================================================================================================
+; NameCard_ObjCursorCallback
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Menu06_CursorCallback
 NameCard_ObjCursorCallback::
     ld b, BANK(Menu06_CursorCallback)             ; $79BA
@@ -5312,6 +7808,13 @@ NameCard_ObjCursorCallback::
     ret                                           ; $79C2
 
 
+
+; ================================================================================================================
+; NameCard_ObjCursorPlace
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: NameCardEdit_CursorPlace (script callback)
 NameCard_ObjCursorPlace::
     ld b, BANK(NameCardEdit_CursorPlace)          ; $79C3
@@ -5321,12 +7824,26 @@ NameCard_ObjCursorPlace::
     ret                                           ; $79CC
 
 
+
+; ================================================================================================================
+; ObjScript_02_79CD_Mode0B_NameCardEdit_State10
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Mode0B_State00, Mode0B_State01, Mode0B_State0F
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetFrac; first read on the screen
 ; Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
 ObjScript_02_79CD_Mode0B_NameCardEdit_State10::
     db $65, $1f, $81, $47, $16, $1f, $ba, $79, $c3, $79, $cd, $79, $b9, $7f, $b2, $4d
 
+
+; ================================================================================================================
+; NameCardEdit_ObjFieldPos
+; -- cross-references, generated from the code --
+; Reads: wNameCardEdit_PhotoCursorUpdate_D97E
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the position of field [$D97E] from 02:7A6B; runs on its screen (0B:04) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 NameCardEdit_ObjFieldPos::
@@ -5343,11 +7860,27 @@ NameCardEdit_ObjFieldPos::
     ret                                           ; $79ED
 
 
+
+; ================================================================================================================
+; ObjScript_02_79EE_Mode0B_NameCardEdit_State04
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll; first read on the screen Mode0B_NameCardEdit_State04
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_79EE_Mode0B_NameCardEdit_State04::
     db $dd, $79
 
+
+; ================================================================================================================
+; NameCardEdit_ObjFieldTick
+; -- cross-references, generated from the code --
+; Reads: wNameCardEdit_PhotoCursorUpdate_D97E, wNameCardEdit_PhotoCursorUpdate_D97F, wStamp_ObjSlideIn_D994
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ends at step 0 ($D994); else follows field [$D97E]; runs on its screen (0B:04) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 NameCardEdit_ObjFieldTick::
@@ -5397,6 +7930,14 @@ jr_002_7a34:
     ret                                           ; $7A34
 
 
+
+; ================================================================================================================
+; ObjScript_02_7A35_NameCardEdit_ObjFieldTick
+; -- cross-references, generated from the code --
+; Data: 70 bytes
+; Address taken by: Mode0B_State03, Mode0B_State07, Mode0B_State09, Mode0B_State0B, Mode0B_State0D,
+;     NameCardEdit_ObjFieldPos, NameCardEdit_ObjFieldTick
+; ================================================================================================================
 ; C: named by the code of NameCardEdit_ObjFieldTick (02:7A00); read in the runs by NameCardEdit_ObjFieldTick,
 ; NameCardEdit_ObjFieldPos, Object_CreateWithParam; first read on the screen Mode0B_NameCardEdit_State08
 ; (trace/read_screens_kitty*.npz)
@@ -5407,6 +7948,15 @@ ObjScript_02_7A35_NameCardEdit_ObjFieldTick::
     db $7c, $3d, $84, $3d, $94, $3d, $dc, $48, $d0, $48, $d0, $48, $d0, $48, $d0, $48
     db $ee, $79, $f0, $79, $b9, $7f
 
+
+; ================================================================================================================
+; NameCardEdit_ObjSlideIn
+; -- cross-references, generated from the code --
+; Calls: Obj_ClearCallback
+; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wStamp_ObjSlideIn_D994, wWyShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D994 = 1, slides in until y $F0; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv);
 ; code read
 NameCardEdit_ObjSlideIn::
@@ -5466,6 +8016,15 @@ jr_002_7ab6:
     ret                                           ; $7ACD
 
 
+
+; ================================================================================================================
+; NameCardEdit_ObjSlideOut
+; -- cross-references, generated from the code --
+; Calls: Obj_End
+; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wStamp_ObjSlideIn_D994, wWyShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D994 = 3, slides until y $38; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code
 ; read
 NameCardEdit_ObjSlideOut::
@@ -5526,6 +8085,13 @@ jr_002_7b0a:
     ret                                           ; $7B21
 
 
+
+; ================================================================================================================
+; ObjScript_02_7B22_Mode0B_NameCardEdit_State04
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Address taken by: Mode0B_State03, Mode0B_State07, Mode0B_State09, Mode0B_State0B, Mode0B_State0D
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_Sound; first read on the screen
 ; Mode0B_NameCardEdit_State04 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -5535,6 +8101,13 @@ ObjScript_02_7B22_Mode0B_NameCardEdit_State04::
     db $7a, $7f, $1f, $00, $00, $10, $1f, $01, $00, $09, $1f, $22, $7b, $b9, $7f, $b9
     db $7f
 
+
+; ================================================================================================================
+; NameCardEdit_ObjPhotoCursor
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: NameCardEdit_PhotoCursorCallback
 NameCardEdit_ObjPhotoCursor::
     ld b, BANK(NameCardEdit_PhotoCursorCallback)  ; $7B53
@@ -5546,6 +8119,14 @@ NameCardEdit_ObjPhotoCursor::
     db $fa, $7e, $d9, $a7, $20, $05, $21, $6c, $48, $37, $c9, $21, $58, $48, $37, $c9
     db $5c, $7b
 
+
+; ================================================================================================================
+; NameCardEdit_ObjLoadField
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = 0, NameCardEdit_LoadFieldGlyphs
 NameCardEdit_ObjLoadField::
     xor a                                         ; $7B6E
@@ -5556,6 +8137,13 @@ NameCardEdit_ObjLoadField::
     ret                                           ; $7B7A
 
 
+
+; ================================================================================================================
+; ObjScript_02_7B7B_Mode0B_NameCardEdit_State10
+; -- cross-references, generated from the code --
+; Data: 54 bytes
+; Address taken by: Mode0B_State03, Mode0B_State07, Mode0B_State09, Mode0B_State0B, Mode0B_State0D
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -5565,6 +8153,14 @@ ObjScript_02_7B7B_Mode0B_NameCardEdit_State10::
     db $60, $c4, $b0, $8b, $30, $02, $00, $cc, $1f, $08, $00, $90, $c6, $b0, $8b, $30
     db $02, $00, $1e, $1f, $8c, $7b
 
+
+; ================================================================================================================
+; Obj_EndOnD8E0Bit0
+; -- cross-references, generated from the code --
+; Calls: Obj_ClearCallback
+; Reads: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: when $D8E0 bit 0 is set: hidden and the script 02:7FC0
 Obj_EndOnD8E0Bit0::
     ld a, [wMode07_StateTable_D8E0]               ; $7BB1
@@ -5580,11 +8176,25 @@ jr_002_7bc1:
     ret                                           ; $7BC1
 
 
+
+; ================================================================================================================
+; ObjScript_02_7BC2_Mode0B_NameCardEdit_State10
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode0B_State00, Mode0B_State01, Mode0B_State0F
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0B_NameCardEdit_State10
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_7BC2_Mode0B_NameCardEdit_State10::
     db $81, $7b, $b1, $7b, $b9, $7f
 
+
+; ================================================================================================================
+; Obj_KeyMaskStepCallback
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Obj_KeyMaskStep
 Obj_KeyMaskStepCallback::
     ld b, BANK(Obj_KeyMaskStep)                   ; $7BC8
@@ -5593,21 +8203,52 @@ Obj_KeyMaskStepCallback::
     ret                                           ; $7BD0
 
 
+
+; ================================================================================================================
+; ObjScript_02_7BD1_Mode0B_NameCardEdit_State10
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll; first read on the screen Mode0B_NameCardEdit_State10
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_7BD1_Mode0B_NameCardEdit_State10::
     db $09, $1f
 
+
+; ================================================================================================================
+; Obj_Ret7BD3
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ret
 Obj_Ret7BD3::
     ret                                           ; $7BD3
 
 
+
+; ================================================================================================================
+; ObjScript_02_7BD4_Mode0B_NameCardEdit_State10
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode0B_State01, Mode0B_State0F
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam; first read on the screen Mode0B_NameCardEdit_State10
 ; (trace/read_screens_kitty*.npz)
 ObjScript_02_7BD4_Mode0B_NameCardEdit_State10::
     db $d1, $7b, $c8, $7b, $d3, $7b
 
+
+; ================================================================================================================
+; Exchange_ObjFollowD9FD
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, Obj_AdvanceFrame30, Obj_SetCallback
+; Reads: hExchange_ObjFollowD9FD_FFD8, hFrameCounter, hObjCmd_End_FFC3, hObjCmd_End_FFC4, hObjCmd_Loop_FFD7,
+;     hScratch_CursorUpdate_FFD9, hState, wMode07_State02_D9FD
+; Writes: hCopyReqSrcDstCnt, hExchange_ObjFollowD9FD_FFD8, hScratch_CursorUpdate_FFD9, hStamp_ObjSlideIn_FFD4,
+;     wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: next frame; follows $D9FD (the exchange direction); runs on its screen (07:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Exchange_ObjFollowD9FD::
@@ -5675,11 +8316,25 @@ jr_002_7c24:
     ret                                           ; $7C29
 
 
+
+; ================================================================================================================
+; ObjScript_02_7C2A_Mode07_Exchange_State02
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetPos, ObjCmd_Jump; first read on the screen Mode07_Exchange_State02
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_7C2A_Mode07_Exchange_State02::
     db $36, $7c, $3a, $1f, $14, $20, $54, $4a, $1e, $1f, $b4, $46
 
+
+; ================================================================================================================
+; Obj_ClearD882Bit3
+; -- cross-references, generated from the code --
+; Takes the address of: wLcdcShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D882 bit 3 cleared (script callback)
 Obj_ClearD882Bit3::
     push hl                                       ; $7C36
@@ -5690,12 +8345,26 @@ Obj_ClearD882Bit3::
     ret                                           ; $7C3E
 
 
+
+; ================================================================================================================
+; ObjScript_02_7C3F_Mode07_Exchange_State02
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetPos, ObjCmd_Jump; first read on the screen Mode07_Exchange_State02
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_7C3F_Mode07_Exchange_State02::
     db $3a, $1f, $24, $20, $54, $4a, $1e, $1f, $bc, $46, $3a, $1f, $38, $20, $54, $4a
     db $1e, $1f, $c4, $46, $5f, $7c, $3a, $1f, $6c, $20, $54, $4a, $1e, $1f, $cc, $46
 
+
+; ================================================================================================================
+; Obj_SetD882Bit3
+; -- cross-references, generated from the code --
+; Takes the address of: wLcdcShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D882 bit 3 set (script callback)
 Obj_SetD882Bit3::
     push hl                                       ; $7C5F
@@ -5706,6 +8375,13 @@ Obj_SetD882Bit3::
     ret                                           ; $7C67
 
 
+
+; ================================================================================================================
+; ObjScript_02_7C68_Mode07_Exchange_State02
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; Address taken by: Mode07_State00
+; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_JumpByByte; first read on the screen
 ; Mode07_Exchange_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_7C68_Mode07_Exchange_State02::
@@ -5721,9 +8397,24 @@ ObjScript_02_7C68_Mode07_Exchange_State02::
     ret                                           ; $7CB4
 
 
+
+; ================================================================================================================
+; Leftover_02_7CB5
+; -- cross-references, generated from the code --
+; Data: binary (274 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 274 bytes (02:7CB5-7DC6) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_7CB5::
     INCBIN "data/bank_02/Leftover_02_7CB5.bin" ; $7CB5, 274 bytes
+
+; ================================================================================================================
+; ObjScript_02_7DC7_Mode08_ExchangePhotoTrain_State02
+; -- cross-references, generated from the code --
+; Calls: Call_000_2205, Far_Call
+; Reads: hExchange_ObjFollowD9FD_FFD8, hMode07_StateTable_FFD2
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Obj_SetD882Bit3, Object_RunAll, ObjCmd_SetFrac; first read on the screen
 ; Mode08_ExchangePhotoTrain_State02 (trace/read_screens_kitty*.npz)
 ObjScript_02_7DC7_Mode08_ExchangePhotoTrain_State02::
@@ -5751,6 +8442,13 @@ jr_002_7def:
     ret                                           ; $7DEF
 
 
+
+; ================================================================================================================
+; ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, Obj_SetD882Bit3; first read on the screen
 ; Mode08_ExchangePhotoTrain_State05 (trace/read_screens_kitty*.npz)
 ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05::
@@ -5765,6 +8463,13 @@ ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05::
     ret                                           ; $7E31
 
 
+
+; ================================================================================================================
+; ObjScript_02_7E32_Mode0C_RecordBook_State01
+; -- cross-references, generated from the code --
+; Data: 38 bytes
+; Address taken by: Mode08_State01, Mode0C_State00
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_CreateWithParam, Object_RunAll; first read on the screen
 ; Mode0C_RecordBook_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_02_7E32_Mode0C_RecordBook_State01::
@@ -5772,6 +8477,13 @@ ObjScript_02_7E32_Mode0C_RecordBook_State01::
     db $25, $cc, $1f, $10, $00, $20, $71, $30, $90, $10, $00, $25, $1e, $1f, $38, $7e
     db $38, $7e, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; Fade_StepIn
+; -- cross-references, generated from the code --
+; Takes the address of: wBgpShadow, wFadeLevel, wPaletteTarget
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: adds one step of the three palettes $D88C-$D88E (each pair of bits) to the accumulators $D88F-$D894 and writes
 ; the result into $D883-$D885 (fade in); code read
 Fade_StepIn::
@@ -5813,6 +8525,13 @@ jr_002_7e64:
     ret                                           ; $7E88
 
 
+
+; ================================================================================================================
+; Fade_StartIn
+; -- cross-references, generated from the code --
+; Writes: wFadeLevel, wFadeRunning
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: keys blocked ($D8D4 = 1), the accumulators $D88F-$D894 cleared (the start of a fade in from white); code read
 Fade_StartIn::
     ld a, $01                                     ; $7E89
@@ -5827,6 +8546,14 @@ Fade_StartIn::
     ret                                           ; $7EA1
 
 
+
+; ================================================================================================================
+; Fade_SetModeFromObject
+; -- cross-references, generated from the code --
+; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Writes: hMode, hState, wFadeRunning
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the fade object at its end: mode hFF8D = hFFD4 and state hFF8E = hFFD2 (its parameters from $0B16 / $0B22); the
 ; only way a fade changes the mode
 Fade_SetModeFromObject::
@@ -5842,6 +8569,13 @@ Fade_SetModeFromObject::
     ret                                           ; $7EB1
 
 
+
+; ================================================================================================================
+; ObjScript_02_7EB2_Mode00_BootAndTitle_State00
+; -- cross-references, generated from the code --
+; Data: 60 bytes
+; Address taken by: Fade_GoTo, Fade_GoToC
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Wait, Object_CreateWithParam; first read on the screen
 ; Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -5851,6 +8585,13 @@ ObjScript_02_7EB2_Mode00_BootAndTitle_State00::
     db $10, $1f, $01, $00, $58, $7e, $10, $1f, $01, $00, $58, $7e, $10, $1f, $01, $00
     db $58, $7e, $a2, $7e, $02, $1f, $d0, $7e, $b9, $7f, $89, $7e
 
+
+; ================================================================================================================
+; Fade_StepOut
+; -- cross-references, generated from the code --
+; Takes the address of: wBgpShadow, wFadeLevel, wPaletteTarget
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the same step subtracted (fade out); code read
 Fade_StepOut::
     push hl                                       ; $7EEE
@@ -5895,6 +8636,14 @@ jr_002_7efa:
     ret                                           ; $7F22
 
 
+
+; ================================================================================================================
+; Fade_StartOut
+; -- cross-references, generated from the code --
+; Reads: wBgpShadow, wObp0Shadow, wObp1Shadow
+; Writes: wFadeLevel, wFadeRunning
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: keys blocked ($D8D4 = 1), the accumulators $D88F-$D894 loaded from the palettes $D883-$D885 (the start of a fade
 ; out); code read
 Fade_StartOut::
@@ -5927,6 +8676,14 @@ Fade_StartOut::
     ret                                           ; $7F64
 
 
+
+; ================================================================================================================
+; Fade_End
+; -- cross-references, generated from the code --
+; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Writes: hMode, hState, wFadeRunning
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8D4 = 0, mode hFF8D = hFFD4 and state hFF8E = hFFD2 of the fade object (script callback)
 Fade_End::
     push hl                                       ; $7F65
@@ -5941,6 +8698,13 @@ Fade_End::
     ret                                           ; $7F74
 
 
+
+; ================================================================================================================
+; ObjScript_02_7F75_Mode00_BootAndTitle_State00
+; -- cross-references, generated from the code --
+; Data: 34 bytes
+; Address taken by: Fade_GoToB
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_Wait, Object_CreateWithParam; first read on the screen
 ; Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -5949,23 +8713,52 @@ ObjScript_02_7F75_Mode00_BootAndTitle_State00::
     db $04, $00, $ee, $7e, $10, $1f, $04, $00, $65, $7f, $02, $1f, $75, $7f, $b9, $7f
     db $23, $7f
 
+
+; ================================================================================================================
+; Leftover_02_7F97
+; -- cross-references, generated from the code --
+; Data: 34 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 34 bytes (02:7F97-7FB8) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_02_7F97::
     db $ee, $7e, $10, $1f, $01, $00, $ee, $7e, $10, $1f, $01, $00, $ee, $7e, $10, $1f
     db $01, $00, $ee, $7e, $10, $1f, $01, $00, $65, $7f, $02, $1f, $97, $7f, $b9, $7f
     db $23, $7f
 
+
+; ================================================================================================================
+; Obj_NullCallback
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ret: the callback of objects that do nothing each frame
 Obj_NullCallback::
     ret                                           ; $7FB9
 
 
+
+; ================================================================================================================
+; ObjScript_02_7FBA_Puzzle15_ObjWaitMove
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Puzzle15_ObjWaitMove, Scratch_ObjCountdown
+; ================================================================================================================
 ; C: named by the code of Puzzle15_ObjWaitMove, Scratch_ObjCountdown (02:50A5 02:568B); read in the runs by
 ; Object_RunAll; first read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind OAM from the
 ; evidence of tools/kitty_layout_kinds.py
 ObjScript_02_7FBA_Puzzle15_ObjWaitMove::
     db $08, $80, $00, $00, $09, $1f, $02, $1f
 
+
+; ================================================================================================================
+; Objects_ClearAll
+; -- cross-references, generated from the code --
+; Calls: Objects_Freeze, Objects_Unfreeze
+; Takes the address of: wObject_CreateWithParam_DAEE
+; Address taken by: Exchange_InitScreen, KittHost_InitScreen, Mode00_State00, Mode00_State01, Mode00_State04,
+;     Mode00_State06, Mode01_State00, Mode01_State01 (+ 62 more)
+; ================================================================================================================
 ; C: 00:20D4, then the 16 object slots at $DAEE cleared (23 bytes each); called by every screen set-up
 Objects_ClearAll::
     call Objects_Freeze                           ; $7FC2

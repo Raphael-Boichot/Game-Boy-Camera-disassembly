@@ -4,10 +4,24 @@
 
 SECTION "ROM Bank $032", ROMX[$4000], BANK[$32]
 
+
+; ================================================================================================================
+; BankNumber_32_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_32_4000::
     db $32
 
+
+; ================================================================================================================
+; Leftover_32_4001_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part6F12
+; -- cross-references, generated from the code --
+; Data: 255 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of 255 bytes of Unused_TCRF_FaceDrawing4_FACE8_Gfx (from 06:6F12, a part of the block)
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_4001_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part6F12::
@@ -28,12 +42,26 @@ Leftover_32_4001_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part6F12::
     db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
     db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00
 
+
+; ================================================================================================================
+; Leftover_32_4100_PcRam
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 4 bytes; all 4 bytes of the 32-bit value $C1DC1000 at 32:4100; every bank from $07 to $3F
 ; holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an address of
 ; the PC's system memory, not Game Boy data: the owner's PC-memory ...
 Leftover_32_4100_PcRam::
     db $00, $10, $dc, $c1
 
+
+; ================================================================================================================
+; Leftover_32_4104_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part44EF
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of 72 bytes of Unused_TCRF_FaceDrawing1_FACE5_Gfx (from 06:44EF, a part of the block)
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_4104_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part44EF::
@@ -43,6 +71,13 @@ Leftover_32_4104_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part44EF::
     db $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00
     db $ff, $00, $ff, $00, $ff, $01, $ff, $01
 
+
+; ================================================================================================================
+; Leftover_32_414C_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part705D
+; -- cross-references, generated from the code --
+; Data: 180 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of 180 bytes of Unused_TCRF_FaceDrawing4_FACE8_Gfx (from 06:705D, a part of the block)
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_414C_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part705D::
@@ -59,22 +94,57 @@ Leftover_32_414C_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part705D::
     db $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00
     db $ff, $00, $ff, $00
 
+
+; ================================================================================================================
+; Leftover_32_4200_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part4200
+; -- cross-references, generated from the code --
+; Data: binary (3073 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of 3073 bytes of Unused_TCRF_FaceDrawing1_FACE5_Gfx (from 06:4200, a part of the block)
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_4200_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part4200::
     INCBIN "data/bank_32/Leftover_32_4200_Unused_TCRF_FaceDrawing1_FACE5_Gfx_Part4200.bin" ; $4200, 3073 bytes
+
+; ================================================================================================================
+; Leftover_32_4E01_Unused_TCRF_FaceDrawing2_FACE6_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of Unused_TCRF_FaceDrawing2_FACE6_Gfx (06:4E01, 3584 bytes) that nothing in this build
 ; reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_4E01_Unused_TCRF_FaceDrawing2_FACE6_Gfx::
     INCBIN "data/bank_32/Leftover_32_4E01_Unused_TCRF_FaceDrawing2_FACE6_Gfx.2bpp" ; $4E01, 3584 bytes
+
+; ================================================================================================================
+; Leftover_32_5C01_Unused_TCRF_FaceDrawing3_FACE7_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of Unused_TCRF_FaceDrawing3_FACE7_Gfx (06:5C01, 3584 bytes) that nothing in this build
 ; reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_5C01_Unused_TCRF_FaceDrawing3_FACE7_Gfx::
     INCBIN "data/bank_32/Leftover_32_5C01_Unused_TCRF_FaceDrawing3_FACE7_Gfx.2bpp" ; $5C01, 3584 bytes
+
+; ================================================================================================================
+; Leftover_32_6A01_Unused_TCRF_FaceDrawing4_FACE8_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of Unused_TCRF_FaceDrawing4_FACE8_Gfx (06:6A01, 3584 bytes) that nothing in this build
 ; reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_6A01_Unused_TCRF_FaceDrawing4_FACE8_Gfx::
     INCBIN "data/bank_32/Leftover_32_6A01_Unused_TCRF_FaceDrawing4_FACE8_Gfx.2bpp" ; $6A01, 3584 bytes
+
+; ================================================================================================================
+; Leftover_32_7801_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part7102
+; -- cross-references, generated from the code --
+; Data: 243 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of 243 bytes of Unused_TCRF_FacePhoto10_HOI_R_Gfx (from 05:7102, a part of the block)
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_7801_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part7102::
@@ -95,36 +165,85 @@ Leftover_32_7801_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part7102::
     db $00, $00, $00, $00, $00, $00, $00, $80, $00, $10, $00, $a0, $00, $00, $00, $00
     db $00, $00, $00
 
+
+; ================================================================================================================
+; Leftover_32_78F4_LoadRecord
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover (download stream): 6 bytes; 01 05 F5 71 FA 03: load 05:71F5, 1018 data bytes; the block after it is
 ; Unused_TCRF_FacePhoto10_HOI_R_Gfx from 05:71F5 (the header names exactly the copy that follows it; its successor is
 ; not kept, so tools/proto_names.py step 5c does not take it); a record of a ...
 Leftover_32_78F4_LoadRecord::
     db $01, $05, $f5, $71, $fa, $03
 
+
+; ================================================================================================================
+; Leftover_32_78FA_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part71F5
+; -- cross-references, generated from the code --
+; Data: binary (262 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of 262 bytes of Unused_TCRF_FacePhoto10_HOI_R_Gfx (from 05:71F5, a part of the block)
 ; that nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_78FA_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part71F5::
     INCBIN "data/bank_32/Leftover_32_78FA_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part71F5.bin" ; $78FA, 262 bytes
+
+; ================================================================================================================
+; Leftover_32_7A00_Stream1
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover (download stream): 11 bytes; before the header that no record covers; type-1 header (load 04:59EF, 530
 ; data bytes) 6): records 01 BB LL LH NL NH + data, each loading the next address of the same bank; nothing in this
 ; build reads it (tools/proto_leftover_streams.py, ...
 Leftover_32_7A00_Stream1::
     db $a0, $34, $c0, $98, $e0, $01, $04, $ef, $59, $12, $02
 
+
+; ================================================================================================================
+; Leftover_32_7A0B_Unused_TCRF_FacePhoto1_KAO_1_Gfx_Part59EF
+; -- cross-references, generated from the code --
+; Data: binary (530 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of 530 bytes of Unused_TCRF_FacePhoto1_KAO_1_Gfx (from 30:59EF, a part of the block) that
 ; nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_7A0B_Unused_TCRF_FacePhoto1_KAO_1_Gfx_Part59EF::
     INCBIN "data/bank_32/Leftover_32_7A0B_Unused_TCRF_FacePhoto1_KAO_1_Gfx_Part59EF.bin" ; $7A0B, 530 bytes
+
+; ================================================================================================================
+; Leftover_32_7C1D_LoadRecord
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 04 01 5C FA 03 = type 1, bank $04, load address $5C01, $03FA (1018) data
 ; bytes after it (they run past the end of the bank); a record of an older build's image as a download stream in the
 ; PC's memory, that nothing in this build reads
 Leftover_32_7C1D_LoadRecord::
     db $01, $04, $01, $5c, $fa, $03
 
+
+; ================================================================================================================
+; Leftover_32_7C23_Unused_TCRF_FacePhoto2_KAO_2_Gfx_Part5C01
+; -- cross-references, generated from the code --
+; Data: binary (988 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: an exact copy of 988 bytes of Unused_TCRF_FacePhoto2_KAO_2_Gfx (from 30:5C01, a part of the block) that
 ; nothing in this build reads, runs or explains (never read nor run in the L2 runs)
 Leftover_32_7C23_Unused_TCRF_FacePhoto2_KAO_2_Gfx_Part5C01::
     INCBIN "data/bank_32/Leftover_32_7C23_Unused_TCRF_FacePhoto2_KAO_2_Gfx_Part5C01.bin" ; $7C23, 988 bytes
+
+; ================================================================================================================
+; BankNumber_32_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_32_7FFF::
     db $32

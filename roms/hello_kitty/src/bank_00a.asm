@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $00a", ROMX[$4000], BANK[$a]
 
+
+; ================================================================================================================
+; Font16x16_Bank0A
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copy of Font16x16_Bank09 except 222 bytes at $7D44-$7F31; read in mode $05 state $06 in the core runs
 Font16x16_Bank0A::
     db $00, $00, $00, $00, $0e, $04, $05, $06, $27, $1f, $00, $3e, $05, $02, $03, $0f

@@ -4,6 +4,13 @@
 
 SECTION "ROM Bank $00f", ROMX[$4000], BANK[$f]
 
+
+; ================================================================================================================
+; Leftover_0F_4000_Snd_NoiseNR43Tbl
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 37 bytes (0F:4000-4024) 37 bytes, the same as the Japanese Snd_NoiseNR43Tbl (1F:4000, the NR43 value
 ; per noise note); this sound engine does not read them
 Leftover_0F_4000_Snd_NoiseNR43Tbl::
@@ -11,6 +18,13 @@ Leftover_0F_4000_Snd_NoiseNR43Tbl::
     db $44, $37, $36, $35, $34, $27, $26, $25, $24, $17, $16, $15, $14, $07, $06, $05
     db $04, $03, $02, $01, $00
 
+
+; ================================================================================================================
+; Leftover_0F_4025_Snd_LengthTbl
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Snd_Trk_NoteOn
+; ================================================================================================================
 ; C: leftover: 20 bytes (0F:4025-4038) 20 bytes, the same as the Japanese Snd_LengthTbl (1F:4025); not read here;
 ; 0F:559D adds the note offset to $4037, two bytes before Snd_FreqTbl, so its last two bytes are only the base of a
 ; 1-based index
@@ -18,10 +32,24 @@ Leftover_0F_4025_Snd_LengthTbl::
     db $3d, $3a, $38, $35, $32, $30, $2d, $2a, $20, $3d, $38, $32, $2a, $26, $20, $14
     db $08, $00, $00, $0f
 
+
+; ================================================================================================================
+; Snd_FreqTbl
+; -- cross-references, generated from the code --
+; Data: binary (307 bytes, INCBIN)
+; Address taken by: Jump_00f_55af
+; ================================================================================================================
 ; C: the same 307 bytes as the Japanese Snd_FreqTbl (1F:4039); read in the runs by Snd_Trk_NoteOn, Snd_LoadWaveRam;
 ; first read on the screen Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz)
 Snd_FreqTbl::
     INCBIN "data/bank_0f/Snd_FreqTbl.bin" ; $4039, 307 bytes
+
+; ================================================================================================================
+; Snd_0F_416C_Mode00_BootAndTitle_State00
+; -- cross-references, generated from the code --
+; Data: 93 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Snd_Trk_FetchOp, Snd_Trk_NoteOn; first read on the screen Mode00_BootAndTitle_State00
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_416C_Mode00_BootAndTitle_State00::
@@ -32,6 +60,13 @@ Snd_0F_416C_Mode00_BootAndTitle_State00::
     db $54, $09, $12, $02, $01, $09, $05, $04, $04, $08, $10, $20, $40, $80, $18, $30
     db $60, $04, $09, $12, $24, $48, $90, $1b, $36, $6c, $0c, $18, $01
 
+
+; ================================================================================================================
+; Sfx1_InitTbl
+; -- cross-references, generated from the code --
+; Data: 124 bytes
+; Address taken by: Snd_RunSfx1
+; ================================================================================================================
 ; C: 62 words: channel-1 effect init handlers by sound id 1..$3E (the same layout as the Japanese Sfx1_InitTbl of bank
 ; $1F)
 Sfx1_InitTbl::
@@ -98,6 +133,13 @@ Sfx1_InitTbl::
     dw Sfx1_Init_3C_3D_3E
     dw Sfx1_Init_3C_3D_3E
 
+
+; ================================================================================================================
+; Sfx1_StepTbl
+; -- cross-references, generated from the code --
+; Data: 124 bytes
+; Address taken by: Snd_RunSfx1
+; ================================================================================================================
 ; C: 62 words: channel-1 effect step handlers by sound id 1..$3E (the same layout as the Japanese Sfx1_StepTbl of bank
 ; $1F)
 Sfx1_StepTbl::
@@ -164,6 +206,13 @@ Sfx1_StepTbl::
     dw Sfx1_Step_3C_3D_3E
     dw Sfx1_Step_3C_3D_3E
 
+
+; ================================================================================================================
+; Sfx3_InitTbl
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Snd_RunSfx3
+; ================================================================================================================
 ; C: 10 words: channel-3 effect init handlers by sound id 1..$0A (the same layout as the Japanese Sfx3_InitTbl of bank
 ; $1F)
 Sfx3_InitTbl::
@@ -178,6 +227,13 @@ Sfx3_InitTbl::
     dw Sfx3_Init_09
     dw Sfx3_Init_05_0A
 
+
+; ================================================================================================================
+; Sfx3_StepTbl
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Snd_RunSfx3
+; ================================================================================================================
 ; C: 10 words: channel-3 effect step handlers by sound id 1..$0A (the same layout as the Japanese Sfx3_StepTbl of bank
 ; $1F)
 Sfx3_StepTbl::
@@ -192,6 +248,13 @@ Sfx3_StepTbl::
     dw Sfx3_Step_09
     dw Sfx3_Step_05_0A
 
+
+; ================================================================================================================
+; Sfx4_InitTbl
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; Address taken by: Snd_RunSfx4
+; ================================================================================================================
 ; C: 18 words: channel-4 effect init handlers by sound id 1..$12 (the same layout as the Japanese Sfx4_InitTbl of bank
 ; $1F)
 Sfx4_InitTbl::
@@ -214,6 +277,13 @@ Sfx4_InitTbl::
     dw Sfx4_Init_11
     dw Sfx4_Init_12
 
+
+; ================================================================================================================
+; Sfx4_StepTbl
+; -- cross-references, generated from the code --
+; Data: 44 bytes
+; Address taken by: Sfx1_Init_04, Snd_RunSfx4
+; ================================================================================================================
 ; C: 18 words: channel-4 effect step handlers by sound id 1..$12 (the same layout as the Japanese Sfx4_StepTbl of bank
 ; $1F)
 Sfx4_StepTbl::
@@ -238,6 +308,12 @@ Sfx4_StepTbl::
 
     db $3e, $00, $c9, $00, $c0, $d0, $20, $85
 
+
+; ================================================================================================================
+; Sfx1_Init_04
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $04 (entries of Sfx1_InitTbl)
 Sfx1_Init_04::
     ld a, $06                                     ; $4339
@@ -245,6 +321,13 @@ Sfx1_Init_04::
     jp Snd_Sfx_Start                              ; $433E
 
 
+
+; ================================================================================================================
+; Sfx1_Ret4341
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Init_06_0D, Sfx1_Init_0C, Sfx1_Init_0E
+; Address taken by: Sfx1_Init_3B
+; ================================================================================================================
 ; C: ret (bytes after it are data)
 Sfx1_Ret4341::
     ret                                           ; $4341
@@ -252,6 +335,12 @@ Sfx1_Ret4341::
 
     db $1e, $00, $7b, $ff, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_3B
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $3B (entries of Sfx1_InitTbl)
 Sfx1_Init_3B::
     ld a, $10                                     ; $4347
@@ -259,6 +348,14 @@ Sfx1_Init_3B::
     jp Snd_Sfx_Start                              ; $434C
 
 
+
+; ================================================================================================================
+; Sfx1_Step_3B
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Writes: wSndSfx4
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $3B; same code as the Japanese Sfx1_Step_3B_EraseAnim (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_3B::
@@ -271,11 +368,24 @@ Sfx1_Step_3B::
     jp Sfx1_Stop                                  ; $4359
 
 
+
+; ================================================================================================================
+; Snd_0F_435C_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_28, Sfx1_Step_28
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_435C_Mode02_TakePhotos_State01::
     db $00, $fa, $f0, $a2, $c7, $00, $d0, $f0, $d1, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_28
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $28 (entries of Sfx1_InitTbl)
 Sfx1_Init_28::
     ld a, $06                                     ; $4366
@@ -283,6 +393,14 @@ Sfx1_Init_28::
     jp Snd_Sfx_Start                              ; $436B
 
 
+
+; ================================================================================================================
+; Sfx1_Step_28
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $28 (entries of Sfx1_StepTbl)
 Sfx1_Step_28::
     call Snd_Sfx_TickCounter                      ; $436E
@@ -299,11 +417,24 @@ Sfx1_Step_28::
     jp Jump_00f_5214                              ; $4380
 
 
+
+; ================================================================================================================
+; Snd_0F_4383_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_2A, Sfx1_Step_2A
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4383_Mode02_TakePhotos_State01::
     db $00, $f8, $f0, $f2, $c6, $00, $c0, $a9, $f8, $c5
 
+
+; ================================================================================================================
+; Sfx1_Init_2A
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $2A (entries of Sfx1_InitTbl)
 Sfx1_Init_2A::
     ld a, $06                                     ; $438D
@@ -311,6 +442,15 @@ Sfx1_Init_2A::
     jp Snd_Sfx_Start                              ; $4392
 
 
+
+; ================================================================================================================
+; Sfx1_Step_2A
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Address taken by: Sfx1_Init_24, Sfx1_Step_24
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $2A (entries of Sfx1_StepTbl)
 Sfx1_Step_2A::
     call Snd_Sfx_TickCounter                      ; $4395
@@ -329,6 +469,12 @@ Sfx1_Step_2A::
 
     db $3e, $80, $d0, $70, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_24
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $24 (entries of Sfx1_InitTbl)
 Sfx1_Init_24::
     ld a, $15                                     ; $43AF
@@ -336,6 +482,13 @@ Sfx1_Init_24::
     jp Snd_Sfx_Start                              ; $43B4
 
 
+
+; ================================================================================================================
+; Sfx1_Step_24
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $24 (entries of Sfx1_StepTbl)
 Sfx1_Step_24::
     call Snd_Sfx_TickCounter                      ; $43B7
@@ -346,6 +499,13 @@ Sfx1_Step_24::
     jp Jump_00f_5214                              ; $43BF
 
 
+
+; ================================================================================================================
+; Snd_0F_43C2_Mode07_Exchange_State02
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_1E_26, Sfx1_Step_26
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode07_Exchange_State02
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_43C2_Mode07_Exchange_State02::
@@ -353,6 +513,12 @@ Snd_0F_43C2_Mode07_Exchange_State02::
 
     db $44, $00, $a0, $70, $86
 
+
+; ================================================================================================================
+; Sfx1_Init_1E_26
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $1E, $26 (entries of Sfx1_InitTbl)
 Sfx1_Init_1E_26::
     ld a, $08                                     ; $43CC
@@ -360,6 +526,16 @@ Sfx1_Init_1E_26::
     jp Snd_Sfx_Start                              ; $43D1
 
 
+
+; ================================================================================================================
+; Sfx1_Step_26
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Writes: wSndSfx4
+; Takes the address of: wSndSfx1
+; Address taken by: Sfx1_Init_25, Sfx1_Step_25
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $26; same code as the Japanese Sfx1_Step_26_SpaceFeverBossDeath (its
 ; game role belongs to the Japanese ROM)
 Sfx1_Step_26::
@@ -385,6 +561,12 @@ jr_00f_43ec:
 
     db $25, $00, $5a, $70, $86, $3b, $00, $8a, $88, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_25
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $25 (entries of Sfx1_InitTbl)
 Sfx1_Init_25::
     ld a, $07                                     ; $43FC
@@ -392,6 +574,15 @@ Sfx1_Init_25::
     jp Snd_Sfx_Start                              ; $4401
 
 
+
+; ================================================================================================================
+; Sfx1_Step_25
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Address taken by: Sfx1_Init_27
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $25; same code as the Japanese Sfx1_Step_25_SpaceFeverStart (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Step_25::
@@ -415,6 +606,12 @@ jr_00f_4417:
 
     db $00, $00, $11, $70, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_27
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $27 (entries of Sfx1_InitTbl)
 Sfx1_Init_27::
     ld a, $02                                     ; $4422
@@ -422,11 +619,26 @@ Sfx1_Init_27::
     jp Snd_Sfx_Start                              ; $4427
 
 
+
+; ================================================================================================================
+; Snd_0F_442A_Mode0A_NameCard_State02
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_0E
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode0A_NameCard_State02
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_442A_Mode0A_NameCard_State02::
     db $00, $80, $e0, $01, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_0E
+; -- cross-references, generated from the code --
+; Calls: Sfx1_Ret4341
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $0E; same code as the Japanese Sfx1_Init_0E_ChooseD (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Init_0E::
@@ -440,6 +652,13 @@ Sfx1_Init_0E::
     jp Snd_Sfx_Start                              ; $443D
 
 
+
+; ================================================================================================================
+; Sfx1_Step_0E
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $0E; same code as the Japanese Sfx1_Step_0E_ChooseD (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_0E::
@@ -463,11 +682,24 @@ jr_00f_4455:
     ret                                           ; $4459
 
 
+
+; ================================================================================================================
+; Snd_0F_445A_Mode07_Exchange_State02
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_1A, Sfx1_Step_1A_1E
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode07_Exchange_State02
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_445A_Mode07_Exchange_State02::
     db $00, $00, $99, $4e, $86, $00, $00, $aa, $b5, $86
 
+
+; ================================================================================================================
+; Sfx1_Init_1A
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $1A (entries of Sfx1_InitTbl)
 Sfx1_Init_1A::
     ld a, $05                                     ; $4464
@@ -475,6 +707,14 @@ Sfx1_Init_1A::
     jp Snd_Sfx_Start                              ; $4469
 
 
+
+; ================================================================================================================
+; Sfx1_Step_1A_1E
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $1A, $1E; same code as the Japanese
 ; Sfx1_Step_1A_1E_HotspotSound07_Choose (its game role belongs to the Japanese ROM)
 Sfx1_Step_1A_1E::
@@ -500,11 +740,24 @@ jr_00f_4485:
     jp Jump_00f_5214                              ; $4488
 
 
+
+; ================================================================================================================
+; Snd_0F_448B_Mode00_BootAndTitle_State08
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_03, Sfx1_Step_03
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode00_BootAndTitle_State08
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_448B_Mode00_BootAndTitle_State08::
     db $00, $bb, $90, $80, $c7, $00, $ba, $a0, $89, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_03
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $03 (entries of Sfx1_InitTbl)
 Sfx1_Init_03::
     ld a, $04                                     ; $4495
@@ -512,6 +765,14 @@ Sfx1_Init_03::
     jp Snd_Sfx_Start                              ; $449A
 
 
+
+; ================================================================================================================
+; Sfx1_Step_03
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $03; same code as the Japanese Sfx1_Step_03_KeyA (its game role belongs
 ; to the Japanese ROM)
 Sfx1_Step_03::
@@ -535,11 +796,26 @@ jr_00f_44b6:
     jp Jump_00f_5214                              ; $44B6
 
 
+
+; ================================================================================================================
+; Snd_0F_44B9_Mode02_TakePhotos_State09
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_0B
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State09
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_44B9_Mode02_TakePhotos_State09::
     db $00, $bd, $f0, $dd, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_0B
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Address taken by: Sfx1_Init_1C
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $0B (entries of Sfx1_InitTbl)
 Sfx1_Init_0B::
     ld a, $03                                     ; $44BE
@@ -550,6 +826,13 @@ Sfx1_Init_0B::
 
     db $00, $00, $f0, $20, $81
 
+
+; ================================================================================================================
+; Sfx1_Init_1C
+; -- cross-references, generated from the code --
+; Address taken by: Sfx1_Init_1B, Sfx1_Step_1B
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $1C (entries of Sfx1_InitTbl)
 Sfx1_Init_1C::
     ld a, $16                                     ; $44CC
@@ -559,6 +842,13 @@ Sfx1_Init_1C::
 
     db $9b, $12, $00, $00, $00, $f2, $12, $83
 
+
+; ================================================================================================================
+; Sfx1_Init_1B
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $1B; same code as the Japanese Sfx1_Init_1B_SpaceFeverMenuPickGame (its
 ; game role belongs to the Japanese ROM)
 Sfx1_Init_1B::
@@ -569,6 +859,13 @@ Sfx1_Init_1B::
     jp Snd_Sfx_Start                              ; $44E6
 
 
+
+; ================================================================================================================
+; Sfx1_Step_1B
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $1B (entries of Sfx1_StepTbl)
 Sfx1_Step_1B::
     call Snd_Sfx_TickCounter                      ; $44E9
@@ -579,11 +876,25 @@ Sfx1_Step_1B::
     ld a, $0c                                     ; $44F1
     jr jr_00f_4562                                ; $44F3
 
+
+; ================================================================================================================
+; Snd_0F_44F5_Mode01_MainMenu_State02
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Sfx1_Step_16
+; ================================================================================================================
 ; C: read in the runs by Sfx1_Step_17; first read on the screen Mode01_MainMenu_State02
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_44F5_Mode01_MainMenu_State02::
     db $9d, $ac, $c1, $ff, $ac, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_16
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $16; same code as the Japanese Sfx1_Init_16_OptionChange (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Init_16::
@@ -594,6 +905,13 @@ Sfx1_Init_16::
     jp Snd_Sfx_Start                              ; $4505
 
 
+
+; ================================================================================================================
+; Sfx1_Step_16
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $16 (entries of Sfx1_StepTbl)
 Sfx1_Step_16::
     call Snd_Sfx_TickCounter                      ; $4508
@@ -604,11 +922,25 @@ Sfx1_Step_16::
     ld a, $04                                     ; $4510
     jr jr_00f_4562                                ; $4512
 
+
+; ================================================================================================================
+; Snd_0F_4514_Mode03_ViewAlbum_State02
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: Sfx1_Init_3C_3D_3E, Sfx1_Step_3C_3D_3E
+; ================================================================================================================
 ; C: read in the runs by Sfx1_Step_17, Snd_Sfx_Start; first read on the screen Mode03_ViewAlbum_State02
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4514_Mode03_ViewAlbum_State02::
     db $ff, $11, $ac, $ff, $11, $00, $00, $00, $f0, $ac, $85
 
+
+; ================================================================================================================
+; Sfx1_Init_3C_3D_3E
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1, wSndSfx4
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $3C, $3D, $3E; same code as the Japanese
 ; Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle (its game role belongs to the Japanese ROM)
 Sfx1_Init_3C_3D_3E::
@@ -621,6 +953,13 @@ Sfx1_Init_3C_3D_3E::
     jp Snd_Sfx_Start                              ; $452E
 
 
+
+; ================================================================================================================
+; Sfx1_Step_3C_3D_3E
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $3C, $3D, $3E; same code as the Japanese
 ; Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle (its game role belongs to the Japanese ROM)
 Sfx1_Step_3C_3D_3E::
@@ -632,11 +971,25 @@ Sfx1_Step_3C_3D_3E::
     ld a, $14                                     ; $4539
     jr jr_00f_4562                                ; $453B
 
+
+; ================================================================================================================
+; Snd_0F_453D_Mode01_MainMenu_State02
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: Sfx1_Init_16, Sfx1_Init_17, Sfx1_Step_17
+; ================================================================================================================
 ; C: read in the runs by Sfx1_Step_17, Snd_Sfx_Start; first read on the screen Mode01_MainMenu_State02
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_453D_Mode01_MainMenu_State02::
     db $00, $80, $00, $ff, $87, $21, $90, $21, $90, $21, $90, $21, $90, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_17
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: same instructions as the Japanese Sfx1_Init_17 (1F:4583) over the whole routine (5 instructions, to the first ret
 ; / jp), only the addresses differ; code compared
 Sfx1_Init_17::
@@ -647,6 +1000,16 @@ Sfx1_Init_17::
     jp Snd_Sfx_Start                              ; $4555
 
 
+
+; ================================================================================================================
+; Sfx1_Step_17
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Reads: wSndSfx1
+; Writes: wSndSfx1
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Step_17 (1F:4590, 39 bytes, masked match)
 Sfx1_Step_17::
     call Snd_Sfx_TickCounter                      ; $4558
@@ -676,11 +1039,24 @@ jr_00f_4562:
     ret                                           ; $457E
 
 
+
+; ================================================================================================================
+; Snd_0F_457F_Mode02_TakePhotos_State06
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_29, Sfx1_Step_29
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_457F_Mode02_TakePhotos_State06::
     db $00, $00, $a9, $8e, $86, $00, $00, $ba, $f5, $86
 
+
+; ================================================================================================================
+; Sfx1_Init_29
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $29 (entries of Sfx1_InitTbl)
 Sfx1_Init_29::
     ld a, $04                                     ; $4589
@@ -688,6 +1064,14 @@ Sfx1_Init_29::
     jp Snd_Sfx_Start                              ; $458E
 
 
+
+; ================================================================================================================
+; Sfx1_Step_29
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $29; same code as the Japanese Sfx1_Step_29_ChooseB (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_29::
@@ -713,11 +1097,24 @@ jr_00f_45aa:
     jp Jump_00f_5214                              ; $45AD
 
 
+
+; ================================================================================================================
+; Snd_0F_45B0_Mode02_TakePhotos_State00
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_05, Sfx1_Step_05
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State00
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_45B0_Mode02_TakePhotos_State00::
     db $00, $80, $e1, $ac, $c7, $00, $80, $e1, $c1, $c7, $00, $80, $e1, $d6, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_05
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $05 (entries of Sfx1_InitTbl)
 Sfx1_Init_05::
     ld a, $05                                     ; $45BF
@@ -725,6 +1122,15 @@ Sfx1_Init_05::
     jp Snd_Sfx_Start                              ; $45C4
 
 
+
+; ================================================================================================================
+; Sfx1_Step_05
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Address taken by: Sfx1_Init_0A, Sfx1_Step_0A
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $05; same code as the Japanese Sfx1_Step_05_KeyStart (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_05::
@@ -760,6 +1166,12 @@ jr_00f_45ec:
     db $dc, $80, $80, $f0, $c7, $00, $bc, $c0, $b2, $c7, $b2, $a2, $92, $82, $72, $62
     db $52, $42, $32, $22, $11, $01, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_0A
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $0A (entries of Sfx1_InitTbl)
 Sfx1_Init_0A::
     ld a, $04                                     ; $4606
@@ -767,6 +1179,14 @@ Sfx1_Init_0A::
     jp Snd_Sfx_Start                              ; $460B
 
 
+
+; ================================================================================================================
+; Sfx1_Step_0A
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $0A; same code as the Japanese Sfx1_Step_0A_MainMenuPageTurn (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Step_0A::
@@ -802,11 +1222,24 @@ jr_00f_4632:
     jp Jump_00f_5214                              ; $4635
 
 
+
+; ================================================================================================================
+; Snd_0F_4638_Mode0B_NameCardEdit_State08
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_02, Sfx1_Step_02
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode0B_NameCardEdit_State08
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4638_Mode0B_NameCardEdit_State08::
     db $00, $b5, $b0, $44, $c7, $00, $b5, $20, $44, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_02
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $02 (entries of Sfx1_InitTbl)
 Sfx1_Init_02::
     ld a, $05                                     ; $4642
@@ -814,6 +1247,14 @@ Sfx1_Init_02::
     jp Snd_Sfx_Start                              ; $4647
 
 
+
+; ================================================================================================================
+; Sfx1_Step_02
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $02 (entries of Sfx1_StepTbl)
 Sfx1_Step_02::
     call Snd_Sfx_TickCounter                      ; $464A
@@ -830,11 +1271,25 @@ Sfx1_Step_02::
     jp Jump_00f_5214                              ; $465C
 
 
+
+; ================================================================================================================
+; Snd_0F_465F_Mode0B_NameCardEdit_State04
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_20
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode0B_NameCardEdit_State04
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_465F_Mode0B_NameCardEdit_State04::
     db $00, $ba, $e0, $90, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_20
+; -- cross-references, generated from the code --
+; Address taken by: Sfx1_Init_21
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $20 (entries of Sfx1_InitTbl)
 Sfx1_Init_20::
     ld a, $03                                     ; $4664
@@ -844,6 +1299,13 @@ Sfx1_Init_20::
 
     db $00, $bc, $b0, $a0, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_21
+; -- cross-references, generated from the code --
+; Address taken by: Sfx1_Init_22
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $21 (entries of Sfx1_InitTbl)
 Sfx1_Init_21::
     ld a, $03                                     ; $4671
@@ -853,6 +1315,12 @@ Sfx1_Init_21::
 
     db $00, $bb, $90, $b1, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_22
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $22 (entries of Sfx1_InitTbl)
 Sfx1_Init_22::
     ld a, $03                                     ; $467E
@@ -860,11 +1328,24 @@ Sfx1_Init_22::
     jp Snd_Sfx_Start                              ; $4683
 
 
+
+; ================================================================================================================
+; Snd_0F_4686_Mode03_ViewAlbum_State03
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_23_2B
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode03_ViewAlbum_State03
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4686_Mode03_ViewAlbum_State03::
     db $00, $f9, $f0, $7d, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_23_2B
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $23, $2B (entries of Sfx1_InitTbl)
 Sfx1_Init_23_2B::
     ld a, $03                                     ; $468B
@@ -872,11 +1353,24 @@ Sfx1_Init_23_2B::
     jp Snd_Sfx_Start                              ; $4690
 
 
+
+; ================================================================================================================
+; Snd_0F_4693_Mode04_PlayMenu_State00
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_01
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode04_PlayMenu_State00
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4693_Mode04_PlayMenu_State00::
     db $00, $ba, $e1, $66, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_01
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $01 (entries of Sfx1_InitTbl)
 Sfx1_Init_01::
     ld a, $03                                     ; $4698
@@ -886,6 +1380,13 @@ Sfx1_Init_01::
 
     db $00, $00, $d1, $c1, $87, $3e, $10, $21, $a0, $46, $c3, $da, $51
 
+
+; ================================================================================================================
+; Sfx1_10_DigitRegs
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Address taken by: Sfx1_10_DigitPtr
+; ================================================================================================================
 ; C: the same 33 bytes as the Japanese Sfx1_10_DigitRegs (1F:46E5); read in the runs by Snd_Sfx_Start; first read on
 ; the screen Mode10_ScratchCard_State05 (trace/read_screens_kitty*.npz)
 Sfx1_10_DigitRegs::
@@ -894,17 +1395,38 @@ Sfx1_10_DigitRegs::
     db $77, $ae, $e1, $b5, $c4, $7f, $ae, $e1, $e5, $c4, $77, $ae, $e1, $63, $c5, $7f
     db $ae, $e1, $ce, $c5, $77, $ae, $e1, $0a, $c6, $7f, $ae, $e1
 
+
+; ================================================================================================================
+; Snd_0F_46CE_Mode10_ScratchCard_State05
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode10_ScratchCard_State05
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_46CE_Mode10_ScratchCard_State05::
     db $5b, $c6, $77, $ae, $e1
 
+
+; ================================================================================================================
+; Leftover_0F_46D3
+; -- cross-references, generated from the code --
+; Data: 42 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 42 bytes (0F:46D3-46FC) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0F_46D3::
     db $72, $c6, $7f, $ae, $e1, $b2, $c6, $77, $ae, $e1, $e7, $c6, $7f, $ae, $e1, $06
     db $c7, $77, $ae, $e1, $2d, $c7, $7f, $ae, $e1, $39, $c7, $77, $ae, $e1, $59, $c7
     db $7f, $ae, $e1, $73, $c7, $77, $ae, $e1, $83, $c7
 
+
+; ================================================================================================================
+; Sfx1_10_DigitIdx
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx1_10_DigitPtr
+; ================================================================================================================
 ; C: the same 16 bytes as the Japanese Sfx1_10_DigitIdx (1F:4735); read in the runs by Sfx1_10_DigitPtr; first read on
 ; the screen Mode10_ScratchCard_State05 (trace/read_screens_kitty*.npz)
 Sfx1_10_DigitIdx::
@@ -912,6 +1434,13 @@ Sfx1_10_DigitIdx::
 
     db $05, $0a, $0f, $14, $19, $1e, $23, $28, $2d, $32, $37, $3c, $41, $46, $4b
 
+
+; ================================================================================================================
+; Sfx1_Init_10
+; -- cross-references, generated from the code --
+; Calls: Sfx1_Part4731
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $10 (entries of Sfx1_InitTbl)
 Sfx1_Init_10::
     call Sfx1_Part4731                            ; $470D
@@ -919,6 +1448,14 @@ Sfx1_Init_10::
     jp Snd_Sfx_Start                              ; $4712
 
 
+
+; ================================================================================================================
+; Sfx1_Step_10
+; -- cross-references, generated from the code --
+; Calls: Sfx1_10_DigitPtr, Snd_Sfx_TickCounter
+; Takes the address of: wSndDurTabHi, wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $10; same code as the Japanese Sfx1_Step_10_TagDigitsJingle (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Step_10::
@@ -940,10 +1477,24 @@ Sfx1_Step_10::
     jp Jump_00f_5214                              ; $472E
 
 
+
+; ================================================================================================================
+; Sfx1_Part4731
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Init_10
+; Takes the address of: wSndDurTabHi
+; ================================================================================================================
 ; C: entry inside a channel-1 handler: ld hl,$D003 ...; code read; runs from the first frame (the sound driver)
 Sfx1_Part4731::
     ld hl, wSndDurTabHi                           ; $4731
 
+
+; ================================================================================================================
+; Sfx1_10_DigitPtr
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Step_10
+; Address taken by: Sfx1_Init_1F
+; ================================================================================================================
 ; C: same instructions as the Japanese Sfx1_10_DigitPtr (1F:476C) over the whole routine (9 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Sfx1_10_DigitPtr::
@@ -960,6 +1511,13 @@ Sfx1_10_DigitPtr::
 
     db $00, $80, $e2, $60, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_1F
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Init_1F (1F:4780, 17 bytes, masked match)
 Sfx1_Init_1F::
     ld a, $06                                     ; $4748
@@ -972,6 +1530,13 @@ Sfx1_Init_1F::
     ret                                           ; $4758
 
 
+
+; ================================================================================================================
+; Sfx1_Step_Shared
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $01, $04, $07, $0B, $0C, $12, $18, $1C, $1D, $1F, $20, $21, $22, $23, $27,
 ; $2B, $2C, $2D, $2E, $34 (entries of Sfx1_StepTbl)
 Sfx1_Step_Shared::
@@ -979,6 +1544,15 @@ Sfx1_Step_Shared::
     and a                                         ; $475C
     ret nz                                        ; $475D
 
+
+; ================================================================================================================
+; Sfx1_Stop
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_00f_47da, Sfx1_Step_02, Sfx1_Step_03, Sfx1_Step_05, Sfx1_Step_06_0D, Sfx1_Step_08,
+;     Sfx1_Step_0A, Sfx1_Step_0E (+ 16 more)
+; Writes: wSndSfx1
+; Takes the address of: wSndTrack1
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Stop (1F:4796, 20 bytes, masked match)
 Sfx1_Stop::
     xor a                                         ; $475E
@@ -993,11 +1567,25 @@ Sfx1_Stop::
     ret                                           ; $4771
 
 
+
+; ================================================================================================================
+; Snd_0F_4772_Mode02_TakePhotos_State06
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_06_0D, Sfx1_Step_06_0D
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4772_Mode02_TakePhotos_State06::
     db $4b, $80, $e0, $ee, $87, $53, $80, $d0, $37, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_06_0D
+; -- cross-references, generated from the code --
+; Calls: Sfx1_Ret4341
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $06, $0D; same code as the Japanese
 ; Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill (its game role belongs to the Japanese ROM)
 Sfx1_Init_06_0D::
@@ -1009,6 +1597,14 @@ Sfx1_Init_06_0D::
     jp Snd_Sfx_Start                              ; $4785
 
 
+
+; ================================================================================================================
+; Sfx1_Step_06_0D
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $06, $0D; same code as the Japanese
 ; Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill (its game role belongs to the Japanese ROM)
 Sfx1_Step_06_0D::
@@ -1033,6 +1629,13 @@ jr_00f_479b:
     jp Jump_00f_5214                              ; $479E
 
 
+
+; ================================================================================================================
+; Sfx1_Data_47A1
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; Address taken by: Sfx1_Init_09, Sfx1_Step_09
+; ================================================================================================================
 ; C: the same 19 bytes as the Japanese Sfx1_Data_47D9 (1F:47D9); read in the runs by Sfx1_Step_09, Snd_Sfx_Start;
 ; first read on the screen Mode06_Printing_State07 (trace/read_screens_kitty*.npz)
 Sfx1_Data_47A1::
@@ -1040,6 +1643,12 @@ Sfx1_Data_47A1::
 
     db $90, $80, $70, $60, $50, $40, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_09
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $09 (entries of Sfx1_InitTbl)
 Sfx1_Init_09::
     ld a, $04                                     ; $47B4
@@ -1047,6 +1656,15 @@ Sfx1_Init_09::
     jp Snd_Sfx_Start                              ; $47B9
 
 
+
+; ================================================================================================================
+; Sfx1_Step_09
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Address taken by: Sfx1_Init_14
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $09; same code as the Japanese Sfx1_Step_09_MainMenuPageUp (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Step_09::
@@ -1071,6 +1689,13 @@ Sfx1_Step_09::
     ret                                           ; $47D9
 
 
+
+; ================================================================================================================
+; Jump_00f_47da
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx1_Step_09
+; Writes: wSndSfx4
+; ================================================================================================================
 Jump_00f_47da:
     ld a, SFX4_04                                 ; $47DA
     ld [wSndSfx4], a                              ; $47DC
@@ -1079,6 +1704,13 @@ Jump_00f_47da:
 
     db $00, $80, $40, $40, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_14
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $14 (entries of Sfx1_InitTbl)
 Sfx1_Init_14::
     ld a, $40                                     ; $47E7
@@ -1088,6 +1720,15 @@ Sfx1_Init_14::
     jp Snd_Sfx_Start                              ; $47F1
 
 
+
+; ================================================================================================================
+; Sfx1_Step_14
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Address taken by: Sfx1_Init_15
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $14 (entries of Sfx1_StepTbl)
 Sfx1_Step_14::
     call Snd_Sfx_TickCounter                      ; $47F4
@@ -1107,6 +1748,13 @@ Sfx1_Step_14::
 
     db $00, $80, $40, $60, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_15
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $15 (entries of Sfx1_InitTbl)
 Sfx1_Init_15::
     ld a, $60                                     ; $480C
@@ -1116,6 +1764,15 @@ Sfx1_Init_15::
     jp Snd_Sfx_Start                              ; $4816
 
 
+
+; ================================================================================================================
+; Sfx1_Step_15
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Address taken by: Sfx1_Init_18
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $15 (entries of Sfx1_StepTbl)
 Sfx1_Step_15::
     call Snd_Sfx_TickCounter                      ; $4819
@@ -1135,6 +1792,12 @@ Sfx1_Step_15::
 
     db $9c, $80, $e0, $34, $84
 
+
+; ================================================================================================================
+; Sfx1_Init_18
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $18 (entries of Sfx1_InitTbl)
 Sfx1_Init_18::
     ld a, $09                                     ; $4831
@@ -1142,6 +1805,12 @@ Sfx1_Init_18::
     jp Snd_Sfx_Start                              ; $4836
 
 
+
+; ================================================================================================================
+; Sfx1_Init_12
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $12 (entries of Sfx1_InitTbl)
 Sfx1_Init_12::
     ld a, $06                                     ; $4839
@@ -1151,6 +1820,12 @@ Sfx1_Init_12::
 
     db $9e, $00, $50, $ee, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_1D
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $1D (entries of Sfx1_InitTbl)
 Sfx1_Init_1D::
     ld a, $06                                     ; $4846
@@ -1160,11 +1835,25 @@ Sfx1_Init_1D::
 
     db $7e, $c0, $90, $aa, $c7
 
+
+; ================================================================================================================
+; Snd_0F_4853_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_0C, Sfx1_Init_1D
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4853_Mode02_TakePhotos_State01::
     db $9e, $00, $d0, $ee, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_0C
+; -- cross-references, generated from the code --
+; Calls: Sfx1_Ret4341
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $0C; same code as the Japanese Sfx1_Init_0C_SpaceFeverEnemyKill (its
 ; game role belongs to the Japanese ROM)
 Sfx1_Init_0C::
@@ -1176,11 +1865,25 @@ Sfx1_Init_0C::
     jp Snd_Sfx_Start                              ; $4861
 
 
+
+; ================================================================================================================
+; Snd_0F_4864_Mode01_MainMenu_State05
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_07
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode01_MainMenu_State05
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4864_Mode01_MainMenu_State05::
     db $7f, $c0, $9a, $34, $c4
 
+
+; ================================================================================================================
+; Sfx1_Init_07
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $07; same code as the Japanese Sfx1_Init_07_MainMenuMove (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Init_07::
@@ -1196,11 +1899,25 @@ Sfx1_Init_07::
     ret                                           ; $487D
 
 
+
+; ================================================================================================================
+; Snd_0F_487E_Mode10_ScratchCard_State02
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_2C
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode10_ScratchCard_State02
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_487E_Mode10_ScratchCard_State02::
     db $2f, $e9, $f0, $34, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_2C
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Init_2C (1F:48AE, 44 bytes, masked match)
 Sfx1_Init_2C::
     ldh a, [rDIV]                                 ; $4883
@@ -1228,6 +1945,13 @@ Sfx1_Init_2C::
     ld a, $c7                                     ; $48AB
     ldh [rNR14], a                                ; $48AD
 
+
+; ================================================================================================================
+; Jump_00f_48af
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx1_Init_30, Sfx1_Init_31, Sfx1_Init_32, Sfx1_Init_33
+; Writes: wSndSeqIdx
+; ================================================================================================================
 Jump_00f_48af:
 jr_00f_48af:
     xor a                                         ; $48AF
@@ -1235,11 +1959,25 @@ jr_00f_48af:
     ret                                           ; $48B3
 
 
+
+; ================================================================================================================
+; Snd_0F_48B4_Mode10_ScratchCard_State02
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Address taken by: Sfx1_Init_2C, Sfx1_Init_2D
+; ================================================================================================================
 ; C: read in the runs by Sfx1_Init_2C, Snd_Sfx_Start; first read on the screen Mode10_ScratchCard_State02
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_48B4_Mode10_ScratchCard_State02::
     db $80, $90, $70, $60, $0a, $07, $0f, $0c, $27, $34, $f0, $34, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_2D
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Init_2D (1F:48EC, 24 bytes, masked match)
 Sfx1_Init_2D::
     ldh a, [rDIV]                                 ; $48C1
@@ -1254,11 +1992,25 @@ Sfx1_Init_2D::
     ldh [rNR14], a                                ; $48D5
     jr jr_00f_48af                                ; $48D7
 
+
+; ================================================================================================================
+; Snd_0F_48D9_Mode10_ScratchCard_State04
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Step_2F
+; ================================================================================================================
 ; C: read in the runs by Sfx1_Step_2F; first read on the screen Mode10_ScratchCard_State04
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_48D9_Mode10_ScratchCard_State04::
     db $59, $83, $ac, $c1, $d6, $c1, $ac, $83, $59, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_2F
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: same instructions as the Japanese Sfx1_Init_2F (1F:490E) over the whole routine (5 instructions, to the first ret
 ; / jp), only the addresses differ; code compared
 Sfx1_Init_2F::
@@ -1269,6 +2021,16 @@ Sfx1_Init_2F::
     jp Snd_Sfx_Start                              ; $48ED
 
 
+
+; ================================================================================================================
+; Sfx1_Step_2F
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Reads: wSndSfx1
+; Writes: wSndSfx1
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Step_2F (1F:491B, 57 bytes, masked match)
 Sfx1_Step_2F::
     call Snd_Sfx_TickCounter                      ; $48F0
@@ -1309,6 +2071,13 @@ jr_00f_4915:
     ld a, $06                                     ; $4925
     jr jr_00f_4905                                ; $4927
 
+
+; ================================================================================================================
+; Snd_0F_4929_Mode10_ScratchCard_State04
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_2E, Sfx1_Init_2F
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode10_ScratchCard_State04
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4929_Mode10_ScratchCard_State04::
@@ -1316,6 +2085,13 @@ Snd_0F_4929_Mode10_ScratchCard_State04::
 
     db $9c, $80, $f0, $10, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_2E
+; -- cross-references, generated from the code --
+; Address taken by: Sfx1_Init_32
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $2E (entries of Sfx1_InitTbl)
 Sfx1_Init_2E::
     ld hl, Snd_0F_4929_Mode10_ScratchCard_State04 + $5 ; $4933
@@ -1325,6 +2101,13 @@ Sfx1_Init_2E::
 
     db $6e, $80, $c0, $ff, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_32
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $32 (entries of Sfx1_InitTbl)
 Sfx1_Init_32::
     ld a, $08                                     ; $4940
@@ -1333,6 +2116,15 @@ Sfx1_Init_32::
     jp Jump_00f_48af                              ; $4948
 
 
+
+; ================================================================================================================
+; Sfx1_Step_32
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Address taken by: Sfx1_Init_33
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Step_32 (1F:4976, 24 bytes, masked match)
 Sfx1_Step_32::
     call Snd_Sfx_TickCounter                      ; $494B
@@ -1356,6 +2148,14 @@ Sfx1_Step_32::
     db $80, $70, $60, $50, $40, $90, $80, $70, $60, $50, $40, $30, $70, $60, $50, $40
     db $30, $20, $10, $65, $80, $e0, $20, $85
 
+
+; ================================================================================================================
+; Sfx1_Init_33
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Init_33 (1F:49B6, 16 bytes, masked match)
 Sfx1_Init_33::
     ld a, $85                                     ; $498B
@@ -1366,6 +2166,16 @@ Sfx1_Init_33::
     jp Jump_00f_48af                              ; $4998
 
 
+
+; ================================================================================================================
+; Sfx1_Step_33
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Reads: wSndSfx1
+; Writes: wSndSfx1
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Step_33 (1F:49C6, 45 bytes, masked match)
 Sfx1_Step_33::
     call Snd_Sfx_TickCounter                      ; $499B
@@ -1402,6 +2212,12 @@ jr_00f_49b8:
 
     db $00, $30, $20, $10, $60, $50, $40, $a0, $90, $80, $d0, $c0, $b0, $e0, $11
 
+
+; ================================================================================================================
+; Sfx1_34_SeqRegs
+; -- cross-references, generated from the code --
+; Address taken by: Sfx1_Init_34
+; ================================================================================================================
 ; C: the same 66 bytes as the Japanese Sfx1_34_SeqRegs (1F:4A02); read in the runs by Snd_Sfx_Start, Sfx1_Init_34,
 ; Sfx1_Step_33; first read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz)
 Sfx1_34_SeqRegs::
@@ -1414,6 +2230,13 @@ jr_00f_4a17:
     xor a                                         ; $4A17
     ld [hl], a                                    ; $4A18
 
+
+; ================================================================================================================
+; Sfx1_Init_34
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSeqIdx
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $34; same code as the Japanese Sfx1_Init_34_SeqStep (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Init_34::
@@ -1438,11 +2261,26 @@ Sfx1_Init_34::
 
     db $cd, $49, $52, $a7, $ca, $5e, $47, $c9
 
+
+; ================================================================================================================
+; Snd_0F_4A3E_Mode0B_NameCardEdit_State04
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_30
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode0B_NameCardEdit_State04
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4A3E_Mode0B_NameCardEdit_State04::
     db $00, $80, $50, $b0, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_30
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $30; same code as the Japanese Sfx1_Init_30_RunCelebration (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Init_30::
@@ -1454,6 +2292,14 @@ Sfx1_Init_30::
     jp Jump_00f_48af                              ; $4A50
 
 
+
+; ================================================================================================================
+; Sfx1_Step_30
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $30 (entries of Sfx1_StepTbl)
 Sfx1_Step_30::
     call Snd_Sfx_TickCounter                      ; $4A53
@@ -1470,11 +2316,26 @@ Sfx1_Step_30::
     ret                                           ; $4A64
 
 
+
+; ================================================================================================================
+; Snd_0F_4A65_Mode0B_NameCardEdit_State04
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_31
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode0B_NameCardEdit_State04
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4A65_Mode0B_NameCardEdit_State04::
     db $00, $80, $50, $60, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_31
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Init_31 (1F:4A95, 16 bytes, masked match)
 Sfx1_Init_31::
     ld a, $60                                     ; $4A6A
@@ -1485,6 +2346,14 @@ Sfx1_Init_31::
     jp Jump_00f_48af                              ; $4A77
 
 
+
+; ================================================================================================================
+; Sfx1_Step_31
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $31 (entries of Sfx1_StepTbl)
 Sfx1_Step_31::
     call Snd_Sfx_TickCounter                      ; $4A7A
@@ -1502,11 +2371,25 @@ Sfx1_Step_31::
     ret                                           ; $4A8C
 
 
+
+; ================================================================================================================
+; Snd_0F_4A8D_Mode02_TakePhotos_State06
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_38, Sfx1_Step_38
+; ================================================================================================================
 ; C: read in the runs by Sfx1_StepRegTable, Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4A8D_Mode02_TakePhotos_State06::
     db $4d, $80, $f5, $70, $87, $e7, $a7, $77, $d7, $87, $57, $77, $47, $27, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_38
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $38 (entries of Sfx1_InitTbl)
 Sfx1_Init_38::
     ld a, $87                                     ; $4A9C
@@ -1516,6 +2399,13 @@ Sfx1_Init_38::
     jp Snd_Sfx_Start                              ; $4AA6
 
 
+
+; ================================================================================================================
+; Sfx1_Step_38
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $38 (entries of Sfx1_StepTbl)
 Sfx1_Step_38::
     call Snd_Sfx_TickCounter                      ; $4AA9
@@ -1526,11 +2416,25 @@ Sfx1_Step_38::
     jp Sfx1_StepRegTable                          ; $4AB1
 
 
+
+; ================================================================================================================
+; Snd_0F_4AB4_Mode05_StampWindow_State03
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_37, Sfx1_Step_37
+; ================================================================================================================
 ; C: read in the runs by Sfx1_StepRegTable, Snd_Sfx_Start; first read on the screen Mode05_StampWindow_State03
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4AB4_Mode05_StampWindow_State03::
     db $36, $80, $f5, $e0, $86, $e7, $a7, $77, $d7, $87, $57, $67, $37, $47, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_37
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $37; same code as the Japanese Sfx1_Init_37_CopyBrowse (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Init_37::
@@ -1541,6 +2445,14 @@ Sfx1_Init_37::
     jp Snd_Sfx_Start                              ; $4ACD
 
 
+
+; ================================================================================================================
+; Sfx1_Step_37
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Address taken by: Sfx1_Init_39, Sfx1_Step_39
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $37 (entries of Sfx1_StepTbl)
 Sfx1_Step_37::
     call Snd_Sfx_TickCounter                      ; $4AD0
@@ -1553,6 +2465,13 @@ Sfx1_Step_37::
     db $4b, $80, $b7, $10, $87, $87, $67, $47, $47, $37, $27, $37, $27, $17, $27, $27
     db $17, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_39
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $39 (entries of Sfx1_InitTbl)
 Sfx1_Init_39::
     ld a, $87                                     ; $4AEC
@@ -1562,6 +2481,13 @@ Sfx1_Init_39::
     jp Snd_Sfx_Start                              ; $4AF6
 
 
+
+; ================================================================================================================
+; Sfx1_Step_39
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $39 (entries of Sfx1_StepTbl)
 Sfx1_Step_39::
     call Snd_Sfx_TickCounter                      ; $4AF9
@@ -1571,11 +2497,25 @@ Sfx1_Step_39::
     ld hl, Sfx1_Step_37 + $F                      ; $4AFE
     jr Sfx1_StepRegTable                          ; $4B01
 
+
+; ================================================================================================================
+; Snd_0F_4B03_Mode02_TakePhotos_State01
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_36, Sfx1_Step_36
+; ================================================================================================================
 ; C: read in the runs by Sfx1_StepRegTable, Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4B03_Mode02_TakePhotos_State01::
     db $4e, $00, $f5, $00, $87, $e7, $a7, $77, $d7, $87, $57, $67, $37, $47, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_36
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $36 (entries of Sfx1_InitTbl)
 Sfx1_Init_36::
     ld a, $87                                     ; $4B12
@@ -1585,6 +2525,13 @@ Sfx1_Init_36::
     jp Snd_Sfx_Start                              ; $4B1C
 
 
+
+; ================================================================================================================
+; Sfx1_Step_36
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $36 (entries of Sfx1_StepTbl)
 Sfx1_Step_36::
     call Snd_Sfx_TickCounter                      ; $4B1F
@@ -1594,11 +2541,25 @@ Sfx1_Step_36::
     ld hl, Snd_0F_4B03_Mode02_TakePhotos_State01 + $5 ; $4B24
     jr Sfx1_StepRegTable                          ; $4B27
 
+
+; ================================================================================================================
+; Sfx1_Data_4B29
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx1_Init_35, Sfx1_Step_35
+; ================================================================================================================
 ; C: the same 16 bytes as the Japanese Sfx1_Data_4B54 (1F:4B54); read in the runs by Sfx1_StepRegTable, Snd_Sfx_Start;
 ; first read on the screen Mode05_StampWindow_State03 (trace/read_screens_kitty*.npz)
 Sfx1_Data_4B29::
     db $3d, $c0, $f5, $33, $87, $e7, $b7, $a7, $b7, $77, $57, $47, $37, $37, $27, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_35
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $35 (entries of Sfx1_InitTbl)
 Sfx1_Init_35::
     ld a, $87                                     ; $4B39
@@ -1608,6 +2569,13 @@ Sfx1_Init_35::
     jp Snd_Sfx_Start                              ; $4B43
 
 
+
+; ================================================================================================================
+; Sfx1_Step_35
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the sound ids $35 (entries of Sfx1_StepTbl)
 Sfx1_Step_35::
     call Snd_Sfx_TickCounter                      ; $4B46
@@ -1616,6 +2584,14 @@ Sfx1_Step_35::
 
     ld hl, Sfx1_Data_4B29 + $5                    ; $4B4B
 
+
+; ================================================================================================================
+; Sfx1_StepRegTable
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx1_Step_36, Sfx1_Step_37, Sfx1_Step_38, Sfx1_Step_39
+; Reads: wSndSfx1
+; Takes the address of: wSndSfx1
+; ================================================================================================================
 ; C: same code as the Japanese Sfx1_StepRegTable (1F:4B79, 25 bytes, masked match)
 Sfx1_StepRegTable::
     push hl                                       ; $4B4E
@@ -1638,12 +2614,25 @@ Sfx1_StepRegTable::
     ret                                           ; $4B66
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4B67
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Sfx1_Init_0F, Sfx1_Step_0F
+; ================================================================================================================
 ; C: the same 20 bytes as the Japanese Sfx1_Data_4B92 (1F:4B92); read in the runs by Sfx1_Step_11, Snd_Sfx_Start;
 ; first read on the screen Mode11_StrawberryChannel_State08 (trace/read_screens_kitty*.npz)
 Sfx1_Data_4B67::
     db $4c, $c0, $f5, $ee, $87, $e5, $b5, $a5, $b5, $75, $55, $45, $35, $45, $35, $35
     db $35, $25, $25, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_0F
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $0F (entries of Sfx1_InitTbl)
 Sfx1_Init_0F::
     ld a, $03                                     ; $4B7B
@@ -1651,6 +2640,14 @@ Sfx1_Init_0F::
     jp Snd_Sfx_Start                              ; $4B80
 
 
+
+; ================================================================================================================
+; Sfx1_Step_0F
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $0F; same code as the Japanese Sfx1_Step_0F_SpaceFeverTargetKill (its
 ; game role belongs to the Japanese ROM)
 Sfx1_Step_0F::
@@ -1665,11 +2662,24 @@ Sfx1_Step_0F::
     ld hl, Sfx1_Data_4B67 + $5                    ; $4B8F
     jr jr_00f_4bba                                ; $4B92
 
+
+; ================================================================================================================
+; Snd_0F_4B94_Mode02_TakePhotos_State05
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_11, Sfx1_Step_11
+; ================================================================================================================
 ; C: read in the runs by Sfx1_Step_11, Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State05
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4B94_Mode02_TakePhotos_State05::
     db $4a, $00, $f2, $90, $87, $d3, $b3, $a3, $43, $43, $33, $33, $23, $23, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_11
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $11 (entries of Sfx1_InitTbl)
 Sfx1_Init_11::
     ld a, $03                                     ; $4BA3
@@ -1677,6 +2687,15 @@ Sfx1_Init_11::
     jp Snd_Sfx_Start                              ; $4BA8
 
 
+
+; ================================================================================================================
+; Sfx1_Step_11
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Address taken by: Sfx1_Init_13, Sfx1_Step_13
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $11; same code as the Japanese Sfx1_Step_11_Confirm (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_11::
@@ -1715,6 +2734,12 @@ jr_00f_4bc9:
     db $3b, $80, $f4, $dd, $87, $d2, $b2, $a2, $92, $82, $72, $62, $52, $23, $23, $13
     db $13, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_13
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $13 (entries of Sfx1_InitTbl)
 Sfx1_Init_13::
     ld a, $03                                     ; $4BDE
@@ -1722,6 +2747,14 @@ Sfx1_Init_13::
     jp Snd_Sfx_Start                              ; $4BE3
 
 
+
+; ================================================================================================================
+; Sfx1_Step_13
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $13; same code as the Japanese Sfx1_Step_13_PanelClose (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_13::
@@ -1742,12 +2775,25 @@ Sfx1_Step_13::
     ld b, $87                                     ; $4BFB
     jr jr_00f_4bc1                                ; $4BFD
 
+
+; ================================================================================================================
+; Sfx1_Data_4BFF
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Address taken by: Sfx1_Init_19_3A, Sfx1_Step_19_3A
+; ================================================================================================================
 ; C: the same 17 bytes as the Japanese Sfx1_Data_4C2A (1F:4C2A); read in the runs by Sfx1_Step_19_3A, Snd_Sfx_Start;
 ; first read on the screen Mode02_TakePhotos_State08 (trace/read_screens_kitty*.npz)
 Sfx1_Data_4BFF::
     db $3b, $80, $f4, $90, $87, $b2, $a2, $82, $72, $62, $43, $43, $33, $23, $23, $13
     db $00
 
+
+; ================================================================================================================
+; Sfx1_Init_19_3A
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the sound ids $19, $3A (entries of Sfx1_InitTbl)
 Sfx1_Init_19_3A::
     ld a, $02                                     ; $4C10
@@ -1755,6 +2801,14 @@ Sfx1_Init_19_3A::
     jp Snd_Sfx_Start                              ; $4C15
 
 
+
+; ================================================================================================================
+; Sfx1_Step_19_3A
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $19, $3A; same code as the Japanese
 ; Sfx1_Step_19_3A_ComposeLayoutKey_PickPhoto (its game role belongs to the Japanese ROM)
 Sfx1_Step_19_3A::
@@ -1775,11 +2829,25 @@ Sfx1_Step_19_3A::
     ld b, $87                                     ; $4C2D
     jr jr_00f_4bc1                                ; $4C2F
 
+
+; ================================================================================================================
+; Snd_0F_4C31_Mode01_MainMenu_State05
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_08
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start, Sfx1_Init_08; first read on the screen Mode01_MainMenu_State05
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4C31_Mode01_MainMenu_State05::
     db $00, $00, $5b, $0a, $86
 
+
+; ================================================================================================================
+; Sfx1_Init_08
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: Sfx1 init handler of the Kitty sound ids $08; same code as the Japanese Sfx1_Init_08_MainMenuPageDown (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Init_08::
@@ -1790,6 +2858,15 @@ Sfx1_Init_08::
     jp Snd_Sfx_Start                              ; $4C41
 
 
+
+; ================================================================================================================
+; Sfx1_Step_08
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Reads: wSndSfx1
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: Sfx1 step handler of the Kitty sound ids $08; same code as the Japanese Sfx1_Step_08_MainMenuPageDown (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Step_08::
@@ -1843,6 +2920,13 @@ jr_00f_4c80:
     jp Jump_00f_5214                              ; $4C83
 
 
+
+; ================================================================================================================
+; Snd_0F_4C86_Mode01_MainMenu_State05
+; -- cross-references, generated from the code --
+; Data: 46 bytes
+; Address taken by: Sfx1_Step_08, Sfx4_Init_09, Sfx4_Step_09
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode01_MainMenu_State05
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4C86_Mode01_MainMenu_State05::
@@ -1852,6 +2936,12 @@ Snd_0F_4C86_Mode01_MainMenu_State05::
     db $3e, $08, $e0, $17, $3e, $80, $e0, $19, $21, $2f, $d0, $cb, $be, $c9, $00, $d0
     db $3a, $80, $2c, $2c, $2f, $2d, $3c, $1c, $2d, $3d
 
+
+; ================================================================================================================
+; Sfx4_Init_09
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $09 (entries of Sfx4_InitTbl)
 Sfx4_Init_09::
     ld a, $02                                     ; $4CB4
@@ -1859,6 +2949,15 @@ Sfx4_Init_09::
     jp Snd_Sfx_Start                              ; $4CB9
 
 
+
+; ================================================================================================================
+; Sfx4_Step_09
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Address taken by: Sfx4_Init_05, Sfx4_Init_06, Sfx4_Step_06, Sfx4_Step_06_LoadNR4x
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx4_Step_09 (1F:4CE7, 32 bytes, masked match)
 Sfx4_Step_09::
     call Snd_Sfx_TickCounter                      ; $4CBC
@@ -1887,6 +2986,12 @@ Sfx4_Step_09::
     db $80, $00, $e5, $45, $80, $00, $a4, $46, $80, $00, $d3, $44, $80, $00, $04, $08
     db $0c
 
+
+; ================================================================================================================
+; Sfx4_Init_05
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the Kitty sound ids $05; same code as the Japanese Sfx4_Init_05_EraseAnim (its game role
 ; belongs to the Japanese ROM)
 Sfx4_Init_05::
@@ -1904,6 +3009,12 @@ Sfx4_Init_05::
     jp Snd_Sfx_Start                              ; $4D11
 
 
+
+; ================================================================================================================
+; Sfx4_Init_06
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $06 (entries of Sfx4_InitTbl)
 Sfx4_Init_06::
     ld a, $13                                     ; $4D14
@@ -1911,6 +3022,13 @@ Sfx4_Init_06::
     jp Snd_Sfx_Start                              ; $4D19
 
 
+
+; ================================================================================================================
+; Sfx4_Step_06
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx4_Step_06 (1F:4D47, 31 bytes, masked match)
 Sfx4_Step_06::
     ld hl, wSndSfx4 + $4                          ; $4D1C
@@ -1936,6 +3054,13 @@ Sfx4_Step_06::
     ret                                           ; $4D3A
 
 
+
+; ================================================================================================================
+; Sfx4_Step_06_LoadNR4x
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx4_Step_06
+; Takes the address of: wSndSfx4
+; ================================================================================================================
 ; C: same instructions as the Japanese Sfx4_Step_06_LoadNR4x (1F:4D66) over the whole routine (5 instructions, to the
 ; first ret / jp), only the addresses differ; code compared
 Sfx4_Step_06_LoadNR4x::
@@ -1946,6 +3071,13 @@ Sfx4_Step_06_LoadNR4x::
     jp Jump_00f_5229                              ; $4D44
 
 
+
+; ================================================================================================================
+; Snd_0F_4D47_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Sfx4_Init_0B, Sfx4_Step_01
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4D47_Mode05_StampWindow_State06::
@@ -1953,6 +3085,13 @@ Snd_0F_4D47_Mode05_StampWindow_State06::
 
     db $00, $61, $25, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_0B
+; -- cross-references, generated from the code --
+; Address taken by: Sfx4_Init_01
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $0B (entries of Sfx4_InitTbl)
 Sfx4_Init_0B::
     ld a, $18                                     ; $4D4F
@@ -1962,6 +3101,12 @@ Sfx4_Init_0B::
 
     db $00, $f1, $25, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_01
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $01 (entries of Sfx4_InitTbl)
 Sfx4_Init_01::
     ld a, $07                                     ; $4D5B
@@ -1969,6 +3114,15 @@ Sfx4_Init_01::
     jp Snd_Sfx_Start                              ; $4D60
 
 
+
+; ================================================================================================================
+; Sfx4_Step_01
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Address taken by: Sfx4_Init_0D
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: Sfx4 step handler of the Kitty sound ids $01; same code as the Japanese Sfx4_Step_01_StampCommit (its game role
 ; belongs to the Japanese ROM)
 Sfx4_Step_01::
@@ -1995,6 +3149,13 @@ jr_00f_4d77:
 
     db $00, $e3, $16, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_0D
+; -- cross-references, generated from the code --
+; Address taken by: Sfx4_Init_0F
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $0D (entries of Sfx4_InitTbl)
 Sfx4_Init_0D::
     ld a, $50                                     ; $4D81
@@ -2004,6 +3165,13 @@ Sfx4_Init_0D::
 
     db $00, $f0, $2e, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_0F
+; -- cross-references, generated from the code --
+; Address taken by: Sfx4_Init_0E, Sfx4_Step_0E
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $0F (entries of Sfx4_InitTbl)
 Sfx4_Init_0F::
     ld a, $18                                     ; $4D8D
@@ -2016,6 +3184,12 @@ Sfx4_Init_0F::
     db $65, $66, $67, $74, $75, $76, $77, $84, $85, $86, $87, $94, $95, $96, $97, $a4
     db $00
 
+
+; ================================================================================================================
+; Sfx4_Init_0E
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $0E (entries of Sfx4_InitTbl)
 Sfx4_Init_0E::
     ld a, $02                                     ; $4DC6
@@ -2023,6 +3197,15 @@ Sfx4_Init_0E::
     jp Snd_Sfx_Start                              ; $4DCB
 
 
+
+; ================================================================================================================
+; Sfx4_Step_0E
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Address taken by: Sfx4_Init_07, Sfx4_Step_07
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: same instructions as the Japanese Sfx4_Step_0E (1F:4DF9) over the whole routine (8 instructions, to the first ret
 ; / jp), only the addresses differ; code compared
 Sfx4_Step_0E::
@@ -2039,6 +3222,12 @@ Sfx4_Step_0E::
     db $00, $40, $4e, $80, $4c, $3f, $6b, $3d, $3c, $2f, $2e, $2d, $2c, $1f, $1e, $1d
     db $14, $07, $06, $05, $04, $03, $02, $01, $00
 
+
+; ================================================================================================================
+; Sfx4_Init_07
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $07 (entries of Sfx4_InitTbl)
 Sfx4_Init_07::
     ld a, $01                                     ; $4DF6
@@ -2046,6 +3235,14 @@ Sfx4_Init_07::
     jp Snd_Sfx_Start                              ; $4DFB
 
 
+
+; ================================================================================================================
+; Sfx4_Step_07
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: Sfx4 step handler of the Kitty sound ids $07; same code as the Japanese Sfx4_Step_07_SpaceFeverFireShots (its
 ; game role belongs to the Japanese ROM)
 Sfx4_Step_07::
@@ -2069,11 +3266,24 @@ jr_00f_4e0b:
     ret                                           ; $4E15
 
 
+
+; ================================================================================================================
+; Snd_0F_4E16_Mode03_ViewAlbum_State0D
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Sfx4_Init_0A
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode03_ViewAlbum_State0D
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4E16_Mode03_ViewAlbum_State0D::
     db $00, $e3, $17, $80, $00, $f4, $64, $c0
 
+
+; ================================================================================================================
+; Sfx4_Init_0A
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the Kitty sound ids $0A; same code as the Japanese Sfx4_Init_0A_LinkChoose (its game role
 ; belongs to the Japanese ROM)
 Sfx4_Init_0A::
@@ -2087,6 +3297,13 @@ jr_00f_4e26:
     jp Jump_00f_5229                              ; $4E29
 
 
+
+; ================================================================================================================
+; Sfx4_Step_0A
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: Sfx4 step handler of the Kitty sound ids $0A; same code as the Japanese Sfx4_Step_0A_LinkChoose (its game role
 ; belongs to the Japanese ROM)
 Sfx4_Step_0A::
@@ -2102,11 +3319,24 @@ Sfx4_Step_0A::
     ret                                           ; $4E3A
 
 
+
+; ================================================================================================================
+; Snd_0F_4E3B_Mode03_ViewAlbum_State0B
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Sfx4_Init_12, Sfx4_Step_12
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode03_ViewAlbum_State0B
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4E3B_Mode03_ViewAlbum_State0B::
     db $3a, $b4, $14, $c0, $3d, $90, $24, $c0
 
+
+; ================================================================================================================
+; Sfx4_Init_12
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $12 (entries of Sfx4_InitTbl)
 Sfx4_Init_12::
     ld a, $03                                     ; $4E43
@@ -2114,6 +3344,14 @@ Sfx4_Init_12::
     jp Snd_Sfx_Start                              ; $4E48
 
 
+
+; ================================================================================================================
+; Sfx4_Step_12
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: Sfx4 step handler of the sound ids $12 (entries of Sfx4_StepTbl)
 Sfx4_Step_12::
     call Snd_Sfx_TickCounter                      ; $4E4B
@@ -2137,11 +3375,24 @@ jr_00f_4e5e:
     jp Jump_00f_5229                              ; $4E61
 
 
+
+; ================================================================================================================
+; Snd_0F_4E64_Mode0B_NameCardEdit_State08
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Sfx4_Init_04, Sfx4_Step_04
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode0B_NameCardEdit_State08
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4E64_Mode0B_NameCardEdit_State08::
     db $00, $a2, $37, $80, $33, $f0, $5f, $c0
 
+
+; ================================================================================================================
+; Sfx4_Init_04
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $04 (entries of Sfx4_InitTbl)
 Sfx4_Init_04::
     ld a, $08                                     ; $4E6C
@@ -2149,6 +3400,15 @@ Sfx4_Init_04::
     jp Snd_Sfx_Start                              ; $4E71
 
 
+
+; ================================================================================================================
+; Sfx4_Step_04
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Address taken by: Sfx4_Init_11, Sfx4_Step_11
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: Sfx4 step handler of the sound ids $04 (entries of Sfx4_StepTbl)
 Sfx4_Step_04::
     call Snd_Sfx_TickCounter                      ; $4E74
@@ -2174,6 +3434,12 @@ jr_00f_4e87:
 
     db $00, $f1, $34, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_11
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $11 (entries of Sfx4_InitTbl)
 Sfx4_Init_11::
     ld a, $0c                                     ; $4E91
@@ -2181,6 +3447,15 @@ Sfx4_Init_11::
     jp Snd_Sfx_Start                              ; $4E96
 
 
+
+; ================================================================================================================
+; Sfx4_Step_11
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Address taken by: Sfx4_Init_08
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: Sfx4 step handler of the Kitty sound ids $11; same code as the Japanese Sfx4_Step_11_RunFlagHeight (its game role
 ; belongs to the Japanese ROM)
 Sfx4_Step_11::
@@ -2200,6 +3475,12 @@ Sfx4_Step_11::
 
     db $00, $f4, $5f, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_08
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $08 (entries of Sfx4_InitTbl)
 Sfx4_Init_08::
     ld a, $60                                     ; $4EB2
@@ -2207,11 +3488,24 @@ Sfx4_Init_08::
     jp Snd_Sfx_Start                              ; $4EB7
 
 
+
+; ================================================================================================================
+; Snd_0F_4EBA_Mode03_ViewAlbum_State02
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sfx4_Init_02
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode03_ViewAlbum_State02
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4EBA_Mode03_ViewAlbum_State02::
     db $00, $74, $5f, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_02
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $02 (entries of Sfx4_InitTbl)
 Sfx4_Init_02::
     ld a, $60                                     ; $4EBE
@@ -2219,11 +3513,25 @@ Sfx4_Init_02::
     jp Snd_Sfx_Start                              ; $4EC3
 
 
+
+; ================================================================================================================
+; Snd_0F_4EC6_Mode03_ViewAlbum_State0B
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sfx4_Init_0C
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode03_ViewAlbum_State0B
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4EC6_Mode03_ViewAlbum_State0B::
     db $00, $f4, $57, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_0C
+; -- cross-references, generated from the code --
+; Address taken by: Sfx4_Init_03, Sfx4_Init_10
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $0C (entries of Sfx4_InitTbl)
 Sfx4_Init_0C::
     ld a, $40                                     ; $4ECA
@@ -2233,6 +3541,13 @@ Sfx4_Init_0C::
 
     db $00, $f2, $3c, $80, $2c, $1f, $2e, $4d, $5c, $5d, $4e, $2f, $4f
 
+
+; ================================================================================================================
+; Sfx4_Init_03
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx4_Init_03 (1F:4F0D, 27 bytes, masked match)
 Sfx4_Init_03::
     ld a, $38                                     ; $4EDF
@@ -2255,6 +3570,12 @@ jr_00f_4ef1:
 
     db $00, $f2, $1c, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_10
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $10 (entries of Sfx4_InitTbl)
 Sfx4_Init_10::
     ld a, $08                                     ; $4EFE
@@ -2262,6 +3583,14 @@ Sfx4_Init_10::
     jp Snd_Sfx_Start                              ; $4F03
 
 
+
+; ================================================================================================================
+; Sfx4_Step_10
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx4_Step_10 (1F:4F34, 25 bytes, masked match)
 Sfx4_Step_10::
     call Snd_Sfx_TickCounter                      ; $4F06
@@ -2282,12 +3611,29 @@ Sfx4_Step_10::
 
     db $0d, $1d, $0e, $0f, $0b, $1f, $1c, $0a, $1e
 
+
+; ================================================================================================================
+; Sfx4_Step_Shared
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: Sfx4 step handler of the sound ids $02, $03, $05, $08, $0B, $0C, $0D, $0F (entries of Sfx4_StepTbl)
 Sfx4_Step_Shared::
     call Snd_Sfx_TickCounter                      ; $4F28
     and a                                         ; $4F2B
     ret nz                                        ; $4F2C
 
+
+; ================================================================================================================
+; Sfx4_Stop
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx4_Step_01, Sfx4_Step_04, Sfx4_Step_06, Sfx4_Step_07, Sfx4_Step_09, Sfx4_Step_0A,
+;     Sfx4_Step_10, Sfx4_Step_11 (+ 1 more)
+; Writes: wSndSfx4
+; Takes the address of: wSndTrack4
+; Address taken by: Sfx3_Init_07
+; ================================================================================================================
 ; C: same code as the Japanese Sfx4_Stop (1F:4F5B, 18 bytes, masked match)
 Sfx4_Stop::
     xor a                                         ; $4F2D
@@ -2303,6 +3649,14 @@ Sfx4_Stop::
 
     db $80, $00, $20, $40, $85
 
+
+; ================================================================================================================
+; Sfx3_Init_07
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave517A
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Init_07 (1F:4F72, 23 bytes, masked match)
 Sfx3_Init_07::
     call Sfx3_Begin_Wave517A                      ; $4F44
@@ -2315,6 +3669,14 @@ Sfx3_Init_07::
     jp Jump_00f_5222                              ; $4F58
 
 
+
+; ================================================================================================================
+; Sfx3_StepAdvance
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Step_07
+; Reads: wSndSfx3
+; Takes the address of: wSndSfx3
+; ================================================================================================================
 ; C: same instructions as the Japanese Sfx3_StepAdvance (1F:4F89) over the whole routine (9 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Sfx3_StepAdvance::
@@ -2329,6 +3691,15 @@ Sfx3_StepAdvance::
     ret                                           ; $4F69
 
 
+
+; ================================================================================================================
+; Sfx3_Step_07
+; -- cross-references, generated from the code --
+; Calls: Sfx3_StepAdvance
+; Writes: wSndSfx3
+; Takes the address of: hSfx3_Step_07_FFF3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Step_07 (1F:4F98, 36 bytes, masked match)
 Sfx3_Step_07::
     call Sfx3_StepAdvance                         ; $4F6A
@@ -2358,11 +3729,25 @@ jr_00f_4f89:
 
     db $3e, $01, $ea, $0d, $d0, $c9
 
+
+; ================================================================================================================
+; Snd_0F_4F94_Mode00_BootAndTitle_State08
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: Sfx3_Init_09, Sfx3_Step_09
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start, Sfx3_Step_08; first read on the screen Mode00_BootAndTitle_State08
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4F94_Mode00_BootAndTitle_State08::
     db $80, $f2, $20, $39, $c7, $21, $06, $06, $00
 
+
+; ================================================================================================================
+; Sfx3_Step_09
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: Sfx3 step handler of the Kitty sound ids $09; same code as the Japanese Sfx3_Step_09_DeleteDialogSecond (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Step_09::
@@ -2382,6 +3767,13 @@ Sfx3_Step_09::
     ld hl, Snd_0F_4F94_Mode00_BootAndTitle_State08 + $5 ; $4FAE
     jr jr_00f_4fd9                                ; $4FB1
 
+
+; ================================================================================================================
+; Sfx3_Init_09
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51BA
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: Sfx3 init handler of the sound ids $09 (entries of Sfx3_InitTbl)
 Sfx3_Init_09::
     call Sfx3_Begin_Wave51BA                      ; $4FB3
@@ -2389,11 +3781,25 @@ Sfx3_Init_09::
     jp Jump_00f_5222                              ; $4FB9
 
 
+
+; ================================================================================================================
+; Snd_0F_4FBC_Mode01_MainMenu_State06
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: Sfx3_Init_08, Sfx3_Step_08
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start, Sfx3_Step_08; first read on the screen Mode01_MainMenu_State06
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4FBC_Mode01_MainMenu_State06::
     db $80, $f2, $20, $ac, $c7, $b6, $be, $c1, $00
 
+
+; ================================================================================================================
+; Sfx3_Step_08
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: Sfx3 step handler of the Kitty sound ids $08; same code as the Japanese Sfx3_Step_08_DeleteDialogFirst (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Step_08::
@@ -2428,6 +3834,13 @@ jr_00f_4fd9:
     ret                                           ; $4FED
 
 
+
+; ================================================================================================================
+; Sfx3_Init_08
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51AA
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: Sfx3 init handler of the sound ids $08 (entries of Sfx3_InitTbl)
 Sfx3_Init_08::
     call Sfx3_Begin_Wave51AA                      ; $4FEE
@@ -2435,11 +3848,25 @@ Sfx3_Init_08::
     jp Jump_00f_5222                              ; $4FF4
 
 
+
+; ================================================================================================================
+; Snd_0F_4FF7_Mode06_Printing_State1F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx3_Init_02, Sfx3_Init_03
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode06_Printing_State1F
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_4FF7_Mode06_Printing_State1F::
     db $80, $50, $20, $f0, $c6
 
+
+; ================================================================================================================
+; Sfx3_Step_03
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: Sfx3 step handler of the Kitty sound ids $03; same code as the Japanese Sfx3_Step_03_SpaceFeverBossHit (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Step_03::
@@ -2467,6 +3894,14 @@ jr_00f_5013:
     inc l                                         ; $5013
     jr jr_00f_500e                                ; $5014
 
+
+; ================================================================================================================
+; Sfx3_Init_03
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave519A
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: Sfx3 init handler of the Kitty sound ids $03; same code as the Japanese Sfx3_Init_03_SpaceFeverBossHit (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Init_03::
@@ -2479,6 +3914,13 @@ Sfx3_Init_03::
 
     db $80, $50, $20, $e0, $c7
 
+
+; ================================================================================================================
+; Sfx3_Step_02
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: Sfx3 step handler of the Kitty sound ids $02; same code as the Japanese Sfx3_Step_02_MainMenuViewArcade (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Step_02::
@@ -2514,6 +3956,15 @@ jr_00f_504a:
     inc l                                         ; $504A
     jr jr_00f_503e                                ; $504B
 
+
+; ================================================================================================================
+; Sfx3_Init_02
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51CA
+; Writes: wSndSfx3
+; Address taken by: Sfx3_Init_04
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: Sfx3 init handler of the Kitty sound ids $02; same code as the Japanese Sfx3_Init_02_MainMenuViewArcade (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Init_02::
@@ -2526,6 +3977,13 @@ Sfx3_Init_02::
 
     db $80, $50, $20, $60, $c6
 
+
+; ================================================================================================================
+; Sfx3_Step_04
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Step_04 (1F:5090, 20 bytes, masked match)
 Sfx3_Step_04::
     ld hl, wSndSfx3 + $4                          ; $5060
@@ -2544,6 +4002,12 @@ Sfx3_Step_04::
     inc [hl]                                      ; $5072
     ld a, [hl]                                    ; $5073
 
+
+; ================================================================================================================
+; Jump_00f_5074
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx3_Step_01
+; ================================================================================================================
 Jump_00f_5074:
 jr_00f_5074:
     ldh [rNR33], a                                ; $5074
@@ -2554,6 +4018,14 @@ jr_00f_5077:
     ldh a, [rDIV]                                 ; $5077
     jr jr_00f_5074                                ; $5079
 
+
+; ================================================================================================================
+; Sfx3_Init_04
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51AA
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: same instructions as the Japanese Sfx3_Init_04 (1F:50AB) over the whole routine (5 instructions, to the first ret
 ; / jp), only the addresses differ; code compared
 Sfx3_Init_04::
@@ -2564,11 +4036,25 @@ Sfx3_Init_04::
     jp Jump_00f_5222                              ; $5086
 
 
+
+; ================================================================================================================
+; Snd_0F_5089_Mode06_Printing_State05
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx3_Init_01
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode06_Printing_State05
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_5089_Mode06_Printing_State05::
     db $80, $50, $20, $10, $c4
 
+
+; ================================================================================================================
+; Sfx3_Step_01
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: Sfx3 step handler of the Kitty sound ids $01; same code as the Japanese Sfx3_Step_01_MainMenuShoot (its game role
 ; belongs to the Japanese ROM)
 Sfx3_Step_01::
@@ -2592,6 +4078,15 @@ Sfx3_Step_01::
     jp Jump_00f_5074                              ; $50A4
 
 
+
+; ================================================================================================================
+; Sfx3_Init_01
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51CA
+; Writes: wSndSfx3
+; Address taken by: Sfx3_Init_05_0A
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: Sfx3 init handler of the Kitty sound ids $01; same code as the Japanese Sfx3_Init_01_MainMenuShoot (its game role
 ; belongs to the Japanese ROM)
 Sfx3_Init_01::
@@ -2604,6 +4099,13 @@ Sfx3_Init_01::
 
     db $80, $50, $20, $40, $c5
 
+
+; ================================================================================================================
+; Sfx3_Step_05_0A
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Step_05_0A (1F:50EA, 24 bytes, masked match)
 Sfx3_Step_05_0A::
     ld hl, wSndSfx3 + $4                          ; $50BA
@@ -2629,6 +4131,15 @@ jr_00f_50d1:
     ret                                           ; $50D1
 
 
+
+; ================================================================================================================
+; Sfx3_Init_05_0A
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51BA
+; Writes: wSndSfx3
+; Address taken by: Sfx3_Init_06
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: same instructions as the Japanese Sfx3_Init_05_0A (1F:5102) over the whole routine (5 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Sfx3_Init_05_0A::
@@ -2641,6 +4152,14 @@ Sfx3_Init_05_0A::
 
     db $80, $80, $20, $23, $c7
 
+
+; ================================================================================================================
+; Sfx3_Init_06
+; -- cross-references, generated from the code --
+; Calls: Call_00f_5222, Sfx3_Begin_Wave518A
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Init_06 (1F:5115, 18 bytes, masked match)
 Sfx3_Init_06::
     call Sfx3_Begin_Wave518A                      ; $50E5
@@ -2657,6 +4176,13 @@ jr_00f_50f4:
     inc [hl]                                      ; $50F4
     jr jr_00f_50ed                                ; $50F5
 
+
+; ================================================================================================================
+; Sfx3_Step_06
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Step_06 (1F:5127, 36 bytes, masked match)
 Sfx3_Step_06::
     ld hl, wSndSfx3 + $4                          ; $50F7
@@ -2696,6 +4222,16 @@ jr_00f_5110:
 jr_00f_5119:
     jr Sfx3_Stop                                  ; $5119
 
+
+; ================================================================================================================
+; Sfx3_Stop
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx3_Step_01, Sfx3_Step_02, Sfx3_Step_03, Sfx3_Step_04, Sfx3_Step_05_0A, Sfx3_Step_06,
+;     Sfx3_Step_07, Sfx3_Step_08
+; Reads: wSndTrack3
+; Writes: wSndSfx3
+; Takes the address of: wSndTrack3
+; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Stop (1F:514B, 21 bytes, masked match)
 Sfx3_Stop::
     xor a                                         ; $511B
@@ -2709,36 +4245,78 @@ Sfx3_Stop::
     ld h, a                                       ; $512D
     jr jr_00f_515e                                ; $512E
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave51CA
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_01, Sfx3_Init_02
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin, then the wave pattern at 0F:51CA (as the Japanese Sfx3_Begin_Wave* of bank $1F)
 Sfx3_Begin_Wave51CA::
     call Sfx3_Begin                               ; $5130
     ld hl, Sfx3_Wave_519A + $30                   ; $5133
     jr jr_00f_515e                                ; $5136
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave518A
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_06
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin, then the wave pattern at 0F:518A (as the Japanese Sfx3_Begin_Wave* of bank $1F)
 Sfx3_Begin_Wave518A::
     call Sfx3_Begin                               ; $5138
     ld hl, Sfx3_Begin + $29                       ; $513B
     jr jr_00f_515e                                ; $513E
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave519A
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_03
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin, then the wave pattern at 0F:519A (as the Japanese Sfx3_Begin_Wave* of bank $1F)
 Sfx3_Begin_Wave519A::
     call Sfx3_Begin                               ; $5140
     ld hl, Sfx3_Wave_519A                         ; $5143
     jr jr_00f_515e                                ; $5146
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave51AA
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_04, Sfx3_Init_08
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin, then the wave pattern at 0F:51AA (as the Japanese Sfx3_Begin_Wave* of bank $1F)
 Sfx3_Begin_Wave51AA::
     call Sfx3_Begin                               ; $5148
     ld hl, Sfx3_Wave_519A + $10                   ; $514B
     jr jr_00f_515e                                ; $514E
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave51BA
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_05_0A, Sfx3_Init_09
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin, then the wave pattern at 0F:51BA (as the Japanese Sfx3_Begin_Wave* of bank $1F)
 Sfx3_Begin_Wave51BA::
     call Sfx3_Begin                               ; $5150
     ld hl, Sfx3_Wave_519A + $20                   ; $5153
     jr jr_00f_515e                                ; $5156
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave517A
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_07
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin, then the wave pattern at 0F:517A (as the Japanese Sfx3_Begin_Wave* of bank $1F)
 Sfx3_Begin_Wave517A::
     call Sfx3_Begin                               ; $5158
@@ -2748,6 +4326,17 @@ jr_00f_515e:
     jp Snd_LoadWaveRam                            ; $515E
 
 
+
+; ================================================================================================================
+; Sfx3_Begin
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Begin_Wave517A, Sfx3_Begin_Wave518A, Sfx3_Begin_Wave519A, Sfx3_Begin_Wave51AA,
+;     Sfx3_Begin_Wave51BA, Sfx3_Begin_Wave51CA
+; Reads: wSndTmp
+; Writes: wSndSfx3
+; Takes the address of: wSndSfx3, wSndTrack3
+; Address taken by: Sfx3_Begin_Wave517A, Sfx3_Begin_Wave518A
+; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Begin (1F:5191, 25 bytes, masked match)
 Sfx3_Begin::
     ld de, wSndSfx3 + $1                          ; $5161
@@ -2766,6 +4355,13 @@ Sfx3_Begin::
     db $a7, $13, $32, $3f, $ab, $cd, $ef, $a7, $f1, $f1, $f1, $f1, $f1, $f1, $49, $b9
     db $f1, $00, $f1, $f1, $f1, $f1, $f1, $f1, $77, $77, $77, $77, $71, $00, $a0, $00
 
+
+; ================================================================================================================
+; Sfx3_Wave_519A
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Sfx3_Begin_Wave519A, Sfx3_Begin_Wave51AA, Sfx3_Begin_Wave51BA, Sfx3_Begin_Wave51CA
+; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Sfx3_Wave_51CA (1F:51CA); read in the runs by Snd_LoadWaveRam; first read on
 ; the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz)
 Sfx3_Wave_519A::
@@ -2774,6 +4370,17 @@ Sfx3_Wave_519A::
     db $34, $34, $00, $23, $23, $34, $34, $30, $00, $00, $00, $00, $00, $00, $e9, $00
     db $12, $34, $56, $f0, $77, $00, $77, $00, $77, $00, $77, $00, $76, $54, $32, $11
 
+
+; ================================================================================================================
+; Snd_Sfx_Start
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Init_07, Sfx1_Init_0B, Sfx1_Init_1F, Sfx1_Init_2C, Sfx1_Init_2D, Sfx1_Init_30, Sfx1_Init_31,
+;     Sfx1_Init_32 (+ 2 more)
+; Jumped to from: Sfx1_Init_01, Sfx1_Init_02, Sfx1_Init_03, Sfx1_Init_04, Sfx1_Init_05, Sfx1_Init_06_0D,
+;     Sfx1_Init_08, Sfx1_Init_09 (+ 56 more)
+; Reads: wSndTmp
+; Takes the address of: wSndTrack1, wSndTrack3, wSndTrack4
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Sfx_Start (1F:520A, 58 bytes, masked match)
 Snd_Sfx_Start::
     push af                                       ; $51DA
@@ -2825,6 +4432,13 @@ jr_00f_520c:
     pop hl                                        ; $5211
     jr jr_00f_5229                                ; $5212
 
+
+; ================================================================================================================
+; Jump_00f_5214
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx1_Step_02, Sfx1_Step_03, Sfx1_Step_05, Sfx1_Step_06_0D, Sfx1_Step_08, Sfx1_Step_0A,
+;     Sfx1_Step_10, Sfx1_Step_1A_1E (+ 6 more)
+; ================================================================================================================
 Jump_00f_5214:
 jr_00f_5214:
     push bc                                       ; $5214
@@ -2834,7 +4448,20 @@ jr_00f_5214:
 
     db $c5, $0e, $16, $06, $04, $18, $0c
 
+
+; ================================================================================================================
+; Call_00f_5222
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Call_00f_5222:
+
+; ================================================================================================================
+; Jump_00f_5222
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx3_Init_01, Sfx3_Init_02, Sfx3_Init_03, Sfx3_Init_04, Sfx3_Init_05_0A, Sfx3_Init_07,
+;     Sfx3_Init_08, Sfx3_Init_09
+; ================================================================================================================
 Jump_00f_5222:
 jr_00f_5222:
     push bc                                       ; $5222
@@ -2842,6 +4469,12 @@ jr_00f_5222:
     ld b, $05                                     ; $5225
     jr jr_00f_522e                                ; $5227
 
+
+; ================================================================================================================
+; Jump_00f_5229
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx4_Init_0A, Sfx4_Step_01, Sfx4_Step_04, Sfx4_Step_06_LoadNR4x, Sfx4_Step_11, Sfx4_Step_12
+; ================================================================================================================
 Jump_00f_5229:
 jr_00f_5229:
     push bc                                       ; $5229
@@ -2859,11 +4492,24 @@ jr_00f_522e:
     ret                                           ; $5235
 
 
+
+; ================================================================================================================
+; Sfx3_Part5236
+; -- cross-references, generated from the code --
+; Called by: Snd_RunSfx1, Snd_RunSfx3, Snd_RunSfx4
+; Writes: wSndTmp
+; ================================================================================================================
 ; C: entry inside a channel-3 handler: inc e, [$D051] = A ...; code read; runs from the first frame (the sound driver)
 Sfx3_Part5236::
     inc e                                         ; $5236
     ld [wSndTmp], a                               ; $5237
 
+
+; ================================================================================================================
+; Snd_Sfx_Lookup
+; -- cross-references, generated from the code --
+; Called by: Snd_RequestSong, Snd_RunSfx1, Snd_RunSfx3, Snd_RunSfx4
+; ================================================================================================================
 ; C: same instructions as the Japanese Snd_Sfx_Lookup (1F:526A) over the whole routine (13 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Snd_Sfx_Lookup::
@@ -2882,6 +4528,13 @@ Snd_Sfx_Lookup::
     ret                                           ; $5248
 
 
+
+; ================================================================================================================
+; Snd_Sfx_TickCounter
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Step_02, Sfx1_Step_03, Sfx1_Step_05, Sfx1_Step_06_0D, Sfx1_Step_08, Sfx1_Step_09, Sfx1_Step_0A,
+;     Sfx1_Step_0F (+ 38 more)
+; ================================================================================================================
 ; C: same instructions as the Japanese Snd_Sfx_TickCounter (1F:5279) over the whole routine (12 instructions, to the
 ; first ret / jp), only the addresses differ; code compared
 Snd_Sfx_TickCounter::
@@ -2902,6 +4555,13 @@ jr_00f_5254:
     ret                                           ; $5255
 
 
+
+; ================================================================================================================
+; Snd_LoadWaveRam
+; -- cross-references, generated from the code --
+; Called by: Snd_Op9D_LoadWaveTrk3
+; Jumped to from: Sfx3_Begin_Wave517A
+; ================================================================================================================
 ; C: same instructions as the Japanese Snd_LoadWaveRam (1F:5286) over the whole routine (10 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Snd_LoadWaveRam::
@@ -2920,6 +4580,14 @@ jr_00f_5259:
     ret                                           ; $5262
 
 
+
+; ================================================================================================================
+; Snd_StopSong
+; -- cross-references, generated from the code --
+; Called by: Snd_Op00_LoopList
+; Jumped to from: Snd_Init
+; Writes: wSndSeqIdx, wSndSong, wSndU09, wSndU0e, wSndU55
+; ================================================================================================================
 ; C: same code as the Japanese Snd_StopSong (1F:5293, 25 bytes, masked match)
 Snd_StopSong::
     ld a, $ff                                     ; $5263
@@ -2933,6 +4601,13 @@ Snd_StopSong::
     ld [wSndU09 + $1], a                          ; $5276
     ld [wSndSeqIdx], a                            ; $5279
 
+
+; ================================================================================================================
+; Snd_SilenceChannels
+; -- cross-references, generated from the code --
+; Called by: Snd_SongInit
+; Writes: wSndSfx1, wSndSfx3, wSndSfx4, wSndTrack1, wSndTrack2, wSndTrack3, wSndTrack4
+; ================================================================================================================
 ; C: same code as the Japanese Snd_SilenceChannels (1F:52AC, 44 bytes, masked match)
 Snd_SilenceChannels::
     xor a                                         ; $527C
@@ -2957,6 +4632,14 @@ Snd_SilenceChannels::
     ret                                           ; $52A7
 
 
+
+; ================================================================================================================
+; Snd_RunSfx3
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick
+; Calls: Sfx3_Part5236, Snd_Sfx_Lookup
+; Takes the address of: wSndSfx3
+; ================================================================================================================
 ; C: same code as the Japanese Snd_RunSfx3 (1F:52D8, 32 bytes, masked match)
 Snd_RunSfx3::
     ld de, wSndSfx3                               ; $52A8
@@ -2986,6 +4669,14 @@ jr_00f_52ba:
     jp hl                                         ; $52C7
 
 
+
+; ================================================================================================================
+; Snd_RunSfx1
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick
+; Calls: Sfx3_Part5236, Snd_Sfx_Lookup
+; Takes the address of: wSndSfx1
+; ================================================================================================================
 ; C: same code as the Japanese Snd_RunSfx1 (1F:52F8, 32 bytes, masked match)
 Snd_RunSfx1::
     ld de, wSndSfx1                               ; $52C8
@@ -3015,6 +4706,14 @@ jr_00f_52da:
     jp hl                                         ; $52E7
 
 
+
+; ================================================================================================================
+; Snd_RunSfx4
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick
+; Calls: Sfx3_Part5236, Snd_Sfx_Lookup
+; Takes the address of: wSndSfx4
+; ================================================================================================================
 ; C: same code as the Japanese Snd_RunSfx4 (1F:5318, 32 bytes, masked match)
 Snd_RunSfx4::
     ld de, wSndSfx4                               ; $52E8
@@ -3044,6 +4743,13 @@ jr_00f_52fa:
     jp hl                                         ; $5307
 
 
+
+; ================================================================================================================
+; Snd_Init
+; -- cross-references, generated from the code --
+; Called by: Snd_Init_Tramp
+; Takes the address of: wSnd_Init_D000
+; ================================================================================================================
 ; C: NR52 = $80, NR50 = $77, NR51 = $FF, $D000-$D0FF cleared (the Japanese Snd_Init 1F:5338, ratio 0.83)
 Snd_Init::
     ld a, $80                                     ; $5308
@@ -3066,6 +4772,13 @@ jr_00f_531d:
     jp Snd_StopSong                               ; $531D
 
 
+
+; ================================================================================================================
+; Snd_RequestSong
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick_RunMusic
+; Calls: Snd_Sfx_Lookup, Snd_SongInit
+; ================================================================================================================
 ; C: same instructions as the Japanese Snd_RequestSong (1F:5356) over the whole routine (11 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Snd_RequestSong::
@@ -3084,6 +4797,14 @@ Snd_RequestSong::
     jp Jump_00f_5365                              ; $5334
 
 
+
+; ================================================================================================================
+; Snd_Tick
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick_Tramp
+; Calls: Snd_RunSfx1, Snd_RunSfx3, Snd_RunSfx4
+; Takes the address of: wSndMusicReq
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Tick (1F:537D, 20 bytes, masked match)
 Snd_Tick::
     push af                                       ; $5337
@@ -3099,6 +4820,14 @@ Snd_Tick::
     call Snd_RunSfx3                              ; $5345
     call Snd_RunSfx4                              ; $5348
 
+
+; ================================================================================================================
+; Snd_Tick_RunMusic
+; -- cross-references, generated from the code --
+; Calls: Snd_MusicTick, Snd_RequestSong
+; Writes: wSndMusicReq, wSndSfx1, wSndSfx3, wSndSfx4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Tick_RunMusic (1F:5391, 21 bytes, masked match)
 Snd_Tick_RunMusic::
     call Snd_MusicTick                            ; $534B
@@ -3118,6 +4847,13 @@ jr_00f_5360:
     call Snd_RequestSong                          ; $5360
     jr Snd_Tick_RunMusic                          ; $5363
 
+
+; ================================================================================================================
+; Jump_00f_5365
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_RequestSong
+; Writes: wSndU55
+; ================================================================================================================
 Jump_00f_5365:
     ld a, $ff                                     ; $5365
     ldh [rNR51], a                                ; $5367
@@ -3126,6 +4862,12 @@ Jump_00f_5365:
     ret                                           ; $536E
 
 
+
+; ================================================================================================================
+; Snd_Trk_LoadFirstPattern
+; -- cross-references, generated from the code --
+; Called by: Snd_Op00_EndPattern, Snd_SongInit
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Trk_LoadFirstPattern (1F:540F)
 Snd_Trk_LoadFirstPattern::
     ld a, [hl+]                                   ; $536F
@@ -3141,6 +4883,12 @@ Snd_Trk_LoadFirstPattern::
     ret                                           ; $5379
 
 
+
+; ================================================================================================================
+; Snd_Copy2
+; -- cross-references, generated from the code --
+; Called by: Snd_SongInit
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Copy2 (1F:541A): two bytes from [HL+] to [DE]
 Snd_Copy2::
     ld a, [hl+]                                   ; $537A
@@ -3151,6 +4899,15 @@ Snd_Copy2::
     ret                                           ; $537F
 
 
+
+; ================================================================================================================
+; Snd_SongInit
+; -- cross-references, generated from the code --
+; Called by: Snd_RequestSong
+; Calls: Snd_Copy2, Snd_SilenceChannels, Snd_Trk_LoadFirstPattern
+; Writes: wSndTrack1, wSndTrack2, wSndTrack3
+; Takes the address of: wSndTrack1, wSndTrack2, wSndTrack3, wSndTrack4, wSndTranspose
+; ================================================================================================================
 ; C: same code as the Japanese Snd_SongInit (1F:5420, 99 bytes, masked match)
 Snd_SongInit::
     call Snd_SilenceChannels                      ; $5380
@@ -3198,6 +4955,13 @@ jr_00f_53d0:
     ret                                           ; $53E2
 
 
+
+; ================================================================================================================
+; Snd_Op9D_LoadWaveTrk3
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Op9D_SetInstrument
+; Calls: Snd_LoadWaveRam
+; ================================================================================================================
 ; C: same instructions as the Japanese Snd_Op9D_LoadWaveTrk3 (1F:5483) over the whole routine (8 instructions, to the
 ; first ret / jp), only the addresses differ; code compared
 Snd_Op9D_LoadWaveTrk3::
@@ -3210,6 +4974,15 @@ Snd_Op9D_LoadWaveTrk3::
     pop hl                                        ; $53EC
     jr jr_00f_541f                                ; $53ED
 
+
+; ================================================================================================================
+; Snd_Op9D_SetInstrument
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; Reads: wSndFreeze
+; Takes the address of: wSndCurTrack
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Op9D_SetInstrument (1F:548F, 54 bytes, masked match)
 Snd_Op9D_SetInstrument::
     call Snd_Trk_PtrInc                           ; $53EF
@@ -3250,6 +5023,13 @@ jr_00f_541f:
     jp Snd_Trk_FetchOp                            ; $5422
 
 
+
+; ================================================================================================================
+; Snd_Trk_PtrInc
+; -- cross-references, generated from the code --
+; Called by: Snd_Op00_LoopList, Snd_Op9B_RepeatBegin, Snd_Op9D_SetInstrument, Snd_Op9E_SetDurTable,
+;     Snd_Op9F_SetTranspose, Snd_Trk_FetchOp, Snd_Trk_NoteOn
+; ================================================================================================================
 ; C: same instructions as the Japanese Snd_Trk_PtrInc (1F:54C5) over the whole routine (12 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Snd_Trk_PtrInc::
@@ -3269,6 +5049,12 @@ jr_00f_542b:
     ret                                           ; $5430
 
 
+
+; ================================================================================================================
+; Snd_Trk_PtrInc2
+; -- cross-references, generated from the code --
+; Called by: Snd_Op00_EndPattern, Snd_Op00_LoopList
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Trk_PtrInc2 (1F:54D1)
 Snd_Trk_PtrInc2::
     push de                                       ; $5431
@@ -3280,6 +5066,13 @@ Snd_Trk_PtrInc2::
     inc de                                        ; $5437
     jr jr_00f_542b                                ; $5438
 
+
+; ================================================================================================================
+; Snd_Trk_FetchByte
+; -- cross-references, generated from the code --
+; Called by: Snd_Op00_LoopList, Snd_Op9B_RepeatBegin, Snd_Op9D_SetInstrument, Snd_Op9E_SetDurTable,
+;     Snd_Op9F_SetTranspose, Snd_Trk_FetchOp
+; ================================================================================================================
 ; C: B = the byte at the track pointer stored at HL (then the track command loop); code read; runs from the first
 ; frame (the sound driver)
 Snd_Trk_FetchByte::
@@ -3296,6 +5089,14 @@ jr_00f_5441:
     pop hl                                        ; $5441
     jr jr_00f_5470                                ; $5442
 
+
+; ================================================================================================================
+; Snd_Trk_Sustain
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_00f_5520
+; Calls: Snd_Trk_UpdateChannel
+; Reads: wSndCurTrack, wSndTrack3
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Trk_Sustain (1F:54E4, 44 bytes, masked match)
 Snd_Trk_Sustain::
     ld a, [wSndCurTrack]                          ; $5444
@@ -3331,6 +5132,12 @@ jr_00f_545b:
     pop hl                                        ; $546C
     call Snd_Trk_UpdateChannel                    ; $546D
 
+
+; ================================================================================================================
+; Jump_00f_5470
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_00f_5520
+; ================================================================================================================
 Jump_00f_5470:
 jr_00f_5470:
     dec l                                         ; $5470
@@ -3338,6 +5145,13 @@ jr_00f_5470:
     jp Snd_Trk_Next                               ; $5472
 
 
+
+; ================================================================================================================
+; Snd_Op00_EndPattern
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_LoadFirstPattern, Snd_Trk_PtrInc2
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Op00_EndPattern (1F:5515, 27 bytes, masked match)
 Snd_Op00_EndPattern::
     dec l                                         ; $5475
@@ -3362,6 +5176,14 @@ jr_00f_547c:
     jp Jump_00f_552a                              ; $548D
 
 
+
+; ================================================================================================================
+; Snd_Op00_LoopList
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Op00_EndPattern
+; Calls: Snd_StopSong, Snd_Trk_FetchByte, Snd_Trk_PtrInc, Snd_Trk_PtrInc2
+; Takes the address of: wSndSong
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Op00_LoopList (1F:5530, 23 bytes, masked match)
 Snd_Op00_LoopList::
     dec l                                         ; $5490
@@ -3386,6 +5208,14 @@ jr_00f_54a7:
     ret                                           ; $54AF
 
 
+
+; ================================================================================================================
+; Snd_Op9E_SetDurTable
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; Writes: wSndDurTabHi, wSndDurTabLo
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Op9E_SetDurTable (1F:5550, 20 bytes, masked match)
 Snd_Op9E_SetDurTable::
     call Snd_Trk_PtrInc                           ; $54B0
@@ -3396,6 +5226,14 @@ Snd_Op9E_SetDurTable::
     ld [wSndDurTabHi], a                          ; $54BF
     jr jr_00f_54cd                                ; $54C2
 
+
+; ================================================================================================================
+; Snd_Op9F_SetTranspose
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; Writes: wSndTranspose
+; ================================================================================================================
 ; C: same instructions as the Japanese Snd_Op9F_SetTranspose (1F:5564) over the whole routine (5 instructions, to the
 ; first ret / jp), only the addresses differ; code compared
 Snd_Op9F_SetTranspose::
@@ -3407,6 +5245,13 @@ jr_00f_54cd:
     call Snd_Trk_PtrInc                           ; $54CD
     jr Snd_Trk_FetchOp                            ; $54D0
 
+
+; ================================================================================================================
+; Snd_Op9B_RepeatBegin
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Op9B_RepeatBegin (1F:5572, 36 bytes, masked match)
 Snd_Op9B_RepeatBegin::
     call Snd_Trk_PtrInc                           ; $54D2
@@ -3440,6 +5285,12 @@ Snd_Op9B_RepeatBegin::
     ld [bc], a                                    ; $54F3
     jr Snd_Trk_FetchOp                            ; $54F4
 
+
+; ================================================================================================================
+; Snd_Op9C_RepeatEnd
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Op9C_RepeatEnd (1F:5596, 28 bytes, exact match)
 Snd_Op9C_RepeatEnd::
     push hl                                       ; $54F6
@@ -3469,6 +5320,14 @@ jr_00f_550f:
     pop hl                                        ; $550F
     jr jr_00f_54cd                                ; $5510
 
+
+; ================================================================================================================
+; Snd_MusicTick
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick_RunMusic
+; Writes: wSndCurTrack
+; Takes the address of: wSndSong, wSndTrack1
+; ================================================================================================================
 ; C: same instructions as the Japanese Snd_MusicTick (1F:55B2) over the whole routine (87 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Snd_MusicTick::
@@ -3481,6 +5340,12 @@ Snd_MusicTick::
     ld [wSndCurTrack], a                          ; $551A
     ld hl, wSndTrack1                             ; $551D
 
+
+; ================================================================================================================
+; Jump_00f_5520
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_Next
+; ================================================================================================================
 Jump_00f_5520:
     inc l                                         ; $5520
     ld a, [hl+]                                   ; $5521
@@ -3490,10 +5355,24 @@ Jump_00f_5520:
     dec [hl]                                      ; $5526
     jp nz, Snd_Trk_Sustain                        ; $5527
 
+
+; ================================================================================================================
+; Jump_00f_552a
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Op00_EndPattern
+; ================================================================================================================
 Jump_00f_552a:
     inc l                                         ; $552A
     inc l                                         ; $552B
 
+
+; ================================================================================================================
+; Snd_Trk_FetchOp
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Op9B_RepeatBegin, Snd_Op9C_RepeatEnd, Snd_Op9D_SetInstrument, Snd_Op9F_SetTranspose
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; Takes the address of: wSndDurTabLo
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Trk_FetchOp (1F:55CC, 65 bytes, masked match)
 Snd_Trk_FetchOp::
     call Snd_Trk_FetchByte                        ; $552C
@@ -3538,6 +5417,14 @@ Snd_Trk_FetchOp::
     call Snd_Trk_PtrInc                           ; $5567
     call Snd_Trk_FetchByte                        ; $556A
 
+
+; ================================================================================================================
+; Snd_Trk_NoteOn
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_PtrInc
+; Reads: wSndCurTrack, wSndTranspose
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Trk_NoteOn (1F:560D, 66 bytes, masked match)
 Snd_Trk_NoteOn::
     ld c, b                                       ; $556D
@@ -3593,6 +5480,13 @@ jr_00f_55aa:
     pop hl                                        ; $55AC
     jr jr_00f_55c8                                ; $55AD
 
+
+; ================================================================================================================
+; Jump_00f_55af
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_NoteOn
+; Takes the address of: wSndTrack4
+; ================================================================================================================
 Jump_00f_55af:
     push hl                                       ; $55AF
     ld de, wSndTrack4 + $6                        ; $55B0
@@ -3612,6 +5506,13 @@ jr_00f_55b7:
     ld b, $00                                     ; $55C4
     jr jr_00f_560e                                ; $55C6
 
+
+; ================================================================================================================
+; Jump_00f_55c8
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_NoteOn
+; Reads: wSndCurTrack, wSndTrack3
+; ================================================================================================================
 Jump_00f_55c8:
 jr_00f_55c8:
     push hl                                       ; $55C8
@@ -3716,6 +5617,13 @@ jr_00f_563c:
     ld [hl-], a                                   ; $563F
     dec l                                         ; $5640
 
+
+; ================================================================================================================
+; Snd_Trk_Next
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_00f_5470
+; Takes the address of: wSndCurTrack, wSndTrack1, wSndTrack2, wSndTrack3
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Trk_Next (1F:56DF, 37 bytes, masked match)
 Snd_Trk_Next::
     ld de, wSndCurTrack                           ; $5641
@@ -3748,6 +5656,12 @@ jr_00f_565f:
     inc l                                         ; $5663
     jr jr_00f_5617                                ; $5664
 
+
+; ================================================================================================================
+; Snd_Vib_Lookup
+; -- cross-references, generated from the code --
+; Called by: Snd_Trk_UpdateChannel
+; ================================================================================================================
 ; C: same code as the Japanese Snd_Vib_Lookup (1F:5704)
 Snd_Vib_Lookup::
     ld a, b                                       ; $5666
@@ -3759,6 +5673,16 @@ Snd_Vib_Lookup::
     ret                                           ; $566E
 
 
+
+; ================================================================================================================
+; Snd_Trk_UpdateChannel
+; -- cross-references, generated from the code --
+; Called by: Snd_Trk_Sustain
+; Calls: Snd_Vib_Lookup
+; Reads: wSndCurTrack, wSndTmp
+; Writes: wSndTmp
+; Takes the address of: hBoot_FFFE
+; ================================================================================================================
 ; C: reads the channel record at HL + 6 into $D051 and updates the hardware channel by $D050; code read; runs from the
 ; first frame (the sound driver)
 Snd_Trk_UpdateChannel::
@@ -3847,6 +5771,12 @@ jr_00f_56cc:
     ldh [c], a                                    ; $56D2
     jr jr_00f_5691                                ; $56D3
 
+
+; ================================================================================================================
+; Snd_0F_56D5_Mode00_BootAndTitle_State00
+; -- cross-references, generated from the code --
+; Address taken by: Snd_Trk_UpdateChannel
+; ================================================================================================================
 ; C: read in the runs by Snd_Vib_Lookup; first read on the screen Mode00_BootAndTitle_State00
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_56D5_Mode00_BootAndTitle_State00::
@@ -3859,6 +5789,13 @@ Snd_0F_56D5_Mode00_BootAndTitle_State00::
     ; padding
     ds $1e, $00
 
+
+; ================================================================================================================
+; Snd_0F_572F_Mode00_BootAndTitle_State00
+; -- cross-references, generated from the code --
+; Data: 170 bytes
+; Address taken by: Snd_RequestSong
+; ================================================================================================================
 ; C: read in the runs by Snd_Sfx_Lookup, Snd_Trk_FetchByte, Snd_Copy2; first read on the screen
 ; Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -3876,26 +5813,67 @@ Snd_0F_572F_Mode00_BootAndTitle_State00::
     db $57, $9d, $41, $00, $80, $a1, $32, $01, $01, $3a, $00, $1e, $58, $ff, $ff, $e4
     db $57, $9d, $31, $00, $80, $a1, $01, $01, $1e, $22, $00
 
+
+; ================================================================================================================
+; Snd_0F_57D9_Mode04_PlayMenu_State01
+; -- cross-references, generated from the code --
+; Data: binary (711 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Snd_Trk_FetchByte, Snd_Trk_LoadFirstPattern, Snd_Copy2; first read on the screen
 ; Mode04_PlayMenu_State01 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_57D9_Mode04_PlayMenu_State01::
     INCBIN "data/bank_0f/Snd_0F_57D9_Mode04_PlayMenu_State01.bin" ; $57D9, 711 bytes
+
+; ================================================================================================================
+; Snd_0F_5AA0_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: binary (4642 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Snd_Trk_FetchByte, Snd_Trk_LoadFirstPattern, Snd_Copy2; first read on the screen
 ; Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of
 ; tools/kitty_layout_kinds.py
 Snd_0F_5AA0_Mode05_StampWindow_State06::
     INCBIN "data/bank_0f/Snd_0F_5AA0_Mode05_StampWindow_State06.bin" ; $5AA0, 4642 bytes
+
+; ================================================================================================================
+; Leftover_0F_6CC2
+; -- cross-references, generated from the code --
+; Data: binary (303 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 303 bytes (0F:6CC2-6DF0) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0F_6CC2::
     INCBIN "data/bank_0f/Leftover_0F_6CC2.bin" ; $6CC2, 303 bytes
+
+; ================================================================================================================
+; Snd_0F_6DF1_Mode11_StrawberryChannel_State07
+; -- cross-references, generated from the code --
+; Data: binary (3520 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Snd_Trk_FetchByte, Snd_Trk_LoadFirstPattern, Snd_Copy2; first read on the screen
 ; Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint
 ; (trace/bgb_reads_kitty.csv: exchange); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_0F_6DF1_Mode11_StrawberryChannel_State07::
     INCBIN "data/bank_0f/Snd_0F_6DF1_Mode11_StrawberryChannel_State07.bin" ; $6DF1, 3520 bytes
+
+; ================================================================================================================
+; Leftover_0F_7BB1
+; -- cross-references, generated from the code --
+; Data: binary (448 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 448 bytes (0F:7BB1-7D70) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0F_7BB1::
     INCBIN "data/bank_0f/Leftover_0F_7BB1.bin" ; $7BB1, 448 bytes
+
+; ================================================================================================================
+; Snd_0F_7D71_Mode12_SlideShow_State01
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Snd_Trk_FetchByte, Snd_Copy2, Snd_Trk_LoadFirstPattern; first read on the screen
 ; Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of
 ; tools/kitty_layout_kinds.py

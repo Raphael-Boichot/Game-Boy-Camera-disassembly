@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $007", ROMX[$4000], BANK[$7]
 
+
+; ================================================================================================================
+; BankNumber_07_4000
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_07_4000::
     db $07
@@ -11,6 +17,12 @@ BankNumber_07_4000::
     ; padding
     ds $100, $00
 
+
+; ================================================================================================================
+; Leftover_07_4101_PcRam
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 3 bytes; 3 of the 4 bytes of the 32-bit value $C21DF000 at 07:4100; every bank from $07 to
 ; $3F holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an
 ; address of the PC's system memory, not Game Boy data: the owner's PC-memory ...
@@ -103,6 +115,13 @@ Leftover_07_4101_PcRam::
     ; padding
     ds $6c6, $00
 
+
+; ================================================================================================================
+; BankNumber_07_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_07_7FFF::
     db $07

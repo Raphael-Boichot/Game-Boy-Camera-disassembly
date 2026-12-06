@@ -4,11 +4,25 @@
 
 SECTION "ROM Bank $003", ROMX[$4000], BANK[$3]
 
+
+; ================================================================================================================
+; Mode12_AnimationEditor
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: slide-show / animation editor (47-entry list)
 Mode12_AnimationEditor::
     ld a, [wState]                                ; $4000
     rst Rst18_JumpTable                           ; $4003
 
+
+; ================================================================================================================
+; Mode12_StateTable
+; -- cross-references, generated from the code --
+; Data: 70 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 35 states, rst $18 table of mode $12; C: the Japanese bytes with relocated pointers only (every differing byte is
 ; in a word that maps through the byte map)
 Mode12_StateTable::
@@ -48,6 +62,15 @@ Mode12_StateTable::
     dw Mode12_State21_FarBorderPicker
     dw Mode12_State22_BorderPickerReturn
 
+
+; ================================================================================================================
+; Mode12_State00_Init
+; -- cross-references, generated from the code --
+; Calls: AnimEd_DrawTimingMarkers, AnimEd_InitEditor, AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits,
+;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed, AnimEd_StartDecorations (+ 3 more)
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, hWxShadow, hWyShadow, wDirtyFlag, wPaletteTarget
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: loads the editor graphics
 Mode12_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $404A
@@ -86,6 +109,17 @@ Mode12_State00_Init::
     ret                                           ; $40C3
 
 
+
+; ================================================================================================================
+; Mode12_State01_Browse
+; -- cross-references, generated from the code --
+; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawHandSprite, AnimEd_LoadEntryThumb,
+;     AnimEd_MoveEntryCursor, AnimEd_PreviewTick, AnimEd_ShowEntryValue, AnimEd_UpdateSparks (+ 1 more)
+; Reads: hKeysHeld, hKeysNew, wCurEntryIndex, wDirtyFlag
+; Writes: wCurEntryValue, wEditorRangeMode
+; Takes the address of: wAnimList, wCurEntryIndex
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: entry cursor: D-pad moves
 Mode12_State01_Browse::
     xor a                                         ; $40C4
@@ -169,6 +203,16 @@ jr_003_4150:
     ret                                           ; $415B
 
 
+
+; ================================================================================================================
+; Mode12_State02_EntryReleased
+; -- cross-references, generated from the code --
+; Calls: AnimEd_ChangeEntryValue, AnimEd_DrawEntryCursor, AnimEd_DrawHandSprite, AnimEd_PreviewTick,
+;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_SpawnSpark, AnimEd_UpdateSparks (+ 1 more)
+; Reads: hKeysHeld
+; Takes the address of: wAnimList, wCurEntryIndex, wDirtyFlag
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: A released: commits the entry value to the grid
 Mode12_State02_EntryReleased::
     call AnimEd_PreviewTick                       ; $415C
@@ -223,6 +267,17 @@ jr_003_4188:
     ret                                           ; $41B4
 
 
+
+; ================================================================================================================
+; Mode12_State03_EditSpeed
+; -- cross-references, generated from the code --
+; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawSpeedHand, AnimEd_ShowSpeed, AnimEd_UpdateSparks,
+;     Vram_CopyFromBank
+; Reads: hKeysHeld, hKeysNew, hKeysNewRepeat, wAnimSpeed, wDirtyFlag, wEditorRangeMode
+; Writes: wAnimSpeed, wSpriteAnimFrame, wSpriteAnimTick
+; Takes the address of: wDirtyFlag
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: A held: Up / Down changes the animation speed
 Mode12_State03_EditSpeed::
     call AnimEd_DrawEntryCursor                   ; $41B5
@@ -323,6 +378,15 @@ jr_003_4260:
     ret                                           ; $4265
 
 
+
+; ================================================================================================================
+; AnimEd_DrawSpeedHand
+; -- cross-references, generated from the code --
+; Called by: Mode12_State03_EditSpeed
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: animated hand sprite beside the speed digits. L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic
 ; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawSpeedHand::
@@ -365,11 +429,29 @@ jr_003_4295:
     ret                                           ; $429C
 
 
+
+; ================================================================================================================
+; AnimEd_DrawSpeedHand_Gfx429D
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: AnimEd_DrawSpeedHand
+; ================================================================================================================
 ; C: auto: 8 bytes, tile data; referenced by AnimEd_DrawSpeedHand. L3 pass 2026-10-26: read in BGB in 9 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawSpeedHand_Gfx429D::
     db $6e, $04, $6f, $04, $70, $07, $ff, $0a
 
+
+; ================================================================================================================
+; Mode12_State04_ToggleLoop
+; -- cross-references, generated from the code --
+; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawLoopHand, AnimEd_LoadEntryThumb,
+;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowLoopFlag, AnimEd_UpdateSparks (+ 2 more)
+; Reads: hKeysHeld, hKeysNew, hKeysNewRepeat, wAnimLoopFlag, wDirtyFlag, wEditorRangeMode
+; Writes: wAnimLoopFlag, wCurEntryValue, wSpriteAnimFrame, wSpriteAnimTick
+; Takes the address of: wAnimList, wCurEntryIndex, wDirtyFlag
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: toggles the loop-at-end flag; C: the routine is executed in this build's coverage run and at most a quarter of
 ; its Japanese instructions are unpaired
 Mode12_State04_ToggleLoop::
@@ -478,6 +560,15 @@ jr_003_435e:
     ret                                           ; $4363
 
 
+
+; ================================================================================================================
+; AnimEd_DrawLoopHand
+; -- cross-references, generated from the code --
+; Called by: Mode12_State04_ToggleLoop
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: animated hand sprite beside the loop indicator. L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic
 ; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawLoopHand::
@@ -520,11 +611,27 @@ jr_003_4393:
     ret                                           ; $439A
 
 
+
+; ================================================================================================================
+; AnimEd_DrawLoopHand_Map439B
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: AnimEd_DrawLoopHand
+; ================================================================================================================
 ; C: auto: 8 bytes, tile map; referenced by AnimEd_DrawLoopHand. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
 ; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawLoopHand_Map439B::
     db $71, $04, $72, $04, $73, $07, $ff, $0a
 
+
+; ================================================================================================================
+; Mode12_State05_Exit
+; -- cross-references, generated from the code --
+; Calls: AnimEd_StartExitTransition, Lcd_Off
+; Reads: wAbResult
+; Writes: wMode
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: fades out and returns to the edit menu (mode 05)
 Mode12_State05_Exit::
     call AnimEd_StartExitTransition               ; $43A3
@@ -546,6 +653,13 @@ jr_003_43bb:
     ret                                           ; $43C5
 
 
+
+; ================================================================================================================
+; Mode12_State06_ToolsOpen
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: loads the tools window graphics
 Mode12_State06_ToolsOpen::
     play_sfx1 SFX1_KEY_SELECT                     ; $43C6
@@ -554,6 +668,15 @@ Mode12_State06_ToolsOpen::
     ret                                           ; $43DF
 
 
+
+; ================================================================================================================
+; Mode12_State07_ToolsSlideIn
+; -- cross-references, generated from the code --
+; Calls: Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hScyShadow
+; Writes: hScyShadow, wSpriteAnimFrame
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: slides the tools window in
 Mode12_State07_ToolsSlideIn::
     farcopy Vram_CopyFromBank, Gfx_0C_4D50_Mode12_State07_ToolsSlideIn, $8d50, $0280 ; $43E0
@@ -580,6 +703,16 @@ jr_003_43fb:
     ret                                           ; $440D
 
 
+
+; ================================================================================================================
+; Mode12_State08_ToolsMenu
+; -- cross-references, generated from the code --
+; Calls: AnimEd_LoadMenuTiles, AnimEd_ToolsMenuCursor, AnimEd_ToolsMenuMove, Oam_ClearShadow, Oam_HideUnused,
+;     Snd_Sfx1, Vram_CopyFromBank, Wait_Frames
+; Reads: hKeysNew, hScyShadow, wEditorMenuOption
+; Writes: hScyShadow, wSpriteAnimFrame, wSpriteAnimTick, wState
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: LOOP / SORT / PACK / TEST / CLEAR tool menu: choice goes through the table at 449D
 Mode12_State08_ToolsMenu::
     call AnimEd_ToolsMenuMove                     ; $440E
@@ -659,10 +792,25 @@ jr_003_4495:
     ret                                           ; $44A3
 
 
+
+; ================================================================================================================
+; AnimEd_ToolsStateTbl
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Mode12_State08_ToolsMenu
+; ================================================================================================================
 ; C: 5 states reached by the tools menu
 AnimEd_ToolsStateTbl::
     db $09, $1d, $10, $11, $1a
 
+
+; ================================================================================================================
+; AnimEd_ToolsMenuMove
+; -- cross-references, generated from the code --
+; Called by: Mode12_State08_ToolsMenu
+; Reads: hKeysNewRepeat, wEditorMenuOption
+; Writes: wEditorMenuOption
+; ================================================================================================================
 ; C: Up / Down moves the tool selection (0..4)
 AnimEd_ToolsMenuMove::
     ldh a, [hKeysNewRepeat]                       ; $44A9
@@ -692,6 +840,14 @@ jr_003_44bf:
     ret                                           ; $44C9
 
 
+
+; ================================================================================================================
+; AnimEd_ToolsMenuCursor
+; -- cross-references, generated from the code --
+; Called by: Mode12_State08_ToolsMenu
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hScyShadow, wEditorMenuOption, wSpriteAnimFrame
+; ================================================================================================================
 ; C: draws the tool menu cursor sprite. L3 pass 2026-10-26: executed in BGB in 20 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ToolsMenuCursor::
@@ -710,11 +866,29 @@ AnimEd_ToolsMenuCursor::
     ret                                           ; $44E1
 
 
+
+; ================================================================================================================
+; AnimEd_ToolsMenuCursor_Tbl44E2
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: AnimEd_ToolsMenuCursor
+; ================================================================================================================
 ; C: auto: 5 bytes, bytes; referenced by AnimEd_ToolsMenuCursor. L3 pass 2026-10-26: read in BGB in 20 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ToolsMenuCursor_Tbl44E2::
     db $08, $28, $48, $68, $88
 
+
+; ================================================================================================================
+; Mode12_State09_RangeBrowse
+; -- cross-references, generated from the code --
+; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawHandSprite, AnimEd_MoveEntryCursor, AnimEd_PreviewTick,
+;     Vram_CopyFromBank
+; Reads: hKeysNew, wCurEntryIndex
+; Writes: wEditorRangeMode, wRangeAnchor, wRangeDirection, wRangeMovingEnd, wSpriteAnimTick
+; Takes the address of: wAnimTiming
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: range mode (loop markers): cursor moves
 Mode12_State09_RangeBrowse::
     ld a, $01                                     ; $44E7
@@ -841,6 +1015,17 @@ jr_003_45ad:
     ret                                           ; $45BC
 
 
+
+; ================================================================================================================
+; Mode12_State0A_RangeAnim
+; -- cross-references, generated from the code --
+; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawRangeArrow, AnimEd_DrawRangeEndCursor, AnimEd_LoadEntryThumb,
+;     AnimEd_PutGridTile, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_StepRangeAnim (+ 1 more)
+; Reads: wRangeAnchor, wRangeAnimDone, wRangeDirection, wRangeMovingEnd
+; Writes: wCurEntryIndex, wCurEntryValue, wRangeCursorXy, wSpriteAnimFrame, wSpriteAnimTick
+; Takes the address of: wAnimList
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: animated start of a range. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Mode12_State0A_RangeAnim::
@@ -1017,6 +1202,14 @@ jr_003_4692:
     ret                                           ; $46FC
 
 
+
+; ================================================================================================================
+; AnimEd_DrawRangeArrow
+; -- cross-references, generated from the code --
+; Called by: AnimEd_RangeConfirmAnim, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
+; Calls: Oam_AddMeta_B01_4000
+; Takes the address of: wRangeCursorXy, wSpriteAnimFrame
+; ================================================================================================================
 ; C: draws a range-edit arrow sprite. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes
 ; 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawRangeArrow::
@@ -1053,6 +1246,13 @@ jr_003_4724:
     ret                                           ; $4726
 
 
+
+; ================================================================================================================
+; AnimEd_StepRangeAnim
+; -- cross-references, generated from the code --
+; Called by: AnimEd_RangeConfirmAnim, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
+; Takes the address of: wRangeAnimDone, wRangeCursorXy, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: advances the range arrow animation. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_StepRangeAnim::
@@ -1146,11 +1346,25 @@ jr_003_478b:
     ret                                           ; $4793
 
 
+
+; ================================================================================================================
+; AnimEd_StepRangeAnim_Tbl4794
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: AnimEd_StepRangeAnim
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by AnimEd_StepRangeAnim. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the
 ; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_StepRangeAnim_Tbl4794::
     db $02, $00, $02
 
+
+; ================================================================================================================
+; AnimEd_DrawRangeArrow_Tbl4797
+; -- cross-references, generated from the code --
+; Data: 164 bytes
+; Address taken by: AnimEd_DrawRangeArrow
+; ================================================================================================================
 ; C: auto: 164 bytes, bytes; referenced by AnimEd_DrawRangeArrow. L3 pass 2026-10-26: read in BGB in 12 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawRangeArrow_Tbl4797::
@@ -1166,6 +1380,15 @@ AnimEd_DrawRangeArrow_Tbl4797::
     db $02, $00, $7d, $02, $fe, $00, $7d, $01, $00, $01, $7d, $14, $00, $00, $7d, $04
     db $00, $00, $69, $00
 
+
+; ================================================================================================================
+; Mode12_State0B_RangeSelect
+; -- cross-references, generated from the code --
+; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawRangeArrow, AnimEd_DrawRangeEndCursor, AnimEd_DrawTimingMarkers,
+;     AnimEd_MoveRangeEnd, AnimEd_PreviewTick, AnimEd_PutGridTile, AnimEd_RangeConfirmAnim (+ 1 more)
+; Reads: hKeysNew, wRangeAnchor, wRangeDirection, wRangeMovingEnd
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: Left / Right extends the range
 Mode12_State0B_RangeSelect::
     call AnimEd_PreviewTick                       ; $483B
@@ -1261,6 +1484,15 @@ jr_003_48bc:
     ret                                           ; $48C7
 
 
+
+; ================================================================================================================
+; AnimEd_DrawRangeEndCursor
+; -- cross-references, generated from the code --
+; Called by: Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wRangeDirection
+; Takes the address of: wRangeCursorXy
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawRangeEndCursor::
@@ -1284,6 +1516,17 @@ jr_003_48d4:
     ret                                           ; $48DE
 
 
+
+; ================================================================================================================
+; AnimEd_MoveRangeEnd
+; -- cross-references, generated from the code --
+; Called by: Mode12_State0B_RangeSelect
+; Calls: AnimEd_LoadEntryThumb, AnimEd_PutGridTile, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue
+; Reads: hKeysNewRepeat, wRangeAnchor, wRangeDirection, wRangeMovingEnd
+; Writes: wCurEntryIndex, wCurEntryValue, wRangeCursorXy, wRangeDirection, wRangeMovingEnd, wSpriteAnimFrame,
+;     wSpriteAnimTick
+; Takes the address of: wAnimList, wAnimTiming, wAnimTimingGuardLo, wRangeAnchor, wRangeDirection, wRangeMovingEnd
+; ================================================================================================================
 ; C: Left / Right moves the moving end of the range
 AnimEd_MoveRangeEnd::
     ldh a, [hKeysNewRepeat]                       ; $48DF
@@ -1458,6 +1701,15 @@ jr_003_49a4:
     ret                                           ; $49D8
 
 
+
+; ================================================================================================================
+; AnimEd_RangeConfirmAnim
+; -- cross-references, generated from the code --
+; Called by: Mode12_State0B_RangeSelect
+; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawRangeArrow, AnimEd_StepRangeAnim, Oam_HideUnused
+; Reads: wRangeAnimDone, wRangeDirection, wRangeMovingEnd
+; Writes: wRangeCursorXy, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: confirm animation of the range arrows. L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_RangeConfirmAnim::
@@ -1514,6 +1766,15 @@ jr_003_4a2e:
     ret                                           ; $4A3B
 
 
+
+; ================================================================================================================
+; Mode12_State0C_LoopCount
+; -- cross-references, generated from the code --
+; Calls: AnimEd_DrawLoopCountSprite, AnimEd_PutGridTile
+; Reads: hKeysHeld, hKeysNew, hKeysNewRepeat, wRangeAnchor, wRangeDirection, wRangeMovingEnd, wSpriteAnimTick
+; Writes: wBlinkCounter, wRangeCursorXy, wSpriteAnimFrame, wSpriteAnimTick
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: number of loops 1..50 for the range
 Mode12_State0C_LoopCount::
     call AnimEd_DrawLoopCountSprite               ; $4A3C
@@ -1625,6 +1886,15 @@ jr_003_4ab5:
     ret                                           ; $4AE7
 
 
+
+; ================================================================================================================
+; AnimEd_DrawLoopCountSprite
+; -- cross-references, generated from the code --
+; Called by: Mode12_State0C_LoopCount
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wRangeAnchor, wSpriteAnimTick
+; Takes the address of: wBlinkCounter, wRangeMovingEnd
+; ================================================================================================================
 ; C: blinking digits of the loop count. L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawLoopCountSprite::
@@ -1703,6 +1973,15 @@ jr_003_4b3e:
     ret                                           ; $4B44
 
 
+
+; ================================================================================================================
+; Mode12_State0D_LoopApply
+; -- cross-references, generated from the code --
+; Calls: AnimEd_PutGridTile, AnimEd_SetTiming, Wait_Frames
+; Reads: wRangeAnchor, wRangeDirection, wRangeMovingEnd, wSpriteAnimTick
+; Takes the address of: wAnimTiming, wDirtyFlag
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: writes the loop markers into the timing list
 Mode12_State0D_LoopApply::
     ld a, [wRangeDirection]                       ; $4B45
@@ -1799,6 +2078,13 @@ jr_003_4bb1:
     ret                                           ; $4BC0
 
 
+
+; ================================================================================================================
+; AnimEd_SetTiming
+; -- cross-references, generated from the code --
+; Called by: Mode12_State0D_LoopApply
+; Takes the address of: wAnimTiming
+; ================================================================================================================
 ; C: A = entry
 AnimEd_SetTiming::
     push bc                                       ; $4BC1
@@ -1811,6 +2097,14 @@ AnimEd_SetTiming::
     ret                                           ; $4BCB
 
 
+
+; ================================================================================================================
+; Mode12_State0E_LoopClear
+; -- cross-references, generated from the code --
+; Reads: wRangeAnchor
+; Takes the address of: wAnimTiming, wDirtyFlag
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: removes the loop markers of the range
 Mode12_State0E_LoopClear::
     ld a, [wRangeAnchor]                          ; $4BCC
@@ -1838,6 +2132,14 @@ jr_003_4be1:
     ret                                           ; $4BEB
 
 
+
+; ================================================================================================================
+; Mode12_State0F_ClearAll
+; -- cross-references, generated from the code --
+; Calls: AnimEd_ClearAll, AnimEd_DrawFrameSprites, AnimEd_DrawTimingMarkers, AnimEd_InitEditor,
+;     AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue (+ 4 more)
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: clears the whole list after the CLEAR dialog
 Mode12_State0F_ClearAll::
     call AnimEd_ClearAll                          ; $4BEC
@@ -1859,6 +2161,17 @@ Mode12_State0F_ClearAll::
     ret                                           ; $4C4A
 
 
+
+; ================================================================================================================
+; Mode12_State10_Pack
+; -- cross-references, generated from the code --
+; Calls: AnimEd_DrawFrameSprites, AnimEd_DrawTimingMarkers, AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits,
+;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowLoopFlag, AnimEd_ShowSpeed (+ 2 more)
+; Reads: wCurEntryIndex
+; Writes: wCurEntryValue
+; Takes the address of: wAnimList, wAnimTiming, wDirtyFlag
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: PACK: reloads the screen and removes the blank entries
 Mode12_State10_Pack::
     farcopy Vram_CopyFromBank, Map_22_6B40_Mode12_State00_Init, $9800, $0400 ; $4C4B
@@ -1990,6 +2303,18 @@ jr_003_4cf2:
     ret                                           ; $4D25
 
 
+
+; ================================================================================================================
+; Mode12_State11_TestStart
+; -- cross-references, generated from the code --
+; Calls: AnimEd_LoadEntryPhoto, AnimEd_StartExitTransition, Border_LoadMap_LcdOff, Mem_CopyFromBank, Mem_Zero,
+;     Pal_FadeIn
+; Reads: wAnimBorder
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex,
+;     wBorderNumber (+ 8 more)
+; Takes the address of: hStatShadow, wAnimList, wAnimTiming
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: TEST: prepares the play variables and fades to the player screen
 Mode12_State11_TestStart::
     xor a                                         ; $4D26
@@ -2075,6 +2400,16 @@ jr_003_4d64:
     ret                                           ; $4DE5
 
 
+
+; ================================================================================================================
+; Mode12_State12_TestRun
+; -- cross-references, generated from the code --
+; Calls: AnimEd_LoadEntryPhoto
+; Reads: hKeysNewSticky, wAnimLoopFlag, wAnimSpeed, wPlayDone, wPlayLoopStart, wSpriteAnimTick
+; Writes: wPlayEntry, wPlayLoopCount, wPlayLoopStart, wSpriteAnimTick
+; Takes the address of: wAnimList, wAnimTiming, wPlayDone, wPlayFlags, wPlayLoopCount, wPlayTick
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: TEST: steps the entries at the animation speed
 Mode12_State12_TestRun::
     ld a, [wPlayDone]                             ; $4DE6
@@ -2183,6 +2518,15 @@ jr_003_4e6a:
     ret                                           ; $4E73
 
 
+
+; ================================================================================================================
+; Mode12_State13_TestEnd
+; -- cross-references, generated from the code --
+; Calls: AnimEd_DrawTimingMarkers, AnimEd_InitEditor, AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits,
+;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed, AnimEd_StartDecorations (+ 2 more)
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, hWxShadow, hWyShadow, wPaletteTarget
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: TEST: returns to the editor screen
 Mode12_State13_TestEnd::
     screen_off                                    ; $4E74
@@ -2218,6 +2562,14 @@ Mode12_State13_TestEnd::
     ret                                           ; $4EE9
 
 
+
+; ================================================================================================================
+; Mode12_State14_SaveDialogOpen
+; -- cross-references, generated from the code --
+; Calls: AnimEd_WindowSlideOut, Oam_ClearShadow, Vram_CopyFromBank
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: SAVE? dialog slides in
 Mode12_State14_SaveDialogOpen::
     call Oam_ClearShadow                          ; $4EEA
@@ -2229,10 +2581,25 @@ Mode12_State14_SaveDialogOpen::
     ld de, Mode12_State14_SaveDialogOpen_4F1A     ; $4F10
     call AnimEd_WindowSlideOut                    ; $4F13
     next_state                                    ; $4F16
+
+; ================================================================================================================
+; Mode12_State14_SaveDialogOpen_4F1A
+; -- cross-references, generated from the code --
+; Address taken by: Mode12_State14_SaveDialogOpen
+; ================================================================================================================
 Mode12_State14_SaveDialogOpen_4F1A:
     ret                                           ; $4F1A
 
 
+
+; ================================================================================================================
+; Mode12_State15_SaveDialogWait
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx3
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: waits for A or B; C: the routine is executed in this build's coverage run and at most a quarter of its Japanese
 ; instructions are unpaired
 Mode12_State15_SaveDialogWait::
@@ -2255,6 +2622,15 @@ Mode12_State15_SaveDialogWait::
     ret                                           ; $4F39
 
 
+
+; ================================================================================================================
+; Mode12_State16_SaveDialogClose
+; -- cross-references, generated from the code --
+; Calls: AnimEd_WindowSlideIn, Settings_StoreAnimTranslated_Far, Vram_CopyFromBank
+; Reads: wAbResult
+; Writes: hFarcallAArg
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: A: far call 02:4A07 stores the animation list
 Mode12_State16_SaveDialogClose::
     ld de, Mode12_State16_SaveDialogClose_4F71    ; $4F3A
@@ -2270,10 +2646,24 @@ Mode12_State16_SaveDialogClose::
 
 jr_003_4f6d:
     next_state                                    ; $4F6D
+
+; ================================================================================================================
+; Mode12_State16_SaveDialogClose_4F71
+; -- cross-references, generated from the code --
+; Address taken by: Mode12_State16_SaveDialogClose
+; ================================================================================================================
 Mode12_State16_SaveDialogClose_4F71:
     ret                                           ; $4F71
 
 
+
+; ================================================================================================================
+; Mode12_State17_ExitDialogOpen
+; -- cross-references, generated from the code --
+; Calls: AnimEd_WindowSlideOut, Oam_ClearShadow, Vram_CopyFromBank
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: exit dialog slides in
 Mode12_State17_ExitDialogOpen::
     call Oam_ClearShadow                          ; $4F72
@@ -2285,10 +2675,25 @@ Mode12_State17_ExitDialogOpen::
     ld de, Mode12_State17_ExitDialogOpen_4FA2     ; $4F98
     call AnimEd_WindowSlideOut                    ; $4F9B
     next_state                                    ; $4F9E
+
+; ================================================================================================================
+; Mode12_State17_ExitDialogOpen_4FA2
+; -- cross-references, generated from the code --
+; Address taken by: Mode12_State17_ExitDialogOpen
+; ================================================================================================================
 Mode12_State17_ExitDialogOpen_4FA2:
     ret                                           ; $4FA2
 
 
+
+; ================================================================================================================
+; Mode12_State18_ExitDialogWait
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx3
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: waits for A or B; C: the routine is executed in this build's coverage run and at most a quarter of its Japanese
 ; instructions are unpaired
 Mode12_State18_ExitDialogWait::
@@ -2311,6 +2716,14 @@ Mode12_State18_ExitDialogWait::
     ret                                           ; $4FC1
 
 
+
+; ================================================================================================================
+; Mode12_State19_ExitDialogClose
+; -- cross-references, generated from the code --
+; Calls: AnimEd_WindowSlideIn, Vram_CopyFromBank
+; Reads: wAbResult
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: A: leaves the editor (state 05); B: back to browsing
 Mode12_State19_ExitDialogClose::
     ld de, Mode12_State19_ExitDialogClose_4FF6    ; $4FC2
@@ -2327,10 +2740,24 @@ Mode12_State19_ExitDialogClose::
 
 jr_003_4ff1:
     set_state STATE_12_BROWSE                     ; $4FF1
+
+; ================================================================================================================
+; Mode12_State19_ExitDialogClose_4FF6
+; -- cross-references, generated from the code --
+; Address taken by: Mode12_State19_ExitDialogClose
+; ================================================================================================================
 Mode12_State19_ExitDialogClose_4FF6:
     ret                                           ; $4FF6
 
 
+
+; ================================================================================================================
+; Mode12_State1A_ClearDialogOpen
+; -- cross-references, generated from the code --
+; Calls: AnimEd_WindowSlideOut, Oam_ClearShadow, Vram_CopyFromBank
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: CLEAR dialog slides in
 Mode12_State1A_ClearDialogOpen::
     call Oam_ClearShadow                          ; $4FF7
@@ -2342,10 +2769,24 @@ Mode12_State1A_ClearDialogOpen::
     ld de, Mode12_State1A_ClearDialogOpen_5027    ; $501D
     call AnimEd_WindowSlideOut                    ; $5020
     next_state                                    ; $5023
+
+; ================================================================================================================
+; Mode12_State1A_ClearDialogOpen_5027
+; -- cross-references, generated from the code --
+; Address taken by: Mode12_State1A_ClearDialogOpen
+; ================================================================================================================
 Mode12_State1A_ClearDialogOpen_5027:
     ret                                           ; $5027
 
 
+
+; ================================================================================================================
+; Mode12_State1B_ClearDialogWait
+; -- cross-references, generated from the code --
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: waits for A or B
 Mode12_State1B_ClearDialogWait::
     ldh a, [hKeysNew]                             ; $5028
@@ -2357,6 +2798,14 @@ Mode12_State1B_ClearDialogWait::
     ret                                           ; $5034
 
 
+
+; ================================================================================================================
+; Mode12_State1C_ClearDialogClose
+; -- cross-references, generated from the code --
+; Calls: AnimEd_WindowSlideIn, Vram_CopyFromBank
+; Reads: wAbResult
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: A: state 0F (clear all)
 Mode12_State1C_ClearDialogClose::
     ld de, Mode12_State1C_ClearDialogClose_5069   ; $5035
@@ -2373,10 +2822,24 @@ Mode12_State1C_ClearDialogClose::
 
 jr_003_5064:
     set_state STATE_12_BROWSE                     ; $5064
+
+; ================================================================================================================
+; Mode12_State1C_ClearDialogClose_5069
+; -- cross-references, generated from the code --
+; Address taken by: Mode12_State1C_ClearDialogClose
+; ================================================================================================================
 Mode12_State1C_ClearDialogClose_5069:
     ret                                           ; $5069
 
 
+
+; ================================================================================================================
+; Mode12_State1D_SortDialogOpen
+; -- cross-references, generated from the code --
+; Calls: AnimEd_WindowSlideOut, Oam_ClearShadow, Vram_CopyFromBank
+; Writes: wAutofillMode, wSpriteAnimFrame, wSpriteAnimTick
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: SORT dialog (CANCEL / Normal / Shuffle) slides in
 Mode12_State1D_SortDialogOpen::
     call Oam_ClearShadow                          ; $506A
@@ -2393,6 +2856,15 @@ Mode12_State1D_SortDialogOpen::
     ret                                           ; $50AB
 
 
+
+; ================================================================================================================
+; Mode12_State1E_SortDialogWait
+; -- cross-references, generated from the code --
+; Calls: AnimEd_SortChoiceCursor, AnimEd_SortChoiceMove, Snd_Sfx1
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: Left / Right picks the autofill mode
 Mode12_State1E_SortDialogWait::
     call AnimEd_SortChoiceMove                    ; $50AC
@@ -2413,6 +2885,14 @@ Mode12_State1E_SortDialogWait::
     ret                                           ; $50C8
 
 
+
+; ================================================================================================================
+; AnimEd_SortChoiceMove
+; -- cross-references, generated from the code --
+; Called by: Mode12_State1E_SortDialogWait
+; Reads: hKeysNew, wAutofillMode
+; Writes: wAutofillMode
+; ================================================================================================================
 ; C: Left / Right changes autofill_mode 0..2
 AnimEd_SortChoiceMove::
     ldh a, [hKeysNew]                             ; $50C9
@@ -2442,6 +2922,17 @@ jr_003_50df:
     ret                                           ; $50E9
 
 
+
+; ================================================================================================================
+; AnimEd_SortChoiceCursor
+; -- cross-references, generated from the code --
+; Called by: Mode12_State1E_SortDialogWait
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hWyShadow, wAutofillMode, wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimTick
+; Takes the address of: wSpriteAnimFrame
+; Address taken by: Mode12_State1D_SortDialogOpen, Mode12_State1F_SortDialogClose
+; ================================================================================================================
 ; C: draws the sort dialog cursor. L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_SortChoiceCursor::
@@ -2492,16 +2983,41 @@ jr_003_511a:
     ret                                           ; $5130
 
 
+
+; ================================================================================================================
+; AnimEd_SortChoiceCursor_Tbl5131
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: AnimEd_SortChoiceCursor
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by AnimEd_SortChoiceCursor. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_SortChoiceCursor_Tbl5131::
     db $9c, $98, $9a
 
+
+; ================================================================================================================
+; AnimEd_SortChoiceCursor_Tbl5134
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: AnimEd_SortChoiceCursor
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by AnimEd_SortChoiceCursor. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_SortChoiceCursor_Tbl5134::
     db $97, $99, $9b
 
+
+; ================================================================================================================
+; Mode12_State1F_SortDialogClose
+; -- cross-references, generated from the code --
+; Calls: AnimEd_DrawTimingMarkers, AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits, AnimEd_ShowEntryIndex,
+;     AnimEd_ShowEntryValue, AnimEd_ShowLoopFlag, AnimEd_ShowSpeed, AnimEd_ShuffleList (+ 3 more)
+; Reads: wAbResult, wAutofillMode, wCurEntryIndex, wPhotoCount
+; Writes: wCurEntryValue
+; Takes the address of: wAnimList, wDirtyFlag
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: A: fills the list with 0
 Mode12_State1F_SortDialogClose::
     ld de, AnimEd_SortChoiceCursor                ; $5137
@@ -2574,6 +3090,16 @@ jr_003_51cb:
     ret                                           ; $51D0
 
 
+
+; ================================================================================================================
+; AnimEd_ShuffleList
+; -- cross-references, generated from the code --
+; Called by: Mode12_State1F_SortDialogClose
+; Calls: Rng_Scaled
+; Reads: hScratchA, hScratchB, wCurEntryIndex
+; Writes: hScratchA, hScratchB
+; Takes the address of: wAnimList
+; ================================================================================================================
 ; C: 10 random swaps within B entries starting at the cursor
 AnimEd_ShuffleList::
     ld a, b                                       ; $51D1
@@ -2615,6 +3141,15 @@ jr_003_51db:
     ret                                           ; $5206
 
 
+
+; ================================================================================================================
+; Mode12_State20_BorderRow
+; -- cross-references, generated from the code --
+; Calls: AnimEd_ClearSparks, AnimEd_DrawBorderHand, AnimEd_DrawEntryCursor, AnimEd_UpdateSparks, Vram_CopyFromBank
+; Reads: hKeysNew, wAnimBorder, wDirtyFlag
+; Writes: wBorderNumber, wSubstate
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: cursor on the border indicator: A opens the border picker
 Mode12_State20_BorderRow::
     call AnimEd_DrawEntryCursor                   ; $5207
@@ -2669,6 +3204,15 @@ jr_003_526d:
     ret                                           ; $5272
 
 
+
+; ================================================================================================================
+; AnimEd_DrawBorderHand
+; -- cross-references, generated from the code --
+; Called by: Mode12_State20_BorderRow
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: animated hand beside the border digits. L3 pass 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawBorderHand::
@@ -2711,11 +3255,26 @@ jr_003_52a2:
     ret                                           ; $52A9
 
 
+
+; ================================================================================================================
+; AnimEd_DrawBorderHand_Gfx52AA
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: AnimEd_DrawBorderHand
+; ================================================================================================================
 ; C: auto: 8 bytes, tile data; referenced by AnimEd_DrawBorderHand. L3 pass 2026-10-26: read in BGB in 7 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawBorderHand_Gfx52AA::
     db $6e, $04, $6f, $04, $70, $07, $ff, $0a
 
+
+; ================================================================================================================
+; Mode12_State21_FarBorderPicker
+; -- cross-references, generated from the code --
+; Calls: BorderPicker_Far
+; Writes: hFarcallAArg
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: far call 08:4DF2
 Mode12_State21_FarBorderPicker::
     ldh [hFarcallAArg], a                         ; $52B2
@@ -2723,6 +3282,17 @@ Mode12_State21_FarBorderPicker::
     ret                                           ; $52BC
 
 
+
+; ================================================================================================================
+; Mode12_State22_BorderPickerReturn
+; -- cross-references, generated from the code --
+; Calls: AnimEd_DrawTimingMarkers, AnimEd_LoadEntryThumb, AnimEd_LoadMenuTiles, AnimEd_ShowBorderDigits,
+;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed, AnimEd_StartDecorations (+ 2 more)
+; Reads: wBorderNumber
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, hWxShadow, hWyShadow, wPaletteTarget
+; Takes the address of: wAnimBorder, wDirtyFlag
+; Listed in: Mode12_StateTable
+; ================================================================================================================
 ; C: stores the picked border and rebuilds the editor screen
 Mode12_State22_BorderPickerReturn::
     ld a, [wBorderNumber]                         ; $52BD
@@ -2768,6 +3338,15 @@ jr_003_52cc:
     ret                                           ; $534D
 
 
+
+; ================================================================================================================
+; AnimEd_LoadEntryPhoto
+; -- cross-references, generated from the code --
+; Called by: Mode12_State11_TestStart, Mode12_State12_TestRun, Mode13_State03_PlayPrepare, Mode13_State04_PlayRun
+; Calls: Photo_LoadToVram_Far
+; Reads: wPlayEntry
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: loads the photo of play_entry into VRAM (far 02:5110)
 AnimEd_LoadEntryPhoto::
     ld a, [wPlayEntry]                            ; $534E
@@ -2786,6 +3365,15 @@ jr_003_535c:
     ret                                           ; $5366
 
 
+
+; ================================================================================================================
+; AnimEd_DrawTimingMarkers
+; -- cross-references, generated from the code --
+; Called by: Mode12_State00_Init, Mode12_State0B_RangeSelect, Mode12_State0F_ClearAll, Mode12_State10_Pack,
+;     Mode12_State13_TestEnd, Mode12_State1F_SortDialogClose, Mode12_State22_BorderPickerReturn
+; Calls: AnimEd_PutGridTile
+; Takes the address of: wAnimTiming
+; ================================================================================================================
 ; C: draws the timing / loop markers of the 47 entries on the grid
 AnimEd_DrawTimingMarkers::
     ld hl, wAnimTiming                            ; $5367
@@ -2844,6 +3432,14 @@ jr_003_539a:
     ret                                           ; $53A6
 
 
+
+; ================================================================================================================
+; AnimEd_PutGridTile
+; -- cross-references, generated from the code --
+; Called by: AnimEd_DrawTimingMarkers, AnimEd_MoveRangeEnd, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect,
+;     Mode12_State0C_LoopCount, Mode12_State0D_LoopApply
+; Calls: Vram_WriteByteSafe
+; ================================================================================================================
 ; C: A = entry index
 AnimEd_PutGridTile::
     push bc                                       ; $53A7
@@ -2868,6 +3464,17 @@ AnimEd_PutGridTile::
     ret                                           ; $53C3
 
 
+
+; ================================================================================================================
+; AnimEd_DrawEntryCursor
+; -- cross-references, generated from the code --
+; Called by: AnimEd_RangeConfirmAnim, Mode12_State01_Browse, Mode12_State02_EntryReleased,
+;     Mode12_State03_EditSpeed, Mode12_State04_ToggleLoop, Mode12_State09_RangeBrowse, Mode12_State0A_RangeAnim,
+;     Mode12_State0B_RangeSelect (+ 1 more)
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wCurEntryIndex, wCurEntryValue, wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: animated cursor sprite on the current entry
 AnimEd_DrawEntryCursor::
     ld bc, $9404                                  ; $53C4
@@ -2931,12 +3538,28 @@ jr_003_5413:
     ret                                           ; $541A
 
 
+
+; ================================================================================================================
+; AnimEd_DrawEntryCursor_Tbl541B
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: AnimEd_DrawEntryCursor
+; ================================================================================================================
 ; C: auto: 18 bytes, bytes; referenced by AnimEd_DrawEntryCursor. L3 pass 2026-10-26: read in BGB in 22 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawEntryCursor_Tbl541B::
     db $50, $04, $51, $04, $52, $07, $53, $04, $54, $04, $55, $07, $7a, $04, $7a, $04
     db $7a, $07
 
+
+; ================================================================================================================
+; AnimEd_DrawHandSprite
+; -- cross-references, generated from the code --
+; Called by: Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State09_RangeBrowse
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wCurEntryIndex, wEditorRangeMode, wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: animated pointer sprite (position from the table at 5466). L3 pass 2026-10-26: executed in BGB in 22 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawHandSprite::
@@ -3017,6 +3640,13 @@ jr_003_548e:
     ret                                           ; $5495
 
 
+
+; ================================================================================================================
+; AnimEd_DrawHandSprite_Tbl5496
+; -- cross-references, generated from the code --
+; Data: 94 bytes
+; Address taken by: AnimEd_DrawHandSprite
+; ================================================================================================================
 ; C: auto: 94 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass 2026-10-26: read in BGB in 22 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawHandSprite_Tbl5496::
@@ -3027,18 +3657,42 @@ AnimEd_DrawHandSprite_Tbl5496::
     db $80, $18, $80, $20, $80, $28, $80, $30, $80, $38, $80, $40, $80, $48, $80, $50
     db $80, $58, $80, $60, $80, $68, $80, $70, $80, $78, $80, $80, $80, $88
 
+
+; ================================================================================================================
+; AnimEd_DrawHandSprite_Tbl54F4
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: AnimEd_DrawHandSprite
+; ================================================================================================================
 ; C: auto: 24 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass 2026-10-26: read in BGB in 22 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawHandSprite_Tbl54F4::
     db $91, $04, $92, $04, $93, $07, $8e, $04, $8f, $04, $90, $07, $94, $04, $95, $04
     db $96, $07, $74, $04, $74, $04, $74, $04
 
+
+; ================================================================================================================
+; AnimEd_DrawHandSprite_Tbl550C
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: AnimEd_DrawHandSprite
+; ================================================================================================================
 ; C: auto: 24 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass 2026-10-26: read in BGB in 19 replay(s) of
 ; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawHandSprite_Tbl550C::
     db $88, $07, $89, $04, $8a, $04, $60, $07, $61, $04, $62, $04, $8b, $07, $8c, $04
     db $8d, $04, $74, $04, $74, $04, $74, $04
 
+
+; ================================================================================================================
+; AnimEd_ChangeEntryValue
+; -- cross-references, generated from the code --
+; Called by: Mode12_State02_EntryReleased
+; Calls: AnimEd_LoadEntryThumb, AnimEd_ShowEntryValue, AnimEd_StepPhotoValue, AnimEd_StepStockValue
+; Reads: hKeysNewRepeat, wCurEntryIndex, wCurEntryValue
+; Writes: wCurEntryValue
+; Takes the address of: wAnimList, wCurEntryValue
+; ================================================================================================================
 ; C: Up / Down changes the photo of the current entry
 AnimEd_ChangeEntryValue::
     ldh a, [hKeysNewRepeat]                       ; $5524
@@ -3072,6 +3726,14 @@ jr_003_5536:
     ret                                           ; $5554
 
 
+
+; ================================================================================================================
+; AnimEd_StepPhotoValue
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ChangeEntryValue
+; Calls: AnimEd_ReadStepKeys
+; Takes the address of: wPhotoCount
+; ================================================================================================================
 ; C: steps through the album photos
 AnimEd_StepPhotoValue::
     call AnimEd_ReadStepKeys                      ; $5555
@@ -3106,6 +3768,15 @@ jr_003_5579:
     ret                                           ; $557B
 
 
+
+; ================================================================================================================
+; AnimEd_StepStockValue
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ChangeEntryValue
+; Calls: AnimEd_ReadStepKeys
+; Reads: wPhotoCount
+; Takes the address of: wPhotoCount, wStockPictureCount
+; ================================================================================================================
 ; C: steps through the stock pictures
 AnimEd_StepStockValue::
     inc a                                         ; $557C
@@ -3148,6 +3819,12 @@ jr_003_5593:
     ret                                           ; $55AF
 
 
+
+; ================================================================================================================
+; AnimEd_ReadStepKeys
+; -- cross-references, generated from the code --
+; Called by: AnimEd_StepPhotoValue, AnimEd_StepStockValue
+; ================================================================================================================
 ; C: Left / Right repeat -> -1 / +1 with a blip. L3 pass 2026-10-26: executed in BGB in 20 replay(s) of the organic
 ; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ReadStepKeys::
@@ -3168,6 +3845,16 @@ jr_003_55bd:
     ret                                           ; $55C8
 
 
+
+; ================================================================================================================
+; AnimEd_MoveEntryCursor
+; -- cross-references, generated from the code --
+; Called by: Mode12_State01_Browse, Mode12_State09_RangeBrowse
+; Calls: AnimEd_CursorLeftRight, AnimEd_CursorUpDown, AnimEd_LoadEntryThumb, AnimEd_ShowEntryIndex,
+;     AnimEd_ShowEntryValue
+; Reads: hKeysNewRepeat, wCurEntryIndex
+; Takes the address of: wAnimList, wCurEntryIndex, wCurEntryValue
+; ================================================================================================================
 ; C: D-pad moves the entry cursor; carry at the end of the list
 AnimEd_MoveEntryCursor::
     ldh a, [hKeysNewRepeat]                       ; $55C9
@@ -3220,6 +3907,12 @@ jr_003_55e8:
     ret                                           ; $5609
 
 
+
+; ================================================================================================================
+; AnimEd_CursorLeftRight
+; -- cross-references, generated from the code --
+; Called by: AnimEd_MoveEntryCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_CursorLeftRight::
@@ -3240,6 +3933,12 @@ jr_003_5617:
     ret                                           ; $5622
 
 
+
+; ================================================================================================================
+; AnimEd_CursorUpDown
+; -- cross-references, generated from the code --
+; Called by: AnimEd_MoveEntryCursor
+; ================================================================================================================
 ; C: moves by 16 entries (one row). L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes
 ; 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_CursorUpDown::
@@ -3266,6 +3965,15 @@ jr_003_5634:
     ret                                           ; $5643
 
 
+
+; ================================================================================================================
+; AnimEd_StartDecorations
+; -- cross-references, generated from the code --
+; Called by: Mode12_State00_Init, Mode12_State0F_ClearAll, Mode12_State10_Pack, Mode12_State13_TestEnd,
+;     Mode12_State1F_SortDialogClose, Mode12_State22_BorderPickerReturn
+; Calls: AnimEd_Ctx0_Decor
+; Writes: wCoroIndex, wCtx0Ret, wCtx1Ret, wCtx2Ret, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: sets the three decoration contexts (5691 / 57BE / 5847); C: the routine is executed in this build's coverage run
 ; and at most a quarter of its Japanese instructions are unpaired
 AnimEd_StartDecorations::
@@ -3293,6 +4001,16 @@ AnimEd_StartDecorations::
     ret                                           ; $5678
 
 
+
+; ================================================================================================================
+; AnimEd_CoroYield
+; -- cross-references, generated from the code --
+; Called by: AnimEd_Ctx0_Decor_RowLoop, AnimEd_Ctx1_Decor, AnimEd_Ctx2_Decor
+; Calls: Oam_HideUnused
+; Reads: wCoroIndex
+; Writes: wCoroIndex
+; Takes the address of: wCoroContext, wCtx0Pad
+; ================================================================================================================
 ; C: saves the registers of the running context and resumes the next of three (rst 08 after the third)
 AnimEd_CoroYield::
     push af                                       ; $5679
@@ -3350,6 +4068,13 @@ jr_003_56ae:
     ret                                           ; $56BA
 
 
+
+; ================================================================================================================
+; AnimEd_Decor_CtxEntryTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: 3 words = AnimEd_Ctx0_Decor / AnimEd_Ctx1_Decor / AnimEd_Ctx2_Decor in this build (listing: dw of the three
 ; labels); same bytes at the same address in the international ROM; evidence I (2026-11-02): the Japanese label
 ; AnimEd_Decor_CtxEntryTbl (03:568B) is I; that something is never used rests on ...
@@ -3358,6 +4083,17 @@ AnimEd_Decor_CtxEntryTbl::
     dw AnimEd_Ctx1_Decor
     dw AnimEd_Ctx2_Decor
 
+
+; ================================================================================================================
+; AnimEd_Ctx0_Decor
+; -- cross-references, generated from the code --
+; Called by: AnimEd_StartDecorations
+; Calls: Vram_CopyFromBank
+; Reads: wAnimLoopFlag
+; Takes the address of: wAnimList
+; Address taken by: AnimEd_StartDecorations
+; Listed in: AnimEd_Decor_CtxEntryTbl
+; ================================================================================================================
 ; C: context 0: draws the tool bar tiles. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx0_Decor::
@@ -3374,6 +4110,15 @@ jr_003_56e3:
     ld bc, wAnimList + $2e                        ; $56E9
     ld a, $03                                     ; $56EC
 
+
+; ================================================================================================================
+; AnimEd_Ctx0_Decor_RowLoop
+; -- cross-references, generated from the code --
+; Calls: AnimEd_CoroYield, Oam_AddMeta_B01_4000, Vram_CopyFromBank, Vram_WriteByteSafe
+; Reads: wSprXTmp, wSprYTmp
+; Writes: wSprXTmp, wSprYTmp
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: row loop top (3 rows) of the decor strip drawn by context 0: two map cells per row from the table at DE, then 16
 ; columns with a sprite sweep (branch target; code read 2026-10-19)
 AnimEd_Ctx0_Decor_RowLoop::
@@ -3509,12 +4254,27 @@ jr_003_5772:
     ret                                           ; $57D5
 
 
+
+; ================================================================================================================
+; AnimEd_Ctx0_Decor_Map57D6
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; Address taken by: AnimEd_Ctx0_Decor
+; ================================================================================================================
 ; C: auto: 24 bytes, tile map; referenced by AnimEd_Ctx0_Decor. L3 pass 2026-10-26: read in BGB in 22 replay(s) of the
 ; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx0_Decor_Map57D6::
     db $77, $7d, $79, $7c, $78, $88, $8a, $fe, $7a, $fe, $79, $86, $78, $88, $8a, $fe
     db $7a, $fe, $79, $86, $78, $88, $fe, $fe
 
+
+; ================================================================================================================
+; AnimEd_Ctx1_Decor
+; -- cross-references, generated from the code --
+; Calls: AnimEd_CoroYield, AnimEd_Ctx1_BorderSprite, Oam_AddMeta_B01_4000, Vram_WriteByteSafe
+; Address taken by: AnimEd_StartDecorations
+; Listed in: AnimEd_Decor_CtxEntryTbl
+; ================================================================================================================
 ; C: context 1: border animation (sprites and tiles). L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the
 ; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx1_Decor::
@@ -3572,6 +4332,13 @@ jr_003_584a:
     call AnimEd_CoroYield                         ; $5852
     jr jr_003_584a                                ; $5855
 
+
+; ================================================================================================================
+; AnimEd_Ctx1_BorderSprite
+; -- cross-references, generated from the code --
+; Called by: AnimEd_Ctx1_Decor
+; Calls: Oam_AddMeta_B01_4000
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx1_BorderSprite::
@@ -3592,6 +4359,13 @@ AnimEd_Ctx1_BorderSprite::
     ret                                           ; $586E
 
 
+
+; ================================================================================================================
+; AnimEd_Ctx1_BorderSprite_PtrTbl586F
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: AnimEd_Ctx1_BorderSprite
+; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by AnimEd_Ctx1_BorderSprite. L3 pass 2026-10-26: read in BGB in 22
 ; replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx1_BorderSprite_PtrTbl586F::
@@ -3600,6 +4374,14 @@ AnimEd_Ctx1_BorderSprite_PtrTbl586F::
     dw $4645
     dw $4847
 
+
+; ================================================================================================================
+; AnimEd_Ctx2_Decor
+; -- cross-references, generated from the code --
+; Calls: AnimEd_CoroYield, AnimEd_Ctx2_BorderSprite, AnimEd_Ctx2_InRange, Oam_AddMeta_B01_4000, Vram_WriteByteSafe
+; Address taken by: AnimEd_StartDecorations
+; Listed in: AnimEd_Decor_CtxEntryTbl
+; ================================================================================================================
 ; C: context 2: second border animation. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx2_Decor::
@@ -3683,6 +4465,12 @@ jr_003_58f1:
     call AnimEd_CoroYield                         ; $58F9
     jr jr_003_58f1                                ; $58FC
 
+
+; ================================================================================================================
+; AnimEd_Ctx2_InRange
+; -- cross-references, generated from the code --
+; Called by: AnimEd_Ctx2_Decor
+; ================================================================================================================
 ; C: carry if the tile column is within the inner range. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the
 ; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx2_InRange::
@@ -3706,6 +4494,13 @@ jr_003_590d:
     ret                                           ; $590F
 
 
+
+; ================================================================================================================
+; AnimEd_Ctx2_BorderSprite
+; -- cross-references, generated from the code --
+; Called by: AnimEd_Ctx2_Decor
+; Calls: Oam_AddMeta_B01_4000
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx2_BorderSprite::
@@ -3726,6 +4521,13 @@ AnimEd_Ctx2_BorderSprite::
     ret                                           ; $5927
 
 
+
+; ================================================================================================================
+; AnimEd_Ctx2_BorderSprite_PtrTbl5928
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: AnimEd_Ctx2_BorderSprite
+; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by AnimEd_Ctx2_BorderSprite. L3 pass 2026-10-26: read in BGB in 22
 ; replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx2_BorderSprite_PtrTbl5928::
@@ -3734,6 +4536,14 @@ AnimEd_Ctx2_BorderSprite_PtrTbl5928::
     dw $4d4d
     dw $4f4e
 
+
+; ================================================================================================================
+; AnimEd_StartExitTransition
+; -- cross-references, generated from the code --
+; Called by: Mode12_State05_Exit, Mode12_State11_TestStart
+; Calls: AnimEd_ExitCtx0, Oam_AddMeta_B01_4000, Oam_HideUnused, Vram_CopyFromBank, Vram_WriteByteSafe
+; Writes: wCoroIndex, wCtx0Ret, wCtx1Ret, wCtx2Ret, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: sets the three exit contexts and draws the transition tiles. L3 pass 2026-10-26: executed in BGB in 2 replay(s)
 ; of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/); C: the routine is executed in this build's
 ; coverage run and at most a quarter of its Japanese instructions are ...
@@ -3804,6 +4614,16 @@ AnimEd_StartExitTransition::
     ret                                           ; $59DE
 
 
+
+; ================================================================================================================
+; AnimEd_CoroYield_B
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ExitCtx0_RowLoop, AnimEd_ExitCtx1, AnimEd_ExitCtx2
+; Calls: Oam_HideUnused
+; Reads: wCoroIndex
+; Writes: wCoroIndex
+; Takes the address of: wCoroContext, wCtx0Pad
+; ================================================================================================================
 ; C: same switch as 5649 for the exit contexts. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic
 ; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_CoroYield_B::
@@ -3862,6 +4682,13 @@ jr_003_5a14:
     ret                                           ; $5A20
 
 
+
+; ================================================================================================================
+; AnimEd_Exit_CtxEntryTbl
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: 3 words = AnimEd_ExitCtx0 / 1 / 2 in this build (listing: dw of the three labels); same bytes at the same address
 ; in the international ROM; evidence I (2026-11-02): the Japanese label AnimEd_Exit_CtxEntryTbl (03:59F1) is I; that
 ; something is never used rests on the absence of evidence (the Japanese ...
@@ -3870,12 +4697,29 @@ AnimEd_Exit_CtxEntryTbl::
     dw AnimEd_ExitCtx1
     dw AnimEd_ExitCtx2
 
+
+; ================================================================================================================
+; AnimEd_ExitCtx0
+; -- cross-references, generated from the code --
+; Called by: AnimEd_StartExitTransition
+; Address taken by: AnimEd_StartExitTransition
+; Listed in: AnimEd_Exit_CtxEntryTbl
+; ================================================================================================================
 ; C: exit context 0. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx0::
     ld hl, $99c0                                  ; $5A27
     ld a, $03                                     ; $5A2A
 
+
+; ================================================================================================================
+; AnimEd_ExitCtx0_RowLoop
+; -- cross-references, generated from the code --
+; Calls: AnimEd_CoroYield_B, Oam_AddMeta_B01_4000, Vram_WriteByteSafe
+; Reads: wSprXTmp, wSprYTmp
+; Writes: wSprXTmp, wSprYTmp
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: row loop top (3 rows) of the exit sweep of context 0: blanks two cells per row ($FE) and sweeps 16 columns with a
 ; sprite (branch target; code read 2026-10-19)
 AnimEd_ExitCtx0_RowLoop::
@@ -3964,6 +4808,14 @@ jr_003_5aa4:
     ret                                           ; $5AA9
 
 
+
+; ================================================================================================================
+; AnimEd_ExitCtx1
+; -- cross-references, generated from the code --
+; Calls: AnimEd_CoroYield_B, AnimEd_ExitCtx1_Sprite, Vram_WriteByteSafe
+; Address taken by: AnimEd_StartExitTransition
+; Listed in: AnimEd_Exit_CtxEntryTbl
+; ================================================================================================================
 ; C: exit context 1. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx1::
@@ -4021,6 +4873,13 @@ jr_003_5b08:
     call AnimEd_CoroYield_B                       ; $5B0B
     jr jr_003_5b08                                ; $5B0E
 
+
+; ================================================================================================================
+; AnimEd_ExitCtx1_Sprite
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ExitCtx1
+; Calls: Oam_AddMeta_B01_4000
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx1_Sprite::
@@ -4041,6 +4900,13 @@ AnimEd_ExitCtx1_Sprite::
     ret                                           ; $5B27
 
 
+
+; ================================================================================================================
+; AnimEd_ExitCtx1_Sprite_PtrTbl5B28
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: AnimEd_ExitCtx1_Sprite
+; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by AnimEd_ExitCtx1_Sprite. L3 pass 2026-10-26: read in BGB in 2 replay(s)
 ; of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx1_Sprite_PtrTbl5B28::
@@ -4049,6 +4915,14 @@ AnimEd_ExitCtx1_Sprite_PtrTbl5B28::
     dw $4645
     dw $4847
 
+
+; ================================================================================================================
+; AnimEd_ExitCtx2
+; -- cross-references, generated from the code --
+; Calls: AnimEd_CoroYield_B, AnimEd_ExitCtx2_InRange, AnimEd_ExitCtx2_Sprite, Vram_WriteByteSafe
+; Address taken by: AnimEd_StartExitTransition
+; Listed in: AnimEd_Exit_CtxEntryTbl
+; ================================================================================================================
 ; C: exit context 2. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx2::
@@ -4134,6 +5008,12 @@ jr_003_5bae:
     call AnimEd_CoroYield_B                       ; $5BB1
     jr jr_003_5bae                                ; $5BB4
 
+
+; ================================================================================================================
+; AnimEd_ExitCtx2_InRange
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ExitCtx2
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx2_InRange::
@@ -4157,6 +5037,13 @@ jr_003_5bc5:
     ret                                           ; $5BC7
 
 
+
+; ================================================================================================================
+; AnimEd_ExitCtx2_Sprite
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ExitCtx2
+; Calls: Oam_AddMeta_B01_4000
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx2_Sprite::
@@ -4177,6 +5064,13 @@ AnimEd_ExitCtx2_Sprite::
     ret                                           ; $5BDF
 
 
+
+; ================================================================================================================
+; AnimEd_ExitCtx2_Sprite_PtrTbl5BE0
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: AnimEd_ExitCtx2_Sprite
+; ================================================================================================================
 ; C: auto: 8 bytes, word table; referenced by AnimEd_ExitCtx2_Sprite. L3 pass 2026-10-26: read in BGB in 2 replay(s)
 ; of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx2_Sprite_PtrTbl5BE0::
@@ -4185,6 +5079,13 @@ AnimEd_ExitCtx2_Sprite_PtrTbl5BE0::
     dw $4d4d
     dw $4f4e
 
+
+; ================================================================================================================
+; AnimEd_DrawFrameSprites
+; -- cross-references, generated from the code --
+; Called by: Mode12_State0F_ClearAll, Mode12_State10_Pack
+; Calls: Oam_AddMeta_B01_4000
+; ================================================================================================================
 ; C: two fixed sprites of the editor frame. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawFrameSprites::
@@ -4197,6 +5098,17 @@ AnimEd_DrawFrameSprites::
     ret                                           ; $5BF8
 
 
+
+; ================================================================================================================
+; AnimEd_LoadEntryThumb
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ChangeEntryValue, AnimEd_MoveEntryCursor, AnimEd_MoveRangeEnd, Mode12_State00_Init,
+;     Mode12_State01_Browse, Mode12_State04_ToggleLoop, Mode12_State0A_RangeAnim, Mode12_State0F_ClearAll (+ 4
+;     more)
+; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: wCurEntryValue
+; Writes: hFarcallAArg, wPreviewWait
+; ================================================================================================================
 ; C: loads the thumbnail tiles of the current entry (far 02:517B) or the blank picture tiles
 AnimEd_LoadEntryThumb::
     xor a                                         ; $5BF9
@@ -4267,6 +5179,17 @@ jr_003_5c4e:
     ret                                           ; $5C5C
 
 
+
+; ================================================================================================================
+; AnimEd_PreviewTick
+; -- cross-references, generated from the code --
+; Called by: Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State09_RangeBrowse,
+;     Mode12_State0B_RangeSelect
+; Calls: Img_ReduceTo64x56, Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: hKeysHeldSticky, hKeysNewSticky, hKeysRepeatSticky, wCurEntryValue, wPreviewWait
+; Writes: hFarcallAArg, hKeysHeld, hKeysNew, hKeysNewRepeat, wPreviewWait
+; Takes the address of: wPreviewImage
+; ================================================================================================================
 ; C: after 5 frames reduces the entry's photo to 64x56 and copies it to VRAM $9100
 AnimEd_PreviewTick::
     ld a, [wPreviewWait]                          ; $5C5D
@@ -4327,6 +5250,15 @@ jr_003_5ca8:
     ret                                           ; $5CB6
 
 
+
+; ================================================================================================================
+; AnimEd_ShowBorderDigits
+; -- cross-references, generated from the code --
+; Called by: Mode12_State00_Init, Mode12_State0F_ClearAll, Mode12_State10_Pack, Mode12_State13_TestEnd,
+;     Mode12_State1F_SortDialogClose, Mode12_State22_BorderPickerReturn
+; Calls: AnimEd_CopyDigitTile, AnimEd_SplitDecimal
+; Reads: wAnimBorder
+; ================================================================================================================
 ; C: two digit tiles of the border number
 AnimEd_ShowBorderDigits::
     ld a, [wAnimBorder]                           ; $5CB7
@@ -4340,6 +5272,16 @@ AnimEd_ShowBorderDigits::
     ret                                           ; $5CC9
 
 
+
+; ================================================================================================================
+; AnimEd_ShowEntryValue
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ChangeEntryValue, AnimEd_MoveEntryCursor, AnimEd_MoveRangeEnd, Mode12_State00_Init,
+;     Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State04_ToggleLoop, Mode12_State0A_RangeAnim (+
+;     5 more)
+; Calls: AnimEd_CopyDigitTile, AnimEd_SplitDecimal, Vram_CopyFromBank
+; Reads: wCurEntryValue
+; ================================================================================================================
 ; C: digits of the current entry value or the empty marker
 AnimEd_ShowEntryValue::
     ld a, [wCurEntryValue]                        ; $5CCA
@@ -4373,6 +5315,15 @@ jr_003_5d21:
     ret                                           ; $5D2F
 
 
+
+; ================================================================================================================
+; AnimEd_ShowEntryIndex
+; -- cross-references, generated from the code --
+; Called by: AnimEd_MoveEntryCursor, AnimEd_MoveRangeEnd, Mode12_State00_Init, Mode12_State02_EntryReleased,
+;     Mode12_State04_ToggleLoop, Mode12_State0A_RangeAnim, Mode12_State0F_ClearAll, Mode12_State10_Pack (+ 3 more)
+; Calls: AnimEd_CopyDigitTile, AnimEd_SplitDecimal
+; Reads: wCurEntryIndex
+; ================================================================================================================
 ; C: digits of the entry index
 AnimEd_ShowEntryIndex::
     ld a, [wCurEntryIndex]                        ; $5D30
@@ -4386,6 +5337,15 @@ AnimEd_ShowEntryIndex::
     ret                                           ; $5D42
 
 
+
+; ================================================================================================================
+; AnimEd_ShowLoopFlag
+; -- cross-references, generated from the code --
+; Called by: Mode12_State04_ToggleLoop, Mode12_State0F_ClearAll, Mode12_State10_Pack,
+;     Mode12_State1F_SortDialogClose
+; Calls: Vram_CopyFromBank
+; Reads: wAnimLoopFlag
+; ================================================================================================================
 ; C: loop on / off indicator tiles
 AnimEd_ShowLoopFlag::
     ld a, [wAnimLoopFlag]                         ; $5D43
@@ -4403,6 +5363,15 @@ jr_003_5d66:
     ret                                           ; $5D82
 
 
+
+; ================================================================================================================
+; AnimEd_ShowSpeed
+; -- cross-references, generated from the code --
+; Called by: Mode12_State00_Init, Mode12_State03_EditSpeed, Mode12_State0F_ClearAll, Mode12_State10_Pack,
+;     Mode12_State13_TestEnd, Mode12_State1F_SortDialogClose, Mode12_State22_BorderPickerReturn
+; Calls: AnimEd_CopyDigitTile, AnimEd_SplitDecimal
+; Reads: wAnimSpeed
+; ================================================================================================================
 ; C: digits of the animation speed
 AnimEd_ShowSpeed::
     ld a, [wAnimSpeed]                            ; $5D83
@@ -4418,6 +5387,14 @@ AnimEd_ShowSpeed::
     ret                                           ; $5D98
 
 
+
+; ================================================================================================================
+; AnimEd_ClearAll
+; -- cross-references, generated from the code --
+; Called by: Mode12_State0F_ClearAll
+; Writes: wAnimBorder, wAnimSpeed
+; Takes the address of: wAnimList, wAnimTimingGuardLo, wDirtyFlag
+; ================================================================================================================
 ; C: empties the list ($FE)
 AnimEd_ClearAll::
     ld hl, wAnimList                              ; $5D99
@@ -4453,6 +5430,16 @@ jr_003_5daf:
     ret                                           ; $5DC3
 
 
+
+; ================================================================================================================
+; AnimEd_InitEditor
+; -- cross-references, generated from the code --
+; Called by: Mode12_State00_Init, Mode12_State0F_ClearAll, Mode12_State13_TestEnd
+; Calls: AnimEd_LoadMenuTiles
+; Reads: wCurEntryIndex
+; Writes: wCurEntryIndex, wCurEntryValue, wEditorRangeMode, wPreviewWait, wSpriteAnimFrame, wSpriteAnimTick
+; Takes the address of: wAnimList, wSparkLife
+; ================================================================================================================
 ; C: resets the editor variables and loads the first entry
 AnimEd_InitEditor::
     xor a                                         ; $5DC4
@@ -4485,6 +5472,14 @@ jr_003_5de8:
     ret                                           ; $5DFD
 
 
+
+; ================================================================================================================
+; AnimEd_LoadMenuTiles
+; -- cross-references, generated from the code --
+; Called by: AnimEd_InitEditor, Mode12_State08_ToolsMenu, Mode12_State22_BorderPickerReturn
+; Calls: Vram_CopyFromBank
+; Reads: wEditorMenuOption
+; ================================================================================================================
 ; C: tiles for the highlighted tool menu entry. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic
 ; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_LoadMenuTiles::
@@ -4515,6 +5510,13 @@ AnimEd_LoadMenuTiles::
     ret                                           ; $5E20
 
 
+
+; ================================================================================================================
+; AnimEd_LoadMenuTiles_Tbl5E21
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; Address taken by: AnimEd_LoadMenuTiles
+; ================================================================================================================
 ; C: 5 records of 6 bytes {src lo, src hi, dst lo, dst hi, len lo, len hi}, bank $0C: 5A40 -> $8D50, 5AC0 -> $8DD0,
 ; 6100 -> $8E50, 5B80 -> $8ED0, 5C00 -> $8F50, 0x80 bytes each; AnimEd_LoadMenuTiles (03:5DCE) selects the record with
 ; $D719
@@ -4530,6 +5532,13 @@ AnimEd_LoadMenuTiles_Tbl5E21::
     dw Gfx_0C_5B60_AnimEd_ShowEntryValue + $A0
     db $50, $8f, $80, $00
 
+
+; ================================================================================================================
+; AnimEd_ClearSparks
+; -- cross-references, generated from the code --
+; Called by: Mode12_State01_Browse, Mode12_State03_EditSpeed, Mode12_State04_ToggleLoop, Mode12_State20_BorderRow
+; Takes the address of: wSparkLife
+; ================================================================================================================
 ; C: zeroes the 16 spark lifetimes
 AnimEd_ClearSparks::
     xor a                                         ; $5E3F
@@ -4544,6 +5553,15 @@ jr_003_5e45:
     ret                                           ; $5E49
 
 
+
+; ================================================================================================================
+; AnimEd_SpawnSpark
+; -- cross-references, generated from the code --
+; Called by: Mode12_State02_EntryReleased
+; Reads: wCurEntryIndex, wCurEntryValue, wSparkRingIdx
+; Writes: wSparkRingIdx
+; Takes the address of: wSparkLife, wSparkVx, wSparkVy, wSparkX, wSparkY
+; ================================================================================================================
 ; C: starts a spark sprite at the cursor (sound $36)
 AnimEd_SpawnSpark::
     play_sfx1 SFX1_PAGE_STEP                      ; $5E4A
@@ -4649,6 +5667,15 @@ jr_003_5e96:
     ret                                           ; $5EF6
 
 
+
+; ================================================================================================================
+; AnimEd_UpdateSparks
+; -- cross-references, generated from the code --
+; Called by: Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State03_EditSpeed,
+;     Mode12_State04_ToggleLoop, Mode12_State20_BorderRow
+; Calls: AnimEd_DrawSpark
+; Takes the address of: wSparkVx, wSparkX
+; ================================================================================================================
 ; C: moves the sparks
 AnimEd_UpdateSparks::
     ld de, $000f                                  ; $5EF7
@@ -4682,6 +5709,14 @@ jr_003_5f0c:
     ret                                           ; $5F19
 
 
+
+; ================================================================================================================
+; AnimEd_DrawSpark
+; -- cross-references, generated from the code --
+; Called by: AnimEd_UpdateSparks
+; Calls: Oam_AddMeta_B01_4000
+; Takes the address of: wSparkLife, wSparkX, wSparkY
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawSpark::
@@ -4720,11 +5755,25 @@ AnimEd_DrawSpark::
     ret                                           ; $5F4A
 
 
+
+; ================================================================================================================
+; AnimEd_DrawSpark_Tbl5F4B
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: AnimEd_DrawSpark
+; ================================================================================================================
 ; C: auto: 16 bytes, bytes; referenced by AnimEd_DrawSpark. L3 pass 2026-10-26: read in BGB in 20 replay(s) of the
 ; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawSpark_Tbl5F4B::
     db $00, $fc, $f9, $f6, $f4, $f2, $f1, $f0, $f0, $f1, $f2, $f4, $f6, $f9, $fc, $00
 
+
+; ================================================================================================================
+; AnimEd_CopyDigitTile
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ShowBorderDigits, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: copies a digit glyph from bank 0C to VRAM. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic
 ; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_CopyDigitTile::
@@ -4741,6 +5790,12 @@ AnimEd_CopyDigitTile::
     ret                                           ; $5F70
 
 
+
+; ================================================================================================================
+; AnimEd_SplitDecimal
+; -- cross-references, generated from the code --
+; Called by: AnimEd_ShowBorderDigits, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed
+; ================================================================================================================
 ; C: A+1 -> C = tens
 AnimEd_SplitDecimal::
     inc a                                         ; $5F71
@@ -4755,6 +5810,15 @@ jr_003_5f76:
     inc c                                         ; $5F7B
     jr jr_003_5f76                                ; $5F7C
 
+
+; ================================================================================================================
+; AnimEd_WindowSlideIn
+; -- cross-references, generated from the code --
+; Called by: Mode12_State16_SaveDialogClose, Mode12_State19_ExitDialogClose, Mode12_State1C_ClearDialogClose,
+;     Mode12_State1F_SortDialogClose
+; Reads: hWyShadow
+; Writes: hWyShadow
+; ================================================================================================================
 ; C: moves the window up with the table 00:2FE5 and runs the contexts. L3 pass 2026-10-26: executed in BGB in 6
 ; replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_WindowSlideIn::
@@ -4776,6 +5840,13 @@ jr_003_5f8a:
     jp hl                                         ; $5F98
 
 
+
+; ================================================================================================================
+; AnimEd_WindowSlideIn_Resume
+; -- cross-references, generated from the code --
+; Calls: Oam_HideUnused
+; Address taken by: AnimEd_WindowSlideIn
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_WindowSlideIn_Resume::
@@ -4793,6 +5864,15 @@ AnimEd_WindowSlideIn_Resume::
     jp hl                                         ; $5FA6
 
 
+
+; ================================================================================================================
+; AnimEd_WindowSlideOut
+; -- cross-references, generated from the code --
+; Called by: Mode12_State14_SaveDialogOpen, Mode12_State17_ExitDialogOpen, Mode12_State1A_ClearDialogOpen,
+;     Mode12_State1D_SortDialogOpen
+; Reads: hWyShadow
+; Writes: hWyShadow
+; ================================================================================================================
 ; C: reverse slide. L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_WindowSlideOut::
@@ -4814,6 +5894,13 @@ jr_003_5fb3:
     jp hl                                         ; $5FC1
 
 
+
+; ================================================================================================================
+; AnimEd_WindowSlideOut_Resume
+; -- cross-references, generated from the code --
+; Calls: Oam_HideUnused
+; Address taken by: AnimEd_WindowSlideOut
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_WindowSlideOut_Resume::
@@ -4831,11 +5918,25 @@ AnimEd_WindowSlideOut_Resume::
     jp hl                                         ; $5FCF
 
 
+
+; ================================================================================================================
+; Mode13_AnimationPlayer
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: plays the show
 Mode13_AnimationPlayer::
     ld a, [wState]                                ; $5FD0
     rst Rst18_JumpTable                           ; $5FD3
 
+
+; ================================================================================================================
+; Mode13_StateTable
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 9 states, rst $18 table of mode $13; L3 dispatch: Mode_Table entry $13 points to 03:5FD0, whose ld a,[wState] /
 ; rst $18 is followed by this table; bytes equal to us_eu 03:5FD4
 Mode13_StateTable::
@@ -4849,6 +5950,16 @@ Mode13_StateTable::
     dw Mode13_State07_FarResultScreen
     dw Mode13_State08_Restart
 
+
+; ================================================================================================================
+; Mode13_State00_Init
+; -- cross-references, generated from the code --
+; Jumped to from: Mode13_State08_Restart
+; Calls: Mem_CopyFromBank, Pal_FadeIn, Player_ShowMusicNumber, Snd_PlayFromList
+; Reads: wPlayerMusic
+; Writes: hKeyRepeatDelay, hKeyRepeatPeriod, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: loads the player graphics (bank 17); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode13_State00_Init::
@@ -4880,6 +5991,15 @@ Mode13_State00_Init::
     ret                                           ; $605A
 
 
+
+; ================================================================================================================
+; Mode13_State01_MusicSelect
+; -- cross-references, generated from the code --
+; Calls: Oam_AddMeta_B02_6F2D, Player_ShowMusicNumber, Snd_PlayFromList, Snd_Sfx1
+; Reads: hKeysNew, hKeysNewRepeat, wPlayerMusic
+; Writes: hKeyRepeatDelay, hKeyRepeatPeriod, wAbResult, wPlayerMusic
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: Select cycles the music (0..31); the list is 03:61FD, its n-th entry = BGM n (I: the jofamo article calls the 4th
 ; entry, song $13, 'BGM 04'); only the international ROM requests song $13 outside this screen and the hot-spot picker
 ; (RUN title, BGB, README 16.27)
@@ -4938,6 +6058,13 @@ jr_003_6095:
     ret                                           ; $60BB
 
 
+
+; ================================================================================================================
+; Player_ShowMusicNumber
+; -- cross-references, generated from the code --
+; Called by: Mode13_State00_Init, Mode13_State01_MusicSelect
+; Calls: Player_CopyDigitTile
+; ================================================================================================================
 ; C: two digit tiles of the music number. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the
 ; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Player_ShowMusicNumber::
@@ -4959,6 +6086,13 @@ jr_003_60c8:
     call Player_CopyDigitTile                     ; $60CD
     pop af                                        ; $60D0
 
+
+; ================================================================================================================
+; Player_CopyDigitTile
+; -- cross-references, generated from the code --
+; Called by: Player_ShowMusicNumber
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: copies a digit glyph from bank 17 to VRAM. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz); C: the routine is executed in this
 ; build's coverage run and at most a quarter of its Japanese instructions ...
@@ -4974,6 +6108,15 @@ Player_CopyDigitTile::
     ret                                           ; $60E2
 
 
+
+; ================================================================================================================
+; Mode13_State02_Start
+; -- cross-references, generated from the code --
+; Calls: Lcd_Off, Pal_FadeOut
+; Reads: wAbResult
+; Writes: wMode
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: B returns to the show menu (mode 0B); A shows the start banner and fades out; C: entry 2 of Mode13_StateTable
 ; points here, and entry 2 of the Japanese table points to the Japanese routine of this name
 Mode13_State02_Start::
@@ -4996,6 +6139,18 @@ jr_003_60fb:
     ret                                           ; $610C
 
 
+
+; ================================================================================================================
+; Mode13_State03_PlayPrepare
+; -- cross-references, generated from the code --
+; Calls: AnimEd_LoadEntryPhoto, Border_LoadMap_LcdOff, Mem_CopyFromBank, Mem_FillWords, Pal_FadeIn,
+;     Settings_LoadAnimTranslated_Far, Snd_PlayFromList, Wait_Frames
+; Reads: wAnimBorder, wPlayerMusic
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit2Line, hStatHandlerIndex,
+;     wBorderNumber (+ 9 more)
+; Takes the address of: hStatShadow, wAnimList, wAnimTiming
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: loads the animation list (far 02:4EE8)
 Mode13_State03_PlayPrepare::
     ldh [hFarcallAArg], a                         ; $610D
@@ -5093,6 +6248,13 @@ jr_003_6155:
     ret                                           ; $61EF
 
 
+
+; ================================================================================================================
+; Mode13_State00_Init_Tbl61F0
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Mode13_State00_Init, Mode13_State01_MusicSelect, Mode13_State03_PlayPrepare
+; ================================================================================================================
 ; C: auto: 64 bytes, bytes; referenced by Mode13_State00_Init, Mode13_State01_MusicSelect, Mode13_State03_PlayPrepare.
 ; L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 13)
@@ -5130,6 +6292,16 @@ Mode13_State00_Init_Tbl61F0::
     db MUSIC_SLIDESHOW_TUNE_31, SNDCH_MUSIC  ; #31
     db MUSIC_PAINT, SNDCH_MUSIC  ; #32
 
+
+; ================================================================================================================
+; Mode13_State04_PlayRun
+; -- cross-references, generated from the code --
+; Calls: AnimEd_LoadEntryPhoto
+; Reads: wAnimLoopFlag, wAnimSpeed, wPlayDone, wPlayerPause, wPlayLoopStart, wSpriteAnimTick
+; Writes: wPlayEntry, wPlayLoopCount, wPlayLoopStart, wSpriteAnimTick
+; Takes the address of: wAnimList, wAnimTiming, wPlayDone, wPlayFlags, wPlayLoopCount, wPlayTick
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: steps the entries at the animation speed
 Mode13_State04_PlayRun::
     ld a, [wPlayDone]                             ; $6230
@@ -5233,6 +6405,14 @@ jr_003_62b7:
     ld hl, wPlayTick                              ; $62B7
     inc [hl]                                      ; $62BA
 
+
+; ================================================================================================================
+; Mode13_State04_PlayRun_Keys
+; -- cross-references, generated from the code --
+; Jumped to from: Mode13_State04_PlayRun
+; Reads: hKeysNewSticky, wPlayerPause
+; Writes: wPlayerPause
+; ================================================================================================================
 ; C: key poll of the playback: bit 1 of $FFA8 (B) goes to the next state, bit 3 (Start) toggles the pause flag $D7BD
 ; (branch target; code read 2026-10-19)
 Mode13_State04_PlayRun_Keys::
@@ -5254,6 +6434,12 @@ jr_003_62c6:
     ret                                           ; $62D0
 
 
+
+; ================================================================================================================
+; Mode13_State05_Exit
+; -- cross-references, generated from the code --
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: fades out and returns to state 0
 Mode13_State05_Exit::
     screen_off                                    ; $62D1
@@ -5262,6 +6448,13 @@ Mode13_State05_Exit::
     ret                                           ; $62E6
 
 
+
+; ================================================================================================================
+; Mode13_State06_EndMessageSetup
+; -- cross-references, generated from the code --
+; Writes: wResultMsgId, wSubstate
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: selects result message 6
 Mode13_State06_EndMessageSetup::
     xor a                                         ; $62E7
@@ -5272,6 +6465,14 @@ Mode13_State06_EndMessageSetup::
     ret                                           ; $62F4
 
 
+
+; ================================================================================================================
+; Mode13_State07_FarResultScreen
+; -- cross-references, generated from the code --
+; Calls: ResultScreen_Far
+; Writes: hFarcallAArg
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: far call 09:7290 (shared result screen)
 Mode13_State07_FarResultScreen::
     ldh [hFarcallAArg], a                         ; $62F5
@@ -5279,16 +6480,36 @@ Mode13_State07_FarResultScreen::
     ret                                           ; $62FF
 
 
+
+; ================================================================================================================
+; Mode13_State08_Restart
+; -- cross-references, generated from the code --
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: jumps to state 0
 Mode13_State08_Restart::
     jp Mode13_State00_Init                        ; $6300
 
 
+
+; ================================================================================================================
+; Mode0C_HotSpotViewer
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: photo grid then the photo with the pointer hand
 Mode0C_HotSpotViewer::
     ld a, [wState]                                ; $6303
     rst Rst18_JumpTable                           ; $6306
 
+
+; ================================================================================================================
+; Mode0C_StateTable
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 5 states, rst $18 table of mode $0C; C: the Japanese bytes with relocated pointers only (every differing byte is
 ; in a word that maps through the byte map)
 Mode0C_StateTable::
@@ -5298,6 +6519,13 @@ Mode0C_StateTable::
     dw Mode0C_State03_Browse
     dw Mode0C_State04_Activate
 
+
+; ================================================================================================================
+; Mode0C_State00_Init
+; -- cross-references, generated from the code --
+; Writes: wIconSel, wMsgStripSel, wStockNavAllowed, wSubstate
+; Listed in: Mode0C_StateTable
+; ================================================================================================================
 ; C: selects the message strip / icon of the picker
 Mode0C_State00_Init::
     ld a, $01                                     ; $6311
@@ -5311,6 +6539,14 @@ Mode0C_State00_Init::
     ret                                           ; $6326
 
 
+
+; ================================================================================================================
+; Mode0C_State01_FarPhotoPicker
+; -- cross-references, generated from the code --
+; Calls: PhotoPicker_Far
+; Writes: hFarcallAArg
+; Listed in: Mode0C_StateTable
+; ================================================================================================================
 ; C: far call 04:4000 (photo grid)
 Mode0C_State01_FarPhotoPicker::
     ldh [hFarcallAArg], a                         ; $6327
@@ -5318,6 +6554,18 @@ Mode0C_State01_FarPhotoPicker::
     ret                                           ; $6331
 
 
+
+; ================================================================================================================
+; Mode0C_State02_Setup
+; -- cross-references, generated from the code --
+; Calls: Anim_ClearSlots, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn,
+;     Photo_LoadHotspotsTranslated_Far, Photo_LoadImage_Far
+; Reads: wAbResult, wHotSpotShownPhoto, wPhotoIndex
+; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wHotSpotShownPhoto, wHsCursorX, wHsCursorY, wMode (+
+;     1 more)
+; Takes the address of: wPhotoImage
+; Listed in: Mode0C_StateTable
+; ================================================================================================================
 ; C: B returns to the show menu (mode 0B); A builds the viewer screen and loads the photo
 Mode0C_State02_Setup::
     ld a, [wAbResult]                             ; $6332
@@ -5383,6 +6631,15 @@ jr_003_6344:
     ret                                           ; $6414
 
 
+
+; ================================================================================================================
+; Mode0C_State03_Browse
+; -- cross-references, generated from the code --
+; Calls: HotSpot_DrawPointer, HotSpot_PointerMove
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode0C_StateTable
+; ================================================================================================================
 ; C: pointer hand moves over the photo
 Mode0C_State03_Browse::
     call HotSpot_PointerMove                      ; $6415
@@ -5396,6 +6653,17 @@ Mode0C_State03_Browse::
     ret                                           ; $6427
 
 
+
+; ================================================================================================================
+; Mode0C_State04_Activate
+; -- cross-references, generated from the code --
+; Calls: HotSpot_FindUnderPointer, HotSpot_LoadTargetPhoto, HotSpot_PlayJingle, HotSpot_PointerAnimWait,
+;     HotSpot_RunEffect, Photo_LoadHotspotsTranslated_Far
+; Reads: wAbResult, wHotSpotShownPhoto
+; Writes: hFarcallAArg
+; Takes the address of: wSpriteAnimFrame
+; Listed in: Mode0C_StateTable
+; ================================================================================================================
 ; C: A: looks for a hot spot under the pointer and plays its effect; B leaves
 Mode0C_State04_Activate::
     ld a, [wAbResult]                             ; $6428
@@ -5434,6 +6702,15 @@ jr_003_6469:
     ret                                           ; $6474
 
 
+
+; ================================================================================================================
+; HotSpot_PointerAnimWait
+; -- cross-references, generated from the code --
+; Called by: Mode0C_State04_Activate
+; Calls: HotSpot_DrawPointer, Oam_HideUnused
+; Reads: wSpriteAnimFrame
+; Writes: wSpriteAnimFrame
+; ================================================================================================================
 ; C: runs the pointer animation until frame E. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the
 ; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 HotSpot_PointerAnimWait::
@@ -5456,6 +6733,16 @@ jr_003_6476:
     ret                                           ; $648D
 
 
+
+; ================================================================================================================
+; HotSpot_DrawPointer
+; -- cross-references, generated from the code --
+; Called by: HotSpot_PointerAnimWait, Mode0C_State03_Browse
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wHsCursorX, wHsCursorY, wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimTick
+; Takes the address of: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: draws the pointer hand at (cursor_x
 HotSpot_DrawPointer::
     ld a, [wHsCursorX]                            ; $648E
@@ -5500,11 +6787,27 @@ jr_003_64c4:
     ret                                           ; $64D0
 
 
+
+; ================================================================================================================
+; HotSpot_DrawPointer_Tbl64D1
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: HotSpot_DrawPointer
+; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by HotSpot_DrawPointer. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0C)
 HotSpot_DrawPointer_Tbl64D1::
     db $a0, $06, $a1, $06, $9f, $06, $9f, $ff
 
+
+; ================================================================================================================
+; HotSpot_PointerMove
+; -- cross-references, generated from the code --
+; Called by: Mode0C_State03_Browse
+; Calls: HotSpot_PointerMoveX, HotSpot_PointerMoveY
+; Reads: hKeysNewRepeat, wHsCursorX, wHsCursorY
+; Writes: wHsCursorX, wHsCursorY
+; ================================================================================================================
 ; C: D-pad moves the pointer (x 0..14
 HotSpot_PointerMove::
     ldh a, [hKeysNewRepeat]                       ; $64D9
@@ -5518,6 +6821,12 @@ HotSpot_PointerMove::
     ret                                           ; $64EE
 
 
+
+; ================================================================================================================
+; HotSpot_PointerMoveX
+; -- cross-references, generated from the code --
+; Called by: HotSpot_PointerMove
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 HotSpot_PointerMoveX::
@@ -5542,6 +6851,12 @@ jr_003_64f7:
     ret                                           ; $64FE
 
 
+
+; ================================================================================================================
+; HotSpot_PointerMoveY
+; -- cross-references, generated from the code --
+; Called by: HotSpot_PointerMove
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 HotSpot_PointerMoveY::
@@ -5566,6 +6881,14 @@ jr_003_6507:
     ret                                           ; $650E
 
 
+
+; ================================================================================================================
+; HotSpot_PlayJingle
+; -- cross-references, generated from the code --
+; Called by: Mode0C_State04_Activate
+; Calls: Snd_PlayFromList
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: plays the sound list of the hot spot. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios,
 ; core organic runs); C from the code: plays the sound of a hot spot (byte $0F of its record in wHotspotBlock, $FF =
 ; none) through HotSpotEd_SoundList
@@ -5583,6 +6906,15 @@ HotSpot_PlayJingle::
     ret                                           ; $651F
 
 
+
+; ================================================================================================================
+; HotSpot_LoadTargetPhoto
+; -- cross-references, generated from the code --
+; Called by: Mode0C_State04_Activate
+; Calls: Photo_LoadImage_Far
+; Writes: hFarcallAArg, wHotSpotShownPhoto
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: far call 02:4C80 for the JUMP target photo
 HotSpot_LoadTargetPhoto::
     ld hl, wHotspotBlock + $19                    ; $6520
@@ -5599,6 +6931,13 @@ HotSpot_LoadTargetPhoto::
     ret                                           ; $6537
 
 
+
+; ================================================================================================================
+; HotSpot_RunEffect
+; -- cross-references, generated from the code --
+; Called by: Mode0C_State04_Activate
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: dispatches the effect number through the table at 655D
 HotSpot_RunEffect::
     ld hl, wHotspotBlock + $14                    ; $6538
@@ -5619,6 +6958,12 @@ HotSpot_RunEffect::
     jp hl                                         ; $654F
 
 
+
+; ================================================================================================================
+; HotSpot_RunEffect_Return
+; -- cross-references, generated from the code --
+; Address taken by: HotSpot_RunEffect
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
 ; pop bc / ret tail of HotSpot_RunEffect
 HotSpot_RunEffect_Return::
@@ -5626,6 +6971,13 @@ HotSpot_RunEffect_Return::
     ret                                           ; $6551
 
 
+
+; ================================================================================================================
+; HotSpot_EffectTbl
+; -- cross-references, generated from the code --
+; Data: 34 bytes
+; Address taken by: HotSpot_RunEffect
+; ================================================================================================================
 ; C: 17 words: effect $FF (plain swap); C: the Japanese bytes with relocated pointers only (every differing byte is in
 ; a word that maps through the byte map)
 HotSpot_EffectTbl::
@@ -5647,6 +6999,12 @@ HotSpot_EffectTbl::
     dw HotSpotFx_08_to_0F_PageFlip
     dw HotSpotFx_08_to_0F_PageFlip
 
+
+; ================================================================================================================
+; HotSpot_WaitFrame
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_00_Checkerboard
+; ================================================================================================================
 ; C: rst 08 keeping BC / DE / HL. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core
 ; organic runs); C from the code: waits one VBlank keeping BC, DE, HL (hot-spot tile effects)
 HotSpot_WaitFrame::
@@ -5660,6 +7018,15 @@ HotSpot_WaitFrame::
     ret                                           ; $657B
 
 
+
+; ================================================================================================================
+; HotSpot_CopyTile
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_00_Checkerboard, HotSpotFx_CopyColumn14, HotSpotFx_SpiralStepDown,
+;     HotSpotFx_SpiralStepLeft, HotSpotFx_SpiralStepRight, HotSpotFx_SpiralStepUp
+; Calls: Vram_CopyFromBank4_Padded
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: A = tile number: copies the 16-byte tile of the working buffer to VRAM. L3 pass 2026-10-26: no organic run
 ; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: copies tile A of the photo
 ; (wPhotoImage) to its own VRAM slot ($8000 / $9000 by bit 7), used by the spiral steps of ...
@@ -5698,6 +7065,14 @@ jr_003_658b:
     ret                                           ; $65A7
 
 
+
+; ================================================================================================================
+; HotSpot_CopyTileFrom
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_01_StripeWipe
+; Calls: Vram_CopyFromBank4_Padded
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: A = destination tile. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
 ; runs); C from the code: copies photo tile C to the VRAM slot of tile A (hot-spot effects)
 HotSpot_CopyTileFrom::
@@ -5741,6 +7116,13 @@ jr_003_65b6:
     ret                                           ; $65DC
 
 
+
+; ================================================================================================================
+; HotSpot_MoveTileInVram
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_MoveColumn14
+; Calls: Vram_CopyFromBank4_Padded
+; ================================================================================================================
 ; C: A = destination tile. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
 ; runs); C from the code: copies VRAM tile C to the slot of tile A (hot-spot effects)
 HotSpot_MoveTileInVram::
@@ -5793,6 +7175,14 @@ jr_003_6604:
     ret                                           ; $6619
 
 
+
+; ================================================================================================================
+; HotSpotFx_FF_PlainSwap
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank4_Padded
+; Takes the address of: wPhotoImage
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: no effect: copies the new photo to VRAM
 HotSpotFx_FF_PlainSwap::
     ld a, $00                                     ; $661A
@@ -5808,6 +7198,13 @@ HotSpotFx_FF_PlainSwap::
     ret                                           ; $6636
 
 
+
+; ================================================================================================================
+; HotSpotFx_00_Checkerboard
+; -- cross-references, generated from the code --
+; Calls: HotSpot_CopyTile, HotSpot_WaitFrame
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: dissolve through a checkerboard of tiles
 HotSpotFx_00_Checkerboard::
     ld de, $c0c0                                  ; $6637: $11 $c0 $c0 (a number, not a RAM address: ram_exclude)
@@ -5883,12 +7280,26 @@ jr_003_667f:
     ret                                           ; $6693
 
 
+
+; ================================================================================================================
+; HotSpotFx_00_Checkerboard_CellTbl
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: HotSpotFx_00_Checkerboard
+; ================================================================================================================
 ; C: 16 tile-index offsets $1F,$1D,...,$11,$0E,$0C,...,$00 (not tile graphics): the 16 cells of a checkerboard over
 ; two tile rows (row 1 odd columns, row 0 even columns); HotSpotFx_00_Checkerboard adds the band base (E or D) to each
 ; and copies that tile with HotSpot_CopyTile. Code read 2026-10-18
 HotSpotFx_00_Checkerboard_CellTbl::
     db $1f, $1d, $1b, $19, $17, $15, $13, $11, $0e, $0c, $0a, $08, $06, $04, $02, $00
 
+
+; ================================================================================================================
+; HotSpotFx_01_StripeWipe
+; -- cross-references, generated from the code --
+; Calls: HotSpot_CopyTileFrom
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: ragged stripe wipe
 HotSpotFx_01_StripeWipe::
     ld b, $10                                     ; $66A4
@@ -5936,6 +7347,16 @@ jr_003_66b4:
     ret                                           ; $66D0
 
 
+
+; ================================================================================================================
+; HotSpotFx_02_FadeThroughBlack
+; -- cross-references, generated from the code --
+; Calls: Photo_LoadImage_Far, Vram_CopyFromBank4_Padded
+; Reads: wHotSpotShownPhoto
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoImage
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: fade through black
 HotSpotFx_02_FadeThroughBlack::
     ld a, $00                                     ; $66D1
@@ -6063,6 +7484,16 @@ jr_003_6774:
     ret                                           ; $67C9
 
 
+
+; ================================================================================================================
+; HotSpotFx_03_Negative
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank4_Padded, Wait_Frames
+; Reads: hBgpShadow
+; Writes: hBgpShadow
+; Takes the address of: wPhotoImage
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: inverts the palette for 60 frames
 HotSpotFx_03_Negative::
     ldh a, [hBgpShadow]                           ; $67CA
@@ -6086,6 +7517,16 @@ HotSpotFx_03_Negative::
     ret                                           ; $67F5
 
 
+
+; ================================================================================================================
+; HotSpotFx_04_WhiteFlash
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyFromBank4_Padded, Wait_Frames
+; Reads: hBgpShadow
+; Writes: hBgpShadow
+; Takes the address of: wPhotoImage
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: flash to white
 HotSpotFx_04_WhiteFlash::
     ldh a, [hBgpShadow]                           ; $67F6
@@ -6115,6 +7556,13 @@ HotSpotFx_04_WhiteFlash::
     ret                                           ; $682C
 
 
+
+; ================================================================================================================
+; HotSpotFx_05_ColumnShear
+; -- cross-references, generated from the code --
+; Calls: HotSpotFx_CopyColumn14, HotSpotFx_MirrorColumnsDE, HotSpotFx_MoveColumn14
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: columns shear and re-form
 HotSpotFx_05_ColumnShear::
     ld b, $08                                     ; $682D
@@ -6164,6 +7612,12 @@ jr_003_6850:
     ret                                           ; $6866
 
 
+
+; ================================================================================================================
+; HotSpotFx_MirrorColumnsDE
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_05_ColumnShear
+; ================================================================================================================
 ; C: D ^= $0F, E ^= $0F: mirrors the column (low nibble) of the two tile indices D and E (tile index = row x 16 +
 ; column, HotSpot_CopyTile: offset = index x 16 from $9000 / $8000); used by HotSpotFx_05_ColumnShear between its
 ; column passes. Code read 2026-10-18
@@ -6177,6 +7631,13 @@ HotSpotFx_MirrorColumnsDE::
     ret                                           ; $686F
 
 
+
+; ================================================================================================================
+; HotSpotFx_MoveColumn14
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_05_ColumnShear
+; Calls: HotSpot_MoveTileInVram
+; ================================================================================================================
 ; C: moves the 14 tiles of a column inside VRAM: HotSpot_MoveTileInVram(tile D -> tile E), then D += $10, E += $10, 14
 ; times. Code read 2026-10-18
 HotSpotFx_MoveColumn14::
@@ -6202,6 +7663,13 @@ jr_003_6873:
     ret                                           ; $6886
 
 
+
+; ================================================================================================================
+; HotSpotFx_CopyColumn14
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_05_ColumnShear
+; Calls: HotSpot_CopyTile
+; ================================================================================================================
 ; C: copies the 14 tiles of column E from the work buffer to VRAM: HotSpot_CopyTile(E), E += $10, 14 times. Code read
 ; 2026-10-18
 HotSpotFx_CopyColumn14::
@@ -6223,6 +7691,13 @@ jr_003_688a:
     ret                                           ; $6898
 
 
+
+; ================================================================================================================
+; HotSpotFx_06_CentreWindow
+; -- cross-references, generated from the code --
+; Calls: HotSpotFx_SpiralStepDown, HotSpotFx_SpiralStepLeft, HotSpotFx_SpiralStepRight, HotSpotFx_SpiralStepUp
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: rectangular window opens at the centre
 HotSpotFx_06_CentreWindow::
     ld e, $79                                     ; $6899
@@ -6247,6 +7722,13 @@ jr_003_689e:
     inc c                                         ; $68B5
     jr jr_003_689e                                ; $68B6
 
+
+; ================================================================================================================
+; HotSpotFx_SpiralStepLeft
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_06_CentreWindow
+; Calls: HotSpot_CopyTile, HotSpotFx_Delay
+; ================================================================================================================
 ; C: copies D tiles walking left: HotSpot_CopyTile(E), delay, E -= 1 (tile index = row x 16 + column). The old name
 ; said Up; the four steps of HotSpotFx_06_CentreWindow (left, up, right, down with the lengths 3, 1, 4, 2, ...) draw a
 ; clockwise spiral out of tile $79. Code read 2026-10-18
@@ -6261,6 +7743,13 @@ HotSpotFx_SpiralStepLeft::
     ret                                           ; $68C3
 
 
+
+; ================================================================================================================
+; HotSpotFx_SpiralStepRight
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_06_CentreWindow
+; Calls: HotSpot_CopyTile, HotSpotFx_Delay
+; ================================================================================================================
 ; C: copies D tiles walking right: HotSpot_CopyTile(E), delay, E += 1. Code read 2026-10-18
 HotSpotFx_SpiralStepRight::
     ld a, e                                       ; $68C4
@@ -6273,6 +7762,13 @@ HotSpotFx_SpiralStepRight::
     ret                                           ; $68CF
 
 
+
+; ================================================================================================================
+; HotSpotFx_SpiralStepUp
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_06_CentreWindow
+; Calls: HotSpot_CopyTile, HotSpotFx_Delay
+; ================================================================================================================
 ; C: copies D tiles walking up: HotSpot_CopyTile(E), delay, E -= $10 (one tile row up). The old name said Down. Code
 ; read 2026-10-18
 HotSpotFx_SpiralStepUp::
@@ -6288,6 +7784,13 @@ HotSpotFx_SpiralStepUp::
     ret                                           ; $68DE
 
 
+
+; ================================================================================================================
+; HotSpotFx_SpiralStepDown
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_06_CentreWindow
+; Calls: HotSpot_CopyTile, HotSpotFx_Delay
+; ================================================================================================================
 ; C: copies D tiles walking down: HotSpot_CopyTile(E), delay, E += $10 (one tile row down). The old name said Left.
 ; Code read 2026-10-18
 HotSpotFx_SpiralStepDown::
@@ -6303,6 +7806,12 @@ HotSpotFx_SpiralStepDown::
     ret                                           ; $68ED
 
 
+
+; ================================================================================================================
+; HotSpotFx_Delay
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_SpiralStepDown, HotSpotFx_SpiralStepLeft, HotSpotFx_SpiralStepRight, HotSpotFx_SpiralStepUp
+; ================================================================================================================
 ; C: busy wait: 255 passes of dec b / jr nz (about 1,000 cycles) between two tiles of the spiral. Code read 2026-10-18
 HotSpotFx_Delay::
     push bc                                       ; $68EE
@@ -6316,6 +7825,14 @@ jr_003_68f1:
     ret                                           ; $68F5
 
 
+
+; ================================================================================================================
+; HotSpotFx_07_Wave
+; -- cross-references, generated from the code --
+; Calls: HotSpotFx_Delay2, Vram_CopyFromBank4_Padded
+; Takes the address of: wPhotoImage
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: sinusoidal row displacement (S shape icon)
 HotSpotFx_07_Wave::
     ld bc, $4848                                  ; $68F6
@@ -6389,12 +7906,25 @@ jr_003_691d:
     ret                                           ; $6951
 
 
+
+; ================================================================================================================
+; HotSpotFx_WaveTbl
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: HotSpotFx_07_Wave
+; ================================================================================================================
 ; C: SCY offsets of HotSpotFx_07_Wave: 1,2,3,4,5,6,7,7,7,7,6,5,4,3,2,1 twice (read with ld a,[hl+] on the 16-line
 ; bands at LY = B and C). Code read 2026-10-18
 HotSpotFx_WaveTbl::
     db $01, $02, $03, $04, $05, $06, $07, $07, $07, $07, $06, $05, $04, $03, $02, $01
     db $01, $02, $03, $04, $05, $06, $07, $07, $07, $07, $06, $05, $04, $03, $02, $01
 
+
+; ================================================================================================================
+; HotSpotFx_Delay2
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_07_Wave
+; ================================================================================================================
 ; C: busy wait of 4 passes (dec a / jr nz) between two scanlines of the wave. Code read 2026-10-18
 HotSpotFx_Delay2::
     ld a, $04                                     ; $6972
@@ -6406,6 +7936,14 @@ jr_003_6974:
     ret                                           ; $6977
 
 
+
+; ================================================================================================================
+; HotSpotFx_08_to_0F_PageFlip
+; -- cross-references, generated from the code --
+; Calls: HotSpotFx_PageFlipRamp, Vram_CopyFromBank4_Padded
+; Takes the address of: wPhotoImage
+; Listed in: HotSpot_EffectTbl
+; ================================================================================================================
 ; C: quick page flip used by the eight unused values
 HotSpotFx_08_to_0F_PageFlip::
     call HotSpotFx_PageFlipRamp                   ; $6978
@@ -6422,6 +7960,13 @@ HotSpotFx_08_to_0F_PageFlip::
     ret                                           ; $6997
 
 
+
+; ================================================================================================================
+; HotSpotFx_PageFlipRamp
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_08_to_0F_PageFlip
+; Calls: HotSpotFx_Delay3
+; ================================================================================================================
 ; C: raster effect of HotSpotFx_08_to_0F_PageFlip: for c = 1..7, on every scanline LY from $0F to $7E, SCY = b - LY
 ; with b += 1 every c scanlines, SCY back to 0 afterwards. Code read 2026-10-18
 HotSpotFx_PageFlipRamp::
@@ -6484,12 +8029,25 @@ jr_003_69cb:
     ret                                           ; $69DB
 
 
+
+; ================================================================================================================
+; Unused_HotSpotFx_PageFlipTbl
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: HotSpotFx_PageFlipRamp
+; ================================================================================================================
 ; I: 8 zero bytes that nothing reads: HotSpotFx_PageFlipRamp loads HL with this address (03:69A7) and never uses HL
 ; again (its loop uses B, C, D, E only), and no other instruction of the ROM holds the address $69E7. Code read
 ; 2026-10-18; evidence I (2026-11-02): the name says it is unused / never ...
 Unused_HotSpotFx_PageFlipTbl::
     db $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; HotSpotFx_Delay3
+; -- cross-references, generated from the code --
+; Called by: HotSpotFx_PageFlipRamp
+; ================================================================================================================
 ; C: busy wait of 4 passes (dec a / jr nz), the same code as HotSpotFx_Delay2, between two scanlines of the page flip.
 ; Code read 2026-10-18
 HotSpotFx_Delay3::
@@ -6502,11 +8060,25 @@ jr_003_69e6:
     ret                                           ; $69E9
 
 
+
+; ================================================================================================================
+; Mode1A_HotSpotEditor
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: select photo / edit the five hot spots
 Mode1A_HotSpotEditor::
     ld a, [wState]                                ; $69EA
     rst Rst18_JumpTable                           ; $69ED
 
+
+; ================================================================================================================
+; Mode1A_StateTable
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 16 states, rst $18 table of mode $1A; C: the Japanese bytes with relocated pointers only (every differing byte is
 ; in a word that maps through the byte map)
 Mode1A_StateTable::
@@ -6527,6 +8099,13 @@ Mode1A_StateTable::
     dw Mode1A_State0E_FarSaveRoutine
     dw Mode1A_State0F_SaveResult
 
+
+; ================================================================================================================
+; Mode1A_State00_Init
+; -- cross-references, generated from the code --
+; Writes: wIconSel, wMsgStripSel, wStockNavAllowed, wSubstate
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: selects the message strip / icon of the picker
 Mode1A_State00_Init::
     ld a, $00                                     ; $6A0E
@@ -6540,6 +8119,14 @@ Mode1A_State00_Init::
     ret                                           ; $6A23
 
 
+
+; ================================================================================================================
+; Mode1A_State01_FarPhotoPicker
+; -- cross-references, generated from the code --
+; Calls: PhotoPicker_Far
+; Writes: hFarcallAArg
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: far call 04:4000 (photo grid)
 Mode1A_State01_FarPhotoPicker::
     ldh [hFarcallAArg], a                         ; $6A24
@@ -6547,6 +8134,17 @@ Mode1A_State01_FarPhotoPicker::
     ret                                           ; $6A2E
 
 
+
+; ================================================================================================================
+; Mode1A_State02_Setup
+; -- cross-references, generated from the code --
+; Calls: HotSpotEd_ClearAnim, Mem_CopyFromBank, Pal_FadeIn, Photo_LoadHotspotsTranslated_Far, Photo_LoadToVram_Far
+; Reads: wAbResult, wCopyPhotoIdxE, wPhotoIndex
+; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex,
+;     hWxShadow (+ 9 more)
+; Takes the address of: hStatShadow
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: B returns to the special menu (mode 03); A builds the editor screen (cursor; C: the routine is executed in this
 ; build's coverage run and at most a quarter of its Japanese instructions are unpaired
 Mode1A_State02_Setup::
@@ -6615,6 +8213,17 @@ jr_003_6a41:
     ret                                           ; $6B17
 
 
+
+; ================================================================================================================
+; Mode1A_State03_Browse
+; -- cross-references, generated from the code --
+; Calls: HotSpot_FindUnderPointer, HotSpotEd_DialogSlideIn, HotSpotEd_DrawPointer, HotSpotEd_DrawSlotPointer,
+;     HotSpotEd_DrawSlots, HotSpotEd_LoadSpotFields, HotSpotEd_NewSpot, HotSpotEd_PointerMove (+ 3 more)
+; Reads: hKeysNew, wDirtyFlag, wHsCursorMode, wHsSelected
+; Writes: wDialogChoice, wHsSelected
+; Takes the address of: wHotspotBlock
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: pointer / hot-spot slot selection; A edits or places a spot
 Mode1A_State03_Browse::
     ld a, [wHsCursorMode]                         ; $6B18
@@ -6703,6 +8312,15 @@ jr_003_6bb0:
     ret                                           ; $6BBC
 
 
+
+; ================================================================================================================
+; HotSpotEd_NewSpot
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State03_Browse
+; Reads: wHsSelected
+; Writes: wDirtyFlag, wHsEditEffect, wHsEditJump, wHsEditSound, wHsIsNew
+; Takes the address of: wHotspotBlock, wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: initialises a new hot spot in the block (position 7
 HotSpotEd_NewSpot::
     ld a, [wHsSelected]                           ; $6BBD
@@ -6746,6 +8364,15 @@ HotSpotEd_NewSpot::
     ret                                           ; $6C05
 
 
+
+; ================================================================================================================
+; HotSpotEd_LoadSpotFields
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State03_Browse
+; Reads: wHsSelected
+; Writes: wHsEditEffect, wHsEditJump, wHsEditSound, wHsIsNew
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: copies sound / effect / jump of the selected spot to the edit variables
 HotSpotEd_LoadSpotFields::
     ld a, [wHsSelected]                           ; $6C06
@@ -6768,6 +8395,15 @@ HotSpotEd_LoadSpotFields::
     ret                                           ; $6C28
 
 
+
+; ================================================================================================================
+; Mode1A_State04_PlaceOrDelete
+; -- cross-references, generated from the code --
+; Calls: HotSpotEd_DrawSlots, HotSpotEd_MoveSpot, HotSpotEd_PickerSlideIn, Oam_ClearShadow, Vram_CopyFromBank
+; Reads: hKeysNew, wHsSelected
+; Takes the address of: wHotspotBlock, wSpriteAnimFrame, wState
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: A opens the sound picker; BGB watchpoint pass 2026-10-25: ran only in mode 1A and state 04 (6412 hits in 16 runs:
 ; 1A:04 x6412; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1A_State04_PlaceOrDelete::
@@ -6807,6 +8443,16 @@ jr_003_6c79:
     ret                                           ; $6C91
 
 
+
+; ================================================================================================================
+; Mode1A_State05_PickSound
+; -- cross-references, generated from the code --
+; Calls: HotSpotEd_DrawArrows, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
+;     HotSpotEd_DrawSoundIcon, HotSpotEd_PickerScroll, HotSpotEd_PickerSlideOut, HotSpotEd_ShowSound (+ 1 more)
+; Reads: hKeysNew, wHsSelected, wPickerScrollPhase
+; Takes the address of: wHotspotBlock
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: picks the sound of the hot spot
 Mode1A_State05_PickSound::
     ld a, [wHsSelected]                           ; $6C92
@@ -6855,6 +8501,14 @@ jr_003_6ce3:
     ret                                           ; $6CE6
 
 
+
+; ================================================================================================================
+; HotSpotEd_StoreSpotFields
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State05_PickSound
+; Reads: wHsEditEffect, wHsEditJump, wHsEditSound, wHsIsNew, wHsSelected
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: copies the edit variables back to the block; Z if the spot is not new
 HotSpotEd_StoreSpotFields::
     ld a, [wHsSelected]                           ; $6CE7
@@ -6877,6 +8531,16 @@ HotSpotEd_StoreSpotFields::
     ret                                           ; $6D09
 
 
+
+; ================================================================================================================
+; Mode1A_State06_PickEffect
+; -- cross-references, generated from the code --
+; Calls: HotSpotEd_DrawArrows, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
+;     HotSpotEd_DrawSoundIcon, HotSpotEd_PickerScroll, HotSpotEd_ShowEffect
+; Reads: hKeysNew, wHsSelected, wPickerScrollPhase
+; Takes the address of: wHotspotBlock, wState
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: picks the transition effect 0..7
 Mode1A_State06_PickEffect::
     ld a, [wHsSelected]                           ; $6D0A
@@ -6917,6 +8581,17 @@ jr_003_6d45:
     ret                                           ; $6D55
 
 
+
+; ================================================================================================================
+; Mode1A_State07_PickJump
+; -- cross-references, generated from the code --
+; Calls: HotSpotEd_DrawArrows, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
+;     HotSpotEd_DrawSoundIcon, HotSpotEd_PickerScroll, HotSpotEd_ShowJump
+; Reads: hKeysNew, wHsSelected, wPhotoCount, wPickerScrollPhase
+; Writes: wPickerButtonAnim
+; Takes the address of: wHotspotBlock, wState
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: picks the JUMP target photo
 Mode1A_State07_PickJump::
     ld a, [wHsSelected]                           ; $6D56
@@ -6960,6 +8635,17 @@ jr_003_6d98:
     ret                                           ; $6DA8
 
 
+
+; ================================================================================================================
+; Mode1A_State08_PickConfirm
+; -- cross-references, generated from the code --
+; Calls: HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon, HotSpotEd_DrawSoundIcon,
+;     HotSpotEd_PickerSlideOut, Oam_HideUnused
+; Reads: hKeysNew
+; Writes: wPickerButtonAnim
+; Takes the address of: wState
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: A confirms with the button animation; BGB watchpoint pass 2026-10-25: ran only in mode 1A and state 08 (1120 hits
 ; in 5 runs: 1A:08 x1120; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1A_State08_PickConfirm::
@@ -7008,6 +8694,16 @@ jr_003_6deb:
     ret                                           ; $6DFF
 
 
+
+; ================================================================================================================
+; Mode1A_State09_ExitDialog
+; -- cross-references, generated from the code --
+; Calls: HotSpotEd_DialogChoiceA, HotSpotEd_DialogSlideIn, HotSpotEd_DialogSlideOut, HotSpotEd_PickerSlideIn,
+;     Vram_CopyFromBank
+; Reads: hKeysNew, wDialogChoice
+; Writes: wDialogChoice, wDirtyFlag
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: keep / discard dialog; BGB watchpoint pass 2026-10-25: ran only in mode 1A and state 09 (1368 hits in 2 runs:
 ; 1A:09 x1368; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1A_State09_ExitDialog::
@@ -7044,6 +8740,13 @@ jr_003_6e59:
     ret                                           ; $6E93
 
 
+
+; ================================================================================================================
+; Mode1A_State09_ExitDialog_Cancel
+; -- cross-references, generated from the code --
+; Jumped to from: Mode1A_State09_ExitDialog
+; Calls: HotSpotEd_DialogSlideOut
+; ================================================================================================================
 ; C: bit 1 of $FFA2 (B): slides the dialog out and returns to state 3 (branch target; code read 2026-10-19)
 Mode1A_State09_ExitDialog_Cancel::
     bit 1, a                                      ; $6E94
@@ -7054,6 +8757,15 @@ Mode1A_State09_ExitDialog_Cancel::
     ret                                           ; $6E9F
 
 
+
+; ================================================================================================================
+; HotSpotEd_DialogChoiceA
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State09_ExitDialog
+; Calls: Vram_CopyFromBank
+; Reads: hKeysNew
+; Takes the address of: wDialogChoice
+; ================================================================================================================
 ; C: Left / Right toggles dialog_choice and swaps the dialog tiles. L3 pass 2026-10-26: executed in BGB in 2 replay(s)
 ; of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DialogChoiceA::
@@ -7090,6 +8802,16 @@ jr_003_6ece:
     ret                                           ; $6EDC
 
 
+
+; ================================================================================================================
+; Mode1A_State0A_DeleteDialog
+; -- cross-references, generated from the code --
+; Calls: HotSpotEd_DialogChoiceB, HotSpotEd_DialogSlideOut, Wait_Frames
+; Reads: hKeysNew, wDialogChoice, wHsSelected
+; Writes: wDirtyFlag
+; Takes the address of: wHotspotBlock, wSpriteAnimFrame
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: delete this hot spot? dialog; BGB watchpoint pass 2026-10-25: ran only in mode 1A and state 0A (252 hits in 1
 ; runs: 1A:0A x252; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1A_State0A_DeleteDialog::
@@ -7140,6 +8862,15 @@ jr_003_6f24:
     ret                                           ; $6F39
 
 
+
+; ================================================================================================================
+; HotSpotEd_DialogChoiceB
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State0A_DeleteDialog
+; Calls: Vram_CopyFromBank
+; Reads: hKeysNew
+; Takes the address of: wDialogChoice
+; ================================================================================================================
 ; C: same for the delete dialog. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DialogChoiceB::
@@ -7176,11 +8907,23 @@ jr_003_6f68:
     ret                                           ; $6F76
 
 
+
+; ================================================================================================================
+; Mode1A_State0B_Unused
+; -- cross-references, generated from the code --
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: ret
 Mode1A_State0B_Unused::
     ret                                           ; $6F77
 
 
+
+; ================================================================================================================
+; Mode1A_State0C_Exit
+; -- cross-references, generated from the code --
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: fades out and returns to state 0
 Mode1A_State0C_Exit::
     screen_off                                    ; $6F78
@@ -7189,6 +8932,14 @@ Mode1A_State0C_Exit::
     ret                                           ; $6F8D
 
 
+
+; ================================================================================================================
+; Mode1A_State0D_SavePrepare
+; -- cross-references, generated from the code --
+; Reads: wCopyPhotoIdxE
+; Writes: wSaveDialogWhat, wSaveTargetPhoto, wSubstate
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: selects the save dialog parameters
 Mode1A_State0D_SavePrepare::
     ld a, $02                                     ; $6F8E
@@ -7201,6 +8952,14 @@ Mode1A_State0D_SavePrepare::
     ret                                           ; $6FA1
 
 
+
+; ================================================================================================================
+; Mode1A_State0E_FarSaveRoutine
+; -- cross-references, generated from the code --
+; Calls: SaveDialog_Far
+; Writes: hFarcallAArg
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: far call 07:699C (save routine)
 Mode1A_State0E_FarSaveRoutine::
     ldh [hFarcallAArg], a                         ; $6FA2
@@ -7208,6 +8967,13 @@ Mode1A_State0E_FarSaveRoutine::
     ret                                           ; $6FAC
 
 
+
+; ================================================================================================================
+; Mode1A_State0F_SaveResult
+; -- cross-references, generated from the code --
+; Reads: wSaveDialogResult
+; Listed in: Mode1A_StateTable
+; ================================================================================================================
 ; C: back to browsing or exit
 Mode1A_State0F_SaveResult::
     ld a, [wSaveDialogResult]                     ; $6FAD
@@ -7223,6 +8989,13 @@ jr_003_6fb9:
     ret                                           ; $6FBE
 
 
+
+; ================================================================================================================
+; HotSpotEd_DrawSlots
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State03_Browse, Mode1A_State04_PlaceOrDelete
+; Reads: wHsSelected
+; ================================================================================================================
 ; C: draws the five hot-spot slot sprites (blinking when not selected)
 HotSpotEd_DrawSlots::
     ld a, [wHsSelected]                           ; $6FBF
@@ -7235,6 +9008,15 @@ jr_003_6fc7:
     ld c, a                                       ; $6FC7
     ld b, $05                                     ; $6FC8
 
+
+; ================================================================================================================
+; HotSpotEd_DrawSlots_SlotLoop
+; -- cross-references, generated from the code --
+; Calls: HotSpotEd_SlotIconFlags, HotSpotEd_SlotXY, Oam_AddMeta_B01_4000
+; Reads: hFrameCounter, wHsSelected
+; Takes the address of: wHotspotBlock, wSpriteAnimFrame, wSpriteAnimTick
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: per-slot loop top (B counts the slots, C the slot number): draws the slot icon when it is the cursor slot or its
 ; flag is set (branch target; code read 2026-10-19)
 HotSpotEd_DrawSlots_SlotLoop::
@@ -7326,6 +9108,13 @@ jr_003_7036:
     ret                                           ; $703B
 
 
+
+; ================================================================================================================
+; HotSpotEd_SlotIconFlags
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_DrawSlots_SlotLoop
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: E = bit mask of the fields (sound / effect / jump) that are set. L3 pass 2026-10-26: executed in BGB in 8
 ; replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotIconFlags::
@@ -7359,6 +9148,13 @@ jr_003_705d:
     ret                                           ; $705D
 
 
+
+; ================================================================================================================
+; HotSpotEd_SlotXY
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_DrawSlots_SlotLoop
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: B / C = screen position of slot C. L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus,
 ; modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotXY::
@@ -7399,6 +9195,13 @@ jr_003_7083:
     ret                                           ; $7092
 
 
+
+; ================================================================================================================
+; HotSpotEd_SlotAnimTbl
+; -- cross-references, generated from the code --
+; Data: 128 bytes
+; Address taken by: HotSpotEd_DrawSlots_SlotLoop
+; ================================================================================================================
 ; C: sprite animation lists per slot state. L3 pass 2026-10-26: read in BGB in 10 replay(s) of the organic corpus,
 ; modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotAnimTbl::
@@ -7411,6 +9214,16 @@ HotSpotEd_SlotAnimTbl::
     db $c5, $06, $c4, $06, $be, $06, $be, $06, $ff, $bf, $08, $c0, $06, $c1, $06, $c0
     db $06, $c2, $08, $c3, $08, $c8, $06, $c9, $06, $be, $06, $c8, $06, $c9, $06, $ff
 
+
+; ================================================================================================================
+; HotSpotEd_DrawPointer
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State03_Browse
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wHsCursorX, wHsCursorY, wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimTick
+; Takes the address of: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: animated pointer at (cursor_x
 HotSpotEd_DrawPointer::
     ld a, [wHsCursorX]                            ; $7113
@@ -7455,11 +9268,28 @@ jr_003_7149:
     ret                                           ; $7155
 
 
+
+; ================================================================================================================
+; HotSpotEd_DrawPointer_Tbl7156
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: HotSpotEd_DrawPointer
+; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by HotSpotEd_DrawPointer. L3 pass 2026-10-26: read in BGB in 9 replay(s) of the
 ; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawPointer_Tbl7156::
     db $a0, $06, $a1, $06, $9f, $06, $9f, $ff
 
+
+; ================================================================================================================
+; HotSpotEd_DrawSlotPointer
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State03_Browse
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wHsCursorX, wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimTick
+; Takes the address of: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: animated pointer in slot-selection mode
 HotSpotEd_DrawSlotPointer::
     ld a, [wHsCursorX]                            ; $715E
@@ -7502,11 +9332,27 @@ jr_003_718e:
     ret                                           ; $719A
 
 
+
+; ================================================================================================================
+; HotSpotEd_DrawSlotPointer_Tbl719B
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: HotSpotEd_DrawSlotPointer
+; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by HotSpotEd_DrawSlotPointer. L3 pass 2026-10-26: read in BGB in 10 replay(s) of
 ; the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawSlotPointer_Tbl719B::
     db $bc, $06, $bd, $06, $bb, $06, $bb, $ff
 
+
+; ================================================================================================================
+; HotSpotEd_PointerMove
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State03_Browse
+; Calls: HotSpotEd_PointerMoveX, HotSpotEd_PointerMoveY
+; Reads: hKeysNewRepeat, wHsCursorMode, wHsCursorX, wHsCursorY
+; Writes: wHsCursorX, wHsCursorY, wHsSelected
+; ================================================================================================================
 ; C: D-pad moves the pointer; Down at the bottom switches to slot selection
 HotSpotEd_PointerMove::
     ldh a, [hKeysNewRepeat]                       ; $71A3
@@ -7540,6 +9386,12 @@ jr_003_71d0:
     ret                                           ; $71D4
 
 
+
+; ================================================================================================================
+; HotSpotEd_PointerMoveX
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PointerMove
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_PointerMoveX::
@@ -7566,6 +9418,13 @@ jr_003_71e4:
     ret                                           ; $71F2
 
 
+
+; ================================================================================================================
+; HotSpotEd_PointerMoveY
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PointerMove
+; Writes: wHsCursorMode
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_PointerMoveY::
@@ -7601,6 +9460,15 @@ jr_003_7212:
     ret                                           ; $7220
 
 
+
+; ================================================================================================================
+; HotSpotEd_SlotMove
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State03_Browse
+; Calls: HotSpotEd_SlotMoveUp, HotSpotEd_SlotMoveX
+; Reads: hKeysNewRepeat, wHsCursorMode, wHsCursorX
+; Writes: wHsCursorX, wHsSelected
+; ================================================================================================================
 ; C: Left / Right selects the slot
 HotSpotEd_SlotMove::
     ldh a, [hKeysNewRepeat]                       ; $7221
@@ -7623,6 +9491,12 @@ HotSpotEd_SlotMove::
     ret                                           ; $7243
 
 
+
+; ================================================================================================================
+; HotSpotEd_SlotMoveX
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_SlotMove
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotMoveX::
@@ -7649,6 +9523,13 @@ jr_003_7253:
     ret                                           ; $7261
 
 
+
+; ================================================================================================================
+; HotSpotEd_SlotMoveUp
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_SlotMove
+; Writes: wHsCursorMode
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotMoveUp::
@@ -7661,6 +9542,15 @@ HotSpotEd_SlotMoveUp::
     ret                                           ; $7270
 
 
+
+; ================================================================================================================
+; HotSpotEd_MoveSpot
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State04_PlaceOrDelete
+; Calls: HotSpotEd_MoveSpotX, HotSpotEd_MoveSpotY
+; Reads: hKeysNewRepeat, wHsSelected
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: D-pad moves the selected spot over the photo
 HotSpotEd_MoveSpot::
     ldh a, [hKeysNewRepeat]                       ; $7271
@@ -7681,6 +9571,12 @@ HotSpotEd_MoveSpot::
     ret                                           ; $728C
 
 
+
+; ================================================================================================================
+; HotSpotEd_MoveSpotX
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_MoveSpot
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_MoveSpotX::
@@ -7707,6 +9603,12 @@ jr_003_729c:
     ret                                           ; $72AA
 
 
+
+; ================================================================================================================
+; HotSpotEd_MoveSpotY
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_MoveSpot
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_MoveSpotY::
@@ -7733,6 +9635,14 @@ jr_003_72ba:
     ret                                           ; $72C8
 
 
+
+; ================================================================================================================
+; HotSpot_FindUnderPointer
+; -- cross-references, generated from the code --
+; Called by: Mode0C_State04_Activate, Mode1A_State03_Browse
+; Reads: wHsCursorX, wHsCursorY
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: carry and C = index when a spot is at the pointer position
 HotSpot_FindUnderPointer::
     ld bc, $0500                                  ; $72C9
@@ -7773,6 +9683,16 @@ jr_003_72ee:
     ret                                           ; $72F4
 
 
+
+; ================================================================================================================
+; HotSpotEd_PickerSlideOut
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State05_PickSound, Mode1A_State08_PickConfirm
+; Calls: HotSpotEd_ClearAnim, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
+;     HotSpotEd_DrawSoundIcon, Oam_HideUnused
+; Reads: hWyShadow
+; Writes: hWyShadow
+; ================================================================================================================
 ; C: slides the picker window out (WY table 00:2FE5) keeping the icons drawn
 HotSpotEd_PickerSlideOut::
     play_music MUSIC_STOP                         ; $72F5
@@ -7803,6 +9723,16 @@ jr_003_7309:
     ret                                           ; $7329
 
 
+
+; ================================================================================================================
+; HotSpotEd_PickerSlideIn
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog
+; Calls: HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon, HotSpotEd_DrawSoundIcon,
+;     HotSpotEd_ShowEffect, HotSpotEd_ShowJump, HotSpotEd_ShowSoundTile, Oam_HideUnused
+; Reads: hWyShadow
+; Writes: hWyShadow, wPickerButtonAnim, wPickerDir, wPickerScrollPhase
+; ================================================================================================================
 ; C: draws the three pickers and slides the window in; C: the routine is executed in this build's coverage run and at
 ; most a quarter of its Japanese instructions are unpaired
 HotSpotEd_PickerSlideIn::
@@ -7843,6 +9773,14 @@ jr_003_7349:
     jp HotSpotEd_PreviewSound                     ; $7373
 
 
+
+; ================================================================================================================
+; HotSpotEd_DialogSlideOut
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State09_ExitDialog, Mode1A_State09_ExitDialog_Cancel, Mode1A_State0A_DeleteDialog
+; Reads: hWyShadow
+; Writes: hWyShadow
+; ================================================================================================================
 ; C: slides a dialog out. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DialogSlideOut::
@@ -7866,6 +9804,14 @@ jr_003_7382:
     ret                                           ; $7390
 
 
+
+; ================================================================================================================
+; HotSpotEd_DialogSlideIn
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State03_Browse, Mode1A_State09_ExitDialog
+; Reads: hWyShadow
+; Writes: hWyShadow
+; ================================================================================================================
 ; C: slides a dialog in. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DialogSlideIn::
@@ -7890,6 +9836,16 @@ jr_003_739e:
     ret                                           ; $73AC
 
 
+
+; ================================================================================================================
+; HotSpotEd_DrawSoundIcon
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PickerSlideIn, HotSpotEd_PickerSlideOut, Mode1A_State05_PickSound,
+;     Mode1A_State06_PickEffect, Mode1A_State07_PickJump, Mode1A_State08_PickConfirm
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hWyShadow, wHsSelected
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawSoundIcon::
@@ -7922,6 +9878,16 @@ jr_003_73c5:
     ret                                           ; $73D0
 
 
+
+; ================================================================================================================
+; HotSpotEd_DrawEffectIcon
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PickerSlideIn, HotSpotEd_PickerSlideOut, Mode1A_State05_PickSound,
+;     Mode1A_State06_PickEffect, Mode1A_State07_PickJump, Mode1A_State08_PickConfirm
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hWyShadow, wHsSelected
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawEffectIcon::
@@ -7947,6 +9913,16 @@ jr_003_73e3:
     ret                                           ; $73EE
 
 
+
+; ================================================================================================================
+; HotSpotEd_DrawJumpIcon
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PickerSlideIn, HotSpotEd_PickerSlideOut, Mode1A_State05_PickSound,
+;     Mode1A_State06_PickEffect, Mode1A_State07_PickJump, Mode1A_State08_PickConfirm
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hWyShadow, wHsSelected
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawJumpIcon::
@@ -7972,6 +9948,15 @@ jr_003_7401:
     ret                                           ; $740C
 
 
+
+; ================================================================================================================
+; HotSpotEd_DrawButtonIcon
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PickerSlideIn, HotSpotEd_PickerSlideOut, Mode1A_State05_PickSound,
+;     Mode1A_State06_PickEffect, Mode1A_State07_PickJump, Mode1A_State08_PickConfirm
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hFrameCounter, hWyShadow, wPickerButtonAnim
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawButtonIcon::
@@ -8007,6 +9992,15 @@ jr_003_742a:
     ret                                           ; $7437
 
 
+
+; ================================================================================================================
+; HotSpotEd_ShowSound
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State05_PickSound
+; Calls: HotSpotEd_ShowNumber
+; Reads: wHsSelected, wPickerScrollPhase
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: shows the number of the chosen sound
 HotSpotEd_ShowSound::
     ld de, $8d30                                  ; $7438
@@ -8045,6 +10039,15 @@ jr_003_745f:
     jp HotSpotEd_PreviewSound                     ; $7464
 
 
+
+; ================================================================================================================
+; HotSpotEd_ShowSoundTile
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PickerSlideIn
+; Calls: HotSpotEd_ShowNumber
+; Reads: wHsSelected, wPickerScrollPhase
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: draws the sound tile of the selected hot spot at VRAM $8D30 (special case for sound $1F and the picker scroll
 ; phase); new code inside HotSpotEd_ShowSound in this build; code read
 HotSpotEd_ShowSoundTile::
@@ -8080,6 +10083,15 @@ jr_003_748e:
     ret                                           ; $748E
 
 
+
+; ================================================================================================================
+; HotSpotEd_ShowEffect
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PickerSlideIn, Mode1A_State06_PickEffect
+; Calls: HotSpotEd_ShowNumber
+; Reads: wHsSelected
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: shows the number and icon of the chosen effect
 HotSpotEd_ShowEffect::
     ld de, $8d50                                  ; $748F
@@ -8097,6 +10109,15 @@ HotSpotEd_ShowEffect::
     jp HotSpotEd_ShowEffect_CopyThumb             ; $74A4
 
 
+
+; ================================================================================================================
+; HotSpotEd_ShowJump
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PickerSlideIn, Mode1A_State07_PickJump
+; Calls: HotSpotEd_ShowNumber, Vram_CopyFromBank
+; Reads: wHsSelected
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: shows the chosen jump target
 HotSpotEd_ShowJump::
     farcopy Vram_CopyFromBank, Gfx_1C_5710_HotSpotEd_ShowJump, $8d70, $0010 ; $74A7
@@ -8117,6 +10138,14 @@ jr_003_74cb:
     jp HotSpotEd_ShowJumpThumb                    ; $74CB
 
 
+
+; ================================================================================================================
+; HotSpotEd_ShowNumber
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_ShowEffect, HotSpotEd_ShowJump, HotSpotEd_ShowSound, HotSpotEd_ShowSoundTile
+; Calls: HotSpotEd_CopyNumberTile
+; Reads: wPickerScrollPhase
+; ================================================================================================================
 ; C: two digit tiles from bank 1C. L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_ShowNumber::
@@ -8155,6 +10184,13 @@ jr_003_74ef:
     pop bc                                        ; $74F3
     pop af                                        ; $74F4
 
+
+; ================================================================================================================
+; HotSpotEd_CopyNumberTile
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_ShowNumber
+; Calls: Vram_CopyFromBank
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_CopyNumberTile::
@@ -8170,6 +10206,15 @@ HotSpotEd_CopyNumberTile::
     ret                                           ; $7507
 
 
+
+; ================================================================================================================
+; HotSpotEd_ShowEffect_CopyThumb
+; -- cross-references, generated from the code --
+; Jumped to from: HotSpotEd_ShowEffect
+; Calls: Vram_CopyFromBank
+; Reads: wHsSelected
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: copies the 64-byte effect thumbnail of the current slot ($5760 + 64 x effect id, bank $1C) to $8CF0 (branch
 ; target; code read 2026-10-19)
 HotSpotEd_ShowEffect_CopyThumb::
@@ -8198,6 +10243,16 @@ HotSpotEd_ShowEffect_CopyThumb::
     ret                                           ; $7532
 
 
+
+; ================================================================================================================
+; HotSpotEd_ShowJumpThumb
+; -- cross-references, generated from the code --
+; Jumped to from: HotSpotEd_ShowJump
+; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
+; Reads: wHsSelected
+; Writes: hFarcallAArg
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: thumbnail of the jump target. L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_ShowJumpThumb::
@@ -8258,6 +10313,15 @@ jr_003_7584:
     ret                                           ; $75A0
 
 
+
+; ================================================================================================================
+; HotSpotEd_PickerScroll
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State05_PickSound, Mode1A_State06_PickEffect, Mode1A_State07_PickJump
+; Calls: HotSpotEd_PickerScrollStep
+; Reads: hKeysHeld, wPickerDir, wPickerScrollPhase
+; Writes: wPickerDir, wPickerScrollPhase
+; ================================================================================================================
 ; C: scrolls the value picker while Up / Down is held; Z/NZ
 HotSpotEd_PickerScroll::
     ldh a, [hKeysHeld]                            ; $75A1
@@ -8306,6 +10370,12 @@ jr_003_75db:
     ret                                           ; $75DD
 
 
+
+; ================================================================================================================
+; HotSpotEd_PickerScrollStep
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PickerScroll
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_PickerScrollStep::
@@ -8333,6 +10403,14 @@ jr_003_75e9:
     ret                                           ; $75F3
 
 
+
+; ================================================================================================================
+; HotSpotEd_DrawArrows
+; -- cross-references, generated from the code --
+; Called by: Mode1A_State05_PickSound, Mode1A_State06_PickEffect, Mode1A_State07_PickJump
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hKeysHeld
+; ================================================================================================================
 ; C: arrow sprite of the HotSpotEd pickers: the caller puts the position in BC (the effect picker passes x = $3F, y =
 ; $78 through `ld bc`); the meta is $CF while no key is held, $D1 while Up ($FFA1 bit 6) and $D0 while Down (bit 7) is
 ; held, drawn by Oam_AddMeta_B01_4000
@@ -8356,6 +10434,13 @@ jr_003_7603:
     ret                                           ; $7606
 
 
+
+; ================================================================================================================
+; HotSpotEd_ClearAnim
+; -- cross-references, generated from the code --
+; Called by: HotSpotEd_PickerSlideOut, Mode1A_State02_Setup
+; Takes the address of: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: zeroes the pointer animation state. L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus,
 ; modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_ClearAnim::
@@ -8374,6 +10459,15 @@ jr_003_7610:
     ret                                           ; $7616
 
 
+
+; ================================================================================================================
+; HotSpotEd_PreviewSound
+; -- cross-references, generated from the code --
+; Jumped to from: HotSpotEd_PickerSlideIn, HotSpotEd_ShowSound
+; Calls: Snd_PlayFromList
+; Reads: wHsSelected
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: plays the chosen sound from the list at 7615
 HotSpotEd_PreviewSound::
     ld a, [wHsSelected]                           ; $7617
@@ -8404,6 +10498,13 @@ jr_003_763c:
     ret                                           ; $7642
 
 
+
+; ================================================================================================================
+; HotSpotEd_SoundList
+; -- cross-references, generated from the code --
+; Data: 128 bytes
+; Address taken by: HotSpot_PlayJingle, HotSpotEd_PreviewSound
+; ================================================================================================================
 ; C: list of {sound; L3 same: the readers here (HotSpotEd_PreviewSound, HotSpot_PlayJingle) are the readers of the
 ; same name in the Japanese listing; bytes equal to us_eu 03:7643
 HotSpotEd_SoundList::
@@ -8472,11 +10573,25 @@ HotSpotEd_SoundList::
     db MUSIC_RUN_RACE, SNDCH_MUSIC  ; #63
     db MUSIC_BALL_GAME_OVER, SNDCH_MUSIC  ; #64
 
+
+; ================================================================================================================
+; Mode06_LinkMenu
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: ACCESS: PRINT / TRANSFER
 Mode06_LinkMenu::
     ld a, [wState]                                ; $76C3
     rst Rst18_JumpTable                           ; $76C6
 
+
+; ================================================================================================================
+; Mode06_StateTable
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 3 states, rst $18 table of mode $06; C: the Japanese bytes with relocated pointers only (every differing byte is
 ; in a word that maps through the byte map)
 Mode06_StateTable::
@@ -8484,6 +10599,17 @@ Mode06_StateTable::
     dw Mode06_State01_Choose
     dw Mode06_State02_Dispatch
 
+
+; ================================================================================================================
+; Mode06_State00_Init
+; -- cross-references, generated from the code --
+; Calls: LinkMenu_LoadTilesDeselected, LinkMenu_LoadTilesSelected, Mem_CopyFromBank, Pal_FadeIn
+; Reads: wLinkMenuCursor
+; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit2Line, hStatHandlerIndex, hWxShadow,
+;     hWyShadow (+ 4 more)
+; Takes the address of: hStatShadow
+; Listed in: Mode06_StateTable
+; ================================================================================================================
 ; C: loads the link menu graphics (bank 12)
 Mode06_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $76CD
@@ -8532,6 +10658,15 @@ Mode06_State00_Init::
     ret                                           ; $7776
 
 
+
+; ================================================================================================================
+; Mode06_State01_Choose
+; -- cross-references, generated from the code --
+; Calls: LinkMenu_AnimateWindow, LinkMenu_DrawCursor, LinkMenu_DrawSpark, LinkMenu_MoveCursor, Snd_Sfx1
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode06_StateTable
+; ================================================================================================================
 ; C: Up / Down moves between PRINT and TRANSFER
 Mode06_State01_Choose::
     call LinkMenu_DrawCursor                      ; $7777
@@ -8557,6 +10692,15 @@ Mode06_State01_Choose::
     ret                                           ; $77A1
 
 
+
+; ================================================================================================================
+; LinkMenu_AnimateWindow
+; -- cross-references, generated from the code --
+; Called by: Mode06_State01_Choose
+; Reads: wSpriteAnimFrame, wSpriteAnimTick
+; Writes: hWyShadow, wSpriteAnimFrame, wSpriteAnimTick
+; Takes the address of: wSpriteAnimTick
+; ================================================================================================================
 ; C: moves the window Y following the table at 779E. L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic
 ; corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_AnimateWindow::
@@ -8590,6 +10734,13 @@ jr_003_77c7:
     ret                                           ; $77CB
 
 
+
+; ================================================================================================================
+; LinkMenu_WindowAnimTbl
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Address taken by: LinkMenu_AnimateWindow
+; ================================================================================================================
 ; C: pairs {wy. L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06
 ; (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_WindowAnimTbl::
@@ -8597,6 +10748,17 @@ LinkMenu_WindowAnimTbl::
     db $16, $05, $15, $06, $14, $08, $13, $09, $12, $0d, $13, $09, $14, $08, $15, $06
     db $ff
 
+
+; ================================================================================================================
+; Mode06_State02_Dispatch
+; -- cross-references, generated from the code --
+; Calls: LinkMenu_DrawCursor, LinkMenu_DrawSpark, LinkMenu_LoadTilesDeselected, LinkMenu_LoadTilesSelected,
+;     Oam_HideUnused
+; Reads: wAbResult, wLinkMenuCursor
+; Writes: wMode, wState
+; Takes the address of: wState
+; Listed in: Mode06_StateTable
+; ================================================================================================================
 ; C: B returns to the main menu (mode 00); A goes to the mode of the item (table 77BF+..)
 Mode06_State02_Dispatch::
     ld a, [wAbResult]                             ; $77ED
@@ -8662,10 +10824,25 @@ jr_003_7845:
     ret                                           ; $7863
 
 
+
+; ================================================================================================================
+; LinkMenu_TargetModeTbl
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Mode06_State02_Dispatch
+; ================================================================================================================
 ; C: 2 bytes: target mode of PRINT / TRANSFER
 LinkMenu_TargetModeTbl::
     db MODE_PRINT_MENU, MODE_LINK_TRANSFER
 
+
+; ================================================================================================================
+; LinkMenu_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode06_State01_Choose, Mode06_State02_Dispatch
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wLinkMenuCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E 1B
 ; (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_DrawCursor::
@@ -8676,6 +10853,15 @@ LinkMenu_DrawCursor::
     ret                                           ; $7871
 
 
+
+; ================================================================================================================
+; LinkMenu_MoveCursor
+; -- cross-references, generated from the code --
+; Called by: Mode06_State01_Choose
+; Calls: LinkMenu_LoadTilesDeselected, LinkMenu_LoadTilesSelected
+; Reads: hKeysNewRepeat, wLinkMenuCursor
+; Writes: wLinkMenuCursor
+; ================================================================================================================
 ; C
 LinkMenu_MoveCursor::
     ldh a, [hKeysNewRepeat]                       ; $7872
@@ -8716,6 +10902,15 @@ jr_003_789e:
     ret                                           ; $78A7
 
 
+
+; ================================================================================================================
+; LinkMenu_DrawSpark
+; -- cross-references, generated from the code --
+; Called by: Mode06_State01_Choose, Mode06_State02_Dispatch
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hFrameCounter
+; Takes the address of: wSweepPos16
+; ================================================================================================================
 ; C: sweeping spark sprite. L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E 1B
 ; (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_DrawSpark::
@@ -8743,6 +10938,14 @@ LinkMenu_DrawSpark::
     ret                                           ; $78C8
 
 
+
+; ================================================================================================================
+; LinkMenu_LoadTilesSelected
+; -- cross-references, generated from the code --
+; Called by: LinkMenu_MoveCursor, Mode06_State00_Init, Mode06_State02_Dispatch
+; Calls: Vram_CopyFromBank
+; Reads: wLinkMenuCursor
+; ================================================================================================================
 ; C: highlight tiles of the selected item. L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus,
 ; modes 06 0E 1B (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_LoadTilesSelected::
@@ -8762,6 +10965,14 @@ jr_003_78ee:
     ret                                           ; $78EF
 
 
+
+; ================================================================================================================
+; LinkMenu_LoadTilesDeselected
+; -- cross-references, generated from the code --
+; Called by: LinkMenu_MoveCursor, Mode06_State00_Init, Mode06_State02_Dispatch
+; Calls: Vram_CopyFromBank
+; Reads: wLinkMenuCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E 1B
 ; (roms/jp_rev_a/experiments/l3_names/); C: the routine is executed in this build's coverage run and at most a quarter
 ; of its Japanese instructions are unpaired
@@ -8783,11 +10994,25 @@ jr_003_7923:
     ret                                           ; $7924
 
 
+
+; ================================================================================================================
+; Mode0B_ShowMenu
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: SLIDE SHOW / ANIMATION / HOT-SPOT
 Mode0B_ShowMenu::
     ld a, [wState]                                ; $7925
     rst Rst18_JumpTable                           ; $7928
 
+
+; ================================================================================================================
+; Mode0B_StateTable
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 3 states, rst $18 table of mode $0B; C: the Japanese bytes with relocated pointers only (every differing byte is
 ; in a word that maps through the byte map)
 Mode0B_StateTable::
@@ -8795,6 +11020,14 @@ Mode0B_StateTable::
     dw Mode0B_State01_Choose
     dw Mode0B_State02_Dispatch
 
+
+; ================================================================================================================
+; Mode0B_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Pal_FadeIn, ShowMenu_LoadHighlightTiles
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wSpriteAnimFrame, wSpriteAnimTick
+; Listed in: Mode0B_StateTable
+; ================================================================================================================
 ; C: loads the show menu graphics (bank 16)
 Mode0B_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $792F
@@ -8821,6 +11054,15 @@ Mode0B_State00_Init::
     ret                                           ; $799D
 
 
+
+; ================================================================================================================
+; Mode0B_State01_Choose
+; -- cross-references, generated from the code --
+; Calls: ShowMenu_DrawCursor, ShowMenu_MoveCursor, Snd_Sfx1
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode0B_StateTable
+; ================================================================================================================
 ; C: Up / Down moves the cursor (3 items)
 Mode0B_State01_Choose::
     call ShowMenu_MoveCursor                      ; $799E
@@ -8844,6 +11086,16 @@ Mode0B_State01_Choose::
     ret                                           ; $79C2
 
 
+
+; ================================================================================================================
+; Mode0B_State02_Dispatch
+; -- cross-references, generated from the code --
+; Calls: Oam_HideUnused, ShowMenu_DrawCursor, ShowMenu_LoadHighlightTiles, ShowMenu_LoadNormalTiles
+; Reads: wAbResult, wShowMenuCursor
+; Writes: wMode, wState
+; Takes the address of: wState
+; Listed in: Mode0B_StateTable
+; ================================================================================================================
 ; C: B returns to the view menu (mode 02); A goes to the mode of the item (table 79E0)
 Mode0B_State02_Dispatch::
     ld a, [wAbResult]                             ; $79C3
@@ -8905,10 +11157,27 @@ jr_003_7a0a:
     ret                                           ; $7A1B
 
 
+
+; ================================================================================================================
+; ShowMenu_TargetModeTbl
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: Mode0B_State02_Dispatch
+; ================================================================================================================
 ; C: 3 bytes: target mode of the three items ($FF = none)
 ShowMenu_TargetModeTbl::
     db MODE_SLIDE_SHOW, MODE_ANIMATION_PLAYER, MODE_HOT_SPOT_VIEWER
 
+
+; ================================================================================================================
+; ShowMenu_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode0B_State01_Choose, Mode0B_State02_Dispatch
+; Calls: Oam_AddMeta_B01_4000
+; Reads: wShowMenuCursor, wSpriteAnimFrame, wSpriteAnimTick
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; Takes the address of: wSpriteAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 ShowMenu_DrawCursor::
@@ -8955,16 +11224,39 @@ jr_003_7a58:
     ret                                           ; $7A5C
 
 
+
+; ================================================================================================================
+; ShowMenu_DrawCursor_Tbl7A5D
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: ShowMenu_DrawCursor
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by ShowMenu_DrawCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0B)
 ShowMenu_DrawCursor_Tbl7A5D::
     db $4c, $64, $7c
 
+
+; ================================================================================================================
+; ShowMenu_DrawCursor_Tbl7A60
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: ShowMenu_DrawCursor
+; ================================================================================================================
 ; C: auto: 11 bytes, bytes; referenced by ShowMenu_DrawCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0B)
 ShowMenu_DrawCursor_Tbl7A60::
     db $d7, $04, $d8, $04, $d9, $05, $da, $04, $db, $03, $ff
 
+
+; ================================================================================================================
+; ShowMenu_MoveCursor
+; -- cross-references, generated from the code --
+; Called by: Mode0B_State01_Choose
+; Calls: ShowMenu_LoadHighlightTiles, ShowMenu_LoadNormalTiles
+; Reads: hKeysNewRepeat, wShowMenuCursor
+; Writes: wShowMenuCursor, wSpriteAnimFrame
+; ================================================================================================================
 ; C
 ShowMenu_MoveCursor::
     ldh a, [hKeysNewRepeat]                       ; $7A6B
@@ -8999,6 +11291,14 @@ jr_003_7a8f:
     ret                                           ; $7A9D
 
 
+
+; ================================================================================================================
+; ShowMenu_LoadHighlightTiles
+; -- cross-references, generated from the code --
+; Called by: Mode0B_State00_Init, Mode0B_State02_Dispatch, ShowMenu_MoveCursor
+; Calls: Vram_CopyFromBank
+; Reads: wShowMenuCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 ShowMenu_LoadHighlightTiles::
@@ -9024,6 +11324,14 @@ ShowMenu_LoadHighlightTiles::
     ret                                           ; $7AC0
 
 
+
+; ================================================================================================================
+; ShowMenu_LoadNormalTiles
+; -- cross-references, generated from the code --
+; Called by: Mode0B_State02_Dispatch, ShowMenu_MoveCursor
+; Calls: Vram_CopyFromBank
+; Reads: wShowMenuCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 ShowMenu_LoadNormalTiles::
@@ -9049,11 +11357,25 @@ ShowMenu_LoadNormalTiles::
     ret                                           ; $7AE3
 
 
+
+; ================================================================================================================
+; Mode04_DoodleMenu
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: STAMP / PAINT tool pick
 Mode04_DoodleMenu::
     ld a, [wState]                                ; $7AE4
     rst Rst18_JumpTable                           ; $7AE7
 
+
+; ================================================================================================================
+; Mode04_StateTable
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 3 states, rst $18 table of mode $04; C: the Japanese bytes with relocated pointers only (every differing byte is
 ; in a word that maps through the byte map)
 Mode04_StateTable::
@@ -9061,6 +11383,14 @@ Mode04_StateTable::
     dw Mode04_State01_Choose
     dw Mode04_State02_Dispatch
 
+
+; ================================================================================================================
+; Mode04_State00_Init
+; -- cross-references, generated from the code --
+; Calls: Mem_CopyFromBank, Pal_FadeIn
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wBlinkHold, wPaletteTarget
+; Listed in: Mode04_StateTable
+; ================================================================================================================
 ; C: loads the doodle menu graphics (bank 15); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode04_State00_Init::
@@ -9087,6 +11417,15 @@ Mode04_State00_Init::
     ret                                           ; $7B57
 
 
+
+; ================================================================================================================
+; Mode04_State01_Choose
+; -- cross-references, generated from the code --
+; Calls: DoodleMenu_DrawBlinker, DoodleMenu_DrawCursor, DoodleMenu_MoveCursor
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode04_StateTable
+; ================================================================================================================
 ; C: Left / Right moves between STAMP and PAINT
 Mode04_State01_Choose::
     call DoodleMenu_DrawCursor                    ; $7B58
@@ -9101,6 +11440,15 @@ Mode04_State01_Choose::
     ret                                           ; $7B6D
 
 
+
+; ================================================================================================================
+; Mode04_State02_Dispatch
+; -- cross-references, generated from the code --
+; Reads: wAbResult, wDoodleFromShutterbug, wDoodleMenuCursor
+; Writes: wAbResult, wMode, wState
+; Takes the address of: wState
+; Listed in: Mode04_StateTable
+; ================================================================================================================
 ; C: B returns to the main menu (or the shoot menu when launched from there); A goes to the tool mode (table 7B8E)
 Mode04_State02_Dispatch::
     ld a, [wAbResult]                             ; $7B6E
@@ -9159,10 +11507,26 @@ jr_003_7bbf:
     ret                                           ; $7BC9
 
 
+
+; ================================================================================================================
+; DoodleMenu_TargetModeTbl
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Mode04_State02_Dispatch
+; ================================================================================================================
 ; C: 2 bytes: target mode of STAMP / PAINT
 DoodleMenu_TargetModeTbl::
     db MODE_STAMP, MODE_PAINT
 
+
+; ================================================================================================================
+; DoodleMenu_DrawCursor
+; -- cross-references, generated from the code --
+; Called by: Mode04_State01_Choose
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hFrameCounter, wBlinkHold, wDoodleMenuCursor
+; Writes: wBlinkHold
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 35 replay(s) of the organic corpus, modes 04
 ; (roms/jp_rev_a/experiments/l3_names/)
 DoodleMenu_DrawCursor::
@@ -9184,6 +11548,14 @@ jr_003_7bdb:
     ret                                           ; $7BE6
 
 
+
+; ================================================================================================================
+; DoodleMenu_MoveCursor
+; -- cross-references, generated from the code --
+; Called by: Mode04_State01_Choose
+; Reads: hKeysNewRepeat, wDoodleMenuCursor
+; Writes: wBlinkHold, wDoodleMenuCursor
+; ================================================================================================================
 ; C
 DoodleMenu_MoveCursor::
     ldh a, [hKeysNewRepeat]                       ; $7BE7
@@ -9224,6 +11596,14 @@ jr_003_7c13:
     ret                                           ; $7C1B
 
 
+
+; ================================================================================================================
+; DoodleMenu_DrawBlinker
+; -- cross-references, generated from the code --
+; Called by: Mode04_State01_Choose
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hFrameCounter, wDoodleMenuCursor
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 35 replay(s) of the organic corpus, modes 04
 ; (roms/jp_rev_a/experiments/l3_names/)
 DoodleMenu_DrawBlinker::
@@ -9248,11 +11628,25 @@ jr_003_7c30:
     ret                                           ; $7C38
 
 
+
+; ================================================================================================================
+; Mode05_EditMenu
+; -- cross-references, generated from the code --
+; Reads: wState
+; Listed in: Mode_Table
+; ================================================================================================================
 ; C: ALBUM / ANIMATION
 Mode05_EditMenu::
     ld a, [wState]                                ; $7C39
     rst Rst18_JumpTable                           ; $7C3C
 
+
+; ================================================================================================================
+; Mode05_StateTable
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 3 states, rst $18 table of mode $05; C: the Japanese bytes with relocated pointers only (every differing byte is
 ; in a word that maps through the byte map)
 Mode05_StateTable::
@@ -9260,6 +11654,16 @@ Mode05_StateTable::
     dw Mode05_State01_Choose
     dw Mode05_State02_Dispatch
 
+
+; ================================================================================================================
+; Mode05_State00_Init
+; -- cross-references, generated from the code --
+; Calls: EditMenu_ResetIconAnim, Mem_CopyFromBank, Pal_FadeIn
+; Reads: wEditMenuCursor
+; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
+; Takes the address of: wSpriteAnimFrame
+; Listed in: Mode05_StateTable
+; ================================================================================================================
 ; C: loads the edit menu graphics (bank 18)
 Mode05_State00_Init::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $7C43
@@ -9293,6 +11697,15 @@ jr_003_7c5e:
     ret                                           ; $7CB7
 
 
+
+; ================================================================================================================
+; Mode05_State01_Choose
+; -- cross-references, generated from the code --
+; Calls: EditMenu_AnimateIcons, EditMenu_DrawBlinker, EditMenu_MoveCursor, Snd_Sfx1
+; Reads: hKeysNew
+; Writes: wAbResult
+; Listed in: Mode05_StateTable
+; ================================================================================================================
 ; C: Up / Down moves between ALBUM and ANIMATION
 Mode05_State01_Choose::
     call EditMenu_AnimateIcons                    ; $7CB8
@@ -9317,6 +11730,16 @@ Mode05_State01_Choose::
     ret                                           ; $7CDF
 
 
+
+; ================================================================================================================
+; Mode05_State02_Dispatch
+; -- cross-references, generated from the code --
+; Calls: EditMenu_AnimateIcons, EditMenu_DrawBlinker, Oam_HideUnused
+; Reads: wAbResult, wEditMenuCursor
+; Writes: wMode, wSpriteAnimFrame, wSpriteAnimTick, wState
+; Takes the address of: wState
+; Listed in: Mode05_StateTable
+; ================================================================================================================
 ; C: B returns to the main menu; A plays the exit animation and goes to the mode of the item (table 7D17)
 Mode05_State02_Dispatch::
     ld a, [wAbResult]                             ; $7CE0
@@ -9385,10 +11808,25 @@ jr_003_7d3d:
     ret                                           ; $7D52
 
 
+
+; ================================================================================================================
+; EditMenu_TargetModeTbl
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Address taken by: Mode05_State02_Dispatch
+; ================================================================================================================
 ; C: 2 bytes: target mode of ALBUM / ANIMATION
 EditMenu_TargetModeTbl::
     db MODE_DELETE_PHOTO, MODE_ANIMATION_EDITOR
 
+
+; ================================================================================================================
+; EditMenu_AnimateIcons
+; -- cross-references, generated from the code --
+; Called by: Mode05_State01_Choose, Mode05_State02_Dispatch
+; Calls: Oam_AddMeta_B01_4000
+; Takes the address of: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 30 replay(s) of the organic corpus, modes 05 0F 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_AnimateIcons::
@@ -9463,11 +11901,25 @@ jr_003_7d95:
     ret                                           ; $7DA9
 
 
+
+; ================================================================================================================
+; EditMenu_AnimateIcons_Tbl7DAA
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: EditMenu_AnimateIcons
+; ================================================================================================================
 ; C: auto: 6 bytes, bytes; referenced by EditMenu_AnimateIcons. L3 pass 2026-10-26: read in BGB in 30 replay(s) of the
 ; organic corpus, modes 05 0F 12 (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_AnimateIcons_Tbl7DAA::
     db $0b, $67, $6e, $08, $19, $36
 
+
+; ================================================================================================================
+; EditMenu_AnimateIcons_Tbl7DB0
+; -- cross-references, generated from the code --
+; Data: 43 bytes
+; Address taken by: EditMenu_AnimateIcons
+; ================================================================================================================
 ; C: auto: 43 bytes, bytes; referenced by EditMenu_AnimateIcons. L3 pass 2026-10-26: read in BGB in 30 replay(s) of
 ; the organic corpus, modes 05 0F 12 (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_AnimateIcons_Tbl7DB0::
@@ -9475,6 +11927,15 @@ EditMenu_AnimateIcons_Tbl7DB0::
     db $04, $e5, $04, $ff, $00, $e6, $04, $ff, $02, $e5, $04, $e6, $04, $ff, $04, $00
     db $04, $ff, $00, $e8, $04, $e9, $04, $ea, $04, $ff, $00
 
+
+; ================================================================================================================
+; EditMenu_DrawBlinker
+; -- cross-references, generated from the code --
+; Called by: Mode05_State01_Choose, Mode05_State02_Dispatch
+; Calls: Oam_AddMeta_B01_4000
+; Reads: hFrameCounter
+; Takes the address of: wSpriteXCounter
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 30 replay(s) of the organic corpus, modes 05 0F 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_DrawBlinker::
@@ -9491,6 +11952,14 @@ EditMenu_DrawBlinker::
     ret                                           ; $7DEC
 
 
+
+; ================================================================================================================
+; EditMenu_MoveCursor
+; -- cross-references, generated from the code --
+; Called by: Mode05_State01_Choose
+; Reads: hKeysNewRepeat, wEditMenuCursor
+; Writes: wEditMenuCursor
+; ================================================================================================================
 ; C
 EditMenu_MoveCursor::
     ldh a, [hKeysNewRepeat]                       ; $7DED
@@ -9527,6 +11996,13 @@ jr_003_7e0e:
 jr_003_7e19:
     ld [wEditMenuCursor], a                       ; $7E19
 
+
+; ================================================================================================================
+; EditMenu_ResetIconAnim
+; -- cross-references, generated from the code --
+; Called by: Mode05_State00_Init
+; Writes: wSpriteAnimFrame, wSpriteAnimTick
+; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 30 replay(s) of the organic corpus, modes 05
 ; (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_ResetIconAnim::

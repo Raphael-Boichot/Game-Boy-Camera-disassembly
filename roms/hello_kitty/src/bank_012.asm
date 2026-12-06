@@ -4,11 +4,24 @@
 
 SECTION "ROM Bank $012", ROMX[$4000], BANK[$12]
 
+
+; ================================================================================================================
+; Font8x16Thin_Bank12
+; -- cross-references, generated from the code --
+; Data: binary (8160 bytes, INCBIN)
+; Address taken by: Text_SmallGlyphAddr, Text_SmallGlyphAddrDA56
+; ================================================================================================================
 ; C: the thin 8x16 font of the name / comment text: 255 glyphs of 32 B (12:4000-5FDF), the glyph of character code c
 ; at 12:4000 + 32 (c - 1) in the order of the Japanese charset (disasm/charset_kitty.csv, tools/kitty_charset.py);
 ; named by the code: Text_SmallGlyphAddr (05:63EC) and ...
 Font8x16Thin_Bank12::
     INCBIN "data/bank_12/Font8x16Thin_Bank12.bin" ; $4000, 8160 bytes
+
+; ================================================================================================================
+; Gfx_12_5FE0_Mode0B_NameCardEdit_State08
+; -- cross-references, generated from the code --
+; Address taken by: NameCardEdit_LoadKanaPage
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_FarInverted; first read on the screen Mode0B_NameCardEdit_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_12_5FE0_Mode0B_NameCardEdit_State08::
@@ -508,6 +521,13 @@ Gfx_12_5FE0_Mode0B_NameCardEdit_State08::
     ; padding
     ds $140, $00
 
+
+; ================================================================================================================
+; Src_12_7FE0_Mode03_ViewAlbum_State02
+; -- cross-references, generated from the code --
+; Data: binary (32 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State02
 ; (trace/read_screens_kitty*.npz)
 Src_12_7FE0_Mode03_ViewAlbum_State02::

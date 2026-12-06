@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $00c", ROMX[$4000], BANK[$c]
 
+
+; ================================================================================================================
+; Gfx_0C_4000_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 904 tiles (14464 bytes, INCBIN)
+; Address taken by: Photo_DrawNumber
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_4000_Mode05_StampWindow_State06::
     INCBIN "data/bank_0c/Gfx_0C_4000_Mode05_StampWindow_State06.2bpp" ; $4000, 14464 bytes
+
+; ================================================================================================================
+; Leftover_0C_7880
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0C_7880::
     db $7f, $4a, $7f, $4a, $ff, $ee, $7f, $42, $ff, $e2, $7f, $70, $1f, $1f, $00, $00
@@ -21,6 +34,12 @@ Leftover_0C_7880::
     ; padding
     ds $32, $00
 
+
+; ================================================================================================================
+; Gfx_0C_7920_Mode02_TakePhotos_State06
+; -- cross-references, generated from the code --
+; Address taken by: Bcd_DrawDigitTall, Photo_DrawNumber
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7920_Mode02_TakePhotos_State06::
@@ -42,10 +61,24 @@ Gfx_0C_7920_Mode02_TakePhotos_State06::
     ; padding
     ds $52, $00
 
+
+; ================================================================================================================
+; Gfx_0C_7A40_Mode03_ViewAlbum_State0B
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
+; Address taken by: Digits_CopyDA60
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7A40_Mode03_ViewAlbum_State0B::
     INCBIN "data/bank_0c/Gfx_0C_7A40_Mode03_ViewAlbum_State0B.2bpp" ; $7A40, 32 bytes
+
+; ================================================================================================================
+; Leftover_0C_7A60
+; -- cross-references, generated from the code --
+; Data: 128 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 128 bytes (0C:7A60-7ADF) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0C_7A60::
     db $01, $03, $07, $03, $02, $06, $06, $06, $07, $07, $06, $06, $06, $06, $00, $00
@@ -57,10 +90,24 @@ Leftover_0C_7A60::
     db $0c, $1e, $3f, $1e, $12, $33, $33, $33, $3f, $3f, $33, $33, $33, $33, $00, $00
     db $74, $78, $66, $66, $64, $66, $78, $7c, $64, $66, $66, $66, $7a, $7c, $00, $00
 
+
+; ================================================================================================================
+; Gfx_0C_7AE0_Mode03_ViewAlbum_State0B
+; -- cross-references, generated from the code --
+; Data: binary (37 bytes, INCBIN)
+; Address taken by: Digits_CopyDA60
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7AE0_Mode03_ViewAlbum_State0B::
     INCBIN "data/bank_0c/Gfx_0C_7AE0_Mode03_ViewAlbum_State0B.bin" ; $7AE0, 37 bytes
+
+; ================================================================================================================
+; Leftover_0C_7B05
+; -- cross-references, generated from the code --
+; Data: 59 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 59 bytes (0C:7B05-7B3F) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0C_7B05::
     db $00, $03, $03, $04, $06, $04, $04, $04, $06, $03, $03, $3c, $7c, $0c, $1c, $1c
@@ -68,10 +115,23 @@ Leftover_0C_7B05::
     db $09, $0d, $0d, $03, $07, $07, $03, $06, $0d, $0c, $18, $f0, $f0, $08, $98, $08
     db $08, $08, $98, $f0, $f0, $80, $00, $c0, $80, $40, $c0
 
+
+; ================================================================================================================
+; Gfx_0C_7B40_Mode03_ViewAlbum_State0B
+; -- cross-references, generated from the code --
+; Data: binary (17 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7B40_Mode03_ViewAlbum_State0B::
     INCBIN "data/bank_0c/Gfx_0C_7B40_Mode03_ViewAlbum_State0B.bin" ; $7B40, 17 bytes
+
+; ================================================================================================================
+; Leftover_0C_7B51
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 239 bytes (0C:7B51-7C3F) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0C_7B51::
     db $00, $2d, $1e, $12, $33, $33, $33, $33, $33, $33, $33, $12, $33, $2d, $1e, $00
@@ -88,14 +148,35 @@ Leftover_0C_7B51::
     ; padding
     ds $50, $00
 
+
+; ================================================================================================================
+; Gfx_0C_7C40_Mode0A_NameCard_State01
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
+; Address taken by: Bcd_DrawDigit, Bcd_DrawDigitVram, Number_DrawDigit
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode0A_NameCard_State01
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7C40_Mode0A_NameCard_State01::
     INCBIN "data/bank_0c/Gfx_0C_7C40_Mode0A_NameCard_State01.2bpp" ; $7C40, 160 bytes
+
+; ================================================================================================================
+; Gfx_0C_7CE0_Mode0C_RecordBook_State01
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 10 tiles (160 bytes, INCBIN)
+; Address taken by: Bcd_DrawDigit, Bcd_DrawDigitTall, Bcd_DrawDigitVram, IdCard_DrawIdNumber
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode0C_RecordBook_State01
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7CE0_Mode0C_RecordBook_State01::
     INCBIN "data/bank_0c/Gfx_0C_7CE0_Mode0C_RecordBook_State01.2bpp" ; $7CE0, 160 bytes
+
+; ================================================================================================================
+; Leftover_0C_7D80
+; -- cross-references, generated from the code --
+; Data: 160 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 160 bytes (0C:7D80-7E1F) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0C_7D80::
     db $00, $ff, $00, $ff, $0c, $f3, $00, $f3, $10, $e3, $08, $e3, $28, $c3, $48, $93
@@ -109,13 +190,34 @@ Leftover_0C_7D80::
     db $00, $ff, $00, $ff, $24, $c3, $5a, $81, $42, $99, $42, $99, $24, $c3, $42, $81
     db $18, $81, $24, $99, $00, $99, $42, $81, $3c, $c3, $00, $ff, $00, $ff, $00, $ff
 
+
+; ================================================================================================================
+; Gfx_0C_7E20_Mode06_Printing_State24
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
+; Address taken by: Number_DrawTallDigit
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode06_Printing_State24
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7E20_Mode06_Printing_State24::
     INCBIN "data/bank_0c/Gfx_0C_7E20_Mode06_Printing_State24.2bpp" ; $7E20, 96 bytes
+
+; ================================================================================================================
+; Src_0C_7E80_Prn_SendPacketByte
+; -- cross-references, generated from the code --
+; Data: binary (65 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Prn_SendPacketByte, VramQueue_Run
 Src_0C_7E80_Prn_SendPacketByte::
     INCBIN "data/bank_0c/Src_0C_7E80_Prn_SendPacketByte.bin" ; $7E80, 65 bytes
+
+; ================================================================================================================
+; Leftover_0C_7EC1
+; -- cross-references, generated from the code --
+; Data: 191 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover: 191 bytes (0C:7EC1-7F7F) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_0C_7EC1::
     db $00, $24, $24, $24, $7e, $5a, $5a, $5a, $5a, $5a, $5a, $5a, $5a, $42, $42, $42
@@ -131,6 +233,13 @@ Leftover_0C_7EC1::
     db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5a, $5a, $5a, $5a, $42, $42, $42
     db $42, $3a, $7a, $3a, $7a, $42, $42, $42, $42, $3c, $7e, $3c, $3c, $00, $00
 
+
+; ================================================================================================================
+; Gfx_0C_7F80_Mode02_TakePhotos_State08
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0C_7F80_Mode02_TakePhotos_State08::

@@ -4,10 +4,26 @@
 
 SECTION "ROM Bank $002", ROMX[$4000], BANK[$2]
 
+
+; ================================================================================================================
+; Sram_MagicString
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; Address taken by: Photo_SaveReceived_Far, Photo_SaveShot_Far, Sram_CompareMagic, Sram_CompareMagic_B,
+;     Sram_CompareMagic_C, Sram_CompareMagicAt, Sram_FormatOwnerBlocks, Sram_FormatSettingsBlocks (+ 2 more)
+; ================================================================================================================
 ; C: the 5 bytes "Magic" that mark a valid SRAM block (compared by the validators)
 Sram_MagicString::
     db "Magic"
 
+
+; ================================================================================================================
+; Sram_ComputeImageChecksums
+; -- cross-references, generated from the code --
+; Called by: Photo_SaveShot_Far
+; Writes: wTagImageCheck
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: sum and xor of the 3584-byte image at $C000 -> tag_image_check $DA8F / $DA90
 Sram_ComputeImageChecksums::
     ld hl, wPhotoImage                            ; $4005
@@ -95,6 +111,13 @@ jr_002_4037:
     ret                                           ; $405D
 
 
+
+; ================================================================================================================
+; Sram_CheckTagMagic
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateTagSlot
+; Calls: Sram_CompareMagicAt
+; ================================================================================================================
 ; C: Z if one of the two copies (AF55 / AFB1) of the tag block carries Magic. L3 pass 2026-10-26: executed in BGB in
 ; 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CheckTagMagic::
@@ -104,6 +127,12 @@ Sram_CheckTagMagic::
 
     ld hl, $afb1                                  ; $4065
 
+
+; ================================================================================================================
+; Sram_CompareMagicAt
+; -- cross-references, generated from the code --
+; Called by: Sram_CheckTagMagic
+; ================================================================================================================
 ; C: compares 5 bytes at HL+DE with the Magic string. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the
 ; organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CompareMagicAt::
@@ -127,6 +156,13 @@ jr_002_4078:
     ret                                           ; $4079
 
 
+
+; ================================================================================================================
+; Sram_CheckSettingsMagic
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateSettings
+; Calls: Sram_CompareMagic
+; ================================================================================================================
 ; C: Z if one of the two copies (B0D2 / B1AB) carries Magic. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of
 ; the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CheckSettingsMagic::
@@ -136,6 +172,12 @@ Sram_CheckSettingsMagic::
 
     ld hl, $b1ab                                  ; $4081
 
+
+; ================================================================================================================
+; Sram_CompareMagic
+; -- cross-references, generated from the code --
+; Called by: Sram_CheckSettingsMagic
+; ================================================================================================================
 ; C: compares 5 bytes at HL with the Magic string. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CompareMagic::
@@ -156,6 +198,13 @@ jr_002_4092:
     ret                                           ; $4092
 
 
+
+; ================================================================================================================
+; Sram_CheckVectorMagic
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateVector
+; Calls: Sram_CompareMagic_B
+; ================================================================================================================
 ; C: Z if one of the two copies (B1D0 / B1F5) carries Magic. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of
 ; the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CheckVectorMagic::
@@ -165,6 +214,12 @@ Sram_CheckVectorMagic::
 
     ld hl, $b1f5                                  ; $409A
 
+
+; ================================================================================================================
+; Sram_CompareMagic_B
+; -- cross-references, generated from the code --
+; Called by: Sram_CheckVectorMagic
+; ================================================================================================================
 ; C: same compare (second copy). L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 Sram_CompareMagic_B::
@@ -185,6 +240,13 @@ jr_002_40ab:
     ret                                           ; $40AB
 
 
+
+; ================================================================================================================
+; Sram_CheckOwnerMagic
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateOwner
+; Calls: Sram_CompareMagic_C
+; ================================================================================================================
 ; C: Z if one of the two copies (AFCA / AFE3) carries Magic. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of
 ; the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CheckOwnerMagic::
@@ -194,6 +256,12 @@ Sram_CheckOwnerMagic::
 
     ld hl, $afe3                                  ; $40B3
 
+
+; ================================================================================================================
+; Sram_CompareMagic_C
+; -- cross-references, generated from the code --
+; Called by: Sram_CheckOwnerMagic
+; ================================================================================================================
 ; C: same compare (third copy). L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 Sram_CompareMagic_C::
@@ -214,6 +282,13 @@ jr_002_40c4:
     ret                                           ; $40C4
 
 
+
+; ================================================================================================================
+; Sram_VerifyTagChecksum
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateTagSlot
+; Calls: Sram_Checksum
+; ================================================================================================================
 ; C: checksum of a $5A-byte tag block at HL+DE; Z if valid
 Sram_VerifyTagChecksum::
     push bc                                       ; $40C5
@@ -237,6 +312,13 @@ jr_002_40d9:
     ret                                           ; $40DB
 
 
+
+; ================================================================================================================
+; Sram_VerifySettingsChecksum
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateSettings
+; Calls: Sram_Checksum
+; ================================================================================================================
 ; C: checksum of the $D7-byte settings block; Z if valid
 Sram_VerifySettingsChecksum::
     push bc                                       ; $40DC
@@ -259,6 +341,13 @@ jr_002_40ef:
     ret                                           ; $40F1
 
 
+
+; ================================================================================================================
+; Sram_VerifyVectorChecksum
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateVector
+; Calls: Sram_Checksum
+; ================================================================================================================
 ; C: checksum of the $23-byte photo vector; Z if valid
 Sram_VerifyVectorChecksum::
     push bc                                       ; $40F2
@@ -281,6 +370,13 @@ jr_002_4105:
     ret                                           ; $4107
 
 
+
+; ================================================================================================================
+; Sram_VerifyOwnerChecksum
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateOwner
+; Calls: Sram_Checksum
+; ================================================================================================================
 ; C: checksum of the $17-byte owner block; Z if valid
 Sram_VerifyOwnerChecksum::
     push bc                                       ; $4108
@@ -303,6 +399,13 @@ jr_002_411b:
     ret                                           ; $411D
 
 
+
+; ================================================================================================================
+; Sram_FormatPhotoBank
+; -- cross-references, generated from the code --
+; Called by: Sram_FormatAll_Far, Sram_ValidateTagSlot
+; Calls: Sram_WriteChecksum, Sram_WriteMagicAt
+; ================================================================================================================
 ; C: clears $FB8 bytes of the SRAM bank and rewrites the headers of the two tag blocks
 Sram_FormatPhotoBank::
     push bc                                       ; $411E
@@ -339,6 +442,12 @@ jr_002_412f:
     ret                                           ; $4149
 
 
+
+; ================================================================================================================
+; Sram_WriteMagicAt
+; -- cross-references, generated from the code --
+; Called by: Sram_FormatPhotoBank
+; ================================================================================================================
 ; C: copies Magic to HL+DE
 Sram_WriteMagicAt::
     push de                                       ; $414A
@@ -357,6 +466,14 @@ jr_002_4151:
     ret                                           ; $4158
 
 
+
+; ================================================================================================================
+; Sram_FreeSlotInVector
+; -- cross-references, generated from the code --
+; Called by: Sram_FormatAll_Far
+; Jumped to from: Sram_ValidateTagSlot
+; Calls: Sram_FreeSlotInVectorCopy
+; ================================================================================================================
 ; C: marks slot B as free ($FF) in both copies of the photo vector
 Sram_FreeSlotInVector::
     push bc                                       ; $4159
@@ -373,6 +490,13 @@ Sram_FreeSlotInVector::
     ret                                           ; $416E
 
 
+
+; ================================================================================================================
+; Sram_FreeSlotInVectorCopy
+; -- cross-references, generated from the code --
+; Called by: Sram_FreeSlotInVector
+; Calls: Sram_WriteChecksum
+; ================================================================================================================
 ; C: one copy
 Sram_FreeSlotInVectorCopy::
     push bc                                       ; $416F
@@ -388,6 +512,14 @@ Sram_FreeSlotInVectorCopy::
     ret                                           ; $4182
 
 
+
+; ================================================================================================================
+; Sram_FormatSettingsBlocks
+; -- cross-references, generated from the code --
+; Called by: Sram_FormatAll_Far
+; Jumped to from: Sram_ValidateSettings
+; Calls: Sram_WriteChecksum
+; ================================================================================================================
 ; C: writes the default settings block (list of $FE...) and its two copies
 Sram_FormatSettingsBlocks::
     ld de, $0000                                  ; $4183
@@ -480,6 +612,13 @@ jr_002_41d9:
     ret                                           ; $41F2
 
 
+
+; ================================================================================================================
+; Sram_FormatSettingsBlocks_Tbl41F3
+; -- cross-references, generated from the code --
+; Data: 90 bytes
+; Address taken by: Sram_FormatSettingsBlocks
+; ================================================================================================================
 ; C: auto: 90 bytes, bytes; referenced by Sram_FormatSettingsBlocks. L3 pass 2026-10-26: read in BGB in 69 replay(s)
 ; of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_FormatSettingsBlocks_Tbl41F3::
@@ -490,6 +629,14 @@ Sram_FormatSettingsBlocks_Tbl41F3::
     db $8f, $5f, $19, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $55, $55, $55, $55, $00, $00, $78, $00
 
+
+; ================================================================================================================
+; Sram_FormatVectorBlocks
+; -- cross-references, generated from the code --
+; Called by: Sram_FormatAll_Far
+; Jumped to from: Sram_ValidateVector
+; Calls: Sram_WriteChecksum
+; ================================================================================================================
 ; C: writes an empty photo vector ($FF x $1E) with Magic and checksum (two copies)
 Sram_FormatVectorBlocks::
     ld de, $0000                                  ; $424D
@@ -535,6 +682,14 @@ jr_002_4269:
     ret                                           ; $4282
 
 
+
+; ================================================================================================================
+; Sram_FormatOwnerBlocks
+; -- cross-references, generated from the code --
+; Called by: Sram_FormatAll_Far
+; Jumped to from: Sram_ValidateOwner
+; Calls: Sram_WriteChecksum
+; ================================================================================================================
 ; C: writes a blank owner block with Magic and checksum (two copies)
 Sram_FormatOwnerBlocks::
     ld de, $0000                                  ; $4283
@@ -580,6 +735,12 @@ jr_002_429e:
     ret                                           ; $42B7
 
 
+
+; ================================================================================================================
+; Sram_RepairTag_EchoToMain
+; -- cross-references, generated from the code --
+; Jumped to from: Sram_ValidateTagSlot
+; ================================================================================================================
 ; C: copies the echo tag block ($AF5C + DE) over the main one ($AF00 + DE), $5C bytes; taken when the echo checksum is
 ; good (branch target; code read 2026-10-19)
 Sram_RepairTag_EchoToMain::
@@ -592,6 +753,12 @@ Sram_RepairTag_EchoToMain::
     pop de                                        ; $42C2
     jr jr_002_42d0                                ; $42C3
 
+
+; ================================================================================================================
+; Sram_RepairTag_MainToEcho
+; -- cross-references, generated from the code --
+; Jumped to from: Sram_ValidateTagSlot
+; ================================================================================================================
 ; C: copies the main tag block ($AF00 + DE) over the echo ($AF5C + DE), $5C bytes; taken when the echo checksum fails
 ; (branch target; code read 2026-10-19)
 Sram_RepairTag_MainToEcho::
@@ -617,12 +784,24 @@ jr_002_42d2:
     ret                                           ; $42D9
 
 
+
+; ================================================================================================================
+; Sram_RepairSettings_EchoToMain
+; -- cross-references, generated from the code --
+; Jumped to from: Sram_ValidateSettings
+; ================================================================================================================
 ; C: copies the settings echo $B0D9 over $B000 ($D9 bytes) (branch target; code read 2026-10-19)
 Sram_RepairSettings_EchoToMain::
     ld hl, $b0d9                                  ; $42DA
     ld de, $b000                                  ; $42DD
     jr jr_002_42e8                                ; $42E0
 
+
+; ================================================================================================================
+; Sram_RepairSettings_MainToEcho
+; -- cross-references, generated from the code --
+; Jumped to from: Sram_ValidateSettings
+; ================================================================================================================
 ; C: copies the settings block $B000 over its echo $B0D9 ($D9 bytes) (branch target; code read 2026-10-19)
 Sram_RepairSettings_MainToEcho::
     ld hl, $b000                                  ; $42E2
@@ -641,12 +820,24 @@ jr_002_42ea:
     ret                                           ; $42F0
 
 
+
+; ================================================================================================================
+; Sram_RepairVector_EchoToMain
+; -- cross-references, generated from the code --
+; Jumped to from: Sram_ValidateVector
+; ================================================================================================================
 ; C: copies the vector echo $B1D7 over $B1B2 ($25 bytes) (branch target; code read 2026-10-19)
 Sram_RepairVector_EchoToMain::
     ld hl, $b1d7                                  ; $42F1
     ld de, $b1b2                                  ; $42F4
     jr jr_002_42ff                                ; $42F7
 
+
+; ================================================================================================================
+; Sram_RepairVector_MainToEcho
+; -- cross-references, generated from the code --
+; Jumped to from: Sram_ValidateVector
+; ================================================================================================================
 ; C: copies the photo vector $B1B2 over its echo $B1D7 ($25 bytes) (branch target; code read 2026-10-19)
 Sram_RepairVector_MainToEcho::
     ld hl, $b1b2                                  ; $42F9
@@ -665,12 +856,24 @@ jr_002_4301:
     ret                                           ; $4307
 
 
+
+; ================================================================================================================
+; Sram_RepairOwner_EchoToMain
+; -- cross-references, generated from the code --
+; Jumped to from: Sram_ValidateOwner
+; ================================================================================================================
 ; C: copies the owner echo $AFD1 over $AFB8 ($19 bytes) (branch target; code read 2026-10-19)
 Sram_RepairOwner_EchoToMain::
     ld hl, $afd1                                  ; $4308
     ld de, $afb8                                  ; $430B
     jr jr_002_4316                                ; $430E
 
+
+; ================================================================================================================
+; Sram_RepairOwner_MainToEcho
+; -- cross-references, generated from the code --
+; Jumped to from: Sram_ValidateOwner
+; ================================================================================================================
 ; C: copies the owner block $AFB8 over its echo $AFD1 ($19 bytes) (branch target; code read 2026-10-19)
 Sram_RepairOwner_MainToEcho::
     ld hl, $afb8                                  ; $4310
@@ -689,6 +892,13 @@ jr_002_4318:
     ret                                           ; $431E
 
 
+
+; ================================================================================================================
+; Sram_Checksum
+; -- cross-references, generated from the code --
+; Called by: Sram_StorePhotoVectorCopy, Sram_VerifyOwnerChecksum, Sram_VerifySettingsChecksum,
+;     Sram_VerifyTagChecksum, Sram_VerifyVectorChecksum, Sram_WriteChecksum
+; ================================================================================================================
 ; C: HL = data
 Sram_Checksum::
     ld de, $0000                                  ; $431F
@@ -709,6 +919,14 @@ jr_002_4322:
     ret                                           ; $432E
 
 
+
+; ================================================================================================================
+; Sram_WriteChecksum
+; -- cross-references, generated from the code --
+; Called by: Counters_Store_Far, Dj_StoreTune_Far_TuneLoop, GameFace_Store_Far, Owner_Store_Far,
+;     Photo_SaveCopy_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far, Photo_StoreBorder_Far (+ 10 more)
+; Calls: Sram_Checksum
+; ================================================================================================================
 ; C: computes the checksum of BC bytes at HL and stores (sum+$4E
 Sram_WriteChecksum::
     call Sram_Checksum                            ; $432F
@@ -721,6 +939,13 @@ Sram_WriteChecksum::
     ret                                           ; $433A
 
 
+
+; ================================================================================================================
+; Sram_ValidateTagSlot
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateAll_Far
+; Calls: Sram_CheckTagMagic, Sram_FormatPhotoBank, Sram_VerifyTagChecksum
+; ================================================================================================================
 ; C: validates the pair of tag blocks of one photo slot; repairs from the good copy or formats
 Sram_ValidateTagSlot::
     ld a, b                                       ; $433B
@@ -764,6 +989,13 @@ jr_002_4376:
     ret                                           ; $437F
 
 
+
+; ================================================================================================================
+; Sram_ValidateSettings
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateAll_Far
+; Calls: Sram_CheckSettingsMagic, Sram_VerifySettingsChecksum
+; ================================================================================================================
 ; C: validates both copies of the settings block
 Sram_ValidateSettings::
     xor a                                         ; $4380
@@ -790,6 +1022,13 @@ jr_002_439e:
     ret                                           ; $43A7
 
 
+
+; ================================================================================================================
+; Sram_ValidateVector
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateAll_Far
+; Calls: Sram_CheckVectorMagic, Sram_VerifyVectorChecksum
+; ================================================================================================================
 ; C: validates both copies of the photo vector
 Sram_ValidateVector::
     xor a                                         ; $43A8
@@ -816,6 +1055,13 @@ jr_002_43c6:
     ret                                           ; $43CF
 
 
+
+; ================================================================================================================
+; Sram_ValidateOwner
+; -- cross-references, generated from the code --
+; Called by: Sram_ValidateAll_Far
+; Calls: Sram_CheckOwnerMagic, Sram_VerifyOwnerChecksum
+; ================================================================================================================
 ; C: validates both copies of the owner block
 Sram_ValidateOwner::
     ld a, $01                                     ; $43D0
@@ -842,6 +1088,15 @@ jr_002_43ef:
     ret                                           ; $43F8
 
 
+
+; ================================================================================================================
+; Sram_StorePhotoVector
+; -- cross-references, generated from the code --
+; Called by: Photo_Erase_Far, Photo_SaveCopy_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far,
+;     Photo_StoreBorder_Far, Photo_StoreHotspots_Far, Photo_StoreHotspotsTranslated_Far, Photo_StoreImage_Far (+ 1
+;     more)
+; Calls: Sram_StorePhotoVectorCopy
+; ================================================================================================================
 ; C: writes photo_vector_ram to both vector copies
 Sram_StorePhotoVector::
     xor a                                         ; $43F9
@@ -850,6 +1105,14 @@ Sram_StorePhotoVector::
     call Sram_StorePhotoVectorCopy                ; $4400
     ld de, $0025                                  ; $4403
 
+
+; ================================================================================================================
+; Sram_StorePhotoVectorCopy
+; -- cross-references, generated from the code --
+; Called by: Sram_StorePhotoVector
+; Calls: Sram_Checksum
+; Takes the address of: wPhotoVectorRam
+; ================================================================================================================
 ; C: one copy with checksum
 Sram_StorePhotoVectorCopy::
     push de                                       ; $4406
@@ -881,6 +1144,13 @@ jr_002_4410:
     ret                                           ; $442B
 
 
+
+; ================================================================================================================
+; Sram_ValidateAll_Far
+; -- cross-references, generated from the code --
+; Called by: Boot_EraseAllPrompt_Far, Boot_EraseAllPrompt_Far_Validate
+; Calls: Sram_ValidateOwner, Sram_ValidateSettings, Sram_ValidateTagSlot, Sram_ValidateVector
+; ================================================================================================================
 ; C: boot check: owner
 Sram_ValidateAll_Far::
     push af                                       ; $442C
@@ -904,6 +1174,15 @@ jr_002_443b:
     jp Far_Call_Return                            ; $444A
 
 
+
+; ================================================================================================================
+; Photo_FindSlot_Far
+; -- cross-references, generated from the code --
+; Called by: Album_LoadThumbPage_Far, Photo_Erase_Far, Photo_Erase_UnlinkAll_Far, Photo_GetSramAddress_Far,
+;     Photo_LoadBorder_Far, Photo_LoadHotspots_Far, Photo_LoadHotspotsTranslated_Far, Photo_LoadImage_Far (+ 10
+;     more)
+; Takes the address of: wPhotoVectorRam
+; ================================================================================================================
 ; C: A = photo slot id; returns its rank in the vector or carry
 Photo_FindSlot_Far::
     ld hl, wPhotoVectorRam                        ; $444D
@@ -930,6 +1209,15 @@ jr_002_445e:
     jp Far_Call_Return                            ; $4463
 
 
+
+; ================================================================================================================
+; Photo_RenumberVector
+; -- cross-references, generated from the code --
+; Called by: Boot_EraseAllPrompt_Far, Boot_EraseAllPrompt_Far_Validate
+; Jumped to from: Photo_Erase_Far, Photo_SaveCopy_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far
+; Writes: wPhotoCount
+; Takes the address of: wPhotoVectorRam
+; ================================================================================================================
 ; C: renumbers the slots 0..n-1 in photo_vector_ram and stores photo_count; changed in this build (23 more bytes,
 ; 02:448A-44AF; the rest of bank 02 moves by +23): every vector entry equal to the rank is renumbered, not only the
 ; first (push de / pop de around the scan, d set to $FF as a found flag), then ...
@@ -1022,6 +1310,14 @@ jr_002_44bc:
     jp Far_Call_Return                            ; $44C9
 
 
+
+; ================================================================================================================
+; Sram_FormatAll_Far
+; -- cross-references, generated from the code --
+; Called by: Boot_EraseAllPrompt_Far
+; Calls: Sram_FormatOwnerBlocks, Sram_FormatPhotoBank, Sram_FormatSettingsBlocks, Sram_FormatVectorBlocks,
+;     Sram_FreeSlotInVector
+; ================================================================================================================
 ; C: formats every block of the save (far call from bank 09)
 Sram_FormatAll_Far::
     push af                                       ; $44CC
@@ -1063,6 +1359,16 @@ jr_002_44e4:
     jp Far_Call_Return                            ; $450F
 
 
+
+; ================================================================================================================
+; Photo_Erase_Far
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB, Mode0F_State07_ConfirmApply,
+;     Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll
+; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoVectorRam
+; ================================================================================================================
 ; C: A = photo number: marks the slot free
 Photo_Erase_Far::
     ldh [hFarcallAArg], a                         ; $4512
@@ -1090,6 +1396,18 @@ Photo_Erase_Far::
     jp Photo_RenumberVector                       ; $453E
 
 
+
+; ================================================================================================================
+; Photo_Erase_UnlinkAll_Far
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB, Mode0F_State07_ConfirmApply,
+;     Mode0F_State09_EraseOne
+; Calls: Photo_FindSlot_Far, Photo_LoadHotspots_Far, Photo_StoreHotspots_Far, Settings_LoadAnim_Far,
+;     Settings_Store_Far
+; Reads: hScratchA, hScratchB, wPhotoCount
+; Writes: hFarcallAArg, hScratchA, hScratchB
+; Takes the address of: wAnimList, wHotspotBlock
+; ================================================================================================================
 ; C: erases a photo then removes every reference to it from the hot spots and the animation list. L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
@@ -1163,6 +1481,16 @@ jr_002_45a7:
     jp Far_Call_Return                            ; $45B5
 
 
+
+; ================================================================================================================
+; Photo_SaveCopy_Far
+; -- cross-references, generated from the code --
+; Called by: Mode0F_State0E_CopyDo
+; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum, Thumb_DrawCopyBadge
+; Reads: wPhotoCount
+; Writes: hFarcallAArg, wSlotTagCopyFlag, wSlotTagEchoCopyFlag
+; Takes the address of: wPhotoImage, wPhotoVectorRam, wSlotTagEcho, wSlotTagOwnerCopy, wThumbnail
+; ================================================================================================================
 ; C: saves the working image into a free slot with the copy flag set (copy badge); needs photo_count < 30. L3 pass
 ; 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
@@ -1257,6 +1585,16 @@ jr_002_4639:
     jp Photo_RenumberVector                       ; $4643
 
 
+
+; ================================================================================================================
+; Photo_SaveReceived_Far
+; -- cross-references, generated from the code --
+; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
+; Calls: Owner_Load_Far, Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum, Sram_ZeroTagBytes
+; Reads: wOwnerGenderBlood, wPhotoCount
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoImage, wSlotTagHotspotFields, wSlotTagMagic, wSlotTagOwnerCopy, wSlotTagRecvCounters
+; ================================================================================================================
 ; C: link receive: stores the received photo and bumps the gender counters F12 / F13 of its tag
 Photo_SaveReceived_Far::
     ldh [hFarcallAArg], a                         ; $4646
@@ -1380,12 +1718,25 @@ jr_002_46e4:
     jp Photo_RenumberVector                       ; $46FA
 
 
+
+; ================================================================================================================
+; Unused_Photo_SaveReceived_Far_Stray46FD
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: 3 bytes 00 C0 00 between the jp of Photo_SaveReceived_Far (02:46E3) and Sram_ZeroTagBytes (02:46E9); read as code
 ; they would be nop / ret nz / nop but nothing jumps here. Evidence: never executed or read in the 18,739-entry replay
 ; coverage (organic or forced runs: only the forced runs touched the ...
 Unused_Photo_SaveReceived_Far_Stray46FD::
     db $00, $c0, $00
 
+
+; ================================================================================================================
+; Sram_ZeroTagBytes
+; -- cross-references, generated from the code --
+; Called by: Photo_SaveReceived_Far
+; ================================================================================================================
 ; C: zeroes C bytes at HL. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
 ; runs); C from the code: zeroes C bytes at HL (called from Photo_SaveShot_Far on its jr_002_4684 path)
 Sram_ZeroTagBytes::
@@ -1400,6 +1751,18 @@ jr_002_4701:
     ret                                           ; $4706
 
 
+
+; ================================================================================================================
+; Photo_SaveShot_Far
+; -- cross-references, generated from the code --
+; Called by: Mode14_State03_Shot, Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result,
+;     Shoot_ShutterVariant0, Shoot_ShutterVariant1, Shoot_ShutterVariant2
+; Calls: Img_ReduceToThumbnail, Mem_CopyShort, Mem_Zero, Mem_ZeroShort, Owner_Load_Far, Photo_FindSlot_Far,
+;     Sram_ComputeImageChecksums, Sram_StorePhotoVector (+ 2 more)
+; Reads: wPhotoCount, wTagImageCheck
+; Writes: hFarcallAArg
+; Takes the address of: wOwnerId, wPhotoImage, wSlotTagImageCheck, wSlotTagMagic, wSlotTagOwnerCopy, wThumbnail
+; ================================================================================================================
 ; C: stores a new shot: checksums
 Photo_SaveShot_Far::
     ldh [hFarcallAArg], a                         ; $4707
@@ -1508,11 +1871,24 @@ jr_002_47b1:
     jp Photo_RenumberVector                       ; $47C7
 
 
+
+; ================================================================================================================
+; Photo_SaveShot_Far_Tbl47CA
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: Photo_SaveShot_Far
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Photo_SaveShot_Far. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the
 ; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Photo_SaveShot_Far_Tbl47CA::
     db $00, $c0, $00
 
+
+; ================================================================================================================
+; Mem_CopyShort
+; -- cross-references, generated from the code --
+; Called by: Photo_SaveShot_Far
+; ================================================================================================================
 ; C: copies C bytes from DE to HL. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Mem_CopyShort::
@@ -1525,6 +1901,12 @@ Mem_CopyShort::
     ret                                           ; $47D3
 
 
+
+; ================================================================================================================
+; Mem_ZeroShort
+; -- cross-references, generated from the code --
+; Called by: Photo_SaveShot_Far
+; ================================================================================================================
 ; C: writes C zero bytes at HL. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Mem_ZeroShort::
@@ -1539,6 +1921,17 @@ jr_002_47d5:
     ret                                           ; $47DA
 
 
+
+; ================================================================================================================
+; Photo_StoreImage_Far
+; -- cross-references, generated from the code --
+; Called by: SaveDialog_StoreEditedPhoto
+; Calls: Img_ReduceToThumbnail, Mem_Zero, Photo_FindSlot_Far, Sram_StorePhotoVector, Thumb_DrawCopyBadge,
+;     Thumb_DrawFrame
+; Reads: wSlotTagCopyFlag
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoImage, wThumbnail
+; ================================================================================================================
 ; C: rewrites the image + thumbnail of an existing slot. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the
 ; organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Photo_StoreImage_Far::
@@ -1600,11 +1993,27 @@ jr_002_4832:
     jp Far_Call_Return                            ; $4843
 
 
+
+; ================================================================================================================
+; Photo_StoreImage_Far_Tbl4846
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: Photo_StoreImage_Far
+; ================================================================================================================
 ; C: auto: 3 bytes, bytes; referenced by Photo_StoreImage_Far. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the
 ; organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Photo_StoreImage_Far_Tbl4846::
     db $00, $c0, $00
 
+
+; ================================================================================================================
+; Photo_StoreHotspots_Far
+; -- cross-references, generated from the code --
+; Called by: Photo_Erase_UnlinkAll_Far
+; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum
+; Writes: hFarcallAArg
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: writes the 30-byte hot-spot block D643 into both tag copies
 Photo_StoreHotspots_Far::
     cp $1e                                        ; $4849
@@ -1668,6 +2077,15 @@ jr_002_4897:
     jp Far_Call_Return                            ; $48A3
 
 
+
+; ================================================================================================================
+; Photo_StoreHotspotsTranslated_Far
+; -- cross-references, generated from the code --
+; Called by: SaveDialog_StoreEditedPhoto
+; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum, Vec_GetPhotoVectorByteFar
+; Writes: hFarcallAArg
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: as above but translates the five target photo numbers through the vector
 Photo_StoreHotspotsTranslated_Far::
     cp $1e                                        ; $48A6
@@ -1741,6 +2159,15 @@ jr_002_48ff:
     jp Far_Call_Return                            ; $490B
 
 
+
+; ================================================================================================================
+; Photo_StoreBorder_Far
+; -- cross-references, generated from the code --
+; Called by: Mode09_State0A_FrameSave, Mode0A_State0C_FrameSave, Mode1C_State0B_AfterBorder
+; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum
+; Reads: wBorderNumber
+; Writes: hFarcallAArg
+; ================================================================================================================
 ; C: writes the border number D7C1 into both tag copies
 Photo_StoreBorder_Far::
     cp $1e                                        ; $490E
@@ -1794,6 +2221,15 @@ jr_002_4953:
     jp Far_Call_Return                            ; $495F
 
 
+
+; ================================================================================================================
+; Photo_StoreTagFields_Far
+; -- cross-references, generated from the code --
+; Called by: Mode09_State0D_CommentSave, Mode0A_State0F_CommentSave
+; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum
+; Writes: hFarcallAArg
+; Takes the address of: wTagOwnerId
+; ================================================================================================================
 ; C: copies the $36 owner / tag fields from DA5B into both tag copies
 Photo_StoreTagFields_Far::
     cp $1e                                        ; $4962
@@ -1857,6 +2293,15 @@ jr_002_49b0:
     jp Far_Call_Return                            ; $49BC
 
 
+
+; ================================================================================================================
+; Settings_Store_Far
+; -- cross-references, generated from the code --
+; Called by: Photo_Erase_UnlinkAll_Far
+; Calls: Sram_WriteChecksum
+; Reads: wAnimBorder, wAnimSpeed
+; Takes the address of: wAnimList, wAnimTiming
+; ================================================================================================================
 ; C: writes animation list
 Settings_Store_Far::
     push af                                       ; $49BF
@@ -1929,6 +2374,15 @@ jr_002_4a12:
     jp Far_Call_Return                            ; $4A1B
 
 
+
+; ================================================================================================================
+; Settings_StoreAnimTranslated_Far
+; -- cross-references, generated from the code --
+; Called by: Mode0F_ForgetAllAnimations, Mode12_State16_SaveDialogClose
+; Calls: Sram_WriteChecksum, Vec_GetPhotoVectorByteFar
+; Reads: wAnimBorder, wAnimSpeed
+; Takes the address of: wAnimList, wAnimTiming
+; ================================================================================================================
 ; C: as 49A8 but translates the 47 animation entries photo number -> slot id
 Settings_StoreAnimTranslated_Far::
     push af                                       ; $4A1E
@@ -2004,6 +2458,12 @@ jr_002_4a76:
     jp Far_Call_Return                            ; $4A7F
 
 
+
+; ================================================================================================================
+; Dj_StoreTune_Far
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State06_SavePanel
+; ================================================================================================================
 ; C: packs the D.J. tune from $D93D.. into the settings block (B061..) of both copies
 Dj_StoreTune_Far::
     push af                                       ; $4A82
@@ -2015,6 +2475,17 @@ Dj_StoreTune_Far::
     ld de, $0000                                  ; $4A8D
     ld b, $02                                     ; $4A90
 
+
+; ================================================================================================================
+; Dj_StoreTune_Far_TuneLoop
+; -- cross-references, generated from the code --
+; Calls: Dj_CopyNotes, Dj_PackDutyLength, Dj_PackEnvelope, Dj_PackModulation, Dj_PackNoiseBits,
+;     Dj_PackStereoCodes, Dj_PackWave, Sram_WriteChecksum
+; Reads: wTempo
+; Takes the address of: wLoopLengths, wNoiseEnvelope, wNoiseGateLoop, wNoiseNotes, wNoiseStereoWidth,
+;     wSound1DutyLen, wSound1Envelope, wSound1Modulation (+ 7 more)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: per-tune loop top: packs duty / length, envelope, modulation, notes and stereo codes of one tune from the editor
 ; shadows into the SRAM image (branch target; code read 2026-10-19)
 Dj_StoreTune_Far_TuneLoop::
@@ -2102,6 +2573,12 @@ jr_002_4b28:
     jp Far_Call_Return                            ; $4B32
 
 
+
+; ================================================================================================================
+; Dj_PackDutyLength
+; -- cross-references, generated from the code --
+; Called by: Dj_StoreTune_Far_TuneLoop
+; ================================================================================================================
 ; C: packs duty (2 bits) and length (4 bits) into one byte. L3 pass 2026-10-26: no organic run reached it (BGB
 ; replays, BGB scenarios, core organic runs); C from the code: packs (duty & 3) << 4 | (length & $0F) into one byte,
 ; called by Dj_StoreTune_Far_TuneLoop (storing a D.J. tune to SRAM)
@@ -2118,6 +2595,12 @@ Dj_PackDutyLength::
     ret                                           ; $4B41
 
 
+
+; ================================================================================================================
+; Dj_PackEnvelope
+; -- cross-references, generated from the code --
+; Called by: Dj_StoreTune_Far_TuneLoop
+; ================================================================================================================
 ; C: packs direction / period / initial volume. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB
 ; scenarios, core organic runs); C from the code: packs envelope direction (bit 7), step (bits 6-4) and volume (bits
 ; 3-0) into one byte, called by Dj_StoreTune_Far_TuneLoop
@@ -2140,6 +2623,12 @@ Dj_PackEnvelope::
     ret                                           ; $4B56
 
 
+
+; ================================================================================================================
+; Dj_PackModulation
+; -- cross-references, generated from the code --
+; Called by: Dj_StoreTune_Far_TuneLoop
+; ================================================================================================================
 ; C: packs modulation depth and flags. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core
 ; organic runs); C from the code: packs the modulation fields into one byte, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackModulation::
@@ -2165,6 +2654,12 @@ Dj_PackModulation::
     ret                                           ; $4B71
 
 
+
+; ================================================================================================================
+; Dj_CopyNotes
+; -- cross-references, generated from the code --
+; Called by: Dj_StoreTune_Far_TuneLoop
+; ================================================================================================================
 ; C: copies 16 note bytes. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
 ; runs); C from the code: copies the 16 note bytes, called by Dj_StoreTune_Far_TuneLoop
 Dj_CopyNotes::
@@ -2180,6 +2675,12 @@ jr_002_4b74:
     ret                                           ; $4B7A
 
 
+
+; ================================================================================================================
+; Dj_PackStereoCodes
+; -- cross-references, generated from the code --
+; Called by: Dj_StoreTune_Far_TuneLoop
+; ================================================================================================================
 ; C: packs four 2-bit stereo codes per byte. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB
 ; scenarios, core organic runs); C from the code: packs the stereo codes, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackStereoCodes::
@@ -2216,6 +2717,12 @@ jr_002_4b7d:
     ret                                           ; $4BA1
 
 
+
+; ================================================================================================================
+; Dj_PackWave
+; -- cross-references, generated from the code --
+; Called by: Dj_StoreTune_Far_TuneLoop
+; ================================================================================================================
 ; C: packs 32 wave nibbles into 16 bytes. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios,
 ; core organic runs); C from the code: packs 32 wave nibbles into 16 bytes, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackWave::
@@ -2238,6 +2745,12 @@ jr_002_4ba4:
     ret                                           ; $4BB4
 
 
+
+; ================================================================================================================
+; Dj_PackNoiseBits
+; -- cross-references, generated from the code --
+; Called by: Dj_StoreTune_Far_TuneLoop
+; ================================================================================================================
 ; C: packs the noise pattern bits. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core
 ; organic runs); C from the code: packs 2 x 8 noise flags into 2 bytes, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackNoiseBits::
@@ -2262,6 +2775,15 @@ jr_002_4bb9:
     ret                                           ; $4BC8
 
 
+
+; ================================================================================================================
+; Counters_Store_Far
+; -- cross-references, generated from the code --
+; Called by: Ball_StoreBest, Counters_IncErased, Counters_IncReceivedBySender, Counters_IncTaken,
+;     Counters_IncTransferred, Mode07_State05_GotoDj, Mode07_State06_GotoBall, Mode07_State07_GotoRun (+ 4 more)
+; Calls: Sram_WriteChecksum
+; Takes the address of: wCntTaken
+; ================================================================================================================
 ; C: stores the counters block DA96.. ($16 bytes) into both settings copies with checksum
 Counters_Store_Far::
     push af                                       ; $4BC9
@@ -2314,6 +2836,14 @@ jr_002_4bff:
     jp Far_Call_Return                            ; $4C08
 
 
+
+; ================================================================================================================
+; Owner_Store_Far
+; -- cross-references, generated from the code --
+; Called by: Mode08_State0B_SaveOwner, Owner_GenerateId_Far
+; Calls: Sram_WriteChecksum
+; Takes the address of: wOwnerId
+; ================================================================================================================
 ; C: stores owner_id DA49.. ($12 bytes) into both owner block copies with checksum
 Owner_Store_Far::
     push af                                       ; $4C0B
@@ -2366,6 +2896,14 @@ jr_002_4c42:
     jp Far_Call_Return                            ; $4C4B
 
 
+
+; ================================================================================================================
+; GameFace_Store_Far
+; -- cross-references, generated from the code --
+; Called by: SaveDialog_StoreEditedPhoto, Shoot_ShutterVariant3
+; Calls: Sram_WriteChecksum
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: stores the $E00-byte Game Face image at B1FC and sets the flag B0D1
 GameFace_Store_Far::
     push af                                       ; $4C4E
@@ -2421,6 +2959,16 @@ jr_002_4c8b:
     jp Far_Call_Return                            ; $4C94
 
 
+
+; ================================================================================================================
+; Photo_LoadImage_Far
+; -- cross-references, generated from the code --
+; Called by: HotSpot_LoadTargetPhoto, HotSpotFx_02_FadeThroughBlack, Mode0C_State02_Setup,
+;     Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode0F_State0E_CopyDo, Photo_LoadToVram_Far
+; Calls: AlbumB_CheckGate, Mem_CopyFromBank, Photo_FindSlot_Far
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoCount, wPhotoImage
+; ================================================================================================================
 ; C: A = photo number: copies its image to $C000; numbers >= $1E are built-in images from bank $36 / table 02:5218; C:
 ; the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are unpaired
 Photo_LoadImage_Far::
@@ -2494,6 +3042,16 @@ jr_002_4cfa:
     jp Far_Call_Return                            ; $4D15
 
 
+
+; ================================================================================================================
+; AlbumB_CheckGate
+; -- cross-references, generated from the code --
+; Called by: Photo_GetSramAddress_Far, Photo_LoadImage_Far
+; Calls: Counters_Load_Far
+; Reads: wBestBall, wBestRun, wBestShooter, wCntErased, wCntPrinted, wCntRecvA, wCntRecvB, wCntSent (+ 1 more)
+; Writes: hFarcallAArg
+; Takes the address of: wBestShooter
+; ================================================================================================================
 ; C: A = Album B photo id: tests the counter / score thresholds in a table; Z/NZ and the unlock bit mask; C: called
 ; from an instruction that the port pairs with a Japanese call to the Japanese routine (same callee, same context)
 AlbumB_CheckGate::
@@ -2641,6 +3199,13 @@ jr_002_4db7:
     ret                                           ; $4DCD
 
 
+
+; ================================================================================================================
+; AlbumB_CheckGate_Tbl4DCE
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; Address taken by: AlbumB_CheckGate
+; ================================================================================================================
 ; C: auto: 8 bytes, bytes; referenced by AlbumB_CheckGate. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the
 ; organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader AlbumB_CheckGate,
 ; which reads it here; Gold: bytes equal to the international block 02:4DB7 ...
@@ -2673,6 +3238,15 @@ AlbumB_CheckGate_Tbl4DCE::
 
     db $80
 
+
+; ================================================================================================================
+; Photo_LoadHotspots_Far
+; -- cross-references, generated from the code --
+; Called by: Photo_Erase_UnlinkAll_Far
+; Calls: Mem_CopyFromBank, Photo_FindSlot_Far
+; Writes: hFarcallAArg
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: hot-spot block of a photo (30 bytes) -> $D643
 Photo_LoadHotspots_Far::
     cp $1e                                        ; $4DEE
@@ -2723,6 +3297,15 @@ jr_002_4e1b:
     jp Far_Call_Return                            ; $4E3A
 
 
+
+; ================================================================================================================
+; Photo_LoadHotspotsTranslated_Far
+; -- cross-references, generated from the code --
+; Called by: Mode0C_State02_Setup, Mode0C_State04_Activate, Mode0F_State05_ConfirmInit, Mode1A_State02_Setup
+; Calls: Mem_CopyFromBank, Photo_FindSlot_Far, Vec_GetPhotoVectorByte
+; Writes: hFarcallAArg
+; Takes the address of: wHotspotBlock
+; ================================================================================================================
 ; C: same
 Photo_LoadHotspotsTranslated_Far::
     cp $1e                                        ; $4E3D
@@ -2783,6 +3366,15 @@ jr_002_4e75:
     jp Far_Call_Return                            ; $4E94
 
 
+
+; ================================================================================================================
+; Photo_LoadBorder_Far
+; -- cross-references, generated from the code --
+; Called by: Album_LoadSliderScreen, Mode09_State08_FrameInit, Mode0A_State02_Setup, Mode0A_State03_SliderBrowse,
+;     Mode0F_State05_ConfirmInit, Mode1C_DrawPrintScreen, Mode1C_State02_ShowPrintScreen, Mode1E_State05_PrintJob
+; Calls: Photo_FindSlot_Far
+; Writes: hFarcallAArg, wBorderNumber
+; ================================================================================================================
 ; C: border number of a photo -> $D7C1 ($12 for built-in images)
 Photo_LoadBorder_Far::
     cp $1e                                        ; $4E97
@@ -2809,6 +3401,16 @@ jr_002_4ebd:
     jp Far_Call_Return                            ; $4EC2
 
 
+
+; ================================================================================================================
+; Photo_LoadTagFields_Far
+; -- cross-references, generated from the code --
+; Called by: Mode09_State0B_CommentInit, Mode0A_State0D_CommentInit, Mode0D_State06_PlayInit,
+;     Mode1C_State08_PrintJob_CommentCard, SlidePlay_ShowNext
+; Calls: Mem_CopyFromBank, Photo_FindSlot_Far
+; Writes: hFarcallAArg
+; Takes the address of: wTagOwnerId
+; ================================================================================================================
 ; C: $36 tag fields of a photo -> tag_owner_id $DA5B
 Photo_LoadTagFields_Far::
     cp $1e                                        ; $4EC5
@@ -2859,6 +3461,14 @@ jr_002_4ef2:
     jp Far_Call_Return                            ; $4F11
 
 
+
+; ================================================================================================================
+; Settings_LoadAnim_Far
+; -- cross-references, generated from the code --
+; Called by: Photo_Erase_UnlinkAll_Far
+; Writes: wAnimBorder, wAnimListGuard, wAnimSpeed, wAnimTimingGuardHi, wAnimTimingGuardLo
+; Takes the address of: wAnimList, wAnimTiming
+; ================================================================================================================
 ; C: animation list / timing / speed / border from the settings block -> $D681..
 Settings_LoadAnim_Far::
     xor a                                         ; $4F14
@@ -2898,6 +3508,15 @@ jr_002_4f32:
     jp Far_Call_Return                            ; $4F4B
 
 
+
+; ================================================================================================================
+; Settings_LoadAnimTranslated_Far
+; -- cross-references, generated from the code --
+; Called by: Mode0F_ForgetAllAnimations, Mode12_State00_Init, Mode13_State03_PlayPrepare
+; Calls: Vec_GetPhotoVectorByte
+; Writes: wAnimBorder, wAnimListGuard, wAnimSpeed, wAnimTimingGuardHi, wAnimTimingGuardLo
+; Takes the address of: wAnimList, wAnimTiming
+; ================================================================================================================
 ; C: same with the list entries translated slot -> photo number
 Settings_LoadAnimTranslated_Far::
     xor a                                         ; $4F4E
@@ -2940,6 +3559,12 @@ jr_002_4f71:
     jp Far_Call_Return                            ; $4F8A
 
 
+
+; ================================================================================================================
+; Dj_LoadTune_FromDE_Far
+; -- cross-references, generated from the code --
+; Called by: DjEd_SetFieldCursor
+; ================================================================================================================
 ; C: HL = DE then loads the D.J. tune. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic
 ; runs of the core emulator (coverage/results/merged_state/cov.npz)
 Dj_LoadTune_FromDE_Far::
@@ -2947,6 +3572,17 @@ Dj_LoadTune_FromDE_Far::
     ld l, e                                       ; $4F8E
     jr jr_002_4f98                                ; $4F8F
 
+
+; ================================================================================================================
+; Dj_LoadTune_Far
+; -- cross-references, generated from the code --
+; Called by: Mode1F_State00_TitleInit, Mode1F_State03_MenuPerformer
+; Calls: Dj_CopyNotesOut, Dj_UnpackDutyLength, Dj_UnpackEnvelope, Dj_UnpackModulation, Dj_UnpackNoiseBits,
+;     Dj_UnpackStereoCodes, Dj_UnpackWave
+; Writes: wSavedTunePresent, wTempo
+; Takes the address of: wLoopLengths, wNoiseEnvelope, wNoiseGateLoop, wNoiseNotes, wNoiseStereoWidth,
+;     wSound1DutyLen, wSound1Envelope, wSound1Modulation (+ 7 more)
+; ================================================================================================================
 ; C: unpacks the D.J. tune from the settings block B061.. into $D93D..
 Dj_LoadTune_Far::
     xor a                                         ; $4F91
@@ -3010,6 +3646,12 @@ jr_002_4f98:
     jp Far_Call_Return                            ; $5013
 
 
+
+; ================================================================================================================
+; Dj_UnpackDutyLength
+; -- cross-references, generated from the code --
+; Called by: Dj_LoadTune_Far
+; ================================================================================================================
 ; C: inverse of 4B1E. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 Dj_UnpackDutyLength::
@@ -3024,6 +3666,12 @@ Dj_UnpackDutyLength::
     ret                                           ; $5021
 
 
+
+; ================================================================================================================
+; Dj_UnpackEnvelope
+; -- cross-references, generated from the code --
+; Called by: Dj_LoadTune_Far
+; ================================================================================================================
 ; C: inverse of 4B2B. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 Dj_UnpackEnvelope::
@@ -3043,6 +3691,12 @@ Dj_UnpackEnvelope::
     ret                                           ; $5034
 
 
+
+; ================================================================================================================
+; Dj_UnpackModulation
+; -- cross-references, generated from the code --
+; Called by: Dj_LoadTune_Far
+; ================================================================================================================
 ; C: inverse of 4B40. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 Dj_UnpackModulation::
@@ -3067,6 +3721,12 @@ Dj_UnpackModulation::
     ret                                           ; $504E
 
 
+
+; ================================================================================================================
+; Dj_CopyNotesOut
+; -- cross-references, generated from the code --
+; Called by: Dj_LoadTune_Far
+; ================================================================================================================
 ; C: copies 16 note bytes. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the
 ; core emulator (coverage/results/merged_state/cov.npz)
 Dj_CopyNotesOut::
@@ -3082,6 +3742,12 @@ jr_002_5051:
     ret                                           ; $5057
 
 
+
+; ================================================================================================================
+; Dj_UnpackStereoCodes
+; -- cross-references, generated from the code --
+; Called by: Dj_LoadTune_Far
+; ================================================================================================================
 ; C: inverse of 4B64. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 Dj_UnpackStereoCodes::
@@ -3115,6 +3781,12 @@ jr_002_505a:
     ret                                           ; $507B
 
 
+
+; ================================================================================================================
+; Dj_UnpackWave
+; -- cross-references, generated from the code --
+; Called by: Dj_LoadTune_Far
+; ================================================================================================================
 ; C: inverse of 4B8B. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 Dj_UnpackWave::
@@ -3136,6 +3808,12 @@ jr_002_507e:
     ret                                           ; $508D
 
 
+
+; ================================================================================================================
+; Dj_UnpackNoiseBits
+; -- cross-references, generated from the code --
+; Called by: Dj_LoadTune_Far
+; ================================================================================================================
 ; C: inverse of 4B9E. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 Dj_UnpackNoiseBits::
@@ -3166,6 +3844,15 @@ jr_002_509b:
     ret                                           ; $50A4
 
 
+
+; ================================================================================================================
+; Counters_Load_Far
+; -- cross-references, generated from the code --
+; Called by: AlbumB_CheckGate, Counters_IncErased, Counters_IncReceivedBySender, Counters_IncTransferred,
+;     Mode07_State00_Init, Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit, Mode08_State12_CreditsEntry (+ 7
+;     more)
+; Takes the address of: wCntTaken
+; ================================================================================================================
 ; C: counters block B0BB.. -> DA96..
 Counters_Load_Far::
     xor a                                         ; $50A5
@@ -3184,6 +3871,14 @@ jr_002_50b1:
     jp Far_Call_Return                            ; $50B7
 
 
+
+; ================================================================================================================
+; Owner_Load_Far
+; -- cross-references, generated from the code --
+; Called by: CommentEditor_Sub0_Init, Mode08_State02_PlanetOpen, Mode08_State03_CardInit, Mode0E_State04_PickDone,
+;     Mode0E_State0D_PickSecond, Owner_GenerateId_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far
+; Takes the address of: wOwnerId
+; ================================================================================================================
 ; C: owner block AFB8.. -> owner_id DA49..
 Owner_Load_Far::
     ld a, $01                                     ; $50BA
@@ -3202,6 +3897,14 @@ jr_002_50c7:
     jp Far_Call_Return                            ; $50CD
 
 
+
+; ================================================================================================================
+; GameFace_Load_Far
+; -- cross-references, generated from the code --
+; Called by: Mode10_State02_Setup, Mode11_State02_Setup, Mode16_State06_GameFaceMenu, Mode16_State08_StartShoot
+; Writes: wGamefacePresent
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: reads the Game Face flag B0D1 into gameface_present and loads the image to $C000
 GameFace_Load_Far::
     xor a                                         ; $50D0
@@ -3227,6 +3930,16 @@ jr_002_50e7:
     jp Far_Call_Return                            ; $50EF
 
 
+
+; ================================================================================================================
+; GameFace_LoadTiles_Far
+; -- cross-references, generated from the code --
+; Called by: Mode07_State00_Init, Mode1F_State00_TitleInit, Mode1F_State04_PerformanceSetup,
+;     Mode20_State00_MenuInit, Mode20_State02_GameSetup, Mode21_State00_Init, Mode21_State02_RaceSceneInit
+; Calls: GameFace_CopyChunk
+; Writes: wGamefacePresent
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: loads the Game Face image in four 7x128 byte chunks
 GameFace_LoadTiles_Far::
     xor a                                         ; $50F2
@@ -3248,6 +3961,12 @@ GameFace_LoadTiles_Far::
     jp Far_Call_Return                            ; $511B
 
 
+
+; ================================================================================================================
+; GameFace_CopyChunk
+; -- cross-references, generated from the code --
+; Called by: GameFace_LoadTiles_Far
+; ================================================================================================================
 ; C: copies 7 rows of 128 bytes with a 128 byte skip. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed
 ; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 GameFace_CopyChunk::
@@ -3277,6 +3996,15 @@ jr_002_512f:
     ret                                           ; $5132
 
 
+
+; ================================================================================================================
+; Album_LoadThumbPage_Far
+; -- cross-references, generated from the code --
+; Called by: LinkPick_RequestRemotePage, Mode0E_State0B_ExchangeBarsB
+; Calls: Photo_FindSlot_Far
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: loads the eight thumbnails of a page (AE00 area of the slots). L3 pass 2026-10-26: executed in BGB in the
 ; scenarios link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Album_LoadThumbPage_Far::
@@ -3331,6 +4059,17 @@ jr_002_515f:
     jp Far_Call_Return                            ; $5173
 
 
+
+; ================================================================================================================
+; Photo_LoadToVram_Far
+; -- cross-references, generated from the code --
+; Called by: AnimEd_LoadEntryPhoto, Mode09_State00_Init, Mode09_State01_SliderBrowse, Mode0A_State02_Setup,
+;     Mode0A_State03_SliderBrowse, Mode0D_State06_PlayInit, Mode0F_State05_ConfirmInit, Mode10_State02_Setup (+ 4
+;     more)
+; Calls: Mem_CopyFromBank, Photo_LoadImage_Far, Vram_CopyFromBank
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoImage
+; ================================================================================================================
 ; C: loads a photo image and copies its tiles to VRAM (safe copy when the LCD is on)
 Photo_LoadToVram_Far::
     ldh [hFarcallAArg], a                         ; $5176
@@ -3376,6 +4115,16 @@ jr_002_51b4:
     jp Far_Call_Return                            ; $51DE
 
 
+
+; ================================================================================================================
+; Photo_GetSramAddress_Far
+; -- cross-references, generated from the code --
+; Called by: AnimEd_LoadEntryThumb, AnimEd_PreviewTick, Compose_FusionReduceLeft, Compose_LoadHalf0,
+;     Compose_LoadHalf1, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1 (+ 15 more)
+; Calls: AlbumB_CheckGate, Photo_FindSlot_Far
+; Writes: hFarcallAArg
+; Takes the address of: wPhotoCount
+; ================================================================================================================
 ; C: A = photo number; returns the SRAM bank / address of its image (bank $36 for built-in images); C: the routine is
 ; executed in this build's coverage run and at most a quarter of its Japanese instructions are unpaired
 Photo_GetSramAddress_Far::
@@ -3433,6 +4182,15 @@ jr_002_521e:
     jp Far_Call_Return                            ; $522F
 
 
+
+; ================================================================================================================
+; Owner_GenerateId_Far
+; -- cross-references, generated from the code --
+; Called by: Mode00_State00_Init
+; Calls: Owner_Load_Far, Owner_Store_Far, Rng_Next
+; Writes: hFarcallAArg
+; Takes the address of: wOwnerId
+; ================================================================================================================
 ; C: if the owner id is all zero fills it with random BCD digits and stores the owner block
 Owner_GenerateId_Far::
     ldh [hFarcallAArg], a                         ; $5232
@@ -3485,6 +4243,14 @@ jr_002_526a:
     jp Far_Call_Return                            ; $5277
 
 
+
+; ================================================================================================================
+; AlbumB_SlotTbl
+; -- cross-references, generated from the code --
+; Data: 90 bytes
+; Address taken by: Photo_GetSramAddress_Far, Photo_LoadHotspots_Far, Photo_LoadHotspotsTranslated_Far,
+;     Photo_LoadImage_Far, Photo_LoadTagFields_Far
+; ================================================================================================================
 ; C: 30 entries of 3 bytes {address lo; hi; bank}: the 30 pictures of album B (bank $36 $6000 ... bank $3D $7000; one
 ; per $1000)
 AlbumB_SlotTbl::
@@ -3519,6 +4285,13 @@ AlbumB_SlotTbl::
     dwb AlbumB_Photo29_Tiles
     dwb AlbumB_Photo30_Tiles
 
+
+; ================================================================================================================
+; OamPtrTbl_B02_52D4
+; -- cross-references, generated from the code --
+; Data: 406 bytes
+; Address taken by: Oam_AddMeta_B02_52D4, Oam_AddMetaTile_B02_52D4
+; ================================================================================================================
 ; C: 203 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
 ; Oam_AddMeta_B02_5272 (00:247D); C: an operand pointing here is paired by the port with a Japanese operand pointing
 ; to the Japanese block; Gold: the international block 02:52BD with 222 bytes changed ...
@@ -3727,6 +4500,13 @@ OamPtrTbl_B02_52D4::
     dw OamList_B02_52D4_C9
     dw OamList_B02_52D4_CA
 
+
+; ================================================================================================================
+; OamList_B02_52D4_00
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 00 of the table 5272
 OamList_B02_52D4_00::
     db $09
@@ -3747,6 +4527,13 @@ OamList_B02_52D4_00::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_01
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 01 of the table 5272
 OamList_B02_52D4_01::
     db $09
@@ -3767,6 +4554,13 @@ OamList_B02_52D4_01::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_02
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 02 of the table 5272; C: entry $02 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_02::
@@ -3780,6 +4574,13 @@ OamList_B02_52D4_02::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_03
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 03 of the table 5272; C: entry $03 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_03::
@@ -3793,6 +4594,13 @@ OamList_B02_52D4_03::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_04
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 04 of the table 5272; C: entry $04 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_04::
@@ -3806,6 +4614,13 @@ OamList_B02_52D4_04::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_05
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 05 of the table 5272; C: entry $05 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_05::
@@ -3819,6 +4634,13 @@ OamList_B02_52D4_05::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_06
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 06 of the table 5272; C: entry $06 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_06::
@@ -3832,6 +4654,13 @@ OamList_B02_52D4_06::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_07
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 07 of the table 5272; C: entry $07 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_07::
@@ -3845,6 +4674,13 @@ OamList_B02_52D4_07::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_08
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 08 of the table 5272; C: entry $08 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_08::
@@ -3858,6 +4694,13 @@ OamList_B02_52D4_08::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_09
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 09 of the table 5272; C: entry $09 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_09::
@@ -3871,6 +4714,13 @@ OamList_B02_52D4_09::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_0A
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 0A of the table 5272
 OamList_B02_52D4_0A::
     db $08
@@ -3879,6 +4729,13 @@ OamList_B02_52D4_0A::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_0B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 0B of the table 5272
 OamList_B02_52D4_0B::
     db $07
@@ -3887,6 +4744,13 @@ OamList_B02_52D4_0B::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_0C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 0C of the table 5272
 OamList_B02_52D4_0C::
     db $07
@@ -3895,6 +4759,13 @@ OamList_B02_52D4_0C::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_0D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 0D of the table 5272
 OamList_B02_52D4_0D::
     db $08
@@ -3903,6 +4774,13 @@ OamList_B02_52D4_0D::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_0E
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 0E of the table 5272
 OamList_B02_52D4_0E::
     db $08
@@ -3911,6 +4789,13 @@ OamList_B02_52D4_0E::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_0F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 0F of the table 5272
 OamList_B02_52D4_0F::
     db $07
@@ -3919,6 +4804,13 @@ OamList_B02_52D4_0F::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_10
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 10 of the table 5272
 OamList_B02_52D4_10::
     db $07
@@ -3927,6 +4819,13 @@ OamList_B02_52D4_10::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_11
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 11 of the table 5272
 OamList_B02_52D4_11::
     db $08
@@ -3935,6 +4834,13 @@ OamList_B02_52D4_11::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_12
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 12 of the table 5272
 OamList_B02_52D4_12::
     db $08
@@ -3947,6 +4853,13 @@ OamList_B02_52D4_12::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_13
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 13 of the table 5272
 OamList_B02_52D4_13::
     db $08
@@ -3959,6 +4872,13 @@ OamList_B02_52D4_13::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_14
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 14 of the table 5272
 OamList_B02_52D4_14::
     db $08
@@ -3971,6 +4891,13 @@ OamList_B02_52D4_14::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_15
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 15 of the table 5272
 OamList_B02_52D4_15::
     db $08
@@ -3983,6 +4910,13 @@ OamList_B02_52D4_15::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_16
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 16 of the table 5272
 OamList_B02_52D4_16::
     db $08
@@ -3995,6 +4929,13 @@ OamList_B02_52D4_16::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_17
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 17 of the table 5272
 OamList_B02_52D4_17::
     db $08
@@ -4007,6 +4948,13 @@ OamList_B02_52D4_17::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_18
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 18 of the table 5272
 OamList_B02_52D4_18::
     db $08
@@ -4019,6 +4967,13 @@ OamList_B02_52D4_18::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_19
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 19 of the table 5272
 OamList_B02_52D4_19::
     db $08
@@ -4031,6 +4986,13 @@ OamList_B02_52D4_19::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_1A
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 1A of the table 5272
 OamList_B02_52D4_1A::
     db $10
@@ -4039,6 +5001,13 @@ OamList_B02_52D4_1A::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_1B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 1B of the table 5272
 OamList_B02_52D4_1B::
     db $12
@@ -4047,6 +5016,13 @@ OamList_B02_52D4_1B::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_1C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 1C of the table 5272
 OamList_B02_52D4_1C::
     db $08
@@ -4055,6 +5031,13 @@ OamList_B02_52D4_1C::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_1D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 1D of the table 5272
 OamList_B02_52D4_1D::
     db $06
@@ -4063,6 +5046,13 @@ OamList_B02_52D4_1D::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_1E
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 1E of the table 5272
 OamList_B02_52D4_1E::
     db $08
@@ -4095,6 +5085,13 @@ OamList_B02_52D4_1E::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_1F
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 1F of the table 5272
 OamList_B02_52D4_1F::
     db $07
@@ -4127,6 +5124,13 @@ OamList_B02_52D4_1F::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_20
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 20 of the table 5272
 OamList_B02_52D4_20::
     db $00
@@ -4195,6 +5199,13 @@ OamList_B02_52D4_20::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_21
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 21 of the table 5272
 OamList_B02_52D4_21::
     db $00
@@ -4263,6 +5274,13 @@ OamList_B02_52D4_21::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_22
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 22 of the table 5272; C: entry $22 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_22::
@@ -4332,6 +5350,13 @@ OamList_B02_52D4_22::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_23
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 23 of the table 5272; C: entry $23 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_23::
@@ -4401,6 +5426,13 @@ OamList_B02_52D4_23::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_24
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 24 of the table 5272; C: entry $24 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_24::
@@ -4470,6 +5502,13 @@ OamList_B02_52D4_24::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_25
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 25 of the table 5272; C: entry $25 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_25::
@@ -4539,6 +5578,13 @@ OamList_B02_52D4_25::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_26
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 26 of the table 5272; C: entry $26 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_26::
@@ -4608,6 +5654,13 @@ OamList_B02_52D4_26::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_27
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 27 of the table 5272; C: entry $27 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_27::
@@ -4677,6 +5730,13 @@ OamList_B02_52D4_27::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_28
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 28 of the table 5272
 OamList_B02_52D4_28::
     db $0a
@@ -4685,6 +5745,13 @@ OamList_B02_52D4_28::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_29
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 29 of the table 5272
 OamList_B02_52D4_29::
     db $0a
@@ -4693,6 +5760,13 @@ OamList_B02_52D4_29::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_2A
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 2A of the table 5272
 OamList_B02_52D4_2A::
     db $09
@@ -4701,6 +5775,13 @@ OamList_B02_52D4_2A::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_2B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 2B of the table 5272
 OamList_B02_52D4_2B::
     db $09
@@ -4709,6 +5790,13 @@ OamList_B02_52D4_2B::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_2C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 2C of the table 5272
 OamList_B02_52D4_2C::
     db $0a
@@ -4717,6 +5805,13 @@ OamList_B02_52D4_2C::
     db $70
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_2D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 2D of the table 5272
 OamList_B02_52D4_2D::
     db $0a
@@ -4725,6 +5820,13 @@ OamList_B02_52D4_2D::
     db $70
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_2E
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 2E of the table 5272
 OamList_B02_52D4_2E::
     db $09
@@ -4733,6 +5835,13 @@ OamList_B02_52D4_2E::
     db $70
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_2F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 2F of the table 5272
 OamList_B02_52D4_2F::
     db $09
@@ -4741,6 +5850,13 @@ OamList_B02_52D4_2F::
     db $70
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_30
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 30 of the table 5272; C: entry $30 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_30::
@@ -4750,6 +5866,13 @@ OamList_B02_52D4_30::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_31
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 31 of the table 5272; C: entry $31 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_31::
@@ -4759,6 +5882,13 @@ OamList_B02_52D4_31::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_32
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 32 of the table 5272; C: entry $32 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_32::
@@ -4768,6 +5898,13 @@ OamList_B02_52D4_32::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_33
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 33 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_33::
     db $08
@@ -4784,6 +5921,13 @@ OamList_B02_52D4_33::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_34
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 34 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_34::
     db $08
@@ -4800,6 +5944,13 @@ OamList_B02_52D4_34::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_35
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 35 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_35::
     db $08
@@ -4808,6 +5959,13 @@ OamList_B02_52D4_35::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_36
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 36 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_36::
     db $08
@@ -4816,6 +5974,13 @@ OamList_B02_52D4_36::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_37
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 37 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_37::
     db $08
@@ -4824,6 +5989,13 @@ OamList_B02_52D4_37::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_38
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 38 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_38::
     db $08
@@ -4832,6 +6004,13 @@ OamList_B02_52D4_38::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_39
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 39 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_39::
     db $08
@@ -4840,6 +6019,13 @@ OamList_B02_52D4_39::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_3A
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 3A of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3A::
     db $08
@@ -4848,6 +6034,13 @@ OamList_B02_52D4_3A::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_3B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 3B of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3B::
     db $08
@@ -4856,6 +6049,13 @@ OamList_B02_52D4_3B::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_3C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 3C of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3C::
     db $08
@@ -4864,6 +6064,13 @@ OamList_B02_52D4_3C::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_3D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 3D of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3D::
     db $08
@@ -4872,6 +6079,13 @@ OamList_B02_52D4_3D::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_3E
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 3E of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3E::
     db $08
@@ -4880,6 +6094,13 @@ OamList_B02_52D4_3E::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_3F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 3F of the table 5272; C: entry $3F of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_3F::
@@ -4889,6 +6110,13 @@ OamList_B02_52D4_3F::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_40
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 40 of the table 5272; C: entry $40 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_40::
@@ -4898,6 +6126,13 @@ OamList_B02_52D4_40::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_41
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 41 of the table 5272; C: entry $41 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_41::
@@ -4907,6 +6142,13 @@ OamList_B02_52D4_41::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_42
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 42 of the table 5272; C: entry $42 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_42::
@@ -4916,6 +6158,13 @@ OamList_B02_52D4_42::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_43
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 43 of the table 5272; C: entry $43 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_43::
@@ -4985,6 +6234,13 @@ OamList_B02_52D4_43::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_44
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 44 of the table 5272; C: entry $44 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_44::
@@ -5054,6 +6310,13 @@ OamList_B02_52D4_44::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_45
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 45 of the table 5272; C: entry $45 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_45::
@@ -5067,6 +6330,13 @@ OamList_B02_52D4_45::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_46
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 46 of the table 5272; C: entry $46 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_46::
@@ -5080,6 +6350,13 @@ OamList_B02_52D4_46::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_47
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 47 of the table 5272; C: entry $47 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_47::
@@ -5093,6 +6370,13 @@ OamList_B02_52D4_47::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_48
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 48 of the table 5272; C: entry $48 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_48::
@@ -5106,6 +6390,13 @@ OamList_B02_52D4_48::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_49
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 49 of the table 5272
 OamList_B02_52D4_49::
     db $2b
@@ -5142,6 +6433,13 @@ OamList_B02_52D4_49::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_4A
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 4A of the table 5272
 OamList_B02_52D4_4A::
     db $2b
@@ -5178,6 +6476,13 @@ OamList_B02_52D4_4A::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_4B
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 4B of the table 5272
 OamList_B02_52D4_4B::
     db $2b
@@ -5214,6 +6519,13 @@ OamList_B02_52D4_4B::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_4C
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 4C of the table 5272
 OamList_B02_52D4_4C::
     db $18
@@ -5266,6 +6578,13 @@ OamList_B02_52D4_4C::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_4D
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 4D of the table 5272
 OamList_B02_52D4_4D::
     db $18
@@ -5318,6 +6637,13 @@ OamList_B02_52D4_4D::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_4E
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 4E of the table 5272; C: entry $4E of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_4E::
@@ -5371,6 +6697,13 @@ OamList_B02_52D4_4E::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_4F
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 4F of the table 5272
 OamList_B02_52D4_4F::
     db $2b
@@ -5407,6 +6740,13 @@ OamList_B02_52D4_4F::
     db $70
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_50
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 50 of the table 5272
 OamList_B02_52D4_50::
     db $2b
@@ -5443,6 +6783,13 @@ OamList_B02_52D4_50::
     db $70
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_51
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 51 of the table 5272
 OamList_B02_52D4_51::
     db $2b
@@ -5479,6 +6826,13 @@ OamList_B02_52D4_51::
     db $70
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_52
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 52 of the table 5272
 OamList_B02_52D4_52::
     db $28
@@ -5499,6 +6853,13 @@ OamList_B02_52D4_52::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_53
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 53 of the table 5272
 OamList_B02_52D4_53::
     db $29
@@ -5519,6 +6880,13 @@ OamList_B02_52D4_53::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_54
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 54 of the table 5272
 OamList_B02_52D4_54::
     db $33
@@ -5555,6 +6923,13 @@ OamList_B02_52D4_54::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_55
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 55 of the table 5272
 OamList_B02_52D4_55::
     db $33
@@ -5591,6 +6966,13 @@ OamList_B02_52D4_55::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_56
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 56 of the table 5272
 OamList_B02_52D4_56::
     db $33
@@ -5627,6 +7009,13 @@ OamList_B02_52D4_56::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_57
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 57 of the table 5272
 OamList_B02_52D4_57::
     db $19
@@ -5663,6 +7052,13 @@ OamList_B02_52D4_57::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_58
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 58 of the table 5272
 OamList_B02_52D4_58::
     db $19
@@ -5699,6 +7095,13 @@ OamList_B02_52D4_58::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_59
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 59 of the table 5272
 OamList_B02_52D4_59::
     db $19
@@ -5735,6 +7138,13 @@ OamList_B02_52D4_59::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_5A
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 5A of the table 5272
 OamList_B02_52D4_5A::
     db $28
@@ -5803,6 +7213,13 @@ OamList_B02_52D4_5A::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_5B
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 5B of the table 5272
 OamList_B02_52D4_5B::
     db $28
@@ -5871,6 +7288,13 @@ OamList_B02_52D4_5B::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_5C
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 5C of the table 5272
 OamList_B02_52D4_5C::
     db $18
@@ -5891,6 +7315,13 @@ OamList_B02_52D4_5C::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_5D
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 5D of the table 5272
 OamList_B02_52D4_5D::
     db $18
@@ -5911,6 +7342,13 @@ OamList_B02_52D4_5D::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_5E
+; -- cross-references, generated from the code --
+; Data: 81 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 5E of the table 5272
 OamList_B02_52D4_5E::
     db $18
@@ -5995,6 +7433,13 @@ OamList_B02_52D4_5E::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_5F
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 5F of the table 5272
 OamList_B02_52D4_5F::
     db $f8
@@ -6055,6 +7500,13 @@ OamList_B02_52D4_5F::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_60
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 60 of the table 5272
 OamList_B02_52D4_60::
     db $f8
@@ -6115,6 +7567,13 @@ OamList_B02_52D4_60::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_61
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 61 of the table 5272
 OamList_B02_52D4_61::
     db $f0
@@ -6127,6 +7586,13 @@ OamList_B02_52D4_61::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_62
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 62 of the table 5272
 OamList_B02_52D4_62::
     db $f0
@@ -6139,6 +7605,13 @@ OamList_B02_52D4_62::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_63
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 63 of the table 5272
 OamList_B02_52D4_63::
     db $f0
@@ -6151,6 +7624,13 @@ OamList_B02_52D4_63::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_64
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 64 of the table 5272
 OamList_B02_52D4_64::
     db $f0
@@ -6163,6 +7643,13 @@ OamList_B02_52D4_64::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_65
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 65 of the table 5272
 OamList_B02_52D4_65::
     db $f0
@@ -6175,6 +7662,13 @@ OamList_B02_52D4_65::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_66
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 66 of the table 5272
 OamList_B02_52D4_66::
     db $f0
@@ -6187,6 +7681,13 @@ OamList_B02_52D4_66::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_67
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 67 of the table 5272
 OamList_B02_52D4_67::
     db $f8
@@ -6215,6 +7716,13 @@ OamList_B02_52D4_67::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_68
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 68 of the table 5272
 OamList_B02_52D4_68::
     db $f8
@@ -6243,6 +7751,13 @@ OamList_B02_52D4_68::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_69
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 69 of the table 5272
 OamList_B02_52D4_69::
     db $f8
@@ -6271,6 +7786,13 @@ OamList_B02_52D4_69::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_6A
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 6A of the table 5272
 OamList_B02_52D4_6A::
     db $f8
@@ -6299,6 +7821,13 @@ OamList_B02_52D4_6A::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_6B
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 6B of the table 5272
 OamList_B02_52D4_6B::
     db $f0
@@ -6311,6 +7840,13 @@ OamList_B02_52D4_6B::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_6C
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 6C of the table 5272
 OamList_B02_52D4_6C::
     db $f0
@@ -6323,6 +7859,13 @@ OamList_B02_52D4_6C::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_6D
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 6D of the table 5272
 OamList_B02_52D4_6D::
     db $f1
@@ -6335,6 +7878,13 @@ OamList_B02_52D4_6D::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_6E
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 6E of the table 5272
 OamList_B02_52D4_6E::
     db $f1
@@ -6347,6 +7897,13 @@ OamList_B02_52D4_6E::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_6F
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 6F of the table 5272
 OamList_B02_52D4_6F::
     db $f6
@@ -6359,6 +7916,13 @@ OamList_B02_52D4_6F::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_70
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 70 of the table 5272
 OamList_B02_52D4_70::
     db $f6
@@ -6371,6 +7935,13 @@ OamList_B02_52D4_70::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_71
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 71 of the table 5272
 OamList_B02_52D4_71::
     db $fa
@@ -6383,6 +7954,13 @@ OamList_B02_52D4_71::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_72
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 72 of the table 5272
 OamList_B02_52D4_72::
     db $fa
@@ -6395,6 +7973,13 @@ OamList_B02_52D4_72::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_73
+; -- cross-references, generated from the code --
+; Data: 41 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 73 of the table 5272
 OamList_B02_52D4_73::
     db $f0
@@ -6439,6 +8024,13 @@ OamList_B02_52D4_73::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_74
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 74 of the table 5272
 OamList_B02_52D4_74::
     db $f0
@@ -6479,6 +8071,13 @@ OamList_B02_52D4_74::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_75
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 75 of the table 5272
 OamList_B02_52D4_75::
     db $18
@@ -6499,6 +8098,13 @@ OamList_B02_52D4_75::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_76
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 76 of the table 5272
 OamList_B02_52D4_76::
     db $18
@@ -6519,6 +8125,13 @@ OamList_B02_52D4_76::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_77
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 77 of the table 5272
 OamList_B02_52D4_77::
     db $17
@@ -6539,6 +8152,13 @@ OamList_B02_52D4_77::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_78
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 78 of the table 5272
 OamList_B02_52D4_78::
     db $19
@@ -6559,6 +8179,13 @@ OamList_B02_52D4_78::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_79
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 79 of the table 5272
 OamList_B02_52D4_79::
     db $10
@@ -6571,6 +8198,13 @@ OamList_B02_52D4_79::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_7A
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 7A of the table 5272
 OamList_B02_52D4_7A::
     db $11
@@ -6591,6 +8225,13 @@ OamList_B02_52D4_7A::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_7B
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 7B of the table 5272
 OamList_B02_52D4_7B::
     db $10
@@ -6611,6 +8252,13 @@ OamList_B02_52D4_7B::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_7C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 7C of the table 5272
 OamList_B02_52D4_7C::
     db $18
@@ -6619,6 +8267,13 @@ OamList_B02_52D4_7C::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_7D
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 7D of the table 5272
 OamList_B02_52D4_7D::
     db $1f
@@ -6639,6 +8294,13 @@ OamList_B02_52D4_7D::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_7E
+; -- cross-references, generated from the code --
+; Data: 73 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 7E of the table 5272
 OamList_B02_52D4_7E::
     db $18
@@ -6715,6 +8377,13 @@ OamList_B02_52D4_7E::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_7F
+; -- cross-references, generated from the code --
+; Data: 73 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 7F of the table 5272
 OamList_B02_52D4_7F::
     db $10
@@ -6791,6 +8460,13 @@ OamList_B02_52D4_7F::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_80
+; -- cross-references, generated from the code --
+; Data: 73 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 80 of the table 5272
 OamList_B02_52D4_80::
     db $18
@@ -6867,6 +8543,13 @@ OamList_B02_52D4_80::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_81
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 81 of the table 5272
 OamList_B02_52D4_81::
     db $00
@@ -6887,6 +8570,13 @@ OamList_B02_52D4_81::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_82
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 82 of the table 5272
 OamList_B02_52D4_82::
     db $ff
@@ -6907,6 +8597,13 @@ OamList_B02_52D4_82::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_83
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 83 of the table 5272
 OamList_B02_52D4_83::
     db $fe
@@ -6927,6 +8624,13 @@ OamList_B02_52D4_83::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_84
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 84 of the table 5272
 OamList_B02_52D4_84::
     db $10
@@ -6947,6 +8651,13 @@ OamList_B02_52D4_84::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_85
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 85 of the table 5272
 OamList_B02_52D4_85::
     db $11
@@ -6967,6 +8678,13 @@ OamList_B02_52D4_85::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_86
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 86 of the table 5272
 OamList_B02_52D4_86::
     db $12
@@ -6987,6 +8705,13 @@ OamList_B02_52D4_86::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_87
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 87 of the table 5272
 OamList_B02_52D4_87::
     db $0c
@@ -7019,6 +8744,13 @@ OamList_B02_52D4_87::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_88
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 88 of the table 5272
 OamList_B02_52D4_88::
     db $0a
@@ -7051,6 +8783,13 @@ OamList_B02_52D4_88::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_89
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 89 of the table 5272
 OamList_B02_52D4_89::
     db $08
@@ -7083,6 +8822,13 @@ OamList_B02_52D4_89::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_8A
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 8A of the table 5272
 OamList_B02_52D4_8A::
     db $06
@@ -7115,6 +8861,13 @@ OamList_B02_52D4_8A::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_8B
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 8B of the table 5272
 OamList_B02_52D4_8B::
     db $04
@@ -7147,6 +8900,13 @@ OamList_B02_52D4_8B::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_8C
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 8C of the table 5272
 OamList_B02_52D4_8C::
     db $02
@@ -7179,6 +8939,13 @@ OamList_B02_52D4_8C::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_8D
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 8D of the table 5272
 OamList_B02_52D4_8D::
     db $00
@@ -7211,6 +8978,13 @@ OamList_B02_52D4_8D::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_8E
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 8E of the table 5272
 OamList_B02_52D4_8E::
     db $08
@@ -7231,6 +9005,13 @@ OamList_B02_52D4_8E::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_8F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 8F of the table 5272
 OamList_B02_52D4_8F::
     db $08
@@ -7239,6 +9020,13 @@ OamList_B02_52D4_8F::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_90
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 90 of the table 5272
 OamList_B02_52D4_90::
     db $08
@@ -7247,6 +9035,13 @@ OamList_B02_52D4_90::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_91
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 91 of the table 5272
 OamList_B02_52D4_91::
     db $08
@@ -7275,6 +9070,13 @@ OamList_B02_52D4_91::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_92
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 92 of the table 5272
 OamList_B02_52D4_92::
     db $08
@@ -7303,6 +9105,13 @@ OamList_B02_52D4_92::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_93
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 93 of the table 5272
 OamList_B02_52D4_93::
     db $00
@@ -7331,6 +9140,13 @@ OamList_B02_52D4_93::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_94
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 94 of the table 5272
 OamList_B02_52D4_94::
     db $08
@@ -7359,6 +9175,13 @@ OamList_B02_52D4_94::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_95
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 95 of the table 5272
 OamList_B02_52D4_95::
     db $08
@@ -7387,6 +9210,13 @@ OamList_B02_52D4_95::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_96
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 96 of the table 5272
 OamList_B02_52D4_96::
     db $08
@@ -7415,6 +9245,13 @@ OamList_B02_52D4_96::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_97
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 97 of the table 5272; C: entry $97 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_97::
@@ -7476,11 +9313,25 @@ OamList_B02_52D4_97::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_98
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 98 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_98::
     db $18
     db $15
 
+
+; ================================================================================================================
+; OamList_B02_613C
+; -- cross-references, generated from the code --
+; Data: 55 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: sprite layouts read by Oam_AddMeta_Common; the international OamList_B02_6125 moved by +23
 OamList_B02_613C::
     db $41, $00, $18, $0d
@@ -7498,6 +9349,13 @@ OamList_B02_613C::
     db $27, $00, $00, $f4
     db $26, $00, $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_99
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 99 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_99::
     db $18, $15, $41, $00
@@ -7516,6 +9374,13 @@ OamList_B02_52D4_99::
     db $00, $f6, $26, $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_9A
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 9A of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9A::
     db $18, $15, $41, $00
@@ -7534,6 +9399,13 @@ OamList_B02_52D4_9A::
     db $08, $fd, $2a, $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_9B
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 9B of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9B::
     db $18, $15, $41, $00
@@ -7560,6 +9432,13 @@ OamList_B02_52D4_9B::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_9C
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 9C of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9C::
     db $18
@@ -7620,6 +9499,13 @@ OamList_B02_52D4_9C::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_9D
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 9D of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9D::
     db $08
@@ -7680,6 +9566,13 @@ OamList_B02_52D4_9D::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_9E
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 9E of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9E::
     db $08
@@ -7740,6 +9633,13 @@ OamList_B02_52D4_9E::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_9F
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list 9F of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9F::
     db $08
@@ -7800,6 +9700,13 @@ OamList_B02_52D4_9F::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A0
+; -- cross-references, generated from the code --
+; Data: 45 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A0 of the table 5272
 OamList_B02_52D4_A0::
     db $18
@@ -7848,6 +9755,13 @@ OamList_B02_52D4_A0::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A1
+; -- cross-references, generated from the code --
+; Data: 45 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A1 of the table 5272
 OamList_B02_52D4_A1::
     db $19
@@ -7896,6 +9810,13 @@ OamList_B02_52D4_A1::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A2
+; -- cross-references, generated from the code --
+; Data: 45 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A2 of the table 5272
 OamList_B02_52D4_A2::
     db $17
@@ -7944,6 +9865,13 @@ OamList_B02_52D4_A2::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A3
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A3 of the table 5272; C: entry $A3 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_A3::
@@ -7954,26 +9882,61 @@ OamList_B02_52D4_A3::
 
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A4
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A4 of the table 5272
 OamList_B02_52D4_A4::
     db $0c, $08, $45, $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A5
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A5 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_A5::
     db $ef, $ea, $00, $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A6
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A6 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_A6::
     db $f0, $e8, $00, $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A7
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A7 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_A7::
     db $f0, $e4, $00, $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A8
+; -- cross-references, generated from the code --
+; Data: 41 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A8 of the table 5272; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_A8::
     db $10, $30, $fc, $10
@@ -7988,6 +9951,13 @@ OamList_B02_52D4_A8::
     db $10, $e8, $24, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_A9
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list A9 of the table 5272; C: entry $A9 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_A9::
@@ -8000,6 +9970,13 @@ OamList_B02_52D4_A9::
     db $10, $e8, $32, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_AA
+; -- cross-references, generated from the code --
+; Data: 125 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list AA of the table 5272
 OamList_B02_52D4_AA::
     db $1d, $21, $c9, $00
@@ -8035,6 +10012,13 @@ OamList_B02_52D4_AA::
     db $f0, $06, $ae, $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_AB
+; -- cross-references, generated from the code --
+; Data: 105 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list AB of the table 5272
 OamList_B02_52D4_AB::
     db $23, $18, $e3, $00
@@ -8065,6 +10049,13 @@ OamList_B02_52D4_AB::
     db $f3, $04, $ca, $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_AC
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list AC of the table 5272
 OamList_B02_52D4_AC::
     db $08, $00, $8b, $10
@@ -8075,6 +10066,13 @@ OamList_B02_52D4_AC::
     db $00, $f5, $92, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_AD
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list AD of the table 5272
 OamList_B02_52D4_AD::
     db $0b, $0b, $95, $20
@@ -8085,6 +10083,13 @@ OamList_B02_52D4_AD::
     db $00, $00, $8a, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_AE
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list AE of the table 5272
 OamList_B02_52D4_AE::
     db $10, $10, $9a, $30
@@ -8097,6 +10102,13 @@ OamList_B02_52D4_AE::
     db $10, $00, $8c, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_AF
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list AF of the table 5272
 OamList_B02_52D4_AF::
     db $18, $e8, $9c, $10
@@ -8110,6 +10122,13 @@ OamList_B02_52D4_AF::
     db $18, $f0, $9b, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B0
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B0 of the table 5272
 OamList_B02_52D4_B0::
     db $18, $08, $af, $10
@@ -8118,6 +10137,13 @@ OamList_B02_52D4_B0::
     db $10, $00, $9e, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B1
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B1 of the table 5272
 OamList_B02_52D4_B1::
     db $10, $10, $a3, $10
@@ -8126,6 +10152,13 @@ OamList_B02_52D4_B1::
     db $08, $08, $a0, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B2
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B2 of the table 5272
 OamList_B02_52D4_B2::
     db $10, $18, $b1, $10
@@ -8142,6 +10175,13 @@ OamList_B02_52D4_B2::
     db $08, $f0, $a4, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B3
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B3 of the table 5272
 OamList_B02_52D4_B3::
     db $10, $18, $bd, $00
@@ -8158,6 +10198,13 @@ OamList_B02_52D4_B3::
     db $08, $f0, $b2, $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B4
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B4 of the table 5272
 OamList_B02_52D4_B4::
     db $0c, $40, $26, $10
@@ -8178,6 +10225,13 @@ OamList_B02_52D4_B4::
     db $fc, $08, $08, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B5
+; -- cross-references, generated from the code --
+; Data: 81 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B5 of the table 5272
 OamList_B02_52D4_B5::
     db $2c, $50, $4e, $10
@@ -8202,6 +10256,13 @@ OamList_B02_52D4_B5::
     db $1c, $08, $28, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B6
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B6 of the table 5272
 OamList_B02_52D4_B6::
     db $0c, $18, $5a, $10
@@ -8222,6 +10283,13 @@ OamList_B02_52D4_B6::
     db $fc, $20, $0e, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B7
+; -- cross-references, generated from the code --
+; Data: 81 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B7 of the table 5272
 OamList_B02_52D4_B7::
     db $2c, $18, $66, $10
@@ -8246,6 +10314,13 @@ OamList_B02_52D4_B7::
     db $1c, $20, $2e, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B8
+; -- cross-references, generated from the code --
+; Data: 105 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B8 of the table 5272
 OamList_B02_52D4_B8::
     db $dc, $f2, $00, $80
@@ -8276,6 +10351,13 @@ OamList_B02_52D4_B8::
     db $4c, $fa, $32, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_B9
+; -- cross-references, generated from the code --
+; Data: 141 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list B9 of the table 5272
 OamList_B02_52D4_B9::
     db $d3, $fb, $00, $80
@@ -8315,6 +10397,13 @@ OamList_B02_52D4_B9::
     db $43, $07, $46, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_BA
+; -- cross-references, generated from the code --
+; Data: 141 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list BA of the table 5272
 OamList_B02_52D4_BA::
     db $da, $ea, $00, $80
@@ -8354,6 +10443,13 @@ OamList_B02_52D4_BA::
     db $4a, $f4, $44, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_BB
+; -- cross-references, generated from the code --
+; Data: 161 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list BB of the table 5272
 OamList_B02_52D4_BB::
     db $48, $ff, $26, $80
@@ -8398,6 +10494,13 @@ OamList_B02_52D4_BB::
     db $48, $f7, $4e, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_BC
+; -- cross-references, generated from the code --
+; Data: 161 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list BC of the table 5272
 OamList_B02_52D4_BC::
     db $d9, $e1, $00, $80
@@ -8442,6 +10545,13 @@ OamList_B02_52D4_BC::
     db $49, $08, $4e, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_BD
+; -- cross-references, generated from the code --
+; Data: 145 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list BD of the table 5272
 OamList_B02_52D4_BD::
     db $cd, $fe, $00, $80
@@ -8482,6 +10592,13 @@ OamList_B02_52D4_BD::
     db $4d, $09, $46, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_BE
+; -- cross-references, generated from the code --
+; Data: 145 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list BE of the table 5272
 OamList_B02_52D4_BE::
     db $d7, $e3, $00, $80
@@ -8522,6 +10639,13 @@ OamList_B02_52D4_BE::
     db $47, $fa, $46, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_BF
+; -- cross-references, generated from the code --
+; Data: 141 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list BF of the table 5272
 OamList_B02_52D4_BF::
     db $d3, $ef, $00, $80
@@ -8561,6 +10685,13 @@ OamList_B02_52D4_BF::
     db $43, $10, $44, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C0
+; -- cross-references, generated from the code --
+; Data: 129 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C0 of the table 5272
 OamList_B02_52D4_C0::
     db $e4, $e1, $00, $80
@@ -8597,6 +10728,13 @@ OamList_B02_52D4_C0::
     db $44, $fc, $3e, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C1
+; -- cross-references, generated from the code --
+; Data: 153 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C1 of the table 5272
 OamList_B02_52D4_C1::
     db $cb, $ea, $00, $80
@@ -8639,6 +10777,13 @@ OamList_B02_52D4_C1::
     db $4b, $16, $4a, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C2
+; -- cross-references, generated from the code --
+; Data: 141 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C2 of the table 5272
 OamList_B02_52D4_C2::
     db $d7, $e3, $00, $80
@@ -8678,6 +10823,13 @@ OamList_B02_52D4_C2::
     db $47, $13, $44, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C3
+; -- cross-references, generated from the code --
+; Data: 137 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C3 of the table 5272
 OamList_B02_52D4_C3::
     db $da, $e3, $00, $80
@@ -8716,6 +10868,13 @@ OamList_B02_52D4_C3::
     db $4a, $08, $42, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C4
+; -- cross-references, generated from the code --
+; Data: 121 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C4 of the table 5272
 OamList_B02_52D4_C4::
     db $d3, $eb, $00, $80
@@ -8750,6 +10909,13 @@ OamList_B02_52D4_C4::
     db $43, $f2, $3a, $80
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C5
+; -- cross-references, generated from the code --
+; Data: 89 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C5 of the table 5272; C: entry $C5 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_C5::
@@ -8777,6 +10943,13 @@ OamList_B02_52D4_C5::
     db $0b, $f6, $50, $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C6
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C6 of the table 5272
 OamList_B02_52D4_C6::
     db $10, $08, $71, $10
@@ -8785,6 +10958,13 @@ OamList_B02_52D4_C6::
     db $08, $00, $6e, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C7
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C7 of the table 5272
 OamList_B02_52D4_C7::
     db $08, $08, $6b, $10
@@ -8793,6 +10973,13 @@ OamList_B02_52D4_C7::
     db $10, $00, $6c, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C8
+; -- cross-references, generated from the code --
+; Data: 73 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C8 of the table 5272
 OamList_B02_52D4_C8::
     db $f8, $20, $75, $10
@@ -8815,6 +11002,13 @@ OamList_B02_52D4_C8::
     db $f8, $28, $65, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_C9
+; -- cross-references, generated from the code --
+; Data: 73 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list C9 of the table 5272
 OamList_B02_52D4_C9::
     db $f0, $28, $64, $10
@@ -8837,6 +11031,13 @@ OamList_B02_52D4_C9::
     db $f0, $e8, $66, $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_52D4_CA
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_52D4
+; ================================================================================================================
 ; C: OAM list CA of the table 5272
 OamList_B02_52D4_CA::
     db $f0, $e0, $f4, $10
@@ -8846,6 +11047,13 @@ OamList_B02_52D4_CA::
     db $e0, $e0, $f0, $10
     db $80
 
+
+; ================================================================================================================
+; OamPtrTbl_B02_6F2D
+; -- cross-references, generated from the code --
+; Data: 240 bytes
+; Address taken by: Oam_AddMeta_B02_6F2D, Oam_AddMetaTile_B02_6F2D_Dead
+; ================================================================================================================
 ; C: 122 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
 ; Oam_AddMeta_B02_6E4B (00:2464); C: an operand pointing here is paired by the port with a Japanese operand pointing
 ; to the Japanese block; Gold: the international block 02:6F16 with 127 bytes changed ...
@@ -8971,6 +11179,13 @@ OamPtrTbl_B02_6F2D::
     dw OamList_B02_6F2D_76
     dw OamList_B02_6F2D_77
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_00
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 00 of the table 6E4B
 OamList_B02_6F2D_00::
     db $10
@@ -8983,6 +11198,13 @@ OamList_B02_6F2D_00::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_01
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 01 of the table 6E4B
 OamList_B02_6F2D_01::
     db $08
@@ -8995,6 +11217,13 @@ OamList_B02_6F2D_01::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_02
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 02 of the table 6E4B
 OamList_B02_6F2D_02::
     db $18
@@ -9015,6 +11244,13 @@ OamList_B02_6F2D_02::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_03
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 03 of the table 6E4B
 OamList_B02_6F2D_03::
     db $18
@@ -9035,6 +11271,13 @@ OamList_B02_6F2D_03::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_04
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 04 of the table 6E4B
 OamList_B02_6F2D_04::
     db $10
@@ -9047,6 +11290,13 @@ OamList_B02_6F2D_04::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_05
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 05 of the table 6E4B
 OamList_B02_6F2D_05::
     db $10
@@ -9059,6 +11309,13 @@ OamList_B02_6F2D_05::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_06
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 06 of the table 6E4B
 OamList_B02_6F2D_06::
     db $0f
@@ -9071,6 +11328,13 @@ OamList_B02_6F2D_06::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_07
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 07 of the table 6E4B
 OamList_B02_6F2D_07::
     db $10
@@ -9083,6 +11347,13 @@ OamList_B02_6F2D_07::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_08
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 08 of the table 6E4B
 OamList_B02_6F2D_08::
     db $18
@@ -9103,6 +11374,13 @@ OamList_B02_6F2D_08::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_09
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 09 of the table 6E4B
 OamList_B02_6F2D_09::
     db $18
@@ -9123,6 +11401,13 @@ OamList_B02_6F2D_09::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_0A
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 0A of the table 6E4B
 OamList_B02_6F2D_0A::
     db $10
@@ -9143,6 +11428,13 @@ OamList_B02_6F2D_0A::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_0B
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 0B of the table 6E4B
 OamList_B02_6F2D_0B::
     db $10
@@ -9163,6 +11455,13 @@ OamList_B02_6F2D_0B::
     db $50
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_0C
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 0C of the table 6E4B; C: entry $0C of OamPtrTbl_B02_6F2D points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_6F2D_0C::
@@ -9177,6 +11476,13 @@ OamList_B02_6F2D_0C::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_0D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 0D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_0D::
     db $08
@@ -9185,6 +11491,13 @@ OamList_B02_6F2D_0D::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_0E
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 0E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_0E::
     db $08
@@ -9193,6 +11506,13 @@ OamList_B02_6F2D_0E::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_0F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 0F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_0F::
     db $08
@@ -9201,6 +11521,13 @@ OamList_B02_6F2D_0F::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_10
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 10 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_10::
     db $03
@@ -9233,6 +11560,13 @@ OamList_B02_6F2D_10::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_11
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 11 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_11::
     db $fd
@@ -9257,6 +11591,13 @@ OamList_B02_6F2D_11::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_12
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 12 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_12::
     db $f3
@@ -9277,6 +11618,13 @@ OamList_B02_6F2D_12::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_13
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 13 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_13::
     db $f9
@@ -9309,6 +11657,13 @@ OamList_B02_6F2D_13::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_14
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 14 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_14::
     db $fc
@@ -9345,6 +11700,13 @@ OamList_B02_6F2D_14::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_15
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 15 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_15::
     db $fe
@@ -9381,6 +11743,13 @@ OamList_B02_6F2D_15::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_16
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 16 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_16::
     db $02
@@ -9401,6 +11770,13 @@ OamList_B02_6F2D_16::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_17
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 17 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_17::
     db $fd
@@ -9433,6 +11809,13 @@ OamList_B02_6F2D_17::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_18
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 18 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_18::
     db $00
@@ -9445,6 +11828,13 @@ OamList_B02_6F2D_18::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_19
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 19 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_19::
     db $f8
@@ -9461,6 +11851,13 @@ OamList_B02_6F2D_19::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_1A
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 1A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1A::
     db $00
@@ -9473,6 +11870,13 @@ OamList_B02_6F2D_1A::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_1B
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 1B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1B::
     db $00
@@ -9489,6 +11893,13 @@ OamList_B02_6F2D_1B::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_1C
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 1C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1C::
     db $00
@@ -9505,6 +11916,13 @@ OamList_B02_6F2D_1C::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_1D
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 1D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1D::
     db $fa
@@ -9521,6 +11939,13 @@ OamList_B02_6F2D_1D::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_1E
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 1E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1E::
     db $01
@@ -9537,6 +11962,13 @@ OamList_B02_6F2D_1E::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_1F
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 1F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1F::
     db $f7
@@ -9553,6 +11985,13 @@ OamList_B02_6F2D_1F::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_20
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 20 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_20::
     db $fc
@@ -9589,6 +12028,13 @@ OamList_B02_6F2D_20::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_21
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 21 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_21::
     db $fc
@@ -9625,6 +12071,13 @@ OamList_B02_6F2D_21::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_22
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 22 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_22::
     db $fc
@@ -9661,6 +12114,13 @@ OamList_B02_6F2D_22::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_23
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 23 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_23::
     db $00
@@ -9685,6 +12145,13 @@ OamList_B02_6F2D_23::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_24
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 24 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_24::
     db $00
@@ -9709,6 +12176,13 @@ OamList_B02_6F2D_24::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_25
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 25 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_25::
     db $00
@@ -9733,6 +12207,13 @@ OamList_B02_6F2D_25::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_26
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 26 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_26::
     db $08
@@ -9757,6 +12238,13 @@ OamList_B02_6F2D_26::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_27
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 27 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_27::
     db $00
@@ -9781,6 +12269,13 @@ OamList_B02_6F2D_27::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_28
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 28 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_28::
     db $03
@@ -9805,6 +12300,13 @@ OamList_B02_6F2D_28::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_29
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 29 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_29::
     db $fb
@@ -9813,6 +12315,13 @@ OamList_B02_6F2D_29::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_2A
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 2A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2A::
     db $d3
@@ -9845,6 +12354,13 @@ OamList_B02_6F2D_2A::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_2B
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 2B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2B::
     db $d3
@@ -9877,6 +12393,13 @@ OamList_B02_6F2D_2B::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_2C
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 2C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2C::
     db $d3
@@ -9909,6 +12432,13 @@ OamList_B02_6F2D_2C::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_2D
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 2D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2D::
     db $e1
@@ -9921,6 +12451,13 @@ OamList_B02_6F2D_2D::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_2E
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 2E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2E::
     db $df
@@ -9933,6 +12470,13 @@ OamList_B02_6F2D_2E::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_2F
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 2F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2F::
     db $dd
@@ -9945,6 +12489,13 @@ OamList_B02_6F2D_2F::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_30
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 30 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_30::
     db $fc
@@ -9973,6 +12524,13 @@ OamList_B02_6F2D_30::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_31
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 31 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_31::
     db $13
@@ -9997,6 +12555,13 @@ OamList_B02_6F2D_31::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_32
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 32 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_32::
     db $20
@@ -10037,6 +12602,13 @@ OamList_B02_6F2D_32::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_33
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 33 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_33::
     db $20
@@ -10077,6 +12649,13 @@ OamList_B02_6F2D_33::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_34
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 34 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_34::
     db $20
@@ -10117,6 +12696,13 @@ OamList_B02_6F2D_34::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_35
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 35 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_35::
     db $09
@@ -10157,6 +12743,13 @@ OamList_B02_6F2D_35::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_36
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 36 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_36::
     db $f9
@@ -10197,6 +12790,13 @@ OamList_B02_6F2D_36::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_37
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 37 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_37::
     db $09
@@ -10237,6 +12837,13 @@ OamList_B02_6F2D_37::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_38
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 38 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_38::
     db $09
@@ -10277,6 +12884,13 @@ OamList_B02_6F2D_38::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_39
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 39 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_39::
     db $09
@@ -10317,6 +12931,13 @@ OamList_B02_6F2D_39::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_3A
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 3A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3A::
     db $0b
@@ -10341,6 +12962,13 @@ OamList_B02_6F2D_3A::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_3B
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 3B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3B::
     db $03
@@ -10365,6 +12993,13 @@ OamList_B02_6F2D_3B::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_3C
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 3C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3C::
     db $fe
@@ -10389,6 +13024,13 @@ OamList_B02_6F2D_3C::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_3D
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 3D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3D::
     db $fa
@@ -10413,6 +13055,13 @@ OamList_B02_6F2D_3D::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_3E
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 3E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3E::
     db $fb
@@ -10437,6 +13086,13 @@ OamList_B02_6F2D_3E::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_3F
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 3F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3F::
     db $fb
@@ -10461,6 +13117,13 @@ OamList_B02_6F2D_3F::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_40
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 40 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_40::
     db $02
@@ -10485,6 +13148,13 @@ OamList_B02_6F2D_40::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_41
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 41 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_41::
     db $01
@@ -10509,6 +13179,13 @@ OamList_B02_6F2D_41::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_42
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 42 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_42::
     db $fb
@@ -10529,6 +13206,13 @@ OamList_B02_6F2D_42::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_43
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 43 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_43::
     db $03
@@ -10549,6 +13233,13 @@ OamList_B02_6F2D_43::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_44
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 44 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_44::
     db $fb
@@ -10569,6 +13260,13 @@ OamList_B02_6F2D_44::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_45
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 45 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_45::
     db $fb
@@ -10593,6 +13291,13 @@ OamList_B02_6F2D_45::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_46
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 46 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_46::
     db $08
@@ -10601,6 +13306,13 @@ OamList_B02_6F2D_46::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_47
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 47 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_47::
     db $08
@@ -10609,6 +13321,13 @@ OamList_B02_6F2D_47::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_48
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 48 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_48::
     db $08
@@ -10617,6 +13336,13 @@ OamList_B02_6F2D_48::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_49
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 49 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_49::
     db $08
@@ -10625,6 +13351,13 @@ OamList_B02_6F2D_49::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_4A
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 4A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4A::
     db $08
@@ -10633,6 +13366,13 @@ OamList_B02_6F2D_4A::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_4B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 4B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4B::
     db $08
@@ -10641,6 +13381,13 @@ OamList_B02_6F2D_4B::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_4C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 4C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4C::
     db $08
@@ -10649,6 +13396,13 @@ OamList_B02_6F2D_4C::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_4D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 4D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4D::
     db $08
@@ -10657,6 +13411,13 @@ OamList_B02_6F2D_4D::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_4E
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 4E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4E::
     db $08
@@ -10665,6 +13426,13 @@ OamList_B02_6F2D_4E::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_4F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 4F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4F::
     db $08
@@ -10673,6 +13441,13 @@ OamList_B02_6F2D_4F::
     db $20
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_50
+; -- cross-references, generated from the code --
+; Data: 41 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 50 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_50::
     db $0c
@@ -10717,6 +13492,13 @@ OamList_B02_6F2D_50::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_51
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 51 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_51::
     db $fc
@@ -10769,6 +13551,13 @@ OamList_B02_6F2D_51::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_52
+; -- cross-references, generated from the code --
+; Data: 45 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 52 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_52::
     db $f4
@@ -10817,6 +13606,13 @@ OamList_B02_6F2D_52::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_53
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 53 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_53::
     db $01
@@ -10857,6 +13653,13 @@ OamList_B02_6F2D_53::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_54
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 54 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_54::
     db $0c
@@ -10877,6 +13680,13 @@ OamList_B02_6F2D_54::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_55
+; -- cross-references, generated from the code --
+; Data: 93 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 55 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_55::
     db $18
@@ -10973,6 +13783,13 @@ OamList_B02_6F2D_55::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_56
+; -- cross-references, generated from the code --
+; Data: 93 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 56 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_56::
     db $18
@@ -11069,6 +13886,13 @@ OamList_B02_6F2D_56::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_57
+; -- cross-references, generated from the code --
+; Data: 97 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 57 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_57::
     db $18
@@ -11169,6 +13993,13 @@ OamList_B02_6F2D_57::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_58
+; -- cross-references, generated from the code --
+; Data: 97 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 58 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_58::
     db $18
@@ -11269,6 +14100,13 @@ OamList_B02_6F2D_58::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_59
+; -- cross-references, generated from the code --
+; Data: 93 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 59 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_59::
     db $00
@@ -11365,6 +14203,13 @@ OamList_B02_6F2D_59::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_5A
+; -- cross-references, generated from the code --
+; Data: 93 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 5A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5A::
     db $00
@@ -11461,6 +14306,13 @@ OamList_B02_6F2D_5A::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_5B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 5B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5B::
     db $08
@@ -11469,6 +14321,13 @@ OamList_B02_6F2D_5B::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_5C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 5C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5C::
     db $08
@@ -11477,6 +14336,13 @@ OamList_B02_6F2D_5C::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_5D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 5D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5D::
     db $08
@@ -11485,6 +14351,13 @@ OamList_B02_6F2D_5D::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_5E
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 5E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5E::
     db $08
@@ -11493,6 +14366,13 @@ OamList_B02_6F2D_5E::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_5F
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 5F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5F::
     db $00
@@ -11517,6 +14397,13 @@ OamList_B02_6F2D_5F::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_60
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 60 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_60::
     db $00
@@ -11541,6 +14428,13 @@ OamList_B02_6F2D_60::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_61
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 61 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_61::
     db $00
@@ -11565,6 +14459,13 @@ OamList_B02_6F2D_61::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_62
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 62 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_62::
     db $fe
@@ -11589,6 +14490,13 @@ OamList_B02_6F2D_62::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_63
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 63 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_63::
     db $08
@@ -11597,6 +14505,13 @@ OamList_B02_6F2D_63::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_64
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 64 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_64::
     db $08
@@ -11605,6 +14520,13 @@ OamList_B02_6F2D_64::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_65
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 65 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_65::
     db $08
@@ -11613,6 +14535,13 @@ OamList_B02_6F2D_65::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_66
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 66 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_66::
     db $08
@@ -11621,6 +14550,13 @@ OamList_B02_6F2D_66::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_67
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 67 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_67::
     db $08
@@ -11629,6 +14565,13 @@ OamList_B02_6F2D_67::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_68
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 68 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_68::
     db $08
@@ -11637,6 +14580,13 @@ OamList_B02_6F2D_68::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_69
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 69 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_69::
     db $08
@@ -11645,6 +14595,13 @@ OamList_B02_6F2D_69::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_6A
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 6A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6A::
     db $08
@@ -11653,6 +14610,13 @@ OamList_B02_6F2D_6A::
     db $30
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_6B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 6B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6B::
     db $08
@@ -11661,6 +14625,13 @@ OamList_B02_6F2D_6B::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_6C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 6C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6C::
     db $08
@@ -11669,6 +14640,13 @@ OamList_B02_6F2D_6C::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_6D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 6D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6D::
     db $08
@@ -11677,6 +14655,13 @@ OamList_B02_6F2D_6D::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_6E
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 6E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6E::
     db $08
@@ -11697,6 +14682,13 @@ OamList_B02_6F2D_6E::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_6F
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 6F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6F::
     db $08
@@ -11713,6 +14705,13 @@ OamList_B02_6F2D_6F::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_70
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 70 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_70::
     db $08
@@ -11741,6 +14740,13 @@ OamList_B02_6F2D_70::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_71
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 71 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_71::
     db $08
@@ -11753,6 +14759,13 @@ OamList_B02_6F2D_71::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_72
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 72 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_72::
     db $08
@@ -11765,6 +14778,13 @@ OamList_B02_6F2D_72::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_73
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 73 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_73::
     db $08
@@ -11789,6 +14809,13 @@ OamList_B02_6F2D_73::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_74
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 74 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_74::
     db $08
@@ -11805,6 +14832,13 @@ OamList_B02_6F2D_74::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_75
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 75 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_75::
     db $08
@@ -11821,6 +14855,13 @@ OamList_B02_6F2D_75::
     db $00
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_76
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 76 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_76::
     db $08
@@ -11829,6 +14870,12 @@ OamList_B02_6F2D_76::
     db $10
     db $80
 
+
+; ================================================================================================================
+; OamList_B02_6F2D_77
+; -- cross-references, generated from the code --
+; Listed in: OamPtrTbl_B02_6F2D
+; ================================================================================================================
 ; C: OAM list 77 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_77::
     db $10

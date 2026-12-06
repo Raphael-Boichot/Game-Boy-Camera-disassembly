@@ -4,10 +4,24 @@
 
 SECTION "ROM Bank $00b", ROMX[$4000], BANK[$b]
 
+
+; ================================================================================================================
+; Gfx_0B_4000_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 1008 tiles (16128 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_0B_4000_Mode05_StampWindow_State06::
     INCBIN "data/bank_0b/Gfx_0B_4000_Mode05_StampWindow_State06.2bpp" ; $4000, 16128 bytes
+
+; ================================================================================================================
+; Gfx_0B_7F00_Mode0A_NameCard_State00
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of Mode0A_State00, Print_LoadItemPicture (06:5626 01:69AA); read in the runs by Copy_DEtoHL;
 ; first read on the screen Mode0A_NameCard_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py

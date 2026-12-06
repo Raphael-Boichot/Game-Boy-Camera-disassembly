@@ -4,17 +4,38 @@
 
 SECTION "ROM Bank $01f", ROMX[$4000], BANK[$1f]
 
+
+; ================================================================================================================
+; Snd_NoiseNR43Tbl
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; Address taken by: DjSnd_StepNoise
+; ================================================================================================================
 ; C: 37 bytes: NR43 value per noise note (bank 0 sound code; README 2.7 $D917)
 Snd_NoiseNR43Tbl::
     db $84, $77, $76, $75, $74, $67, $66, $65, $64, $57, $56, $55, $54, $47, $46, $45
     db $44, $37, $36, $35, $34, $27, $26, $25, $24, $17, $16, $15, $14, $07, $06, $05
     db $04, $03, $02, $01, $00
 
+
+; ================================================================================================================
+; Snd_LengthTbl
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: DjSnd_StepNoise, DjSnd_StepSoundI, DjSnd_StepSoundII, Snd_Trk_NoteOn
+; ================================================================================================================
 ; C: 20 bytes: NR21/NR31 length values (bank 0 sound code)
 Snd_LengthTbl::
     db $3d, $3a, $38, $35, $32, $30, $2d, $2a, $20, $3d, $38, $32, $2a, $26, $20, $14
     db $08, $00, $00, $0f
 
+
+; ================================================================================================================
+; Snd_FreqTbl
+; -- cross-references, generated from the code --
+; Data: 144 bytes
+; Address taken by: DjSnd_StepSoundI, DjSnd_StepSoundII
+; ================================================================================================================
 ; C: 72 words: GB frequency values; C-2 up (music note -> NR13/NR14)
 Snd_FreqTbl::
     dw $002c
@@ -90,6 +111,13 @@ Snd_FreqTbl::
     dw $07dd
     dw $07df
 
+
+; ================================================================================================================
+; Snd_Trk4_InstrTbl
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; Address taken by: Snd_Trk4_NoteOn
+; ================================================================================================================
 ; C: 8 records of 5 bytes (noise instruments for track 4; record 0 is empty)
 Snd_Trk4_InstrTbl::
     db $00, $00, $00, $00, $00
@@ -101,11 +129,25 @@ Snd_Trk4_InstrTbl::
     db $c0, $2b, $00, $00, $1c
     db $80, $4b, $00, $00, $2c
 
+
+; ================================================================================================================
+; Snd_Pad_40F1
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: single byte $80 between the instrument table and the waves. L3 pass 2026-10-26: read in BGB in 26 replay(s) of
 ; the organic corpus, modes 00 08 (roms/jp_rev_a/experiments/l3_names/)
 Snd_Pad_40F1::
     db $80
 
+
+; ================================================================================================================
+; Snd_WaveTbl
+; -- cross-references, generated from the code --
+; Data: 112 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: 7 wave patterns of 16 bytes (instrument wave numbers of op $9D)
 Snd_WaveTbl::
     db $23, $33, $45, $67, $89, $ab, $cd, $ef, $fe, $dc, $ba, $98, $8a, $a8, $32, $10
@@ -116,39 +158,102 @@ Snd_WaveTbl::
     db $87, $66, $65, $55, $54, $44, $43, $32, $22, $11, $11, $66, $61, $11, $66, $66
     db $01, $23, $44, $55, $67, $88, $9a, $bb, $a9, $88, $76, $55, $44, $33, $22, $11
 
+
+; ================================================================================================================
+; Snd_DurTblPool
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pool of duration values; the seven 16-entry duration tables start at $416B; $4176; $4182; $418B; $419B; $41AA;
 ; $41B3 and overlap
 Snd_DurTblPool::
     db $01, $02, $04, $08, $10, $20, $06, $0c, $18
 
+
+; ================================================================================================================
+; Snd_DurTbl_416B
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: duration table (frames per note length) used by songs through header byte 1-2
 Snd_DurTbl_416B::
     db $00, $03, $06, $0c, $18, $30, $09, $12, $24, $04, $08
 
+
+; ================================================================================================================
+; Snd_DurTbl_4176
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: duration table (frames per note length) used by songs through header byte 1-2
 Snd_DurTbl_4176::
     db $02, $04, $08, $10, $20, $40, $0c, $18, $30, $05, $03, $01
 
+
+; ================================================================================================================
+; Snd_DurTbl_4182
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: duration table (frames per note length) used by songs through header byte 1-2
 Snd_DurTbl_4182::
     db $03, $05, $0a, $14, $28, $50, $0f, $1e, $3c
 
+
+; ================================================================================================================
+; Snd_DurTbl_418B
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: duration table (frames per note length) used by songs through header byte 1-2
 Snd_DurTbl_418B::
     db $03, $06, $0c, $18, $30, $60, $12, $24, $48, $08, $10, $02, $01, $04, $16, $78
 
+
+; ================================================================================================================
+; Snd_DurTbl_419B
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: duration table (frames per note length) used by songs through header byte 1-2
 Snd_DurTbl_419B::
     db $03, $07, $0e, $1c, $38, $70, $15, $2a, $54, $09, $12, $02, $01, $09, $05
 
+
+; ================================================================================================================
+; Snd_DurTbl_41AA
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: duration table (frames per note length) used by songs through header byte 1-2
 Snd_DurTbl_41AA::
     db $04, $08, $10, $20, $40, $80, $18, $30, $60
 
+
+; ================================================================================================================
+; Snd_DurTbl_41B3
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: duration table (frames per note length) used by songs through header byte 1-2
 Snd_DurTbl_41B3::
     db $04, $09, $12, $24, $48, $90, $1b, $36, $6c, $0c, $18
 
+
+; ================================================================================================================
+; Snd_ModBaseTbl
+; -- cross-references, generated from the code --
+; Data: 60 bytes
+; Address taken by: DjSnd_StepSoundI, DjSnd_StepSoundII
+; ================================================================================================================
 ; C: 60 bytes: SOUND I modulation base per note (bank 0 sound code; $D907)
 Snd_ModBaseTbl::
     db $f6, $e9, $dd, $d1, $c7, $bc, $b3, $a9, $a1, $99, $91, $8a, $83, $7c, $76, $70
@@ -156,6 +261,13 @@ Snd_ModBaseTbl::
     db $34, $32, $30, $2e, $2c, $2b, $29, $28, $26, $25, $24, $23, $22, $21, $20, $1f
     db $1e, $1d, $1c, $1c, $1b, $1a, $1a, $19, $19, $18, $18, $17
 
+
+; ================================================================================================================
+; Sfx1_InitTbl
+; -- cross-references, generated from the code --
+; Data: 124 bytes
+; Address taken by: Snd_RunSfx1
+; ================================================================================================================
 ; C: 62 words: channel-1 effect init handlers (id 1..$3E)
 Sfx1_InitTbl::
     dw Sfx1_Init_01_KeyLeftRight
@@ -221,6 +333,13 @@ Sfx1_InitTbl::
     dw Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle
     dw Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle
 
+
+; ================================================================================================================
+; Sfx1_StepTbl
+; -- cross-references, generated from the code --
+; Data: 124 bytes
+; Address taken by: Snd_RunSfx1
+; ================================================================================================================
 ; C: 62 words: channel-1 effect step handlers
 Sfx1_StepTbl::
     dw Sfx1_Step_Generic
@@ -286,6 +405,13 @@ Sfx1_StepTbl::
     dw Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle
     dw Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle
 
+
+; ================================================================================================================
+; Sfx3_InitTbl
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Snd_RunSfx3
+; ================================================================================================================
 ; C: 10 words: channel-3 effect init handlers
 Sfx3_InitTbl::
     dw Sfx3_Init_01_MainMenuShoot
@@ -299,6 +425,13 @@ Sfx3_InitTbl::
     dw Sfx3_Init_09_DeleteDialogSecond
     dw Sfx3_Init_05_0A
 
+
+; ================================================================================================================
+; Sfx3_StepTbl
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Snd_RunSfx3
+; ================================================================================================================
 ; C: 10 words: channel-3 effect step handlers
 Sfx3_StepTbl::
     dw Sfx3_Step_01_MainMenuShoot
@@ -312,6 +445,13 @@ Sfx3_StepTbl::
     dw Sfx3_Step_09_DeleteDialogSecond
     dw Sfx3_Step_05_0A
 
+
+; ================================================================================================================
+; Sfx4_InitTbl
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; Address taken by: Snd_RunSfx4
+; ================================================================================================================
 ; C: 18 words: channel-4 effect init handlers
 Sfx4_InitTbl::
     dw Sfx4_Init_01_StampCommit
@@ -333,6 +473,13 @@ Sfx4_InitTbl::
     dw Sfx4_Init_11_RunFlagHeight
     dw Sfx4_Init_12_MusicSelect
 
+
+; ================================================================================================================
+; Sfx4_StepTbl
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; Address taken by: Snd_RunSfx4
+; ================================================================================================================
 ; C: 18 words: channel-4 effect step handlers
 Sfx4_StepTbl::
     dw Sfx4_Step_01_StampCommit
@@ -354,14 +501,34 @@ Sfx4_StepTbl::
     dw Sfx4_Step_11_RunFlagHeight
     dw Sfx4_Step_12_MusicSelect
 
+
+; ================================================================================================================
+; Sfx1_Data_4362
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: one byte $C9 before the first register block
 Sfx1_Data_4362::
     db $c9
 
+
+; ================================================================================================================
+; Sfx1_Data_4363
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_04_KeyB
+; ================================================================================================================
 ; C: inline register block of effect 04
 Sfx1_Data_4363::
     db $00, $c0, $d0, $20, $85
 
+
+; ================================================================================================================
+; Sfx1_Init_04_KeyB
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 04 (table $41FA). Named after the caller of its id (SFX1_KEY_B,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_04_KeyB::
@@ -370,6 +537,14 @@ Sfx1_Init_04_KeyB::
     jp Snd_Sfx_Start                              ; $436D
 
 
+
+; ================================================================================================================
+; Sfx1_IsRunning26
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill, Sfx1_Init_0C_SpaceFeverEnemyKill,
+;     Sfx1_Init_0E_ChooseD
+; Reads: wSndSfx1
+; ================================================================================================================
 ; C: Z when the running channel-1 effect is $26; callers refuse to cut it
 Sfx1_IsRunning26::
     ld a, [wSndSfx1 + $1]                         ; $4370
@@ -379,10 +554,23 @@ Sfx1_IsRunning26::
     ret                                           ; $4376
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4377
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_3B_EraseAnim
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4377::
     db $1e, $00, $7b, $ff, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_3B_EraseAnim
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 3B (table $41FA). Named after the caller of its id (SFX1_ERASE_ANIM,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_3B_EraseAnim::
@@ -391,6 +579,14 @@ Sfx1_Init_3B_EraseAnim::
     jp Snd_Sfx_Start                              ; $4381
 
 
+
+; ================================================================================================================
+; Sfx1_Step_3B_EraseAnim
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Writes: wSndSfx4
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 3B (table $4276). Named after the caller of its id (SFX1_ERASE_ANIM,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_3B_EraseAnim::
@@ -403,11 +599,24 @@ Sfx1_Step_3B_EraseAnim::
     jp Sfx1_Stop                                  ; $438E
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4391
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_28_Shutter, Sfx1_Step_28_Shutter
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4391::
     db $00, $fa, $f0, $a2, $c7
     db $00, $d0, $f0, $d1, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_28_Shutter
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of id 28: the shutter sound (owner, by ear: sure)
 Sfx1_Init_28_Shutter::
     ld a, $06                                     ; $439B
@@ -415,6 +624,14 @@ Sfx1_Init_28_Shutter::
     jp Snd_Sfx_Start                              ; $43A0
 
 
+
+; ================================================================================================================
+; Sfx1_Step_28_Shutter
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of id 28: the shutter sound
 Sfx1_Step_28_Shutter::
     call Snd_Sfx_TickCounter                      ; $43A3
@@ -431,11 +648,24 @@ Sfx1_Step_28_Shutter::
     jp Snd_Sfx_LoadNR1x                           ; $43B5
 
 
+
+; ================================================================================================================
+; Sfx1_Data_43B8
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_2A_ChooseC, Sfx1_Step_2A_ChooseC
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_43B8::
     db $00, $f8, $f0, $f2, $c6
     db $00, $c0, $a9, $f8, $c5
 
+
+; ================================================================================================================
+; Sfx1_Init_2A_ChooseC
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 2A (table $41FA). Named after the caller of its id (SFX1_CHOOSE_C,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_2A_ChooseC::
@@ -444,6 +674,14 @@ Sfx1_Init_2A_ChooseC::
     jp Snd_Sfx_Start                              ; $43C7
 
 
+
+; ================================================================================================================
+; Sfx1_Step_2A_ChooseC
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 2A (table $4276). Named after the caller of its id (SFX1_CHOOSE_C,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_2A_ChooseC::
@@ -461,10 +699,23 @@ Sfx1_Step_2A_ChooseC::
     jp Snd_Sfx_LoadNR1x                           ; $43DC
 
 
+
+; ================================================================================================================
+; Sfx1_Data_43DF
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_24_LoopTone, Sfx1_Step_24_LoopTone
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_43DF::
     db $3e, $80, $d0, $70, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_24_LoopTone
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of id 24: loads one note (duty 50 %, constant volume $D, hardware sweep $3E down,
 ; start pitch $770 = about 910 Hz) and sets the step limit to 21 frames. Role read from the code and checked in BGB (a
 ; 45 s recording, 130 notes, no end): the step handler 1F:43EC reloads ...
@@ -474,6 +725,13 @@ Sfx1_Init_24_LoopTone::
     jp Snd_Sfx_Start                              ; $43E9
 
 
+
+; ================================================================================================================
+; Sfx1_Step_24_LoopTone
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of id 24: every 21 frames it reloads the note of 1F:43DF into NR10-NR14 (a
 ; retrigger of the same falling tone) and does not call Sfx1_Stop, so the tone loops (BGB, 45 s). No request of id $24
 ; in either ROM (all 334 JP call sites of Snd_Sfx1 and the international ones ...
@@ -486,11 +744,24 @@ Sfx1_Step_24_LoopTone::
     jp Snd_Sfx_LoadNR1x                           ; $43F4
 
 
+
+; ================================================================================================================
+; Sfx1_Data_43F7
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_1E_26_Choose_SpaceFeverBossDeath, Sfx1_Step_26_SpaceFeverBossDeath
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_43F7::
     db $4c, $c0, $50, $aa, $87
     db $44, $00, $a0, $70, $86
 
+
+; ================================================================================================================
+; Sfx1_Init_1E_26_Choose_SpaceFeverBossDeath
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 1E 26 (table $41FA). Owner (review page, 2026-10-13, by ear): sfx1 26: used
 ; - boss death in space fever; the name BossHit comes from the caller SpaceFever_BossHit (id 26); name kept, the
 ; sounds agree on Space Fever. Requested 12 times from frame 2799 in the ...
@@ -500,6 +771,15 @@ Sfx1_Init_1E_26_Choose_SpaceFeverBossDeath::
     jp Snd_Sfx_Start                              ; $4406
 
 
+
+; ================================================================================================================
+; Sfx1_Step_26_SpaceFeverBossDeath
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Writes: wSndSfx4
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 26 (table $4276). Named after the caller of its id
 ; (SFX1_SPACE_FEVER_BOSS_DEATH, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -524,11 +804,24 @@ jr_01f_4421:
     jp Snd_Sfx_LoadNR1x                           ; $4424
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4427
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_25_SpaceFeverStart, Sfx1_Step_25_SpaceFeverStart
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4427::
     db $25, $00, $5a, $70, $86
     db $3b, $00, $8a, $88, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_25_SpaceFeverStart
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 25 (table $41FA). Named after the caller of its id (SFX1_SPACE_FEVER_START,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_25_SpaceFeverStart::
@@ -537,6 +830,14 @@ Sfx1_Init_25_SpaceFeverStart::
     jp Snd_Sfx_Start                              ; $4436
 
 
+
+; ================================================================================================================
+; Sfx1_Step_25_SpaceFeverStart
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 25 (table $4276). Named after the caller of its id (SFX1_SPACE_FEVER_START,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_25_SpaceFeverStart::
@@ -558,10 +859,23 @@ jr_01f_444c:
     jp Snd_Sfx_LoadNR1x                           ; $444F
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4452
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_27_SpaceFeverWave0End
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4452::
     db $00, $00, $11, $70, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_27_SpaceFeverWave0End
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 27 (table $41FA). Named after the caller of its id
 ; (SFX1_SPACE_FEVER_WAVE0_END, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -571,10 +885,25 @@ Sfx1_Init_27_SpaceFeverWave0End::
     jp Snd_Sfx_Start                              ; $445C
 
 
+
+; ================================================================================================================
+; Sfx1_Data_445F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_0E_ChooseD
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_445F::
     db $00, $80, $e0, $01, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_0E_ChooseD
+; -- cross-references, generated from the code --
+; Calls: Sfx1_IsRunning26
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0E (table $41FA). Named after the caller of its id (SFX1_CHOOSE_D,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_0E_ChooseD::
@@ -588,6 +917,13 @@ Sfx1_Init_0E_ChooseD::
     jp Snd_Sfx_Start                              ; $4472
 
 
+
+; ================================================================================================================
+; Sfx1_Step_0E_ChooseD
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 0E (table $4276). Named after the caller of its id (SFX1_CHOOSE_D,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_0E_ChooseD::
@@ -611,11 +947,24 @@ jr_01f_448a:
     ret                                           ; $448E
 
 
+
+; ================================================================================================================
+; Sfx1_Data_448F
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_1A, Sfx1_Step_1A_1E_HotspotSound07_Choose
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_448F::
     db $00, $00, $99, $4e, $86
     db $00, $00, $aa, $b5, $86
 
+
+; ================================================================================================================
+; Sfx1_Init_1A
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 1A (table $41FA)
 Sfx1_Init_1A::
     ld a, $05                                     ; $4499
@@ -623,6 +972,14 @@ Sfx1_Init_1A::
     jp Snd_Sfx_Start                              ; $449E
 
 
+
+; ================================================================================================================
+; Sfx1_Step_1A_1E_HotspotSound07_Choose
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 1A 1E (table $4276). Named after the caller of its ids
 ; (SFX1_HOTSPOT_SOUND_07, SFX1_CHOOSE, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function /
 ; caller, not by ear).
@@ -649,11 +1006,24 @@ jr_01f_44ba:
     jp Snd_Sfx_LoadNR1x                           ; $44BD
 
 
+
+; ================================================================================================================
+; Sfx1_Data_44C0
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_03_KeyA, Sfx1_Step_03_KeyA
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_44C0::
     db $00, $bb, $90, $80, $c7
     db $00, $ba, $a0, $89, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_03_KeyA
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 03 (table $41FA). Named after the caller of its id (SFX1_KEY_A,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_03_KeyA::
@@ -662,6 +1032,14 @@ Sfx1_Init_03_KeyA::
     jp Snd_Sfx_Start                              ; $44CF
 
 
+
+; ================================================================================================================
+; Sfx1_Step_03_KeyA
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 03 (table $4276). Named after the caller of its id (SFX1_KEY_A,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_03_KeyA::
@@ -685,10 +1063,24 @@ jr_01f_44eb:
     jp Snd_Sfx_LoadNR1x                           ; $44EB
 
 
+
+; ================================================================================================================
+; Sfx1_Data_44EE
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_0B_BeepRefused
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_44EE::
     db $00, $bd, $f0, $dd, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_0B_BeepRefused
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0B (table $41FA). Named after the caller of its id (SFX1_BEEP_REFUSED,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_0B_BeepRefused::
@@ -698,10 +1090,23 @@ Sfx1_Init_0B_BeepRefused::
     ret                                           ; $44FB
 
 
+
+; ================================================================================================================
+; Sfx1_Data_44FC
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_1C
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_44FC::
     db $00, $00, $f0, $20, $81
 
+
+; ================================================================================================================
+; Sfx1_Init_1C
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 1C (table $41FA)
 Sfx1_Init_1C::
     ld a, $16                                     ; $4501
@@ -709,10 +1114,24 @@ Sfx1_Init_1C::
     jp Snd_Sfx_Start                              ; $4506
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4509
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Sfx1_Init_1B_SpaceFeverMenuPickGame, Sfx1_Step_1B_SpaceFeverMenuPickGame
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4509::
     db $9b, $12, $00, $00, $00, $f2, $12, $83
 
+
+; ================================================================================================================
+; Sfx1_Init_1B_SpaceFeverMenuPickGame
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 1B (table $41FA). Named after the caller of its id
 ; (SFX1_SPACE_FEVER_MENU_PICK_GAME, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller,
 ; not by ear).
@@ -724,6 +1143,13 @@ Sfx1_Init_1B_SpaceFeverMenuPickGame::
     jp Snd_Sfx_Start                              ; $451B
 
 
+
+; ================================================================================================================
+; Sfx1_Step_1B_SpaceFeverMenuPickGame
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 1B (table $4276). Named after the caller of its id
 ; (SFX1_SPACE_FEVER_MENU_PICK_GAME, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller,
 ; not by ear).
@@ -736,10 +1162,24 @@ Sfx1_Step_1B_SpaceFeverMenuPickGame::
     ld a, $0c                                     ; $4526
     jr jr_01f_459a                                ; $4528
 
+
+; ================================================================================================================
+; Sfx1_Data_452A
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Sfx1_Step_16_OptionChange
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_452A::
     db $9d, $ac, $c1, $ff, $ac, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_16_OptionChange
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 16 (table $41FA). Named after the caller of its id (SFX1_OPTION_CHANGE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_16_OptionChange::
@@ -750,6 +1190,13 @@ Sfx1_Init_16_OptionChange::
     jp Snd_Sfx_Start                              ; $453A
 
 
+
+; ================================================================================================================
+; Sfx1_Step_16_OptionChange
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 16 (table $4276). Named after the caller of its id (SFX1_OPTION_CHANGE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_16_OptionChange::
@@ -761,10 +1208,25 @@ Sfx1_Step_16_OptionChange::
     ld a, $04                                     ; $4545
     jr jr_01f_459a                                ; $4547
 
+
+; ================================================================================================================
+; Sfx1_Data_4549
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle, Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4549::
     db $ff, $11, $ac, $ff, $11, $00, $00, $00, $f0, $ac, $85
 
+
+; ================================================================================================================
+; Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle
+; -- cross-references, generated from the code --
+; Calls: Snd_StopSong
+; Writes: wSndSfx1, wSndSfx4
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 3C 3D 3E (table $41FA). Owner (review page, 2026-10-13, by ear): sfx1 3D:
 ; used - death in Ball or Space fever; ids 3D and 3E share this handler; owner for 3E: death in Ball or space fever
 ; (used). Named after the caller of its ids ...
@@ -779,6 +1241,13 @@ Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle::
     jp Snd_Sfx_Start                              ; $4566
 
 
+
+; ================================================================================================================
+; Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 3C 3D 3E (table $4276). Named after the caller of its ids
 ; (SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE, SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3D,
 ; SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3E, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by ...
@@ -791,10 +1260,24 @@ Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle::
     ld a, $14                                     ; $4571
     jr jr_01f_459a                                ; $4573
 
+
+; ================================================================================================================
+; Sfx1_Data_4575
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Address taken by: Sfx1_Init_16_OptionChange, Sfx1_Init_17, Sfx1_Step_17
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4575::
     db $00, $80, $00, $ff, $87, $21, $90, $21, $90, $21, $90, $21, $90, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_17
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 17 (table $41FA)
 Sfx1_Init_17::
     ld a, $87                                     ; $4583
@@ -804,6 +1287,16 @@ Sfx1_Init_17::
     jp Snd_Sfx_Start                              ; $458D
 
 
+
+; ================================================================================================================
+; Sfx1_Step_17
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Reads: wSndSfx1
+; Writes: wSndSfx1
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 17 (table $4276)
 Sfx1_Step_17::
     call Snd_Sfx_TickCounter                      ; $4590
@@ -833,11 +1326,24 @@ jr_01f_459a:
     ret                                           ; $45B6
 
 
+
+; ================================================================================================================
+; Sfx1_Data_45B7
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_29_ChooseB, Sfx1_Step_29_ChooseB
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_45B7::
     db $00, $00, $a9, $8e, $86
     db $00, $00, $ba, $f5, $86
 
+
+; ================================================================================================================
+; Sfx1_Init_29_ChooseB
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 29 (table $41FA). Named after the caller of its id (SFX1_CHOOSE_B,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_29_ChooseB::
@@ -846,6 +1352,14 @@ Sfx1_Init_29_ChooseB::
     jp Snd_Sfx_Start                              ; $45C6
 
 
+
+; ================================================================================================================
+; Sfx1_Step_29_ChooseB
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 29 (table $4276). Named after the caller of its id (SFX1_CHOOSE_B,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_29_ChooseB::
@@ -871,12 +1385,25 @@ jr_01f_45e2:
     jp Snd_Sfx_LoadNR1x                           ; $45E5
 
 
+
+; ================================================================================================================
+; Sfx1_Data_45E8
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_05_KeyStart, Sfx1_Step_05_KeyStart
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_45E8::
     db $00, $80, $e1, $ac, $c7
     db $00, $80, $e1, $c1, $c7
     db $00, $80, $e1, $d6, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_05_KeyStart
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 05 (table $41FA). Named after the caller of its id (SFX1_KEY_START,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_05_KeyStart::
@@ -885,6 +1412,14 @@ Sfx1_Init_05_KeyStart::
     jp Snd_Sfx_Start                              ; $45FC
 
 
+
+; ================================================================================================================
+; Sfx1_Step_05_KeyStart
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 05 (table $4276). Named after the caller of its id (SFX1_KEY_START,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_05_KeyStart::
@@ -917,11 +1452,24 @@ jr_01f_4624:
     jp Snd_Sfx_LoadNR1x                           ; $4624
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4627
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; Address taken by: Sfx1_Init_0A_MainMenuPageTurn, Sfx1_Step_0A_MainMenuPageTurn
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4627::
     db $dc, $80, $80, $f0, $c7, $00, $bc, $c0, $b2, $c7, $b2, $a2, $92, $82, $72, $62
     db $52, $42, $32, $22, $11, $01, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_0A_MainMenuPageTurn
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0A (table $41FA). Named after the caller of its id
 ; (SFX1_MAIN_MENU_PAGE_TURN, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -931,6 +1479,14 @@ Sfx1_Init_0A_MainMenuPageTurn::
     jp Snd_Sfx_Start                              ; $4643
 
 
+
+; ================================================================================================================
+; Sfx1_Step_0A_MainMenuPageTurn
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 0A (table $4276). Named after the caller of its id
 ; (SFX1_MAIN_MENU_PAGE_TURN, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -967,11 +1523,24 @@ jr_01f_466a:
     jp Snd_Sfx_LoadNR1x                           ; $466D
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4670
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_02_KeyUpDown, Sfx1_Step_02_KeyUpDown
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4670::
     db $00, $b5, $b0, $44, $c7
     db $00, $b5, $20, $44, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_02_KeyUpDown
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 02 (table $41FA). Named after the caller of its id (SFX1_KEY_UP_DOWN,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_02_KeyUpDown::
@@ -980,6 +1549,14 @@ Sfx1_Init_02_KeyUpDown::
     jp Snd_Sfx_Start                              ; $467F
 
 
+
+; ================================================================================================================
+; Sfx1_Step_02_KeyUpDown
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 02 (table $4276). Named after the caller of its id (SFX1_KEY_UP_DOWN,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_02_KeyUpDown::
@@ -997,10 +1574,23 @@ Sfx1_Step_02_KeyUpDown::
     jp Snd_Sfx_LoadNR1x                           ; $4694
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4697
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_20_StepFast
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4697::
     db $00, $ba, $e0, $90, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_20_StepFast
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 20 (table $41FA). Named after the caller of its id (SFX1_STEP_FAST,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_20_StepFast::
@@ -1009,10 +1599,23 @@ Sfx1_Init_20_StepFast::
     jp Snd_Sfx_Start                              ; $46A1
 
 
+
+; ================================================================================================================
+; Sfx1_Data_46A4
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_21_StepValue
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_46A4::
     db $00, $bc, $b0, $a0, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_21_StepValue
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 21 (table $41FA). Named after the caller of its id (SFX1_STEP_VALUE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_21_StepValue::
@@ -1021,10 +1624,23 @@ Sfx1_Init_21_StepValue::
     jp Snd_Sfx_Start                              ; $46AE
 
 
+
+; ================================================================================================================
+; Sfx1_Data_46B1
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_22_DirectionKey
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_46B1::
     db $00, $bb, $90, $b1, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_22_DirectionKey
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 22 (table $41FA). Named after the caller of its id (SFX1_DIRECTION_KEY,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_22_DirectionKey::
@@ -1033,10 +1649,23 @@ Sfx1_Init_22_DirectionKey::
     jp Snd_Sfx_Start                              ; $46BB
 
 
+
+; ================================================================================================================
+; Sfx1_Data_46BE
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_23_2B_BallPoint
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_46BE::
     db $00, $f9, $f0, $7d, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_23_2B_BallPoint
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 23 2B (table $41FA). Named after the caller of its ids (SFX1_BALL_POINT,
 ; SFX1_BALL_POINT_ALIAS_2B, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -1046,10 +1675,23 @@ Sfx1_Init_23_2B_BallPoint::
     jp Snd_Sfx_Start                              ; $46C8
 
 
+
+; ================================================================================================================
+; Sfx1_Data_46CB
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_01_KeyLeftRight
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_46CB::
     db $00, $ba, $e1, $66, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_01_KeyLeftRight
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 01 (table $41FA). Named after the caller of its id (SFX1_KEY_LEFT_RIGHT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_01_KeyLeftRight::
@@ -1058,10 +1700,23 @@ Sfx1_Init_01_KeyLeftRight::
     jp Snd_Sfx_Start                              ; $46D5
 
 
+
+; ================================================================================================================
+; Sfx1_Data_46D8
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Unused_Sfx1_Init_46DD
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_46D8::
     db $00, $00, $d1, $c1, $87
 
+
+; ================================================================================================================
+; Unused_Sfx1_Init_46DD
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: channel-1 init handler in the id 20-23 series that no table lists (dead)
 Unused_Sfx1_Init_46DD::
     ld a, $10                                     ; $46DD
@@ -1069,6 +1724,13 @@ Unused_Sfx1_Init_46DD::
     jp Snd_Sfx_Start                              ; $46E2
 
 
+
+; ================================================================================================================
+; Sfx1_10_DigitRegs
+; -- cross-references, generated from the code --
+; Data: 80 bytes
+; Address taken by: Sfx1_10_DigitPtr
+; ================================================================================================================
 ; C: 16 jingle digit register blocks of 5 bytes
 Sfx1_10_DigitRegs::
     db $7f, $ae, $e1, $16, $c4
@@ -1088,10 +1750,24 @@ Sfx1_10_DigitRegs::
     db $7f, $ae, $e1, $73, $c7
     db $77, $ae, $e1, $83, $c7
 
+
+; ================================================================================================================
+; Sfx1_10_DigitIdx
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx1_10_DigitPtr
+; ================================================================================================================
 ; C: digit -> block offset
 Sfx1_10_DigitIdx::
     db $00, $05, $0a, $0f, $14, $19, $1e, $23, $28, $2d, $32, $37, $3c, $41, $46, $4b
 
+
+; ================================================================================================================
+; Sfx1_Init_10_TagDigitsJingle
+; -- cross-references, generated from the code --
+; Calls: Sfx1_10_DigitPtr0
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 10 (table $41FA). Named after the caller of its id (SFX1_TAG_DIGITS_JINGLE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_10_TagDigitsJingle::
@@ -1100,6 +1776,14 @@ Sfx1_Init_10_TagDigitsJingle::
     jp Snd_Sfx_Start                              ; $474A
 
 
+
+; ================================================================================================================
+; Sfx1_Step_10_TagDigitsJingle
+; -- cross-references, generated from the code --
+; Calls: Sfx1_10_DigitPtr, Snd_Sfx_TickCounter
+; Takes the address of: wSndDurTabHi, wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 10 (table $4276). Named after the caller of its id (SFX1_TAG_DIGITS_JINGLE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_10_TagDigitsJingle::
@@ -1121,10 +1805,23 @@ Sfx1_Step_10_TagDigitsJingle::
     jp Snd_Sfx_LoadNR1x                           ; $4766
 
 
+
+; ================================================================================================================
+; Sfx1_10_DigitPtr0
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Init_10_TagDigitsJingle
+; Takes the address of: wSndDurTabHi
+; ================================================================================================================
 ; C: HL -> register block for the first jingle digit ($DD03)
 Sfx1_10_DigitPtr0::
     ld hl, wSndDurTabHi                           ; $4769
 
+
+; ================================================================================================================
+; Sfx1_10_DigitPtr
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Step_10_TagDigitsJingle
+; ================================================================================================================
 ; C: HL = $46E5 + $4735[digit at HL] : register block of one jingle digit
 Sfx1_10_DigitPtr::
     ld c, [hl]                                    ; $476C
@@ -1138,10 +1835,24 @@ Sfx1_10_DigitPtr::
     ret                                           ; $477A
 
 
+
+; ================================================================================================================
+; Sfx1_Data_477B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_1F
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_477B::
     db $00, $80, $e2, $60, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_1F
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 1F (table $41FA)
 Sfx1_Init_1F::
     ld a, $06                                     ; $4780
@@ -1154,6 +1865,13 @@ Sfx1_Init_1F::
     ret                                           ; $4790
 
 
+
+; ================================================================================================================
+; Sfx1_Step_Generic
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: shared channel-1 step handler (ids 01 04 07 0B 0C 12 18 1C 1D 1F 20 21 22 23 27 2B 2C 2D 2E 34):
 ; Snd_Sfx_TickCounter until the limit; then the effect stops
 Sfx1_Step_Generic::
@@ -1161,6 +1879,16 @@ Sfx1_Step_Generic::
     and a                                         ; $4794
     ret nz                                        ; $4795
 
+
+; ================================================================================================================
+; Sfx1_Stop
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx1_Step_02_KeyUpDown, Sfx1_Step_03_KeyA, Sfx1_Step_05_KeyStart,
+;     Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill, Sfx1_Step_08_MainMenuPageDown, Sfx1_Step_09_Finish,
+;     Sfx1_Step_0A_MainMenuPageTurn, Sfx1_Step_0E_ChooseD (+ 17 more)
+; Writes: wSndSfx1
+; Takes the address of: wSndTrack1
+; ================================================================================================================
 ; C: channel-1 effect ends: running id 0; NR10=0; NR12=$08; NR14=$80; busy flag off
 Sfx1_Stop::
     xor a                                         ; $4796
@@ -1175,11 +1903,26 @@ Sfx1_Stop::
     ret                                           ; $47A9
 
 
+
+; ================================================================================================================
+; Sfx1_Data_47AA
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill,
+;     Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_47AA::
     db $4b, $80, $e0, $ee, $87
     db $53, $80, $d0, $37, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill
+; -- cross-references, generated from the code --
+; Calls: Sfx1_IsRunning26
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 06 0D (table $41FA). Named after the caller of its ids (SFX1_KEY_SELECT,
 ; SFX1_SPACE_FEVER_BIG_ENEMY_KILL, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller,
 ; not by ear).
@@ -1192,6 +1935,14 @@ Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill::
     jp Snd_Sfx_Start                              ; $47BD
 
 
+
+; ================================================================================================================
+; Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 06 0D (table $4276). Named after the caller of its ids (SFX1_KEY_SELECT,
 ; SFX1_SPACE_FEVER_BIG_ENEMY_KILL, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller,
 ; not by ear).
@@ -1217,11 +1968,24 @@ jr_01f_47d3:
     jp Snd_Sfx_LoadNR1x                           ; $47D6
 
 
+
+; ================================================================================================================
+; Sfx1_Data_47D9
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; Address taken by: Sfx1_Init_09_MainMenuPageUp, Sfx1_Step_09_MainMenuPageUp
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_47D9::
     db $27, $c0, $e0, $80, $87, $90, $80, $70, $60, $50, $40, $00, $90, $80, $70, $60
     db $50, $40, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_09_MainMenuPageUp
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 09 (table $41FA). Named after the caller of its id (SFX1_MAIN_MENU_PAGE_UP,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_09_MainMenuPageUp::
@@ -1230,6 +1994,14 @@ Sfx1_Init_09_MainMenuPageUp::
     jp Snd_Sfx_Start                              ; $47F1
 
 
+
+; ================================================================================================================
+; Sfx1_Step_09_MainMenuPageUp
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 09 (table $4276). Named after the caller of its id (SFX1_MAIN_MENU_PAGE_UP,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_09_MainMenuPageUp::
@@ -1254,6 +2026,13 @@ Sfx1_Step_09_MainMenuPageUp::
     ret                                           ; $4811
 
 
+
+; ================================================================================================================
+; Sfx1_Step_09_Finish
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx1_Step_09_MainMenuPageUp
+; Writes: wSndSfx4
+; ================================================================================================================
 ; C: end of step 09 of the channel-1 effect: $DD78 = 4, then Sfx1_Stop (branch target; code read 2026-10-19)
 Sfx1_Step_09_Finish::
     ld a, SFX4_RUN_HURDLE_HIT                     ; $4812
@@ -1261,10 +2040,24 @@ Sfx1_Step_09_Finish::
     jp Sfx1_Stop                                  ; $4817
 
 
+
+; ================================================================================================================
+; Sfx1_Data_481A
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_14_HotspotSound01
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_481A::
     db $00, $80, $40, $40, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_14_HotspotSound01
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of id 14: hot-spot related (owner, by ear: sure). Named after the caller of its id
 ; (SFX1_HOTSPOT_SOUND_01, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -1276,6 +2069,14 @@ Sfx1_Init_14_HotspotSound01::
     jp Snd_Sfx_Start                              ; $4829
 
 
+
+; ================================================================================================================
+; Sfx1_Step_14_HotspotSound01
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of id 14 (hot spot). Named after the caller of its id (SFX1_HOTSPOT_SOUND_01,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_14_HotspotSound01::
@@ -1294,10 +2095,24 @@ Sfx1_Step_14_HotspotSound01::
     ret                                           ; $483E
 
 
+
+; ================================================================================================================
+; Sfx1_Data_483F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_15_HotspotSound02
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_483F::
     db $00, $80, $40, $60, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_15_HotspotSound02
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of id 15: hot-spot related (owner, by ear: sure). Named after the caller of its id
 ; (SFX1_HOTSPOT_SOUND_02, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -1309,6 +2124,14 @@ Sfx1_Init_15_HotspotSound02::
     jp Snd_Sfx_Start                              ; $484E
 
 
+
+; ================================================================================================================
+; Sfx1_Step_15_HotspotSound02
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of id 15 (hot spot). Named after the caller of its id (SFX1_HOTSPOT_SOUND_02,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_15_HotspotSound02::
@@ -1327,10 +2150,23 @@ Sfx1_Step_15_HotspotSound02::
     ret                                           ; $4863
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4864
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_18
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4864::
     db $9c, $80, $e0, $34, $84
 
+
+; ================================================================================================================
+; Sfx1_Init_18
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 18 (table $41FA)
 Sfx1_Init_18::
     ld a, $09                                     ; $4869
@@ -1338,6 +2174,12 @@ Sfx1_Init_18::
     jp Snd_Sfx_Start                              ; $486E
 
 
+
+; ================================================================================================================
+; Sfx1_Init_12_1D_PanelOpen
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 12 1D (table $41FA). Named after the caller of its ids (SFX1_PANEL_OPEN,
 ; SFX1_PANEL_OPEN_ALIAS_1D, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -1347,11 +2189,25 @@ Sfx1_Init_12_1D_PanelOpen::
     jp Snd_Sfx_Start                              ; $4876
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4879
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_0C_SpaceFeverEnemyKill, Sfx1_Init_12_1D_PanelOpen
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4879::
     db $7e, $c0, $90, $aa, $c7
     db $9e, $00, $d0, $ee, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_0C_SpaceFeverEnemyKill
+; -- cross-references, generated from the code --
+; Calls: Sfx1_IsRunning26
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0C (table $41FA). Named after the caller of its id
 ; (SFX1_SPACE_FEVER_ENEMY_KILL, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -1364,10 +2220,24 @@ Sfx1_Init_0C_SpaceFeverEnemyKill::
     jp Snd_Sfx_Start                              ; $488C
 
 
+
+; ================================================================================================================
+; Sfx1_Data_488F
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_07_MainMenuMove
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_488F::
     db $7f, $c0, $9a, $34, $c4
 
+
+; ================================================================================================================
+; Sfx1_Init_07_MainMenuMove
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 07 (table $41FA). Named after the caller of its id (SFX1_MAIN_MENU_MOVE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_07_MainMenuMove::
@@ -1383,10 +2253,24 @@ Sfx1_Init_07_MainMenuMove::
     ret                                           ; $48A8
 
 
+
+; ================================================================================================================
+; Sfx1_Data_48A9
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_2C
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_48A9::
     db $2f, $e9, $f0, $34, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_2C
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 2C (table $41FA)
 Sfx1_Init_2C::
     ldh a, [rDIV]                                 ; $48AE
@@ -1414,6 +2298,13 @@ Sfx1_Init_2C::
     ld a, $c7                                     ; $48D6
     ldh [rNR14], a                                ; $48D8
 
+
+; ================================================================================================================
+; Sfx1_InitTail_ClearFlag
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx1_Init_2D, Sfx1_Init_30_RunCelebration, Sfx1_Init_31, Sfx1_Init_32, Sfx1_Init_33
+; Writes: wSndSeqIdx
+; ================================================================================================================
 ; C: shared tail of four channel-1 init routines (callers 4973, 49C3, 4A7B, 4AA2) after Snd_Sfx_Start: clears $DD08
 ; and returns (branch target; code read 2026-10-19)
 Sfx1_InitTail_ClearFlag::
@@ -1422,10 +2313,24 @@ Sfx1_InitTail_ClearFlag::
     ret                                           ; $48DE
 
 
+
+; ================================================================================================================
+; Sfx1_Data_48DF
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Address taken by: Sfx1_Init_2C, Sfx1_Init_2D
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_48DF::
     db $80, $90, $70, $60, $0a, $07, $0f, $0c, $27, $34, $f0, $34, $c7
 
+
+; ================================================================================================================
+; Sfx1_Init_2D
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 2D (table $41FA)
 Sfx1_Init_2D::
     ldh a, [rDIV]                                 ; $48EC
@@ -1440,11 +2345,25 @@ Sfx1_Init_2D::
     ldh [rNR14], a                                ; $4900
     jr Sfx1_InitTail_ClearFlag                    ; $4902
 
+
+; ================================================================================================================
+; Sfx1_Data_4904
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Step_2F
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4904::
     db $59, $83, $ac, $c1, $d6
     db $c1, $ac, $83, $59, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_2F
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 2F (table $41FA). Owner (review page, 2026-10-13, by ear): sfx1 2F: unsure;
 ; listed as the D.J. performance screen SE 4 (05:554D).
 Sfx1_Init_2F::
@@ -1455,6 +2374,16 @@ Sfx1_Init_2F::
     jp Snd_Sfx_Start                              ; $4918
 
 
+
+; ================================================================================================================
+; Sfx1_Step_2F
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Reads: wSndSfx1
+; Writes: wSndSfx1
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 2F (table $4276)
 Sfx1_Step_2F::
     call Snd_Sfx_TickCounter                      ; $491B
@@ -1495,11 +2424,24 @@ jr_01f_4940:
     ld a, $06                                     ; $4950
     jr jr_01f_4930                                ; $4952
 
+
+; ================================================================================================================
+; Sfx1_Data_4954
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: Sfx1_Init_2E, Sfx1_Init_2F
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4954::
     db $00, $b8, $f0, $06, $c7
     db $9c, $80, $f0, $10, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_2E
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 2E (table $41FA)
 Sfx1_Init_2E::
     ld hl, Sfx1_Data_4954 + $5                    ; $495E
@@ -1507,10 +2449,24 @@ Sfx1_Init_2E::
     jp Snd_Sfx_Start                              ; $4963
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4966
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_32
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4966::
     db $6e, $80, $c0, $ff, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_32
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 32 (table $41FA)
 Sfx1_Init_32::
     ld a, $08                                     ; $496B
@@ -1519,6 +2475,14 @@ Sfx1_Init_32::
     jp Sfx1_InitTail_ClearFlag                    ; $4973
 
 
+
+; ================================================================================================================
+; Sfx1_Step_32
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 32 (table $4276)
 Sfx1_Step_32::
     call Snd_Sfx_TickCounter                      ; $4976
@@ -1538,12 +2502,27 @@ Sfx1_Step_32::
     ret                                           ; $498D
 
 
+
+; ================================================================================================================
+; Sfx1_Data_498E
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; Address taken by: Sfx1_Init_33, Sfx1_Step_32
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_498E::
     db $e0, $d0, $c0, $b0, $a0, $90, $80, $c0, $b0, $a0, $90, $80, $70, $60, $a0, $90
     db $80, $70, $60, $50, $40, $90, $80, $70, $60, $50, $40, $30, $70, $60, $50, $40
     db $30, $20, $10, $65, $80, $e0, $20, $85
 
+
+; ================================================================================================================
+; Sfx1_Init_33
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 33 (table $41FA)
 Sfx1_Init_33::
     ld a, $85                                     ; $49B6
@@ -1554,6 +2533,16 @@ Sfx1_Init_33::
     jp Sfx1_InitTail_ClearFlag                    ; $49C3
 
 
+
+; ================================================================================================================
+; Sfx1_Step_33
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Reads: wSndSfx1
+; Writes: wSndSfx1
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 33 (table $4276)
 Sfx1_Step_33::
     call Snd_Sfx_TickCounter                      ; $49C6
@@ -1588,12 +2577,26 @@ jr_01f_49e3:
     ld [wSndSfx1 + $4], a                         ; $49EE
     jr jr_01f_49db                                ; $49F1
 
+
+; ================================================================================================================
+; Sfx1_Data_49F3
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Step_33
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_49F3::
     db $00, $30, $20, $10, $60
     db $50, $40, $a0, $90, $80
     db $d0, $c0, $b0, $e0, $11
 
+
+; ================================================================================================================
+; Sfx1_34_SeqRegs
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; Address taken by: Sfx1_Init_34_SeqStep
+; ================================================================================================================
 ; C: eight 5-byte register blocks of effect $34
 Sfx1_34_SeqRegs::
     db $00, $f3, $f0, $06, $c7
@@ -1605,6 +2608,12 @@ Sfx1_34_SeqRegs::
     db $00, $f3, $f0, $7b, $c7
     db $00, $f3, $f0, $72, $c7
 
+
+; ================================================================================================================
+; Sfx1_34_SeqIdx
+; -- cross-references, generated from the code --
+; Address taken by: Sfx1_Init_34_SeqStep
+; ================================================================================================================
 ; C: step memory $DD08 -> block
 Sfx1_34_SeqIdx::
     db $14, $19, $14, $0f, $0a, $0f, $14, $05, $0a, $0f, $0a, $0f, $14, $14, $19, $14, $0f, $0a, $0f, $14, $05, $14, $0a, $00
@@ -1613,6 +2622,13 @@ jr_01f_4a42:
     xor a                                         ; $4A42
     ld [hl], a                                    ; $4A43
 
+
+; ================================================================================================================
+; Sfx1_Init_34_SeqStep
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSeqIdx
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 34 (table $41FA)
 Sfx1_Init_34_SeqStep::
     ld hl, wSndSeqIdx                             ; $4A44
@@ -1634,6 +2650,13 @@ Sfx1_Init_34_SeqStep::
     jp Snd_Sfx_Start                              ; $4A5E
 
 
+
+; ================================================================================================================
+; Unused_Sfx1_Step_4A61
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: step handler that no table lists (effect $34 uses the generic step; dead)
 Unused_Sfx1_Step_4A61::
     call Snd_Sfx_TickCounter                      ; $4A61
@@ -1643,10 +2666,25 @@ Unused_Sfx1_Step_4A61::
     ret                                           ; $4A68
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4A69
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_30_RunCelebration
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4A69::
     db $00, $80, $b0, $b0, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_30_RunCelebration
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 30 (table $41FA). Named after the caller of its id (SFX1_RUN_CELEBRATION,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_30_RunCelebration::
@@ -1658,6 +2696,14 @@ Sfx1_Init_30_RunCelebration::
     jp Sfx1_InitTail_ClearFlag                    ; $4A7B
 
 
+
+; ================================================================================================================
+; Sfx1_Step_30_RunCelebration
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 30 (table $4276). Named after the caller of its id (SFX1_RUN_CELEBRATION,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_30_RunCelebration::
@@ -1675,10 +2721,25 @@ Sfx1_Step_30_RunCelebration::
     ret                                           ; $4A8F
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4A90
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_31
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4A90::
     db $00, $80, $b0, $60, $87
 
+
+; ================================================================================================================
+; Sfx1_Init_31
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 31 (table $41FA)
 Sfx1_Init_31::
     ld a, $60                                     ; $4A95
@@ -1689,6 +2750,14 @@ Sfx1_Init_31::
     jp Sfx1_InitTail_ClearFlag                    ; $4AA2
 
 
+
+; ================================================================================================================
+; Sfx1_Step_31
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 31 (table $4276)
 Sfx1_Step_31::
     call Snd_Sfx_TickCounter                      ; $4AA5
@@ -1706,12 +2775,26 @@ Sfx1_Step_31::
     ret                                           ; $4AB7
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4AB8
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_38_CursorMove, Sfx1_Step_38_CursorMove
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4AB8::
     db $4d, $80, $f5, $70, $87
     db $e7, $a7, $77, $d7, $87
     db $57, $77, $47, $27, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_38_CursorMove
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 38 (table $41FA). Named after the caller of its id (SFX1_CURSOR_MOVE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_38_CursorMove::
@@ -1722,6 +2805,13 @@ Sfx1_Init_38_CursorMove::
     jp Snd_Sfx_Start                              ; $4AD1
 
 
+
+; ================================================================================================================
+; Sfx1_Step_38_CursorMove
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 38 (table $4276). Named after the caller of its id (SFX1_CURSOR_MOVE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_38_CursorMove::
@@ -1733,12 +2823,26 @@ Sfx1_Step_38_CursorMove::
     jp Sfx1_StepRegTable                          ; $4ADC
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4ADF
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_37_CopyBrowse, Sfx1_Step_37_CopyBrowse
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4ADF::
     db $36, $80, $f5, $e0, $86
     db $e7, $a7, $77, $d7, $87
     db $57, $67, $37, $47, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_37_CopyBrowse
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 37 (table $41FA). Named after the caller of its id (SFX1_COPY_BROWSE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_37_CopyBrowse::
@@ -1749,6 +2853,13 @@ Sfx1_Init_37_CopyBrowse::
     jp Snd_Sfx_Start                              ; $4AF8
 
 
+
+; ================================================================================================================
+; Sfx1_Step_37_CopyBrowse
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 37 (table $4276). Named after the caller of its id (SFX1_COPY_BROWSE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_37_CopyBrowse::
@@ -1759,11 +2870,25 @@ Sfx1_Step_37_CopyBrowse::
     ld hl, Sfx1_Data_4ADF + $5                    ; $4B00
     jr Sfx1_StepRegTable                          ; $4B03
 
+
+; ================================================================================================================
+; Sfx1_Data_4B05
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: Sfx1_Init_39_MenuChoose, Sfx1_Step_39_MenuChoose
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4B05::
     db $4b, $80, $b7, $10, $87, $87, $67, $47, $47, $37, $27, $37, $27, $17, $27, $27
     db $17, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_39_MenuChoose
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 39 (table $41FA). Named after the caller of its id (SFX1_MENU_CHOOSE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_39_MenuChoose::
@@ -1774,6 +2899,13 @@ Sfx1_Init_39_MenuChoose::
     jp Snd_Sfx_Start                              ; $4B21
 
 
+
+; ================================================================================================================
+; Sfx1_Step_39_MenuChoose
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 39 (table $4276). Named after the caller of its id (SFX1_MENU_CHOOSE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_39_MenuChoose::
@@ -1784,12 +2916,26 @@ Sfx1_Step_39_MenuChoose::
     ld hl, Sfx1_Data_4B05 + $5                    ; $4B29
     jr Sfx1_StepRegTable                          ; $4B2C
 
+
+; ================================================================================================================
+; Sfx1_Data_4B2E
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_36_PageStep, Sfx1_Step_36_PageStep
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4B2E::
     db $4e, $00, $f5, $00, $87
     db $e7, $a7, $77, $d7, $87
     db $57, $67, $37, $47, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_36_PageStep
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 36 (table $41FA). Named after the caller of its id (SFX1_PAGE_STEP,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_36_PageStep::
@@ -1800,6 +2946,13 @@ Sfx1_Init_36_PageStep::
     jp Snd_Sfx_Start                              ; $4B47
 
 
+
+; ================================================================================================================
+; Sfx1_Step_36_PageStep
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 36 (table $4276). Named after the caller of its id (SFX1_PAGE_STEP,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_36_PageStep::
@@ -1810,10 +2963,24 @@ Sfx1_Step_36_PageStep::
     ld hl, Sfx1_Data_4B2E + $5                    ; $4B4F
     jr Sfx1_StepRegTable                          ; $4B52
 
+
+; ================================================================================================================
+; Sfx1_Data_4B54
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx1_Init_35_RunJump, Sfx1_Step_35_RunJump
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4B54::
     db $3d, $c0, $f5, $33, $87, $e7, $b7, $a7, $b7, $77, $57, $47, $37, $37, $27, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_35_RunJump
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 35 (table $41FA). Named after the caller of its id (SFX1_RUN_JUMP,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_35_RunJump::
@@ -1824,6 +2991,13 @@ Sfx1_Init_35_RunJump::
     jp Snd_Sfx_Start                              ; $4B6E
 
 
+
+; ================================================================================================================
+; Sfx1_Step_35_RunJump
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 35 (table $4276). Named after the caller of its id (SFX1_RUN_JUMP,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_35_RunJump::
@@ -1833,6 +3007,14 @@ Sfx1_Step_35_RunJump::
 
     ld hl, Sfx1_Data_4B54 + $5                    ; $4B76
 
+
+; ================================================================================================================
+; Sfx1_StepRegTable
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx1_Step_36_PageStep, Sfx1_Step_37_CopyBrowse, Sfx1_Step_38_CursorMove, Sfx1_Step_39_MenuChoose
+; Reads: wSndSfx1
+; Takes the address of: wSndSfx1
+; ================================================================================================================
 ; C: shared step: reads one byte of the table in HL at index $DD64 into NR12 until $00 (then Sfx1_Stop)
 Sfx1_StepRegTable::
     push hl                                       ; $4B79
@@ -1855,6 +3037,13 @@ Sfx1_StepRegTable::
     ret                                           ; $4B91
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4B92
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; Address taken by: Sfx1_Init_0F_SpaceFeverTargetKill, Sfx1_Step_0F_SpaceFeverTargetKill
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4B92::
     db $4c, $c0, $f5, $ee, $87
@@ -1862,6 +3051,12 @@ Sfx1_Data_4B92::
     db $55, $45, $35, $45, $35
     db $35, $35, $25, $25, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_0F_SpaceFeverTargetKill
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0F (table $41FA). Named after the caller of its id
 ; (SFX1_SPACE_FEVER_TARGET_KILL, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller,
 ; not by ear).
@@ -1871,6 +3066,14 @@ Sfx1_Init_0F_SpaceFeverTargetKill::
     jp Snd_Sfx_Start                              ; $4BAB
 
 
+
+; ================================================================================================================
+; Sfx1_Step_0F_SpaceFeverTargetKill
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 0F (table $4276). Named after the caller of its id
 ; (SFX1_SPACE_FEVER_TARGET_KILL, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller,
 ; not by ear).
@@ -1886,12 +3089,25 @@ Sfx1_Step_0F_SpaceFeverTargetKill::
     ld hl, Sfx1_Data_4B92 + $5                    ; $4BBA
     jr jr_01f_4be5                                ; $4BBD
 
+
+; ================================================================================================================
+; Sfx1_Data_4BBF
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; Address taken by: Sfx1_Init_11_Confirm, Sfx1_Step_11_Confirm
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4BBF::
     db $4a, $00, $f2, $90, $87
     db $d3, $b3, $a3, $43, $43
     db $33, $33, $23, $23, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_11_Confirm
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 11 (table $41FA). Named after the caller of its id (SFX1_CONFIRM,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_11_Confirm::
@@ -1900,6 +3116,14 @@ Sfx1_Init_11_Confirm::
     jp Snd_Sfx_Start                              ; $4BD3
 
 
+
+; ================================================================================================================
+; Sfx1_Step_11_Confirm
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 11 (table $4276). Named after the caller of its id (SFX1_CONFIRM,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_11_Confirm::
@@ -1935,11 +3159,24 @@ jr_01f_4bf4:
     jp Sfx1_Stop                                  ; $4BF4
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4BF7
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: Sfx1_Init_13_PanelClose, Sfx1_Step_13_PanelClose
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4BF7::
     db $3b, $80, $f4, $dd, $87, $d2, $b2, $a2, $92, $82, $72, $62, $52, $23, $23, $13
     db $13, $00
 
+
+; ================================================================================================================
+; Sfx1_Init_13_PanelClose
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 13 (table $41FA). Named after the caller of its id (SFX1_PANEL_CLOSE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Init_13_PanelClose::
@@ -1948,6 +3185,14 @@ Sfx1_Init_13_PanelClose::
     jp Snd_Sfx_Start                              ; $4C0E
 
 
+
+; ================================================================================================================
+; Sfx1_Step_13_PanelClose
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 13 (table $4276). Named after the caller of its id (SFX1_PANEL_CLOSE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx1_Step_13_PanelClose::
@@ -1968,11 +3213,24 @@ Sfx1_Step_13_PanelClose::
     ld b, $87                                     ; $4C26
     jr jr_01f_4bec                                ; $4C28
 
+
+; ================================================================================================================
+; Sfx1_Data_4C2A
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; Address taken by: Sfx1_Init_19_3A_ComposeLayoutKey_PickPhoto, Sfx1_Step_19_3A_ComposeLayoutKey_PickPhoto
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4C2A::
     db $3b, $80, $f4, $90, $87, $b2, $a2, $82, $72, $62, $43, $43, $33, $23, $23, $13
     db $00
 
+
+; ================================================================================================================
+; Sfx1_Init_19_3A_ComposeLayoutKey_PickPhoto
+; -- cross-references, generated from the code --
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 19 3A (table $41FA). Named after the caller of its ids
 ; (SFX1_COMPOSE_LAYOUT_KEY, SFX1_PICK_PHOTO, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function
 ; / caller, not by ear).
@@ -1982,6 +3240,14 @@ Sfx1_Init_19_3A_ComposeLayoutKey_PickPhoto::
     jp Snd_Sfx_Start                              ; $4C40
 
 
+
+; ================================================================================================================
+; Sfx1_Step_19_3A_ComposeLayoutKey_PickPhoto
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 19 3A (table $4276). Named after the caller of its ids
 ; (SFX1_COMPOSE_LAYOUT_KEY, SFX1_PICK_PHOTO, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function
 ; / caller, not by ear).
@@ -2003,10 +3269,24 @@ Sfx1_Step_19_3A_ComposeLayoutKey_PickPhoto::
     ld b, $87                                     ; $4C58
     jr jr_01f_4bec                                ; $4C5A
 
+
+; ================================================================================================================
+; Sfx1_Data_4C5C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx1_Init_08_MainMenuPageDown
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4C5C::
     db $00, $00, $5b, $0a, $86
 
+
+; ================================================================================================================
+; Sfx1_Init_08_MainMenuPageDown
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Sfx1_InitTbl
+; ================================================================================================================
 ; C: channel-1 effect init handler of ids 08 (table $41FA). Named after the caller of its id
 ; (SFX1_MAIN_MENU_PAGE_DOWN, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -2018,6 +3298,15 @@ Sfx1_Init_08_MainMenuPageDown::
     jp Snd_Sfx_Start                              ; $4C6C
 
 
+
+; ================================================================================================================
+; Sfx1_Step_08_MainMenuPageDown
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Reads: wSndSfx1
+; Takes the address of: wSndSfx1
+; Listed in: Sfx1_StepTbl
+; ================================================================================================================
 ; C: channel-1 effect step handler of ids 08 (table $4276). Named after the caller of its id
 ; (SFX1_MAIN_MENU_PAGE_DOWN, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -2072,12 +3361,25 @@ jr_01f_4cab:
     jp Snd_Sfx_LoadNR1x                           ; $4CAE
 
 
+
+; ================================================================================================================
+; Sfx1_Data_4CB1
+; -- cross-references, generated from the code --
+; Data: 46 bytes
+; Address taken by: Sfx1_Step_08_MainMenuPageDown, Sfx4_Init_09, Sfx4_Step_09
+; ================================================================================================================
 ; C: inline data of the channel-1 handlers (register block / sequence)
 Sfx1_Data_4CB1::
     db $00, $b9, $72, $9d, $c7, $00, $b9, $92, $a2, $c7, $00, $b9, $c2, $ac, $c7, $00
     db $b9, $e2, $c1, $c7, $3e, $08, $e0, $17, $3e, $80, $e0, $19, $21, $2f, $dd, $cb
     db $be, $c9, $00, $d0, $3a, $80, $2c, $2c, $2f, $2d, $3c, $1c, $2d, $3d
 
+
+; ================================================================================================================
+; Sfx4_Init_09
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 09 (table $431A)
 Sfx4_Init_09::
     ld a, $02                                     ; $4CDF
@@ -2085,6 +3387,14 @@ Sfx4_Init_09::
     jp Snd_Sfx_Start                              ; $4CE4
 
 
+
+; ================================================================================================================
+; Sfx4_Step_09
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 09 (table $433E)
 Sfx4_Step_09::
     call Snd_Sfx_TickCounter                      ; $4CE7
@@ -2109,12 +3419,25 @@ Sfx4_Step_09::
     ret                                           ; $4D06
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4D07
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; Address taken by: Sfx4_Init_05_EraseAnim, Sfx4_Init_06, Sfx4_Step_06, Sfx4_Step_06_LoadNR4x
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4D07::
     db $0c, $0d, $0e, $0f, $1c, $1d, $1e, $1f, $00, $00, $1f, $0b, $80, $00, $f3, $44
     db $80, $00, $e5, $45, $80, $00, $a4, $46, $80, $00, $d3, $44, $80, $00, $04, $08
     db $0c
 
+
+; ================================================================================================================
+; Sfx4_Init_05_EraseAnim
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 05 (table $431A). The name EraseAnim comes from the caller EraseAnim_Run
 ; (04:5165, the only request site); the owner confirmed it on 2026-10-26: the photo erase sound, not a Space Fever II
 ; one (his by-ear guess of 2026-10-13 withdrawn). Named after the caller of ...
@@ -2133,6 +3456,12 @@ Sfx4_Init_05_EraseAnim::
     jp Snd_Sfx_Start                              ; $4D3C
 
 
+
+; ================================================================================================================
+; Sfx4_Init_06
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 06 (table $431A)
 Sfx4_Init_06::
     ld a, $13                                     ; $4D3F
@@ -2140,6 +3469,13 @@ Sfx4_Init_06::
     jp Snd_Sfx_Start                              ; $4D44
 
 
+
+; ================================================================================================================
+; Sfx4_Step_06
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 06 (table $433E)
 Sfx4_Step_06::
     ld hl, wSndSfx4 + $4                          ; $4D47
@@ -2165,6 +3501,13 @@ Sfx4_Step_06::
     ret                                           ; $4D65
 
 
+
+; ================================================================================================================
+; Sfx4_Step_06_LoadNR4x
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx4_Step_06
+; Takes the address of: wSndSfx4
+; ================================================================================================================
 ; C: step 06 of the channel-4 effect when the table value is 0: $DD7D = 1, then Snd_Sfx_LoadNR4x with the data at
 ; $4D14 (branch target; code read 2026-10-19)
 Sfx4_Step_06_LoadNR4x::
@@ -2175,10 +3518,23 @@ Sfx4_Step_06_LoadNR4x::
     jp Snd_Sfx_LoadNR4x                           ; $4D6F
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4D72
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Sfx4_Init_0B, Sfx4_Step_01_StampCommit
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4D72::
     db $00, $e1, $25, $80, $00, $61, $25, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_0B
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 0B (table $431A)
 Sfx4_Init_0B::
     ld a, $18                                     ; $4D7A
@@ -2186,10 +3542,23 @@ Sfx4_Init_0B::
     jp Snd_Sfx_Start                              ; $4D7F
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4D82
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sfx4_Init_01_StampCommit
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4D82::
     db $00, $f1, $25, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_01_StampCommit
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 01 (table $431A). Named after the caller of its id (SFX4_STAMP_COMMIT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Init_01_StampCommit::
@@ -2198,6 +3567,14 @@ Sfx4_Init_01_StampCommit::
     jp Snd_Sfx_Start                              ; $4D8B
 
 
+
+; ================================================================================================================
+; Sfx4_Step_01_StampCommit
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 01 (table $433E). Named after the caller of its id (SFX4_STAMP_COMMIT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Step_01_StampCommit::
@@ -2222,10 +3599,23 @@ jr_01f_4da2:
     jp Snd_Sfx_LoadNR4x                           ; $4DA5
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4DA8
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sfx4_Init_0D
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4DA8::
     db $00, $e3, $16, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_0D
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 0D (table $431A)
 Sfx4_Init_0D::
     ld a, $50                                     ; $4DAC
@@ -2233,10 +3623,23 @@ Sfx4_Init_0D::
     jp Snd_Sfx_Start                              ; $4DB1
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4DB4
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sfx4_Init_0F
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4DB4::
     db $00, $f0, $2e, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_0F
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 0F (table $431A)
 Sfx4_Init_0F::
     ld a, $18                                     ; $4DB8
@@ -2244,6 +3647,13 @@ Sfx4_Init_0F::
     jp Snd_Sfx_Start                              ; $4DBD
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4DC0
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Address taken by: Sfx4_Init_0E, Sfx4_Step_0E
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4DC0::
     db $00, $f0, $08, $80, $09, $0a, $0b, $0c, $0d, $0e, $0f, $1c, $1d, $1e, $1f, $24
@@ -2251,6 +3661,12 @@ Sfx4_Data_4DC0::
     db $65, $66, $67, $74, $75, $76, $77, $84, $85, $86, $87, $94, $95, $96, $97, $a4
     db $00
 
+
+; ================================================================================================================
+; Sfx4_Init_0E
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 0E (table $431A)
 Sfx4_Init_0E::
     ld a, $02                                     ; $4DF1
@@ -2258,6 +3674,14 @@ Sfx4_Init_0E::
     jp Snd_Sfx_Start                              ; $4DF6
 
 
+
+; ================================================================================================================
+; Sfx4_Step_0E
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 0E (table $433E)
 Sfx4_Step_0E::
     call Snd_Sfx_TickCounter                      ; $4DF9
@@ -2270,11 +3694,24 @@ Sfx4_Step_0E::
     ld hl, Sfx4_Data_4DC0 + $4                    ; $4E03
     jr jr_01f_4e36                                ; $4E06
 
+
+; ================================================================================================================
+; Sfx4_Data_4E08
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; Address taken by: Sfx4_Init_07_SpaceFeverFireShots, Sfx4_Step_07_SpaceFeverFireShots
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4E08::
     db $00, $40, $4e, $80, $4c, $3f, $6b, $3d, $3c, $2f, $2e, $2d, $2c, $1f, $1e, $1d
     db $14, $07, $06, $05, $04, $03, $02, $01, $00
 
+
+; ================================================================================================================
+; Sfx4_Init_07_SpaceFeverFireShots
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 07 (table $431A). Named after the caller of its id
 ; (SFX4_SPACE_FEVER_FIRE_SHOTS, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -2284,6 +3721,14 @@ Sfx4_Init_07_SpaceFeverFireShots::
     jp Snd_Sfx_Start                              ; $4E26
 
 
+
+; ================================================================================================================
+; Sfx4_Step_07_SpaceFeverFireShots
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 07 (table $433E). Named after the caller of its id
 ; (SFX4_SPACE_FEVER_FIRE_SHOTS, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -2308,10 +3753,23 @@ jr_01f_4e36:
     ret                                           ; $4E40
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4E41
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Sfx4_Init_0A_LinkChoose
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4E41::
     db $00, $e3, $17, $80, $00, $f4, $64, $c0
 
+
+; ================================================================================================================
+; Sfx4_Init_0A_LinkChoose
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 0A (table $431A). Named after the caller of its id (SFX4_LINK_CHOOSE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Init_0A_LinkChoose::
@@ -2325,6 +3783,13 @@ jr_01f_4e51:
     jp Snd_Sfx_LoadNR4x                           ; $4E54
 
 
+
+; ================================================================================================================
+; Sfx4_Step_0A_LinkChoose
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 0A (table $433E). Named after the caller of its id (SFX4_LINK_CHOOSE,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Step_0A_LinkChoose::
@@ -2340,10 +3805,23 @@ Sfx4_Step_0A_LinkChoose::
     ret                                           ; $4E65
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4E66
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Sfx4_Init_12_MusicSelect, Sfx4_Step_12_MusicSelect
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4E66::
     db $3a, $b4, $14, $c0, $3d, $90, $24, $c0
 
+
+; ================================================================================================================
+; Sfx4_Init_12_MusicSelect
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 12 (table $431A). Named after the caller of its id (SFX4_MUSIC_SELECT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Init_12_MusicSelect::
@@ -2352,6 +3830,14 @@ Sfx4_Init_12_MusicSelect::
     jp Snd_Sfx_Start                              ; $4E73
 
 
+
+; ================================================================================================================
+; Sfx4_Step_12_MusicSelect
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 12 (table $433E). Named after the caller of its id (SFX4_MUSIC_SELECT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Step_12_MusicSelect::
@@ -2376,10 +3862,23 @@ jr_01f_4e89:
     jp Snd_Sfx_LoadNR4x                           ; $4E8C
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4E8F
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; Address taken by: Sfx4_Init_04_RunHurdleHit, Sfx4_Step_04_RunHurdleHit
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4E8F::
     db $00, $a2, $37, $80, $33, $f0, $5f, $c0
 
+
+; ================================================================================================================
+; Sfx4_Init_04_RunHurdleHit
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 04 (table $431A). Named after the caller of its id (SFX4_RUN_HURDLE_HIT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Init_04_RunHurdleHit::
@@ -2388,6 +3887,14 @@ Sfx4_Init_04_RunHurdleHit::
     jp Snd_Sfx_Start                              ; $4E9C
 
 
+
+; ================================================================================================================
+; Sfx4_Step_04_RunHurdleHit
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 04 (table $433E). Named after the caller of its id (SFX4_RUN_HURDLE_HIT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Step_04_RunHurdleHit::
@@ -2412,10 +3919,23 @@ jr_01f_4eb2:
     jp Snd_Sfx_LoadNR4x                           ; $4EB5
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4EB8
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sfx4_Init_11_RunFlagHeight, Sfx4_Step_11_RunFlagHeight
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4EB8::
     db $00, $f1, $34, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_11_RunFlagHeight
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 11 (table $431A). Named after the caller of its id (SFX4_RUN_FLAG_HEIGHT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Init_11_RunFlagHeight::
@@ -2424,6 +3944,14 @@ Sfx4_Init_11_RunFlagHeight::
     jp Snd_Sfx_Start                              ; $4EC1
 
 
+
+; ================================================================================================================
+; Sfx4_Step_11_RunFlagHeight
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 11 (table $433E). Named after the caller of its id (SFX4_RUN_FLAG_HEIGHT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx4_Step_11_RunFlagHeight::
@@ -2441,10 +3969,24 @@ Sfx4_Step_11_RunFlagHeight::
     jp Snd_Sfx_LoadNR4x                           ; $4ED6
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4ED9
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sfx4_Init_08_SpaceFeverPlayerDeath
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4ED9::
     db $00, $f4, $5f, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_08_SpaceFeverPlayerDeath
+; -- cross-references, generated from the code --
+; Calls: Snd_StopSong
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 08 (table $431A). Named after the caller of its id
 ; (SFX4_SPACE_FEVER_PLAYER_DEATH, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller,
 ; not by ear).
@@ -2455,10 +3997,23 @@ Sfx4_Init_08_SpaceFeverPlayerDeath::
     jp Snd_Sfx_Start                              ; $4EE5
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4EE8
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sfx4_Init_02
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4EE8::
     db $00, $74, $5f, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_02
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 02 (table $431A)
 Sfx4_Init_02::
     ld a, $60                                     ; $4EEC
@@ -2466,10 +4021,23 @@ Sfx4_Init_02::
     jp Snd_Sfx_Start                              ; $4EF1
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4EF4
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; Address taken by: Sfx4_Init_0C
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4EF4::
     db $00, $f4, $57, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_0C
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 0C (table $431A)
 Sfx4_Init_0C::
     ld a, $40                                     ; $4EF8
@@ -2477,10 +4045,24 @@ Sfx4_Init_0C::
     jp Snd_Sfx_Start                              ; $4EFD
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4F00
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; Address taken by: Sfx4_Init_03, Sfx4_Init_10
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4F00::
     db $00, $f2, $3c, $80, $2c, $1f, $2e, $4d, $5c, $5d, $4e, $2f, $4f
 
+
+; ================================================================================================================
+; Sfx4_Init_03
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_Start
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 03 (table $431A)
 Sfx4_Init_03::
     ld a, $38                                     ; $4F0D
@@ -2501,10 +4083,23 @@ jr_01f_4f1f:
     ret                                           ; $4F27
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4F28
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4F28::
     db $00, $f2, $1c, $80
 
+
+; ================================================================================================================
+; Sfx4_Init_10
+; -- cross-references, generated from the code --
+; Listed in: Sfx4_InitTbl
+; ================================================================================================================
 ; C: channel-4 effect init handler of ids 10 (table $431A)
 Sfx4_Init_10::
     ld a, $08                                     ; $4F2C
@@ -2512,6 +4107,14 @@ Sfx4_Init_10::
     jp Snd_Sfx_Start                              ; $4F31
 
 
+
+; ================================================================================================================
+; Sfx4_Step_10
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Takes the address of: wSndSfx4
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: channel-4 effect step handler of ids 10 (table $433E)
 Sfx4_Step_10::
     call Snd_Sfx_TickCounter                      ; $4F34
@@ -2530,10 +4133,24 @@ Sfx4_Step_10::
     ld hl, Sfx4_Data_4F4D                         ; $4F48
     jr jr_01f_4f1f                                ; $4F4B
 
+
+; ================================================================================================================
+; Sfx4_Data_4F4D
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: Sfx4_Step_10
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4F4D::
     db $0d, $1d, $0e, $0f, $0b, $1f, $1c, $0a, $1e
 
+
+; ================================================================================================================
+; Sfx4_Step_Generic
+; -- cross-references, generated from the code --
+; Calls: Snd_Sfx_TickCounter
+; Listed in: Sfx4_StepTbl
+; ================================================================================================================
 ; C: shared channel-4 step handler (ids 02 03 05 08 0B 0C 0D 0F): Snd_Sfx_TickCounter until the limit; then the effect
 ; stops
 Sfx4_Step_Generic::
@@ -2541,6 +4158,16 @@ Sfx4_Step_Generic::
     and a                                         ; $4F59
     ret nz                                        ; $4F5A
 
+
+; ================================================================================================================
+; Sfx4_Stop
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx4_Step_01_StampCommit, Sfx4_Step_04_RunHurdleHit, Sfx4_Step_06,
+;     Sfx4_Step_07_SpaceFeverFireShots, Sfx4_Step_09, Sfx4_Step_0A_LinkChoose, Sfx4_Step_10,
+;     Sfx4_Step_11_RunFlagHeight (+ 1 more)
+; Writes: wSndSfx4
+; Takes the address of: wSndTrack4
+; ================================================================================================================
 ; C: channel-4 effect ends: running id 0; NR42=$08; NR44=$80; busy flag off
 Sfx4_Stop::
     xor a                                         ; $4F5B
@@ -2554,10 +4181,25 @@ Sfx4_Stop::
     ret                                           ; $4F6C
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4F6D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx3_Init_07
+; ================================================================================================================
 ; C: inline data of the channel-4 handlers (register block / sequence)
 Sfx4_Data_4F6D::
     db $80, $00, $20, $40, $85
 
+
+; ================================================================================================================
+; Sfx3_Init_07
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51AA
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: channel-3 effect init handler of ids 07 (table $42F2)
 Sfx3_Init_07::
     call Sfx3_Begin_Wave51AA                      ; $4F72
@@ -2570,6 +4212,14 @@ Sfx3_Init_07::
     jp Snd_Sfx_LoadNR3x                           ; $4F86
 
 
+
+; ================================================================================================================
+; Sfx3_StepAdvance
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Step_07
+; Reads: wSndSfx3
+; Takes the address of: wSndSfx3
+; ================================================================================================================
 ; C: channel-3 effect step: counter +1 in $DD74; HL = pointer in $DD75/$DD76
 Sfx3_StepAdvance::
     ld hl, wSndSfx3 + $4                          ; $4F89
@@ -2583,6 +4233,14 @@ Sfx3_StepAdvance::
     ret                                           ; $4F97
 
 
+
+; ================================================================================================================
+; Sfx3_Step_07
+; -- cross-references, generated from the code --
+; Calls: Sfx3_StepAdvance
+; Writes: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: channel-3 effect step handler of ids 07 (table $4306)
 Sfx3_Step_07::
     call Sfx3_StepAdvance                         ; $4F98
@@ -2610,6 +4268,13 @@ jr_01f_4fb7:
     ld bc, $000e                                  ; $4FB7
     jr jr_01f_4fa7                                ; $4FBA
 
+
+; ================================================================================================================
+; Unused_Snd_SetFreeze
+; -- cross-references, generated from the code --
+; Writes: wSndFreeze
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: sets $DD0D (snd_freeze) = 1; no caller
 Unused_Snd_SetFreeze::
     ld a, $01                                     ; $4FBC
@@ -2617,10 +4282,24 @@ Unused_Snd_SetFreeze::
     ret                                           ; $4FC1
 
 
+
+; ================================================================================================================
+; Sfx3_Data_4FC2
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; Address taken by: Sfx3_Init_09_DeleteDialogSecond, Sfx3_Step_09_DeleteDialogSecond
+; ================================================================================================================
 ; C: inline data of the channel-3 handlers (register block / sequence)
 Sfx3_Data_4FC2::
     db $80, $f6, $20, $62, $c7, $4f, $39, $21, $00
 
+
+; ================================================================================================================
+; Sfx3_Step_09_DeleteDialogSecond
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: channel-3 effect step handler of ids 09 (table $4306). Named after the caller of its id
 ; (SFX3_DELETE_DIALOG_SECOND, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -2641,6 +4320,13 @@ Sfx3_Step_09_DeleteDialogSecond::
     ld hl, Sfx3_Data_4FC2 + $5                    ; $4FDC
     jr jr_01f_5009                                ; $4FDF
 
+
+; ================================================================================================================
+; Sfx3_Init_09_DeleteDialogSecond
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51EA
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: channel-3 effect init handler of ids 09 (table $42F2). Named after the caller of its id
 ; (SFX3_DELETE_DIALOG_SECOND, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -2650,10 +4336,24 @@ Sfx3_Init_09_DeleteDialogSecond::
     jp Snd_Sfx_LoadNR3x                           ; $4FE7
 
 
+
+; ================================================================================================================
+; Sfx3_Data_4FEA
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: Sfx3_Init_08_DeleteDialogFirst, Sfx3_Step_08_DeleteDialogFirst
+; ================================================================================================================
 ; C: inline data of the channel-3 handlers (register block / sequence)
 Sfx3_Data_4FEA::
     db $80, $f6, $20, $39, $c7, $59, $83, $9d, $ac, $c1, $00
 
+
+; ================================================================================================================
+; Sfx3_Step_08_DeleteDialogFirst
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: channel-3 effect step handler of ids 08 (table $4306). Named after the caller of its id
 ; (SFX3_DELETE_DIALOG_FIRST, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -2689,6 +4389,13 @@ jr_01f_5009:
     ret                                           ; $501D
 
 
+
+; ================================================================================================================
+; Sfx3_Init_08_DeleteDialogFirst
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51DA
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: channel-3 effect init handler of ids 08 (table $42F2). Named after the caller of its id
 ; (SFX3_DELETE_DIALOG_FIRST, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by
 ; ear).
@@ -2698,10 +4405,24 @@ Sfx3_Init_08_DeleteDialogFirst::
     jp Snd_Sfx_LoadNR3x                           ; $5024
 
 
+
+; ================================================================================================================
+; Sfx3_Data_5027
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx3_Init_02_MainMenuViewArcade, Sfx3_Init_03_SpaceFeverBossHit
+; ================================================================================================================
 ; C: inline data of the channel-3 handlers (register block / sequence)
 Sfx3_Data_5027::
     db $80, $50, $20, $f0, $c6
 
+
+; ================================================================================================================
+; Sfx3_Step_03_SpaceFeverBossHit
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: channel-3 effect step handler of ids 03 (table $4306). Named after the caller of its id
 ; (SFX3_SPACE_FEVER_BOSS_HIT, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -2730,6 +4451,14 @@ jr_01f_5043:
     inc l                                         ; $5043
     jr jr_01f_503e                                ; $5044
 
+
+; ================================================================================================================
+; Sfx3_Init_03_SpaceFeverBossHit
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51CA
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: channel-3 effect init handler of ids 03 (table $42F2). Named after the caller of its id
 ; (SFX3_SPACE_FEVER_BOSS_HIT, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -2741,10 +4470,24 @@ Sfx3_Init_03_SpaceFeverBossHit::
     jp Snd_Sfx_LoadNR3x                           ; $5051
 
 
+
+; ================================================================================================================
+; Sfx3_Data_5054
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: inline data of the channel-3 handlers (register block / sequence)
 Sfx3_Data_5054::
     db $80, $50, $20, $e0, $c7
 
+
+; ================================================================================================================
+; Sfx3_Step_02_MainMenuViewArcade
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: channel-3 effect step handler of ids 02 (table $4306). Named after the caller of its id
 ; (SFX3_MAIN_MENU_VIEW_ARCADE, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -2781,6 +4524,14 @@ jr_01f_507a:
     inc l                                         ; $507A
     jr jr_01f_506e                                ; $507B
 
+
+; ================================================================================================================
+; Sfx3_Init_02_MainMenuViewArcade
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51FA
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: channel-3 effect init handler of ids 02 (table $42F2). Named after the caller of its id
 ; (SFX3_MAIN_MENU_VIEW_ARCADE, sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not
 ; by ear).
@@ -2792,10 +4543,24 @@ Sfx3_Init_02_MainMenuViewArcade::
     jp Snd_Sfx_LoadNR3x                           ; $5088
 
 
+
+; ================================================================================================================
+; Sfx3_Data_508B
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx3_Init_04
+; ================================================================================================================
 ; C: inline data of the channel-3 handlers (register block / sequence)
 Sfx3_Data_508B::
     db $80, $50, $20, $60, $c6
 
+
+; ================================================================================================================
+; Sfx3_Step_04
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: channel-3 effect step handler of ids 04 (table $4306)
 Sfx3_Step_04::
     ld hl, wSndSfx3 + $4                          ; $5090
@@ -2814,6 +4579,12 @@ Sfx3_Step_04::
     inc [hl]                                      ; $50A2
     ld a, [hl]                                    ; $50A3
 
+
+; ================================================================================================================
+; Sfx3_Step_04_WriteNR33
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx3_Step_01_MainMenuShoot
+; ================================================================================================================
 ; C: shared tail of step 04 of the channel-3 effect: writes A to NR33 and returns (branch target; code read
 ; 2026-10-19)
 Sfx3_Step_04_WriteNR33::
@@ -2825,6 +4596,14 @@ jr_01f_50a7:
     ldh a, [rDIV]                                 ; $50A7
     jr Sfx3_Step_04_WriteNR33                     ; $50A9
 
+
+; ================================================================================================================
+; Sfx3_Init_04
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51DA
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: channel-3 effect init handler of ids 04 (table $42F2). Owner (review page, 2026-10-13, by ear): sfx3 04: unsure.
 Sfx3_Init_04::
     call Sfx3_Begin_Wave51DA                      ; $50AB
@@ -2834,10 +4613,24 @@ Sfx3_Init_04::
     jp Snd_Sfx_LoadNR3x                           ; $50B6
 
 
+
+; ================================================================================================================
+; Sfx3_Data_50B9
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx3_Init_01_MainMenuShoot
+; ================================================================================================================
 ; C: inline data of the channel-3 handlers (register block / sequence)
 Sfx3_Data_50B9::
     db $80, $50, $20, $10, $c4
 
+
+; ================================================================================================================
+; Sfx3_Step_01_MainMenuShoot
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: channel-3 effect step handler of ids 01 (table $4306). Named after the caller of its id (SFX3_MAIN_MENU_SHOOT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx3_Step_01_MainMenuShoot::
@@ -2861,6 +4654,14 @@ Sfx3_Step_01_MainMenuShoot::
     jp Sfx3_Step_04_WriteNR33                     ; $50D4
 
 
+
+; ================================================================================================================
+; Sfx3_Init_01_MainMenuShoot
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51FA
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: channel-3 effect init handler of ids 01 (table $42F2). Named after the caller of its id (SFX3_MAIN_MENU_SHOOT,
 ; sound_names_jp.csv; owner rule 2026-10-26: sounds are tagged by function / caller, not by ear).
 Sfx3_Init_01_MainMenuShoot::
@@ -2871,10 +4672,24 @@ Sfx3_Init_01_MainMenuShoot::
     jp Snd_Sfx_LoadNR3x                           ; $50E2
 
 
+
+; ================================================================================================================
+; Sfx3_Data_50E5
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx3_Init_05_0A
+; ================================================================================================================
 ; C: inline data of the channel-3 handlers (register block / sequence)
 Sfx3_Data_50E5::
     db $80, $50, $20, $40, $c5
 
+
+; ================================================================================================================
+; Sfx3_Step_05_0A
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: channel-3 effect step handler of ids 05 0A (table $4306)
 Sfx3_Step_05_0A::
     ld hl, wSndSfx3 + $4                          ; $50EA
@@ -2900,6 +4715,14 @@ jr_01f_5101:
     ret                                           ; $5101
 
 
+
+; ================================================================================================================
+; Sfx3_Init_05_0A
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51EA
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: channel-3 effect init handler of ids 05 0A (table $42F2)
 Sfx3_Init_05_0A::
     call Sfx3_Begin_Wave51EA                      ; $5102
@@ -2909,10 +4732,25 @@ Sfx3_Init_05_0A::
     jp Snd_Sfx_LoadNR3x                           ; $510D
 
 
+
+; ================================================================================================================
+; Sfx3_Data_5110
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx3_Init_06
+; ================================================================================================================
 ; C: inline data of the channel-3 handlers (register block / sequence)
 Sfx3_Data_5110::
     db $80, $80, $20, $23, $c7
 
+
+; ================================================================================================================
+; Sfx3_Init_06
+; -- cross-references, generated from the code --
+; Calls: Sfx3_Begin_Wave51BA, Snd_Sfx_LoadNR3x
+; Writes: wSndSfx3
+; Listed in: Sfx3_InitTbl
+; ================================================================================================================
 ; C: channel-3 effect init handler of ids 06 (table $42F2)
 Sfx3_Init_06::
     call Sfx3_Begin_Wave51BA                      ; $5115
@@ -2929,6 +4767,13 @@ jr_01f_5124:
     inc [hl]                                      ; $5124
     jr jr_01f_511d                                ; $5125
 
+
+; ================================================================================================================
+; Sfx3_Step_06
+; -- cross-references, generated from the code --
+; Takes the address of: wSndSfx3
+; Listed in: Sfx3_StepTbl
+; ================================================================================================================
 ; C: channel-3 effect step handler of ids 06 (table $4306)
 Sfx3_Step_06::
     ld hl, wSndSfx3 + $4                          ; $5127
@@ -2968,6 +4813,16 @@ jr_01f_5140:
 jr_01f_5149:
     jr Sfx3_Stop                                  ; $5149
 
+
+; ================================================================================================================
+; Sfx3_Stop
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx3_Step_01_MainMenuShoot, Sfx3_Step_02_MainMenuViewArcade, Sfx3_Step_03_SpaceFeverBossHit,
+;     Sfx3_Step_04, Sfx3_Step_05_0A, Sfx3_Step_06, Sfx3_Step_07, Sfx3_Step_08_DeleteDialogFirst
+; Reads: wSndTrack3
+; Writes: wSndSfx3
+; Takes the address of: wSndTrack3
+; ================================================================================================================
 ; C: channel-3 effect ends: running id 0; NR30=0; busy flag off; reloads the track-3 wave
 Sfx3_Stop::
     xor a                                         ; $514B
@@ -2981,36 +4836,78 @@ Sfx3_Stop::
     ld h, a                                       ; $515D
     jr jr_01f_518e                                ; $515E
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave51FA
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_01_MainMenuShoot, Sfx3_Init_02_MainMenuViewArcade
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin then loads the wave pattern at $51FA into wave RAM
 Sfx3_Begin_Wave51FA::
     call Sfx3_Begin                               ; $5160
     ld hl, Sfx3_Wave_51FA                         ; $5163
     jr jr_01f_518e                                ; $5166
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave51BA
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_06
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin then loads the wave pattern at $51BA into wave RAM
 Sfx3_Begin_Wave51BA::
     call Sfx3_Begin                               ; $5168
     ld hl, Sfx3_Wave_51BA                         ; $516B
     jr jr_01f_518e                                ; $516E
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave51CA
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_03_SpaceFeverBossHit
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin then loads the wave pattern at $51CA into wave RAM
 Sfx3_Begin_Wave51CA::
     call Sfx3_Begin                               ; $5170
     ld hl, Sfx3_Wave_51CA                         ; $5173
     jr jr_01f_518e                                ; $5176
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave51DA
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_04, Sfx3_Init_08_DeleteDialogFirst
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin then loads the wave pattern at $51DA into wave RAM
 Sfx3_Begin_Wave51DA::
     call Sfx3_Begin                               ; $5178
     ld hl, Sfx3_Wave_51DA                         ; $517B
     jr jr_01f_518e                                ; $517E
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave51EA
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_05_0A, Sfx3_Init_09_DeleteDialogSecond
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin then loads the wave pattern at $51EA into wave RAM
 Sfx3_Begin_Wave51EA::
     call Sfx3_Begin                               ; $5180
     ld hl, Sfx3_Wave_51EA                         ; $5183
     jr jr_01f_518e                                ; $5186
 
+
+; ================================================================================================================
+; Sfx3_Begin_Wave51AA
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_07
+; Calls: Sfx3_Begin
+; ================================================================================================================
 ; C: Sfx3_Begin then loads the wave pattern at $51AA into wave RAM
 Sfx3_Begin_Wave51AA::
     call Sfx3_Begin                               ; $5188
@@ -3020,6 +4917,16 @@ jr_01f_518e:
     jp Snd_LoadWaveRam                            ; $518E
 
 
+
+; ================================================================================================================
+; Sfx3_Begin
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Begin_Wave51AA, Sfx3_Begin_Wave51BA, Sfx3_Begin_Wave51CA, Sfx3_Begin_Wave51DA,
+;     Sfx3_Begin_Wave51EA, Sfx3_Begin_Wave51FA
+; Reads: wSndTmp
+; Writes: wSndSfx3
+; Takes the address of: wSndSfx3, wSndTrack3
+; ================================================================================================================
 ; C: channel-3 SFX start: running id; busy flag on track 3; counters cleared; NR30=0 (DAC off); callers then load a
 ; wave and register block
 Sfx3_Begin::
@@ -3036,30 +4943,84 @@ Sfx3_Begin::
     ret                                           ; $51A9
 
 
+
+; ================================================================================================================
+; Sfx3_Wave_51AA
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx3_Begin_Wave51AA
+; ================================================================================================================
 ; C: 16-byte wave pattern for channel-3 SFX
 Sfx3_Wave_51AA::
     db $a7, $13, $32, $3f, $ab, $cd, $ef, $a7, $f1, $f1, $f1, $f1, $f1, $f1, $49, $b9
 
+
+; ================================================================================================================
+; Sfx3_Wave_51BA
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx3_Begin_Wave51BA
+; ================================================================================================================
 ; C: 16-byte wave pattern for channel-3 SFX
 Sfx3_Wave_51BA::
     db $f1, $00, $f1, $f1, $f1, $f1, $f1, $f1, $77, $77, $77, $77, $71, $00, $a0, $00
 
+
+; ================================================================================================================
+; Sfx3_Wave_51CA
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx3_Begin_Wave51CA
+; ================================================================================================================
 ; C: 16-byte wave pattern for channel-3 SFX
 Sfx3_Wave_51CA::
     db $12, $13, $32, $3f, $89, $cd, $78, $97, $71, $61, $61, $61, $61, $61, $49, $b9
 
+
+; ================================================================================================================
+; Sfx3_Wave_51DA
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx3_Begin_Wave51DA
+; ================================================================================================================
 ; C: 16-byte wave pattern for channel-3 SFX
 Sfx3_Wave_51DA::
     db $00, $00, $98, $76, $54, $32, $10, $91, $f8, $76, $04, $32, $12, $38, $e9, $19
 
+
+; ================================================================================================================
+; Sfx3_Wave_51EA
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx3_Begin_Wave51EA
+; ================================================================================================================
 ; C: 16-byte wave pattern for channel-3 SFX
 Sfx3_Wave_51EA::
     db $34, $34, $00, $23, $23, $34, $34, $30, $00, $00, $00, $00, $00, $00, $e9, $00
 
+
+; ================================================================================================================
+; Sfx3_Wave_51FA
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; Address taken by: Sfx3_Begin_Wave51FA
+; ================================================================================================================
 ; C: 16-byte wave pattern for channel-3 SFX
 Sfx3_Wave_51FA::
     db $12, $34, $56, $f0, $77, $00, $77, $00, $77, $00, $77, $00, $76, $54, $32, $11
 
+
+; ================================================================================================================
+; Snd_Sfx_Start
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Init_07_MainMenuMove, Sfx1_Init_0B_BeepRefused, Sfx1_Init_1F, Sfx1_Init_2C, Sfx1_Init_2D,
+;     Sfx1_Init_30_RunCelebration, Sfx1_Init_31, Sfx1_Init_32 (+ 2 more)
+; Jumped to from: Sfx1_Init_01_KeyLeftRight, Sfx1_Init_02_KeyUpDown, Sfx1_Init_03_KeyA, Sfx1_Init_04_KeyB,
+;     Sfx1_Init_05_KeyStart, Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill, Sfx1_Init_08_MainMenuPageDown,
+;     Sfx1_Init_09_MainMenuPageUp (+ 56 more)
+; Reads: wSndTmp
+; Takes the address of: wSndTrack1, wSndTrack3, wSndTrack4
+; ================================================================================================================
 ; C: starts an SFX: stores the running id ($DD51); counters = 0; sets the busy flag of the channel; loads the register
 ; block at HL
 Snd_Sfx_Start::
@@ -3112,6 +5073,15 @@ jr_01f_523c:
     pop hl                                        ; $5241
     jr Snd_Sfx_LoadNR4x                           ; $5242
 
+
+; ================================================================================================================
+; Snd_Sfx_LoadNR1x
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx1_Step_02_KeyUpDown, Sfx1_Step_03_KeyA, Sfx1_Step_05_KeyStart,
+;     Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill, Sfx1_Step_08_MainMenuPageDown,
+;     Sfx1_Step_0A_MainMenuPageTurn, Sfx1_Step_10_TagDigitsJingle, Sfx1_Step_1A_1E_HotspotSound07_Choose (+ 7
+;     more)
+; ================================================================================================================
 ; C: copies 5 bytes from HL to NR10-NR14
 Snd_Sfx_LoadNR1x::
     push bc                                       ; $5244
@@ -3119,6 +5089,12 @@ Snd_Sfx_LoadNR1x::
     ld b, $05                                     ; $5247
     jr Snd_Sfx_LoadRegs                           ; $5249
 
+
+; ================================================================================================================
+; Unused_Snd_Sfx_LoadNR2x
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX)
 Unused_Snd_Sfx_LoadNR2x::
     push bc                                       ; $524B
@@ -3126,6 +5102,15 @@ Unused_Snd_Sfx_LoadNR2x::
     ld b, $04                                     ; $524E
     jr Snd_Sfx_LoadRegs                           ; $5250
 
+
+; ================================================================================================================
+; Snd_Sfx_LoadNR3x
+; -- cross-references, generated from the code --
+; Called by: Sfx3_Init_06
+; Jumped to from: Sfx3_Init_01_MainMenuShoot, Sfx3_Init_02_MainMenuViewArcade, Sfx3_Init_03_SpaceFeverBossHit,
+;     Sfx3_Init_04, Sfx3_Init_05_0A, Sfx3_Init_07, Sfx3_Init_08_DeleteDialogFirst, Sfx3_Init_09_DeleteDialogSecond
+;     (+ 1 more)
+; ================================================================================================================
 ; C: copies 5 bytes from HL to NR30-NR34
 Snd_Sfx_LoadNR3x::
     push bc                                       ; $5252
@@ -3133,12 +5118,25 @@ Snd_Sfx_LoadNR3x::
     ld b, $05                                     ; $5255
     jr Snd_Sfx_LoadRegs                           ; $5257
 
+
+; ================================================================================================================
+; Snd_Sfx_LoadNR4x
+; -- cross-references, generated from the code --
+; Jumped to from: Sfx4_Init_0A_LinkChoose, Sfx4_Step_01_StampCommit, Sfx4_Step_04_RunHurdleHit,
+;     Sfx4_Step_06_LoadNR4x, Sfx4_Step_11_RunFlagHeight, Sfx4_Step_12_MusicSelect, Snd_Sfx_Start
+; ================================================================================================================
 ; C: copies 4 bytes from HL to NR41-NR44
 Snd_Sfx_LoadNR4x::
     push bc                                       ; $5259
     ld c, $20                                     ; $525A
     ld b, $04                                     ; $525C
 
+
+; ================================================================================================================
+; Snd_Sfx_LoadRegs
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Sfx_LoadNR1x, Snd_Sfx_LoadNR3x, Unused_Snd_Sfx_LoadNR2x
+; ================================================================================================================
 ; C: loop: B bytes from [HL+] to $FF00+C; C++
 Snd_Sfx_LoadRegs::
     ld a, [hl+]                                   ; $525E
@@ -3151,11 +5149,24 @@ Snd_Sfx_LoadRegs::
     ret                                           ; $5265
 
 
+
+; ================================================================================================================
+; Snd_Sfx_InitLookup
+; -- cross-references, generated from the code --
+; Called by: Snd_RunSfx1, Snd_RunSfx3, Snd_RunSfx4
+; Writes: wSndTmp
+; ================================================================================================================
 ; C: parks the request id in $DD51 and falls through into Snd_Sfx_Lookup
 Snd_Sfx_InitLookup::
     inc e                                         ; $5266
     ld [wSndTmp], a                               ; $5267
 
+
+; ================================================================================================================
+; Snd_Sfx_Lookup
+; -- cross-references, generated from the code --
+; Called by: Snd_RequestSong, Snd_RunSfx1, Snd_RunSfx3, Snd_RunSfx4
+; ================================================================================================================
 ; C: HL = table + 2 * (A - 1) -> handler address in HL
 Snd_Sfx_Lookup::
     inc e                                         ; $526A
@@ -3173,6 +5184,14 @@ Snd_Sfx_Lookup::
     ret                                           ; $5278
 
 
+
+; ================================================================================================================
+; Snd_Sfx_TickCounter
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Step_02_KeyUpDown, Sfx1_Step_03_KeyA, Sfx1_Step_05_KeyStart,
+;     Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill, Sfx1_Step_08_MainMenuPageDown,
+;     Sfx1_Step_09_MainMenuPageUp, Sfx1_Step_0A_MainMenuPageTurn, Sfx1_Step_0F_SpaceFeverTargetKill (+ 39 more)
+; ================================================================================================================
 ; C: increments the frame counter at [DE]; Z (A=0) when it reaches the limit at [DE+1] and is reset; called by 47 step
 ; handlers
 Snd_Sfx_TickCounter::
@@ -3193,6 +5212,13 @@ jr_01f_5284:
     ret                                           ; $5285
 
 
+
+; ================================================================================================================
+; Snd_LoadWaveRam
+; -- cross-references, generated from the code --
+; Called by: Snd_Op9D_LoadWaveTrk3
+; Jumped to from: Sfx3_Begin_Wave51AA
+; ================================================================================================================
 ; C: copies 16 bytes from HL to the wave RAM $FF30-$FF3F
 Snd_LoadWaveRam::
     push bc                                       ; $5286
@@ -3210,6 +5236,14 @@ jr_01f_5289:
     ret                                           ; $5292
 
 
+
+; ================================================================================================================
+; Snd_StopSong
+; -- cross-references, generated from the code --
+; Called by: Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle, Sfx4_Init_08_SpaceFeverPlayerDeath, Snd_Song_End
+; Jumped to from: Snd_StopSong_Tail, Unused_Snd_StopEntry
+; Writes: wSndSeqIdx, wSndSong, wSndU09, wSndU0e, wSndU55
+; ================================================================================================================
 ; C: NR51=$FF; song id and sequence variables cleared; no song plays afterwards
 Snd_StopSong::
     ld a, $ff                                     ; $5293
@@ -3223,6 +5257,13 @@ Snd_StopSong::
     ld [wSndU09 + $1], a                          ; $52A6
     ld [wSndSeqIdx], a                            ; $52A9
 
+
+; ================================================================================================================
+; Snd_SilenceChannels
+; -- cross-references, generated from the code --
+; Called by: Snd_SongInit
+; Writes: wSndSfx1, wSndSfx3, wSndSfx4, wSndTrack1, wSndTrack2, wSndTrack3, wSndTrack4
+; ================================================================================================================
 ; C: clears the SFX running ids and the track busy flags; NR12/22/42=$08; NR14/24/44=$80; NR10/NR30=0
 Snd_SilenceChannels::
     xor a                                         ; $52AC
@@ -3247,6 +5288,14 @@ Snd_SilenceChannels::
     ret                                           ; $52D7
 
 
+
+; ================================================================================================================
+; Snd_RunSfx3
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick
+; Calls: Snd_Sfx_InitLookup, Snd_Sfx_Lookup
+; Takes the address of: wSndSfx3
+; ================================================================================================================
 ; C: channel-3 SFX: request $DD70 -> init (table $42F2; ids 1..10); running id $DD71 -> step (table $4306)
 Snd_RunSfx3::
     ld de, wSndSfx3                               ; $52D8
@@ -3276,6 +5325,14 @@ jr_01f_52ea:
     jp hl                                         ; $52F7
 
 
+
+; ================================================================================================================
+; Snd_RunSfx1
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick, Snd_Tick_MusicHold
+; Calls: Snd_Sfx_InitLookup, Snd_Sfx_Lookup
+; Takes the address of: wSndSfx1
+; ================================================================================================================
 ; C: channel-1 SFX: request $DD60 -> init handler (table $41FA; ids 1..$3E); running id $DD61 -> step handler (table
 ; $4276)
 Snd_RunSfx1::
@@ -3306,6 +5363,14 @@ jr_01f_530a:
     jp hl                                         ; $5317
 
 
+
+; ================================================================================================================
+; Snd_RunSfx4
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick
+; Calls: Snd_Sfx_InitLookup, Snd_Sfx_Lookup
+; Takes the address of: wSndSfx4
+; ================================================================================================================
 ; C: channel-4 (noise) SFX: request $DD78 -> init (table $431A; ids 1..18); running id $DD79 -> step (table $433E)
 Snd_RunSfx4::
     ld de, wSndSfx4                               ; $5318
@@ -3335,6 +5400,13 @@ jr_01f_532a:
     jp hl                                         ; $5337
 
 
+
+; ================================================================================================================
+; Snd_Init
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_InitEntry
+; Takes the address of: wSndUnused00
+; ================================================================================================================
 ; C: APU on (NR52=$80; NR50=$77; NR51=$FF) then clears $DD00-$DEFF
 Snd_Init::
     ld a, $80                                     ; $5338
@@ -3358,11 +5430,24 @@ jr_01f_5347:
     ret                                           ; $5352
 
 
+
+; ================================================================================================================
+; Snd_StopSong_Tail
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_RequestSong
+; ================================================================================================================
 ; C: jp Snd_StopSong (target of the $FF "reset" request)
 Snd_StopSong_Tail::
     jp Snd_StopSong                               ; $5353
 
 
+
+; ================================================================================================================
+; Snd_RequestSong
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick_MusicRequest
+; Calls: Snd_Sfx_Lookup, Snd_SongInit
+; ================================================================================================================
 ; C: $FF = stop; 1..$48 = start the song (header via the table at $57C6); other values ignored
 Snd_RequestSong::
     cp $ff                                        ; $5356
@@ -3380,6 +5465,14 @@ Snd_RequestSong::
     jp Snd_PanReset                               ; $536A
 
 
+
+; ================================================================================================================
+; Snd_Tick_MusicHold
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Tick_MusicRequest
+; Calls: Snd_RunSfx1
+; Writes: wSndSfx1, wSndU5e
+; ================================================================================================================
 ; C: request $FE: only the channel-1 SFX runs; the music tick is skipped
 Snd_Tick_MusicHold::
     call Snd_RunSfx1                              ; $536D
@@ -3394,6 +5487,14 @@ Snd_Tick_MusicHold::
     ret                                           ; $537C
 
 
+
+; ================================================================================================================
+; Snd_Tick
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_TickEntry
+; Calls: Snd_RunSfx1, Snd_RunSfx3, Snd_RunSfx4
+; Takes the address of: wSndMusicReq
+; ================================================================================================================
 ; C: per-frame sound handler: music request ($DD68); the three SFX channels; then the music tick
 Snd_Tick::
     push af                                       ; $537D
@@ -3409,6 +5510,14 @@ Snd_Tick::
     call Snd_RunSfx3                              ; $538B
     call Snd_RunSfx4                              ; $538E
 
+
+; ================================================================================================================
+; Snd_Tick_RunMusic
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Tick_MusicRequest
+; Calls: Snd_MusicTick
+; Writes: wSndMusicReq, wSndSfx1, wSndSfx3, wSndSfx4
+; ================================================================================================================
 ; C: runs the music tick; then clears the four request mailboxes
 Snd_Tick_RunMusic::
     call Snd_MusicTick                            ; $5391
@@ -3424,6 +5533,13 @@ Snd_Tick_RunMusic::
     ret                                           ; $53A5
 
 
+
+; ================================================================================================================
+; Snd_Tick_MusicRequest
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Tick
+; Calls: Snd_RequestSong
+; ================================================================================================================
 ; C: music request in $DD68: $FE hold; else Snd_RequestSong
 Snd_Tick_MusicRequest::
     cp $fe                                        ; $53A6
@@ -3432,6 +5548,13 @@ Snd_Tick_MusicRequest::
     call Snd_RequestSong                          ; $53AA
     jr Snd_Tick_RunMusic                          ; $53AD
 
+
+; ================================================================================================================
+; Snd_PanReset
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_RequestSong
+; Writes: wSndU55
+; ================================================================================================================
 ; C: NR51=$FF; $DD55=1 (end of Snd_RequestSong)
 Snd_PanReset::
     ld a, $ff                                     ; $53AF
@@ -3441,6 +5564,14 @@ Snd_PanReset::
     ret                                           ; $53B8
 
 
+
+; ================================================================================================================
+; Unused_Snd_SongPan_Load
+; -- cross-references, generated from the code --
+; Reads: wSndSong
+; Takes the address of: wSndU55
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: loads a 6-byte record at $5856 + 6 * (song - 1) into $DD55..; no caller (UNREFERENCED; README 16.21)
 Unused_Snd_SongPan_Load::
     ld a, [wSndSong]                              ; $53B9
@@ -3487,6 +5618,13 @@ jr_01f_53ca:
     ret                                           ; $53E6
 
 
+
+; ================================================================================================================
+; Unused_Snd_Pan_Step
+; -- cross-references, generated from the code --
+; Takes the address of: wSndU55
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: steps a panning sequence (NR51) from the $DD55 record; no caller (UNREFERENCED)
 Unused_Snd_Pan_Step::
     ld hl, wSndU55                                ; $53E7
@@ -3527,6 +5665,12 @@ jr_01f_540b:
     ret                                           ; $540E
 
 
+
+; ================================================================================================================
+; Snd_Trk_LoadFirstPattern
+; -- cross-references, generated from the code --
+; Called by: Snd_Op00_EndPattern, Snd_SongInit
+; ================================================================================================================
 ; C: DE = [[HL]] .. [[HL]+1]: copies the 2-byte pattern pointer found at the list cursor
 Snd_Trk_LoadFirstPattern::
     ld a, [hl+]                                   ; $540F
@@ -3542,6 +5686,12 @@ Snd_Trk_LoadFirstPattern::
     ret                                           ; $5419
 
 
+
+; ================================================================================================================
+; Snd_Copy2
+; -- cross-references, generated from the code --
+; Called by: Snd_SongInit
+; ================================================================================================================
 ; C: copies two bytes [HL+] -> [DE]; [DE+1]
 Snd_Copy2::
     ld a, [hl+]                                   ; $541A
@@ -3552,6 +5702,15 @@ Snd_Copy2::
     ret                                           ; $541F
 
 
+
+; ================================================================================================================
+; Snd_SongInit
+; -- cross-references, generated from the code --
+; Called by: Snd_RequestSong
+; Calls: Snd_Copy2, Snd_SilenceChannels, Snd_Trk_LoadFirstPattern
+; Writes: wSndTrack1, wSndTrack2, wSndTrack3
+; Takes the address of: wSndTrack1, wSndTrack2, wSndTrack3, wSndTrack4, wSndTranspose
+; ================================================================================================================
 ; C: copies the 11-byte song header: transposition; duration-table pointer; four track list pointers; first pattern
 ; pointers; counters = 1
 Snd_SongInit::
@@ -3600,6 +5759,13 @@ jr_01f_5470:
     ret                                           ; $5482
 
 
+
+; ================================================================================================================
+; Snd_Op9D_LoadWaveTrk3
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Op9D_SetInstrument
+; Calls: Snd_LoadWaveRam
+; ================================================================================================================
 ; C: track 3: DAC off and wave RAM reload from the instrument table
 Snd_Op9D_LoadWaveTrk3::
     push hl                                       ; $5483
@@ -3611,6 +5777,15 @@ Snd_Op9D_LoadWaveTrk3::
     pop hl                                        ; $548C
     jr jr_01f_54bf                                ; $548D
 
+
+; ================================================================================================================
+; Snd_Op9D_SetInstrument
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; Reads: wSndFreeze
+; Takes the address of: wSndCurTrack
+; ================================================================================================================
 ; C: $9D e d c: three operands stored in the track block (duty/envelope/wave); wave RAM reload on track 3
 Snd_Op9D_SetInstrument::
     call Snd_Trk_PtrInc                           ; $548F
@@ -3651,6 +5826,13 @@ jr_01f_54bf:
     jp Snd_Trk_FetchOp                            ; $54C2
 
 
+
+; ================================================================================================================
+; Snd_Trk_PtrInc
+; -- cross-references, generated from the code --
+; Called by: Snd_Op00_LoopList, Snd_Op9B_RepeatBegin, Snd_Op9D_SetInstrument, Snd_Op9E_SetDurTable,
+;     Snd_Op9F_SetTranspose, Snd_Trk_FetchOp, Snd_Trk_NoteOn
+; ================================================================================================================
 ; C: pattern cursor (HL) += 1
 Snd_Trk_PtrInc::
     push de                                       ; $54C5
@@ -3669,6 +5851,12 @@ jr_01f_54cb:
     ret                                           ; $54D0
 
 
+
+; ================================================================================================================
+; Snd_Trk_PtrInc2
+; -- cross-references, generated from the code --
+; Called by: Snd_Op00_EndPattern, Snd_Op00_LoopList
+; ================================================================================================================
 ; C: list cursor (HL) += 2
 Snd_Trk_PtrInc2::
     push de                                       ; $54D1
@@ -3680,6 +5868,13 @@ Snd_Trk_PtrInc2::
     inc de                                        ; $54D7
     jr jr_01f_54cb                                ; $54D8
 
+
+; ================================================================================================================
+; Snd_Trk_FetchByte
+; -- cross-references, generated from the code --
+; Called by: Snd_Op00_LoopList, Snd_Op9B_RepeatBegin, Snd_Op9D_SetInstrument, Snd_Op9E_SetDurTable,
+;     Snd_Op9F_SetTranspose, Snd_Trk_FetchOp
+; ================================================================================================================
 ; C: A = B = [[HL]] (byte at the cursor)
 Snd_Trk_FetchByte::
     ld a, [hl+]                                   ; $54DA
@@ -3695,6 +5890,14 @@ jr_01f_54e1:
     pop hl                                        ; $54E1
     jr Snd_Trk_Skip                               ; $54E2
 
+
+; ================================================================================================================
+; Snd_Trk_Sustain
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_Loop
+; Calls: Snd_Trk_Vibrato
+; Reads: wSndCurTrack, wSndTrack3
+; ================================================================================================================
 ; C: note still running: track 3 volume fix; vibrato call; SFX-busy check
 Snd_Trk_Sustain::
     ld a, [wSndCurTrack]                          ; $54E4
@@ -3730,6 +5933,12 @@ jr_01f_54fb:
     pop hl                                        ; $550C
     call Snd_Trk_Vibrato                          ; $550D
 
+
+; ================================================================================================================
+; Snd_Trk_Skip
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchByte, Snd_Trk_Loop
+; ================================================================================================================
 ; C: track idle: step back to the track base and go to Snd_Trk_Next
 Snd_Trk_Skip::
     dec l                                         ; $5510
@@ -3737,6 +5946,13 @@ Snd_Trk_Skip::
     jp Snd_Trk_Next                               ; $5512
 
 
+
+; ================================================================================================================
+; Snd_Op00_EndPattern
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_LoadFirstPattern, Snd_Trk_PtrInc2
+; ================================================================================================================
 ; C: list cursor += 2; loads the next pattern; word hi $00 ends the whole song; hi $FF loops to the next word
 Snd_Op00_EndPattern::
     dec l                                         ; $5515
@@ -3761,6 +5977,13 @@ jr_01f_551c:
     jp Snd_Trk_NextOp                             ; $552D
 
 
+
+; ================================================================================================================
+; Snd_Op00_LoopList
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Op00_EndPattern
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc, Snd_Trk_PtrInc2
+; ================================================================================================================
 ; C: loop marker: jump back to the address stored after $FFxx
 Snd_Op00_LoopList::
     dec l                                         ; $5530
@@ -3778,6 +6001,14 @@ Snd_Op00_LoopList::
     ld [hl-], a                                   ; $5544
     jr jr_01f_551c                                ; $5545
 
+
+; ================================================================================================================
+; Snd_Song_End
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Op00_EndPattern
+; Calls: Snd_StopSong
+; Takes the address of: wSndSong
+; ================================================================================================================
 ; C: song finished: $DD69=0 then Snd_StopSong
 Snd_Song_End::
     ld hl, wSndSong                               ; $5547
@@ -3786,6 +6017,14 @@ Snd_Song_End::
     ret                                           ; $554F
 
 
+
+; ================================================================================================================
+; Snd_Op9E_SetDurTable
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; Writes: wSndDurTabHi, wSndDurTabLo
+; ================================================================================================================
 ; C: $9E lo hi: duration table pointer -> $DD02/$DD03
 Snd_Op9E_SetDurTable::
     call Snd_Trk_PtrInc                           ; $5550
@@ -3796,6 +6035,14 @@ Snd_Op9E_SetDurTable::
     ld [wSndDurTabHi], a                          ; $555F
     jr jr_01f_556d                                ; $5562
 
+
+; ================================================================================================================
+; Snd_Op9F_SetTranspose
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; Writes: wSndTranspose
+; ================================================================================================================
 ; C: $9F n: transposition -> $DD01
 Snd_Op9F_SetTranspose::
     call Snd_Trk_PtrInc                           ; $5564
@@ -3806,6 +6053,13 @@ jr_01f_556d:
     call Snd_Trk_PtrInc                           ; $556D
     jr Snd_Trk_FetchOp                            ; $5570
 
+
+; ================================================================================================================
+; Snd_Op9B_RepeatBegin
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; ================================================================================================================
 ; C: $9B n: repeat count n; saves the pattern cursor for the matching $9C
 Snd_Op9B_RepeatBegin::
     call Snd_Trk_PtrInc                           ; $5572
@@ -3839,6 +6093,12 @@ Snd_Op9B_RepeatBegin::
     ld [bc], a                                    ; $5593
     jr Snd_Trk_FetchOp                            ; $5594
 
+
+; ================================================================================================================
+; Snd_Op9C_RepeatEnd
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; ================================================================================================================
 ; C: $9C: count -1; jumps back to the saved cursor until the count is 0
 Snd_Op9C_RepeatEnd::
     push hl                                       ; $5596
@@ -3868,6 +6128,14 @@ jr_01f_55af:
     pop hl                                        ; $55AF
     jr jr_01f_556d                                ; $55B0
 
+
+; ================================================================================================================
+; Snd_MusicTick
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick_RunMusic
+; Writes: wSndCurTrack
+; Takes the address of: wSndSong, wSndTrack1
+; ================================================================================================================
 ; C: per-frame music tick: for track 1..4 count down the note; fetch ops until a note
 Snd_MusicTick::
     ld hl, wSndSong                               ; $55B2
@@ -3879,6 +6147,12 @@ Snd_MusicTick::
     ld [wSndCurTrack], a                          ; $55BA
     ld hl, wSndTrack1                             ; $55BD
 
+
+; ================================================================================================================
+; Snd_Trk_Loop
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_Next
+; ================================================================================================================
 ; C: head of the per-track loop
 Snd_Trk_Loop::
     inc l                                         ; $55C0
@@ -3889,11 +6163,25 @@ Snd_Trk_Loop::
     dec [hl]                                      ; $55C6
     jp nz, Snd_Trk_Sustain                        ; $55C7
 
+
+; ================================================================================================================
+; Snd_Trk_NextOp
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Op00_EndPattern
+; ================================================================================================================
 ; C: skips the counter bytes and fetches the next op
 Snd_Trk_NextOp::
     inc l                                         ; $55CA
     inc l                                         ; $55CB
 
+
+; ================================================================================================================
+; Snd_Trk_FetchOp
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Op9B_RepeatBegin, Snd_Op9C_RepeatEnd, Snd_Op9D_SetInstrument, Snd_Op9F_SetTranspose
+; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
+; Takes the address of: wSndDurTabLo
+; ================================================================================================================
 ; C: op dispatch: $00 end of pattern; $9B/$9C repeat; $9D instrument; $9E duration table; $9F transpose; $A0-$AF
 ; duration + note; else note
 Snd_Trk_FetchOp::
@@ -3939,6 +6227,14 @@ Snd_Trk_FetchOp::
     call Snd_Trk_PtrInc                           ; $5607
     call Snd_Trk_FetchByte                        ; $560A
 
+
+; ================================================================================================================
+; Snd_Trk_NoteOn
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_FetchOp
+; Calls: Snd_Trk_PtrInc
+; Reads: wSndCurTrack, wSndTranspose
+; ================================================================================================================
 ; C: note byte in B: frequency lookup (table $4039; transposed); track 4 uses the noise instrument table
 Snd_Trk_NoteOn::
     ld c, b                                       ; $560D
@@ -3994,6 +6290,13 @@ jr_01f_564a:
     pop hl                                        ; $564C
     jr Snd_Trk_WriteHw                            ; $564D
 
+
+; ================================================================================================================
+; Snd_Trk4_NoteOn
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_NoteOn
+; Takes the address of: wSndTrack4
+; ================================================================================================================
 ; C: noise track: copies the 5-byte instrument record at $40C9 + note to $DD46
 Snd_Trk4_NoteOn::
     push hl                                       ; $564F
@@ -4014,6 +6317,13 @@ jr_01f_5657:
     ld b, $00                                     ; $5664
     jr jr_01f_56ac                                ; $5666
 
+
+; ================================================================================================================
+; Snd_Trk_WriteHw
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_NoteOn
+; Reads: wSndCurTrack, wSndSong, wSndTrack3
+; ================================================================================================================
 ; C: writes the frequency / envelope registers of the current track unless an SFX owns the channel
 Snd_Trk_WriteHw::
     push hl                                       ; $5668
@@ -4130,6 +6440,13 @@ jr_01f_56da:
     ld [hl-], a                                   ; $56DD
     dec l                                         ; $56DE
 
+
+; ================================================================================================================
+; Snd_Trk_Next
+; -- cross-references, generated from the code --
+; Jumped to from: Snd_Trk_Skip
+; Takes the address of: wSndCurTrack, wSndTrack1, wSndTrack2, wSndTrack3
+; ================================================================================================================
 ; C: next track (stride $10); after track 4: counters of tracks 1-3 incremented and return
 Snd_Trk_Next::
     ld de, wSndCurTrack                           ; $56DF
@@ -4162,6 +6479,12 @@ jr_01f_56fd:
     inc l                                         ; $5701
     jr jr_01f_56b5                                ; $5702
 
+
+; ================================================================================================================
+; Snd_Vib_Lookup
+; -- cross-references, generated from the code --
+; Called by: Unused_Snd_Vib_Tail
+; ================================================================================================================
 ; C: E = nibble table byte at DE + (B >> 1)
 Snd_Vib_Lookup::
     ld a, b                                       ; $5704
@@ -4173,6 +6496,14 @@ Snd_Vib_Lookup::
     ret                                           ; $570C
 
 
+
+; ================================================================================================================
+; Snd_Trk_Vibrato
+; -- cross-references, generated from the code --
+; Called by: Snd_Trk_Sustain
+; Reads: wSndCurTrack, wSndTmp
+; Writes: wSndTmp
+; ================================================================================================================
 ; C: per-frame frequency modulation of the running note (depth in the low nibble of track byte +6; table $5771)
 Snd_Trk_Vibrato::
     push hl                                       ; $570D
@@ -4217,6 +6548,14 @@ jr_01f_5731:
     cp $01                                        ; $573F
     jr jr_01f_574c                                ; $5741
 
+
+; ================================================================================================================
+; Unused_Snd_Vib_Tail
+; -- cross-references, generated from the code --
+; Calls: Snd_Vib_Lookup
+; Takes the address of: hBootSp
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: dead tail after an unconditional jr in Snd_Trk_Vibrato; the bytes of a removed branch
 Unused_Snd_Vib_Tail::
     cp $03                                        ; $5743
@@ -4260,6 +6599,13 @@ jr_01f_5768:
     ldh [c], a                                    ; $576E
     jr jr_01f_572f                                ; $576F
 
+
+; ================================================================================================================
+; Snd_VibratoTbl
+; -- cross-references, generated from the code --
+; Data: 85 bytes
+; Address taken by: Unused_Snd_Vib_Tail
+; ================================================================================================================
 ; C: signed nibble offsets indexed by B>>1 (Snd_Vib_Lookup)
 Snd_VibratoTbl::
     db $00, $00, $00, $00, $00, $00, $10, $00, $0f, $00, $00, $11, $00, $0f, $f0, $01
@@ -4269,6 +6615,13 @@ Snd_VibratoTbl::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Snd_SongTbl
+; -- cross-references, generated from the code --
+; Data: 144 bytes
+; Address taken by: Snd_RequestSong
+; ================================================================================================================
 ; C: 72 words: song id 1..$48 -> song header
 Snd_SongTbl::
     dw Song01_Title_Hdr
@@ -4344,98 +6697,260 @@ Snd_SongTbl::
     dw Song1C_Hdr
     dw Song48_ErrorIncomplete_Hdr
 
+
+; ================================================================================================================
+; Song10_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Address taken by: Unused_Snd_SongPan_Load
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 10
 Song10_Hdr::
     db $04, $b3, $41, $61, $58, $69, $58, $6f, $58, $00, $00
 
+
+; ================================================================================================================
+; Song10_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song10_Trk1List::
     db $a3, $58, $ae, $58, $ff, $ff, $63, $58
 
+
+; ================================================================================================================
+; Song10_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song10_Trk2List::
     db $aa, $58, $ff, $ff, $69, $58
 
+
+; ================================================================================================================
+; Song10_Trk3List
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song10_Trk3List::
     db $7d, $58, $bb, $58, $d4, $58, $bb, $58, $da, $58, $ff, $ff, $6f, $58
 
+
+; ================================================================================================================
+; Song10_Pat587D
+; -- cross-references, generated from the code --
+; Data: 38 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song10_Pat587D::
     db $9d, $02, $41, $21, $9b, $02, $a4, $5c, $a2, $01, $5c, $60, $62, $a7, $66, $a1
     db $62, $60, $a7, $62, $a1, $60, $5c, $a4, $56, $a2, $01, $56, $58, $5c, $a4, $60
     db $a7, $5c, $a2, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song10_Pat58A3
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song10_Pat58A3::
     db $9d, $46, $00, $81, $a1, $01, $00
 
+
+; ================================================================================================================
+; Song10_Pat58AA
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song10_Pat58AA::
     db $9d, $83, $00, $c1
 
+
+; ================================================================================================================
+; Song10_Pat58AE
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song10_Pat58AE::
     db $9b, $08, $a2, $44, $52, $4e, $52, $4a, $52, $48, $52, $9c, $00
 
+
+; ================================================================================================================
+; Song10_Pat58BB
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song10_Pat58BB::
     db $a7, $70, $a1, $01, $6a, $a7, $6e, $a1, $01, $66, $a7, $6a, $a1, $01, $62, $a3
     db $66, $a2, $62, $60, $5c, $60, $62, $66, $00
 
+
+; ================================================================================================================
+; Song10_Pat58D4
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song10_Pat58D4::
     db $a3, $60, $58, $a5, $52, $00
 
+
+; ================================================================================================================
+; Song10_Pat58DA
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song10_Pat58DA::
     db $a2, $6a, $01, $a3, $60, $a4, $5c, $01, $00
 
+
+; ================================================================================================================
+; Song46_UserMapScrollOut_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 46
 Song46_UserMapScrollOut_Hdr::
     db $fa, $76, $41, $ee, $58, $f4, $58, $00, $00, $fc, $58
 
+
+; ================================================================================================================
+; Song46_UserMapScrollOut_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song46_UserMapScrollOut_Trk1List::
     db $02, $59, $ff, $ff, $ee, $58
 
+
+; ================================================================================================================
+; Song46_UserMapScrollOut_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song46_UserMapScrollOut_Trk2List::
     db $1d, $59, $06, $59, $ff, $ff, $f6, $58
 
+
+; ================================================================================================================
+; Song46_UserMapScrollOut_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song46_UserMapScrollOut_Trk4List::
     db $22, $59, $ff, $ff, $fc, $58
 
+
+; ================================================================================================================
+; Song46_UserMapScrollOut_Pat5902
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song46_UserMapScrollOut_Pat5902::
     db $9d, $47, $00, $80
 
+
+; ================================================================================================================
+; Song46_UserMapScrollOut_Pat5906
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song46_UserMapScrollOut_Pat5906::
     db $a0, $62, $64, $66, $68, $6c, $6e, $70, $72, $74, $76, $78, $7a, $7c, $7e, $80
     db $82, $84, $86, $88, $8a, $8c, $00
 
+
+; ================================================================================================================
+; Song46_UserMapScrollOut_Pat591D
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song46_UserMapScrollOut_Pat591D::
     db $9d, $37, $00, $83, $00
 
+
+; ================================================================================================================
+; Song46_UserMapScrollOut_Pat5922
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song46_UserMapScrollOut_Pat5922::
     db $9b, $10, $a1, $1f, $24, $9c, $00
 
+
+; ================================================================================================================
+; Song2D_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 2D. Owner (review page, 2026-10-13, by ear): music 2D: Ball BGM (sure)
 Song2D_Hdr::
     db $12, $8b, $41, $3a, $59, $34, $59, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song2D_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song2D_Trk2List::
     db $40, $59, $ff, $ff, $34, $59
 
+
+; ================================================================================================================
+; Song2D_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song2D_Trk1List::
     db $c3, $59, $ff, $ff, $3a, $59
 
+
+; ================================================================================================================
+; Song2D_Pat5940
+; -- cross-references, generated from the code --
+; Data: 131 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2D_Pat5940::
     db $9d, $91, $00, $80, $a2, $32, $01, $32, $ad, $3a, $36, $32, $a3, $40, $3a, $a2
@@ -4448,6 +6963,13 @@ Song2D_Pat5940::
     db $3c, $3a, $36, $a3, $3a, $a7, $32, $9d, $f2, $00, $c0, $ad, $1a, $1a, $a3, $1a
     db $ad, $01, $00
 
+
+; ================================================================================================================
+; Song2D_Pat59C3
+; -- cross-references, generated from the code --
+; Data: 103 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2D_Pat59C3::
     db $9d, $72, $00, $81, $a4, $1a, $22, $1a, $18, $9d, $42, $00, $c1, $1a, $22, $a7
@@ -4458,61 +6980,159 @@ Song2D_Pat59C3::
     db $a2, $22, $28, $a3, $1e, $1a, $18, $a3, $1a, $a7, $1a, $9d, $e2, $00, $c0, $ad
     db $02, $02, $a3, $02, $ad, $01, $00
 
+
+; ================================================================================================================
+; Song19_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song ids 19 2A. Owner (review page, 2026-10-13, by ear): music 2A: Jambo Nintendo ! (sure)
 Song19_Hdr::
     db $fc, $8b, $41, $3b, $5a, $35, $5a, $41, $5a, $47, $5a
 
+
+; ================================================================================================================
+; Song19_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song19_Trk2List::
     db $64, $5a, $ff, $ff, $35, $5a
 
+
+; ================================================================================================================
+; Song19_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song19_Trk1List::
     db $4d, $5a, $ff, $ff, $3b, $5a
 
+
+; ================================================================================================================
+; Song19_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song19_Trk3List::
     db $7a, $5a, $ff, $ff, $41, $5a
 
+
+; ================================================================================================================
+; Song19_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song19_Trk4List::
     db $90, $5a, $ff, $ff, $47, $5a
 
+
+; ================================================================================================================
+; Song19_Pat5A4D
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song19_Pat5A4D::
     db $9d, $81, $00, $c1, $a1, $6a, $62, $58, $01, $4a, $52, $01, $44, $4a, $54, $5c
     db $60, $01, $5c, $60, $62, $00, $00
 
+
+; ================================================================================================================
+; Song19_Pat5A64
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song19_Pat5A64::
     db $9d, $73, $00, $81, $a1, $52, $52, $4a, $01, $52, $58, $01, $54, $01, $4e, $01
     db $54, $5c, $01, $58, $01, $00
 
+
+; ================================================================================================================
+; Song19_Pat5A7A
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song19_Pat5A7A::
     db $9d, $12, $41, $20, $a0, $4a, $32, $4a, $01, $a1, $52, $01, $a2, $4e, $54, $a2
     db $01, $a3, $28, $a2, $1e, $00
 
+
+; ================================================================================================================
+; Song19_Pat5A90
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song19_Pat5A90::
     db $a1, $15, $06, $a2, $10, $00
 
+
+; ================================================================================================================
+; Song45_EraseJingle_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 45
 Song45_EraseJingle_Hdr::
     db $00, $76, $41, $a1, $5a, $a9, $5a, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song45_EraseJingle_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song45_EraseJingle_Trk1List::
     db $af, $5a, $b1, $5a, $ff, $ff, $a3, $5a
 
+
+; ================================================================================================================
+; Song45_EraseJingle_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song45_EraseJingle_Trk2List::
     db $ea, $5a, $ff, $ff, $a9, $5a
 
+
+; ================================================================================================================
+; Song45_EraseJingle_Pat5AAF
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song45_EraseJingle_Pat5AAF::
     db $aa, $01
 
+
+; ================================================================================================================
+; Song45_EraseJingle_Pat5AB1
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song45_EraseJingle_Pat5AB1::
     db $9d, $37, $00, $81, $a2, $1c, $26, $30, $3a, $44, $4e, $9d, $57, $00, $81, $a2
@@ -4520,6 +7140,13 @@ Song45_EraseJingle_Pat5AB1::
     db $52, $9d, $97, $00, $81, $a2, $22, $2c, $36, $40, $42, $54, $9d, $b7, $00, $81
     db $a2, $24, $2e, $38, $42, $44, $56, $58, $00
 
+
+; ================================================================================================================
+; Song45_EraseJingle_Pat5AEA
+; -- cross-references, generated from the code --
+; Data: 53 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song45_EraseJingle_Pat5AEA::
     db $9d, $55, $00, $80, $a2, $1a, $24, $2e, $38, $42, $4c, $9d, $75, $00, $80, $1c
@@ -4527,190 +7154,484 @@ Song45_EraseJingle_Pat5AEA::
     db $b5, $00, $80, $20, $2a, $34, $3e, $42, $52, $9d, $d5, $00, $80, $22, $2c, $36
     db $40, $42, $54, $56, $00
 
+
+; ================================================================================================================
+; Song30_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 30. Owner (review page, 2026-10-13, by ear): music 30: Who are you running from 2 / error
 ; message (sure)
 Song30_Hdr::
     db $fc, $82, $41, $00, $00, $2a, $5b, $32, $5b, $00, $00
 
+
+; ================================================================================================================
+; Song30_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song30_Trk2List::
     db $3a, $5b, $45, $5b, $ff, $ff, $2c, $5b
 
+
+; ================================================================================================================
+; Song30_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song30_Trk3List::
     db $50, $5b, $5b, $5b, $ff, $ff, $34, $5b
 
+
+; ================================================================================================================
+; Song30_Pat5B3A
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song30_Pat5B3A::
     db $9d, $d3, $00, $80, $a0, $12, $01, $10, $01, $0e, $01
 
+
+; ================================================================================================================
+; Song30_Pat5B45
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song30_Pat5B45::
     db $a2, $1a, $01, $1a, $16, $10, $a3, $16, $a2, $10, $00
 
+
+; ================================================================================================================
+; Song30_Pat5B50
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song30_Pat5B50::
     db $9d, $f2, $40, $21, $a0, $44, $01, $42, $01, $40, $01
 
+
+; ================================================================================================================
+; Song30_Pat5B5B
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song30_Pat5B5B::
     db $a2, $01, $01, $52, $01, $4e, $a3, $46, $a2, $40, $52, $01, $52, $a4, $4e, $a2
     db $01, $00
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 29
 Song29_TotakaTune_Hdr::
     db $02, $76, $41, $78, $5b, $80, $5b, $88, $5b, $00, $00
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song29_TotakaTune_Trk1List::
     db $3c, $7f, $90, $5b, $ff, $ff, $7a, $5b
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song29_TotakaTune_Trk2List::
     db $30, $7f, $ab, $5b, $ff, $ff, $82, $5b
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song29_TotakaTune_Trk3List::
     db $48, $7f, $c6, $5b, $ff, $ff, $8a, $5b
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Pat5B90
+; -- cross-references, generated from the code --
+; Data: 27 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song29_TotakaTune_Pat5B90::
     db $9d, $93, $00, $80, $a3, $02, $01, $02, $06, $a4, $0a, $06, $a5, $02, $01, $01
     db $a3, $04, $01, $04, $08, $a4, $0c, $08, $01, $01, $00
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Pat5BAB
+; -- cross-references, generated from the code --
+; Data: 27 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song29_TotakaTune_Pat5BAB::
     db $9d, $b3, $00, $80, $a3, $1a, $01, $1a, $1e, $a4, $22, $1e, $a5, $1a, $01, $01
     db $a3, $1c, $01, $1c, $20, $a4, $24, $20, $01, $01, $00
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Pat5BC6
+; -- cross-references, generated from the code --
+; Data: 27 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song29_TotakaTune_Pat5BC6::
     db $9d, $22, $41, $21, $a3, $32, $01, $32, $36, $a4, $3a, $36, $a5, $32, $01, $01
     db $a3, $34, $01, $34, $38, $a4, $3c, $38, $01, $01, $00
 
+
+; ================================================================================================================
+; Song41_RunResult_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 41
 Song41_RunResult_Hdr::
     db $fa, $9b, $41, $ec, $5b, $f4, $5b, $fc, $5b, $04, $5c
 
+
+; ================================================================================================================
+; Song41_RunResult_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song41_RunResult_Trk1List::
     db $4b, $5c, $5c, $5c, $ff, $ff, $ee, $5b
 
+
+; ================================================================================================================
+; Song41_RunResult_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song41_RunResult_Trk2List::
     db $77, $5c, $90, $5c, $ff, $ff, $f6, $5b
 
+
+; ================================================================================================================
+; Song41_RunResult_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song41_RunResult_Trk3List::
     db $9e, $5c, $ba, $5c, $ff, $ff, $fe, $5b
 
+
+; ================================================================================================================
+; Song41_RunResult_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song41_RunResult_Trk4List::
     db $cd, $5c, $ff, $ff, $04, $5c
 
+
+; ================================================================================================================
+; Song02_CreditsB_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 02
 Song02_CreditsB_Hdr::
     db $00, $8b, $41, $15, $5c, $27, $5c, $31, $5c, $43, $5c
 
+
+; ================================================================================================================
+; Song02_CreditsB_Trk1List
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song02_CreditsB_Trk1List::
     db $dd, $5c, $1a, $5d, $1a, $5d, $1a, $5d, $36, $5d, $1a, $5d, $5b, $5d, $ff, $ff
     db $17, $5c
 
+
+; ================================================================================================================
+; Song02_CreditsB_Trk2List
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song02_CreditsB_Trk2List::
     db $e5, $5c, $7e, $5d, $85, $5d, $ff, $ff, $2b, $5c
 
+
+; ================================================================================================================
+; Song02_CreditsB_Trk3List
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song02_CreditsB_Trk3List::
     db $ed, $5c, $a1, $5e, $a1, $5e, $a1, $5e, $c6, $5e, $a1, $5e, $f8, $5e, $ff, $ff
     db $33, $5c
 
+
+; ================================================================================================================
+; Song02_CreditsB_Trk4List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song02_CreditsB_Trk4List::
     db $08, $5d, $07, $5f, $ff, $ff, $45, $5c
 
+
+; ================================================================================================================
+; Song41_RunResult_Pat5C4B
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song41_RunResult_Pat5C4B::
     db $9d, $7d, $00, $c1, $9b, $02, $a4, $48, $4e, $a2, $01, $a7, $3a, $a4, $38, $9c
     db $00
 
+
+; ================================================================================================================
+; Song41_RunResult_Pat5C5C
+; -- cross-references, generated from the code --
+; Data: 27 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song41_RunResult_Pat5C5C::
     db $9d, $93, $00, $81, $9b, $02, $a2, $60, $4e, $58, $a3, $5c, $a2, $66, $a3, $5c
     db $a2, $01, $52, $58, $5c, $50, $60, $a3, $5c, $9c, $00
 
+
+; ================================================================================================================
+; Song41_RunResult_Pat5C77
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song41_RunResult_Pat5C77::
     db $9d, $c3, $00, $c1, $9b, $02, $a2, $58, $4e, $40, $58, $4e, $40, $58, $4e, $40
     db $58, $4c, $40, $58, $4a, $40, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song41_RunResult_Pat5C90
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song41_RunResult_Pat5C90::
     db $9d, $2f, $00, $41, $a4, $48, $40, $44, $4a, $48, $40, $44, $38, $00
 
+
+; ================================================================================================================
+; Song41_RunResult_Pat5C9E
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song41_RunResult_Pat5C9E::
     db $9d, $12, $41, $21, $a4, $58, $a7, $60, $a2, $66, $01, $a7, $64, $a4, $62, $a4
     db $58, $a7, $60, $a2, $66, $01, $a7, $4c, $4a, $a2, $01, $00
 
+
+; ================================================================================================================
+; Song41_RunResult_Pat5CBA
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song41_RunResult_Pat5CBA::
     db $9b, $02, $a7, $28, $a4, $30, $a2, $40, $a2, $01, $a3, $34, $a2, $40, $a3, $32
     db $40, $9c, $00
 
+
+; ================================================================================================================
+; Song41_RunResult_Pat5CCD
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song41_RunResult_Pat5CCD::
     db $a3, $01, $06, $01, $a2, $06, $06, $01, $01, $06, $06, $01, $06, $01, $01, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5CDD
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5CDD::
     db $9d, $81, $00, $c0, $a5, $14, $01, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5CE5
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5CE5::
     db $9d, $e4, $00, $81, $a5, $01, $01, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5CED
+; -- cross-references, generated from the code --
+; Data: 27 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5CED::
     db $9d, $12, $41, $20, $a2, $44, $01, $01, $44, $a3, $3e, $a2, $01, $3e, $48, $01
     db $01, $48, $a6, $3a, $a1, $01, $a6, $36, $a1, $01, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5D08
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5D08::
     db $a2, $15, $01, $06, $06, $01, $01, $0b, $01, $01, $01, $06, $06, $01, $1a, $1a
     db $01, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5D1A
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5D1A::
     db $9d, $93, $00, $c1, $9b, $04, $a2, $2c, $22, $2c, $a3, $3a, $a2, $2c, $22, $a3
     db $38, $a2, $2c, $26, $a3, $36, $a2, $2c, $a3, $26, $9c, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5D36
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5D36::
     db $9b, $02, $a2, $34, $2c, $26, $a7, $3a, $a2, $34, $2c, $30, $2c, $22, $a7, $3a
     db $a2, $30, $2a, $2c, $26, $1e, $a7, $34, $a2, $2c, $26, $2c, $26, $1e, $30, $26
     db $1e, $2c, $26, $9c, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5D5B
+; -- cross-references, generated from the code --
+; Data: 35 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5D5B::
     db $a2, $0e, $26, $2c, $30, $a3, $34, $3a, $a2, $0c, $24, $2c, $30, $a3, $34, $3c
     db $a2, $0a, $22, $2c, $30, $a3, $34, $3a, $a2, $30, $2c, $26, $2c, $4c, $48, $44
     db $48, $00, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5D7E
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5D7E::
     db $9b, $04, $a5, $01, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5D85
+; -- cross-references, generated from the code --
+; Data: binary (284 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5D85::
     INCBIN "data/bank_1f/Song02_CreditsB_Pat5D85.bin" ; $5D85, 284 bytes
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5EA1
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5EA1::
     db $9d, $12, $41, $20, $9b, $04, $a3, $2c, $a2, $01, $a1, $2c, $01, $9d, $12, $41
     db $21, $a4, $26, $9d, $12, $41, $20, $a2, $01, $a7, $30, $a6, $22, $a1, $01, $a6
     db $2a, $a1, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5EC6
+; -- cross-references, generated from the code --
+; Data: 50 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5EC6::
     db $9b, $02, $a4, $1e, $a1, $1e, $01, $1e, $01, $1e, $01, $1e, $01, $a6, $1c, $a1
@@ -4718,284 +7639,746 @@ Song02_CreditsB_Pat5EC6::
     db $3e, $a1, $22, $01, $22, $01, $22, $01, $22, $01, $9d, $12, $41, $21, $a4, $22
     db $9c, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5EF8
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5EF8::
     db $a4, $3e, $56, $3c, $54, $3a, $a7, $52, $a4, $38, $a2, $01, $a4, $22, $00
 
+
+; ================================================================================================================
+; Song02_CreditsB_Pat5F07
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song02_CreditsB_Pat5F07::
     db $9b, $0c, $a2, $15, $01, $06, $06, $1a, $01, $06, $06, $01, $15, $06, $06, $1a
     db $01, $06, $06, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 2F
 Song2F_DjTitle_Hdr::
     db $00, $76, $41, $27, $5f, $35, $5f, $43, $5f, $51, $5f
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Trk1List
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song2F_DjTitle_Trk1List::
     db $57, $5f, $78, $5f, $57, $5f, $99, $5f, $ba, $5f, $ff, $ff, $27, $5f
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Trk2List
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song2F_DjTitle_Trk2List::
     db $62, $5f, $83, $5f, $62, $5f, $a4, $5f, $c5, $5f, $ff, $ff, $35, $5f
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Trk3List
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song2F_DjTitle_Trk3List::
     db $6d, $5f, $8e, $5f, $6d, $5f, $af, $5f, $d0, $5f, $ff, $ff, $43, $5f
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song2F_DjTitle_Trk4List::
     db $db, $5f, $ff, $ff, $51, $5f
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5F57
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5F57::
     db $9d, $51, $00, $80, $9b, $03, $a2, $24, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5F62
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5F62::
     db $9d, $61, $00, $80, $9b, $03, $a2, $1a, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5F6D
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5F6D::
     db $9d, $f2, $40, $20, $9b, $03, $a2, $3c, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5F78
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5F78::
     db $9d, $a1, $00, $c0, $9b, $09, $aa, $3c, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5F83
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5F83::
     db $9d, $b1, $00, $c0, $9b, $09, $aa, $32, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5F8E
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5F8E::
     db $9d, $f2, $40, $20, $9b, $09, $aa, $54, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5F99
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5F99::
     db $9d, $41, $00, $40, $9b, $0c, $a0, $4a, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5FA4
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5FA4::
     db $9d, $41, $00, $40, $9b, $0c, $a0, $54, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5FAF
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5FAF::
     db $9d, $f2, $40, $40, $9b, $0c, $a0, $70, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5FBA
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5FBA::
     db $9d, $71, $00, $40, $9b, $1b, $a0, $4c, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5FC5
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5FC5::
     db $9d, $61, $00, $40, $9b, $1b, $a0, $56, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5FD0
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5FD0::
     db $9d, $f2, $40, $20, $9b, $1b, $a0, $72, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song2F_DjTitle_Pat5FDB
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2F_DjTitle_Pat5FDB::
     db $a2, $15, $06, $06, $15, $06, $06, $1a, $06, $00
 
+
+; ================================================================================================================
+; Song1B_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 1B
 Song1B_Hdr::
     db $10, $9b, $41, $f0, $5f, $f8, $5f, $fe, $5f, $00, $00
 
+
+; ================================================================================================================
+; Song1B_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song1B_Trk1List::
     db $04, $60, $0f, $60, $ff, $ff, $f2, $5f
 
+
+; ================================================================================================================
+; Song1B_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song1B_Trk2List::
     db $0b, $60, $ff, $ff, $f8, $5f
 
+
+; ================================================================================================================
+; Song1B_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song1B_Trk3List::
     db $30, $60, $ff, $ff, $fe, $5f
 
+
+; ================================================================================================================
+; Song1B_Pat6004
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1B_Pat6004::
     db $9d, $30, $00, $c1, $aa, $01, $00
 
+
+; ================================================================================================================
+; Song1B_Pat600B
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1B_Pat600B::
     db $9d, $87, $00, $c0
 
+
+; ================================================================================================================
+; Song1B_Pat600F
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1B_Pat600F::
     db $9b, $02, $a2, $32, $36, $40, $44, $4e, $52, $58, $52, $4e, $48, $44, $40, $9c
     db $9b, $02, $a2, $24, $32, $3c, $40, $44, $4e, $5c, $58, $52, $4e, $48, $44, $9c
     db $00
 
+
+; ================================================================================================================
+; Song1B_Pat6030
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1B_Pat6030::
     db $9d, $22, $41, $21, $a8, $4a, $4e, $52, $58, $54, $58, $5c, $60, $62, $58, $52
     db $58, $54, $52, $4e, $a4, $44, $a3, $48, $00
 
+
+; ================================================================================================================
+; Song11_Jingle_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song ids 11 44. Owner (review page, 2026-10-13, by ear): music 44: used - credits, short; the header is
 ; shared with id 11; the callers of 44 are Mode0E_State06_ExchangeSetup / State0A_ExchangeSetupB, so the same tune is
 ; used both for the short credits and in the link exchange; name kept.
 Song11_Jingle_Hdr::
     db $00, $76, $41, $54, $60, $5a, $60, $60, $60, $66, $60
 
+
+; ================================================================================================================
+; Song11_Jingle_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song11_Jingle_Trk1List::
     db $6c, $60, $ff, $ff, $54, $60
 
+
+; ================================================================================================================
+; Song11_Jingle_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song11_Jingle_Trk2List::
     db $85, $60, $ff, $ff, $5a, $60
 
+
+; ================================================================================================================
+; Song11_Jingle_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song11_Jingle_Trk3List::
     db $b1, $60, $ff, $ff, $60, $60
 
+
+; ================================================================================================================
+; Song11_Jingle_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song11_Jingle_Trk4List::
     db $cb, $60, $ff, $ff, $66, $60
 
+
+; ================================================================================================================
+; Song11_Jingle_Pat606C
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song11_Jingle_Pat606C::
     db $9d, $d1, $00, $80, $9b, $03, $a2, $10, $01, $28, $14, $01, $14, $28, $01, $9c
     db $10, $01, $28, $1e, $01, $10, $28, $01, $00
 
+
+; ================================================================================================================
+; Song11_Jingle_Pat6085
+; -- cross-references, generated from the code --
+; Data: 44 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song11_Jingle_Pat6085::
     db $9d, $81, $00, $80, $9b, $02, $a2, $01, $60, $60, $60, $60, $60, $60, $60, $5c
     db $60, $01, $58, $a4, $01, $a2, $01, $60, $60, $60, $60, $60, $60, $60, $5c, $62
     db $a8, $01, $9c, $9b, $08, $a3, $01, $30, $01, $30, $9c, $00
 
+
+; ================================================================================================================
+; Song11_Jingle_Pat60B1
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song11_Jingle_Pat60B1::
     db $9d, $f2, $40, $21, $9b, $03, $a3, $28, $a2, $01, $2c, $01, $2c, $a3, $24, $9c
     db $a3, $28, $a2, $01, $36, $01, $28, $a3, $24, $00
 
+
+; ================================================================================================================
+; Song11_Jingle_Pat60CB
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song11_Jingle_Pat60CB::
     db $a2, $15, $06, $06, $15, $06, $06, $1a, $06, $00
 
+
+; ================================================================================================================
+; Song3C_RunPickChar_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 3C
 Song3C_RunPickChar_Hdr::
     db $00, $8b, $41, $e0, $60, $e6, $60, $ec, $60, $00, $00
 
+
+; ================================================================================================================
+; Song3C_RunPickChar_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song3C_RunPickChar_Trk1List::
     db $f2, $60, $ff, $ff, $e0, $60
 
+
+; ================================================================================================================
+; Song3C_RunPickChar_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song3C_RunPickChar_Trk2List::
     db $09, $61, $ff, $ff, $e6, $60
 
+
+; ================================================================================================================
+; Song3C_RunPickChar_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song3C_RunPickChar_Trk3List::
     db $1f, $61, $ff, $ff, $ec, $60
 
+
+; ================================================================================================================
+; Song3C_RunPickChar_Pat60F2
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3C_RunPickChar_Pat60F2::
     db $9d, $93, $00, $41, $a2, $7e, $7e, $7e, $80, $7e, $a1, $80, $7e, $a2, $76, $74
     db $70, $74, $76, $70, $a4, $74, $00
 
+
+; ================================================================================================================
+; Song3C_RunPickChar_Pat6109
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3C_RunPickChar_Pat6109::
     db $9d, $7b, $00, $81, $a3, $36, $a2, $38, $40, $a3, $44, $a2, $46, $4e, $a2, $46
     db $44, $40, $38, $a4, $36, $00
 
+
+; ================================================================================================================
+; Song3C_RunPickChar_Pat611F
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3C_RunPickChar_Pat611F::
     db $9d, $f2, $40, $21, $a3, $66, $a2, $68, $70, $a3, $74, $a2, $76, $7e, $a2, $76
     db $74, $70, $68, $a4, $66, $00
 
+
+; ================================================================================================================
+; Song43_RunRaceScene_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 43
 Song43_RunRaceScene_Hdr::
     db $00, $8b, $41, $40, $61, $46, $61, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song43_RunRaceScene_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song43_RunRaceScene_Trk1List::
     db $4c, $61, $ff, $ff, $40, $61
 
+
+; ================================================================================================================
+; Song43_RunRaceScene_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song43_RunRaceScene_Trk2List::
     db $69, $61, $ff, $ff, $46, $61
 
+
+; ================================================================================================================
+; Song43_RunRaceScene_Pat614C
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song43_RunRaceScene_Pat614C::
     db $9d, $b1, $00, $41, $9b, $02, $a2, $1a, $22, $9c, $9b, $02, $a2, $1e, $a1, $2c
     db $2c, $9c, $9b, $02, $a2, $1a, $22, $9c, $1e, $26, $06, $01, $00
 
+
+; ================================================================================================================
+; Song43_RunRaceScene_Pat6169
+; -- cross-references, generated from the code --
+; Data: 27 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song43_RunRaceScene_Pat6169::
     db $9d, $9b, $00, $81, $a2, $52, $58, $5c, $58, $56, $01, $5c, $01, $52, $58, $5c
     db $58, $56, $a2, $01, $9d, $d1, $00, $c0, $a3, $06, $00
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 42
 Song42_SpaceFeverBossInit_Hdr::
     db $00, $8b, $41, $8f, $61, $97, $61, $9f, $61, $00, $00
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song42_SpaceFeverBossInit_Trk1List::
     db $a7, $61, $e3, $61, $ff, $ff, $91, $61
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song42_SpaceFeverBossInit_Trk2List::
     db $b7, $61, $d7, $61, $ff, $ff, $99, $61
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song42_SpaceFeverBossInit_Trk3List::
     db $c7, $61, $f9, $61, $ff, $ff, $a1, $61
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Pat61A7
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song42_SpaceFeverBossInit_Pat61A7::
     db $9d, $d0, $00, $41, $9b, $02, $a7, $22, $a2, $01, $a7, $24, $a2, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Pat61B7
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song42_SpaceFeverBossInit_Pat61B7::
     db $9d, $e0, $00, $41, $9b, $02, $a7, $0a, $a2, $01, $a7, $0c, $a2, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Pat61C7
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song42_SpaceFeverBossInit_Pat61C7::
     db $9d, $f2, $40, $21, $9b, $02, $a7, $48, $a2, $01, $a7, $4a, $a2, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Pat61D7
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song42_SpaceFeverBossInit_Pat61D7::
     db $9d, $8a, $00, $81, $a9, $78, $76, $74, $72, $74, $76, $00
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Pat61E3
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song42_SpaceFeverBossInit_Pat61E3::
     db $9d, $e0, $00, $c1, $a0, $0a, $01, $0c, $01, $0e, $01, $10, $01, $12, $01, $10
     db $01, $0e, $01, $0c, $01, $00
 
+
+; ================================================================================================================
+; Song42_SpaceFeverBossInit_Pat61F9
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song42_SpaceFeverBossInit_Pat61F9::
     db $9d, $f2, $40, $20, $a0, $3a, $01, $3c, $01, $3e, $01, $40, $01, $42, $01, $40
     db $01, $3e, $01, $3c, $01, $00
 
+
+; ================================================================================================================
+; Song34_UserScreens_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 34
 Song34_UserScreens_Hdr::
     db $00, $82, $41, $1a, $62, $22, $62, $28, $62, $00, $00
 
+
+; ================================================================================================================
+; Song34_UserScreens_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song34_UserScreens_Trk1List::
     db $2e, $62, $36, $62, $ff, $ff, $1c, $62
 
+
+; ================================================================================================================
+; Song34_UserScreens_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song34_UserScreens_Trk2List::
     db $50, $62, $ff, $ff, $22, $62
 
+
+; ================================================================================================================
+; Song34_UserScreens_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song34_UserScreens_Trk3List::
     db $8a, $62, $ff, $ff, $28, $62
 
+
+; ================================================================================================================
+; Song34_UserScreens_Pat622E
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song34_UserScreens_Pat622E::
     db $9d, $20, $00, $81, $aa, $01, $01, $00
 
+
+; ================================================================================================================
+; Song34_UserScreens_Pat6236
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song34_UserScreens_Pat6236::
     db $a2, $32, $3c, $46, $4a, $54, $5e, $62, $6c, $76, $7a, $84, $8e, $90, $86, $7c
     db $78, $6e, $64, $60, $56, $4c, $48, $3e, $34, $00
 
+
+; ================================================================================================================
+; Song34_UserScreens_Pat6250
+; -- cross-references, generated from the code --
+; Data: 58 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song34_UserScreens_Pat6250::
     db $9d, $57, $00, $81, $a2, $32, $3c, $46, $9d, $87, $00, $81, $4a, $54, $5e, $9d
@@ -5003,58 +8386,149 @@ Song34_UserScreens_Pat6250::
     db $81, $90, $86, $7c, $9d, $b7, $00, $81, $78, $6e, $64, $9d, $87, $00, $81, $60
     db $56, $4c, $9d, $67, $00, $81, $48, $3e, $34, $00
 
+
+; ================================================================================================================
+; Song34_UserScreens_Pat628A
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song34_UserScreens_Pat628A::
     db $9d, $22, $41, $20, $a0, $8a, $01, $8a, $01, $a5, $01, $01, $9b, $03, $a0, $8e
     db $01, $9c, $a5, $01, $01, $01, $00
 
+
+; ================================================================================================================
+; Song2C_BallMenu_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 2C
 Song2C_BallMenu_Hdr::
     db $00, $82, $41, $ac, $62, $b2, $62, $b8, $62, $00, $00
 
+
+; ================================================================================================================
+; Song2C_BallMenu_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song2C_BallMenu_Trk1List::
     db $be, $62, $ff, $ff, $ac, $62
 
+
+; ================================================================================================================
+; Song2C_BallMenu_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song2C_BallMenu_Trk2List::
     db $d5, $62, $ff, $ff, $b2, $62
 
+
+; ================================================================================================================
+; Song2C_BallMenu_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song2C_BallMenu_Trk3List::
     db $ec, $62, $ff, $ff, $b8, $62
 
+
+; ================================================================================================================
+; Song2C_BallMenu_Pat62BE
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2C_BallMenu_Pat62BE::
     db $9d, $c1, $00, $80, $9b, $03, $a2, $01, $01, $4a, $9c, $a7, $01, $a5, $01, $a6
     db $56, $01, $01, $64, $a8, $01, $00
 
+
+; ================================================================================================================
+; Song2C_BallMenu_Pat62D5
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2C_BallMenu_Pat62D5::
     db $9d, $e1, $00, $80, $9b, $03, $a2, $32, $36, $3a, $9c, $a7, $01, $a5, $01, $a6
     db $5a, $68, $56, $01, $a8, $01, $00
 
+
+; ================================================================================================================
+; Song2C_BallMenu_Pat62EC
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2C_BallMenu_Pat62EC::
     db $9d, $22, $41, $20, $9b, $03, $a2, $01, $01, $54, $9c, $a7, $01, $a5, $01, $a6
     db $01, $64, $72, $80, $a8, $01, $00
 
+
+; ================================================================================================================
+; Song39_ViewMenu_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 39
 Song39_ViewMenu_Hdr::
     db $00, $82, $41, $0e, $63, $14, $63, $1a, $63, $00, $00
 
+
+; ================================================================================================================
+; Song39_ViewMenu_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song39_ViewMenu_Trk1List::
     db $20, $63, $ff, $ff, $0e, $63
 
+
+; ================================================================================================================
+; Song39_ViewMenu_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song39_ViewMenu_Trk2List::
     db $52, $63, $ff, $ff, $14, $63
 
+
+; ================================================================================================================
+; Song39_ViewMenu_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song39_ViewMenu_Trk3List::
     db $81, $63, $ff, $ff, $1a, $63
 
+
+; ================================================================================================================
+; Song39_ViewMenu_Pat6320
+; -- cross-references, generated from the code --
+; Data: 50 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song39_ViewMenu_Pat6320::
     db $9d, $41, $00, $80, $a2, $48, $48, $48, $4a, $4a, $4a, $9d, $71, $00, $80, $a2
@@ -5062,34 +8536,83 @@ Song39_ViewMenu_Pat6320::
     db $4a, $9d, $c1, $00, $80, $a2, $48, $48, $48, $9d, $e1, $00, $80, $a2, $4a, $4a
     db $4a, $00
 
+
+; ================================================================================================================
+; Song39_ViewMenu_Pat6352
+; -- cross-references, generated from the code --
+; Data: 47 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song39_ViewMenu_Pat6352::
     db $9d, $41, $00, $80, $a2, $36, $36, $36, $3a, $3a, $3a, $9d, $71, $00, $80, $36
     db $36, $36, $3a, $3a, $3a, $9d, $91, $00, $80, $a2, $36, $36, $36, $3a, $3a, $3a
     db $9d, $b1, $00, $80, $36, $36, $36, $9d, $d1, $00, $80, $3a, $3a, $3a, $00
 
+
+; ================================================================================================================
+; Song39_ViewMenu_Pat6381
+; -- cross-references, generated from the code --
+; Data: 45 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song39_ViewMenu_Pat6381::
     db $9d, $f2, $40, $21, $a3, $32, $a1, $58, $70, $a3, $3a, $a1, $66, $4e, $a3, $3c
     db $a1, $58, $70, $a3, $40, $a1, $66, $4e, $a3, $3c, $a1, $28, $40, $a3, $44, $a1
     db $36, $4e, $a3, $4a, $a1, $58, $70, $a3, $4e, $a1, $66, $7e, $00
 
+
+; ================================================================================================================
+; Song38_CommentEditor_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 38
 Song38_CommentEditor_Hdr::
     db $00, $8b, $41, $b9, $63, $bf, $63, $c5, $63, $00, $00
 
+
+; ================================================================================================================
+; Song38_CommentEditor_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song38_CommentEditor_Trk1List::
     db $cb, $63, $ff, $ff, $b9, $63
 
+
+; ================================================================================================================
+; Song38_CommentEditor_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song38_CommentEditor_Trk2List::
     db $ff, $63, $ff, $ff, $bf, $63
 
+
+; ================================================================================================================
+; Song38_CommentEditor_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song38_CommentEditor_Trk3List::
     db $2a, $64, $ff, $ff, $c5, $63
 
+
+; ================================================================================================================
+; Song38_CommentEditor_Pat63CB
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song38_CommentEditor_Pat63CB::
     db $9d, $51, $00, $81, $a2, $01, $36, $3a, $3e, $40, $44, $48, $9d, $a1, $00, $80
@@ -5097,135 +8620,345 @@ Song38_CommentEditor_Pat63CB::
     db $56, $52, $4e, $9d, $c1, $00, $80, $a2, $4c, $48, $44, $9d, $e1, $00, $80, $a2
     db $01, $01, $40, $00
 
+
+; ================================================================================================================
+; Song38_CommentEditor_Pat63FF
+; -- cross-references, generated from the code --
+; Data: 43 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song38_CommentEditor_Pat63FF::
     db $9d, $51, $00, $81, $a2, $48, $4c, $4e, $52, $56, $9d, $71, $00, $80, $58, $5c
     db $01, $60, $64, $01, $9d, $61, $00, $80, $a2, $66, $6a, $6e, $9d, $e1, $00, $80
     db $6a, $66, $01, $9d, $d1, $00, $80, $01, $64, $60, $00
 
+
+; ================================================================================================================
+; Song38_CommentEditor_Pat642A
+; -- cross-references, generated from the code --
+; Data: 41 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song38_CommentEditor_Pat642A::
     db $9d, $f2, $40, $21, $9b, $02, $a1, $58, $01, $36, $01, $66, $01, $52, $01, $6a
     db $01, $4e, $01, $66, $01, $40, $01, $9c, $6a, $01, $5c, $01, $66, $01, $48, $01
     db $60, $01, $4e, $01, $5c, $01, $52, $01, $00
 
+
+; ================================================================================================================
+; Song36_Special_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 36
 Song36_Special_Hdr::
     db $02, $6b, $41, $5e, $64, $64, $64, $6a, $64, $70, $64
 
+
+; ================================================================================================================
+; Song36_Special_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song36_Special_Trk1List::
     db $76, $64, $ff, $ff, $5e, $64
 
+
+; ================================================================================================================
+; Song36_Special_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song36_Special_Trk2List::
     db $7f, $64, $ff, $ff, $64, $64
 
+
+; ================================================================================================================
+; Song36_Special_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song36_Special_Trk3List::
     db $88, $64, $ff, $ff, $6a, $64
 
+
+; ================================================================================================================
+; Song36_Special_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song36_Special_Trk4List::
     db $95, $64, $ff, $ff, $70, $64
 
+
+; ================================================================================================================
+; Song36_Special_Pat6476
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song36_Special_Pat6476::
     db $9d, $c1, $00, $80, $a2, $1e, $a1, $1e, $00
 
+
+; ================================================================================================================
+; Song36_Special_Pat647F
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song36_Special_Pat647F::
     db $9d, $e1, $00, $80, $a6, $06, $a1, $06, $00
 
+
+; ================================================================================================================
+; Song36_Special_Pat6488
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song36_Special_Pat6488::
     db $9d, $22, $41, $20, $a7, $58, $5c, $60, $52, $01, $4e, $01, $00
 
+
+; ================================================================================================================
+; Song36_Special_Pat6495
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song36_Special_Pat6495::
     db $a3, $15, $15, $1a, $1a, $00
 
+
+; ================================================================================================================
+; Song37_Compose_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 37
 Song37_Compose_Hdr::
     db $02, $82, $41, $a6, $64, $ae, $64, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song37_Compose_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song37_Compose_Trk1List::
     db $b6, $64, $ea, $64, $ff, $ff, $a6, $64
 
+
+; ================================================================================================================
+; Song37_Compose_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song37_Compose_Trk2List::
     db $d0, $64, $01, $65, $ff, $ff, $ae, $64
 
+
+; ================================================================================================================
+; Song37_Compose_Pat64B6
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song37_Compose_Pat64B6::
     db $9d, $91, $00, $40, $a2, $40, $44, $48, $01, $40, $44, $48, $01, $9d, $41, $00
     db $40, $48, $4a, $48, $44, $40, $01, $01, $01, $00
 
+
+; ================================================================================================================
+; Song37_Compose_Pat64D0
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song37_Compose_Pat64D0::
     db $9d, $91, $00, $40, $a2, $56, $58, $5c, $01, $56, $58, $5c, $01, $9d, $41, $00
     db $40, $5c, $60, $5c, $58, $56, $01, $01, $01, $00
 
+
+; ================================================================================================================
+; Song37_Compose_Pat64EA
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song37_Compose_Pat64EA::
     db $9d, $71, $00, $80, $a2, $42, $46, $4a, $01, $42, $46, $4a, $01, $a5, $01, $a2
     db $5c, $60, $5c, $58, $a4, $01, $00
 
+
+; ================================================================================================================
+; Song37_Compose_Pat6501
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song37_Compose_Pat6501::
     db $9d, $71, $00, $80, $a2, $56, $58, $5c, $01, $56, $58, $5c, $01, $a5, $01, $a2
     db $48, $4a, $48, $44, $a4, $01, $00
 
+
+; ================================================================================================================
+; Song3A_AlbumViewer_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 3A
 Song3A_AlbumViewer_Hdr::
     db $02, $82, $41, $23, $65, $29, $65, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song3A_AlbumViewer_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song3A_AlbumViewer_Trk1List::
     db $2f, $65, $ff, $ff, $23, $65
 
+
+; ================================================================================================================
+; Song3A_AlbumViewer_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song3A_AlbumViewer_Trk2List::
     db $55, $65, $ff, $ff, $29, $65
 
+
+; ================================================================================================================
+; Song3A_AlbumViewer_Pat652F
+; -- cross-references, generated from the code --
+; Data: 38 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3A_AlbumViewer_Pat652F::
     db $9d, $91, $00, $80, $a3, $02, $52, $52, $01, $06, $54, $54, $01, $9d, $51, $00
     db $80, $0a, $52, $52, $0c, $a6, $54, $a1, $58, $a6, $01, $a1, $5c, $a6, $01, $a1
     db $58, $a6, $54, $a1, $52, $00
 
+
+; ================================================================================================================
+; Song3A_AlbumViewer_Pat6555
+; -- cross-references, generated from the code --
+; Data: 38 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3A_AlbumViewer_Pat6555::
     db $9d, $91, $00, $80, $a3, $1a, $58, $58, $01, $1e, $5c, $5c, $01, $9d, $51, $00
     db $80, $22, $58, $58, $24, $a6, $4e, $a1, $52, $a6, $01, $a1, $54, $a6, $01, $a1
     db $52, $a6, $4e, $a1, $4a, $00
 
+
+; ================================================================================================================
+; Song40_RunResultSetup_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 40
 Song40_RunResultSetup_Hdr::
     db $00, $76, $41, $86, $65, $8c, $65, $92, $65, $98, $65
 
+
+; ================================================================================================================
+; Song40_RunResultSetup_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song40_RunResultSetup_Trk1List::
     db $9e, $65, $ff, $ff, $86, $65
 
+
+; ================================================================================================================
+; Song40_RunResultSetup_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song40_RunResultSetup_Trk2List::
     db $b4, $65, $ff, $ff, $8c, $65
 
+
+; ================================================================================================================
+; Song40_RunResultSetup_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song40_RunResultSetup_Trk3List::
     db $f9, $65, $ff, $ff, $92, $65
 
+
+; ================================================================================================================
+; Song40_RunResultSetup_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song40_RunResultSetup_Trk4List::
     db $0f, $66, $ff, $ff, $98, $65
 
+
+; ================================================================================================================
+; Song40_RunResultSetup_Pat659E
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song40_RunResultSetup_Pat659E::
     db $9d, $c1, $00, $c0, $a3, $01, $40, $1a, $01, $01, $30, $0a, $01, $01, $32, $0c
     db $01, $01, $32, $0e, $01, $00
 
+
+; ================================================================================================================
+; Song40_RunResultSetup_Pat65B4
+; -- cross-references, generated from the code --
+; Data: 69 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song40_RunResultSetup_Pat65B4::
     db $9d, $e2, $00, $80, $a6, $02, $a1, $01, $a6, $52, $a1, $01, $a6, $4a, $a1, $40
@@ -5234,102 +8967,263 @@ Song40_RunResultSetup_Pat65B4::
     db $a6, $32, $a1, $4a, $a6, $50, $a1, $01, $a6, $4e, $a1, $4a, $a6, $0e, $a1, $44
     db $a6, $36, $a1, $40, $00
 
+
+; ================================================================================================================
+; Song40_RunResultSetup_Pat65F9
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song40_RunResultSetup_Pat65F9::
     db $9d, $f2, $40, $20, $a3, $1a, $52, $1a, $52, $22, $5a, $22, $5a, $24, $5c, $24
     db $5c, $26, $5c, $26, $5c, $00
 
+
+; ================================================================================================================
+; Song40_RunResultSetup_Pat660F
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song40_RunResultSetup_Pat660F::
     db $a6, $15, $a1, $06, $a6, $0b, $a1, $06, $a6, $1a, $a1, $06, $a6, $0b, $a1, $06
     db $00
 
+
+; ================================================================================================================
+; Song3D_RunCountdown_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 3D
 Song3D_RunCountdown_Hdr::
     db $00, $76, $41, $2b, $66, $2f, $66, $31, $66, $33, $66
 
+
+; ================================================================================================================
+; Song3D_RunCountdown_Trk1List
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song3D_RunCountdown_Trk1List::
     db $35, $66, $00, $00
 
+
+; ================================================================================================================
+; Song3D_RunCountdown_Trk2List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song3D_RunCountdown_Trk2List::
     db $4c, $66
 
+
+; ================================================================================================================
+; Song3D_RunCountdown_Trk3List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song3D_RunCountdown_Trk3List::
     db $63, $66
 
+
+; ================================================================================================================
+; Song3D_RunCountdown_Trk4List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song3D_RunCountdown_Trk4List::
     db $87, $66
 
+
+; ================================================================================================================
+; Song3D_RunCountdown_Pat6635
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3D_RunCountdown_Pat6635::
     db $9d, $50, $00, $c1, $a4, $26, $2a, $9d, $70, $00, $c1, $a4, $2e, $32, $9d, $90
     db $00, $c1, $a4, $36, $a5, $3a, $00
 
+
+; ================================================================================================================
+; Song3D_RunCountdown_Pat664C
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3D_RunCountdown_Pat664C::
     db $9d, $50, $00, $c1, $a4, $32, $36, $9d, $70, $00, $c1, $a4, $3a, $3e, $9d, $90
     db $00, $c1, $a4, $42, $a5, $46, $00
 
+
+; ================================================================================================================
+; Song3D_RunCountdown_Pat6663
+; -- cross-references, generated from the code --
+; Data: 36 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3D_RunCountdown_Pat6663::
     db $9d, $f2, $40, $20, $9b, $04, $a1, $1e, $01, $9c, $9b, $04, $22, $01, $9c, $9b
     db $04, $26, $01, $9c, $9b, $04, $2a, $01, $9c, $9b, $04, $2e, $01, $9c, $9b, $12
     db $32, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song3D_RunCountdown_Pat6687
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3D_RunCountdown_Pat6687::
     db $9b, $10, $a2, $0b, $0b, $0b, $0b, $1a, $1a, $1a, $1a, $9c, $00
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 3E
 Song3E_RunReadySteadyGo_Hdr::
     db $fa, $8b, $41, $9f, $66, $a7, $66, $af, $66, $b7, $66
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song3E_RunReadySteadyGo_Trk1List::
     db $c2, $66, $d7, $66, $ff, $ff, $a1, $66
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song3E_RunReadySteadyGo_Trk2List::
     db $c9, $66, $e5, $66, $ff, $ff, $a9, $66
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song3E_RunReadySteadyGo_Trk3List::
     db $d0, $66, $0b, $67, $ff, $ff, $b1, $66
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Trk4List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song3E_RunReadySteadyGo_Trk4List::
     db $bf, $66, $3e, $67, $ff, $ff, $b9, $66
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Pat66BF
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3E_RunReadySteadyGo_Pat66BF::
     db $a4, $01, $00
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Pat66C2
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3E_RunReadySteadyGo_Pat66C2::
     db $9d, $e0, $00, $81, $a4, $74, $00
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Pat66C9
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3E_RunReadySteadyGo_Pat66C9::
     db $9d, $e0, $00, $81, $a4, $70, $00
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Pat66D0
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3E_RunReadySteadyGo_Pat66D0::
     db $9d, $f2, $40, $21, $a4, $72, $00
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Pat66D7
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3E_RunReadySteadyGo_Pat66D7::
     db $9d, $c1, $00, $c0, $a3, $1a, $32, $30, $48, $2c, $44, $28, $40, $00
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Pat66E5
+; -- cross-references, generated from the code --
+; Data: 38 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3E_RunReadySteadyGo_Pat66E5::
     db $9d, $a1, $00, $40, $a1, $1a, $62, $40, $7a, $1a, $01, $40, $70, $18, $62, $40
     db $7a, $18, $01, $40, $70, $14, $62, $40, $7a, $14, $01, $40, $70, $10, $62, $40
     db $7a, $10, $10, $40, $10, $00
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Pat670B
+; -- cross-references, generated from the code --
+; Data: 51 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3E_RunReadySteadyGo_Pat670B::
     db $9d, $f2, $40, $20, $a2, $32, $a1, $52, $01, $a2, $32, $a1, $52, $a0, $58, $6a
@@ -5337,76 +9231,195 @@ Song3E_RunReadySteadyGo_Pat670B::
     db $7a, $a2, $2c, $a1, $52, $a0, $58, $6a, $a2, $28, $a1, $52, $66, $a2, $28, $a1
     db $52, $74, $00
 
+
+; ================================================================================================================
+; Song3E_RunReadySteadyGo_Pat673E
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3E_RunReadySteadyGo_Pat673E::
     db $a1, $15, $06, $a2, $0b, $a1, $06, $06, $a2, $0b, $a1, $15, $06, $a2, $0b, $a1
     db $1a, $06, $a2, $0b, $00
 
+
+; ================================================================================================================
+; Song3F_RunRace_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 3F
 Song3F_RunRace_Hdr::
     db $00, $76, $41, $5e, $67, $62, $67, $64, $67, $66, $67
 
+
+; ================================================================================================================
+; Song3F_RunRace_Trk1List
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song3F_RunRace_Trk1List::
     db $68, $67, $00, $00
 
+
+; ================================================================================================================
+; Song3F_RunRace_Trk2List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song3F_RunRace_Trk2List::
     db $7e, $67
 
+
+; ================================================================================================================
+; Song3F_RunRace_Trk3List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song3F_RunRace_Trk3List::
     db $8f, $67
 
+
+; ================================================================================================================
+; Song3F_RunRace_Trk4List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song3F_RunRace_Trk4List::
     db $9a, $67
 
+
+; ================================================================================================================
+; Song3F_RunRace_Pat6768
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3F_RunRace_Pat6768::
     db $9d, $c0, $00, $c1, $a2, $4a, $3a, $4a, $4a, $32, $4a, $48, $40, $48, $a5, $52
     db $9f, $fa, $9e, $aa, $41, $00
 
+
+; ================================================================================================================
+; Song3F_RunRace_Pat677E
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3F_RunRace_Pat677E::
     db $9d, $e0, $00, $c1, $a2, $52, $58, $52, $54, $44, $3c, $58, $4e, $58, $a5, $62
     db $00
 
+
+; ================================================================================================================
+; Song3F_RunRace_Pat678F
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3F_RunRace_Pat678F::
     db $9d, $f2, $40, $21, $a7, $4a, $54, $58, $a5, $32, $00
 
+
+; ================================================================================================================
+; Song3F_RunRace_Pat679A
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3F_RunRace_Pat679A::
     db $a2, $0b, $06, $06, $0b, $06, $06, $0b, $06, $06, $9b, $10, $a0, $0b, $0b, $9c
     db $00
 
+
+; ================================================================================================================
+; Song3B_OwnerCard_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 3B
 Song3B_OwnerCard_Hdr::
     db $06, $76, $41, $b6, $67, $bc, $67, $c2, $67, $c8, $67
 
+
+; ================================================================================================================
+; Song3B_OwnerCard_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song3B_OwnerCard_Trk1List::
     db $ce, $67, $ff, $ff, $b6, $67
 
+
+; ================================================================================================================
+; Song3B_OwnerCard_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song3B_OwnerCard_Trk2List::
     db $ef, $67, $ff, $ff, $bc, $67
 
+
+; ================================================================================================================
+; Song3B_OwnerCard_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song3B_OwnerCard_Trk3List::
     db $4a, $68, $ff, $ff, $c2, $67
 
+
+; ================================================================================================================
+; Song3B_OwnerCard_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song3B_OwnerCard_Trk4List::
     db $63, $68, $ff, $ff, $c8, $67
 
+
+; ================================================================================================================
+; Song3B_OwnerCard_Pat67CE
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3B_OwnerCard_Pat67CE::
     db $9d, $c1, $00, $c0, $9b, $08, $a3, $02, $32, $02, $32, $06, $36, $06, $36, $9c
     db $9d, $91, $00, $c0, $9b, $04, $a3, $02, $32, $02, $32, $06, $36, $06, $36, $9c
     db $00
 
+
+; ================================================================================================================
+; Song3B_OwnerCard_Pat67EF
+; -- cross-references, generated from the code --
+; Data: 91 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3B_OwnerCard_Pat67EF::
     db $9d, $e1, $00, $41, $9b, $02, $a6, $40, $a1, $01, $a6, $28, $a1, $40, $a6, $44
@@ -5416,53 +9429,137 @@ Song3B_OwnerCard_Pat67EF::
     db $01, $a6, $32, $a1, $01, $a6, $2c, $a1, $32, $9c, $9d, $91, $00, $40, $9b, $02
     db $a3, $01, $28, $01, $28, $01, $2c, $01, $2c, $9c, $00
 
+
+; ================================================================================================================
+; Song3B_OwnerCard_Pat684A
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3B_OwnerCard_Pat684A::
     db $9d, $f2, $40, $20, $a3, $1a, $a2, $52, $01, $a3, $1a, $a2, $52, $01, $a3, $1e
     db $a2, $54, $01, $a3, $1e, $a2, $54, $01, $00
 
+
+; ================================================================================================================
+; Song3B_OwnerCard_Pat6863
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song3B_OwnerCard_Pat6863::
     db $a6, $15, $a1, $06, $a6, $0b, $a1, $06, $a6, $1a, $a1, $06, $a6, $06, $a1, $0b
     db $00
 
+
+; ================================================================================================================
+; Song01_Title_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song ids 01 1E
 Song01_Title_Hdr::
     db $00, $8b, $41, $7f, $68, $87, $68, $8f, $68, $9b, $68
 
+
+; ================================================================================================================
+; Song01_Title_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song01_Title_Trk1List::
     db $a7, $68, $d5, $68, $ff, $ff, $81, $68
 
+
+; ================================================================================================================
+; Song01_Title_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song01_Title_Trk2List::
     db $b8, $68, $74, $69, $ff, $ff, $89, $68
 
+
+; ================================================================================================================
+; Song01_Title_Trk3List
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song01_Title_Trk3List::
     db $c2, $68, $9a, $69, $9a, $69, $07, $6a, $ff, $ff, $91, $68
 
+
+; ================================================================================================================
+; Song01_Title_Trk4List
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song01_Title_Trk4List::
     db $ce, $68, $0e, $6a, $0e, $6a, $3c, $6a, $ff, $ff, $9d, $68
 
+
+; ================================================================================================================
+; Song01_Title_Pat68A7
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat68A7::
     db $9d, $f1, $00, $80, $ad, $32, $32, $9d, $51, $00, $80, $a0, $62, $90, $1a, $48
     db $00
 
+
+; ================================================================================================================
+; Song01_Title_Pat68B8
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat68B8::
     db $9d, $f3, $00, $40, $ad, $08, $08, $a2, $01, $00
 
+
+; ================================================================================================================
+; Song01_Title_Pat68C2
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat68C2::
     db $9d, $12, $41, $20, $ab, $0e, $01, $0e, $01, $a2, $01, $00
 
+
+; ================================================================================================================
+; Song01_Title_Pat68CE
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat68CE::
     db $ad, $06, $06, $a2, $01, $00, $00
 
+
+; ================================================================================================================
+; Song01_Title_Pat68D5
+; -- cross-references, generated from the code --
+; Data: 159 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat68D5::
     db $9d, $f1, $00, $80, $a3, $10, $01, $58, $01, $a6, $10, $10, $a2, $10, $a3, $58
@@ -5476,12 +9573,26 @@ Song01_Title_Pat68D5::
     db $9d, $71, $00, $80, $9b, $04, $a0, $58, $58, $9c, $9d, $a1, $00, $80, $9b, $04
     db $a0, $40, $40, $9c, $9d, $e1, $00, $80, $9b, $04, $a0, $28, $28, $9c, $00
 
+
+; ================================================================================================================
+; Song01_Title_Pat6974
+; -- cross-references, generated from the code --
+; Data: 38 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat6974::
     db $9d, $7d, $00, $80, $a1, $74, $14, $01, $74, $01, $14, $74, $01, $0a, $74, $01
     db $01, $74, $01, $01, $74, $01, $10, $74, $01, $06, $74, $01, $01, $74, $18, $01
     db $74, $01, $06, $74, $01, $00
 
+
+; ================================================================================================================
+; Song01_Title_Pat699A
+; -- cross-references, generated from the code --
+; Data: 109 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat699A::
     db $9d, $fa, $51, $20, $a0, $38, $01, $38, $01, $a1, $01, $38, $01, $a0, $32, $01
@@ -5492,334 +9603,880 @@ Song01_Title_Pat699A::
     db $54, $9c, $9b, $06, $ab, $01, $80, $9c, $a1, $01, $ad, $66, $01, $6e, $01, $74
     db $01, $6e, $01, $66, $01, $01, $01, $a0, $76, $78, $a2, $01, $00
 
+
+; ================================================================================================================
+; Song01_Title_Pat6A07
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat6A07::
     db $9b, $04, $a5, $01, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song01_Title_Pat6A0E
+; -- cross-references, generated from the code --
+; Data: 46 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat6A0E::
     db $9b, $02, $a1, $01, $06, $a0, $06, $06, $a1, $06, $01, $06, $01, $a0, $06, $06
     db $06, $06, $a1, $10, $06, $01, $01, $06, $0b, $06, $9c, $9b, $08, $a1, $06, $01
     db $01, $10, $9c, $9b, $04, $a0, $06, $06, $a1, $01, $06, $0b, $9c, $00
 
+
+; ================================================================================================================
+; Song01_Title_Pat6A3C
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song01_Title_Pat6A3C::
     db $a5, $01, $01, $00
 
+
+; ================================================================================================================
+; Song35_RecordHiScore_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 35
 Song35_RecordHiScore_Hdr::
     db $00, $8b, $41, $4b, $6a, $51, $6a, $57, $6a, $5d, $6a
 
+
+; ================================================================================================================
+; Song35_RecordHiScore_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song35_RecordHiScore_Trk1List::
     db $63, $6a, $ff, $ff, $4b, $6a
 
+
+; ================================================================================================================
+; Song35_RecordHiScore_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song35_RecordHiScore_Trk2List::
     db $81, $6a, $ff, $ff, $51, $6a
 
+
+; ================================================================================================================
+; Song35_RecordHiScore_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song35_RecordHiScore_Trk3List::
     db $9b, $6a, $ff, $ff, $57, $6a
 
+
+; ================================================================================================================
+; Song35_RecordHiScore_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song35_RecordHiScore_Trk4List::
     db $b9, $6a, $ff, $ff, $5d, $6a
 
+
+; ================================================================================================================
+; Song35_RecordHiScore_Pat6A63
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song35_RecordHiScore_Pat6A63::
     db $9d, $6c, $00, $81, $a9, $3a, $40, $4a, $3a, $40, $4a, $3c, $42, $4e, $3c, $42
     db $4e, $40, $4a, $52, $40, $4a, $52, $42, $4a, $54, $42, $4a, $54, $00
 
+
+; ================================================================================================================
+; Song35_RecordHiScore_Pat6A81
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song35_RecordHiScore_Pat6A81::
     db $9d, $8c, $00, $81, $9b, $03, $a9, $40, $58, $9c, $9b, $03, $3c, $54, $9c, $9b
     db $03, $3a, $52, $9c, $9b, $03, $36, $4e, $9c, $00
 
+
+; ================================================================================================================
+; Song35_RecordHiScore_Pat6A9B
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song35_RecordHiScore_Pat6A9B::
     db $9d, $22, $41, $20, $a9, $4a, $4e, $52, $4a, $52, $58, $a3, $46, $a9, $4e, $54
     db $5a, $a3, $44, $a9, $52, $58, $62, $a3, $42, $a9, $54, $5a, $62, $00
 
+
+; ================================================================================================================
+; Song35_RecordHiScore_Pat6AB9
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song35_RecordHiScore_Pat6AB9::
     db $a3, $15, $0b, $1a, $1a, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 03
 Song03_CreditsReal_Hdr::
     db $fc, $9b, $41, $ca, $6a, $da, $6a, $e8, $6a, $00, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Trk1List
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song03_CreditsReal_Trk1List::
     db $3a, $6b, $f2, $6a, $01, $6b, $f7, $6a, $01, $6b, $fc, $6a, $01, $6b, $00, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Trk2List
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song03_CreditsReal_Trk2List::
     db $57, $6b, $09, $6b, $18, $6b, $0e, $6b, $18, $6b, $13, $6b, $18, $6b
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Trk3List
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song03_CreditsReal_Trk3List::
     db $6d, $6b, $23, $6b, $2d, $6b, $28, $6b, $2d, $6b
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6AF2
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6AF2::
     db $9d, $94, $00, $81, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6AF7
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6AF7::
     db $9d, $55, $00, $81, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6AFC
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6AFC::
     db $9d, $20, $00, $81, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B01
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B01::
     db $a3, $32, $3c, $40, $44, $48, $4a, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B09
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B09::
     db $9d, $9c, $00, $81, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B0E
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B0E::
     db $9d, $4d, $00, $81, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B13
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B13::
     db $9d, $20, $00, $81, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B18
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B18::
     db $a4, $52, $a6, $4e, $a1, $4a, $a4, $5c, $a3, $40, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B23
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B23::
     db $9d, $f2, $40, $21, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B28
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B28::
     db $9d, $f2, $40, $41, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B2D
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B2D::
     db $a8, $4a, $a3, $54, $58, $5c, $a8, $4a, $a3, $54, $a4, $5c, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B3A
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B3A::
     db $9d, $80, $00, $81, $a3, $40, $4a, $a4, $40, $a3, $3a, $3c, $40, $36, $a2, $32
     db $36, $3a, $3c, $30, $32, $36, $3a, $a3, $3c, $42, $48, $3c, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B57
+; -- cross-references, generated from the code --
+; Data: 22 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B57::
     db $9d, $9c, $00, $81, $a4, $52, $a3, $4e, $52, $a4, $4a, $a3, $48, $40, $44, $4a
     db $58, $4a, $a4, $52, $4e, $00
 
+
+; ================================================================================================================
+; Song03_CreditsReal_Pat6B6D
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song03_CreditsReal_Pat6B6D::
     db $9d, $f2, $40, $21, $a4, $4a, $48, $44, $40, $3c, $3a, $36, $40, $00
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 07
 Song07_ShootIntroB_Hdr::
     db $00, $9b, $41, $86, $6b, $92, $6b, $9a, $6b, $00, $00
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Trk1List
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song07_ShootIntroB_Trk1List::
     db $46, $6c, $a2, $6b, $46, $7e, $2e, $7e, $ff, $ff, $8c, $6b
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song07_ShootIntroB_Trk2List::
     db $6d, $6c, $2a, $7e, $ff, $ff, $94, $6b
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song07_ShootIntroB_Trk3List::
     db $7f, $6c, $4d, $7e, $ff, $ff, $9c, $6b
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Pat6BA2
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song07_ShootIntroB_Pat6BA2::
     db $9e, $8b, $41, $00
 
+
+; ================================================================================================================
+; Song05_MainMenu_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 05
 Song05_MainMenu_Hdr::
     db $00, $9b, $41, $b1, $6b, $b7, $6b, $bd, $6b, $c5, $6b
 
+
+; ================================================================================================================
+; Song05_MainMenu_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song05_MainMenu_Trk1List::
     db $cb, $6b, $ff, $ff, $b1, $6b
 
+
+; ================================================================================================================
+; Song05_MainMenu_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song05_MainMenu_Trk2List::
     db $df, $6b, $ff, $ff, $b7, $6b
 
+
+; ================================================================================================================
+; Song05_MainMenu_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song05_MainMenu_Trk3List::
     db $f8, $6b, $0b, $6c, $ff, $ff, $bf, $6b
 
+
+; ================================================================================================================
+; Song05_MainMenu_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song05_MainMenu_Trk4List::
     db $11, $6c, $ff, $ff, $c5, $6b
 
+
+; ================================================================================================================
+; Song05_MainMenu_Pat6BCB
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song05_MainMenu_Pat6BCB::
     db $9d, $80, $00, $40, $9b, $02, $a7, $10, $a2, $0a, $10, $0a, $a3, $10, $1e, $1e
     db $a4, $14, $9c, $00
 
+
+; ================================================================================================================
+; Song05_MainMenu_Pat6BDF
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song05_MainMenu_Pat6BDF::
     db $9d, $51, $00, $80, $a2, $70, $70, $58, $58, $70, $70, $58, $58, $01, $a1, $70
     db $70, $a2, $58, $58, $70, $70, $58, $70, $00
 
+
+; ================================================================================================================
+; Song05_MainMenu_Pat6BF8
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song05_MainMenu_Pat6BF8::
     db $9d, $42, $41, $a0, $a2, $6e, $66, $a8, $01, $a2, $6a, $62, $a7, $01, $a2, $62
     db $6a, $70, $00
 
+
+; ================================================================================================================
+; Song05_MainMenu_Pat6C0B
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song05_MainMenu_Pat6C0B::
     db $9b, $04, $a5, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song05_MainMenu_Pat6C11
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song05_MainMenu_Pat6C11::
     db $a2, $15, $01, $06, $06, $01, $06, $01, $06, $00
 
+
+; ================================================================================================================
+; Song06_ShootIntroA_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 06
 Song06_ShootIntroA_Hdr::
     db $fa, $9b, $41, $26, $6c, $2e, $6c, $38, $6c, $00, $00
 
+
+; ================================================================================================================
+; Song06_ShootIntroA_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song06_ShootIntroA_Trk1List::
     db $46, $6c, $51, $6c, $ff, $ff, $28, $6c
 
+
+; ================================================================================================================
+; Song06_ShootIntroA_Trk2List
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song06_ShootIntroA_Trk2List::
     db $6d, $6c, $78, $6c, $55, $6c, $ff, $ff, $32, $6c
 
+
+; ================================================================================================================
+; Song06_ShootIntroA_Trk3List
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song06_ShootIntroA_Trk3List::
     db $7f, $6c, $8a, $6c, $ff, $ff, $3a, $6c, $9b, $04, $a5, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Pat6C46
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song07_ShootIntroB_Pat6C46::
     db $9d, $80, $00, $41, $a1, $56, $40, $42, $a7, $44, $00
 
+
+; ================================================================================================================
+; Song06_ShootIntroA_Pat6C51
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song06_ShootIntroA_Pat6C51::
     db $9d, $a7, $00, $81
 
+
+; ================================================================================================================
+; Song06_ShootIntroA_Pat6C55
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song06_ShootIntroA_Pat6C55::
     db $9b, $02, $a2, $28, $36, $44, $46, $4e, $28, $44, $46, $9c, $9b, $02, $24, $36
     db $44, $46, $4e, $24, $44, $46, $9c, $00
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Pat6C6D
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song07_ShootIntroB_Pat6C6D::
     db $9d, $80, $00, $40, $a1, $36, $38, $3a, $a7, $3c, $00
 
+
+; ================================================================================================================
+; Song06_ShootIntroA_Pat6C78
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song06_ShootIntroA_Pat6C78::
     db $9d, $40, $00, $80, $aa, $01, $00
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Pat6C7F
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song07_ShootIntroB_Pat6C7F::
     db $9d, $22, $41, $21, $a1, $5a, $5c, $5e, $a7, $60, $00
 
+
+; ================================================================================================================
+; Song06_ShootIntroA_Pat6C8A
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song06_ShootIntroA_Pat6C8A::
     db $9d, $22, $41, $21, $a5, $28, $28, $24, $24, $00
 
+
+; ================================================================================================================
+; Song20_SlideShowInit_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 20
 Song20_SlideShowInit_Hdr::
     db $00, $82, $41, $9f, $6c, $a5, $6c, $ab, $6c, $00, $00
 
+
+; ================================================================================================================
+; Song20_SlideShowInit_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song20_SlideShowInit_Trk1List::
     db $b1, $6c, $ff, $ff, $9f, $6c
 
+
+; ================================================================================================================
+; Song20_SlideShowInit_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song20_SlideShowInit_Trk2List::
     db $c2, $6c, $ff, $ff, $a5, $6c
 
+
+; ================================================================================================================
+; Song20_SlideShowInit_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song20_SlideShowInit_Trk3List::
     db $d3, $6c, $ff, $ff, $ab, $6c
 
+
+; ================================================================================================================
+; Song20_SlideShowInit_Pat6CB1
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song20_SlideShowInit_Pat6CB1::
     db $9d, $71, $00, $00, $9b, $03, $a2, $02, $01, $02, $02, $9c, $06, $06, $0a, $0a
     db $00
 
+
+; ================================================================================================================
+; Song20_SlideShowInit_Pat6CC2
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song20_SlideShowInit_Pat6CC2::
     db $9d, $71, $00, $40, $a2, $6a, $70, $6a, $70, $6a, $a1, $70, $70, $a2, $6a, $70
     db $00
 
+
+; ================================================================================================================
+; Song20_SlideShowInit_Pat6CD3
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song20_SlideShowInit_Pat6CD3::
     db $9d, $f2, $40, $20, $9b, $03, $a2, $1a, $01, $1a, $1a, $9c, $a3, $1e, $22, $00
 
+
+; ================================================================================================================
+; Song09_SlideMenu_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 09
 Song09_SlideMenu_Hdr::
     db $00, $82, $41, $ee, $6c, $f4, $6c, $fa, $6c, $00, $6d
 
+
+; ================================================================================================================
+; Song09_SlideMenu_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song09_SlideMenu_Trk1List::
     db $2e, $6d, $ff, $ff, $ee, $6c
 
+
+; ================================================================================================================
+; Song09_SlideMenu_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song09_SlideMenu_Trk2List::
     db $53, $6d, $ff, $ff, $f4, $6c
 
+
+; ================================================================================================================
+; Song09_SlideMenu_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song09_SlideMenu_Trk3List::
     db $78, $6d, $ff, $ff, $fa, $6c
 
+
+; ================================================================================================================
+; Song09_SlideMenu_Trk4List
+; -- cross-references, generated from the code --
+; Data: 46 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song09_SlideMenu_Trk4List::
     db $93, $6d, $ff, $ff, $00, $6d, $9d, $61, $00, $80, $9b, $07, $a0, $46, $01, $9c
     db $00, $9d, $81, $00, $80, $9b, $07, $a0, $50, $01, $9c, $00, $9d, $22, $41, $20
     db $9b, $07, $a0, $58, $01, $9c, $00, $9b, $07, $a0, $0b, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song09_SlideMenu_Pat6D2E
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song09_SlideMenu_Pat6D2E::
     db $9d, $c1, $00, $00, $a2, $02, $40, $28, $4e, $a1, $72, $74, $76, $78, $7a, $78
     db $76, $74, $9d, $51, $00, $80, $a2, $32, $40, $28, $4a, $a1, $72, $74, $76, $78
     db $7a, $78, $76, $74, $00
 
+
+; ================================================================================================================
+; Song09_SlideMenu_Pat6D53
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song09_SlideMenu_Pat6D53::
     db $9d, $d1, $00, $00, $a2, $1a, $52, $10, $60, $a1, $70, $72, $74, $76, $78, $76
     db $74, $72, $9d, $61, $00, $80, $a2, $1a, $52, $10, $52, $a1, $70, $72, $74, $76
     db $78, $76, $74, $72, $00
 
+
+; ================================================================================================================
+; Song09_SlideMenu_Pat6D78
+; -- cross-references, generated from the code --
+; Data: 27 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song09_SlideMenu_Pat6D78::
     db $9d, $22, $41, $20, $a2, $01, $52, $54, $52, $54, $52, $54, $01, $9d, $22, $41
     db $40, $a2, $01, $52, $54, $52, $54, $52, $54, $01, $00
 
+
+; ================================================================================================================
+; Song09_SlideMenu_Pat6D93
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song09_SlideMenu_Pat6D93::
     db $9b, $08, $a1, $15, $06, $a2, $0b, $a1, $1a, $06, $a2, $0b, $9c, $00
 
+
+; ================================================================================================================
+; Song0A_Doodle_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 0A
 Song0A_Doodle_Hdr::
     db $00, $8b, $41, $ac, $6d, $b2, $6d, $b8, $6d, $be, $6d
 
+
+; ================================================================================================================
+; Song0A_Doodle_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song0A_Doodle_Trk1List::
     db $c4, $6d, $ff, $ff, $ac, $6d
 
+
+; ================================================================================================================
+; Song0A_Doodle_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song0A_Doodle_Trk2List::
     db $f8, $6d, $ff, $ff, $b2, $6d
 
+
+; ================================================================================================================
+; Song0A_Doodle_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song0A_Doodle_Trk3List::
     db $15, $6e, $ff, $ff, $b8, $6d
 
+
+; ================================================================================================================
+; Song0A_Doodle_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song0A_Doodle_Trk4List::
     db $2e, $6e, $ff, $ff, $be, $6d
 
+
+; ================================================================================================================
+; Song0A_Doodle_Pat6DC4
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0A_Doodle_Pat6DC4::
     db $9d, $e2, $00, $00, $a2, $02, $02, $01, $02, $02, $02, $01, $01, $9d, $72, $00
@@ -5827,258 +10484,664 @@ Song0A_Doodle_Pat6DC4::
     db $02, $01, $02, $02, $02, $01, $01, $9d, $41, $00, $00, $0c, $0c, $10, $14, $18
     db $01, $a9, $26, $00
 
+
+; ================================================================================================================
+; Song0A_Doodle_Pat6DF8
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0A_Doodle_Pat6DF8::
     db $9d, $d2, $00, $00, $9b, $03, $a2, $1a, $1a, $01, $1a, $1a, $1a, $01, $01, $9c
     db $9d, $32, $00, $00, $01, $24, $01, $2c, $01, $01, $a9, $10, $00
 
+
+; ================================================================================================================
+; Song0A_Doodle_Pat6E15
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0A_Doodle_Pat6E15::
     db $9d, $22, $41, $20, $9b, $03, $a2, $1a, $1a, $01, $3a, $01, $3a, $01, $01, $9c
     db $24, $24, $28, $2c, $30, $01, $a9, $3a, $00
 
+
+; ================================================================================================================
+; Song0A_Doodle_Pat6E2E
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0A_Doodle_Pat6E2E::
     db $9b, $10, $a2, $0b, $0b, $15, $15, $9c, $00
 
+
+; ================================================================================================================
+; Song0B_Edit_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 0B
 Song0B_Edit_Hdr::
     db $00, $b3, $41, $42, $6e, $48, $6e, $4e, $6e, $54, $6e
 
+
+; ================================================================================================================
+; Song0B_Edit_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song0B_Edit_Trk1List::
     db $5a, $6e, $ff, $ff, $42, $6e
 
+
+; ================================================================================================================
+; Song0B_Edit_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song0B_Edit_Trk2List::
     db $6c, $6e, $ff, $ff, $48, $6e
 
+
+; ================================================================================================================
+; Song0B_Edit_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song0B_Edit_Trk3List::
     db $84, $6e, $ff, $ff, $4e, $6e
 
+
+; ================================================================================================================
+; Song0B_Edit_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song0B_Edit_Trk4List::
     db $93, $6e, $ff, $ff, $54, $6e
 
+
+; ================================================================================================================
+; Song0B_Edit_Pat6E5A
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0B_Edit_Pat6E5A::
     db $9d, $91, $00, $40, $a5, $01, $9b, $02, $a2, $01, $52, $01, $52, $01, $a4, $52
     db $9c, $00
 
+
+; ================================================================================================================
+; Song0B_Edit_Pat6E6C
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0B_Edit_Pat6E6C::
     db $9d, $e0, $00, $01, $a3, $0a, $06, $02, $01, $a3, $0c, $0a, $06, $01, $a3, $02
     db $06, $0a, $01, $0e, $0e, $12, $01, $00
 
+
+; ================================================================================================================
+; Song0B_Edit_Pat6E84
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0B_Edit_Pat6E84::
     db $9d, $22, $41, $20, $9b, $03, $a1, $01, $01, $58, $01, $9c, $a3, $01, $00
 
+
+; ================================================================================================================
+; Song0B_Edit_Pat6E93
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0B_Edit_Pat6E93::
     db $9b, $08, $a1, $01, $06, $0b, $01, $06, $9c, $00
 
+
+; ================================================================================================================
+; Song0C_Link_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 0C
 Song0C_Link_Hdr::
     db $f6, $82, $41, $a8, $6e, $ae, $6e, $b4, $6e, $bc, $6e
 
+
+; ================================================================================================================
+; Song0C_Link_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song0C_Link_Trk1List::
     db $f0, $6e, $ff, $ff, $a8, $6e
 
+
+; ================================================================================================================
+; Song0C_Link_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song0C_Link_Trk2List::
     db $e0, $6e, $ff, $ff, $ae, $6e
 
+
+; ================================================================================================================
+; Song0C_Link_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song0C_Link_Trk3List::
     db $c4, $6e, $c4, $6e, $ff, $ff, $b4, $6e
 
+
+; ================================================================================================================
+; Song0C_Link_Trk4List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song0C_Link_Trk4List::
     db $fe, $6e, $fe, $6e, $ff, $ff, $bc, $6e
 
+
+; ================================================================================================================
+; Song0C_Link_Pat6EC4
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0C_Link_Pat6EC4::
     db $9d, $32, $41, $21, $a2, $7a, $82, $88, $01, $a4, $88, $a2, $84, $7e, $76, $01
     db $a4, $76, $a2, $7a, $82, $7a, $01, $a4, $7a, $a5, $01, $00
 
+
+; ================================================================================================================
+; Song0C_Link_Pat6EE0
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0C_Link_Pat6EE0::
     db $9d, $e1, $00, $80, $9b, $03, $a2, $18, $1a, $1a, $1a, $9c, $a3, $24, $22, $00
 
+
+; ================================================================================================================
+; Song0C_Link_Pat6EF0
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0C_Link_Pat6EF0::
     db $9d, $91, $00, $80, $a3, $01, $4a, $01, $4a, $01, $4a, $01, $46, $00
 
+
+; ================================================================================================================
+; Song0C_Link_Pat6EFE
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0C_Link_Pat6EFE::
     db $a7, $15, $a2, $06, $a7, $06, $a2, $06, $a7, $1a, $a2, $06, $a7, $06, $a2, $06
     db $a7, $15, $a2, $06, $a7, $06, $a2, $06, $a7, $1a, $a2, $01, $a7, $01, $a2, $06
     db $00
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 0F
 Song0F_PhotoPicker_Hdr::
     db $08, $8b, $41, $2a, $6f, $32, $6f, $38, $6f, $3e, $6f
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song0F_PhotoPicker_Trk1List::
     db $5c, $6f, $5f, $6f, $ff, $ff, $2c, $6f
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song0F_PhotoPicker_Trk2List::
     db $47, $6f, $ff, $ff, $32, $6f
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song0F_PhotoPicker_Trk3List::
     db $74, $6f, $ff, $ff, $38, $6f
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Trk4List
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song0F_PhotoPicker_Trk4List::
     db $8c, $6f, $ff, $ff, $3e, $6f, $aa, $01, $00
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Pat6F47
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0F_PhotoPicker_Pat6F47::
     db $9d, $d1, $00, $80, $9b, $02, $a3, $10, $01, $10, $28, $9c, $9b, $02, $a3, $1a
     db $01, $1a, $32, $9c, $00
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Pat6F5C
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0F_PhotoPicker_Pat6F5C::
     db $aa, $01, $00
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Pat6F5F
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0F_PhotoPicker_Pat6F5F::
     db $9d, $a2, $00, $40, $9b, $02, $a3, $06, $1e, $01, $36, $9c, $9b, $02, $a3, $1e
     db $36, $01, $4e, $9c, $00
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Pat6F74
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0F_PhotoPicker_Pat6F74::
     db $9d, $22, $41, $20, $9b, $02, $a6, $52, $a1, $01, $a6, $3a, $a1, $01, $a6, $60
     db $a1, $01, $a6, $3a, $a1, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song0F_PhotoPicker_Pat6F8C
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0F_PhotoPicker_Pat6F8C::
     db $9b, $02, $a3, $15, $15, $01, $01, $9c, $9b, $02, $a3, $15, $01, $15, $01, $9c
     db $00
 
+
+; ================================================================================================================
+; Song12_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 12
 Song12_Hdr::
     db $02, $8b, $41, $a8, $6f, $b0, $6f, $b8, $6f, $00, $00
 
+
+; ================================================================================================================
+; Song12_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song12_Trk1List::
     db $c0, $6f, $c9, $6f, $ff, $ff, $aa, $6f
 
+
+; ================================================================================================================
+; Song12_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song12_Trk2List::
     db $ec, $6f, $f4, $6f, $ff, $ff, $b2, $6f
 
+
+; ================================================================================================================
+; Song12_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song12_Trk3List::
     db $17, $70, $1e, $70, $ff, $ff, $ba, $6f
 
+
+; ================================================================================================================
+; Song12_Pat6FC0
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song12_Pat6FC0::
     db $9d, $a1, $00, $80, $a0, $01, $ab, $01, $00
 
+
+; ================================================================================================================
+; Song12_Pat6FC9
+; -- cross-references, generated from the code --
+; Data: 35 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song12_Pat6FC9::
     db $9d, $63, $00, $80, $9b, $03, $a2, $10, $01, $16, $12, $01, $0c, $9c, $10, $01
     db $1c, $a7, $36, $9b, $03, $a2, $10, $01, $16, $12, $01, $0c, $9c, $10, $01, $01
     db $a7, $02, $00
 
+
+; ================================================================================================================
+; Song12_Pat6FEC
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song12_Pat6FEC::
     db $9d, $c1, $00, $80, $a0, $01, $00, $00
 
+
+; ================================================================================================================
+; Song12_Pat6FF4
+; -- cross-references, generated from the code --
+; Data: 35 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song12_Pat6FF4::
     db $9d, $c1, $00, $80, $9b, $03, $a2, $28, $01, $2e, $2a, $01, $24, $9c, $28, $01
     db $34, $a7, $34, $9b, $03, $a2, $28, $01, $2e, $2a, $01, $24, $9c, $28, $01, $01
     db $a7, $1a, $00
 
+
+; ================================================================================================================
+; Song12_Pat7017
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song12_Pat7017::
     db $9d, $22, $41, $20, $a0, $01, $00
 
+
+; ================================================================================================================
+; Song12_Pat701E
+; -- cross-references, generated from the code --
+; Data: 35 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song12_Pat701E::
     db $9d, $22, $41, $20, $9b, $03, $a2, $28, $01, $2e, $2a, $01, $24, $9c, $28, $01
     db $34, $a7, $34, $9b, $03, $a2, $28, $01, $2e, $2a, $01, $24, $9c, $28, $01, $01
     db $a7, $1a, $00
 
+
+; ================================================================================================================
+; Song13_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 13 = 4th entry of the animation list 03:61FD (BGM 04 in the jofamo article); the Japanese ROM
 ; requests it only from the animation / hot-spot pickers, the international RUN! RUN! RUN! title does ($DD68 = $13;
 ; the Japanese one asks for $3C; BGB, README 16.27)
 Song13_Hdr::
     db $00, $76, $41, $a0, $75, $b2, $75, $ba, $75, $cc, $75
 
+
+; ================================================================================================================
+; Song23_AnimTools_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 23
 Song23_AnimTools_Hdr::
     db $00, $8b, $41, $57, $70, $5d, $70, $63, $70, $69, $70
 
+
+; ================================================================================================================
+; Song23_AnimTools_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song23_AnimTools_Trk1List::
     db $6f, $70, $ff, $ff, $57, $70
 
+
+; ================================================================================================================
+; Song23_AnimTools_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song23_AnimTools_Trk2List::
     db $9f, $70, $ff, $ff, $5d, $70
 
+
+; ================================================================================================================
+; Song23_AnimTools_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song23_AnimTools_Trk3List::
     db $bc, $70, $ff, $ff, $63, $70
 
+
+; ================================================================================================================
+; Song23_AnimTools_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song23_AnimTools_Trk4List::
     db $e8, $70, $ff, $ff, $69, $70
 
+
+; ================================================================================================================
+; Song23_AnimTools_Pat706F
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song23_AnimTools_Pat706F::
     db $9d, $71, $00, $80, $a2, $01, $70, $70, $7a, $88, $62, $62, $01, $62, $70, $7a
     db $7a, $70, $7a, $62, $62, $a2, $01, $70, $70, $a1, $7a, $7a, $a2, $88, $62, $62
     db $01, $62, $a1, $70, $70, $a2, $7a, $7a, $70, $7a, $a1, $62, $70, $a2, $62, $00
 
+
+; ================================================================================================================
+; Song23_AnimTools_Pat709F
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song23_AnimTools_Pat709F::
     db $9d, $e1, $00, $80, $a4, $02, $02, $a2, $10, $10, $10, $10, $a4, $10, $a4, $02
     db $a7, $02, $a2, $02, $0c, $10, $10, $10, $10, $10, $10, $10, $00
 
+
+; ================================================================================================================
+; Song23_AnimTools_Pat70BC
+; -- cross-references, generated from the code --
+; Data: 44 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song23_AnimTools_Pat70BC::
     db $9d, $22, $41, $41, $9b, $02, $a3, $01, $4a, $52, $4a, $a4, $46, $a3, $40, $46
     db $a4, $4a, $40, $01, $01, $a3, $01, $4a, $52, $4a, $a4, $46, $a3, $40, $46, $a5
     db $4a, $a4, $01, $01, $9c, $9b, $04, $a5, $01, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song23_AnimTools_Pat70E8
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song23_AnimTools_Pat70E8::
     db $a3, $15, $06, $1a, $06, $15, $0b, $1a, $a2, $06, $a1, $06, $06, $00
 
+
+; ================================================================================================================
+; Song33_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 33
 Song33_Hdr::
     db $02, $8b, $41, $01, $71, $07, $71, $0d, $71, $00, $00
 
+
+; ================================================================================================================
+; Song33_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song33_Trk1List::
     db $13, $71, $ff, $ff, $01, $71
 
+
+; ================================================================================================================
+; Song33_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song33_Trk2List::
     db $1c, $71, $ff, $ff, $07, $71
 
+
+; ================================================================================================================
+; Song33_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song33_Trk3List::
     db $25, $71, $ff, $ff, $0d, $71
 
+
+; ================================================================================================================
+; Song33_Pat7113
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song33_Pat7113::
     db $9d, $a2, $00, $80, $a7, $8e, $8e, $8e, $00
 
+
+; ================================================================================================================
+; Song33_Pat711C
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song33_Pat711C::
     db $9d, $91, $00, $80, $a7, $78, $78, $78, $00
 
+
+; ================================================================================================================
+; Song33_Pat7125
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song33_Pat7125::
     db $9d, $22, $41, $20, $9b, $02, $ad, $4a, $01, $ab, $90, $88, $ab, $58, $70, $58
@@ -6086,92 +11149,246 @@ Song33_Pat7125::
     db $01, $a2, $58, $ab, $01, $54, $01, $54, $ab, $7c, $60, $a9, $58, $ad, $01, $9c
     db $00
 
+
+; ================================================================================================================
+; Song32_SpaceFeverMainAfterBoss_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 32. Owner (review page, 2026-10-13, by ear): music 32: used - Space fever main theme during
 ; gameplay; NOT the same as the name, which comes from the callers SpaceFever_Boss_EndA (2 static callers): the owner
 ; hears the main theme, the callers sit at the boss end; name kept, to be ...
 Song32_SpaceFeverMainAfterBoss_Hdr::
     db $00, $8b, $41, $67, $71, $61, $71, $6d, $71, $00, $00
 
+
+; ================================================================================================================
+; Song32_SpaceFeverMainAfterBoss_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song32_SpaceFeverMainAfterBoss_Trk2List::
     db $73, $71, $ff, $ff, $2e, $73
 
+
+; ================================================================================================================
+; Song32_SpaceFeverMainAfterBoss_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song32_SpaceFeverMainAfterBoss_Trk1List::
     db $80, $71, $ff, $ff, $36, $73
 
+
+; ================================================================================================================
+; Song32_SpaceFeverMainAfterBoss_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song32_SpaceFeverMainAfterBoss_Trk3List::
     db $8d, $71, $ff, $ff, $3e, $73
 
+
+; ================================================================================================================
+; Song32_SpaceFeverMainAfterBoss_Pat7173
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song32_SpaceFeverMainAfterBoss_Pat7173::
     db $9d, $d0, $00, $81, $a1, $58, $5a, $5c, $5e, $60, $a4, $62, $00
 
+
+; ================================================================================================================
+; Song32_SpaceFeverMainAfterBoss_Pat7180
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song32_SpaceFeverMainAfterBoss_Pat7180::
     db $9d, $e0, $00, $41, $a1, $1e, $20, $22, $24, $26, $a4, $28, $00
 
+
+; ================================================================================================================
+; Song32_SpaceFeverMainAfterBoss_Pat718D
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song32_SpaceFeverMainAfterBoss_Pat718D::
     db $9d, $f2, $40, $20, $a1, $60, $62, $64, $66, $68, $a4, $6a, $00
 
+
+; ================================================================================================================
+; Song1D_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 1D
 Song1D_Hdr::
     db $fa, $8b, $41, $a5, $71, $ab, $71, $b1, $71, $b7, $71
 
+
+; ================================================================================================================
+; Song1D_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song1D_Trk1List::
     db $bd, $71, $ff, $ff, $a5, $71
 
+
+; ================================================================================================================
+; Song1D_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song1D_Trk2List::
     db $c8, $71, $ff, $ff, $ab, $71
 
+
+; ================================================================================================================
+; Song1D_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song1D_Trk3List::
     db $d3, $71, $ff, $ff, $b1, $71
 
+
+; ================================================================================================================
+; Song1D_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song1D_Trk4List::
     db $de, $71, $ff, $ff, $b7, $71
 
+
+; ================================================================================================================
+; Song1D_Pat71BD
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1D_Pat71BD::
     db $9d, $e3, $00, $40, $9b, $04, $a3, $10, $12, $9c, $00
 
+
+; ================================================================================================================
+; Song1D_Pat71C8
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1D_Pat71C8::
     db $9d, $e1, $00, $40, $9b, $04, $a3, $1e, $20, $9c, $00
 
+
+; ================================================================================================================
+; Song1D_Pat71D3
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1D_Pat71D3::
     db $9d, $22, $41, $20, $9b, $04, $a3, $28, $2a, $9c, $00
 
+
+; ================================================================================================================
+; Song1D_Pat71DE
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1D_Pat71DE::
     db $9b, $04, $a3, $15, $15, $9c, $00
 
+
+; ================================================================================================================
+; Song16_CalibSanityOk_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 16
 Song16_CalibSanityOk_Hdr::
     db $f6, $6b, $41, $f0, $71, $f4, $71, $f6, $71, $f8, $71
 
+
+; ================================================================================================================
+; Song16_CalibSanityOk_Trk1List
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song16_CalibSanityOk_Trk1List::
     db $fa, $71, $00, $00
 
+
+; ================================================================================================================
+; Song16_CalibSanityOk_Trk2List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song16_CalibSanityOk_Trk2List::
     db $31, $72
 
+
+; ================================================================================================================
+; Song16_CalibSanityOk_Trk3List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song16_CalibSanityOk_Trk3List::
     db $64, $72
 
+
+; ================================================================================================================
+; Song16_CalibSanityOk_Trk4List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song16_CalibSanityOk_Trk4List::
     db $98, $72
 
+
+; ================================================================================================================
+; Song16_CalibSanityOk_Pat71FA
+; -- cross-references, generated from the code --
+; Data: 55 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song16_CalibSanityOk_Pat71FA::
     db $9d, $60, $00, $81, $a3, $3c, $a1, $3c, $01, $3c, $01, $3c, $01, $a2, $01, $a3
@@ -6179,6 +11396,13 @@ Song16_CalibSanityOk_Pat71FA::
     db $36, $40, $9d, $90, $00, $81, $a8, $50, $a3, $50, $50, $50, $a8, $54, $a4, $54
     db $a3, $54, $a5, $58, $a4, $01, $00
 
+
+; ================================================================================================================
+; Song16_CalibSanityOk_Pat7231
+; -- cross-references, generated from the code --
+; Data: 51 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song16_CalibSanityOk_Pat7231::
     db $9d, $a0, $00, $81, $a3, $5c, $a1, $5c, $01, $5c, $01, $5c, $01, $a2, $01, $a3
@@ -6186,6 +11410,13 @@ Song16_CalibSanityOk_Pat7231::
     db $58, $60, $a8, $62, $a3, $62, $62, $62, $a8, $66, $a4, $66, $a3, $66, $a5, $6a
     db $a4, $01, $00
 
+
+; ================================================================================================================
+; Song16_CalibSanityOk_Pat7264
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song16_CalibSanityOk_Pat7264::
     db $9d, $22, $41, $21, $a3, $54, $a1, $54, $01, $54, $01, $54, $01, $a2, $01, $a3
@@ -6193,108 +11424,283 @@ Song16_CalibSanityOk_Pat7264::
     db $4e, $58, $a3, $42, $38, $42, $4a, $42, $32, $5e, $3c, $46, $4e, $46, $4e, $a5
     db $62, $a4, $01, $00
 
+
+; ================================================================================================================
+; Song16_CalibSanityOk_Pat7298
+; -- cross-references, generated from the code --
+; Data: 43 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song16_CalibSanityOk_Pat7298::
     db $9b, $02, $a3, $0b, $a2, $0b, $0b, $0b, $01, $a3, $0b, $0b, $0b, $9c, $9b, $06
     db $a1, $0b, $0b, $9c, $a3, $15, $15, $15, $9b, $06, $a1, $0b, $0b, $9c, $a3, $15
     db $01, $15, $9b, $08, $a1, $0b, $0b, $9c, $a4, $01, $00
 
+
+; ================================================================================================================
+; Song17_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 17
 Song17_Hdr::
     db $00, $aa, $41, $ce, $72, $d4, $72, $da, $72, $00, $00
 
+
+; ================================================================================================================
+; Song17_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song17_Trk1List::
     db $e0, $72, $ff, $ff, $ce, $72
 
+
+; ================================================================================================================
+; Song17_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song17_Trk2List::
     db $e8, $72, $ff, $ff, $d4, $72
 
+
+; ================================================================================================================
+; Song17_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song17_Trk3List::
     db $f0, $72, $ff, $ff, $da, $72
 
+
+; ================================================================================================================
+; Song17_Pat72E0
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song17_Pat72E0::
     db $9d, $e0, $00, $81, $a5, $12, $12, $00
 
+
+; ================================================================================================================
+; Song17_Pat72E8
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song17_Pat72E8::
     db $9d, $e0, $00, $81, $a5, $08, $0c, $00
 
+
+; ================================================================================================================
+; Song17_Pat72F0
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song17_Pat72F0::
     db $9d, $22, $41, $21, $a5, $1a, $1a, $1a, $24, $28, $1a, $1a, $1a, $00
 
+
+; ================================================================================================================
+; Song2B_BallGameOver_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 2B
 Song2B_BallGameOver_Hdr::
     db $00, $8b, $41, $09, $73, $0d, $73, $00, $00, $0f, $73
 
+
+; ================================================================================================================
+; Song2B_BallGameOver_Trk1List
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song2B_BallGameOver_Trk1List::
     db $11, $73, $00, $00
 
+
+; ================================================================================================================
+; Song2B_BallGameOver_Trk2List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song2B_BallGameOver_Trk2List::
     db $18, $73
 
+
+; ================================================================================================================
+; Song2B_BallGameOver_Trk4List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song2B_BallGameOver_Trk4List::
     db $1f, $73
 
+
+; ================================================================================================================
+; Song2B_BallGameOver_Pat7311
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2B_BallGameOver_Pat7311::
     db $9d, $f1, $00, $c0, $a3, $16, $00
 
+
+; ================================================================================================================
+; Song2B_BallGameOver_Pat7318
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2B_BallGameOver_Pat7318::
     db $9d, $f1, $00, $00, $a3, $14, $00
 
+
+; ================================================================================================================
+; Song2B_BallGameOver_Pat731F
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2B_BallGameOver_Pat731F::
     db $a3, $0b
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 31
 Song31_SpaceFeverStart_Hdr::
     db $00, $8b, $41, $2c, $73, $34, $73, $3c, $73, $00, $00
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song31_SpaceFeverStart_Trk1List::
     db $44, $73, $94, $73, $ff, $ff, $2e, $73
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song31_SpaceFeverStart_Trk2List::
     db $56, $73, $78, $73, $ff, $ff, $36, $73
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song31_SpaceFeverStart_Trk3List::
     db $67, $73, $9e, $73, $ff, $ff, $3e, $73
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Pat7344
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song31_SpaceFeverStart_Pat7344::
     db $9d, $e0, $00, $00, $a6, $36, $a1, $36, $36, $36, $a6, $32, $3c, $40, $01, $01
     db $00, $00
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Pat7356
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song31_SpaceFeverStart_Pat7356::
     db $9d, $e0, $00, $00, $a6, $30, $a1, $30, $30, $30, $a6, $2c, $32, $36, $01, $01
     db $00
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Pat7367
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song31_SpaceFeverStart_Pat7367::
     db $9d, $22, $41, $a0, $a6, $40, $a1, $40, $40, $40, $a6, $40, $40, $40, $01, $01
     db $00
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Pat7378
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song31_SpaceFeverStart_Pat7378::
     db $9d, $b0, $00, $80, $9b, $04, $a1, $1a, $18, $16, $14, $12, $10, $0e, $0c, $0a
     db $06, $9c, $9b, $06, $1a, $1c, $1e, $20, $22, $9c, $00, $00
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Pat7394
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song31_SpaceFeverStart_Pat7394::
     db $9d, $a0, $00, $80, $9b, $04, $a5, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song31_SpaceFeverStart_Pat739E
+; -- cross-references, generated from the code --
+; Data: 54 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song31_SpaceFeverStart_Pat739E::
     db $9d, $22, $41, $c0, $a1, $88, $01, $88, $01, $88, $88, $01, $a5, $01, $a1, $88
@@ -6302,180 +11708,460 @@ Song31_SpaceFeverStart_Pat739E::
     db $4a, $a4, $44, $a2, $01, $4a, $4a, $46, $a4, $4a, $a2, $01, $4a, $4a, $a3, $52
     db $4e, $4a, $3a, $a8, $3c, $00
 
+
+; ================================================================================================================
+; Song25_Paint_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 25
 Song25_Paint_Hdr::
     db $00, $8b, $41, $df, $73, $eb, $73, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song25_Paint_Trk1List
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song25_Paint_Trk1List::
     db $10, $74, $f3, $73, $29, $74, $f3, $73, $ff, $ff, $df, $73
 
+
+; ================================================================================================================
+; Song25_Paint_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song25_Paint_Trk2List::
     db $f7, $73, $f3, $73, $ff, $ff, $eb, $73
 
+
+; ================================================================================================================
+; Song25_Paint_Pat73F3
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song25_Paint_Pat73F3::
     db $a5, $01, $01, $00
 
+
+; ================================================================================================================
+; Song25_Paint_Pat73F7
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song25_Paint_Pat73F7::
     db $9d, $81, $00, $00, $a8, $4a, $a9, $4a, $4e, $52, $a8, $4e, $a3, $01, $a8, $52
     db $a9, $4a, $4e, $52, $a8, $54, $a3, $01, $00
 
+
+; ================================================================================================================
+; Song25_Paint_Pat7410
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song25_Paint_Pat7410::
     db $9d, $21, $00, $00, $a8, $62, $a9, $62, $66, $6a, $a8, $66, $a3, $01, $a8, $6a
     db $a9, $62, $66, $6a, $a8, $6c, $a3, $01, $00
 
+
+; ================================================================================================================
+; Song25_Paint_Pat7429
+; -- cross-references, generated from the code --
+; Data: 28 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song25_Paint_Pat7429::
     db $9d, $32, $00, $01, $a9, $01, $01, $a8, $4a, $a9, $4a, $4e, $52, $a8, $4e, $a3
     db $01, $a8, $52, $a9, $4a, $4e, $52, $a8, $54, $a9, $01, $00
 
+
+; ================================================================================================================
+; Song24_Stamp_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 24
 Song24_Stamp_Hdr::
     db $00, $8b, $41, $50, $74, $5e, $74, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song24_Stamp_Trk1List
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song24_Stamp_Trk1List::
     db $71, $74, $f3, $73, $6c, $74, $75, $74, $f3, $73, $ff, $ff, $50, $74
 
+
+; ================================================================================================================
+; Song24_Stamp_Trk2List
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song24_Stamp_Trk2List::
     db $8c, $74, $f3, $73, $6c, $74, $90, $74, $f3, $73, $ff, $ff, $5e, $74
 
+
+; ================================================================================================================
+; Song24_Stamp_Pat746C
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song24_Stamp_Pat746C::
     db $9d, $42, $00, $c1, $00
 
+
+; ================================================================================================================
+; Song24_Stamp_Pat7471
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song24_Stamp_Pat7471::
     db $9d, $81, $00, $81
 
+
+; ================================================================================================================
+; Song24_Stamp_Pat7475
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song24_Stamp_Pat7475::
     db $a4, $3a, $a3, $3c, $3a, $3c, $a4, $40, $a3, $40, $a8, $4a, $a3, $44, $40, $3c
     db $a4, $36, $a3, $36, $a8, $3a, $00
 
+
+; ================================================================================================================
+; Song24_Stamp_Pat748C
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song24_Stamp_Pat748C::
     db $9d, $91, $00, $81
 
+
+; ================================================================================================================
+; Song24_Stamp_Pat7490
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song24_Stamp_Pat7490::
     db $a4, $32, $a3, $36, $32, $36, $a4, $3a, $a3, $3a, $a8, $44, $a3, $3c, $3a, $36
     db $a4, $30, $a3, $30, $a8, $32, $00
 
+
+; ================================================================================================================
+; Song28_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 28. Owner (review page, 2026-10-13, by ear): music 28: Who are you running from 1 / error
 ; message (sure)
 Song28_Hdr::
     db $00, $82, $41, $b2, $74, $ba, $74, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song28_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song28_Trk1List::
     db $3c, $7f, $e0, $72, $ff, $ff, $b4, $74
 
+
+; ================================================================================================================
+; Song28_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song28_Trk2List::
     db $30, $7f, $e8, $72, $ff, $ff, $bc, $74
 
+
+; ================================================================================================================
+; Song08_TimerPrintOpt_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song ids 08 0D 1A. Owner (review page, 2026-10-13, by ear): music 08: used - Printer waiting jingle
 ; during multiple print selection; kept: the name comes from the screens that call ids 08 / 0D / 1A.
 Song08_TimerPrintOpt_Hdr::
     db $00, $8b, $41, $00, $75, $cd, $74, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song08_TimerPrintOpt_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song08_TimerPrintOpt_Trk2List::
     db $d3, $74, $ff, $ff, $cd, $74
 
+
+; ================================================================================================================
+; Song08_TimerPrintOpt_Pat74D3
+; -- cross-references, generated from the code --
+; Data: 45 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song08_TimerPrintOpt_Pat74D3::
     db $9d, $81, $00, $80, $a2, $3a, $3a, $36, $a3, $3a, $a2, $3c, $a5, $40, $a3, $01
     db $a2, $3c, $3c, $3a, $a3, $3c, $a2, $40, $a5, $44, $a3, $01, $a2, $40, $40, $40
     db $40, $44, $44, $44, $44, $a3, $48, $48, $a5, $4a, $a4, $01, $00
 
+
+; ================================================================================================================
+; Song08_TimerPrintOpt_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song08_TimerPrintOpt_Trk1List::
     db $08, $75, $d7, $74, $ff, $ff, $00, $75
 
+
+; ================================================================================================================
+; Song08_TimerPrintOpt_Pat7508
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song08_TimerPrintOpt_Pat7508::
     db $9d, $10, $00, $80, $a1, $01, $00
 
+
+; ================================================================================================================
+; Song04_Shutterbug_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 04
 Song04_Shutterbug_Hdr::
     db $00, $8b, $41, $1a, $75, $20, $75, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song04_Shutterbug_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song04_Shutterbug_Trk1List::
     db $26, $75, $ff, $ff, $1a, $75
 
+
+; ================================================================================================================
+; Song04_Shutterbug_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song04_Shutterbug_Trk2List::
     db $45, $75, $ff, $ff, $20, $75
 
+
+; ================================================================================================================
+; Song04_Shutterbug_Pat7526
+; -- cross-references, generated from the code --
+; Data: 31 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song04_Shutterbug_Pat7526::
     db $9d, $e1, $00, $80, $9b, $04, $a5, $01, $9c, $9b, $02, $a3, $36, $3a, $a4, $3c
     db $9c, $a3, $36, $3a, $a2, $3c, $a4, $3a, $a2, $01, $9b, $04, $36, $9c, $00
 
+
+; ================================================================================================================
+; Song04_Shutterbug_Pat7545
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song04_Shutterbug_Pat7545::
     db $9d, $e1, $00, $80, $9b, $02, $a3, $3c, $40, $a4, $44, $9c, $a3, $3c, $40, $a2
     db $44, $a4, $40, $9b, $04, $a2, $3c, $9c, $a7, $01, $9b, $02, $a3, $3c, $40, $a4
     db $44, $9c, $a3, $3c, $40, $a2, $44, $a4, $40, $a2, $01, $9b, $04, $3c, $9c, $00
 
+
+; ================================================================================================================
+; Song27_TransferPrint_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 27. Owner (review page, 2026-10-13, by ear): music 27: used - jingle during waiting time when
 ; the game boy printer is busy printing; consistent with the caller Mode1D_State05_SendPrint.
 Song27_TransferPrint_Hdr::
     db $00, $8b, $41, $00, $00, $80, $75, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song27_TransferPrint_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song27_TransferPrint_Trk2List::
     db $86, $75, $ff, $ff, $80, $75
 
+
+; ================================================================================================================
+; Song27_TransferPrint_Pat7586
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song27_TransferPrint_Pat7586::
     db $9d, $e1, $00, $80, $a3, $32, $40, $32, $40, $a2, $01, $a9, $44, $44, $44, $a7
     db $40, $a7, $44, $a2, $40, $a4, $4a, $a3, $01, $00
 
+
+; ================================================================================================================
+; Song13_Trk1List
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song13_Trk1List::
     db $d4, $75, $d4, $75, $d4, $75, $e6, $75, $d4, $75, $f4, $75, $d4, $75, $ff, $ff
     db $a0, $75
 
+
+; ================================================================================================================
+; Song13_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song13_Trk2List::
     db $0e, $76, $18, $76, $ff, $ff, $b2, $75
 
+
+; ================================================================================================================
+; Song13_Trk3List
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song13_Trk3List::
     db $9f, $76, $9f, $76, $9f, $76, $b4, $76, $9f, $76, $c0, $76, $9f, $76, $ff, $ff
     db $ba, $75
 
+
+; ================================================================================================================
+; Song13_Trk4List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song13_Trk4List::
     db $ca, $76, $de, $76, $ff, $ff, $cc, $75
 
+
+; ================================================================================================================
+; Song13_Pat75D4
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat75D4::
     db $9d, $82, $00, $40, $9b, $04, $a2, $22, $14, $26, $14, $a3, $28, $a2, $26, $22
     db $9c, $00
 
+
+; ================================================================================================================
+; Song13_Pat75E6
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat75E6::
     db $9b, $04, $a2, $2c, $1e, $30, $1e, $a3, $32, $a2, $30, $2c, $9c, $00
 
+
+; ================================================================================================================
+; Song13_Pat75F4
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat75F4::
     db $9b, $02, $1e, $10, $22, $10, $a3, $1e, $a2, $22, $10, $9c, $2c, $1e, $30, $1e
     db $a3, $2c, $a2, $30, $10, $2c, $01, $a8, $01, $00
 
+
+; ================================================================================================================
+; Song13_Pat760E
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat760E::
     db $9d, $6a, $00, $c1, $9b, $04, $a5, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song13_Pat7618
+; -- cross-references, generated from the code --
+; Data: 135 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat7618::
     db $a2, $52, $52, $01, $52, $a3, $01, $4e, $a2, $4a, $44, $01, $a4, $44, $a2, $01
@@ -6488,46 +12174,116 @@ Song13_Pat7618::
     db $a2, $52, $01, $4e, $01, $a3, $4a, $a2, $44, $44, $a4, $01, $a2, $4a, $4a, $01
     db $44, $9b, $04, $a5, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song13_Pat769F
+; -- cross-references, generated from the code --
+; Data: 21 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat769F::
     db $9d, $f2, $40, $a0, $a4, $2c, $22, $a7, $2c, $a2, $2c, $a4, $22, $2c, $22, $a3
     db $2c, $22, $26, $2a, $00
 
+
+; ================================================================================================================
+; Song13_Pat76B4
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat76B4::
     db $9b, $04, $a3, $1e, $a2, $01, $1e, $a3, $1e, $01, $9c, $00
 
+
+; ================================================================================================================
+; Song13_Pat76C0
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat76C0::
     db $a4, $28, $1a, $28, $1a, $1e, $1e, $1e, $01, $00
 
+
+; ================================================================================================================
+; Song13_Pat76CA
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat76CA::
     db $9b, $03, $a2, $15, $06, $1a, $06, $15, $06, $1a, $06, $9c, $9b, $02, $1a, $1a
     db $1a, $1a, $9c, $00
 
+
+; ================================================================================================================
+; Song13_Pat76DE
+; -- cross-references, generated from the code --
+; Data: 35 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song13_Pat76DE::
     db $9b, $13, $a2, $15, $06, $1a, $06, $15, $06, $1a, $06, $9c, $a5, $1a, $9b, $03
     db $a2, $15, $06, $1a, $06, $15, $06, $1a, $06, $9c, $06, $1a, $06, $1a, $15, $1a
     db $1a, $1a, $00
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song ids 15 21
 Song21_SlideShowPlay_Hdr::
     db $00, $8b, $41, $0c, $77, $14, $77, $1c, $77, $00, $00
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song21_SlideShowPlay_Trk1List::
     db $2a, $77, $c9, $77, $ff, $ff, $0c, $77
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song21_SlideShowPlay_Trk2List::
     db $84, $77, $0d, $78, $ff, $ff, $14, $77
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Trk3List
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song21_SlideShowPlay_Trk3List::
     db $a1, $77, $3e, $78, $ff, $ff, $1c, $77, $c1, $77, $ff, $ff, $24, $77
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Pat772A
+; -- cross-references, generated from the code --
+; Data: 90 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song21_SlideShowPlay_Pat772A::
     db $9d, $80, $00, $81, $a3, $36, $3e, $44, $a4, $44, $9d, $74, $00, $81, $a3, $5c
@@ -6537,17 +12293,38 @@ Song21_SlideShowPlay_Pat772A::
     db $80, $00, $81, $34, $34, $3a, $48, $a4, $48, $9d, $74, $00, $81, $a3, $60, $60
     db $01, $56, $56, $01, $9d, $60, $00, $81, $36, $00
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Pat7784
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song21_SlideShowPlay_Pat7784::
     db $9d, $b3, $00, $81, $a8, $01, $9b, $03, $a3, $01, $3e, $3e, $9c, $01, $36, $3e
     db $9b, $08, $01, $40, $40, $9c, $9b, $03, $01, $3e, $3e, $9c, $00
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Pat77A1
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song21_SlideShowPlay_Pat77A1::
     db $9d, $22, $41, $a0, $a8, $01, $9b, $04, $a3, $36, $44, $44, $9c, $9b, $04, $3a
     db $44, $44, $9c, $9b, $04, $2c, $44, $44, $9c, $9b, $03, $36, $44, $44, $9c, $00
     db $a3, $06, $0b, $0b, $06, $0b, $0b, $00
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Pat77C9
+; -- cross-references, generated from the code --
+; Data: 68 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song21_SlideShowPlay_Pat77C9::
     db $a3, $36, $3e, $44, $4e, $9d, $74, $00, $81, $01, $66, $66, $01, $5c, $5c, $01
@@ -6556,6 +12333,13 @@ Song21_SlideShowPlay_Pat77C9::
     db $5a, $5c, $a5, $6e, $a3, $66, $56, $a4, $56, $a3, $52, $a4, $60, $a3, $5c, $a4
     db $4e, $a3, $01, $00
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Pat780D
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song21_SlideShowPlay_Pat780D::
     db $a3, $01, $36, $3e, $9b, $03, $01, $3e, $3e, $9c, $01, $36, $3e, $9b, $02, $01
@@ -6563,28 +12347,70 @@ Song21_SlideShowPlay_Pat780D::
     db $02, $01, $3e, $3e, $9c, $a4, $3a, $a3, $01, $a4, $40, $a3, $01, $a7, $3e, $01
     db $00
 
+
+; ================================================================================================================
+; Song21_SlideShowPlay_Pat783E
+; -- cross-references, generated from the code --
+; Data: 42 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song21_SlideShowPlay_Pat783E::
     db $a3, $36, $44, $44, $9b, $04, $3e, $44, $44, $9c, $9b, $02, $40, $48, $48, $9c
     db $40, $01, $01, $3a, $40, $48, $3a, $44, $44, $2c, $44, $44, $36, $44, $44, $3e
     db $44, $44, $a8, $40, $44, $a4, $36, $a3, $01, $00
 
+
+; ================================================================================================================
+; Song14_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 14
 Song14_Hdr::
     db $00, $8b, $41, $00, $00, $73, $78, $79, $78, $7f, $78
 
+
+; ================================================================================================================
+; Song14_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song14_Trk2List::
     db $85, $78, $ff, $ff, $73, $78
 
+
+; ================================================================================================================
+; Song14_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song14_Trk3List::
     db $bf, $78, $ff, $ff, $79, $78
 
+
+; ================================================================================================================
+; Song14_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song14_Trk4List::
     db $f1, $78, $ff, $ff, $7f, $78
 
+
+; ================================================================================================================
+; Song14_Pat7885
+; -- cross-references, generated from the code --
+; Data: 58 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song14_Pat7885::
     db $9d, $b0, $00, $81, $a2, $01, $44, $a7, $60, $a1, $62, $60, $a2, $5c, $54, $52
@@ -6592,6 +12418,13 @@ Song14_Pat7885::
     db $52, $a1, $01, $01, $a0, $54, $52, $a2, $4a, $48, $a3, $44, $a2, $01, $a1, $3a
     db $3c, $44, $44, $a1, $01, $44, $44, $a6, $01, $00
 
+
+; ================================================================================================================
+; Song14_Pat78BF
+; -- cross-references, generated from the code --
+; Data: 50 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song14_Pat78BF::
     db $9d, $22, $41, $20, $a3, $1e, $a2, $01, $1e, $a3, $1e, $a2, $01, $1e, $a3, $14
@@ -6599,37 +12432,93 @@ Song14_Pat78BF::
     db $01, $0a, $a3, $14, $a2, $01, $a1, $0a, $0c, $14, $14, $a1, $01, $14, $14, $a6
     db $01, $00
 
+
+; ================================================================================================================
+; Song14_Pat78F1
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song14_Pat78F1::
     db $9b, $02, $a2, $15, $06, $1a, $06, $06, $15, $1a, $06, $9c, $a1, $15, $06, $01
     db $06, $1a, $06, $a0, $06, $06, $06, $06, $a7, $1a, $a2, $06, $a2, $15, $06, $1a
     db $06, $06, $15, $1a, $a1, $06, $1a, $00
 
+
+; ================================================================================================================
+; Song2E_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 2E
 Song2E_Hdr::
     db $00, $8b, $41, $24, $79, $2c, $79, $34, $79, $3c, $79
 
+
+; ================================================================================================================
+; Song2E_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song2E_Trk1List::
     db $f2, $79, $03, $7a, $ff, $ff, $24, $79
 
+
+; ================================================================================================================
+; Song2E_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song2E_Trk2List::
     db $44, $79, $64, $79, $ff, $ff, $2c, $79
 
+
+; ================================================================================================================
+; Song2E_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song2E_Trk3List::
     db $59, $7a, $6a, $7a, $ff, $ff, $34, $79
 
+
+; ================================================================================================================
+; Song2E_Trk4List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song2E_Trk4List::
     db $99, $7a, $a2, $7a, $ff, $ff, $3e, $79
 
+
+; ================================================================================================================
+; Song2E_Pat7944
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2E_Pat7944::
     db $9d, $82, $00, $81, $a2, $5e, $5e, $a1, $5a, $58, $a2, $54, $5e, $5e, $a1, $5a
     db $58, $a2, $54, $a2, $58, $58, $a1, $50, $4e, $a2, $4a, $50, $4e, $4a, $01, $00
 
+
+; ================================================================================================================
+; Song2E_Pat7964
+; -- cross-references, generated from the code --
+; Data: 142 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2E_Pat7964::
     db $a2, $4a, $4e, $a1, $50, $4e, $a2, $4a, $50, $54, $58, $54, $a2, $50, $58, $5e
@@ -6642,11 +12531,25 @@ Song2E_Pat7964::
     db $a2, $5e, $5e, $a1, $5a, $58, $54, $01, $a2, $5e, $5e, $a1, $5a, $58, $54, $01
     db $a2, $58, $58, $a1, $50, $4e, $4a, $01, $a2, $50, $4e, $4a, $01, $00
 
+
+; ================================================================================================================
+; Song2E_Pat79F2
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2E_Pat79F2::
     db $9d, $82, $00, $81, $9b, $02, $a2, $54, $54, $01, $01, $9c, $50, $50, $a8, $01
     db $00
 
+
+; ================================================================================================================
+; Song2E_Pat7A03
+; -- cross-references, generated from the code --
+; Data: 86 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2E_Pat7A03::
     db $9b, $07, $a2, $01, $4a, $9c, $a3, $4a, $9b, $06, $a2, $01, $4a, $9c, $01, $4e
@@ -6656,42 +12559,105 @@ Song2E_Pat7A03::
     db $a2, $46, $46, $a1, $42, $40, $3c, $01, $a2, $40, $40, $a1, $38, $36, $32, $01
     db $a2, $38, $36, $32, $01, $00
 
+
+; ================================================================================================================
+; Song2E_Pat7A59
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2E_Pat7A59::
     db $9d, $22, $41, $a0, $a3, $3c, $46, $3c, $46, $32, $40, $a2, $01, $40, $32, $01
     db $00
 
+
+; ================================================================================================================
+; Song2E_Pat7A6A
+; -- cross-references, generated from the code --
+; Data: 47 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2E_Pat7A6A::
     db $9b, $07, $a3, $32, $40, $9c, $a2, $01, $40, $32, $01, $9b, $02, $a3, $3c, $3c
     db $3c, $3c, $32, $32, $32, $32, $9c, $40, $40, $40, $40, $3c, $46, $3c, $46, $38
     db $46, $38, $46, $3c, $46, $3c, $46, $32, $28, $a2, $01, $40, $32, $01, $00
 
+
+; ================================================================================================================
+; Song2E_Pat7A99
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2E_Pat7A99::
     db $9b, $07, $a2, $01, $0b, $9c, $0b, $01, $00
 
+
+; ================================================================================================================
+; Song2E_Pat7AA2
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song2E_Pat7AA2::
     db $9b, $0f, $01, $0b, $9c, $0b, $01, $9b, $23, $01, $0b, $9c, $0b, $01, $00
 
+
+; ================================================================================================================
+; Song1C_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song ids 1C 47. Owner (review page, 2026-10-13, by ear): music 47: unused - classical music theme
 ; (mozart ?); id 47 shares this header with id 1C; 47 is only in the slide-show music list (#13).
 Song1C_Hdr::
     db $00, $9b, $41, $bc, $7a, $c2, $7a, $c8, $7a, $00, $00
 
+
+; ================================================================================================================
+; Song1C_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song1C_Trk1List::
     db $21, $7b, $ff, $ff, $bc, $7a
 
+
+; ================================================================================================================
+; Song1C_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song1C_Trk2List::
     db $ce, $7a, $ff, $ff, $c2, $7a
 
+
+; ================================================================================================================
+; Song1C_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song1C_Trk3List::
     db $49, $7b, $ff, $ff, $c8, $7a
 
+
+; ================================================================================================================
+; Song1C_Pat7ACE
+; -- cross-references, generated from the code --
+; Data: 83 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1C_Pat7ACE::
     db $9d, $d4, $00, $81, $a2, $01, $40, $40, $40, $a4, $38, $a2, $01, $3c, $3c, $3c
@@ -6701,37 +12667,93 @@ Song1C_Pat7ACE::
     db $54, $50, $50, $50, $54, $58, $58, $58, $54, $a2, $50, $01, $a1, $4a, $a6, $01
     db $a4, $58, $00
 
+
+; ================================================================================================================
+; Song1C_Pat7B21
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1C_Pat7B21::
     db $9d, $d4, $00, $81, $a2, $01, $10, $10, $10, $a4, $08, $a2, $01, $0c, $0c, $0c
     db $a4, $06, $01, $a5, $32, $30, $a2, $32, $01, $30, $01, $32, $01, $30, $01, $32
     db $01, $a1, $2a, $a6, $01, $a4, $28, $00
 
+
+; ================================================================================================================
+; Song1C_Pat7B49
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1C_Pat7B49::
     db $9d, $f2, $40, $21, $a4, $01, $a5, $01, $01, $01, $01, $a2, $32, $01, $30, $01
     db $32, $01, $30, $01, $a2, $32, $01, $a1, $2a, $a6, $01, $a4, $28, $00
 
+
+; ================================================================================================================
+; Song26_TransferSend_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 26
 Song26_TransferSend_Hdr::
     db $08, $8b, $41, $72, $7b, $78, $7b, $7e, $7b, $84, $7b
 
+
+; ================================================================================================================
+; Song26_TransferSend_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song26_TransferSend_Trk1List::
     db $c1, $7b, $ff, $ff, $72, $7b
 
+
+; ================================================================================================================
+; Song26_TransferSend_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song26_TransferSend_Trk2List::
     db $8a, $7b, $ff, $ff, $78, $7b
 
+
+; ================================================================================================================
+; Song26_TransferSend_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song26_TransferSend_Trk3List::
     db $00, $7c, $ff, $ff, $7e, $7b
 
+
+; ================================================================================================================
+; Song26_TransferSend_Trk4List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song26_TransferSend_Trk4List::
     db $2c, $7c, $ff, $ff, $84, $7b
 
+
+; ================================================================================================================
+; Song26_TransferSend_Pat7B8A
+; -- cross-references, generated from the code --
+; Data: 55 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song26_TransferSend_Pat7B8A::
     db $9d, $e1, $00, $c0, $9b, $02, $a1, $34, $01, $34, $01, $01, $34, $01, $9c, $34
@@ -6739,6 +12761,13 @@ Song26_TransferSend_Pat7B8A::
     db $34, $01, $01, $34, $01, $9c, $34, $01, $34, $01, $34, $01, $01, $34, $01, $36
     db $a2, $01, $a3, $36, $a2, $01, $00
 
+
+; ================================================================================================================
+; Song26_TransferSend_Pat7BC1
+; -- cross-references, generated from the code --
+; Data: 63 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song26_TransferSend_Pat7BC1::
     db $9d, $d2, $00, $c0, $a1, $2a, $01, $2a, $01, $01, $2a, $01, $26, $01, $26, $01
@@ -6746,42 +12775,105 @@ Song26_TransferSend_Pat7BC1::
     db $2a, $01, $2a, $01, $01, $2a, $01, $26, $01, $26, $01, $01, $26, $01, $26, $01
     db $2a, $01, $2a, $01, $01, $2a, $01, $2c, $a2, $01, $a3, $2c, $a2, $01, $00
 
+
+; ================================================================================================================
+; Song26_TransferSend_Pat7C00
+; -- cross-references, generated from the code --
+; Data: 44 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song26_TransferSend_Pat7C00::
     db $9d, $22, $41, $21, $a3, $2c, $22, $a6, $2c, $a3, $22, $a1, $01, $a3, $2c, $22
     db $a6, $2c, $a1, $2c, $a3, $01, $a3, $2c, $22, $a6, $2c, $a3, $22, $a1, $01, $a3
     db $2c, $a6, $2c, $a1, $2e, $a2, $01, $a3, $2e, $a2, $01, $00
 
+
+; ================================================================================================================
+; Song26_TransferSend_Pat7C2C
+; -- cross-references, generated from the code --
+; Data: 35 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song26_TransferSend_Pat7C2C::
     db $9b, $03, $a1, $10, $06, $06, $10, $06, $06, $10, $06, $06, $06, $10, $06, $06
     db $0b, $06, $06, $9c, $10, $06, $06, $10, $06, $0b, $10, $06, $a2, $01, $a3, $0b
     db $a2, $01, $00
 
+
+; ================================================================================================================
+; Song18_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 18
 Song18_Hdr::
     db $00, $8b, $41, $5a, $7c, $62, $7c, $6a, $7c, $72, $7c
 
+
+; ================================================================================================================
+; Song18_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song18_Trk1List::
     db $05, $7d, $0c, $7d, $ff, $ff, $5c, $7c
 
+
+; ================================================================================================================
+; Song18_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song18_Trk2List::
     db $7a, $7c, $86, $7c, $ff, $ff, $64, $7c
 
+
+; ================================================================================================================
+; Song18_Trk3List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song18_Trk3List::
     db $6c, $7d, $73, $7d, $ff, $ff, $6c, $7c
 
+
+; ================================================================================================================
+; Song18_Trk4List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 4 (word hi $00 = song end; $FFxx + word = loop)
 Song18_Trk4List::
     db $d1, $7d, $d4, $7d, $ff, $ff, $74, $7c
 
+
+; ================================================================================================================
+; Song18_Pat7C7A
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song18_Pat7C7A::
     db $9d, $d4, $00, $40, $a9, $01, $01, $52, $54, $01, $52, $00
 
+
+; ================================================================================================================
+; Song18_Pat7C86
+; -- cross-references, generated from the code --
+; Data: 127 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song18_Pat7C86::
     db $a4, $58, $a7, $54, $a4, $52, $a2, $01, $a9, $01, $01, $52, $54, $01, $58, $a2
@@ -6793,10 +12885,24 @@ Song18_Pat7C86::
     db $01, $58, $01, $01, $54, $01, $01, $a3, $52, $a9, $4a, $a3, $01, $34, $a9, $01
     db $01, $a3, $32, $a9, $01, $a3, $30, $a9, $01, $01, $52, $54, $01, $52, $00
 
+
+; ================================================================================================================
+; Song18_Pat7D05
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song18_Pat7D05::
     db $9d, $b3, $00, $41, $a4, $01, $00
 
+
+; ================================================================================================================
+; Song18_Pat7D0C
+; -- cross-references, generated from the code --
+; Data: 96 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song18_Pat7D0C::
     db $a9, $01, $01, $2e, $a8, $01, $a9, $01, $01, $2c, $a8, $01, $a9, $01, $01, $2e
@@ -6806,10 +12912,24 @@ Song18_Pat7D0C::
     db $01, $01, $32, $a8, $01, $a9, $01, $01, $3a, $a9, $01, $01, $3a, $a8, $01, $a9
     db $01, $01, $2e, $a3, $01, $28, $a9, $01, $01, $a3, $24, $a9, $01, $a8, $3a, $00
 
+
+; ================================================================================================================
+; Song18_Pat7D6C
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song18_Pat7D6C::
     db $9d, $f2, $40, $20, $a4, $01, $00
 
+
+; ================================================================================================================
+; Song18_Pat7D73
+; -- cross-references, generated from the code --
+; Data: 94 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song18_Pat7D73::
     db $a9, $1a, $01, $36, $a3, $1e, $22, $1a, $a9, $24, $01, $38, $a3, $2c, $2e, $30
@@ -6819,10 +12939,24 @@ Song18_Pat7D73::
     db $a3, $1e, $2c, $30, $a9, $32, $01, $48, $a9, $30, $01, $48, $a3, $28, $2c, $30
     db $a9, $32, $01, $22, $a3, $2c, $22, $20, $a3, $1e, $28, $2c, $30, $00
 
+
+; ================================================================================================================
+; Song18_Pat7DD1
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song18_Pat7DD1::
     db $a4, $01, $00
 
+
+; ================================================================================================================
+; Song18_Pat7DD4
+; -- cross-references, generated from the code --
+; Data: 86 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song18_Pat7DD4::
     db $9b, $06, $a3, $0b, $a9, $06, $01, $0b, $a3, $0b, $a9, $06, $01, $0b, $9c, $a3
@@ -6832,19 +12966,47 @@ Song18_Pat7DD4::
     db $00, $00, $46, $7e, $2e, $7e, $ff, $ff, $18, $7e, $2a, $7e, $ff, $ff, $1e, $7e
     db $4d, $7e, $ff, $ff, $24, $7e
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Pat7E2A
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song07_ShootIntroB_Pat7E2A::
     db $9d, $a4, $00, $81
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Pat7E2E
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song07_ShootIntroB_Pat7E2E::
     db $a8, $70, $a8, $6e, $a4, $6c, $a3, $6a, $a4, $66, $a3, $5c, $a4, $58, $a3, $5c
     db $a4, $62, $a3, $5c, $a8, $58, $01, $00
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Pat7E46
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song07_ShootIntroB_Pat7E46::
     db $9d, $20, $00, $81, $aa, $01, $00
 
+
+; ================================================================================================================
+; Song07_ShootIntroB_Pat7E4D
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song07_ShootIntroB_Pat7E4D::
     db $9d, $22, $41, $21, $a2, $32, $40, $4a, $4e, $52, $58, $32, $3e, $44, $4a, $4e
@@ -6852,30 +13014,79 @@ Song07_ShootIntroB_Pat7E4D::
     db $4a, $52, $58, $44, $3a, $40, $44, $4a, $52, $36, $40, $44, $4a, $4e, $58, $60
     db $01, $a4, $01, $00
 
+
+; ================================================================================================================
+; Song22_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 22
 Song22_Hdr::
     db $00, $9b, $41, $94, $7e, $8c, $7e, $9a, $7e, $00, $00
 
+
+; ================================================================================================================
+; Song22_Trk2List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song22_Trk2List::
     db $a0, $7e, $ab, $7e, $ff, $ff, $8e, $7e
 
+
+; ================================================================================================================
+; Song22_Trk1List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song22_Trk1List::
     db $a7, $7e, $ff, $ff, $94, $7e
 
+
+; ================================================================================================================
+; Song22_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song22_Trk3List::
     db $dd, $7e, $ff, $ff, $9a, $7e
 
+
+; ================================================================================================================
+; Song22_Pat7EA0
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song22_Pat7EA0::
     db $9d, $56, $00, $81, $a9, $01, $00
 
+
+; ================================================================================================================
+; Song22_Pat7EA7
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song22_Pat7EA7::
     db $9d, $93, $00, $81
 
+
+; ================================================================================================================
+; Song22_Pat7EAB
+; -- cross-references, generated from the code --
+; Data: 50 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song22_Pat7EAB::
     db $a1, $78, $74, $6e, $66, $60, $5c, $56, $4e, $48, $44, $3e, $36, $34, $36, $3e
@@ -6883,95 +13094,249 @@ Song22_Pat7EAB::
     db $4e, $48, $40, $3a, $36, $3a, $40, $46, $4c, $52, $58, $5e, $64, $6a, $70, $76
     db $7c, $00
 
+
+; ================================================================================================================
+; Song22_Pat7EDD
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song22_Pat7EDD::
     db $9d, $22, $41, $21, $a4, $5c, $a3, $60, $a4, $6e, $a3, $64, $a8, $60, $a8, $5e
     db $00
 
+
+; ================================================================================================================
+; Song1F_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 1F. Owner (review page, 2026-10-13, by ear): music 1F: From space Fever (likely)
 Song1F_Hdr::
     db $00, $76, $41, $fd, $7e, $f9, $7e, $ff, $7e, $00, $00
 
+
+; ================================================================================================================
+; Song1F_Trk2List
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song1F_Trk2List::
     db $0b, $7f, $00, $00
 
+
+; ================================================================================================================
+; Song1F_Trk1List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song1F_Trk1List::
     db $01, $7f
 
+
+; ================================================================================================================
+; Song1F_Trk3List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song1F_Trk3List::
     db $15, $7f
 
+
+; ================================================================================================================
+; Song1F_Pat7F01
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1F_Pat7F01::
     db $9d, $d3, $00, $81, $a2, $3c, $2e, $3c, $46, $00
 
+
+; ================================================================================================================
+; Song1F_Pat7F0B
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1F_Pat7F0B::
     db $9d, $d3, $00, $81, $a2, $32, $24, $32, $3c, $00
 
+
+; ================================================================================================================
+; Song1F_Pat7F15
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song1F_Pat7F15::
     db $9d, $22, $41, $21, $a2, $44, $36, $44, $4e, $00
 
+
+; ================================================================================================================
+; Song48_ErrorIncomplete_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 48. Owner (review page, 2026-10-13, by ear): music 48: known - error message, incomplete;
 ; confirmed the earlier answer (error message, incomplete).
 Song48_ErrorIncomplete_Hdr::
     db $00, $8b, $41, $2c, $7f, $2a, $7f, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Song48_ErrorIncomplete_Trk2List
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop). Owner (review page, 2026-10-13, by ear):
 ; music 48: known - error message, incomplete.
 Song48_ErrorIncomplete_Trk2List::
     db $30, $7f
 
+
+; ================================================================================================================
+; Song48_ErrorIncomplete_Trk1List
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop). Owner (review page, 2026-10-13, by ear):
 ; music 48: known - error message, incomplete.
 Song48_ErrorIncomplete_Trk1List::
     db $3c, $7f, $00, $00
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Pat7F30
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song29_TotakaTune_Pat7F30::
     db $9d, $f1, $00, $40, $a0, $28, $01, $22, $01, $1c, $01, $00
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Pat7F3C
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song29_TotakaTune_Pat7F3C::
     db $9d, $f1, $00, $40, $a0, $0e, $01, $08, $01, $02, $01, $00
 
+
+; ================================================================================================================
+; Song29_TotakaTune_Pat7F48
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song29_TotakaTune_Pat7F48::
     db $a0, $01, $01, $01, $01, $01, $01, $00
 
+
+; ================================================================================================================
+; Song0E_ShootIntroC_Hdr
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; Listed in: Snd_SongTbl
+; ================================================================================================================
 ; C: header of song id 0E
 Song0E_ShootIntroC_Hdr::
     db $fa, $8b, $41, $61, $7f, $5b, $7f, $69, $7f, $00, $00
 
+
+; ================================================================================================================
+; Song0E_ShootIntroC_Trk2List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
 Song0E_ShootIntroC_Trk2List::
     db $6f, $7f, $ff, $ff, $5b, $7f
 
+
+; ================================================================================================================
+; Song0E_ShootIntroC_Trk1List
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
 Song0E_ShootIntroC_Trk1List::
     db $8d, $7f, $73, $7f, $ff, $ff, $63, $7f
 
+
+; ================================================================================================================
+; Song0E_ShootIntroC_Trk3List
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
 Song0E_ShootIntroC_Trk3List::
     db $95, $7f, $ff, $ff, $69, $7f
 
+
+; ================================================================================================================
+; Song0E_ShootIntroC_Pat7F6F
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0E_ShootIntroC_Pat7F6F::
     db $9d, $75, $00, $c1
 
+
+; ================================================================================================================
+; Song0E_ShootIntroC_Pat7F73
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0E_ShootIntroC_Pat7F73::
     db $a2, $70, $66, $6a, $60, $66, $5c, $60, $58, $5c, $52, $58, $4e, $36, $3c, $42
     db $48, $4e, $54, $5a, $60, $66, $6c, $72, $78, $00
 
+
+; ================================================================================================================
+; Song0E_ShootIntroC_Pat7F8D
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0E_ShootIntroC_Pat7F8D::
     db $9d, $37, $00, $c1, $a9, $01, $01, $00
 
+
+; ================================================================================================================
+; Song0E_ShootIntroC_Pat7F95
+; -- cross-references, generated from the code --
+; Data: 91 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: note pattern ($00 ends it)
 Song0E_ShootIntroC_Pat7F95::
     db $9d, $f2, $40, $21, $a4, $32, $a3, $40, $a4, $52, $a3, $58, $a4, $5a, $a3, $54
@@ -6981,16 +13346,34 @@ Song0E_ShootIntroC_Pat7F95::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Snd_TickEntry
+; -- cross-references, generated from the code --
+; Called by: Snd_Tick_Tramp
+; ================================================================================================================
 ; C: stub jp Snd_Tick; the only per-frame entry (bank 0 Snd_Tick_Tramp calls $7FF0)
 Snd_TickEntry::
     jp Snd_Tick                                   ; $7FF0
 
 
+
+; ================================================================================================================
+; Unused_Snd_StopEntry
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: stub jp Snd_StopSong; no caller in the ROM
 Unused_Snd_StopEntry::
     jp Snd_StopSong                               ; $7FF3
 
 
+
+; ================================================================================================================
+; Snd_InitEntry
+; -- cross-references, generated from the code --
+; Called by: Snd_Init_Tramp
+; ================================================================================================================
 ; C: stub jp Snd_Init; called by bank 0 Snd_Init_Tramp
 Snd_InitEntry::
     jp Snd_Init                                   ; $7FF6

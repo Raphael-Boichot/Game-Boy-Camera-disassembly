@@ -4,15 +4,36 @@
 
 SECTION "ROM Bank $021", ROMX[$4000], BANK[$21]
 
+
+; ================================================================================================================
+; Gfx_21_4000_Mode11_StrawberryChannel_State07
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 896 tiles (14336 bytes, INCBIN)
+; Listed in: Mode13_StateTable
+; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_21_4000_Mode11_StrawberryChannel_State07::
     INCBIN "data/bank_21/Gfx_21_4000_Mode11_StrawberryChannel_State07.2bpp" ; $4000, 14336 bytes
+
+; ================================================================================================================
+; Map_21_7800_Mode03_ViewAlbum_State03
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State03
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py; the rest of Data_21_4000
 ; after a leftover stretch
 Map_21_7800_Mode03_ViewAlbum_State03::
     INCBIN "data/bank_21/Map_21_7800_Mode03_ViewAlbum_State03.tilemap" ; $7800, 1024 bytes
+
+; ================================================================================================================
+; Map_21_7C00_Mode03_ViewAlbum_State03
+; -- cross-references, generated from the code --
+; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State03
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
 Map_21_7C00_Mode03_ViewAlbum_State03::

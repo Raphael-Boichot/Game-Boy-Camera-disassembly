@@ -4,11 +4,25 @@
 
 SECTION "ROM Bank $000", ROM0[$0]
 
+
+; ================================================================================================================
+; Snd_00_0000_Mode00_BootAndTitle_State00
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Snd_Trk_LoadFirstPattern; first read on the screen Mode00_BootAndTitle_State00
 ; (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py
 Snd_00_0000_Mode00_BootAndTitle_State00::
     db $f3, $c3, $00, $01, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Rst08_WaitVBlank
+; -- cross-references, generated from the code --
+; Takes the address of: hVBlankDone
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: rst $08: with the screen on, halts until the VBlank flag hFF9C is set (same code as the Japanese
 ; Rst08_WaitVBlank)
 Rst08_WaitVBlank::
@@ -18,6 +32,12 @@ Rst08_WaitVBlank::
 
     ld hl, hVBlankDone                            ; $000D
 
+
+; ================================================================================================================
+; Rst10_WaitFlagSet
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: rst $10: clears [HL] and halts until it is set again
 Rst10_WaitFlagSet::
     xor a                                         ; $0010
@@ -32,6 +52,12 @@ jr_000_0012:
     ret                                           ; $0017
 
 
+
+; ================================================================================================================
+; Rst18_JumpTable
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: rst $18: jumps to word A of the inline table after the call
 Rst18_JumpTable::
     add a                                         ; $0018
@@ -42,6 +68,12 @@ Rst18_JumpTable::
     ld e, [hl]                                    ; $001E
     inc hl                                        ; $001F
 
+
+; ================================================================================================================
+; RST_20
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_20::
     ld d, [hl]                                    ; $0020
     ld l, e                                       ; $0021
@@ -49,11 +81,24 @@ RST_20::
     jp hl                                         ; $0023
 
 
+
+; ================================================================================================================
+; Album_CursorUpdate_Tbl0024
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Album_CursorUpdate; first read on the screen Mode03_ViewAlbum_State02
 ; (trace/read_screens_kitty*.npz)
 Album_CursorUpdate_Tbl0024::
     db $00, $00, $00, $00
 
+
+; ================================================================================================================
+; RST_28
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_28::
     nop                                           ; $0028
     nop                                           ; $0029
@@ -61,6 +106,12 @@ RST_28::
     ; padding
     ds $6, $00
 
+
+; ================================================================================================================
+; RST_30
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_30::
     nop                                           ; $0030
     nop                                           ; $0031
@@ -71,6 +122,12 @@ RST_30::
     nop                                           ; $0036
     nop                                           ; $0037
 
+
+; ================================================================================================================
+; RST_38
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 RST_38::
     nop                                           ; $0038
     nop                                           ; $0039
@@ -81,6 +138,12 @@ RST_38::
     nop                                           ; $003E
     nop                                           ; $003F
 
+
+; ================================================================================================================
+; Vec_VBlank
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector: jp 00:1AE0
 Vec_VBlank::
     jp Jump_000_1ae0                              ; $0040
@@ -88,6 +151,12 @@ Vec_VBlank::
 
     db $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Vec_Stat
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector: jp 00:18D3
 Vec_Stat::
     jp Jump_000_18d3                              ; $0048
@@ -95,6 +164,12 @@ Vec_Stat::
 
     db $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Vec_Timer
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector: jp Link_TimerIrq
 Vec_Timer::
     jp Link_TimerIrq                              ; $0050
@@ -102,6 +177,12 @@ Vec_Timer::
 
     db $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Vec_Serial
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector: jp 00:1BDA
 Vec_Serial::
     jp Jump_000_1bda                              ; $0058
@@ -109,6 +190,12 @@ Vec_Serial::
 
     db $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Vec_Joypad
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: interrupt vector: jp 00:1BF4
 Vec_Joypad::
     jp Jump_000_1bf4                              ; $0060
@@ -117,67 +204,182 @@ Vec_Joypad::
     ; padding
     ds $9d, $00
 
+
+; ================================================================================================================
+; Entry
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: cartridge entry point: nop; jp $176A
 Entry::
     nop                                           ; $0100
     jp Boot                                       ; $0101
 
 
+
+; ================================================================================================================
+; HeaderLogo
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderLogo::
     db $ce, $ed, $66, $66, $cc, $0d, $00, $0b, $03, $73, $00, $83, $00, $0c, $00, $0d
     db $00, $08, $11, $1f, $88, $89, $00, $0e, $dc, $cc, $6e, $e6, $dd, $dd, $d9, $99
     db $bb, $bb, $67, $63, $6e, $0e, $ec, $cc, $dd, $dc, $99, $9f, $bb, $b9, $33, $3e
 
+
+; ================================================================================================================
+; HeaderTitle
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderTitle::
     db "POCKETCAMERA_SN", $00
 
+
+; ================================================================================================================
+; HeaderNewLicenseeCode
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderNewLicenseeCode::
     db $30, $31
 
+
+; ================================================================================================================
+; HeaderSGBFlag
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderSGBFlag::
     db $03
 
+
+; ================================================================================================================
+; HeaderCartridgeType
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderCartridgeType::
     db $fc
 
+
+; ================================================================================================================
+; HeaderROMSize
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderROMSize::
     db $05
 
+
+; ================================================================================================================
+; HeaderRAMSize
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderRAMSize::
     db $04
 
+
+; ================================================================================================================
+; HeaderDestinationCode
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderDestinationCode::
     db $00
 
+
+; ================================================================================================================
+; HeaderOldLicenseeCode
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderOldLicenseeCode::
     db $33
 
+
+; ================================================================================================================
+; HeaderMaskROMVersion
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderMaskROMVersion::
     db $00
 
+
+; ================================================================================================================
+; HeaderComplementCheck
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderComplementCheck::
     db $dc
 
+
+; ================================================================================================================
+; HeaderGlobalChecksum
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 HeaderGlobalChecksum::
     db $00, $29
 
+
+; ================================================================================================================
+; Call_HL
+; -- cross-references, generated from the code --
+; Called by: Obj_CallClearD882Bit4, Obj_CallSetD882Bit4, Object_RunAll, ScriptSlots_Run
+; ================================================================================================================
 ; C: jp hl: a call to $0150 calls the routine at HL
 Call_HL::
     jp hl                                         ; $0150
 
 
+
+; ================================================================================================================
+; Call_BC
+; -- cross-references, generated from the code --
+; Called by: Object_CreateWithParam, Object_RunAll, ScriptSlots_Run
+; ================================================================================================================
 ; C: push bc; ret: calls the routine at BC
 Call_BC::
     push bc                                       ; $0151
     ret                                           ; $0152
 
 
+
+; ================================================================================================================
+; Call_DE
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: push de; ret: calls the routine at DE
 Call_DE::
     push de                                       ; $0153
     ret                                           ; $0154
 
 
+
+; ================================================================================================================
+; Far_Jump
+; -- cross-references, generated from the code --
+; Writes: hRomBankShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: one-way far jump: A = bank (hFF8B and $2100); jp hl
 Far_Jump::
     ldh [hRomBankShadow], a                       ; $0155
@@ -185,6 +387,15 @@ Far_Jump::
     jp hl                                         ; $015A
 
 
+
+; ================================================================================================================
+; Far_Call
+; -- cross-references, generated from the code --
+; Called by: Album_ObjLoadSlot, Album_SlotOp6D18, Album_StorePhoto6D60, AlbumText_ObjCursorCallback,
+;     AlbumText_ObjLoadGlyphPage, Bank05_FrameUpdate, Bank06_FrameCallback, Bank06_FrameUpdate (+ 189 more)
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: far call: B = bank; pushes the caller's bank; the callee returns through jp $0173
 Far_Call::
     ldh a, [hRomBankShadow]                       ; $015B
@@ -195,6 +406,15 @@ Far_Call::
     jp hl                                         ; $0164
 
 
+
+; ================================================================================================================
+; Far_CallKeepA
+; -- cross-references, generated from the code --
+; Called by: Album_ObjDrawIndex, Album_ObjDrawIndexB, Album_ObjLoadSlot, Album_SlotOp6D18, Album_StorePhoto6D60,
+;     Call_002_7066, Cam_ApplyEffectOrFrame, CameraFrame_Type04 (+ 84 more)
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: far call keeping A through hFF8A: B = bank; HL = target
 Far_CallKeepA::
     ldh [hBankTmp], a                             ; $0165
@@ -207,6 +427,15 @@ Far_CallKeepA::
     jp hl                                         ; $0172
 
 
+
+; ================================================================================================================
+; Far_Return
+; -- cross-references, generated from the code --
+; Jumped to from: Album_LoadTilesBank0D, Album_LoadTilesBank15, Bank05_FrameUpdate, Bank06_FrameCallback,
+;     Bank06_FrameUpdate, Cam_ApplyEffectOrFrame, Cam_BuildDitherMatrix_Far, Cam_CalibSanityCheck_Measure_Far (+
+;     210 more)
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: pops the caller's bank; switches back; ret
 Far_Return::
     pop af                                        ; $0173
@@ -215,6 +444,14 @@ Far_Return::
     ret                                           ; $0179
 
 
+
+; ================================================================================================================
+; Far_ReturnSramBank
+; -- cross-references, generated from the code --
+; Jumped to from: Cam_Calib_ValidityCheck_Far, Exchange_RequestPage, Kitts_Add, Kitts_CheckAfford, Kitts_Subtract,
+;     Photo_FindSlot_Far, Photo_StoreCurrent, Puzzle15_IsSolved (+ 7 more)
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: return restoring a bank read from the stack (SRAM routines)
 Far_ReturnSramBank::
     push af                                       ; $017A
@@ -230,6 +467,13 @@ Far_ReturnSramBank::
     ret                                           ; $0188
 
 
+
+; ================================================================================================================
+; JumpTable_ByA
+; -- cross-references, generated from the code --
+; Called by: Mode00_BootAndTitle, Mode01_MainMenu, Mode02_TakePhotos, Mode03_ViewAlbum, Mode04_PlayMenu,
+;     Mode05_StampWindow, Mode06_Printing, Mode07_Exchange (+ 22 more)
+; ================================================================================================================
 ; C: jump to word A of the table at HL
 JumpTable_ByA::
     ld e, a                                       ; $0189
@@ -244,6 +488,13 @@ JumpTable_ByA::
     jp hl                                         ; $0193
 
 
+
+; ================================================================================================================
+; JumpTable_Inline
+; -- cross-references, generated from the code --
+; Called by: KeyPrompt_Accept, Mode0E_State07, Mode0E_State11, Mode0E_State13, Mode0E_State20, Mode0F_State00,
+;     Mode0F_State08, Obj_Sound (+ 6 more)
+; ================================================================================================================
 ; C: jump to word A of the table that follows the call
 JumpTable_Inline::
     pop hl                                        ; $0194
@@ -259,6 +510,13 @@ JumpTable_Inline::
     jp hl                                         ; $019F
 
 
+
+; ================================================================================================================
+; FarJumpTable_ByA
+; -- cross-references, generated from the code --
+; Called by: Main_Loop
+; Calls: Far_Call
+; ================================================================================================================
 ; C: far call of record A of the {lo; hi; bank} table at HL through $015B
 FarJumpTable_ByA::
     ld e, a                                       ; $01A0
@@ -278,6 +536,14 @@ FarJumpTable_ByA::
     ret                                           ; $01B1
 
 
+
+; ================================================================================================================
+; Mode_Set
+; -- cross-references, generated from the code --
+; Called by: ModeState_Set, ModeState_SetInline
+; Reads: hMode
+; Writes: hMenuMode, hMode, hMode_Set_FF8F
+; ================================================================================================================
 ; C: mode = A (hFF8D)
 Mode_Set::
     push af                                       ; $01B2
@@ -289,6 +555,14 @@ Mode_Set::
     ret                                           ; $01BC
 
 
+
+; ================================================================================================================
+; State_Set
+; -- cross-references, generated from the code --
+; Called by: ModeState_Set, ModeState_SetInline
+; Reads: hState
+; Writes: hMenuState, hMode06_State03_FF90, hState
+; ================================================================================================================
 ; C: state = A (hFF8E)
 State_Set::
     push af                                       ; $01BD
@@ -300,6 +574,14 @@ State_Set::
     ret                                           ; $01C7
 
 
+
+; ================================================================================================================
+; ModeState_Set
+; -- cross-references, generated from the code --
+; Called by: Bank06_FrameCallback, Mode00_State00, Mode00_State07, Mode01_State01, Mode01_State02, Mode01_State04,
+;     Mode01_State05, Mode06_State1A (+ 27 more)
+; Calls: Mode_Set, State_Set
+; ================================================================================================================
 ; C: mode = B; state = C
 ModeState_Set::
     ld a, b                                       ; $01C8
@@ -309,6 +591,14 @@ ModeState_Set::
     ret                                           ; $01D0
 
 
+
+; ================================================================================================================
+; ModeState_SetInline
+; -- cross-references, generated from the code --
+; Called by: Fade_GoTo, Fade_GoToB, Fade_GoToC, Mode0B_State01, Mode0B_State03, Mode0B_State07, Mode0B_State09,
+;     Mode0B_State0B (+ 1 more)
+; Calls: Mode_Set, State_Set
+; ================================================================================================================
 ; C: mode and state from the two bytes after the call
 ModeState_SetInline::
     pop hl                                        ; $01D1
@@ -322,6 +612,13 @@ ModeState_SetInline::
     db $e1, $2a, $e0, $8d, $2a, $e0, $8e, $2a, $e0, $8f, $2a, $e0, $90, $e9, $f0, $8f
     db $e0, $8d, $f0, $90, $e0, $8e, $c9
 
+
+; ================================================================================================================
+; Mem_ZeroInline
+; -- cross-references, generated from the code --
+; Called by: Boot, Jump_000_1810, Mode02_State06, Mode09_State01, Mode09_State0C, Mode11_State0C,
+;     Stamp_LoadSelected
+; ================================================================================================================
 ; C: inline {address, length}: that many bytes set to 0
 Mem_ZeroInline::
     pop hl                                        ; $01F2
@@ -337,6 +634,12 @@ Mem_ZeroInline::
     ld l, e                                       ; $01FC
     ld h, d                                       ; $01FD
 
+
+; ================================================================================================================
+; Call_000_01fe
+; -- cross-references, generated from the code --
+; Called by: CardStats_IncDA64, Mode03_State00, Mode09_State0C, Photo_MakeThumbnail, Sram_WritePhotoInfo
+; ================================================================================================================
 Call_000_01fe:
 jr_000_01fe:
     xor a                                         ; $01FE
@@ -349,6 +652,14 @@ jr_000_01fe:
     ret                                           ; $0205
 
 
+
+; ================================================================================================================
+; Copy_Inline
+; -- cross-references, generated from the code --
+; Called by: Mode02_State06, Mode11_State0C, Puzzle15_LoadPicture
+; Reads: hCopy_Inline_FF9E, hCopy_Inline_FF9F
+; Writes: hCopy_Inline_FF9E, hCopy_Inline_FF9F
+; ================================================================================================================
 ; C: copy with inline {source; destination; count} after the call
 Copy_Inline::
     pop hl                                        ; $0206
@@ -370,6 +681,13 @@ Copy_Inline::
     ldh a, [hCopy_Inline_FF9F]                    ; $0219
     ld h, a                                       ; $021B
 
+
+; ================================================================================================================
+; Copy_DEtoHL
+; -- cross-references, generated from the code --
+; Called by: Copy_FarDEtoHL, Counters_Load, Counters_Store, Jump_002_6ae1, Jump_005_4c05, Jump_005_59e1,
+;     Jump_007_5309, Mode02_State05 (+ 24 more)
+; ================================================================================================================
 ; C: copy BC bytes from DE to HL
 Copy_DEtoHL::
     ld a, [de]                                    ; $021C
@@ -385,6 +703,12 @@ Copy_DEtoHL::
 
     db $1a, $22, $13, $0b, $1a, $22, $13, $0b, $79, $b0, $20, $f4, $c9
 
+
+; ================================================================================================================
+; Mem_FillByte
+; -- cross-references, generated from the code --
+; Called by: Sram_ClearCardPhotos, Sram_FormatCounters, Sram_FormatIdCard, Sram_FormatVector, Stamp_LoadMask
+; ================================================================================================================
 ; C: BC bytes of E at HL
 Mem_FillByte::
     ld a, e                                       ; $0232
@@ -397,6 +721,13 @@ Mem_FillByte::
     ret                                           ; $0239
 
 
+
+; ================================================================================================================
+; Mem_FillWord
+; -- cross-references, generated from the code --
+; Called by: Call_006_6443, KittHost_InitScreen, Mode02_State00, Mode11_State00, Mode14_State00,
+;     NameCard_ScriptFillD810, NameCard_ScriptFillD810_B, Sram_Format
+; ================================================================================================================
 ; C: BC bytes of the pattern E, D at HL (used by Sram_Format with DE = 0)
 Mem_FillWord::
     ld a, e                                       ; $023A
@@ -412,6 +743,15 @@ Mem_FillWord::
     ret                                           ; $0244
 
 
+
+; ================================================================================================================
+; Copy_FarInline
+; -- cross-references, generated from the code --
+; Called by: Exchange_InitScreen, KittHost_InitScreen, Mode00_State01, Mode00_State04, Mode00_State06,
+;     Mode01_State00, Mode01_State03, Mode02_State00 (+ 43 more)
+; Reads: hCopy_FarInline_FFA0, hCopy_Inline_FF9E, hCopy_Inline_FF9F
+; Writes: hCopy_FarInline_FFA0, hCopy_Inline_FF9E, hCopy_Inline_FF9F
+; ================================================================================================================
 ; C: copy with inline {source; bank; destination; count} after the call
 Copy_FarInline::
     pop hl                                        ; $0245
@@ -436,6 +776,17 @@ Copy_FarInline::
     ld h, a                                       ; $025D
     ldh a, [hCopy_FarInline_FFA0]                 ; $025E
 
+
+; ================================================================================================================
+; Copy_FarDEtoHL
+; -- cross-references, generated from the code --
+; Called by: Bcd_DrawDigit, Bcd_DrawDigitTall, Digits_CopyDA60, Exchange_RequestPage,
+;     FrameRec_LoadDefaultScreenOff, FrameRec_LoadTilesScreenOff, IdCard_DrawBirthdayToPrintBuf,
+;     IdCard_DrawBloodTypeToPrintBuf (+ 17 more)
+; Calls: Copy_DEtoHL
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: copy BC bytes from DE in bank A to HL
 Copy_FarDEtoHL::
     ldh [hBankTmp], a                             ; $0260
@@ -451,6 +802,14 @@ Copy_FarDEtoHL::
     ret                                           ; $0275
 
 
+
+; ================================================================================================================
+; Copy_FarInverted
+; -- cross-references, generated from the code --
+; Called by: Jump_006_45b7
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: bank A: BC bytes from DE to HL, each complemented (xor $FF)
 Copy_FarInverted::
     ldh [hBankTmp], a                             ; $0276
@@ -476,6 +835,12 @@ jr_000_0282:
     ret                                           ; $0292
 
 
+
+; ================================================================================================================
+; Copy_Unrolled
+; -- cross-references, generated from the code --
+; Called by: Copy_FarUnrolled, Photos_LoadPage8
+; ================================================================================================================
 ; C: unrolled copy of $20 x 8 = $100 bytes from DE to HL; code read
 Copy_Unrolled::
     ld c, $20                                     ; $0293
@@ -511,6 +876,15 @@ jr_000_0295:
     ret                                           ; $02B0
 
 
+
+; ================================================================================================================
+; Copy_FarUnrolled
+; -- cross-references, generated from the code --
+; Called by: Photos_LoadPage8
+; Calls: Copy_Unrolled
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: Copy_Unrolled from bank A; code read
 Copy_FarUnrolled::
     ldh [hBankTmp], a                             ; $02B1
@@ -531,6 +905,15 @@ Copy_FarUnrolled::
     db $01, $e0, $8b, $ea, $00, $21, $7e, $4f, $24, $7e, $47, $f1, $e0, $8b, $ea, $00
     db $21, $c9
 
+
+; ================================================================================================================
+; Lcd_SetupInline
+; -- cross-references, generated from the code --
+; Called by: Mode00_State00, Mode00_State01, Mode00_State04, Mode00_State06, Mode01_State00, Mode01_State03,
+;     Mode02_State00, Mode02_State04 (+ 42 more)
+; Reads: wLcdcShadow, wStatShadow
+; Writes: wLcdcShadow, wPaletteTarget, wScxShadow, wScyShadow, wStatShadow, wWxShadow, wWyShadow
+; ================================================================================================================
 ; C: 11 inline bytes: LCDC; BGP; OBP0; OBP1; SCY; SCX; WY; WX; -; STAT; IE
 Lcd_SetupInline::
     pop hl                                        ; $02F9
@@ -562,6 +945,15 @@ Lcd_SetupInline::
     jp hl                                         ; $032C
 
 
+
+; ================================================================================================================
+; Lcd_SetupInlineNoIE
+; -- cross-references, generated from the code --
+; Called by: Exchange_InitScreen, Mode06_State19, Mode06_State23, Mode08_State00, Mode09_State01, Mode09_State03,
+;     Mode09_State0C
+; Reads: wLcdcShadow, wStatShadow
+; Writes: wLcdcShadow, wPaletteTarget, wScxShadow, wScyShadow, wStatShadow, wWxShadow, wWyShadow
+; ================================================================================================================
 ; C: 10 inline bytes: the same without IE
 Lcd_SetupInlineNoIE::
     pop hl                                        ; $032D
@@ -591,6 +983,12 @@ Lcd_SetupInlineNoIE::
     jp hl                                         ; $035D
 
 
+
+; ================================================================================================================
+; Delay_Inline
+; -- cross-references, generated from the code --
+; Called by: Mode09_State00, Sgb_InitDataSnd
+; ================================================================================================================
 ; C: inline word BC: Delay_Frames_Busy with that count
 Delay_Inline::
     pop hl                                        ; $035E
@@ -600,6 +998,12 @@ Delay_Inline::
     ld b, a                                       ; $0362
     push hl                                       ; $0363
 
+
+; ================================================================================================================
+; Delay_Frames_Busy
+; -- cross-references, generated from the code --
+; Called by: Sgb_FreezeScreen, Sgb_UnfreezeScreen, Sgb_VramTransferInline
+; ================================================================================================================
 ; C: same code as the Japanese Delay_Frames_Busy (00:08E8, 17 bytes, exact match)
 Delay_Frames_Busy::
     ld de, $06d6                                  ; $0364
@@ -621,6 +1025,14 @@ jr_000_0367:
     ret                                           ; $0374
 
 
+
+; ================================================================================================================
+; Lcd_Off
+; -- cross-references, generated from the code --
+; Called by: KittHost_InitScreen, Mode00_State00, Mode00_State01, Mode00_State04, Mode00_State06, Mode01_State00,
+;     Mode01_State03, Mode02_State00 (+ 44 more)
+; Writes: wBgpShadow, wObp0Shadow, wObp1Shadow
+; ================================================================================================================
 ; C: with the screen on: STAT interrupts off, waits for line $91, LCDC off
 Lcd_Off::
     ldh a, [rLCDC]                                ; $0375
@@ -649,6 +1061,12 @@ jr_000_0381:
 
     db $fa, $82, $d8, $cb, $ff, $ea, $82, $d8, $e0, $40, $c9
 
+
+; ================================================================================================================
+; Mem_Copy
+; -- cross-references, generated from the code --
+; Called by: Prn_QueuePrint, Sgb_VramTransferInline
+; ================================================================================================================
 ; C: BC bytes from HL to DE
 Mem_Copy::
     ld a, [hl+]                                   ; $03A2
@@ -665,6 +1083,15 @@ Mem_Copy::
     db $3e, $00, $21, $00, $98, $22, $cb, $54, $28, $fb, $c9, $3e, $00, $21, $00, $9c
     db $22, $cb, $6c, $28, $fb, $c9
 
+
+; ================================================================================================================
+; Oam_ClearShadow
+; -- cross-references, generated from the code --
+; Called by: Exchange_InitScreen, KittHost_InitScreen, Mode01_State00, Mode01_State01, Mode01_State03,
+;     Mode01_State04, Mode02_State00, Mode02_State04 (+ 52 more)
+; Writes: wOamUsedEnd
+; Takes the address of: wOamShadow
+; ================================================================================================================
 ; C: every OAM entry of the shadow $D600 hidden (y = $F0)
 Oam_ClearShadow::
     ld a, $f0                                     ; $03C1
@@ -684,6 +1111,15 @@ jr_000_03c6:
     ret                                           ; $03D4
 
 
+
+; ================================================================================================================
+; Oam_HideUnused
+; -- cross-references, generated from the code --
+; Called by: Bank05_FrameUpdate, Bank06_FrameUpdate, Frame_UpdateAll, Puzzle15_FrameCallback,
+;     Puzzle15_FrameCallback2
+; Reads: wOamUsedEnd
+; Writes: wOamUsedEnd
+; ================================================================================================================
 ; C: the OAM shadow entries from [$D880] on hidden (y = $F0)
 Oam_HideUnused::
     ld a, [wOamUsedEnd]                           ; $03D5
@@ -704,6 +1140,17 @@ jr_000_03dd:
     ret                                           ; $03E9
 
 
+
+; ================================================================================================================
+; Rng_Next
+; -- cross-references, generated from the code --
+; Called by: Jump_005_5159, KittHost_Text10, KittHost_Text1C, Mode00_State05, Mode00_State07, Mode00_State08,
+;     Mode03_State0E, Mode0B_State10 (+ 12 more)
+; Calls: Rng_Refill
+; Reads: wRngIndex
+; Writes: wRngIndex
+; Takes the address of: wRngTable
+; ================================================================================================================
 ; C: same code as the Japanese Rng_Next (00:08F9, 33 bytes, masked match)
 Rng_Next::
     push bc                                       ; $03EA
@@ -731,6 +1178,17 @@ jr_000_03ff:
     ret                                           ; $040A
 
 
+
+; ================================================================================================================
+; Rng_Init
+; -- cross-references, generated from the code --
+; Called by: Boot, Jump_000_1810
+; Calls: Rng_Next, Rng_Refill
+; Reads: wRngModulus, wRngSeedTmp
+; Writes: wRngSeedTmp, wRngTable
+; Takes the address of: wRngTable
+; Listed in: Mode0B_State03
+; ================================================================================================================
 ; C: same code as the Japanese Rng_Init (00:091A, 93 bytes, masked match)
 Rng_Init::
     ld a, [wRngModulus]                           ; $040B
@@ -795,6 +1253,13 @@ jr_000_043c:
     ret                                           ; $0467
 
 
+
+; ================================================================================================================
+; Rng_InitOrder
+; -- cross-references, generated from the code --
+; Data: 54 bytes
+; Address taken by: Rng_Init
+; ================================================================================================================
 ; C: the same 54 bytes as the Japanese Rng_InitOrder (00:0977); read in the runs by Rng_Init; first read on the screen
 ; Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz)
 Rng_InitOrder::
@@ -803,6 +1268,14 @@ Rng_InitOrder::
     db $20, $35, $13, $28, $06, $1b, $30, $0e, $23, $01, $16, $2b, $09, $1e, $33, $11
     db $26, $04, $19, $2e, $0c, $21
 
+
+; ================================================================================================================
+; Rng_Refill
+; -- cross-references, generated from the code --
+; Called by: Rng_Init, Rng_Next
+; Reads: wRngModulus
+; Takes the address of: wRngTable
+; ================================================================================================================
 ; C: same code as the Japanese Rng_Refill (00:09AD, 39 bytes, masked match)
 Rng_Refill::
     ld a, [wRngModulus]                           ; $049E
@@ -842,6 +1315,12 @@ jr_000_04c0:
     ret                                           ; $04C4
 
 
+
+; ================================================================================================================
+; Math_MulAL
+; -- cross-references, generated from the code --
+; Called by: Rng_Scaled
+; ================================================================================================================
 ; C: same code as the Japanese Math_MulAL (00:0F4F, 77 bytes, exact match)
 Math_MulAL::
     push bc                                       ; $04C5
@@ -914,6 +1393,14 @@ jr_000_0510:
     ret                                           ; $0511
 
 
+
+; ================================================================================================================
+; Rng_Scaled
+; -- cross-references, generated from the code --
+; Called by: Mode00_State07, Mode0F_State02, Mode0F_State03, Mode12_State03, ObjCmd_JumpRandom,
+;     Scratch_PickFreeSpot, StrawberryCh_PickRandomPage
+; Calls: Math_MulAL, Rng_Next
+; ================================================================================================================
 ; C: same code as the Japanese Rng_Scaled (00:09D4, 26 bytes, masked match)
 Rng_Scaled::
     push bc                                       ; $0512
@@ -936,6 +1423,13 @@ Rng_Scaled::
 
     db $00
 
+
+; ================================================================================================================
+; Rng_Scaled_Tbl052D
+; -- cross-references, generated from the code --
+; Data: 31 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Rng_Scaled; first read on the screen Mode12_SlideShow_State02 (trace/read_screens_kitty*.npz)
 Rng_Scaled_Tbl052D::
     db $08, $10, $18, $20, $28, $30, $38, $40
@@ -943,6 +1437,13 @@ Rng_Scaled_Tbl052D::
     db $48, $50, $58, $60, $68, $70, $78, $80, $88, $90, $98, $a0, $a8, $b0, $b8, $c0
     db $c8, $d0, $d8, $e0, $e8, $f0, $f8
 
+
+; ================================================================================================================
+; Vram_WaitHBlankLine
+; -- cross-references, generated from the code --
+; Called by: Map_Write5PlusA0Safe, MapRows_Copy13, MapRows_Copy14, Mode0F_State0D, Vram_CopyBytesSafe,
+;     Vram_CopyHBlank, Vram_FillSafe, Vram_WriteByteSafe
+; ================================================================================================================
 ; C: same code as the Japanese Vram_WaitHBlankLine (00:0406, 35 bytes, exact match)
 Vram_WaitHBlankLine::
     ldh a, [rLY]                                  ; $054C
@@ -979,6 +1480,13 @@ jr_000_056e:
     ret                                           ; $056E
 
 
+
+; ================================================================================================================
+; Vram_CopyBytesSafe
+; -- cross-references, generated from the code --
+; Called by: Mode05_State03
+; Calls: Vram_WaitHBlankLine
+; ================================================================================================================
 ; C: copies from DE to HL during HBlank (Vram_WaitHBlankLine, then mode 0/1); code read
 Vram_CopyBytesSafe::
     push bc                                       ; $056F
@@ -1022,6 +1530,13 @@ jr_000_0579:
     db $f0, $8a, $e0, $8b, $ea, $00, $21, $cd, $a8, $05, $f1, $e0, $8b, $ea, $00, $21
     db $c9
 
+
+; ================================================================================================================
+; Vram_FillSafe
+; -- cross-references, generated from the code --
+; Called by: Mode0B_State01, Mode0E_State02
+; Calls: Vram_WaitHBlankLine
+; ================================================================================================================
 ; C: fills BC bytes with E at HL, 6 bytes per HBlank; code read
 Vram_FillSafe::
     push bc                                       ; $05E3
@@ -1161,6 +1676,14 @@ jr_000_0661:
     ret                                           ; $066D
 
 
+
+; ================================================================================================================
+; Vram_CopyHBlank
+; -- cross-references, generated from the code --
+; Called by: Call_006_6443, Jump_006_45b7, Mode02_State01, Mode08_State01, Mode0B_State04, Mode0B_State05,
+;     Mode0F_State0C, Mode11_State07 (+ 10 more)
+; Calls: Vram_WaitHBlankLine
+; ================================================================================================================
 ; C: copy BC bytes from DE to VRAM at HL in H-blank steps (current bank)
 Vram_CopyHBlank::
     push bc                                       ; $066E
@@ -1345,6 +1868,16 @@ jr_000_070c:
     ret                                           ; $0725
 
 
+
+; ================================================================================================================
+; Vram_CopyHBlankFar
+; -- cross-references, generated from the code --
+; Called by: Album_LoadTilesBank0D, Album_LoadTilesBank15, Album_MenuItemGfx, Bcd_DrawDigitVram,
+;     FrameRec_LoadDefault, FrameRec_LoadTiles, IdCard_DrawBirthday, IdCard_DrawBirthdayDigit (+ 58 more)
+; Calls: Vram_CopyHBlank
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: the same from bank A
 Vram_CopyHBlankFar::
     ldh [hBankTmp], a                             ; $0726
@@ -1366,6 +1899,15 @@ Vram_CopyHBlankFar::
     db $f5, $78, $e0, $8b, $ea, $00, $21, $cd, $3c, $07, $f1, $e0, $8b, $ea, $00, $21
     db $c9
 
+
+; ================================================================================================================
+; FrameRec_LoadTiles
+; -- cross-references, generated from the code --
+; Called by: FramePick_Load, FrameRec_LoadTilesAndMap
+; Calls: Mul_8x8, Vram_CopyHBlankFar
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow, wPrintSrcTable2
+; ================================================================================================================
 ; C: frame A: the 6-byte record A of 05:69E7 (bank 5) and its tiles (frames $2C and $2F have their own path);
 ; FramePick_Load; code read
 FrameRec_LoadTiles::
@@ -1420,6 +1962,15 @@ jr_000_07c7:
     ret                                           ; $07CD
 
 
+
+; ================================================================================================================
+; FrameRec_LoadMap
+; -- cross-references, generated from the code --
+; Called by: FramePick_LoadAndHide, FrameRec_LoadDefault, FrameRec_LoadTilesAndMap
+; Calls: Map_Write5PlusA0Safe, Mul_8x8
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow, wPrintSrcTable
+; ================================================================================================================
 ; C: frame A: the map of record A of 05:69E7; code read: into the BG map from $9842
 FrameRec_LoadMap::
     ld b, a                                       ; $07CE
@@ -1519,6 +2070,15 @@ jr_000_0843:
     ret                                           ; $085F
 
 
+
+; ================================================================================================================
+; FrameRec_LoadMapWin
+; -- cross-references, generated from the code --
+; Called by: Mode03_State10
+; Calls: Map_Write5PlusA0Safe, Mul_8x8
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow, wPrintSrcTable
+; ================================================================================================================
 ; C: the map of record A of 05:69E7 into the window map from $9C42 (the window copy of FrameRec_LoadMap); code read
 FrameRec_LoadMapWin::
     ld b, a                                       ; $0860
@@ -1618,6 +2178,13 @@ jr_000_08d5:
     ret                                           ; $08F1
 
 
+
+; ================================================================================================================
+; Map_Write5PlusA0Safe
+; -- cross-references, generated from the code --
+; Called by: FrameRec_LoadMap, FrameRec_LoadMapWin
+; Calls: Vram_WaitHBlankLine
+; ================================================================================================================
 ; C: C groups of 5 bytes from DE, each + $A0, written at HL one group per HBlank; code read
 Map_Write5PlusA0Safe::
     push bc                                       ; $08F2
@@ -1664,6 +2231,14 @@ jr_000_0906:
     ret                                           ; $0923
 
 
+
+; ================================================================================================================
+; FrameRec_LoadDefault
+; -- cross-references, generated from the code --
+; Called by: Album_ObjFollowDAA6, Mode02_State00, Mode02_State04, Mode02_State09, Mode02_State0B, Mode02_State0D,
+;     Mode03_State04, Mode03_State05 (+ 18 more)
+; Calls: FrameRec_LoadMap, Vram_CopyHBlankFar
+; ================================================================================================================
 ; C: one tile of 23:7530 into $8FE0, then the map of frame $2F; code read
 FrameRec_LoadDefault::
     push af                                       ; $0924
@@ -1676,6 +2251,13 @@ FrameRec_LoadDefault::
     call FrameRec_LoadMap                         ; $0935
     pop af                                        ; $0938
 
+
+; ================================================================================================================
+; FrameRec_LoadTilesAndMap
+; -- cross-references, generated from the code --
+; Called by: Mode06_State0F, TakePhotos_FrameCallback
+; Calls: FrameRec_LoadMap, FrameRec_LoadTiles
+; ================================================================================================================
 ; C: FrameRec_LoadTiles then FrameRec_LoadMap with the same A
 FrameRec_LoadTilesAndMap::
     push af                                       ; $0939
@@ -1685,6 +2267,15 @@ FrameRec_LoadTilesAndMap::
     ret                                           ; $0941
 
 
+
+; ================================================================================================================
+; FrameRec_LoadTilesScreenOff
+; -- cross-references, generated from the code --
+; Called by: FrameRec_LoadDefaultScreenOff
+; Calls: Copy_FarDEtoHL, Mul_8x8
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow, wPrintSrcTable2
+; ================================================================================================================
 ; C: FrameRec_LoadTiles with plain copies (screen off); code read
 FrameRec_LoadTilesScreenOff::
     ld b, a                                       ; $0942
@@ -1738,6 +2329,15 @@ jr_000_098c:
     ret                                           ; $0992
 
 
+
+; ================================================================================================================
+; FrameRec_LoadMapScreenOff
+; -- cross-references, generated from the code --
+; Called by: FrameRec_LoadDefaultScreenOff
+; Calls: Map_WritePairsPlusA0, Mul_8x8
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow, wPrintSrcTable
+; ================================================================================================================
 ; C: FrameRec_LoadMap with plain copies (screen off); code read
 FrameRec_LoadMapScreenOff::
     ld b, a                                       ; $0993
@@ -1815,6 +2415,12 @@ jr_000_09e5:
     ret                                           ; $0A0C
 
 
+
+; ================================================================================================================
+; Map_WritePairsPlusA0
+; -- cross-references, generated from the code --
+; Called by: FrameRec_LoadMapScreenOff
+; ================================================================================================================
 ; C: 08F2 with plain writes (screen off); code read
 Map_WritePairsPlusA0::
     push bc                                       ; $0A0D
@@ -1849,6 +2455,13 @@ Map_WritePairsPlusA0::
     ret                                           ; $0A2F
 
 
+
+; ================================================================================================================
+; FrameRec_LoadDefaultScreenOff
+; -- cross-references, generated from the code --
+; Called by: Mode09_State0C
+; Calls: Copy_FarDEtoHL, FrameRec_LoadMapScreenOff, FrameRec_LoadTilesScreenOff
+; ================================================================================================================
 ; C: FrameRec_LoadDefault with plain copies; code read
 FrameRec_LoadDefaultScreenOff::
     push af                                       ; $0A30
@@ -1867,6 +2480,16 @@ FrameRec_LoadDefaultScreenOff::
     ret                                           ; $0A4D
 
 
+
+; ================================================================================================================
+; FrameRec_SetRecords
+; -- cross-references, generated from the code --
+; Called by: TakePhotos_DrawRowsLeftBg, TakePhotos_DrawRowsLeftWin, TakePhotos_DrawRowsRightBg,
+;     TakePhotos_DrawRowsRightWin
+; Calls: Mul_8x8
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow, wPrintSrcTable, wPrintSrcTable2
+; ================================================================================================================
 ; C: the 6-byte record A of 05:69E7: bytes 0-2 into $D396-$D398, bytes 3-5 into $D386-$D388 (screen off variant, no
 ; drawing); code read
 FrameRec_SetRecords::
@@ -1899,6 +2522,16 @@ FrameRec_SetRecords::
     ret                                           ; $0A81
 
 
+
+; ================================================================================================================
+; MapRows_Copy14
+; -- cross-references, generated from the code --
+; Called by: TakePhotos_DrawRowsLeftBg, TakePhotos_DrawRowsLeftWin, TakePhotos_DrawRowsRightBg,
+;     TakePhotos_DrawRowsRightWin
+; Calls: Vram_WaitHBlankLine
+; Reads: hRomBankShadow, wPrintSrcTable
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: 14-byte rows from the records of [$D386] (bank [$D388]) into the map at HL
 MapRows_Copy14::
     ldh a, [hRomBankShadow]                       ; $0A82
@@ -1945,11 +2578,26 @@ jr_000_0a9b:
     ret                                           ; $0AB9
 
 
+
+; ================================================================================================================
+; MapRows_Copy7
+; -- cross-references, generated from the code --
+; Called by: TakePhotos_DrawRowsLeftBg, TakePhotos_DrawRowsRightBg
+; ================================================================================================================
 ; C: 7-byte rows from the records of [$D386] into the map at HL
 MapRows_Copy7::
     ld c, $07                                     ; $0ABA
     jr jr_000_0ac0                                ; $0ABC
 
+
+; ================================================================================================================
+; MapRows_Copy13
+; -- cross-references, generated from the code --
+; Called by: TakePhotos_DrawRowsLeftWin, TakePhotos_DrawRowsRightWin
+; Calls: Vram_WaitHBlankLine
+; Reads: hRomBankShadow, wPrintSrcTable
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: 13-byte rows from the records of [$D386] into the map at HL
 MapRows_Copy13::
     ld c, $0d                                     ; $0ABE
@@ -1990,6 +2638,13 @@ jr_000_0ad7:
     ret                                           ; $0AEB
 
 
+
+; ================================================================================================================
+; Vram_WriteByteSafe
+; -- cross-references, generated from the code --
+; Called by: FactoryCheck_PutHexDigitVram
+; Calls: Vram_WaitHBlankLine
+; ================================================================================================================
 ; C: same instructions as the Japanese Vram_WriteByteSafe (00:0744) over the whole routine (8 instructions, to the
 ; first ret / jp), only the addresses differ; code compared
 Vram_WriteByteSafe::
@@ -2006,6 +2661,14 @@ jr_000_0af0:
     ret                                           ; $0AF8
 
 
+
+; ================================================================================================================
+; Mode_SaveReturnD8F2
+; -- cross-references, generated from the code --
+; Called by: Mode02_State00, Mode03_State00, Mode03_State01, Mode04_State00, Mode06_State00, Mode07_State00,
+;     Mode0A_State02, Mode11_State00
+; Writes: wReturnModeB, wReturnStateB
+; ================================================================================================================
 ; C: $D8F2-$D8F3 = B, C (a mode and state to return to)
 Mode_SaveReturnD8F2::
     ld a, b                                       ; $0AF9
@@ -2015,6 +2678,15 @@ Mode_SaveReturnD8F2::
     ret                                           ; $0B01
 
 
+
+; ================================================================================================================
+; Message_Show
+; -- cross-references, generated from the code --
+; Called by: Jump_001_690c, Jump_005_7263, Jump_005_75ab, Jump_006_666c, Jump_006_670e, Mode04_State01,
+;     Mode07_State02, Mode09_State05 (+ 2 more)
+; Calls: Fade_GoToB
+; Writes: wMessage_Show_D8EC
+; ================================================================================================================
 ; C: $D8EC = A, then a fade to mode $14 state $00 (the message screen)
 Message_Show::
     ld [wMessage_Show_D8EC], a                    ; $0B02
@@ -2024,6 +2696,13 @@ Message_Show::
     ret                                           ; $0B0C
 
 
+
+; ================================================================================================================
+; Mode_SaveReturnD93D
+; -- cross-references, generated from the code --
+; Called by: Jump_005_4c05, Jump_007_5309, Mode06_State00, Mode0A_State02
+; Writes: wReturnMode, wReturnState
+; ================================================================================================================
 ; C: $D93D-$D93E = B, C (a mode and state to return to)
 Mode_SaveReturnD93D::
     ld a, b                                       ; $0B0D
@@ -2033,6 +2712,14 @@ Mode_SaveReturnD93D::
     ret                                           ; $0B15
 
 
+
+; ================================================================================================================
+; Fade_GoTo
+; -- cross-references, generated from the code --
+; Called by: Mode00_State01, Mode00_State03, Mode00_State04, Mode00_State06, Mode01_State00, Mode01_State03,
+;     Mode02_State00, Mode02_State04 (+ 48 more)
+; Calls: ModeState_SetInline, Object_CreateWithParam
+; ================================================================================================================
 ; C: fade object 02:7ECA with the parameters B (mode) and C (state), then mode $1E (the fade screen);
 ; Fade_SetModeFromObject sets B / C at its end
 Fade_GoTo::
@@ -2045,6 +2732,14 @@ Fade_GoTo::
     ret                                           ; $0B21
 
 
+
+; ================================================================================================================
+; Fade_GoToB
+; -- cross-references, generated from the code --
+; Called by: Jump_001_68fd, Jump_001_6bcc, Jump_001_6c0c, Jump_001_6c1b, Jump_005_4c05, Jump_005_7269,
+;     Jump_005_75ab, Jump_006_66eb (+ 71 more)
+; Calls: ModeState_SetInline, Object_CreateWithParam
+; ================================================================================================================
 ; C: the same with the fade object 02:7F91
 Fade_GoToB::
     ld de, ObjScript_02_7F75_Mode00_BootAndTitle_State00 + $1C ; $0B22
@@ -2056,6 +2751,13 @@ Fade_GoToB::
     ret                                           ; $0B2D
 
 
+
+; ================================================================================================================
+; Fade_GoToC
+; -- cross-references, generated from the code --
+; Called by: Mode09_State08, Mode09_State09
+; Calls: ModeState_SetInline, Object_CreateWithParam
+; ================================================================================================================
 ; C: the same with the fade object 02:7EE8 (not run in the core)
 Fade_GoToC::
     ld de, ObjScript_02_7EB2_Mode00_BootAndTitle_State00 + $36 ; $0B2E
@@ -2071,6 +2773,12 @@ Fade_GoToC::
     db $78, $e0, $8b, $ea, $00, $21, $06, $12, $0e, $14, $1a, $22, $0d, $20, $fb, $78
     db $01, $0c, $00, $09, $47, $05, $20, $f0, $f1, $e0, $8b, $ea, $00, $21, $c9
 
+
+; ================================================================================================================
+; Copy_Unrolled_B
+; -- cross-references, generated from the code --
+; Called by: Copy_PictureHalfRows
+; ================================================================================================================
 ; C: unrolled copy of $20 x 4 = $80 bytes; code read
 Copy_Unrolled_B::
     ld c, $20                                     ; $0B69
@@ -2094,6 +2802,15 @@ jr_000_0b6b:
     ret                                           ; $0B7A
 
 
+
+; ================================================================================================================
+; Copy_PictureHalfRows
+; -- cross-references, generated from the code --
+; Called by: FrameCorner_Draw
+; Calls: Copy_Unrolled_B
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: bank A: seven blocks of $80 bytes from DE to HL, $100 apart (half-width picture rows into a 16-tile-wide buffer)
 Copy_PictureHalfRows::
     ldh [hBankTmp], a                             ; $0B7B
@@ -2127,6 +2844,15 @@ Copy_PictureHalfRows::
     ret                                           ; $0BBA
 
 
+
+; ================================================================================================================
+; Map_CopyColumnToD810
+; -- cross-references, generated from the code --
+; Called by: NameCard_ScriptDrawStep, NameCard_ScriptDrawStepLeft
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; Takes the address of: wMode14_State01_D810
+; ================================================================================================================
 ; C: 13 rows of 4 bytes of the map record at HL (bank, column A / 8, rows $20 apart) into $D810; code read
 Map_CopyColumnToD810::
     ld c, a                                       ; $0BBB
@@ -2180,15 +2906,36 @@ jr_000_0bde:
     ret                                           ; $0BF8
 
 
+
+; ================================================================================================================
+; Src_00_0BF9_NameCard_LoadBackgroundTiles
+; -- cross-references, generated from the code --
+; Data: binary (42 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: named by the code of NameCard_LoadBackgroundTiles (06:55F8); read in the runs by NameCard_LoadBackgroundTiles,
 ; Map_CopyColumnToD810, Mode0A_State00; first read on the screen Mode0A_NameCard_State03
 ; (trace/read_screens_kitty*.npz)
 Src_00_0BF9_NameCard_LoadBackgroundTiles::
     INCBIN "data/bank_00/Src_00_0BF9_NameCard_LoadBackgroundTiles.bin" ; $0BF9, 42 bytes
+
+; ================================================================================================================
+; Mul_8x8
+; -- cross-references, generated from the code --
+; Called by: Digit_TileAddr7C40, FrameAnim_KeyAddrA, FrameAnim_KeyAddrB, FrameAnim_KeyAddrC, FrameAnim_KeyAddrD,
+;     FrameCorner_Draw, FrameRec_LoadMap, FrameRec_LoadMapScreenOff (+ 20 more)
+; ================================================================================================================
 ; C: HL = A x C (B = 0)
 Mul_8x8::
     ld b, $00                                     ; $0C23
 
+
+; ================================================================================================================
+; Mul_8x16
+; -- cross-references, generated from the code --
+; Called by: NameCardEdit_LoadDigitPage, NameCardEdit_LoadKanaPage, Printing_ObjPosDelta, Printing_ObjPosFromDAD6,
+;     Stamp_LoadGfx, Stamp_LoadMask, Stamp_LoadPageTiles, TakePhotos_ObjPosDelta (+ 3 more)
+; ================================================================================================================
 ; C: HL = A x BC (shift and add)
 Mul_8x16::
     ld hl, $0000                                  ; $0C25
@@ -2218,6 +2965,12 @@ jr_000_0c2f:
     db $9f, $17, $e0, $9f, $cb, $15, $cb, $14, $e5, $09, $e1, $30, $02, $09, $13, $f1
     db $3d, $20, $e1, $c9
 
+
+; ================================================================================================================
+; Bin_ToBcd
+; -- cross-references, generated from the code --
+; Called by: Mode06_State23, Number_DrawTwoDigits, Photo_DrawNumber, PrintGame_DrawAppleCount
+; ================================================================================================================
 ; C: A to BCD: B = hundreds, C = tens and units
 Bin_ToBcd::
     ld bc, $0000                                  ; $0C9A
@@ -2247,6 +3000,13 @@ jr_000_0ca9:
     ret                                           ; $0CB3
 
 
+
+; ================================================================================================================
+; Bcd_Add
+; -- cross-references, generated from the code --
+; Called by: Counters_AddErased, Counters_AddExchanged, Counters_AddPrinted, Counters_AddTaken, Kitts_Add,
+;     Mode0F_State0F, RecordBook_GetExchangedX11, RecordBook_GetPrintedX6 (+ 1 more)
+; ================================================================================================================
 ; C: C bytes of BCD at HL + DE (daa), low byte first; carry out
 Bcd_Add::
     push hl                                       ; $0CB4
@@ -2285,6 +3045,12 @@ jr_000_0cce:
     ret                                           ; $0CD2
 
 
+
+; ================================================================================================================
+; Bcd_Sub
+; -- cross-references, generated from the code --
+; Called by: Kitts_CheckAfford, Kitts_Subtract
+; ================================================================================================================
 ; C: C bytes of BCD at HL - DE (daa), low byte first; carry when negative
 Bcd_Sub::
     push hl                                       ; $0CD3
@@ -2323,6 +3089,14 @@ jr_000_0ced:
     ret                                           ; $0CF1
 
 
+
+; ================================================================================================================
+; Main_Loop
+; -- cross-references, generated from the code --
+; Jumped to from: Boot, Jump_000_1810
+; Calls: FarJumpTable_ByA, Prn_EngineStop
+; Reads: hMode
+; ================================================================================================================
 ; C: calls the mode routine of ModeTable through $01A0 every frame
 Main_Loop::
     call Prn_EngineStop                           ; $0CF2
@@ -2334,6 +3108,13 @@ jr_000_0cf5:
     rst Rst08_WaitVBlank                          ; $0CFD
     jr jr_000_0cf5                                ; $0CFE
 
+
+; ================================================================================================================
+; ModeTable
+; -- cross-references, generated from the code --
+; Data: 90 bytes
+; Address taken by: Main_Loop
+; ================================================================================================================
 ; C: the 31 {lo, hi, bank} mode entries read by the main loop through $01A0 at 00:0CFD (hFF8D = mode)
 ModeTable::
     dwb Mode00_BootAndTitle
@@ -2367,11 +3148,24 @@ ModeTable::
     dwb Mode1C_EmptyFrame1C
     dwb Mode1D_BackToMainMenu1D
 
+
+; ================================================================================================================
+; FarJumpTable_ByA_Tbl0D5A
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by FarJumpTable_ByA; first read on the screen Mode00_BootAndTitle_State00
 ; (trace/read_screens_kitty*.npz)
 FarJumpTable_ByA_Tbl0D5A::
     dwb Mode1E_ScreenFade
 
+
+; ================================================================================================================
+; Mode1E_ScreenFade
+; -- cross-references, generated from the code --
+; Listed in: FarJumpTable_ByA_Tbl0D5A
+; ================================================================================================================
 ; C: ModeTable entry $1E: BGB screen 1E:00 (the screen fading between modes)
 Mode1E_ScreenFade::
     jp Far_Return                                 ; $0D5D
@@ -2379,6 +3173,14 @@ Mode1E_ScreenFade::
 
     db $c9, $60, $0d
 
+
+; ================================================================================================================
+; Prn_SerialIrq
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1bda
+; Calls: Prn_SerialStep
+; Writes: wPrnIrqSeen
+; ================================================================================================================
 ; C: same code as the Japanese Prn_SerialIrq (00:0F16, 23 bytes, masked match)
 Prn_SerialIrq::
     push af                                       ; $0D63
@@ -2401,6 +3203,16 @@ jr_000_0d78:
     reti                                          ; $0D79
 
 
+
+; ================================================================================================================
+; Prn_VBlankPoll
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1ae0, Jump_000_1b8f
+; Calls: Prn_SendInquiry
+; Reads: wPrnState, wPrnStatus, wPrnTxBusy
+; Writes: wPrnBusySeen
+; Takes the address of: wPrnPollCnt
+; ================================================================================================================
 ; C: same code as the Japanese Prn_VBlankPoll (00:0F2D, 34 bytes, masked match)
 Prn_VBlankPoll::
     ld a, [wPrnState]                             ; $0D7A
@@ -2430,6 +3242,14 @@ Prn_VBlankPoll::
 
     db $af, $e0, $02, $e0, $01
 
+
+; ================================================================================================================
+; Prn_EngineStop
+; -- cross-references, generated from the code --
+; Called by: Jump_001_68fd, Jump_001_690c, Main_Loop, Mode06_State28
+; Calls: Prn_ClearTxFlags
+; Writes: wFrame_UpdateAll_DD40, wPrnDevId, wPrnState, wPrnStatus
+; ================================================================================================================
 ; C: the Japanese Prn_EngineStop (00:1914), 10 instructions against 9, with 1 small edits (variables moved between
 ; HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Prn_EngineStop::
@@ -2445,6 +3265,13 @@ Prn_EngineStop::
     ret                                           ; $0DB6
 
 
+
+; ================================================================================================================
+; Prn_ClearTxFlags
+; -- cross-references, generated from the code --
+; Called by: Prn_EngineStop
+; Writes: wPrnIrqSeen, wPrnTxBusy, wPrnTxPhase
+; ================================================================================================================
 ; C: same code as the Japanese Prn_ClearTxFlags (00:1927)
 Prn_ClearTxFlags::
     xor a                                         ; $0DB7
@@ -2452,6 +3279,14 @@ Prn_ClearTxFlags::
     ld [wPrnIrqSeen], a                           ; $0DBB
     ld [wPrnTxBusy], a                            ; $0DBE
 
+
+; ================================================================================================================
+; Prn_ResetPacketState
+; -- cross-references, generated from the code --
+; Called by: Prn_QueuePacket, Prn_SendPacketByte
+; Writes: wPrnAbort, wPrnBusySeen, wPrnChecksum, wPrnChkIdx, wPrnDataDone, wPrnHdrDone, wPrnSyncDone, wPrnTrailCnt
+;     (+ 1 more)
+; ================================================================================================================
 ; C: same code as the Japanese Prn_ResetPacketState (00:1931, 35 bytes, masked match)
 Prn_ResetPacketState::
     xor a                                         ; $0DC1
@@ -2469,6 +3304,14 @@ Prn_ResetPacketState::
     ret                                           ; $0DE3
 
 
+
+; ================================================================================================================
+; Prn_SendInit
+; -- cross-references, generated from the code --
+; Called by: Mode06_State1A
+; Calls: Prn_CheckTxDone, Prn_QueueInit
+; Reads: wPrnLastType, wPrnTxBusy
+; ================================================================================================================
 ; C: same code as the Japanese Prn_SendInit (00:1954, 27 bytes, masked match)
 Prn_SendInit::
     ld a, [wPrnTxBusy]                            ; $0DE4
@@ -2491,6 +3334,14 @@ jr_000_0df9:
     jp Prn_StartTransmit                          ; $0DFC
 
 
+
+; ================================================================================================================
+; Prn_CheckTxDone
+; -- cross-references, generated from the code --
+; Called by: Prn_SendInit, Prn_SendInquiry, Prn_SendPrint
+; Reads: wPrnStatus, wPrnTxPhase
+; Writes: wPrnLastType, wPrnPollCnt, wPrnState
+; ================================================================================================================
 ; C: same code as the Japanese Prn_CheckTxDone (00:196F, 51 bytes, masked match)
 Prn_CheckTxDone::
     ld a, [wPrnTxPhase]                           ; $0DFF
@@ -2544,6 +3395,14 @@ jr_000_0e3e:
     ret                                           ; $0E41
 
 
+
+; ================================================================================================================
+; Prn_SendPrint
+; -- cross-references, generated from the code --
+; Called by: Mode06_State22
+; Calls: Prn_CheckTxDone, Prn_QueuePrint
+; Reads: wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy
+; ================================================================================================================
 ; C: same code as the Japanese Prn_SendPrint (00:19B2, 57 bytes, masked match)
 Prn_SendPrint::
     ld a, [wPrnState]                             ; $0E42
@@ -2591,6 +3450,16 @@ jr_000_0e6f:
     jp Prn_StartTransmit                          ; $0E78
 
 
+
+; ================================================================================================================
+; Prn_SendData
+; -- cross-references, generated from the code --
+; Called by: Mode06_State1F
+; Reads: wPrnChunkCnt, wPrnCompEnable, wPrnState, wPrnStatus, wPrnTxBusy
+; Writes: wPrnBandCompFlag, wPrnBandPtrCopy, wPrnChunkCnt
+; Takes the address of: wPrinterDc0cTable, wPrinterLenTable
+; Address taken by: Sram_VerifyPhotoInfo
+; ================================================================================================================
 ; C: same code as the Japanese Prn_SendData (00:19EB, 96 bytes, masked match)
 Prn_SendData::
     ld c, a                                       ; $0E7B
@@ -2660,6 +3529,15 @@ jr_000_0e92:
 jr_000_0ed8:
     ld bc, $0280                                  ; $0ED8
 
+
+; ================================================================================================================
+; Jump_000_0edb
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0f60, Prn_SendData
+; Calls: Prn_QueueData
+; Reads: wPrnStatus, wPrnTxPhase
+; Takes the address of: wPrnChunkCnt
+; ================================================================================================================
 Jump_000_0edb:
     call Prn_QueueData                            ; $0EDB
     jp Prn_StartTransmit                          ; $0EDE
@@ -2682,6 +3560,13 @@ jr_000_0ee1:
     bit 0, a                                      ; $0EFB
     jp nz, Jump_000_0f13                          ; $0EFD
 
+
+; ================================================================================================================
+; Prn_SendData_0F00
+; -- cross-references, generated from the code --
+; Reads: wPrnStatus
+; Address taken by: Photo_Store, Sram_VerifyPhotoInfo, Sram_WritePhotoInfo
+; ================================================================================================================
 Prn_SendData_0F00:
     ld a, [hl]                                    ; $0F00
     and a                                         ; $0F01
@@ -2696,6 +3581,15 @@ Prn_SendData_0F00:
     ld a, [wPrnStatus]                            ; $0F0E
     jr z, jr_000_0f72                             ; $0F11
 
+
+; ================================================================================================================
+; Jump_000_0f13
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0edb
+; Reads: wPrnChunkCnt, wPrnCompEnable, wPrnDataPtr, wPrnStatus
+; Writes: wPrnBandCompFlag, wPrnDataPtr
+; Takes the address of: wPrinterDc0cTable, wPrinterLenTable
+; ================================================================================================================
 Jump_000_0f13:
     ld a, [hl]                                    ; $0F13
     cp $01                                        ; $0F14
@@ -2744,6 +3638,13 @@ jr_000_0f48:
     adc $02                                       ; $0F5B
     ld [wPrnDataPtr + $1], a                      ; $0F5D
 
+
+; ================================================================================================================
+; Jump_000_0f60
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0f13
+; Reads: wPrnDataPtr
+; ================================================================================================================
 Jump_000_0f60:
     ld a, [wPrnDataPtr]                           ; $0F60
     ld l, a                                       ; $0F63
@@ -2752,6 +3653,13 @@ Jump_000_0f60:
     jp Jump_000_0edb                              ; $0F68
 
 
+
+; ================================================================================================================
+; Prn_SendData_Abort
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0edb
+; Writes: wPrnAbort, wPrnHasData, wPrnTxBusy
+; ================================================================================================================
 ; C: same code as the Japanese Prn_SendData_Abort (00:1ACB, 16 bytes, masked match)
 Prn_SendData_Abort::
     push af                                       ; $0F6B
@@ -2766,10 +3674,24 @@ jr_000_0f72:
     ld [wPrnTxBusy], a                            ; $0F77
     pop af                                        ; $0F7A
 
+
+; ================================================================================================================
+; Jump_000_0f7b
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0edb, Jump_000_0f13
+; ================================================================================================================
 Jump_000_0f7b:
     ret                                           ; $0F7B
 
 
+
+; ================================================================================================================
+; Jump_000_0f7c
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SendData_0F00
+; Calls: Prn_QueueDataEnd
+; Reads: wPrn_SendData_Abort_DD3C, wPrnStatus
+; ================================================================================================================
 Jump_000_0f7c:
     ld a, [wPrn_SendData_Abort_DD3C]              ; $0F7C
     and a                                         ; $0F7F
@@ -2786,6 +3708,14 @@ Jump_000_0f7c:
     db $04, $20, $04, $cd, $ff, $0d, $d0, $fa, $26, $dd, $fe, $ff, $c8, $cd, $d0, $10
     db $c3, $f8, $10
 
+
+; ================================================================================================================
+; Prn_SendInquiry
+; -- cross-references, generated from the code --
+; Called by: Prn_VBlankPoll
+; Calls: Prn_CheckTxDone, Prn_QueueInquiry
+; Reads: wPrnState, wPrnStatus, wPrnTxBusy
+; ================================================================================================================
 ; C: same code as the Japanese Prn_SendInquiry (00:1B1E, 40 bytes, masked match)
 Prn_SendInquiry::
     ld a, [wPrnState]                             ; $0FBF
@@ -2820,6 +3750,15 @@ jr_000_0fdb:
     jp Prn_StartTransmit                          ; $0FE4
 
 
+
+; ================================================================================================================
+; Prn_QueuePacket
+; -- cross-references, generated from the code --
+; Called by: Prn_QueueData, Prn_QueuePrint
+; Jumped to from: Prn_QueueDataEnd, Prn_QueueInit, Prn_QueueInquiry
+; Calls: Prn_ResetPacketState
+; Writes: wPrnHasData, wPrnHdrLen, wPrnHdrPtr, wPrnPktType, wPrnSrcPtr, wPrnTargetLen, wPrnTxPhase
+; ================================================================================================================
 ; C: same code as the Japanese Prn_QueuePacket (00:1B46, 43 bytes, masked match)
 Prn_QueuePacket::
     ld [wPrnPktType], a                           ; $0FE7
@@ -2843,6 +3782,13 @@ Prn_QueuePacket::
     ret                                           ; $1011
 
 
+
+; ================================================================================================================
+; Prn_SyncBytes
+; -- cross-references, generated from the code --
+; Data: 38 bytes
+; Address taken by: Prn_QueueData, Prn_QueuePrint, Prn_SendSyncByte, Prn_StartTransmit
+; ================================================================================================================
 ; C: the same 38 bytes as the Japanese Prn_SyncBytes (00:1B71); named by the code of Prn_StartTransmit,
 ; Prn_SendSyncByte (00:1124 00:1173); read in the runs by Prn_SendPacketByte, Mem_Copy, Prn_StartTransmit; first read
 ; on the screen Mode14_MessageScreen_State01 (trace/read_screens_kitty*.npz)
@@ -2851,6 +3797,12 @@ Prn_SyncBytes::
     db $00, $00, $04, $00, $00, $00, $08, $00, $00, $00, $08, $00, $00, $00, $0f, $00
     db $00, $00, $0f, $00, $00, $00
 
+
+; ================================================================================================================
+; Prn_QueueInit
+; -- cross-references, generated from the code --
+; Called by: Prn_SendInit
+; ================================================================================================================
 ; C: same instructions as the Japanese Prn_QueueInit (00:1B97) over the whole routine (5 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Prn_QueueInit::
@@ -2861,6 +3813,16 @@ Prn_QueueInit::
     jp Prn_QueuePacket                            ; $1042
 
 
+
+; ================================================================================================================
+; Prn_QueuePrint
+; -- cross-references, generated from the code --
+; Called by: Prn_SendPrint
+; Calls: Mem_Copy, Prn_AddToChecksumDE, Prn_QueuePacket
+; Reads: wPrintIntensity, wPrnMargin, wPrnPalette, wPrnSheets
+; Writes: wPrnPktBuf
+; Takes the address of: wPrnPktBuf
+; ================================================================================================================
 ; C: same code as the Japanese Prn_QueuePrint (00:1BA4, 80 bytes, masked match)
 Prn_QueuePrint::
     ld a, $02                                     ; $1045
@@ -2895,6 +3857,12 @@ Prn_QueuePrint::
     ret                                           ; $1094
 
 
+
+; ================================================================================================================
+; Prn_AddToChecksumDE
+; -- cross-references, generated from the code --
+; Called by: Prn_QueuePrint
+; ================================================================================================================
 ; C: same code as the Japanese Prn_AddToChecksumDE (00:1BF4)
 Prn_AddToChecksumDE::
     add e                                         ; $1095
@@ -2905,6 +3873,16 @@ Prn_AddToChecksumDE::
     ret                                           ; $109B
 
 
+
+; ================================================================================================================
+; Prn_QueueData
+; -- cross-references, generated from the code --
+; Called by: Jump_000_0edb
+; Calls: Prn_QueuePacket
+; Reads: wPrnBandCompFlag
+; Writes: wPrnDataLen, wPrnDataPtr, wPrnPktBuf
+; Takes the address of: wPrnPktBuf
+; ================================================================================================================
 ; C: same code as the Japanese Prn_QueueData (00:1BFB, 52 bytes, masked match)
 Prn_QueueData::
     ld a, l                                       ; $109C
@@ -2935,6 +3913,12 @@ Prn_QueueData::
 
     db $3e, $04, $16, $00, $21, $28, $10, $01, $08, $00, $c3, $e7, $0f
 
+
+; ================================================================================================================
+; Prn_QueueInquiry
+; -- cross-references, generated from the code --
+; Called by: Prn_SendInquiry
+; ================================================================================================================
 ; C: same instructions as the Japanese Prn_QueueInquiry (00:1C3C) over the whole routine (5 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Prn_QueueInquiry::
@@ -2945,6 +3929,12 @@ Prn_QueueInquiry::
     jp Prn_QueuePacket                            ; $10E7
 
 
+
+; ================================================================================================================
+; Prn_QueueDataEnd
+; -- cross-references, generated from the code --
+; Called by: Jump_000_0f7c
+; ================================================================================================================
 ; C: same instructions as the Japanese Prn_QueueDataEnd (00:1C49) over the whole routine (5 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Prn_QueueDataEnd::
@@ -2957,6 +3947,14 @@ Prn_QueueDataEnd::
 
     db $c9
 
+
+; ================================================================================================================
+; Prn_StartTransmit
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_0edb, Jump_000_0f7c, Prn_SendInit, Prn_SendInquiry, Prn_SendPrint
+; Reads: wPrnPktType, wPrnState
+; Writes: wPrnLastType, wPrnState, wPrnTxBusy, wPrnTxIdx, wPrnTxPhase
+; ================================================================================================================
 ; C: same code as the Japanese Prn_StartTransmit (00:1C57, 60 bytes, masked match)
 Prn_StartTransmit::
     ld a, [wPrnState]                             ; $10F8
@@ -2999,6 +3997,14 @@ jr_000_1115:
     ret                                           ; $1133
 
 
+
+; ================================================================================================================
+; Prn_SerialStep
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialIrq
+; Calls: Prn_SendChecksumByte, Prn_SendPacketByte, Prn_SendSyncByte, Prn_SendTrailerByte
+; Reads: wPrnAbort, wPrnChkIdx, wPrnDataDone, wPrnHdrDone, wPrnState, wPrnSyncDone
+; ================================================================================================================
 ; C: the Japanese Prn_SerialStep (00:176F), 11 instructions against 11, with 1 small edits (variables moved between
 ; HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Prn_SerialStep::
@@ -3045,6 +4051,15 @@ jr_000_1168:
     ret                                           ; $116B
 
 
+
+; ================================================================================================================
+; Prn_SendSyncByte
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialStep
+; Reads: wPrnTxIdx
+; Writes: wPrnSyncDone, wPrnTxIdx
+; Takes the address of: wPrnTxIdx
+; ================================================================================================================
 ; C: same code as the Japanese Prn_SendSyncByte (00:17AD, 37 bytes, masked match)
 Prn_SendSyncByte::
     ld hl, wPrnTxIdx                              ; $116C
@@ -3070,6 +4085,17 @@ Prn_SendSyncByte::
     ret                                           ; $1190
 
 
+
+; ================================================================================================================
+; Prn_SendPacketByte
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialStep
+; Calls: Prn_ResetPacketState, Prn_RestoreHeaderPtr
+; Reads: wPrnChecksum, wPrnDataLen, wPrnDataPtr, wPrnHasData, wPrnPrevRx, wPrnSrcPtr, wPrnState, wPrnTargetLen (+
+;     1 more)
+; Writes: wPrnChecksum, wPrnDevId, wPrnPrevRx, wPrnSrcPtr, wPrnState, wPrnTargetLen, wPrnTxIdx, wPrnTxPhase
+; Takes the address of: wPrnDataDone, wPrnHdrDone, wPrnTxIdx
+; ================================================================================================================
 ; C: the Japanese Prn_SendPacketByte (00:17D2), 38 instructions against 38, with 1 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Prn_SendPacketByte::
@@ -3172,6 +4198,14 @@ jr_000_1224:
     ld [wPrnTxPhase], a                           ; $122B
     call Prn_ResetPacketState                     ; $122E
 
+
+; ================================================================================================================
+; Prn_RestoreHeaderPtr
+; -- cross-references, generated from the code --
+; Called by: Prn_SendPacketByte
+; Reads: wPrnHdrLen, wPrnHdrPtr
+; Writes: wPrnSrcPtr, wPrnTargetLen
+; ================================================================================================================
 ; C: same code as the Japanese Prn_RestoreHeaderPtr (00:1873)
 Prn_RestoreHeaderPtr::
     ld a, [wPrnHdrLen]                            ; $1231
@@ -3185,6 +4219,13 @@ Prn_RestoreHeaderPtr::
     ret                                           ; $1249
 
 
+
+; ================================================================================================================
+; Prn_SendChecksumByte
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialStep
+; Takes the address of: wPrnChecksum, wPrnChkIdx
+; ================================================================================================================
 ; C: same code as the Japanese Prn_SendChecksumByte (00:188C, 23 bytes, masked match)
 Prn_SendChecksumByte::
     ld c, a                                       ; $124A
@@ -3202,6 +4243,14 @@ Prn_SendChecksumByte::
     ret                                           ; $1260
 
 
+
+; ================================================================================================================
+; Prn_SendTrailerByte
+; -- cross-references, generated from the code --
+; Called by: Prn_SerialStep
+; Writes: wPrnDevId
+; Takes the address of: wPrnTrailCnt
+; ================================================================================================================
 ; C: same code as the Japanese Prn_SendTrailerByte (00:18A3, 26 bytes, masked match)
 Prn_SendTrailerByte::
     ldh a, [rSB]                                  ; $1261
@@ -3221,6 +4270,14 @@ Prn_SendTrailerByte::
     ret                                           ; $127A
 
 
+
+; ================================================================================================================
+; Prn_ReceiveStatus
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SerialStep
+; Reads: wPrnHasData, wPrnPktType, wPrnStatus
+; Writes: wPrinterPrevStatus, wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy, wPrnTxPhase
+; ================================================================================================================
 ; C: same code as the Japanese Prn_ReceiveStatus (00:18BD, 77 bytes, masked match)
 Prn_ReceiveStatus::
     ld a, [wPrnPktType]                           ; $127B
@@ -3272,11 +4329,25 @@ jr_000_12bb:
     xor a                                         ; $12C4
     ld [wPrnTxBusy], a                            ; $12C5
 
+
+; ================================================================================================================
+; Jump_000_12c8
+; -- cross-references, generated from the code --
+; Jumped to from: Prn_SerialStep
+; ================================================================================================================
 Jump_000_12c8:
 jr_000_12c8:
     ret                                           ; $12C8
 
 
+
+; ================================================================================================================
+; Link_SerialIrq
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1bda
+; Reads: wLnkConnected, wLnkInfoTx, wLnkInitiator, wLnkStage
+; Writes: wLnkFlag55, wLnkInitiator, wLnkStage, wLnkTurn
+; ================================================================================================================
 ; C: same code as the Japanese Link_SerialIrq (00:2AE9, 81 bytes, masked match)
 Link_SerialIrq::
     push af                                       ; $12C9
@@ -3333,6 +4404,14 @@ jr_000_130d:
     jp Link_Irq_StartTimer                        ; $1317
 
 
+
+; ================================================================================================================
+; Link_Irq_InfoStage
+; -- cross-references, generated from the code --
+; Jumped to from: Link_SerialIrq
+; Reads: wLnkInfoRx, wLnkInfoTx, wLnkInitiator, wLnkOwnCount, wLnkPeerCount, wLnkTurn
+; Writes: wLnkAbortReason, wLnkConnected, wLnkEnded, wLnkIndex, wLnkInfoRx, wLnkPeerCount, wLnkRoleRx, wLnkTurn
+; ================================================================================================================
 ; C: same code as the Japanese Link_Irq_InfoStage (00:2B3A, 140 bytes, masked match)
 Link_Irq_InfoStage::
     ldh a, [rSB]                                  ; $131A
@@ -3418,6 +4497,14 @@ jr_000_1384:
     jp Jump_000_152b                              ; $13A3
 
 
+
+; ================================================================================================================
+; Link_Irq_Connected
+; -- cross-references, generated from the code --
+; Jumped to from: Link_SerialIrq
+; Reads: wLnkCancelSent, wLnkCmdRx, wLnkCmdTx, wLnkInitiator, wLnkReadySent, wLnkReadyTx, wLnkStage
+; Writes: wLnkCancelSent, wLnkCmdRx, wLnkHalfDone, wLnkPages, wLnkReadySent, wLnkReadyTx, wLnkSlot, wLnkStage
+; ================================================================================================================
 ; C: same code as the Japanese Link_Irq_Connected (00:2BC6, 194 bytes, masked match)
 Link_Irq_Connected::
     ld a, [wLnkStage]                             ; $13A6
@@ -3548,6 +4635,14 @@ jr_000_145f:
     jp Link_Irq_StartTimer                        ; $1465
 
 
+
+; ================================================================================================================
+; Link_Irq_BulkData
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_Connected
+; Reads: wLnkIndex, wLnkPages, wLnkRxBase, wLnkTxBase
+; Writes: wLnkIndex
+; ================================================================================================================
 ; C: same code as the Japanese Link_Irq_BulkData (00:2C88, 63 bytes, masked match)
 Link_Irq_BulkData::
     ld a, [wLnkRxBase]                            ; $1468
@@ -3588,6 +4683,14 @@ jr_000_1480:
     cp $10                                        ; $14A3
     jr z, jr_000_14cf                             ; $14A5
 
+
+; ================================================================================================================
+; Link_Irq_HalfDone
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_Connected
+; Reads: wLnkInitiator
+; Writes: wLnkCmdArmed, wLnkCmdRx, wLnkCmdTx, wLnkHalfDone, wLnkIndex, wLnkPages, wLnkStage, wLnkTurn
+; ================================================================================================================
 ; C: same code as the Japanese Link_Irq_HalfDone (00:2CC7, 40 bytes, masked match)
 Link_Irq_HalfDone::
     xor a                                         ; $14A7
@@ -3607,11 +4710,26 @@ Link_Irq_HalfDone::
     ld [wLnkTurn], a                              ; $14CA
     jr jr_000_152b                                ; $14CD
 
+
+; ================================================================================================================
+; Jump_000_14cf
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_InfoStage
+; Writes: wLnkCmdRx
+; ================================================================================================================
 Jump_000_14cf:
 jr_000_14cf:
     xor a                                         ; $14CF
     ld [wLnkCmdRx], a                             ; $14D0
 
+
+; ================================================================================================================
+; Link_Irq_Abort_ClearState
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_Connected
+; Writes: wLnkCancelSent, wLnkCmdArmed, wLnkCmdTx, wLnkConnected, wLnkEnded, wLnkFlag55, wLnkIndex, wLnkInitiator
+;     (+ 6 more)
+; ================================================================================================================
 ; C: same code as the Japanese Link_Irq_Abort_ClearState (00:2CF3, 66 bytes, masked match)
 Link_Irq_Abort_ClearState::
     ld [wLnkConnected], a                         ; $14D3
@@ -3640,6 +4758,14 @@ Link_Irq_Abort_ClearState::
     ld [wLnkEnded], a                             ; $1510
     jr jr_000_152b                                ; $1513
 
+
+; ================================================================================================================
+; Link_Irq_StartTimer
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_BulkData, Link_Irq_Connected, Link_SerialIrq
+; Reads: wLnkTurn
+; Writes: wLnkTurn
+; ================================================================================================================
 ; C: same code as the Japanese Link_Irq_StartTimer (00:2D35, 22 bytes, masked match)
 Link_Irq_StartTimer::
     ld a, SCF_START                               ; $1515
@@ -3654,6 +4780,12 @@ Link_Irq_StartTimer::
     ld a, $06                                     ; $1527
     ldh [rTAC], a                                 ; $1529
 
+
+; ================================================================================================================
+; Jump_000_152b
+; -- cross-references, generated from the code --
+; Jumped to from: Link_Irq_InfoStage, Link_SerialIrq
+; ================================================================================================================
 Jump_000_152b:
 jr_000_152b:
     pop hl                                        ; $152B
@@ -3663,6 +4795,12 @@ jr_000_152b:
     reti                                          ; $152F
 
 
+
+; ================================================================================================================
+; Link_TimerIrq
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Timer
+; ================================================================================================================
 ; C: same instructions as the Japanese Link_TimerIrq (00:2D50) over the whole routine (9 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Link_TimerIrq::
@@ -3677,6 +4815,15 @@ Link_TimerIrq::
     reti                                          ; $153E
 
 
+
+; ================================================================================================================
+; Link_Init
+; -- cross-references, generated from the code --
+; Called by: Mode07_State01
+; Writes: wLnkAbortReason, wLnkAlbumFull, wLnkCancelSent, wLnkCmdArmed, wLnkCmdRx, wLnkCmdTx, wLnkConnected,
+;     wLnkEnded (+ 17 more)
+; Takes the address of: wLinkBuffer
+; ================================================================================================================
 ; C: same code as the Japanese Link_Init (00:2D5F, 121 bytes, masked match)
 Link_Init::
     ld a, $10                                     ; $153F
@@ -3729,6 +4876,14 @@ Link_Init::
     ret                                           ; $15B7
 
 
+
+; ================================================================================================================
+; Link_Stop
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02, Mode09_State00
+; Reads: wLnkStage
+; Writes: wLnkPages
+; ================================================================================================================
 ; C: same code as the Japanese Link_Stop (00:2DD8, 21 bytes, masked match)
 Link_Stop::
     xor a                                         ; $15B8
@@ -3746,6 +4901,14 @@ Link_Stop::
     ret                                           ; $15CC
 
 
+
+; ================================================================================================================
+; Link_SendHello29
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02
+; Reads: wLnkAlbumFull, wLnkOwnCount, wLnkStage
+; Writes: wLnkInfoTx, wLnkInitiator
+; ================================================================================================================
 ; C: same code as the Japanese Link_SendHello29 (00:2DED, 33 bytes, masked match)
 Link_SendHello29::
     ld a, [wLnkStage]                             ; $15CD
@@ -3771,6 +4934,15 @@ jr_000_15da:
     ret                                           ; $15ED
 
 
+
+; ================================================================================================================
+; Link_QueueCommand
+; -- cross-references, generated from the code --
+; Called by: Mode08_State02, Mode09_State03
+; Reads: wLnkCmdArmed, wLnkCmdTx, wLnkInitiator, wLnkSlot, wLnkTurn
+; Writes: wLnkCmdArmed, wLnkCmdTx, wLnkTxBase
+; Takes the address of: wLinkBuffer
+; ================================================================================================================
 ; C: same code as the Japanese Link_QueueCommand (00:2E0E, 51 bytes, masked match)
 Link_QueueCommand::
     ld a, [wLnkInitiator]                         ; $15EE
@@ -3807,6 +4979,15 @@ jr_000_1619:
     ret                                           ; $1620
 
 
+
+; ================================================================================================================
+; Link_QueuePageRequest
+; -- cross-references, generated from the code --
+; Called by: Exchange_RequestPage
+; Reads: wLnkCmdArmed, wLnkInitiator, wLnkSlot
+; Writes: wLnkCmdArmed, wLnkCmdTx, wLnkTxBase
+; Takes the address of: wLinkBuffer
+; ================================================================================================================
 ; C: same code as the Japanese Link_QueuePageRequest (00:2E41, 39 bytes, masked match)
 Link_QueuePageRequest::
     ld a, [wLnkInitiator]                         ; $1621
@@ -3833,6 +5014,14 @@ Link_QueuePageRequest::
     ret                                           ; $1647
 
 
+
+; ================================================================================================================
+; Link_UpdateInfoByte
+; -- cross-references, generated from the code --
+; Called by: Mode07_State02
+; Reads: wLnkAlbumFull, wLnkConnected, wLnkInfoTx, wLnkOwnCount
+; Writes: wLnkInfoTx
+; ================================================================================================================
 ; C: same code as the Japanese Link_UpdateInfoByte (00:2E68, 26 bytes, masked match)
 Link_UpdateInfoByte::
     ld a, [wLnkInfoTx]                            ; $1648
@@ -3856,6 +5045,12 @@ jr_000_1654:
 
     db $0b, $78, $b1, $20, $fb, $c9
 
+
+; ================================================================================================================
+; OamDma_InstallRoutine
+; -- cross-references, generated from the code --
+; Called by: Boot, Jump_000_1810
+; ================================================================================================================
 ; C: same instructions as the Japanese OamDma_InstallRoutine (00:03E2) over the whole routine (9 instructions, to the
 ; first ret / jp), only the addresses differ; code compared
 OamDma_InstallRoutine::
@@ -3873,11 +5068,26 @@ jr_000_166f:
     ret                                           ; $1675
 
 
+
+; ================================================================================================================
+; OamDma_InstallRoutine_Tbl1676
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; Address taken by: OamDma_InstallRoutine
+; ================================================================================================================
 ; C: read in the runs by OamDma_InstallRoutine; first read on the screen Mode00_BootAndTitle_State00
 ; (trace/read_screens_kitty*.npz)
 OamDma_InstallRoutine_Tbl1676::
     db $3e, $d6, $e0, $46, $3e, $28, $3d, $20, $fd, $c9
 
+
+; ================================================================================================================
+; Keys_SetRepeatInline
+; -- cross-references, generated from the code --
+; Called by: Boot, Jump_000_1810, Mode01_State00, Mode01_State01, Mode01_State03, Mode01_State04, Mode02_State00,
+;     Mode02_State04 (+ 12 more)
+; Writes: wKeyRepeatDelay, wKeyRepeatPeriod
+; ================================================================================================================
 ; C: inline 2 bytes: the key repeat delays $D8D6-$D8D7
 Keys_SetRepeatInline::
     pop hl                                        ; $1680
@@ -3889,6 +5099,15 @@ Keys_SetRepeatInline::
     ret                                           ; $168A
 
 
+
+; ================================================================================================================
+; Joy_Read
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1ae0
+; Reads: wKeyRepeatDelay, wKeyRepeatPeriod, wKeysHeld
+; Writes: wKeysHeld, wKeysNew, wKeysNewRepeat, wKeysPrev
+; Takes the address of: wKeyRepeatCounter
+; ================================================================================================================
 ; C: reads the joypad (P1) into $D8D8, the old keys into $D8DB, new keys and repeats
 Joy_Read::
     ld a, [wKeysHeld]                             ; $168B
@@ -3948,6 +5167,15 @@ jr_000_16d5:
     db $fa, $81, $d8, $6f, $26, $d7, $7b, $22, $7a, $22, $78, $22, $d1, $7b, $22, $7a
     db $22, $79, $22, $7d, $ea, $81, $d8, $c9
 
+
+; ================================================================================================================
+; VramQueue_Run
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1ae0
+; Reads: wVramQueueCount
+; Writes: hRomBankShadow
+; Takes the address of: wVramQueue
+; ================================================================================================================
 ; C: runs the queue of copies at $D700 (records: address, bank, ...); code read
 VramQueue_Run::
     ld hl, wVramQueue                             ; $1717
@@ -4033,6 +5261,17 @@ jr_000_1763:
     ret                                           ; $1769
 
 
+
+; ================================================================================================================
+; Boot
+; -- cross-references, generated from the code --
+; Jumped to from: Entry
+; Calls: Far_Call, Keys_SetRepeatInline, Mem_ZeroInline, OamDma_InstallRoutine, Rng_Init, Serial_SetFarCallback,
+;     Snd_Init_Tramp, Stat_SetIdle
+; Reads: wBoot_D8D2
+; Writes: hRomBankShadow, hSram_Format_FF8C, wBoot_D8E3, wBoot_D8E4, wOamUsedEnd, wRngModulus, wVramQueueCount
+; Takes the address of: hBoot_FFFE, wBoot_DFFF, wMode06_State0A_D896
+; ================================================================================================================
 ; C: the entry jumps here
 Boot::
     ld sp, hBoot_FFFE                             ; $176A
@@ -4125,6 +5364,16 @@ jr_000_1804:
     jp Main_Loop                                  ; $180D
 
 
+
+; ================================================================================================================
+; Jump_000_1810
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_1ae0
+; Calls: Keys_SetRepeatInline, Mem_ZeroInline, OamDma_InstallRoutine, Rng_Init, Serial_SetFarCallback,
+;     Snd_Init_Tramp, Stat_SetIdle
+; Writes: hRomBankShadow, hSram_Format_FF8C, wBoot_D895, wBoot_D8E4, wOamUsedEnd, wRngModulus, wVramQueueCount
+; Takes the address of: hBoot_FFFE, wBoot_DFFF, wMode06_State0A_D896
+; ================================================================================================================
 Jump_000_1810:
     ld sp, hBoot_FFFE                             ; $1810
     di                                            ; $1813
@@ -4199,6 +5448,15 @@ jr_000_1820:
     db $0c, $b9, $d2, $de, $18, $21, $41, $ff, $7e, $e6, $03, $20, $fb, $fa, $82, $d8
     db $ee, $10, $e0, $40, $c3, $de, $18
 
+
+; ================================================================================================================
+; Lcdc_SetCallbackNext
+; -- cross-references, generated from the code --
+; Called by: Jump_000_18c6, Stat_TileToggleAt4F, Stat_TileToggleAt6F, Stat_TileToggleAt7F
+; Jumped to from: Stat_SetIdle, Stat_SetTileToggleAt17, Stat_SetTileToggleAt27, Stat_SetTileToggleAt37,
+;     Stat_SetTileToggleAt47, Stat_SetTileToggleAt4F, Stat_SetTileToggleAt57, Stat_SetTileToggleAt67 (+ 4 more)
+; Writes: hFrame_UpdateAll_FFA6, hFrame_UpdateAll_FFA7
+; ================================================================================================================
 ; C: stores the LCDC-interrupt callback (DE) for the next frame (hFFA6/A7)
 Lcdc_SetCallbackNext::
     ld a, e                                       ; $18B8
@@ -4208,6 +5466,14 @@ Lcdc_SetCallbackNext::
     ret                                           ; $18BE
 
 
+
+; ================================================================================================================
+; Lcdc_SetCallback
+; -- cross-references, generated from the code --
+; Called by: Stat_TileToggleB, Stat_TileToggleC, Stat_TileToggleD
+; Jumped to from: Jump_000_18c6
+; Writes: hLcdc_SetCallback_FFA4, hLcdc_SetCallback_FFA5
+; ================================================================================================================
 ; C: stores the LCDC-interrupt callback (DE) in hFFA4/A5
 Lcdc_SetCallback::
     ld a, e                                       ; $18BF
@@ -4217,6 +5483,13 @@ Lcdc_SetCallback::
     ret                                           ; $18C5
 
 
+
+; ================================================================================================================
+; Jump_000_18c6
+; -- cross-references, generated from the code --
+; Jumped to from: Stat_SetTileToggleAt4F_B
+; Calls: Lcdc_SetCallbackNext
+; ================================================================================================================
 Jump_000_18c6:
     call Lcdc_SetCallbackNext                     ; $18C6
     ld de, Stat_Idle                              ; $18C9
@@ -4225,6 +5498,13 @@ Jump_000_18c6:
 
     db $91, $18, $94, $18
 
+
+; ================================================================================================================
+; Jump_000_18d3
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Stat
+; Reads: hLcdc_SetCallback_FFA4, hLcdc_SetCallback_FFA5
+; ================================================================================================================
 Jump_000_18d3:
     push af                                       ; $18D3
     push bc                                       ; $18D4
@@ -4237,6 +5517,14 @@ Jump_000_18d3:
     jp hl                                         ; $18DD
 
 
+
+; ================================================================================================================
+; Jump_000_18de
+; -- cross-references, generated from the code --
+; Jumped to from: Stat_Idle, Stat_TileToggle, Stat_TileToggleAt4F, Stat_TileToggleAt6F, Stat_TileToggleAt7F,
+;     Stat_TileToggleB, Stat_TileToggleC, Stat_TileToggleD (+ 1 more)
+; Writes: hLcdc_SetCallback_FFA3
+; ================================================================================================================
 Jump_000_18de:
     ld a, $01                                     ; $18DE
     ldh [hLcdc_SetCallback_FFA3], a               ; $18E0
@@ -4247,11 +5535,24 @@ Jump_000_18de:
     reti                                          ; $18E6
 
 
+
+; ================================================================================================================
+; Stat_Idle
+; -- cross-references, generated from the code --
+; Address taken by: Jump_000_18c6, Stat_SetIdle
+; ================================================================================================================
 ; C: STAT callback that does nothing (jp 00:18DE)
 Stat_Idle::
     jp Jump_000_18de                              ; $18E7
 
 
+
+; ================================================================================================================
+; Stat_SetIdle
+; -- cross-references, generated from the code --
+; Called by: Boot, Jump_000_1810, Mode00_State00, Mode1D_State00, Mode1D_State02
+; Writes: wLycShadow
+; ================================================================================================================
 ; C: $D88A = $FF and the STAT callback 00:18E7
 Stat_SetIdle::
     ld a, $ff                                     ; $18EA
@@ -4260,6 +5561,16 @@ Stat_SetIdle::
     jp Lcdc_SetCallbackNext                       ; $18F2
 
 
+
+; ================================================================================================================
+; Stat_TileToggle
+; -- cross-references, generated from the code --
+; Reads: hLcdcShadow
+; Takes the address of: hSplit1Latch
+; Address taken by: Stat_SetTileToggleAt17, Stat_SetTileToggleAt27, Stat_SetTileToggleAt37,
+;     Stat_SetTileToggleAt47, Stat_SetTileToggleAt4F, Stat_SetTileToggleAt4F_B, Stat_SetTileToggleAt57,
+;     Stat_SetTileToggleAt67
+; ================================================================================================================
 ; C: STAT callback: from line hFFA8 switches the tile data area at a line (same code as the Japanese
 ; Stat_01_TileDataToggle)
 Stat_TileToggle::
@@ -4289,6 +5600,14 @@ jr_000_190a:
     jp Jump_000_18de                              ; $1915
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleAt4F
+; -- cross-references, generated from the code --
+; Called by: Mode02_State00, Mode02_State04, Mode02_State0D, Mode03_State04, Mode03_State06, Mode03_State0C,
+;     Mode03_State10, Mode06_State00 (+ 8 more)
+; Writes: wLycShadow
+; ================================================================================================================
 ; C: line $4F, callback Stat_TileToggle
 Stat_SetTileToggleAt4F::
     ld a, $4f                                     ; $1918
@@ -4297,6 +5616,13 @@ Stat_SetTileToggleAt4F::
     jp Lcdc_SetCallbackNext                       ; $1920
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleAt4F_B
+; -- cross-references, generated from the code --
+; Called by: Mode09_State0C
+; Writes: wLycShadow
+; ================================================================================================================
 ; C: the same through 00:18C6
 Stat_SetTileToggleAt4F_B::
     ld a, $4f                                     ; $1923
@@ -4305,6 +5631,15 @@ Stat_SetTileToggleAt4F_B::
     jp Jump_000_18c6                              ; $192B
 
 
+
+; ================================================================================================================
+; Stat_TileToggleB
+; -- cross-references, generated from the code --
+; Calls: Lcdc_SetCallback
+; Reads: hLcdcShadow
+; Takes the address of: hSplit1Latch
+; Address taken by: Stat_SetTileToggleBAt4F, Stat_TileToggleAt7F
+; ================================================================================================================
 ; C: STAT callback like Stat_TileToggle (another register pattern)
 Stat_TileToggleB::
     ld hl, hSplit1Latch                           ; $192E
@@ -4337,6 +5672,14 @@ jr_000_1943:
     jp Jump_000_18de                              ; $1958
 
 
+
+; ================================================================================================================
+; Stat_TileToggleAt7F
+; -- cross-references, generated from the code --
+; Calls: Lcdc_SetCallbackNext
+; Reads: wMode14_State01_D801
+; Address taken by: Stat_TileToggleB
+; ================================================================================================================
 ; C: STAT callback: the switch at line $7F
 Stat_TileToggleAt7F::
     ld c, $7f                                     ; $195B
@@ -4365,6 +5708,13 @@ jr_000_196e:
     jp Jump_000_18de                              ; $197E
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleBAt4F
+; -- cross-references, generated from the code --
+; Called by: Mode14_State00
+; Writes: wLycShadow
+; ================================================================================================================
 ; C: line $4F, callback Stat_TileToggleB
 Stat_SetTileToggleBAt4F::
     ld a, $4f                                     ; $1981
@@ -4373,6 +5723,15 @@ Stat_SetTileToggleBAt4F::
     jp Lcdc_SetCallbackNext                       ; $1989
 
 
+
+; ================================================================================================================
+; Stat_TileToggleC
+; -- cross-references, generated from the code --
+; Calls: Lcdc_SetCallback
+; Reads: wDoodleFromShutterbug
+; Takes the address of: hSplit1Latch
+; Address taken by: Stat_SetTileToggleCAt1F, Stat_TileToggleAt4F
+; ================================================================================================================
 ; C: STAT callback like Stat_TileToggle (another register pattern)
 Stat_TileToggleC::
     ld hl, hSplit1Latch                           ; $198C
@@ -4404,6 +5763,14 @@ jr_000_19a1:
     jp Jump_000_18de                              ; $19B5
 
 
+
+; ================================================================================================================
+; Stat_TileToggleAt4F
+; -- cross-references, generated from the code --
+; Calls: Lcdc_SetCallbackNext
+; Reads: hLcdcShadow
+; Address taken by: Stat_TileToggleC
+; ================================================================================================================
 ; C: STAT callback: the switch at line $4F
 Stat_TileToggleAt4F::
     ld c, $4f                                     ; $19B8
@@ -4433,6 +5800,13 @@ jr_000_19cb:
     jp Jump_000_18de                              ; $19DC
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleCAt1F
+; -- cross-references, generated from the code --
+; Called by: Mode05_State00, Mode19_State00, Mode1A_State00, Mode1C_State00
+; Writes: wLycShadow
+; ================================================================================================================
 ; C: line $1F, callback Stat_TileToggleC
 Stat_SetTileToggleCAt1F::
     ld a, $1f                                     ; $19DF
@@ -4441,6 +5815,15 @@ Stat_SetTileToggleCAt1F::
     jp Lcdc_SetCallbackNext                       ; $19E7
 
 
+
+; ================================================================================================================
+; Stat_TileToggleD
+; -- cross-references, generated from the code --
+; Calls: Lcdc_SetCallback
+; Reads: wDoodleFromShutterbug
+; Takes the address of: hSplit1Latch
+; Address taken by: Stat_SetTileToggleDAt07, Stat_TileToggleAt6F
+; ================================================================================================================
 ; C: STAT callback like Stat_TileToggle (another register pattern)
 Stat_TileToggleD::
     ld hl, hSplit1Latch                           ; $19EA
@@ -4472,6 +5855,14 @@ jr_000_19ff:
     jp Jump_000_18de                              ; $1A13
 
 
+
+; ================================================================================================================
+; Stat_TileToggleAt6F
+; -- cross-references, generated from the code --
+; Calls: Lcdc_SetCallbackNext
+; Reads: wScxShadow
+; Address taken by: Stat_TileToggleD
+; ================================================================================================================
 ; C: STAT callback: the switch at line $6F
 Stat_TileToggleAt6F::
     ld c, $6f                                     ; $1A16
@@ -4500,6 +5891,13 @@ jr_000_1a29:
     jp Jump_000_18de                              ; $1A39
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleDAt07
+; -- cross-references, generated from the code --
+; Called by: Mode0A_State00
+; Writes: wLycShadow
+; ================================================================================================================
 ; C: line $07, callback Stat_TileToggleD
 Stat_SetTileToggleDAt07::
     ld a, $07                                     ; $1A3C
@@ -4508,6 +5906,14 @@ Stat_SetTileToggleDAt07::
     jp Lcdc_SetCallbackNext                       ; $1A44
 
 
+
+; ================================================================================================================
+; Stat_TileToggleE
+; -- cross-references, generated from the code --
+; Reads: hLcdcShadow
+; Takes the address of: hSplit1Latch
+; Address taken by: Stat_SetTileToggleEAt4F
+; ================================================================================================================
 ; C: STAT callback like Stat_TileToggle (another register pattern)
 Stat_TileToggleE::
     ld hl, hSplit1Latch                           ; $1A47
@@ -4536,6 +5942,13 @@ jr_000_1a5c:
     jp Jump_000_18de                              ; $1A67
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleEAt4F
+; -- cross-references, generated from the code --
+; Called by: Mode12_State00
+; Writes: wLycShadow
+; ================================================================================================================
 ; C: line $4F, callback Stat_TileToggleE
 Stat_SetTileToggleEAt4F::
     ld a, $4f                                     ; $1A6A
@@ -4544,6 +5957,13 @@ Stat_SetTileToggleEAt4F::
     jp Lcdc_SetCallbackNext                       ; $1A72
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleAt17
+; -- cross-references, generated from the code --
+; Writes: wLycShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: line $17, callback Stat_TileToggle
 Stat_SetTileToggleAt17::
     ld a, $17                                     ; $1A75
@@ -4552,6 +5972,13 @@ Stat_SetTileToggleAt17::
     jp Lcdc_SetCallbackNext                       ; $1A7D
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleAt27
+; -- cross-references, generated from the code --
+; Called by: Mode06_State02, PrintFrame_Show, Printing_ObjCall1A80
+; Writes: wLycShadow
+; ================================================================================================================
 ; C: line $27, callback Stat_TileToggle
 Stat_SetTileToggleAt27::
     ld a, $27                                     ; $1A80
@@ -4560,6 +5987,13 @@ Stat_SetTileToggleAt27::
     jp Lcdc_SetCallbackNext                       ; $1A88
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleAt37
+; -- cross-references, generated from the code --
+; Writes: wLycShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: line $37, callback Stat_TileToggle
 Stat_SetTileToggleAt37::
     ld a, $37                                     ; $1A8B
@@ -4568,6 +6002,13 @@ Stat_SetTileToggleAt37::
     jp Lcdc_SetCallbackNext                       ; $1A93
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleAt47
+; -- cross-references, generated from the code --
+; Called by: Mode03_State00, Mode03_State01, Mode03_State0A, NameCardEdit_RedrawScreen
+; Writes: wLycShadow
+; ================================================================================================================
 ; C: line $47, callback Stat_TileToggle
 Stat_SetTileToggleAt47::
     ld a, $47                                     ; $1A96
@@ -4576,6 +6017,13 @@ Stat_SetTileToggleAt47::
     jp Lcdc_SetCallbackNext                       ; $1A9E
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleAt57
+; -- cross-references, generated from the code --
+; Writes: wLycShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: line $57, callback Stat_TileToggle
 Stat_SetTileToggleAt57::
     ld a, $57                                     ; $1AA1
@@ -4584,6 +6032,13 @@ Stat_SetTileToggleAt57::
     jp Lcdc_SetCallbackNext                       ; $1AA9
 
 
+
+; ================================================================================================================
+; Stat_SetTileToggleAt67
+; -- cross-references, generated from the code --
+; Writes: wLycShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: line $67, callback Stat_TileToggle
 Stat_SetTileToggleAt67::
     ld a, $67                                     ; $1AAC
@@ -4592,6 +6047,14 @@ Stat_SetTileToggleAt67::
     jp Lcdc_SetCallbackNext                       ; $1AB4
 
 
+
+; ================================================================================================================
+; Serial_SetFarCallback
+; -- cross-references, generated from the code --
+; Called by: Bank06_FrameCallback, Boot, Exchange_InitScreen, Jump_000_1810, Jump_005_4c05, Jump_005_5159,
+;     Jump_006_4e3d, Jump_007_54f9 (+ 76 more)
+; Writes: hSerial_SetFarCallback_FF97, hSerial_SetFarCallback_FF98, hSerial_SetFarCallback_FF99
+; ================================================================================================================
 ; C: 3 inline bytes: a far callback {lo; hi; bank} stored in hFF97-99
 Serial_SetFarCallback::
     pop hl                                        ; $1AB7
@@ -4604,11 +6067,27 @@ Serial_SetFarCallback::
     jp hl                                         ; $1AC1
 
 
+
+; ================================================================================================================
+; Far_ReturnJump
+; -- cross-references, generated from the code --
+; Listed in: Boot, Jump_000_1810, Jump_005_4c05, Jump_006_4e3d, Mode00_State00, Mode12_State02
+; ================================================================================================================
 ; C: jp Far_Return
 Far_ReturnJump::
     jp Far_Return                                 ; $1AC2
 
 
+
+; ================================================================================================================
+; Frame_UpdateAll
+; -- cross-references, generated from the code --
+; Calls: Far_Call, Oam_HideUnused, Objects_DrawAll
+; Address taken by: SlideShow_FrameCallback, StrawberryCh_FrameCallbackA, StrawberryCh_LockedCallback,
+;     StrawberryCh_LockedNoticeCallback
+; Listed in: Boot, Exchange_InitScreen, Jump_000_1810, Jump_007_54f9, KittHost_InitScreen, Mode00_State01,
+;     Mode00_State04, Mode00_State06 (+ 47 more)
+; ================================================================================================================
 ; C: Object_RunAll, ScriptSlots_Run, Objects_DrawAll, Oam_HideUnused
 Frame_UpdateAll::
     ld b, $00                                     ; $1AC5
@@ -4624,6 +6103,18 @@ Frame_UpdateAll::
 
     db $18, $fe
 
+
+; ================================================================================================================
+; Jump_000_1ae0
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_VBlank
+; Calls: Far_Call, Joy_Read, Prn_VBlankPoll, ScriptSlots_Tick, Snd_Tick_Tramp, VramQueue_Run
+; Reads: hBankTmp, hFrame_UpdateAll_FFA6, hFrame_UpdateAll_FFA7, hFrameCounter, hRomBankShadow,
+;     hSerial_SetFarCallback_FF97, hSerial_SetFarCallback_FF98, hSerial_SetFarCallback_FF99 (+ 5 more)
+; Writes: hBankTmp, hFrame_UpdateAll_FF9A, hFrameCounter, hLcdc_SetCallback_FFA4, hLcdc_SetCallback_FFA5,
+;     hLcdcShadow, hRomBankShadow, hSplit1Latch (+ 4 more)
+; Takes the address of: hFrame_UpdateAll_FF9A, wLcdcShadow, wMode06_State0A_D896
+; ================================================================================================================
 Jump_000_1ae0:
     push af                                       ; $1AE0
     push bc                                       ; $1AE1
@@ -4732,6 +6223,17 @@ jr_000_1b6c:
     reti                                          ; $1B8E
 
 
+
+; ================================================================================================================
+; Jump_000_1b8f
+; -- cross-references, generated from the code --
+; Jumped to from: Jump_000_1ae0
+; Calls: Prn_VBlankPoll, Snd_Tick_Tramp
+; Reads: hFrame_UpdateAll_FFA6, hFrame_UpdateAll_FFA7, wFrame_UpdateAll_DD40
+; Writes: hBankTmp, hLcdc_SetCallback_FFA4, hLcdc_SetCallback_FFA5, hLcdcShadow, hRomBankShadow, hSplit1Latch,
+;     hSram_Format_FF8C
+; Takes the address of: wLcdcShadow
+; ================================================================================================================
 Jump_000_1b8f:
     ld hl, wLcdcShadow                            ; $1B8F
     ld a, [hl+]                                   ; $1B92
@@ -4780,6 +6282,14 @@ Jump_000_1b8f:
 
     db $d9
 
+
+; ================================================================================================================
+; Jump_000_1bda
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Serial
+; Calls: Link_SerialIrq, Prn_SerialIrq
+; Reads: wFrame_UpdateAll_D8E5
+; ================================================================================================================
 Jump_000_1bda:
     push af                                       ; $1BDA
     push bc                                       ; $1BDB
@@ -4806,10 +6316,23 @@ jr_000_1bec:
     reti                                          ; $1BF3
 
 
+
+; ================================================================================================================
+; Jump_000_1bf4
+; -- cross-references, generated from the code --
+; Jumped to from: Vec_Joypad
+; ================================================================================================================
 Jump_000_1bf4:
     reti                                          ; $1BF4
 
 
+
+; ================================================================================================================
+; ObjScript_00_1BF5_Mode03_ViewAlbum_State13
+; -- cross-references, generated from the code --
+; Data: 75 bytes
+; Address taken by: Mode03_State12
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_SetPos, ObjCmd_CopyAtLine20; first read on the screen
 ; Mode03_ViewAlbum_State13 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 ObjScript_00_1BF5_Mode03_ViewAlbum_State13::
@@ -4819,11 +6342,25 @@ ObjScript_00_1BF5_Mode03_ViewAlbum_State13::
     db $02, $1f, $f5, $1b, $b9, $7f, $05, $4c, $93, $1c, $cc, $1f, $07, $00, $00, $4e
     db $82, $9c, $c0, $01, $22, $9f, $1c, $cc, $1f, $07, $00
 
+
+; ================================================================================================================
+; Gfx_00_1C40_Mode03_ViewAlbum_State13
+; -- cross-references, generated from the code --
+; Data: binary (76 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll; first read on the screen Mode03_ViewAlbum_State13
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of
 ; Data_00_1BF5 after a leftover stretch
 Gfx_00_1C40_Mode03_ViewAlbum_State13::
     INCBIN "data/bank_00/Gfx_00_1C40_Mode03_ViewAlbum_State13.bin" ; $1C40, 76 bytes
+
+; ================================================================================================================
+; Script_SetD8E0FF
+; -- cross-references, generated from the code --
+; Writes: wMode07_StateTable_D8E0
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D8E0 = $FF (script callback)
 Script_SetD8E0FF::
     ld a, $ff                                     ; $1C8C
@@ -4832,6 +6369,13 @@ Script_SetD8E0FF::
     ret                                           ; $1C92
 
 
+
+; ================================================================================================================
+; Script_ClearD882Bit3Wait
+; -- cross-references, generated from the code --
+; Takes the address of: wLcdcShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D882 bit 3 cleared, waits 1 frame
 Script_ClearD882Bit3Wait::
     push hl                                       ; $1C93
@@ -4843,6 +6387,13 @@ Script_ClearD882Bit3Wait::
     ret                                           ; $1C9E
 
 
+
+; ================================================================================================================
+; Script_SetD882Bit3Wait
+; -- cross-references, generated from the code --
+; Takes the address of: wLcdcShadow
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $D882 bit 3 set, waits 1 frame
 Script_SetD882Bit3Wait::
     push hl                                       ; $1C9F
@@ -4854,11 +6405,25 @@ Script_SetD882Bit3Wait::
     ret                                           ; $1CAA
 
 
+
+; ================================================================================================================
+; ObjScript_00_1CAB_Mode03_ViewAlbum_State12
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Mode03_State12
+; ================================================================================================================
 ; C: named by the code of Mode03_State12 (05:75CB); read in the runs by Object_CreateWithParam; first read on the
 ; screen Mode03_ViewAlbum_State13 (trace/read_screens_kitty*.npz)
 ObjScript_00_1CAB_Mode03_ViewAlbum_State12::
     db $2d, $1c, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; Obj_Menu07Cursor
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: Menu07_CursorCallback
 Obj_Menu07Cursor::
     ld b, BANK(Menu07_CursorCallback)             ; $1CB1
@@ -4867,10 +6432,25 @@ Obj_Menu07Cursor::
     ret                                           ; $1CB9
 
 
+
+; ================================================================================================================
+; Gfx_00_1CBA_Mode12_SlideShow_State01
+; -- cross-references, generated from the code --
+; Data: binary (141 bytes, INCBIN)
+; Address taken by: Mode12_State00
+; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, ObjCmd_Jump; first read on the screen
 ; Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_00_1CBA_Mode12_SlideShow_State01::
     INCBIN "data/bank_00/Gfx_00_1CBA_Mode12_SlideShow_State01.bin" ; $1CBA, 141 bytes
+
+; ================================================================================================================
+; SlideShow_ObjSaveD907
+; -- cross-references, generated from the code --
+; Reads: wMenu07_CursorUpdate_D907
+; Writes: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD8 = $D907 (script callback)
 SlideShow_ObjSaveD907::
     ld a, [wMenu07_CursorUpdate_D907]             ; $1D47
@@ -4879,6 +6459,14 @@ SlideShow_ObjSaveD907::
     ret                                           ; $1D4D
 
 
+
+; ================================================================================================================
+; SlideShow_ObjFollowD907
+; -- cross-references, generated from the code --
+; Reads: wMenu07_CursorUpdate_D907
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: restarts the script 00:1CD4 when $D907 changes
 SlideShow_ObjFollowD907::
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $1D4E
@@ -4890,11 +6478,26 @@ SlideShow_ObjFollowD907::
     ret                                           ; $1D5B
 
 
+
+; ================================================================================================================
+; Gfx_00_1D5C_Mode12_SlideShow_State00
+; -- cross-references, generated from the code --
+; Data: binary (58 bytes, INCBIN)
+; Address taken by: Mode12_State00
+; ================================================================================================================
 ; C: named by the code of Mode12_State00 (07:4903); read in the runs by Object_RunAll, ObjCmd_CopyAtLine20,
 ; Object_CreateWithParam; first read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz); kind T_UI
 ; from the evidence of tools/kitty_layout_kinds.py
 Gfx_00_1D5C_Mode12_SlideShow_State00::
     INCBIN "data/bank_00/Gfx_00_1D5C_Mode12_SlideShow_State00.bin" ; $1D5C, 58 bytes
+
+; ================================================================================================================
+; SlideShow_ObjSaveD908
+; -- cross-references, generated from the code --
+; Reads: wMenu07_CursorUpdate_D908
+; Writes: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD8 = $D908 (script callback)
 SlideShow_ObjSaveD908::
     ld a, [wMenu07_CursorUpdate_D908]             ; $1D96
@@ -4903,6 +6506,14 @@ SlideShow_ObjSaveD908::
     ret                                           ; $1D9C
 
 
+
+; ================================================================================================================
+; SlideShow_ObjFollowD908
+; -- cross-references, generated from the code --
+; Reads: wMenu07_CursorUpdate_D908
+; Takes the address of: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: restarts the script 00:1D62 when $D908 changes
 SlideShow_ObjFollowD908::
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $1D9D
@@ -4914,10 +6525,25 @@ SlideShow_ObjFollowD908::
     ret                                           ; $1DAA
 
 
+
+; ================================================================================================================
+; Gfx_00_1DAB_Mode12_SlideShow_State00
+; -- cross-references, generated from the code --
+; Data: binary (6 bytes, INCBIN)
+; Address taken by: Mode12_State00
+; ================================================================================================================
 ; C: named by the code of Mode12_State00 (07:4909); read in the runs by Copy_DEtoHL, Object_CreateWithParam; first
 ; read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz)
 Gfx_00_1DAB_Mode12_SlideShow_State00::
     INCBIN "data/bank_00/Gfx_00_1DAB_Mode12_SlideShow_State00.bin" ; $1DAB, 6 bytes
+
+; ================================================================================================================
+; Call_000_1db1
+; -- cross-references, generated from the code --
+; Called by: ObjScript_00_1E44_Mode09_ExchangeCommunicating_State03
+; Reads: hCopyReqSrcDstCnt, hObjCmd_Loop_FFD7, hStamp_ObjSlideIn_FFD4, wScxShadow
+; Writes: hCopyReqSrcDstCnt, wScxShadow
+; ================================================================================================================
 Call_000_1db1:
     ld a, [wScxShadow]                            ; $1DB1
     inc a                                         ; $1DB4
@@ -4947,6 +6573,16 @@ jr_000_1dd7:
     ret                                           ; $1DD7
 
 
+
+; ================================================================================================================
+; Call_000_1dd8
+; -- cross-references, generated from the code --
+; Called by: Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A,
+;     ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03
+; Reads: wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F
+; Writes: hStamp_ObjSlideIn_FFD4
+; Takes the address of: hGfx_00_1DAB_Mode12_SlideShow_State00_FFFA
+; ================================================================================================================
 Call_000_1dd8:
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E] ; $1DD8
     ld l, a                                       ; $1DDB
@@ -4959,6 +6595,14 @@ Call_000_1dd8:
     ret                                           ; $1DE7
 
 
+
+; ================================================================================================================
+; Gfx_00_1DE8_SlideShow_ObjFollowD908
+; -- cross-references, generated from the code --
+; Reads: hMode07_StateTable_FFD2
+; Writes: hCopyReqSrcDstCnt, wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
+; Address taken by: Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A
+; ================================================================================================================
 ; C: named by the code of SlideShow_ObjFollowD908 (00:1E15); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode09_ExchangeCommunicating_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py
@@ -4976,6 +6620,14 @@ Gfx_00_1DE8_SlideShow_ObjFollowD908::
     jp Obj_End                                    ; $1E01
 
 
+
+; ================================================================================================================
+; Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A
+; -- cross-references, generated from the code --
+; Calls: Call_000_1dd8
+; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode09_ExchangeCommunicating_State0A
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A::
@@ -4990,6 +6642,14 @@ Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A::
     jp Jump_000_2205                              ; $1E18
 
 
+
+; ================================================================================================================
+; ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03
+; -- cross-references, generated from the code --
+; Calls: Call_000_1dd8
+; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
+; Address taken by: Exchange_InitScreen, Mode09_State03
+; ================================================================================================================
 ; C: named by the code of Mode09_State03, Exchange_InitScreen (06:6898 06:6A41); read in the runs by
 ; SlideShow_ObjFollowD908, Object_RunAll, Copy_DEtoHL; first read on the screen Mode09_ExchangeCommunicating_State0F
 ; (trace/read_screens_kitty*.npz)
@@ -5006,6 +6666,14 @@ ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03::
     jp Jump_000_2205                              ; $1E41
 
 
+
+; ================================================================================================================
+; ObjScript_00_1E44_Mode09_ExchangeCommunicating_State03
+; -- cross-references, generated from the code --
+; Calls: Call_000_1db1, Call_000_2205
+; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
+; Address taken by: Exchange_InitScreen, Mode09_State03
+; ================================================================================================================
 ; C: named by the code of Mode09_State03, Exchange_InitScreen (06:689E 06:6A47); read in the runs by
 ; SlideShow_ObjFollowD908, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode09_ExchangeCommunicating_State0A (trace/read_screens_kitty*.npz)
@@ -5047,11 +6715,25 @@ jr_000_1eb3:
     ret                                           ; $1EB3
 
 
+
+; ================================================================================================================
+; ObjScript_00_1EB4_Mode09_ExchangeCommunicating_State03
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; Address taken by: Exchange_InitScreen, Mode09_State03
+; ================================================================================================================
 ; C: named by the code of Mode09_State03, Exchange_InitScreen (06:6892 06:6A3B); read in the runs by
 ; Object_CreateWithParam; first read on the screen Mode08_ExchangePhotoTrain_State00 (trace/read_screens_kitty*.npz)
 ObjScript_00_1EB4_Mode09_ExchangeCommunicating_State03::
     db $4a, $1e, $b9, $7f, $b9, $7f
 
+
+; ================================================================================================================
+; ObjCmd_Sound
+; -- cross-references, generated from the code --
+; Calls: JumpTable_Inline
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: {id, channel 0-3}: the sound into $D060 / $D068 / $D070 / $D078
 ObjCmd_Sound::
     push hl                                       ; $1EBA
@@ -5060,6 +6742,13 @@ ObjCmd_Sound::
     ld a, [hl]                                    ; $1EBD
     call JumpTable_Inline                         ; $1EBE
 
+
+; ================================================================================================================
+; ObjCmd_Sound_JumpTbl1EC1
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz)
 ObjCmd_Sound_JumpTbl1EC1::
@@ -5068,24 +6757,52 @@ ObjCmd_Sound_JumpTbl1EC1::
     dw ObjCmd_SoundCh2
     dw ObjCmd_SoundCh3
 
+
+; ================================================================================================================
+; ObjCmd_SoundCh0
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: ObjCmd_Sound_JumpTbl1EC1
+; ================================================================================================================
 ; C: channel 0 of ObjCmd_Sound: $D060
 ObjCmd_SoundCh0::
     pop af                                        ; $1EC9
     ld [wSndSfx1], a                              ; $1ECA
     jr jr_000_1edf                                ; $1ECD
 
+
+; ================================================================================================================
+; ObjCmd_SoundCh1
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: ObjCmd_Sound_JumpTbl1EC1
+; ================================================================================================================
 ; C: channel 1 of ObjCmd_Sound: $D068
 ObjCmd_SoundCh1::
     pop af                                        ; $1ECF
     ld [wSndMusicReq], a                          ; $1ED0
     jr jr_000_1edf                                ; $1ED3
 
+
+; ================================================================================================================
+; ObjCmd_SoundCh2
+; -- cross-references, generated from the code --
+; Writes: wSndSfx3
+; Listed in: ObjCmd_Sound_JumpTbl1EC1
+; ================================================================================================================
 ; C: channel 2 of ObjCmd_Sound: $D070
 ObjCmd_SoundCh2::
     pop af                                        ; $1ED5
     ld [wSndSfx3], a                              ; $1ED6
     jr jr_000_1edf                                ; $1ED9
 
+
+; ================================================================================================================
+; ObjCmd_SoundCh3
+; -- cross-references, generated from the code --
+; Writes: wSndSfx4
+; Listed in: ObjCmd_Sound_JumpTbl1EC1
+; ================================================================================================================
 ; C: channel 3 of ObjCmd_Sound: $D078
 ObjCmd_SoundCh3::
     pop af                                        ; $1EDB
@@ -5099,6 +6816,13 @@ jr_000_1edf:
     ret                                           ; $1EE3
 
 
+
+; ================================================================================================================
+; ObjCmd_SetDC61
+; -- cross-references, generated from the code --
+; Writes: wObjCmd_SetDC61, wObjCmd_SetDC61_DC62
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $DC61-$DC62 = the next word
 ObjCmd_SetDC61::
     ld a, [hl+]                                   ; $1EE4
@@ -5109,6 +6833,13 @@ ObjCmd_SetDC61::
     ret                                           ; $1EED
 
 
+
+; ================================================================================================================
+; ObjCmd_SetDC63
+; -- cross-references, generated from the code --
+; Writes: wObjCmd_SetDC63, wObjCmd_SetDC63_DC64
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $DC63-$DC64 = the next word
 ObjCmd_SetDC63::
     ld a, [hl+]                                   ; $1EEE
@@ -5119,6 +6850,13 @@ ObjCmd_SetDC63::
     ret                                           ; $1EF7
 
 
+
+; ================================================================================================================
+; ObjCmd_SetDC65
+; -- cross-references, generated from the code --
+; Writes: wObjCmd_SetDC65, wObjCmd_SetDC65_DC66
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: $DC65-$DC66 = the next word
 ObjCmd_SetDC65::
     ld a, [hl+]                                   ; $1EF8
@@ -5129,6 +6867,13 @@ ObjCmd_SetDC65::
     ret                                           ; $1F01
 
 
+
+; ================================================================================================================
+; ObjCmd_End
+; -- cross-references, generated from the code --
+; Writes: hObjCmd_End_FFC3, hObjCmd_End_FFC4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFC3-hFFC4 = 0 (the slot is free), stops
 ObjCmd_End::
     xor a                                         ; $1F02
@@ -5138,6 +6883,12 @@ ObjCmd_End::
     ret                                           ; $1F08
 
 
+
+; ================================================================================================================
+; ObjCmd_Halt
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: stays on this command ($7FFF frames, HL back by 2)
 ObjCmd_Halt::
     dec hl                                        ; $1F09
@@ -5147,6 +6898,12 @@ ObjCmd_Halt::
     ret                                           ; $1F0F
 
 
+
+; ================================================================================================================
+; ObjCmd_Wait
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: BC = the next word (frames to wait)
 ObjCmd_Wait::
     ld a, [hl+]                                   ; $1F10
@@ -5157,6 +6914,13 @@ ObjCmd_Wait::
     ret                                           ; $1F15
 
 
+
+; ================================================================================================================
+; ObjCmd_SetCallback
+; -- cross-references, generated from the code --
+; Writes: hObjCmd_SetCallback_FFC7, hObjCmd_SetCallback_FFC8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFC7-hFFC8 = the next word (the per-frame callback)
 ObjCmd_SetCallback::
     ld a, [hl+]                                   ; $1F16
@@ -5167,6 +6931,12 @@ ObjCmd_SetCallback::
     ret                                           ; $1F1D
 
 
+
+; ================================================================================================================
+; ObjCmd_Jump
+; -- cross-references, generated from the code --
+; Jumped to from: ObjCmd_Loop
+; ================================================================================================================
 ; C: HL = the next word
 ObjCmd_Jump::
     ld a, [hl+]                                   ; $1F1E
@@ -5178,6 +6948,13 @@ ObjCmd_Jump::
     ret                                           ; $1F24
 
 
+
+; ================================================================================================================
+; ObjCmd_SetLoop
+; -- cross-references, generated from the code --
+; Writes: hObjCmd_Loop_FFD7
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD7 = the next byte
 ObjCmd_SetLoop::
     ld a, [hl+]                                   ; $1F25
@@ -5186,6 +6963,14 @@ ObjCmd_SetLoop::
     ret                                           ; $1F29
 
 
+
+; ================================================================================================================
+; ObjCmd_Loop
+; -- cross-references, generated from the code --
+; Reads: hObjCmd_Loop_FFD7
+; Writes: hObjCmd_Loop_FFD7
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD7 - 1; jumps to the next word while not 0
 ObjCmd_Loop::
     ldh a, [hObjCmd_Loop_FFD7]                    ; $1F2A
@@ -5201,6 +6986,13 @@ ObjCmd_Loop::
 
     db $2a, $e0, $d5, $37, $c9
 
+
+; ================================================================================================================
+; ObjCmd_SetPos
+; -- cross-references, generated from the code --
+; Writes: hMode07_StateTable_FFD1, hMode07_StateTable_FFD2, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD2 / hFFD4 = the next two bytes, fractions hFFD1 / hFFD3 = 0
 ObjCmd_SetPos::
     xor a                                         ; $1F3A
@@ -5214,6 +7006,14 @@ ObjCmd_SetPos::
     ret                                           ; $1F46
 
 
+
+; ================================================================================================================
+; ObjCmd_SetPosRel
+; -- cross-references, generated from the code --
+; Reads: hExchange_ObjFollowD9FD_FFD8, hScratch_CursorUpdate_FFD9
+; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD2 / hFFD4 = hFFD8 / hFFD9 + the next two bytes
 ObjCmd_SetPosRel::
     ldh a, [hExchange_ObjFollowD9FD_FFD8]         ; $1F47
@@ -5230,6 +7030,13 @@ ObjCmd_SetPosRel::
 
     db $2a, $e0, $d1, $2a, $e0, $d2, $37, $c9, $2a, $e0, $d3, $2a, $e0, $d4, $37, $c9
 
+
+; ================================================================================================================
+; ObjCmd_SetFrac
+; -- cross-references, generated from the code --
+; Writes: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD1 / hFFD3 = the next two bytes
 ObjCmd_SetFrac::
     ld a, [hl+]                                   ; $1F65
@@ -5240,6 +7047,13 @@ ObjCmd_SetFrac::
     ret                                           ; $1F6C
 
 
+
+; ================================================================================================================
+; ObjCmd_SetSpeed
+; -- cross-references, generated from the code --
+; Writes: hCopyReqSrcDstCnt
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFCB-hFFCC = the next word (speed)
 ObjCmd_SetSpeed::
     ld a, [hl+]                                   ; $1F6D
@@ -5250,6 +7064,13 @@ ObjCmd_SetSpeed::
     ret                                           ; $1F74
 
 
+
+; ================================================================================================================
+; ObjCmd_SetD8
+; -- cross-references, generated from the code --
+; Writes: hExchange_ObjFollowD9FD_FFD8
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFD8 = the next byte
 ObjCmd_SetD8::
     ld a, [hl+]                                   ; $1F75
@@ -5260,6 +7081,13 @@ ObjCmd_SetD8::
 
     db $2a, $e0, $d9, $37, $c9
 
+
+; ================================================================================================================
+; ObjCmd_SetSprite
+; -- cross-references, generated from the code --
+; Writes: hCopyReqSrcDstCnt
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: hFFCD-hFFCE = the next word (the sprite layout)
 ObjCmd_SetSprite::
     ld a, [hl+]                                   ; $1F7F
@@ -5273,6 +7101,12 @@ ObjCmd_SetSprite::
     db $fa, $d9, $d8, $a6, $20, $08, $2b, $2b, $01, $01, $00, $37, $3f, $c9, $23, $37
     db $c9
 
+
+; ================================================================================================================
+; ObjCmd_JumpIfBits
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: {address, mask, target}: jumps when [address] & mask is not 0
 ObjCmd_JumpIfBits::
     ld a, [hl+]                                   ; $1F98
@@ -5285,6 +7119,12 @@ ObjCmd_JumpIfBits::
 
     jr z, jr_000_1faa                             ; $1FA0
 
+
+; ================================================================================================================
+; ObjCmd_JumpIfNoBits
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: {address, mask, target}: jumps when [address] & mask is 0
 ObjCmd_JumpIfNoBits::
     ld a, [hl+]                                   ; $1FA2
@@ -5315,6 +7155,13 @@ jr_000_1fb4:
     db $2a, $4f, $2a, $47, $0a, $be, $28, $0a, $2b, $2b, $2b, $2b, $01, $01, $00, $37
     db $3f, $c9, $23, $37, $c9
 
+
+; ================================================================================================================
+; ObjCmd_CopyAtLine20
+; -- cross-references, generated from the code --
+; Calls: Vram_CopyHBlankFar
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: waits for line $20, then a copy from the record that follows; code read
 ObjCmd_CopyAtLine20::
     ldh a, [rLY]                                  ; $1FCC
@@ -5360,6 +7207,13 @@ jr_000_1ff6:
     ret                                           ; $1FF7
 
 
+
+; ================================================================================================================
+; ObjCmd_JumpRandom
+; -- cross-references, generated from the code --
+; Calls: Rng_Scaled
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: object script command {n, n words}: Rng_Scaled picks one of the n words and the script jumps there; first run in
 ; the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game,
 ; mode $06 states $23 / $24); code read
@@ -5379,6 +7233,12 @@ ObjCmd_JumpRandom::
     ret                                           ; $2008
 
 
+
+; ================================================================================================================
+; ObjCmd_JumpByByte
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: reads the byte at the address of the next word and jumps through the word table that follows
 ObjCmd_JumpByByte::
     ld a, [hl+]                                   ; $2009
@@ -5402,6 +7262,13 @@ ObjCmd_JumpByByte::
     db $2a, $e0, $d6, $37, $c9, $f0, $d6, $b6, $e0, $d6, $23, $37, $c9, $f0, $d6, $a6
     db $e0, $d6, $23, $37, $c9
 
+
+; ================================================================================================================
+; ObjCmd_CreateObject
+; -- cross-references, generated from the code --
+; Calls: Object_Create
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: object script command {descriptor}: Object_Create with DE = the word that follows; first run in the core replays
 ; of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23
 ; / $24); code read
@@ -5419,6 +7286,13 @@ ObjCmd_CreateObject::
 
     db $2a, $5f, $2a, $57, $2a, $4f, $2a, $47, $e5, $cd, $5d, $20, $e1, $37, $c9
 
+
+; ================================================================================================================
+; ObjCmd_StartSlotScript
+; -- cross-references, generated from the code --
+; Calls: Far_Call
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: ScriptSlots_Add with the next word
 ObjCmd_StartSlotScript::
     ld a, [hl+]                                   ; $204A
@@ -5434,10 +7308,28 @@ ObjCmd_StartSlotScript::
     ret                                           ; $2059
 
 
+
+; ================================================================================================================
+; Object_Create
+; -- cross-references, generated from the code --
+; Called by: Exchange_InitScreen, Jump_005_5159, Jump_005_7269, Mode01_State00, Mode01_State01, Mode01_State03,
+;     Mode01_State04, Mode01_State05 (+ 47 more)
+; ================================================================================================================
 ; C: object creation with BC = 0; falls into Object_CreateWithParam
 Object_Create::
     ld bc, $0000                                  ; $205A
 
+
+; ================================================================================================================
+; Object_CreateWithParam
+; -- cross-references, generated from the code --
+; Called by: Fade_GoTo, Fade_GoToB, Fade_GoToC, KeyPrompt_LoadSounds, KeyPrompt_LoadSoundsB, KittHost_PayPuzzle,
+;     KittHost_PayScratch, Mode00_State07 (+ 36 more)
+; Calls: Call_BC
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; Takes the address of: wObject_CreateWithParam_DAEE
+; ================================================================================================================
 ; C: DE = descriptor in bank 2; BC = parameter; fills a 23-byte slot at $DAEE
 Object_CreateWithParam::
     ldh a, [hRomBankShadow]                       ; $205D
@@ -5543,6 +7435,13 @@ jr_000_2087:
     ret                                           ; $20D3
 
 
+
+; ================================================================================================================
+; Objects_Freeze
+; -- cross-references, generated from the code --
+; Called by: Objects_ClearAll
+; Writes: wObjects_Freeze_DC60
+; ================================================================================================================
 ; C: $DC60 = $FF (Object_RunAll does nothing)
 Objects_Freeze::
     ld a, $ff                                     ; $20D4
@@ -5550,6 +7449,13 @@ Objects_Freeze::
     ret                                           ; $20D9
 
 
+
+; ================================================================================================================
+; Objects_Unfreeze
+; -- cross-references, generated from the code --
+; Called by: Objects_ClearAll
+; Writes: wObjects_Freeze_DC60
+; ================================================================================================================
 ; C: $DC60 = 0
 Objects_Unfreeze::
     xor a                                         ; $20DA
@@ -5557,6 +7463,20 @@ Objects_Unfreeze::
     ret                                           ; $20DE
 
 
+
+; ================================================================================================================
+; Object_RunAll
+; -- cross-references, generated from the code --
+; Calls: Call_BC, Call_HL, Obj_ApplySpeed, Obj_LoadSlotToHram, Obj_SaveSlotFromHram
+; Reads: hObjCmd_SetCallback_FFC7, hObjCmd_SetCallback_FFC8, hObject_RunAll_FFC5, hObject_RunAll_FFC6,
+;     hObject_RunAll_FFC9, hObject_RunAll_FFCA, hRomBankShadow, wObjects_Freeze_DC60
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD0, hObject_RunAll_FFC5, hObject_RunAll_FFC6,
+;     hObject_RunAll_FFC9, hObject_RunAll_FFCA, hRomBankShadow, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E (+ 1
+;     more)
+; Takes the address of: wObject_CreateWithParam_DAEE
+; Address taken by: Bank05_FrameUpdate, Bank06_FrameUpdate, Frame_UpdateAll, Puzzle15_FrameCallback,
+;     Puzzle15_FrameCallback2
+; ================================================================================================================
 ; C: the per-frame pass over the object slots (far-called from 00:1ACA; runs the slot routines at 00:2113 and
 ; 00:212F); code read
 Object_RunAll::
@@ -5662,6 +7582,12 @@ jr_000_2153:
     jp Far_Return                                 ; $2162
 
 
+
+; ================================================================================================================
+; Obj_LoadSlotToHram
+; -- cross-references, generated from the code --
+; Called by: Object_RunAll
+; ================================================================================================================
 ; C: the 23 bytes of the slot at HL into hFFC3-hFFD9
 Obj_LoadSlotToHram::
     ld b, $17                                     ; $2165
@@ -5677,6 +7603,12 @@ jr_000_2169:
     ret                                           ; $216F
 
 
+
+; ================================================================================================================
+; Obj_SaveSlotFromHram
+; -- cross-references, generated from the code --
+; Called by: Object_RunAll
+; ================================================================================================================
 ; C: hFFC3-hFFD9 into the 23 bytes at HL
 Obj_SaveSlotFromHram::
     ld b, $17                                     ; $2170
@@ -5692,6 +7624,15 @@ jr_000_2174:
     ret                                           ; $217A
 
 
+
+; ================================================================================================================
+; Obj_ApplySpeed
+; -- cross-references, generated from the code --
+; Called by: Object_RunAll
+; Reads: hCopyReqSrcDstCnt, hMode07_StateTable_FFD1, hMode07_StateTable_FFD2, hMode07_StateTable_FFD3,
+;     hStamp_ObjSlideIn_FFD4
+; Writes: hMode07_StateTable_FFD1, hMode07_StateTable_FFD2, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4
+; ================================================================================================================
 ; C: position (hFFD1-hFFD4) + speed (hFFCB-hFFCC)
 Obj_ApplySpeed::
     ldh a, [hCopyReqSrcDstCnt]                    ; $217B
@@ -5717,6 +7658,14 @@ Obj_ApplySpeed::
     ret                                           ; $219B
 
 
+
+; ================================================================================================================
+; Obj_DrawSprite
+; -- cross-references, generated from the code --
+; Called by: Objects_DrawAll
+; Reads: wOamUsedEnd
+; Writes: hRomBankShadow, wOamUsedEnd
+; ================================================================================================================
 ; C: bank A: the OAM entries of the sprite layout at HL at the object position, into the OAM shadow from [$D880]
 Obj_DrawSprite::
     ldh [hRomBankShadow], a                       ; $219C
@@ -5748,6 +7697,17 @@ jr_000_21a7:
     ret                                           ; $21BD
 
 
+
+; ================================================================================================================
+; Objects_DrawAll
+; -- cross-references, generated from the code --
+; Called by: Bank05_FrameUpdate, Bank06_FrameUpdate, Frame_UpdateAll, Puzzle15_FrameCallback,
+;     Puzzle15_FrameCallback2
+; Calls: Obj_DrawSprite
+; Reads: hRomBankShadow, wPrintGame_SaveKittyPos_D94C
+; Writes: hRomBankShadow
+; Takes the address of: wObject_CreateWithParam_DAEE
+; ================================================================================================================
 ; C: draws the sprite of every visible slot of $DAEE (each frame after Object_RunAll); code read
 Objects_DrawAll::
     ldh a, [hRomBankShadow]                       ; $21BE
@@ -5814,7 +7774,21 @@ jr_000_21f7:
     ret                                           ; $2204
 
 
+
+; ================================================================================================================
+; Call_000_2205
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Call_000_2205:
+
+; ================================================================================================================
+; Jump_000_2205
+; -- cross-references, generated from the code --
+; Jumped to from: Album_Arrow614A, Album_Arrow615F, Album_Arrow617C, Album_Arrow6194, Album_Arrow61FE,
+;     Album_Arrow6213, Album_ObjOnLeftRight, AlbumText_ObjCursor (+ 24 more)
+; Writes: hObject_RunAll_FFC5, hObject_RunAll_FFC6, hObject_RunAll_FFC9, hObject_RunAll_FFCA
+; ================================================================================================================
 Jump_000_2205:
     ld a, e                                       ; $2205
     ldh [hObject_RunAll_FFC5], a                  ; $2206
@@ -5827,6 +7801,16 @@ Jump_000_2205:
     ret                                           ; $2211
 
 
+
+; ================================================================================================================
+; Obj_End
+; -- cross-references, generated from the code --
+; Called by: KeyPrompt_Wait, NameCardEdit_ObjSlideOut, PrintGame_ObjFall, Printing_ObjPosDelta,
+;     StrawberryCh_HintTick
+; Jumped to from: Album_ObjEndOnKey, Album_ObjEndOnLeftRight, Call_002_7066, Gfx_00_1DE8_SlideShow_ObjFollowD908,
+;     Jump_002_510d, Jump_002_54db, Jump_006_4754, KeyPrompt_Keys4ADB (+ 30 more)
+; Calls: Obj_ClearCallback
+; ================================================================================================================
 ; C: Obj_ClearCallback and the end script 02:7FC0
 Obj_End::
     call Obj_ClearCallback                        ; $2212
@@ -5836,6 +7820,16 @@ Obj_End::
 
     db $c9
 
+
+; ================================================================================================================
+; Obj_ClearCallback
+; -- cross-references, generated from the code --
+; Called by: Album_CursorUpdate, AlbumText_ObjSlideIn, AlbumText_ObjSlideOut, Jump_002_5480, Jump_007_47fe,
+;     NameCardEdit_ObjSlideIn, Obj_End, Obj_EndOnD8E0Bit0 (+ 5 more)
+; Jumped to from: AppleGame_ObjCatch, AppleGame_ObjFruitKind, AppleGame_ObjKeys, PrintGame_ObjCheckLanded,
+;     Printing_ObjWaitAorStart
+; Writes: hObjCmd_SetCallback_FFC7, hObjCmd_SetCallback_FFC8
+; ================================================================================================================
 ; C: hFFC7-hFFC8 = Obj_NullCallback
 Obj_ClearCallback::
     ld a, $b9                                     ; $221C
@@ -5845,6 +7839,16 @@ Obj_ClearCallback::
     ret                                           ; $2224
 
 
+
+; ================================================================================================================
+; Obj_SetCallback
+; -- cross-references, generated from the code --
+; Called by: Exchange_ObjFollowD9FD, Jump_002_57f2, Jump_002_6ae1, Puzzle15_ObjMoving, Puzzle15_ObjWaitMove,
+;     Scratch_ObjCountdown, Scratch_ObjTick
+; Jumped to from: KeyPrompt_SoundCh3, KeyPrompt_StartA, KeyPrompt_StartB, KeyPrompt_StartC, KeyPrompt_StartD,
+;     KeyPrompt_StartE, KeyPrompt_StartF, KeyPrompt_StartG (+ 3 more)
+; Writes: hObjCmd_SetCallback_FFC7, hObjCmd_SetCallback_FFC8
+; ================================================================================================================
 ; C: hFFC7-hFFC8 = DE
 Obj_SetCallback::
     ld a, e                                       ; $2225
@@ -5854,6 +7858,14 @@ Obj_SetCallback::
     ret                                           ; $222B
 
 
+
+; ================================================================================================================
+; Obj_HideSprite
+; -- cross-references, generated from the code --
+; Called by: AlbumText_CursorUpdate, NameCardEdit_PhotoCursorUpdate, TakePhotos_FrameCursorTick
+; Jumped to from: KeyPrompt_Wait, Stamp_CursorUpdate, Stamp_ObjStepNot0
+; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD0
+; ================================================================================================================
 ; C: hFFCF-hFFD0 = 0
 Obj_HideSprite::
     ld a, $00                                     ; $222C
@@ -5865,6 +7877,14 @@ Obj_HideSprite::
 
     db $7b, $e0, $cf, $7a, $e0, $d0, $c9
 
+
+; ================================================================================================================
+; Obj_Sound
+; -- cross-references, generated from the code --
+; Called by: Album_CursorUpdate, Jump_002_5480, Jump_002_57e4, Jump_002_57f2, Jump_007_47bf, Jump_007_47fe,
+;     KittHost_YesNoCursor, PlayMenu_CursorUpdate (+ 1 more)
+; Calls: JumpTable_Inline
+; ================================================================================================================
 ; C: {id, channel 0-3} at HL: the sound into $D060 / $D068 / $D070 / $D078
 Obj_Sound::
     push de                                       ; $223C
@@ -5873,6 +7893,13 @@ Obj_Sound::
     ld a, [hl]                                    ; $223F
     call JumpTable_Inline                         ; $2240
 
+
+; ================================================================================================================
+; Obj_Sound_JumpTbl2243
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by JumpTable_Inline; first read on the screen Mode01_MainMenu_State02
 ; (trace/read_screens_kitty*.npz)
 Obj_Sound_JumpTbl2243::
@@ -5881,24 +7908,52 @@ Obj_Sound_JumpTbl2243::
     dw Obj_SoundCh2
     dw Obj_SoundCh3
 
+
+; ================================================================================================================
+; Obj_SoundCh0
+; -- cross-references, generated from the code --
+; Writes: wSndSfx1
+; Listed in: Obj_Sound_JumpTbl2243
+; ================================================================================================================
 ; C: channel 0 of Obj_Sound: $D060
 Obj_SoundCh0::
     pop af                                        ; $224B
     ld [wSndSfx1], a                              ; $224C
     jr jr_000_2261                                ; $224F
 
+
+; ================================================================================================================
+; Obj_SoundCh1
+; -- cross-references, generated from the code --
+; Writes: wSndMusicReq
+; Listed in: Obj_Sound_JumpTbl2243
+; ================================================================================================================
 ; C: channel 1 of Obj_Sound: $D068
 Obj_SoundCh1::
     pop af                                        ; $2251
     ld [wSndMusicReq], a                          ; $2252
     jr jr_000_2261                                ; $2255
 
+
+; ================================================================================================================
+; Obj_SoundCh2
+; -- cross-references, generated from the code --
+; Writes: wSndSfx3
+; Listed in: Obj_Sound_JumpTbl2243
+; ================================================================================================================
 ; C: channel 2 of Obj_Sound: $D070
 Obj_SoundCh2::
     pop af                                        ; $2257
     ld [wSndSfx3], a                              ; $2258
     jr jr_000_2261                                ; $225B
 
+
+; ================================================================================================================
+; Obj_SoundCh3
+; -- cross-references, generated from the code --
+; Writes: wSndSfx4
+; Listed in: Obj_Sound_JumpTbl2243
+; ================================================================================================================
 ; C: channel 3 of Obj_Sound: $D078
 Obj_SoundCh3::
     pop af                                        ; $225D
@@ -5909,6 +7964,13 @@ jr_000_2261:
     ret                                           ; $2262
 
 
+
+; ================================================================================================================
+; ScriptSlot_StartScript
+; -- cross-references, generated from the code --
+; Jumped to from: Menu_ScriptOnItemChange
+; Writes: hScriptSlot_StartScript_FFE1, hScriptSlots_Run_FFDC, hScriptSlots_Run_FFDD, hScriptSlots_Run_FFE0
+; ================================================================================================================
 ; C: the slot script hFFDC-hFFDD = DE, hFFE1 = 0, hFFE0 = 1
 ScriptSlot_StartScript::
     ld a, e                                       ; $2263
@@ -5922,6 +7984,14 @@ ScriptSlot_StartScript::
     ret                                           ; $226F
 
 
+
+; ================================================================================================================
+; ScriptSlots_Tick
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1ae0
+; Calls: Map_CopyRect
+; Takes the address of: wScriptSlots_Tick_DC67
+; ================================================================================================================
 ; C: goes over the 6 script slots of $DC67; code read
 ScriptSlots_Tick::
     ld hl, wScriptSlots_Tick_DC67                 ; $2270
@@ -5972,6 +8042,14 @@ jr_000_229e:
     ret                                           ; $22A5
 
 
+
+; ================================================================================================================
+; Map_CopyRect
+; -- cross-references, generated from the code --
+; Called by: ScriptSlots_Tick
+; Reads: hCopy_Inline_FF9E, hCopy_Inline_FF9F
+; Writes: hCopy_Inline_FF9E, hCopy_Inline_FF9F, hRomBankShadow
+; ================================================================================================================
 ; C: bank A: C rows of B bytes from DE into the map at HL (the rest of each 32-byte row skipped); code read
 Map_CopyRect::
     ldh [hRomBankShadow], a                       ; $22A6
@@ -6007,6 +8085,16 @@ jr_000_22c3:
     ret                                           ; $22C6
 
 
+
+; ================================================================================================================
+; Mode1D_RenderBand
+; -- cross-references, generated from the code --
+; Called by: Mode06_State1B
+; Calls: Mode1D_CopyDescriptors, Mode1D_FillBlank, Mode1D_InterleaveTileRows, Mode1D_ReadByteFromBank,
+;     Mode1D_ReadSrcEntry, Mode1D_SplitNibbles, Obj_AToDE
+; Writes: wPrintLastBand, wPrintLastPage
+; Takes the address of: wPrintBandDesc, wPrintSrcTable, wPrintSrcTable2, wSlotTagOwnerCopy_D100
+; ================================================================================================================
 ; C: same code as the Japanese Mode1D_RenderBand (00:3161, 110 bytes, masked match)
 Mode1D_RenderBand::
     ld hl, wPrintBandDesc                         ; $22C7
@@ -6091,6 +8179,12 @@ jr_000_232d:
     ret                                           ; $2334
 
 
+
+; ================================================================================================================
+; Mode1D_SplitNibbles
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; ================================================================================================================
 ; C: same instructions as the Japanese Mode1D_SplitNibbles (00:31CF) over the whole routine (10 instructions, to the
 ; first ret / jp), only the addresses differ; code compared
 Mode1D_SplitNibbles::
@@ -6106,6 +8200,12 @@ Mode1D_SplitNibbles::
     ret                                           ; $2341
 
 
+
+; ================================================================================================================
+; Obj_AToDE
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; ================================================================================================================
 ; C: DE = A
 Obj_AToDE::
     push af                                       ; $2342
@@ -6115,6 +8215,12 @@ Obj_AToDE::
     ret                                           ; $2347
 
 
+
+; ================================================================================================================
+; Mode1D_ReadSrcEntry
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; ================================================================================================================
 ; C: same code as the Japanese Mode1D_ReadSrcEntry (00:31E2, 16 bytes, exact match)
 Mode1D_ReadSrcEntry::
     and $03                                       ; $2348
@@ -6131,6 +8237,14 @@ Mode1D_ReadSrcEntry::
     ret                                           ; $2357
 
 
+
+; ================================================================================================================
+; Mode1D_ReadByteFromBank
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: same code as the Japanese Mode1D_ReadByteFromBank (00:31F2, 34 bytes, masked match)
 Mode1D_ReadByteFromBank::
     bit 7, h                                      ; $2358
@@ -6161,6 +8275,14 @@ jr_000_236f:
     ret                                           ; $2379
 
 
+
+; ================================================================================================================
+; Mode1D_CopyDescriptors
+; -- cross-references, generated from the code --
+; Called by: Mode06_State1B, Mode1D_RenderBand, Print_StreamFromD3F4
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: same code as the Japanese Mode1D_CopyDescriptors (00:3214, 53 bytes, masked match)
 Mode1D_CopyDescriptors::
     cp $ff                                        ; $237A
@@ -6210,6 +8332,14 @@ jr_000_2397:
     ret                                           ; $23AE
 
 
+
+; ================================================================================================================
+; Mode1D_InterleaveTileRows
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; Reads: hBankTmp, hRomBankShadow
+; Writes: hBankTmp, hRomBankShadow
+; ================================================================================================================
 ; C: same code as the Japanese Mode1D_InterleaveTileRows (00:3249, 146 bytes, masked match)
 Mode1D_InterleaveTileRows::
     cp $ff                                        ; $23AF
@@ -6320,6 +8450,13 @@ jr_000_2435:
     ret                                           ; $2440
 
 
+
+; ================================================================================================================
+; Mode1D_FillBlank
+; -- cross-references, generated from the code --
+; Called by: Mode1D_RenderBand
+; Jumped to from: Mode1D_CopyDescriptors, Mode1D_InterleaveTileRows
+; ================================================================================================================
 ; C: same instructions as the Japanese Mode1D_FillBlank (00:32DB) over the whole routine (12 instructions, to the
 ; first ret / jp), only the addresses differ; code compared
 Mode1D_FillBlank::
@@ -6340,6 +8477,16 @@ jr_000_2442:
     ret                                           ; $244D
 
 
+
+; ================================================================================================================
+; Print_StreamFromD3F4
+; -- cross-references, generated from the code --
+; Called by: Mode06_State1C, Mode06_State1D, Mode06_State1E
+; Calls: Mode1D_CopyDescriptors
+; Reads: hRomBankShadow, wPrint_SetFrameSide_D3F6, wPrint_StreamFromD3F4, wPrint_StreamFromD3F4_D3F5
+; Writes: hRomBankShadow, wPrint_StreamFromD3F4, wPrint_StreamFromD3F4_D3F5
+; Address taken by: Photo_LoadEmptyPicture, Photo_LoadEmptyThumb
+; ================================================================================================================
 ; C: 2 rows of 20 bytes of the stream [$D3F4] (bank [$D3F6]): each byte picks 16 bytes of $C000 for
 ; Mode1D_CopyDescriptors into $D100; the pointer advanced; code read; runs while printing (mode $06)
 Print_StreamFromD3F4::
@@ -6399,6 +8546,15 @@ jr_000_2469:
 
     db $00, $60, $11, $00, $70, $11, $00, $80, $11
 
+
+; ================================================================================================================
+; Photo_LoadEmptyPicture
+; -- cross-references, generated from the code --
+; Called by: Mode03_State04, Mode03_State05, Mode03_State06, Mode05_State00, Mode09_State01, Mode12_State03
+; Calls: Vram_CopyHBlank
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: record A of 00:249D (A = 1 at every call: 11:7000) loaded as $800 bytes of tiles at $9000 and $600 at $8000: the
 ; picture shown for a slot without a photo (called when Photo_FindSlotA returns carry); code read
 Photo_LoadEmptyPicture::
@@ -6437,10 +8593,23 @@ Photo_LoadEmptyPicture::
     ret                                           ; $24DF
 
 
+
+; ================================================================================================================
+; Img_ExpandThumb
+; -- cross-references, generated from the code --
+; Called by: Photo_LoadEmptyThumb, Photo_LoadThumbToVram
+; ================================================================================================================
 ; C: expands a stored picture into the buffer at HL ($C000) (7 x 2 x 8 loops); code read
 Img_ExpandThumb::
     ld c, $07                                     ; $24E0
 
+
+; ================================================================================================================
+; Jump_000_24e2
+; -- cross-references, generated from the code --
+; Takes the address of: hImg_ExpandThumb_FF88
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_24e2:
     push bc                                       ; $24E2
     ld c, $02                                     ; $24E3
@@ -6558,6 +8727,15 @@ jr_000_2524:
     ret                                           ; $256E
 
 
+
+; ================================================================================================================
+; Photo_LoadEmptyThumb
+; -- cross-references, generated from the code --
+; Called by: Album_ObjLoadSlot, Mode03_State00, Mode03_State01
+; Calls: Img_ExpandThumb, Vram_CopyHBlank
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: the same record expanded by Img_ExpandThumb into $C000 and $380 bytes into $9000: the thumbnail of a slot without
 ; a photo; code read
 Photo_LoadEmptyThumb::
@@ -6590,6 +8768,15 @@ Photo_LoadEmptyThumb::
     ret                                           ; $25A0
 
 
+
+; ================================================================================================================
+; Img_ReduceToThumbnail
+; -- cross-references, generated from the code --
+; Called by: Photo_MakeThumbnail
+; Calls: Img_PackQuadBits, Img_PairLookup
+; Reads: hBankTmp, hRomBankShadow, hSram_Format_FF8C
+; Writes: hBankTmp, hRomBankShadow, hSram_Format_FF8C
+; ================================================================================================================
 ; C: same instructions as the Japanese Img_ReduceToThumbnail (00:2583) over the whole routine (18 instructions, to the
 ; first ret / jp), only the addresses differ; code compared
 Img_ReduceToThumbnail::
@@ -6733,6 +8920,12 @@ jr_000_2642:
     ret                                           ; $264B
 
 
+
+; ================================================================================================================
+; Img_PairLookup
+; -- cross-references, generated from the code --
+; Called by: Img_ReduceToThumbnail
+; ================================================================================================================
 ; C: same code as the Japanese Img_PairLookup (00:261B, 22 bytes, exact match)
 Img_PairLookup::
     push bc                                       ; $264C
@@ -6755,6 +8948,12 @@ Img_PairLookup::
     ret                                           ; $2661
 
 
+
+; ================================================================================================================
+; Img_PackQuadBits
+; -- cross-references, generated from the code --
+; Called by: Img_ReduceToThumbnail
+; ================================================================================================================
 ; C: same code as the Japanese Img_PackQuadBits (00:2631, 37 bytes, exact match)
 Img_PackQuadBits::
     ld bc, $0000                                  ; $2662
@@ -6840,6 +9039,12 @@ jr_000_2667:
     db $cb, $3f, $cb, $11, $cb, $3f, $cb, $10, $7d, $c6, $0c, $6f, $30, $01, $24, $f1
     db $3d, $20, $bc, $c9
 
+
+; ================================================================================================================
+; Thumb_DrawFrame
+; -- cross-references, generated from the code --
+; Called by: Photo_MakeThumbnail
+; ================================================================================================================
 ; C: same code as the Japanese Thumb_DrawFrame (00:296F, 138 bytes, exact match)
 Thumb_DrawFrame::
     push bc                                       ; $29DB
@@ -6964,6 +9169,12 @@ jr_000_2a4c:
     ret                                           ; $2A64
 
 
+
+; ================================================================================================================
+; Thumb_DrawCopyBadge
+; -- cross-references, generated from the code --
+; Called by: Photo_MakeThumbnail
+; ================================================================================================================
 ; C: same code as the Japanese Thumb_DrawCopyBadge (00:29F9, 24 bytes, masked match)
 Thumb_DrawCopyBadge::
     ld hl, Thumb_CopyBadgeTbl                     ; $2A65
@@ -6991,6 +9202,13 @@ jr_000_2a6a:
     ret                                           ; $2A7C
 
 
+
+; ================================================================================================================
+; Thumb_CopyBadgeTbl
+; -- cross-references, generated from the code --
+; Data: 18 bytes
+; Address taken by: Thumb_DrawCopyBadge
+; ================================================================================================================
 ; C: the same 18 bytes as the Japanese Thumb_CopyBadgeTbl (00:2A11); named by the code of Thumb_DrawCopyBadge
 ; (00:2A65); read in the runs by Thumb_DrawCopyBadge; first read on the screen Mode03_ViewAlbum_State13
 ; (trace/read_screens_kitty*.npz)
@@ -6998,6 +9216,14 @@ Thumb_CopyBadgeTbl::
     db $02, $fc, $30, $04, $fc, $48, $06, $fc, $40, $08, $fc, $48, $0a, $fc, $30, $0c
     db $fc, $00
 
+
+; ================================================================================================================
+; Photo_MakeThumbnail
+; -- cross-references, generated from the code --
+; Called by: Album_StorePhoto6D60, Mode05_State03, TakePhotos_StorePhoto
+; Calls: Call_000_01fe, Img_ReduceToThumbnail, Thumb_DrawCopyBadge, Thumb_DrawFrame
+; Reads: wSlotTagCopyFlag
+; ================================================================================================================
 ; C: $CE00 cleared, Img_ReduceToThumbnail of the picture into $CE00, ...; code read
 Photo_MakeThumbnail::
     ld hl, $ce00                                  ; $2A8F
@@ -7020,11 +9246,29 @@ jr_000_2ab5:
     ret                                           ; $2AB5
 
 
+
+; ================================================================================================================
+; Photo_MakeThumbnail_Tbl2AB6
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; Address taken by: Photo_MakeThumbnail
+; ================================================================================================================
 ; C: named by the code of Photo_MakeThumbnail (00:2A98); read in the runs by Img_ReduceToThumbnail; first read on the
 ; screen Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz)
 Photo_MakeThumbnail_Tbl2AB6::
     db $00, $c0, $00
 
+
+; ================================================================================================================
+; Blit_MaskPass_SrcB
+; -- cross-references, generated from the code --
+; Called by: Stamp_BlitOnPhoto
+; Reads: hRomBankShadow, wBlit_BuildPatchList_D9E6, wBlit_BuildPatchList_D9E7, wBlit_MaskPass_SrcB_D9E8,
+;     wBlit_MaskPass_SrcB_D9EE, wBlit_MaskPass_SrcB_D9F6, wBlit_MaskPass_SrcB_D9F7, wBlit_MaskPass_SrcB_D9F8 (+ 3
+;     more)
+; Writes: hRomBankShadow, wStamp_BlitFromD9F3_D9EB
+; Takes the address of: wBlit_MaskPass_SrcB_D9EE, wBlit_MaskPass_SrcB_D9F0, wStamp_BlitFromD9F3_D9ED
+; ================================================================================================================
 ; C: the Japanese Blit_MaskPass_SrcB (00:1FB2), 81 instructions against 81, with 11 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Blit_MaskPass_SrcB::
@@ -7123,6 +9367,17 @@ jr_000_2b2d:
     ret                                           ; $2B37
 
 
+
+; ================================================================================================================
+; Blit_MaskPass_SrcA
+; -- cross-references, generated from the code --
+; Called by: Stamp_BlitOnPhoto
+; Reads: hRomBankShadow, wBlit_BuildPatchList_D9E6, wBlit_BuildPatchList_D9E7, wBlit_MaskPass_SrcA_D9F3,
+;     wBlit_MaskPass_SrcA_D9F4, wBlit_MaskPass_SrcA_D9F5, wBlit_MaskPass_SrcB_D9E8, wBlit_MaskPass_SrcB_D9EE (+ 3
+;     more)
+; Writes: hRomBankShadow, wStamp_BlitFromD9F3_D9EB
+; Takes the address of: wBlit_MaskPass_SrcB_D9EE, wBlit_MaskPass_SrcB_D9F0, wStamp_BlitFromD9F3_D9ED
+; ================================================================================================================
 ; C: the Japanese Blit_MaskPass_SrcA (00:2026), 84 instructions against 84, with 11 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Blit_MaskPass_SrcA::
@@ -7224,6 +9479,15 @@ jr_000_2bae:
     ret                                           ; $2BB8
 
 
+
+; ================================================================================================================
+; Stamp_BlitFromD9F3
+; -- cross-references, generated from the code --
+; Called by: Stamp_BlitOnPhoto
+; Reads: hRomBankShadow, wBlit_BuildPatchList_D9E6, wBlit_MaskPass_SrcA_D9F3, wBlit_MaskPass_SrcA_D9F4,
+;     wBlit_MaskPass_SrcA_D9F5
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: reads the stamp source [$D9F3] in bank [$D9F5] (part of Stamp_BlitOnPhoto); code read
 Stamp_BlitFromD9F3::
     ld a, [wBlit_MaskPass_SrcA_D9F3]              ; $2BB9
@@ -7239,6 +9503,16 @@ Stamp_BlitFromD9F3::
     ld b, $08                                     ; $2BCF
     ld a, [wBlit_BuildPatchList_D9E6]             ; $2BD1
 
+
+; ================================================================================================================
+; Jump_000_2bd4
+; -- cross-references, generated from the code --
+; Reads: wBlit_BuildPatchList_D9E7, wBlit_MaskPass_SrcB_D9E8, wStamp_BlitFromD9F3_D9EA, wStamp_BlitFromD9F3_D9EB,
+;     wStamp_BlitFromD9F3_D9EC, wStamp_SetShiftMasks_D9E9
+; Writes: hRomBankShadow, wStamp_BlitFromD9F3_D9EB, wStamp_BlitFromD9F3_D9EC
+; Takes the address of: wBlit_MaskPass_SrcB_D9EE, wStamp_BlitFromD9F3_D9ED, wStamp_BlitFromD9F3_D9EF
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 Jump_000_2bd4:
     push af                                       ; $2BD4
     push hl                                       ; $2BD5
@@ -7357,6 +9631,15 @@ jr_000_2c5f:
     ret                                           ; $2C6A
 
 
+
+; ================================================================================================================
+; Snd_Init_Tramp
+; -- cross-references, generated from the code --
+; Called by: Boot, Jump_000_1810
+; Calls: Snd_Init
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: calls Snd_Init (0F:5308) in the sound bank
 Snd_Init_Tramp::
     ldh a, [hRomBankShadow]                       ; $2C6B
@@ -7371,6 +9654,15 @@ Snd_Init_Tramp::
     ret                                           ; $2C7E
 
 
+
+; ================================================================================================================
+; Snd_Tick_Tramp
+; -- cross-references, generated from the code --
+; Called by: Jump_000_1ae0, Jump_000_1b8f
+; Calls: Snd_Tick
+; Reads: hRomBankShadow
+; Writes: hRomBankShadow
+; ================================================================================================================
 ; C: calls Snd_Tick (0F:5337) in the sound bank: the effects of channels 1, 3 and 4 and the music, then the requests
 ; $D060-$D078 cleared; code read
 Snd_Tick_Tramp::
@@ -7392,6 +9684,12 @@ Snd_Tick_Tramp::
     ; padding
     ds $159, $00
 
+
+; ================================================================================================================
+; Src_00_2E00_Mode05_StampWindow_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL, Snd_Tick_Tramp; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz)
 Src_00_2E00_Mode05_StampWindow_State06::
@@ -7409,6 +9707,13 @@ Src_00_2E00_Mode05_StampWindow_State06::
 
     db $01, $01, $02, $10, $11, $11, $12, $10, $11, $11, $12, $20, $21, $21, $22
 
+
+; ================================================================================================================
+; Img_PairLookupTbl
+; -- cross-references, generated from the code --
+; Data: binary (2304 bytes, INCBIN)
+; Address taken by: Img_PairLookup
+; ================================================================================================================
 ; C: the same 2304 bytes as the Japanese Img_PairLookupTbl (00:3700); read in the runs by Stamp_BlitFromD9F3,
 ; Blit_MaskPass_SrcB, Img_PairLookup; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz)

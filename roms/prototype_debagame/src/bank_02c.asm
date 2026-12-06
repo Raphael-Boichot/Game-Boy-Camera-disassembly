@@ -4,15 +4,36 @@
 
 SECTION "ROM Bank $02c", ROMX[$4000], BANK[$2c]
 
+
+; ================================================================================================================
+; BankNumber_2C_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_2C_4000::
     db $2c
 
+
+; ================================================================================================================
+; Leftover_2C_4001_PcRam
+; -- cross-references, generated from the code --
+; Data: binary (335 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 335 bytes (2C:4001-414F), a leftover run that holds 2 x86 function prologues (55 8B EC: push
 ; bp / mov bp,sp; $EC is no Game Boy opcode; 2 in the whole leftover run); nothing in this build reads, runs or
 ; explains it; only those proofs are proven, the rest of the run is taken as ...
 Leftover_2C_4001_PcRam::
     INCBIN "data/bank_2c/Leftover_2C_4001_PcRam.bin" ; $4001, 335 bytes
+
+; ================================================================================================================
+; Leftover_2C_4150_RESET
+; -- cross-references, generated from the code --
+; Data: 119 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 119 bytes of code RESET of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4150_RESET::
@@ -25,23 +46,51 @@ Leftover_2C_4150_RESET::
     db $48, $8b, $78, $18, $8b, $5d, $08, $85, $db, $74, $3e, $57, $8b, $43, $08, $50
     db $e8, $3f, $ff, $ff, $ff, $83, $c4
 
+
+; ================================================================================================================
+; Leftover_2C_41C7_MAIN
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 19 bytes of data MAIN of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_41C7_MAIN::
     db $08, $85, $c0, $74, $28, $8b, $03, $33, $d2, $85, $c0, $74, $25, $3b, $30, $75
     db $13, $85, $d2
 
+
+; ================================================================================================================
+; Leftover_2C_41DA_VBWAIT
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 12 bytes of code VBWAIT of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_41DA_VBWAIT::
     db $74, $06, $8b, $48, $08, $89, $4a, $08, $50, $e8, $0c, $1c
 
+
+; ================================================================================================================
+; Leftover_2C_41E6_VBLK
+; -- cross-references, generated from the code --
+; Data: 30 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 30 bytes of data VBLK of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_41E6_VBLK::
     db $ff, $ff, $59, $eb, $0e, $8b, $d0, $8b, $40, $08, $eb, $de, $eb, $05, $8b, $5b
     db $14, $eb, $be, $5f, $5e, $5b, $5d, $c3, $90, $90, $d1, $c1, $f1, $d9
 
+
+; ================================================================================================================
+; Leftover_2C_4204_MAIN_SUB
+; -- cross-references, generated from the code --
+; Data: 124 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 124 bytes of code MAIN_SUB of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4204_MAIN_SUB::
@@ -54,6 +103,13 @@ Leftover_2C_4204_MAIN_SUB::
     db $20, $04, $cd, $60, $2a, $c9, $fe, $0c, $20, $04, $cd, $9c, $1b, $c9, $fe, $0d
     db $20, $04, $cd, $af, $1d, $c9, $fe, $0e, $20, $01, $c9, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4280_VBLANK_SUB
+; -- cross-references, generated from the code --
+; Data: 63 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 63 bytes of code VBLANK_SUB of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4280_VBLANK_SUB::
@@ -62,22 +118,50 @@ Leftover_2C_4280_VBLANK_SUB::
     db $20, $04, $cd, $07, $1b, $c9, $fe, $09, $20, $04, $cd, $04, $15, $c9, $fe, $0b
     db $20, $01, $c9, $fe, $0d, $20, $03, $cd, $cb, $1e, $fe, $0e, $20, $00, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_42BF_DATA_MOV
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 9 bytes of code DATA_MOV of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_42BF_DATA_MOV::
     db $2a, $12, $13, $0b, $78, $b1, $20, $f8, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_42C8_DMACLR
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 11 bytes of code DMACLR of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_42C8_DMACLR::
     db $af, $21, $00, $c0, $06, $a0, $22, $05, $20, $fc, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_42D3_LCDCOFF
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 25 bytes of code LCDCOFF of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_42D3_LCDCOFF::
     db $f0, $ff, $e0, $89, $cb, $87, $e0, $ff, $f0, $44, $fe, $91, $20, $fa, $f0, $40
     db $e6, $7f, $e0, $40, $f0, $89, $e0, $ff, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_42EC_INKEY
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 49 bytes of code INKEY of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_42EC_INKEY::
@@ -86,22 +170,50 @@ Leftover_2C_42EC_INKEY::
     db $0f, $b0, $4f, $f0, $80, $a9, $a1, $e0, $81, $79, $e0, $80, $3e, $30, $e0, $00
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_431D_DMADATA
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 10 bytes of data DMADATA of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_431D_DMADATA::
     db $3e, $c0, $e0, $46, $3e, $40, $3d, $20, $fd, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4327_CLRCHR_SET
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 26 bytes of data CLRCHR_SET of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_4327_CLRCHR_SET::
     db $21, $00, $c0, $11, $a5, $ff, $1a, $87, $87, $06, $00, $4f, $09, $1a, $fe, $28
     db $c8, $3c, $12, $af, $22, $22, $22, $22, $18, $f3
 
+
+; ================================================================================================================
+; Leftover_2C_4341_VRAM_CLR
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of code VRAM_CLR of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4341_VRAM_CLR::
     db $21, $00, $98, $3e, $ff, $01, $00, $08, $22, $0d, $20, $fc, $05, $20, $f9, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4351_SIO_INT
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 65 bytes of code SIO_INT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4351_SIO_INT::
@@ -111,12 +223,26 @@ Leftover_2C_4351_SIO_INT::
     db $c0, $f0, $01, $ea, $dd, $c0, $3c, $ea, $d8, $c0, $e0, $01, $e1, $d1, $c1, $f1
     db $d9
 
+
+; ================================================================================================================
+; Leftover_2C_4392_GAME_INIT
+; -- cross-references, generated from the code --
+; Data: 31 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 31 bytes of code GAME_INIT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4392_GAME_INIT::
     db $cd, $d3, $02, $cd, $41, $03, $cd, $c8, $02, $21, $d0, $c0, $af, $22, $7d, $fe
     db $f0, $20, $f9, $3e, $a0, $ea, $e2, $c0, $af, $ea, $e3, $c0, $ea, $e4, $c0
 
+
+; ================================================================================================================
+; Leftover_2C_43B1_CAMECO_INIT
+; -- cross-references, generated from the code --
+; Data: 103 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 103 bytes of code CAMECO_INIT of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_43B1_CAMECO_INIT::
@@ -128,57 +254,134 @@ Leftover_2C_43B1_CAMECO_INIT::
     db $cd, $19, $04, $cd, $26, $04, $3e, $04, $e0, $4b, $3e, $60, $e0, $4a, $3e, $01
     db $ea, $a0, $c0, $3e, $c7, $e0, $40
 
+
+; ================================================================================================================
+; Leftover_2C_4418_INIT_END
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code INIT_END of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4418_INIT_END::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4419_OBJP_DEF_SET
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 13 bytes of code OBJP_DEF_SET of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4419_OBJP_DEF_SET::
     db $3e, $e4, $e0, $48, $e0, $ac, $3e, $e4, $e0, $49, $e0, $ad, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4426_BGP_DEF_SET
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 2 bytes of code BGP_DEF_SET of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4426_BGP_DEF_SET::
     db $3e, $e4
 
+
+; ================================================================================================================
+; Leftover_2C_4428_BGP_SET
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 5 bytes of code BGP_SET of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4428_BGP_SET::
     db $e0, $47, $e0, $ae, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_442D_BGP_CHG
+; -- cross-references, generated from the code --
+; Data: 7 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 7 bytes of code BGP_CHG of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_442D_BGP_CHG::
     db $f0, $ae, $0f, $cd, $28, $04, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4434_SCYX_SET0
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 15 bytes of code SCYX_SET0 of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4434_SCYX_SET0::
     db $3e, $00, $e0, $42, $e0, $a1, $e0, $a2, $3e, $00, $e0, $43, $e0, $a0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4443_SOUND_P
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 6 bytes of data SOUND_P of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_4443_SOUND_P::
     db $3e, $3e, $ea, $60, $dc, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4449_SOUND_PE
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 6 bytes of data SOUND_PE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_4449_SOUND_PE::
     db $3e, $3f, $ea, $60, $dc, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_444F_MEN_FADE_CLR
+; -- cross-references, generated from the code --
+; Data: 17 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 17 bytes of data MEN_FADE_CLR of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_444F_MEN_FADE_CLR::
     db $af, $ea, $a1, $c0, $ea, $a2, $c0, $ea, $a3, $c0, $ea, $a4, $c0, $ea, $a5, $c0
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4460_MEN_FADE_SET
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 6 bytes of code MEN_FADE_SET of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4460_MEN_FADE_SET::
     db $3e, $01, $ea, $a1, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4466_MEN_FADE
+; -- cross-references, generated from the code --
+; Data: 54 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 54 bytes of code MEN_FADE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4466_MEN_FADE::
@@ -187,17 +390,38 @@ Leftover_2C_4466_MEN_FADE::
     db $04, $e0, $ac, $e0, $48, $f0, $ae, $cd, $a6, $04, $e0, $ae, $e0, $47, $a7, $c0
     db $3e, $05, $ea, $a2, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_449C_MEN_FADE_END
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 10 bytes of code MEN_FADE_END of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_449C_MEN_FADE_END::
     db $af, $ea, $a1, $c0, $3e, $01, $ea, $a4, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_44A6_MEN_FADE_DEC
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 26 bytes of code MEN_FADE_DEC of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_44A6_MEN_FADE_DEC::
     db $4f, $1e, $04, $06, $00, $79, $e6, $03, $28, $01, $3d, $b0, $47, $cb, $08, $cb
     db $08, $cb, $09, $cb, $09, $1d, $20, $ed, $78, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_44C0_TITL_GAMEN
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 37 bytes of code TITL_GAMEN of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_44C0_TITL_GAMEN::
@@ -205,11 +429,25 @@ Leftover_2C_44C0_TITL_GAMEN::
     db $00, $98, $01, $40, $02, $cd, $bf, $02, $21, $e5, $04, $11, $00, $c0, $01, $10
     db $00, $cd, $bf, $02, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_44E5_TITLE_OBJ
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of data TITLE_OBJ of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_44E5_TITLE_OBJ::
     db $60, $4c, $10, $00, $60, $54, $12, $00, $60, $5c, $14, $00, $60, $64, $16, $00
 
+
+; ================================================================================================================
+; Leftover_2C_44F5_GAME_TITL
+; -- cross-references, generated from the code --
+; Data: 84 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 84 bytes of code GAME_TITL of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_44F5_GAME_TITL::
@@ -220,11 +458,25 @@ Leftover_2C_44F5_GAME_TITL::
     db $0f, $c4, $60, $04, $cd, $66, $04, $fa, $a4, $c0, $a7, $28, $07, $af, $ea, $bd
     db $c0, $cd, $4a, $05
 
+
+; ================================================================================================================
+; Leftover_2C_4549_TITL_END
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code TITL_END of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4549_TITL_END::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_454A_MAKE_MENU
+; -- cross-references, generated from the code --
+; Data: 43 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 43 bytes of code MAKE_MENU of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_454A_MAKE_MENU::
@@ -232,6 +484,13 @@ Leftover_2C_454A_MAKE_MENU::
     db $ea, $00, $21, $21, $01, $40, $11, $00, $80, $01, $00, $18, $cd, $bf, $02, $21
     db $41, $5a, $11, $00, $98, $01, $40, $02, $cd, $bf, $02
 
+
+; ================================================================================================================
+; Leftover_2C_4575_WANKO
+; -- cross-references, generated from the code --
+; Data: 58 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 58 bytes of code WANKO of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4575_WANKO::
@@ -240,11 +499,25 @@ Leftover_2C_4575_WANKO::
     db $af, $22, $f0, $88, $22, $3e, $26, $22, $3e, $06, $22, $af, $22, $cd, $34, $04
     db $cd, $19, $04, $cd, $26, $04, $3e, $c7, $e0, $40
 
+
+; ================================================================================================================
+; Leftover_2C_45AF_MKMENU_END
+; -- cross-references, generated from the code --
+; Data: 12 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 12 bytes of code MKMENU_END of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_45AF_MKMENU_END::
     db $3e, $02, $ea, $a0, $c0, $f1, $e0, $fd, $ea, $00, $21, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_45BB_MAIN_MENU
+; -- cross-references, generated from the code --
+; Data: 166 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 166 bytes of code MAIN_MENU of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_45BB_MAIN_MENU::
@@ -260,6 +533,13 @@ Leftover_2C_45BB_MAIN_MENU::
     db $10, $ea, $00, $c0, $ea, $04, $c0, $3e, $00, $ea, $02, $c0, $3e, $02, $ea, $06
     db $c0, $3e, $18, $e0, $a5, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4661_DOG_ANIME
+; -- cross-references, generated from the code --
+; Data: 70 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 70 bytes of code DOG_ANIME of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4661_DOG_ANIME::
@@ -269,26 +549,61 @@ Leftover_2C_4661_DOG_ANIME::
     db $ea, $06, $c0, $c9, $3d, $e0, $a5, $b7, $28, $01, $c9, $3e, $04, $ea, $02, $c0
     db $3e, $06, $ea, $06, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_46A7_DEBA_BROWSE
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code DEBA_BROWSE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_46A7_DEBA_BROWSE::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_46A8_VBLK_TITL
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code VBLK_TITL of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_46A8_VBLK_TITL::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_46A9_VBLK_MAIN
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code VBLK_MAIN of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_46A9_VBLK_MAIN::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_46AA_MAKE_BANK
+; -- cross-references, generated from the code --
+; Data: 9 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 9 bytes of code MAKE_BANK of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_46AA_MAKE_BANK::
     db $cd, $d3, $02, $cd, $41, $03, $cd, $c8, $02
 
+
+; ================================================================================================================
+; Leftover_2C_46B3_CB2
+; -- cross-references, generated from the code --
+; Data: 53 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 53 bytes of code CB2 of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_46B3_CB2::
@@ -297,6 +612,13 @@ Leftover_2C_46B3_CB2::
     db $bf, $02, $3e, $c7, $e0, $40, $3e, $03, $ea, $a0, $c0, $af, $e0, $88, $f1, $e0
     db $fd, $ea, $00, $21, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_46E8_BANK_TEST
+; -- cross-references, generated from the code --
+; Data: 85 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 85 bytes of code BANK_TEST of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_46E8_BANK_TEST::
@@ -307,6 +629,13 @@ Leftover_2C_46E8_BANK_TEST::
     db $e0, $40, $18, $11, $cd, $d3, $02, $3e, $cf, $ea, $cc, $98, $3e, $cb, $ea, $cd
     db $98, $3e, $c1, $e0, $40
 
+
+; ================================================================================================================
+; Leftover_2C_473D_TEST4M
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 72 bytes of code TEST4M of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_473D_TEST4M::
@@ -316,11 +645,25 @@ Leftover_2C_473D_TEST4M::
     db $40, $18, $11, $cd, $d3, $02, $3e, $cf, $ea, $0c, $99, $3e, $cb, $ea, $0d, $99
     db $3e, $c1, $e0, $40, $3e, $ff, $e0, $88
 
+
+; ================================================================================================================
+; Leftover_2C_4785_B_T_END
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code B_T_END of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4785_B_T_END::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4786_MK_SRAM_MENU
+; -- cross-references, generated from the code --
+; Data: 105 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 105 bytes of code MK_SRAM_MENU of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4786_MK_SRAM_MENU::
@@ -332,6 +675,13 @@ Leftover_2C_4786_MK_SRAM_MENU::
     db $22, $e0, $a6, $ea, $d9, $c0, $cd, $34, $04, $cd, $19, $04, $cd, $26, $04, $3e
     db $c7, $e0, $40, $3e, $04, $ea, $a0, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_47EF_SRAM_MENU
+; -- cross-references, generated from the code --
+; Data: 122 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 122 bytes of code SRAM_MENU of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_47EF_SRAM_MENU::
@@ -344,6 +694,13 @@ Leftover_2C_47EF_SRAM_MENU::
     db $18, $0d, $fa, $00, $c0, $fe, $3c, $20, $04, $c6, $30, $18, $02, $d6, $10, $ea
     db $00, $c0, $ea, $04, $c0, $af, $ea, $d9, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4869_VB_SRAM_MENU
+; -- cross-references, generated from the code --
+; Data: 78 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 78 bytes of code VB_SRAM_MENU of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4869_VB_SRAM_MENU::
@@ -353,11 +710,25 @@ Leftover_2C_4869_VB_SRAM_MENU::
     db $ce, $98, $3e, $c7, $ea, $cf, $98, $18, $15, $fe, $03, $20, $11, $3e, $38, $ea
     db $0d, $99, $3e, $39, $ea, $0e, $99, $3e, $3a, $ea, $0f, $99, $18, $00
 
+
+; ================================================================================================================
+; Leftover_2C_48B7_SRAM_VB_END
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code SRAM_VB_END of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_48B7_SRAM_VB_END::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_48B8_SRAM_VERIFY
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 72 bytes of code SRAM_VERIFY of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_48B8_SRAM_VERIFY::
@@ -367,6 +738,13 @@ Leftover_2C_48B8_SRAM_VERIFY::
     db $c0, $20, $ec, $7a, $fe, $0f, $28, $03, $14, $18, $cf, $3e, $01, $ea, $d9, $c0
     db $fb, $c9, $3e, $02, $ea, $d9, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4900_SRAM_WRITE
+; -- cross-references, generated from the code --
+; Data: 56 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 56 bytes of code SRAM_WRITE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4900_SRAM_WRITE::
@@ -375,6 +753,13 @@ Leftover_2C_4900_SRAM_WRITE::
     db $fe, $ff, $20, $01, $05, $7c, $fe, $c0, $20, $f0, $7a, $fe, $0f, $28, $03, $14
     db $18, $d3, $3e, $03, $ea, $d9, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4938_MK_SRAM_DATA
+; -- cross-references, generated from the code --
+; Data: 93 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 93 bytes of code MK_SRAM_DATA of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4938_MK_SRAM_DATA::
@@ -385,6 +770,13 @@ Leftover_2C_4938_MK_SRAM_DATA::
     db $af, $22, $e0, $a6, $cd, $34, $04, $cd, $19, $04, $cd, $26, $04, $3e, $c7, $e0
     db $40, $3e, $05, $ea, $a0, $c0, $f1, $e0, $fd, $ea, $00, $21, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4995_SRAM_DATA_SEL
+; -- cross-references, generated from the code --
+; Data: 86 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 86 bytes of code SRAM_DATA_SEL of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4995_SRAM_DATA_SEL::
@@ -395,6 +787,13 @@ Leftover_2C_4995_SRAM_DATA_SEL::
     db $18, $0d, $fa, $00, $c0, $fe, $35, $20, $04, $c6, $40, $18, $02, $d6, $10, $ea
     db $00, $c0, $ea, $04, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_49EB_KAO_ANIME
+; -- cross-references, generated from the code --
+; Data: 132 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 132 bytes of code KAO_ANIME of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_49EB_KAO_ANIME::
@@ -408,6 +807,13 @@ Leftover_2C_49EB_KAO_ANIME::
     db $08, $18, $08, $fe, $3c, $20, $0c, $0e, $06, $16, $04, $79, $ea, $02, $c0, $7a
     db $ea, $06, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4A6F_MK_SRAM_AGING
+; -- cross-references, generated from the code --
+; Data: 95 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 95 bytes of code MK_SRAM_AGING of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4A6F_MK_SRAM_AGING::
@@ -418,11 +824,25 @@ Leftover_2C_4A6F_MK_SRAM_AGING::
     db $18, $1d, $fe, $55, $20, $05, $21, $26, $0b, $18, $14, $fe, $65, $20, $05, $21
     db $31, $0b, $18, $0b, $fe, $75, $20, $05, $21, $3c, $0b, $18, $02, $18, $0a
 
+
+; ================================================================================================================
+; Leftover_2C_4ACE_PAT_SET
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 10 bytes of code PAT_SET of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4ACE_PAT_SET::
     db $16, $0b, $2a, $02, $03, $15, $7a, $b7, $20, $f8
 
+
+; ================================================================================================================
+; Leftover_2C_4AD8_PAT_END
+; -- cross-references, generated from the code --
+; Data: 56 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 56 bytes of code PAT_END of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4AD8_PAT_END::
@@ -431,31 +851,73 @@ Leftover_2C_4AD8_PAT_END::
     db $e0, $40, $3e, $07, $ea, $a0, $c0, $af, $ea, $db, $c0, $ea, $da, $c0, $ea, $e1
     db $c0, $f1, $e0, $fd, $ea, $00, $21, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4B10_PAT_DEC
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 11 bytes of data PAT_DEC of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_4B10_PAT_DEC::
     db $c4, $c5, $c3, $d2, $c5, $cd, $c5, $ce, $d4, $a0, $a0
 
+
+; ================================================================================================================
+; Leftover_2C_4B1B_PAT_0F
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 11 bytes of data PAT_0F of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_4B1B_PAT_0F::
     db $80, $80, $ab, $80, $80, $ab, $8f, $8f, $ab, $8f, $8f
 
+
+; ================================================================================================================
+; Leftover_2C_4B26_PAT_5A
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 11 bytes of data PAT_5A of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_4B26_PAT_5A::
     db $85, $85, $ab, $85, $85, $ab, $8a, $8a, $ab, $8a, $8a
 
+
+; ================================================================================================================
+; Leftover_2C_4B31_PAT_00
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 11 bytes of data PAT_00 of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_4B31_PAT_00::
     db $c1, $cc, $cc, $a0, $80, $80, $a0, $a0, $a0, $a0, $a0
 
+
+; ================================================================================================================
+; Leftover_2C_4B3C_PAT_FF
+; -- cross-references, generated from the code --
+; Data: 11 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 11 bytes of data PAT_FF of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_4B3C_PAT_FF::
     db $c1, $cc, $cc, $a0, $8f, $8f, $a0, $a0, $a0, $a0, $a0
 
+
+; ================================================================================================================
+; Leftover_2C_4B47_SRAM_AGING
+; -- cross-references, generated from the code --
+; Data: 148 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 148 bytes of code SRAM_AGING of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4B47_SRAM_AGING::
@@ -470,6 +932,13 @@ Leftover_2C_4B47_SRAM_AGING::
     db $22, $22, $7d, $b7, $20, $f3, $7c, $fe, $c0, $20, $ee, $7a, $fe, $0f, $28, $03
     db $14, $18, $df, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4BDB_AGE_DEC
+; -- cross-references, generated from the code --
+; Data: 123 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 123 bytes of code AGE_DEC of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4BDB_AGE_DEC::
@@ -482,6 +951,13 @@ Leftover_2C_4BDB_AGE_DEC::
     db $dd, $c0, $18, $07, $ea, $dc, $c0, $79, $ea, $dd, $c0, $7a, $ea, $de, $c0, $2b
     db $7c, $ea, $df, $c0, $7d, $ea, $e0, $c0, $c3, $c7, $0c
 
+
+; ================================================================================================================
+; Leftover_2C_4C56_AGE_OTHER
+; -- cross-references, generated from the code --
+; Data: 113 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 113 bytes of code AGE_OTHER of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4C56_AGE_OTHER::
@@ -494,6 +970,13 @@ Leftover_2C_4C56_AGE_OTHER::
     db $7a, $ea, $de, $c0, $2b, $7c, $ea, $df, $c0, $7d, $ea, $e0, $c0, $c3, $c7, $0c
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4CC7_AGING_ERROR
+; -- cross-references, generated from the code --
+; Data: 55 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 55 bytes of code AGING_ERROR of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4CC7_AGING_ERROR::
@@ -502,12 +985,26 @@ Leftover_2C_4CC7_AGING_ERROR::
     db $c0, $47, $cd, $fe, $0c, $23, $fa, $dc, $c0, $47, $cd, $fe, $0c, $3e, $c7, $e0
     db $40, $3e, $ff, $ea, $e1, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4CFE_PUT_BYTE
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 19 bytes of code PUT_BYTE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4CFE_PUT_BYTE::
     db $78, $cb, $3f, $cb, $3f, $cb, $3f, $cb, $3f, $c6, $80, $22, $78, $e6, $0f, $c6
     db $80, $22, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4D11_VB_SRAM_AGING
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 48 bytes of code VB_SRAM_AGING of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4D11_VB_SRAM_AGING::
@@ -515,6 +1012,13 @@ Leftover_2C_4D11_VB_SRAM_AGING::
     db $22, $fa, $db, $c0, $e6, $0f, $c6, $80, $22, $fa, $da, $c0, $cb, $3f, $cb, $3f
     db $cb, $3f, $cb, $3f, $c6, $80, $22, $fa, $da, $c0, $e6, $0f, $c6, $80, $22, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4D41_MK_SRAM_DUMP
+; -- cross-references, generated from the code --
+; Data: 71 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 71 bytes of code MK_SRAM_DUMP of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4D41_MK_SRAM_DUMP::
@@ -524,6 +1028,13 @@ Leftover_2C_4D41_MK_SRAM_DUMP::
     db $04, $cd, $26, $04, $3e, $c7, $e0, $40, $3e, $08, $ea, $a0, $c0, $f1, $e0, $fd
     db $ea, $00, $21, $cd, $55, $0e, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4D88_SRAM_DUMP
+; -- cross-references, generated from the code --
+; Data: 167 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 167 bytes of code SRAM_DUMP of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4D88_SRAM_DUMP::
@@ -539,18 +1050,39 @@ Leftover_2C_4D88_SRAM_DUMP::
     db $0e, $18, $13, $fa, $e4, $c0, $fe, $0f, $20, $03, $af, $18, $01, $3c, $ea, $e4
     db $c0, $cd, $55, $0e, $18, $00, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4E2F_PUT_BYTE2
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 19 bytes of code PUT_BYTE2 of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4E2F_PUT_BYTE2::
     db $78, $cb, $3f, $cb, $3f, $cb, $3f, $cb, $3f, $c6, $50, $22, $78, $e6, $0f, $c6
     db $50, $22, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4E42_PUT_BYTE3
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 19 bytes of code PUT_BYTE3 of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4E42_PUT_BYTE3::
     db $78, $cb, $3f, $cb, $3f, $cb, $3f, $cb, $3f, $c6, $60, $22, $78, $e6, $0f, $c6
     db $70, $22, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4E55_DUMP_1MEN
+; -- cross-references, generated from the code --
+; Data: 80 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 80 bytes of code DUMP_1MEN of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4E55_DUMP_1MEN::
@@ -560,6 +1092,13 @@ Leftover_2C_4E55_DUMP_1MEN::
     db $0e, $13, $0d, $79, $b7, $20, $f5, $23, $23, $23, $23, $23, $23, $23, $23, $23
     db $23, $23, $23, $f0, $89, $3d, $e0, $89, $b7, $20, $d7, $3e, $c7, $e0, $40, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4EA5_MAKE_MOVIE
+; -- cross-references, generated from the code --
+; Data: 107 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 107 bytes of code MAKE_MOVIE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4EA5_MAKE_MOVIE::
@@ -571,6 +1110,13 @@ Leftover_2C_4EA5_MAKE_MOVIE::
     db $cd, $19, $04, $cd, $26, $04, $21, $c4, $c0, $af, $22, $3e, $88, $77, $21, $c6
     db $c0, $af, $22, $3e, $d0, $22, $3e, $10, $ea, $00, $40
 
+
+; ================================================================================================================
+; Leftover_2C_4F10_PARA_SET
+; -- cross-references, generated from the code --
+; Data: 102 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 102 bytes of code PARA_SET of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_4F10_PARA_SET::
@@ -582,10 +1128,24 @@ Leftover_2C_4F10_PARA_SET::
     db $3e, $01, $e0, $ff, $3e, $06, $ea, $a0, $c0, $af, $ea, $c2, $c0, $3e, $08, $e0
     db $41, $3e, $c3, $e0, $40, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_4F76_MOVIE_MODE
+; -- cross-references, generated from the code --
+; Data: binary (292 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 292 bytes of code MOVIE_MODE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_4F76_MOVIE_MODE::
     INCBIN "data/bank_2c/Leftover_2C_4F76_MOVIE_MODE.bin" ; $4F76, 292 bytes
+
+; ================================================================================================================
+; Leftover_2C_509A_GET_A_IMMAGE
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 49 bytes of code GET_A_IMMAGE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_509A_GET_A_IMMAGE::
@@ -594,6 +1154,13 @@ Leftover_2C_509A_GET_A_IMMAGE::
     db $c0, $f6, $01, $ea, $00, $a0, $fa, $f7, $c0, $cd, $cb, $10, $fb, $cd, $64, $12
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_50CB_CHANGE_PALETTE
+; -- cross-references, generated from the code --
+; Data: 97 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 97 bytes of code CHANGE_PALETTE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_50CB_CHANGE_PALETTE::
@@ -605,6 +1172,13 @@ Leftover_2C_50CB_CHANGE_PALETTE::
     db $b3, $20, $f4, $c9, $11, $00, $07, $2a, $46, $a8, $22, $1b, $7a, $b3, $20, $f7
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_512C_PUT_BYTE_OBJ
+; -- cross-references, generated from the code --
+; Data: 35 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 35 bytes of data PUT_BYTE_OBJ of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_512C_PUT_BYTE_OBJ::
@@ -612,12 +1186,26 @@ Leftover_2C_512C_PUT_BYTE_OBJ::
     db $3f, $cb, $3f, $22, $af, $22, $3e, $10, $22, $3e, $38, $22, $78, $e6, $0f, $22
     db $af, $22, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_514F_AKARUSA_HYOUJI
+; -- cross-references, generated from the code --
+; Data: 31 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 31 bytes of code AKARUSA_HYOUJI of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_514F_AKARUSA_HYOUJI::
     db $47, $21, $1c, $c0, $3e, $10, $22, $3e, $0c, $22, $78, $cb, $37, $e6, $0f, $22
     db $af, $22, $3e, $10, $22, $3e, $14, $22, $78, $e6, $0f, $22, $af, $22, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_516E_CONTRAST_HYOUJI
+; -- cross-references, generated from the code --
+; Data: 34 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 34 bytes of code CONTRAST_HYOUJI of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_516E_CONTRAST_HYOUJI::
@@ -625,6 +1213,13 @@ Leftover_2C_516E_CONTRAST_HYOUJI::
     db $af, $22, $21, $44, $c0, $3e, $95, $22, $3e, $60, $22, $78, $e6, $0f, $22, $af
     db $22, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5190_BUNKATU_HYOUJI
+; -- cross-references, generated from the code --
+; Data: 34 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 34 bytes of code BUNKATU_HYOUJI of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5190_BUNKATU_HYOUJI::
@@ -632,6 +1227,13 @@ Leftover_2C_5190_BUNKATU_HYOUJI::
     db $af, $22, $21, $48, $c0, $3e, $10, $22, $3e, $98, $22, $78, $e6, $0f, $22, $af
     db $77, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_51B2_TEST_HYOUJI
+; -- cross-references, generated from the code --
+; Data: 92 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 92 bytes of code TEST_HYOUJI of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_51B2_TEST_HYOUJI::
@@ -642,6 +1244,13 @@ Leftover_2C_51B2_TEST_HYOUJI::
     db $3e, $95, $22, $3e, $30, $22, $78, $cb, $37, $e6, $0f, $22, $af, $22, $3e, $95
     db $22, $3e, $38, $22, $78, $e6, $0f, $22, $af, $22, $c9, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_520E_H_BLANK_TX
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 72 bytes of code H_BLANK_TX of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_520E_H_BLANK_TX::
@@ -651,26 +1260,61 @@ Leftover_2C_520E_H_BLANK_TX::
     db $78, $22, $79, $22, $7a, $22, $7b, $22, $7c, $ea, $c5, $c0, $7d, $ea, $c4, $c0
     db $f0, $88, $3d, $e0, $88, $20, $bd, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5256_HBLK
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 14 bytes of code HBLK of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_5256_HBLK::
     db $78, $22, $79, $22, $7a, $22, $7b, $22, $3e, $01, $ea, $c2, $c0, $d9
 
+
+; ================================================================================================================
+; Leftover_2C_5264_WAIT_DONE_VBLNK
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 8 bytes of code WAIT_DONE_VBLNK of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5264_WAIT_DONE_VBLNK::
     db $f0, $44, $fe, $00, $c2, $64, $12, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_526C_TIMER_INT
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 5 bytes of code TIMER_INT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_526C_TIMER_INT::
     db $21, $cf, $c0, $34, $d9
 
+
+; ================================================================================================================
+; Leftover_2C_5271_VB_MOVIE
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 10 bytes of code VB_MOVIE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5271_VB_MOVIE::
     db $cd, $b6, $ff, $fa, $c9, $c0, $e6, $ff, $c8, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_527B_MAKE_CONFIG
+; -- cross-references, generated from the code --
+; Data: 135 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 135 bytes of code MAKE_CONFIG of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_527B_MAKE_CONFIG::
@@ -684,10 +1328,24 @@ Leftover_2C_527B_MAKE_CONFIG::
     db $cd, $26, $04, $3e, $01, $e0, $ff, $3e, $09, $ea, $a0, $c0, $3e, $c3, $e0, $40
     db $af, $ea, $62, $c1, $e0, $88, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5302_CONFIG
+; -- cross-references, generated from the code --
+; Data: binary (514 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 514 bytes of code CONFIG of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5302_CONFIG::
     INCBIN "data/bank_2c/Leftover_2C_5302_CONFIG.bin" ; $5302, 514 bytes
+
+; ================================================================================================================
+; Leftover_2C_5504_VB_CONFIG
+; -- cross-references, generated from the code --
+; Data: 101 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 101 bytes of code VB_CONFIG of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5504_VB_CONFIG::
@@ -699,6 +1357,13 @@ Leftover_2C_5504_VB_CONFIG::
     db $08, $20, $05, $cd, $b8, $16, $18, $09, $fe, $09, $20, $05, $cd, $aa, $16, $18
     db $00, $af, $e0, $88, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5569_CONF_SET_OBJ
+; -- cross-references, generated from the code --
+; Data: 173 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 173 bytes of code CONF_SET_OBJ of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5569_CONF_SET_OBJ::
@@ -714,11 +1379,25 @@ Leftover_2C_5569_CONF_SET_OBJ::
     db $22, $23, $23, $23, $fa, $fd, $c0, $cb, $37, $e6, $0f, $c6, $e0, $22, $23, $23
     db $23, $fa, $fd, $c0, $e6, $0f, $c6, $e0, $22, $23, $23, $23, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5616_DITHER_SET
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code DITHER_SET of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5616_DITHER_SET::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5617_PUT_MODE
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 37 bytes of code PUT_MODE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5617_PUT_MODE::
@@ -726,6 +1405,13 @@ Leftover_2C_5617_PUT_MODE::
     db $18, $f9, $11, $46, $98, $01, $0c, $00, $cd, $bf, $02, $11, $66, $98, $01, $0c
     db $00, $cd, $bf, $02, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_563C_PUT_EDGE
+; -- cross-references, generated from the code --
+; Data: 39 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 39 bytes of code PUT_EDGE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_563C_PUT_EDGE::
@@ -733,6 +1419,13 @@ Leftover_2C_563C_PUT_EDGE::
     db $19, $3d, $18, $f9, $11, $86, $98, $01, $04, $00, $cd, $bf, $02, $11, $a6, $98
     db $01, $04, $00, $cd, $bf, $02, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5663_PUT_VREF
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 37 bytes of code PUT_VREF of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5663_PUT_VREF::
@@ -740,6 +1433,13 @@ Leftover_2C_5663_PUT_VREF::
     db $18, $f9, $11, $c6, $98, $01, $04, $00, $cd, $bf, $02, $11, $e6, $98, $01, $04
     db $00, $cd, $bf, $02, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5688_PUT_ZERO
+; -- cross-references, generated from the code --
+; Data: 34 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 34 bytes of code PUT_ZERO of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5688_PUT_ZERO::
@@ -747,11 +1447,25 @@ Leftover_2C_5688_PUT_ZERO::
     db $06, $99, $01, $0e, $00, $cd, $bf, $02, $11, $26, $99, $01, $0e, $00, $cd, $bf
     db $02, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_56AA_PUT_PALETTE
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 14 bytes of code PUT_PALETTE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_56AA_PUT_PALETTE::
     db $fa, $f7, $c0, $c6, $80, $ea, $06, $9a, $c6, $10, $ea, $26, $9a, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_56B8_PUT_CHG_T
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 65 bytes of code PUT_CHG_T of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_56B8_PUT_CHG_T::
@@ -761,6 +1475,13 @@ Leftover_2C_56B8_PUT_CHG_T::
     db $99, $fa, $fb, $c0, $e6, $0f, $c6, $80, $ea, $c9, $99, $c6, $10, $ea, $e9, $99
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_56F9_PUT_OFS
+; -- cross-references, generated from the code --
+; Data: 54 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 54 bytes of code PUT_OFS of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_56F9_PUT_OFS::
@@ -769,6 +1490,13 @@ Leftover_2C_56F9_PUT_OFS::
     db $99, $c6, $10, $ea, $a7, $99, $fa, $fd, $c0, $e6, $0f, $c6, $80, $ea, $88, $99
     db $c6, $10, $ea, $a8, $99, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_572F_PUT_GAIN
+; -- cross-references, generated from the code --
+; Data: 33 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 33 bytes of code PUT_GAIN of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_572F_PUT_GAIN::
@@ -776,6 +1504,13 @@ Leftover_2C_572F_PUT_GAIN::
     db $99, $fa, $f9, $c0, $e6, $0f, $c6, $80, $ea, $47, $99, $c6, $10, $ea, $67, $99
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5750_PUT_DITH_PAT
+; -- cross-references, generated from the code --
+; Data: 35 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 35 bytes of code PUT_DITH_PAT of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5750_PUT_DITH_PAT::
@@ -783,6 +1518,13 @@ Leftover_2C_5750_PUT_DITH_PAT::
     db $11, $06, $98, $01, $03, $00, $cd, $bf, $02, $11, $26, $98, $01, $03, $00, $cd
     db $bf, $02, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5773_DITH_P0
+; -- cross-references, generated from the code --
+; Data: 72 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 72 bytes of data DITH_P0 of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_5773_DITH_P0::
@@ -792,6 +1534,13 @@ Leftover_2C_5773_DITH_P0::
     db $88, $60, $60, $98, $60, $60, $89, $60, $60, $99, $60, $60, $81, $80, $60, $91
     db $90, $60, $81, $81, $60, $91, $91, $60
 
+
+; ================================================================================================================
+; Leftover_2C_57BB_MODE0
+; -- cross-references, generated from the code --
+; Data: 168 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 168 bytes of data MODE0 of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_57BB_MODE0::
@@ -807,6 +1556,13 @@ Leftover_2C_57BB_MODE0::
     db $00, $01, $02, $03, $04, $20, $21, $22, $60, $60, $60, $60, $10, $11, $12, $13
     db $14, $30, $31, $32, $60, $60, $60, $60
 
+
+; ================================================================================================================
+; Leftover_2C_5863_EDGE0
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 64 bytes of data EDGE0 of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_5863_EDGE0::
@@ -815,6 +1571,13 @@ Leftover_2C_5863_EDGE0::
     db $82, $80, $80, $44, $92, $90, $90, $54, $83, $80, $80, $44, $93, $90, $90, $54
     db $84, $80, $80, $44, $94, $90, $90, $54, $85, $80, $80, $44, $95, $90, $90, $54
 
+
+; ================================================================================================================
+; Leftover_2C_58A3_VREF0
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 64 bytes of data VREF0 of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_58A3_VREF0::
@@ -823,6 +1586,13 @@ Leftover_2C_58A3_VREF0::
     db $82, $42, $80, $43, $92, $52, $90, $53, $82, $42, $85, $43, $92, $52, $95, $53
     db $83, $42, $80, $43, $93, $52, $90, $53, $83, $42, $85, $43, $93, $52, $95, $53
 
+
+; ================================================================================================================
+; Leftover_2C_58E3_ZERO0
+; -- cross-references, generated from the code --
+; Data: 84 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 84 bytes of data ZERO0 of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_58E3_ZERO0::
@@ -833,12 +1603,26 @@ Leftover_2C_58E3_ZERO0::
     db $ae, $af, $0e, $0f, $2c, $2d, $3e, $3f, $56, $57, $58, $59, $bc, $bd, $be, $bf
     db $1e, $1f, $3c, $3d
 
+
+; ================================================================================================================
+; Leftover_2C_5937_REV0
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 24 bytes of data REV0 of the bank 0 of an older build (the build of table $2A); address and name from
 ; symbol table $2A; nothing in this build reads it
 Leftover_2C_5937_REV0::
     db $4e, $4f, $cc, $cd, $ce, $cf, $5e, $5f, $dc, $dd, $de, $df, $cc, $cd, $ce, $cf
     db $60, $60, $dc, $dd, $de, $df, $60, $60
 
+
+; ================================================================================================================
+; Leftover_2C_594F_CONF_OBJ_PAT
+; -- cross-references, generated from the code --
+; Data: 48 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 48 bytes of data CONF_OBJ_PAT of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_594F_CONF_OBJ_PAT::
@@ -846,6 +1630,13 @@ Leftover_2C_594F_CONF_OBJ_PAT::
     db $80, $80, $80, $00, $80, $88, $80, $00, $88, $80, $80, $00, $88, $88, $80, $00
     db $90, $80, $80, $00, $90, $88, $80, $00, $98, $80, $80, $00, $98, $88, $80, $00
 
+
+; ================================================================================================================
+; Leftover_2C_597F_MK_PROTECT
+; -- cross-references, generated from the code --
+; Data: 96 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 96 bytes of code MK_PROTECT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_597F_MK_PROTECT::
@@ -856,6 +1647,13 @@ Leftover_2C_597F_MK_PROTECT::
     db $af, $22, $e0, $a6, $ea, $d9, $c0, $cd, $34, $04, $cd, $19, $04, $cd, $26, $04
     db $3e, $c7, $e0, $40, $3e, $0a, $ea, $a0, $c0, $f1, $e0, $fd, $ea, $00, $21, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_59DF_PROTECT_TEST
+; -- cross-references, generated from the code --
+; Data: 112 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 112 bytes of code PROTECT_TEST of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_59DF_PROTECT_TEST::
@@ -867,6 +1665,13 @@ Leftover_2C_59DF_PROTECT_TEST::
     db $18, $13, $c6, $10, $18, $0f, $fa, $00, $c0, $fe, $3c, $20, $04, $c6, $20, $18
     db $04, $d6, $10, $18, $00, $ea, $00, $c0, $ea, $04, $c0, $af, $ea, $d9, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5A4F_PROT_TEST
+; -- cross-references, generated from the code --
+; Data: 58 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 58 bytes of code PROT_TEST of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5A4F_PROT_TEST::
@@ -875,6 +1680,13 @@ Leftover_2C_5A4F_PROT_TEST::
     db $7e, $b8, $20, $0f, $7a, $fe, $0f, $28, $03, $14, $18, $dc, $3e, $01, $ea, $d9
     db $c0, $fb, $c9, $3e, $02, $ea, $d9, $c0, $fb, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5A89_OFF_TEST
+; -- cross-references, generated from the code --
+; Data: 63 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 63 bytes of code OFF_TEST of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5A89_OFF_TEST::
@@ -883,6 +1695,13 @@ Leftover_2C_5A89_OFF_TEST::
     db $7e, $ee, $ff, $47, $77, $7e, $b8, $20, $0f, $7a, $fe, $0f, $28, $03, $14, $18
     db $dc, $3e, $03, $ea, $d9, $c0, $fb, $c9, $3e, $04, $ea, $d9, $c0, $fb, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5AC8_ON_TEST
+; -- cross-references, generated from the code --
+; Data: 63 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 63 bytes of code ON_TEST of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5AC8_ON_TEST::
@@ -891,6 +1710,13 @@ Leftover_2C_5AC8_ON_TEST::
     db $7e, $47, $ee, $ff, $77, $7e, $b8, $20, $0f, $7a, $fe, $0f, $28, $03, $14, $18
     db $dc, $3e, $05, $ea, $d9, $c0, $fb, $c9, $3e, $06, $ea, $d9, $c0, $fb, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5B07_VB_PROTECT
+; -- cross-references, generated from the code --
+; Data: 125 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 125 bytes of code VB_PROTECT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5B07_VB_PROTECT::
@@ -903,12 +1729,26 @@ Leftover_2C_5B07_VB_PROTECT::
     db $3e, $cf, $ea, $4e, $99, $3e, $cb, $ea, $4f, $99, $18, $10, $fe, $06, $20, $0c
     db $3e, $ce, $ea, $4e, $99, $3e, $c7, $ea, $4f, $99, $18, $00, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5B84_MK_PIC_SAVE
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 24 bytes of code MK_PIC_SAVE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5B84_MK_PIC_SAVE::
     db $3e, $0c, $ea, $a0, $c0, $cd, $c8, $02, $21, $cf, $1c, $11, $00, $c0, $01, $28
     db $00, $cd, $bf, $02, $af, $ea, $cb, $c0
 
+
+; ================================================================================================================
+; Leftover_2C_5B9C_PIC_SAVE
+; -- cross-references, generated from the code --
+; Data: 220 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 220 bytes of code PIC_SAVE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5B9C_PIC_SAVE::
@@ -927,6 +1767,13 @@ Leftover_2C_5B9C_PIC_SAVE::
     db $fa, $cc, $c0, $fe, $00, $20, $02, $3e, $1e, $3d, $ea, $cc, $c0, $cd, $9e, $1c
     db $c9, $f0, $88, $3d, $e0, $88, $b7, $c0, $cd, $a5, $0e, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5C78_PICT_SAVE_GO
+; -- cross-references, generated from the code --
+; Data: 38 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 38 bytes of code PICT_SAVE_GO of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5C78_PICT_SAVE_GO::
@@ -934,6 +1781,13 @@ Leftover_2C_5C78_PICT_SAVE_GO::
     db $11, $00, $b0, $c6, $01, $ea, $00, $40, $3e, $0a, $ea, $00, $00, $cd, $e7, $26
     db $3e, $00, $ea, $00, $00, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5C9E_PUT_BYTE_OBJ2
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 49 bytes of code PUT_BYTE_OBJ2 of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5C9E_PUT_BYTE_OBJ2::
@@ -942,34 +1796,76 @@ Leftover_2C_5C9E_PUT_BYTE_OBJ2::
     db $f0, $89, $22, $af, $22, $3e, $96, $22, $3e, $78, $22, $f0, $88, $22, $af, $22
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5CCF_SAVE_SURU
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 24 bytes of data SAVE_SURU of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_5CCF_SAVE_SURU::
     db $96, $38, $30, $00, $96, $40, $31, $00, $96, $48, $32, $00, $96, $50, $33, $00
     db $96, $58, $34, $00, $96, $60, $35, $00
 
+
+; ================================================================================================================
+; Leftover_2C_5CE7_SAVE_YES
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of data SAVE_YES of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_5CE7_SAVE_YES::
     db $96, $68, $36, $00, $96, $70, $37, $00, $96, $78, $38, $00, $96, $80, $39, $00
 
+
+; ================================================================================================================
+; Leftover_2C_5CF7_SAVE_NO
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of data SAVE_NO of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_5CF7_SAVE_NO::
     db $96, $68, $3a, $00, $96, $70, $3b, $00, $96, $78, $3c, $00, $96, $80, $3d, $00
 
+
+; ================================================================================================================
+; Leftover_2C_5D07_NANBANNI
+; -- cross-references, generated from the code --
+; Data: 20 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 20 bytes of data NANBANNI of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_5D07_NANBANNI::
     db $96, $40, $40, $00, $96, $48, $41, $00, $96, $50, $42, $00, $96, $58, $43, $00
     db $96, $60, $44, $00
 
+
+; ================================================================================================================
+; Leftover_2C_5D1B_SAVESIMASITA
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 24 bytes of data SAVESIMASITA of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_5D1B_SAVESIMASITA::
     db $96, $40, $45, $00, $96, $48, $46, $00, $96, $50, $47, $00, $96, $58, $48, $00
     db $96, $60, $49, $00, $96, $68, $4a, $00
 
+
+; ================================================================================================================
+; Leftover_2C_5D33_MAKE_GALLERY
+; -- cross-references, generated from the code --
+; Data: 124 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 124 bytes of code MAKE_GALLERY of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5D33_MAKE_GALLERY::
@@ -982,6 +1878,13 @@ Leftover_2C_5D33_MAKE_GALLERY::
     db $04, $3e, $01, $ea, $c9, $c0, $3e, $01, $e0, $ff, $af, $ea, $c2, $c0, $3e, $08
     db $e0, $41, $3e, $0d, $ea, $a0, $c0, $3e, $c3, $e0, $40, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5DAF_GALLERY_MODE
+; -- cross-references, generated from the code --
+; Data: 131 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 131 bytes of code GALLERY_MODE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5DAF_GALLERY_MODE::
@@ -995,16 +1898,37 @@ Leftover_2C_5DAF_GALLERY_MODE::
     db $b0, $c6, $01, $ea, $00, $40, $21, $c6, $c0, $af, $22, $7a, $22, $3e, $01, $ea
     db $cd, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5E32_PUT_PICTURE
+; -- cross-references, generated from the code --
+; Data: 15 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 15 bytes of code PUT_PICTURE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_5E32_PUT_PICTURE::
     db $fa, $c5, $c0, $d6, $96, $30, $04, $cd, $42, $1e, $c9, $af, $ea, $cd, $c0
 
+
+; ================================================================================================================
+; Leftover_2C_5E41_TENSOU_END
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code TENSOU_END of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_5E41_TENSOU_END::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5E42_H_BLANK_TX2
+; -- cross-references, generated from the code --
+; Data: 84 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 84 bytes of code H_BLANK_TX2 of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5E42_H_BLANK_TX2::
@@ -1015,6 +1939,13 @@ Leftover_2C_5E42_H_BLANK_TX2::
     db $ea, $c4, $c0, $f0, $88, $3d, $e0, $88, $20, $c5, $3e, $01, $e0, $ff, $fb, $f0
     db $44, $e0, $8b, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5E96_GALLERY_OBJ_SET
+; -- cross-references, generated from the code --
+; Data: 53 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 53 bytes of code GALLERY_OBJ_SET of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5E96_GALLERY_OBJ_SET::
@@ -1023,6 +1954,13 @@ Leftover_2C_5E96_GALLERY_OBJ_SET::
     db $22, $3e, $30, $22, $f0, $89, $22, $af, $22, $3e, $10, $22, $3e, $38, $22, $f0
     db $88, $22, $af, $22, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5ECB_VB_GALLERY
+; -- cross-references, generated from the code --
+; Data: 252 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 252 bytes of code VB_GALLERY of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5ECB_VB_GALLERY::
@@ -1043,6 +1981,13 @@ Leftover_2C_5ECB_VB_GALLERY::
     db $2a, $02, $0c, $2a, $02, $0c, $79, $82, $20, $01, $04, $78, $ea, $c5, $c0, $79
     db $ea, $c4, $c0, $7c, $ea, $c7, $c0, $7d, $ea, $c6, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_5FC7_PRINT_GO_GO
+; -- cross-references, generated from the code --
+; Data: 67 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 67 bytes of code PRINT_GO_GO of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_5FC7_PRINT_GO_GO::
@@ -1052,23 +1997,51 @@ Leftover_2C_5FC7_PRINT_GO_GO::
     db $ea, $3b, $c3, $cd, $85, $2d, $fe, $ff, $28, $09, $fe, $f0, $28, $05, $cd, $64
     db $12, $18, $f0
 
+
+; ================================================================================================================
+; Leftover_2C_600A_MY_PRINT_END
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code MY_PRINT_END of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_600A_MY_PRINT_END::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_600B_SIOWATCHDOG2
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 19 bytes of code SIOWATCHDOG2 of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_600B_SIOWATCHDOG2::
     db $fa, $6c, $c3, $a7, $c0, $21, $6f, $c3, $34, $7e, $fe, $06, $d8, $af, $77, $cd
     db $e9, $2e, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_601E_TENSOU_YOKO
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 32 bytes of code TENSOU_YOKO of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_601E_TENSOU_YOKO::
     db $fa, $c3, $c0, $f5, $3e, $00, $ea, $c3, $c0, $ea, $00, $40, $21, $00, $a7, $11
     db $00, $d7, $01, $00, $07, $cd, $e7, $26, $f1, $ea, $c3, $c0, $ea, $00, $40, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_603E_TENSOU_TATE
+; -- cross-references, generated from the code --
+; Data: 188 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 188 bytes of code TENSOU_TATE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_603E_TENSOU_TATE::
@@ -1085,10 +2058,24 @@ Leftover_2C_603E_TENSOU_TATE::
     db $00, $dc, $01, $80, $00, $cd, $bf, $02, $21, $00, $ad, $11, $00, $dd, $01, $80
     db $00, $cd, $bf, $02, $f1, $ea, $c3, $c0, $ea, $00, $40, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_60FA_MIRROR_MODE
+; -- cross-references, generated from the code --
+; Data: binary (290 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 290 bytes of code MIRROR_MODE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_60FA_MIRROR_MODE::
     INCBIN "data/bank_2c/Leftover_2C_60FA_MIRROR_MODE.bin" ; $60FA, 290 bytes
+
+; ================================================================================================================
+; Leftover_2C_621C_MIRROR_LINE
+; -- cross-references, generated from the code --
+; Data: 78 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 78 bytes of code MIRROR_LINE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_621C_MIRROR_LINE::
@@ -1098,6 +2085,13 @@ Leftover_2C_621C_MIRROR_LINE::
     db $22, $3e, $10, $e0, $8b, $cd, $6a, $22, $01, $80, $00, $62, $6b, $09, $54, $5d
     db $f0, $88, $67, $f0, $89, $6f, $09, $7c, $e0, $88, $7d, $e0, $89, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_626A_MIRROR_CHR
+; -- cross-references, generated from the code --
+; Data: 39 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 39 bytes of code MIRROR_CHR of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_626A_MIRROR_CHR::
@@ -1105,11 +2099,25 @@ Leftover_2C_626A_MIRROR_CHR::
     db $7d, $e0, $89, $cd, $91, $22, $62, $6b, $f0, $8b, $85, $6f, $78, $77, $13, $f0
     db $8a, $3d, $e0, $8a, $20, $de, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6291_NARABEKAE
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 6 bytes of code NARABEKAE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_6291_NARABEKAE::
     db $26, $3d, $68, $7e, $47, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6297_MABIKI_MODE
+; -- cross-references, generated from the code --
+; Data: 213 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 213 bytes of code MABIKI_MODE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_6297_MABIKI_MODE::
@@ -1128,6 +2136,13 @@ Leftover_2C_6297_MABIKI_MODE::
     db $e5, $62, $6b, $01, $78, $00, $09, $54, $5d, $e1, $c3, $ae, $22, $f1, $ea, $c3
     db $c0, $ea, $00, $40, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_636C_MABIKI_BYTE
+; -- cross-references, generated from the code --
+; Data: 94 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 94 bytes of code MABIKI_BYTE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_636C_MABIKI_BYTE::
@@ -1138,6 +2153,13 @@ Leftover_2C_636C_MABIKI_BYTE::
     db $80, $00, $09, $77, $01, $80, $f8, $09, $54, $5d, $e1, $c9, $01, $80, $07, $09
     db $77, $01, $80, $00, $09, $77, $01, $80, $f7, $09, $54, $5d, $e1, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_63CA_MABIKI_MODE2
+; -- cross-references, generated from the code --
+; Data: 253 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 253 bytes of code MABIKI_MODE2 of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_63CA_MABIKI_MODE2::
@@ -1158,6 +2180,13 @@ Leftover_2C_63CA_MABIKI_MODE2::
     db $bf, $c0, $3d, $28, $10, $ea, $bf, $c0, $e5, $62, $6b, $01, $78, $00, $09, $54
     db $5d, $e1, $c3, $09, $24, $f1, $ea, $c3, $c0, $ea, $00, $40, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_64C7_MABIKI_BYTE2
+; -- cross-references, generated from the code --
+; Data: 51 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 51 bytes of code MABIKI_BYTE2 of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_64C7_MABIKI_BYTE2::
@@ -1166,6 +2195,13 @@ Leftover_2C_64C7_MABIKI_BYTE2::
     db $89, $07, $cb, $10, $07, $07, $cb, $10, $07, $07, $cb, $10, $07, $07, $cb, $10
     db $78, $12, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_64FA_TATE_NOBASI_MODE
+; -- cross-references, generated from the code --
+; Data: 59 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 59 bytes of code TATE_NOBASI_MODE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_64FA_TATE_NOBASI_MODE::
@@ -1174,6 +2210,13 @@ Leftover_2C_64FA_TATE_NOBASI_MODE::
     db $e0, $89, $20, $f6, $e5, $21, $00, $01, $19, $54, $5d, $e1, $f0, $8a, $3d, $e0
     db $8a, $20, $e3, $f1, $ea, $c3, $c0, $ea, $00, $40, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6535_TN_CHARACTER
+; -- cross-references, generated from the code --
+; Data: 71 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 71 bytes of code TN_CHARACTER of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_6535_TN_CHARACTER::
@@ -1183,6 +2226,13 @@ Leftover_2C_6535_TN_CHARACTER::
     db $13, $78, $12, $13, $79, $12, $13, $f0, $88, $3d, $e0, $88, $20, $e9, $e5, $21
     db $00, $ff, $19, $54, $5d, $e1, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_657C_YOKO_NOBASI_MODE
+; -- cross-references, generated from the code --
+; Data: 57 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 57 bytes of code YOKO_NOBASI_MODE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_657C_YOKO_NOBASI_MODE::
@@ -1191,12 +2241,26 @@ Leftover_2C_657C_YOKO_NOBASI_MODE::
     db $e0, $89, $20, $f6, $d5, $11, $80, $00, $19, $d1, $f0, $8a, $3d, $e0, $8a, $20
     db $e5, $f1, $ea, $c3, $c0, $ea, $00, $40, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_65B5_YN_CHARACTER
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 23 bytes of code YN_CHARACTER of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_65B5_YN_CHARACTER::
     db $3e, $10, $e0, $88, $cd, $cc, $25, $f0, $88, $3d, $e0, $88, $20, $f6, $e5, $21
     db $10, $00, $19, $54, $5d, $e1, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_65CC_YN_BYTE
+; -- cross-references, generated from the code --
+; Data: 79 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 79 bytes of code YN_BYTE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_65CC_YN_BYTE::
@@ -1206,6 +2270,13 @@ Leftover_2C_65CC_YN_BYTE::
     db $cb, $15, $cb, $11, $cb, $14, $cb, $11, $cb, $15, $cb, $11, $cb, $14, $cb, $11
     db $cb, $15, $cb, $11, $78, $12, $21, $10, $00, $19, $79, $77, $13, $e1, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_661B_KAKUDAI_MODE
+; -- cross-references, generated from the code --
+; Data: 65 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 65 bytes of code KAKUDAI_MODE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_661B_KAKUDAI_MODE::
@@ -1215,6 +2286,13 @@ Leftover_2C_661B_KAKUDAI_MODE::
     db $5d, $e1, $f0, $8a, $3d, $e0, $8a, $20, $dd, $f1, $ea, $c3, $c0, $ea, $00, $40
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_665C_KD_CHARACTER
+; -- cross-references, generated from the code --
+; Data: 55 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 55 bytes of code KD_CHARACTER of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_665C_KD_CHARACTER::
@@ -1223,6 +2301,13 @@ Leftover_2C_665C_KD_CHARACTER::
     db $93, $26, $1b, $cd, $93, $26, $13, $f0, $88, $3d, $e0, $88, $20, $f1, $e5, $21
     db $10, $ff, $19, $54, $5d, $e1, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6693_KD_BYTE
+; -- cross-references, generated from the code --
+; Data: 84 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 84 bytes of code KD_BYTE of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_6693_KD_BYTE::
@@ -1233,10 +2318,24 @@ Leftover_2C_6693_KD_BYTE::
     db $cb, $15, $cb, $11, $78, $12, $13, $13, $12, $21, $0e, $00, $19, $79, $77, $23
     db $23, $77, $e1, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_66E7_DATA_MOV_F
+; -- cross-references, generated from the code --
+; Data: binary (774 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 774 bytes of code DATA_MOV_F of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_66E7_DATA_MOV_F::
     INCBIN "data/bank_2c/Leftover_2C_66E7_DATA_MOV_F.bin" ; $66E7, 774 bytes
+
+; ================================================================================================================
+; Leftover_2C_69ED_MAKE_EMI
+; -- cross-references, generated from the code --
+; Data: 115 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 115 bytes of code MAKE_EMI of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_69ED_MAKE_EMI::
@@ -1249,6 +2348,13 @@ Leftover_2C_69ED_MAKE_EMI::
     db $40, $3e, $58, $ea, $d5, $c0, $3e, $5d, $ea, $d6, $c0, $af, $ea, $d7, $c0, $ea
     db $d4, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6A60_EMI_MAIN
+; -- cross-references, generated from the code --
+; Data: 39 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 39 bytes of code EMI_MAIN of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_6A60_EMI_MAIN::
@@ -1256,28 +2362,63 @@ Leftover_2C_6A60_EMI_MAIN::
     db $d4, $c0, $fe, $02, $28, $11, $cd, $9a, $2a, $cd, $aa, $2a, $fa, $d7, $c0, $a7
     db $c8, $3e, $02, $ea, $d4, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6A87_N_TU_SIN
+; -- cross-references, generated from the code --
+; Data: 19 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 19 bytes of code N_TU_SIN of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_6A87_N_TU_SIN::
     db $fa, $d7, $c0, $a7, $c8, $cd, $b8, $2a, $fa, $d7, $c0, $fe, $02, $c0, $3e, $81
     db $e0, $02, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6A9A_N_KEY_INPUT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of code N_KEY_INPUT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_6A9A_N_KEY_INPUT::
     db $f0, $81, $cb, $47, $20, $01, $c9, $3e, $00, $e0, $01, $3e, $81, $e0, $02, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6AAA_N_OBJ_HYOUJI
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 14 bytes of code N_OBJ_HYOUJI of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_6AAA_N_OBJ_HYOUJI::
     db $21, $00, $c0, $3e, $54, $22, $3e, $50, $22, $3e, $00, $22, $77, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6AB8_N_OBJ_HYOUJI2
+; -- cross-references, generated from the code --
+; Data: 29 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 29 bytes of code N_OBJ_HYOUJI2 of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_6AB8_N_OBJ_HYOUJI2::
     db $21, $02, $c0, $fa, $dd, $c0, $cb, $3f, $cb, $3f, $cb, $3f, $cb, $3f, $22, $23
     db $3e, $54, $22, $3e, $58, $22, $fa, $dd, $c0, $e6, $0f, $22, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6AD5_SIOINT
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 23 bytes of code SIOINT of the printer library of an older build, the Japanese Prn_SerialIrq (00:0F16,
 ; exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never runs (typed
 ; data)
@@ -1285,6 +2426,13 @@ Leftover_2C_6AD5_SIOINT::
     db $f5, $f0, $02, $cb, $7f, $20, $0e, $c5, $d5, $e5, $3e, $01, $ea, $5b, $c3, $cd
     db $0b, $2b, $e1, $d1, $c1, $f1, $d9
 
+
+; ================================================================================================================
+; Leftover_2C_6AEC_SIOWATCHDOG
+; -- cross-references, generated from the code --
+; Data: 31 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 31 bytes of code SIOWATCHDOG of the printer library of an older build, the Japanese Prn_VBlankPoll
 ; (00:0F2D, near match, instruction ratio 0.97); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1292,6 +2440,13 @@ Leftover_2C_6AEC_SIOWATCHDOG::
     db $fa, $3e, $c3, $fe, $01, $c0, $fa, $58, $c3, $fe, $ff, $c8, $fa, $6c, $c3, $a7
     db $c0, $21, $6f, $c3, $34, $7e, $fe, $06, $d8, $af, $77, $cd, $e9, $2e, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6B0B_SIOPROC
+; -- cross-references, generated from the code --
+; Data: 62 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 62 bytes of code SIOPROC of the printer library of an older build, the Japanese Prn_SerialStep
 ; (00:176F, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1301,6 +2456,13 @@ Leftover_2C_6B0B_SIOPROC::
     db $17, $fa, $42, $c3, $a7, $28, $11, $fa, $43, $c3, $fe, $02, $28, $05, $cd, $28
     db $2c, $18, $08, $cd, $3f, $2c, $18, $03, $cd, $6e, $2b, $c3, $a1, $2c
 
+
+; ================================================================================================================
+; Leftover_2C_6B49_PREAMBLETRANS
+; -- cross-references, generated from the code --
+; Data: 37 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 37 bytes of code PREAMBLETRANS of the printer library of an older build, the Japanese Prn_SendSyncByte
 ; (00:17AD, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1309,6 +2471,13 @@ Leftover_2C_6B49_PREAMBLETRANS::
     db $e0, $02, $3e, $81, $e0, $02, $fa, $4a, $c3, $fe, $02, $c0, $af, $ea, $4a, $c3
     db $3c, $ea, $40, $c3, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6B6E_TRANSMIT
+; -- cross-references, generated from the code --
+; Data: 142 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 142 bytes of code TRANSMIT of the printer library of an older build, the Japanese Prn_SendPacketByte
 ; (00:17D2, near match, instruction ratio 0.95); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1323,16 +2492,37 @@ Leftover_2C_6B6E_TRANSMIT::
     db $c3, $fa, $50, $c3, $ea, $4c, $c3, $fa, $51, $c3, $ea, $4d, $c3, $fa, $48, $c3
     db $ea, $44, $c3, $fa, $49, $c3, $ea, $45, $c3, $c9, $cd, $0f, $2c, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6BFC_SETENDOFTRANS
+; -- cross-references, generated from the code --
+; Data: 6 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 6 bytes of code SETENDOFTRANS of the printer library of an older build, no Japanese counterpart of 0.8
 ; or more; address and name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_6BFC_SETENDOFTRANS::
     db $fa, $5a, $c3, $ea, $59, $c3
 
+
+; ================================================================================================================
+; Leftover_2C_6C02_SETENDOFTRANS_DATA
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 13 bytes of code SETENDOFTRANS_DATA of the printer library of an older build, no Japanese counterpart
 ; of 0.8 or more; address and name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_6C02_SETENDOFTRANS_DATA::
     db $3e, $07, $ea, $3e, $c3, $3e, $01, $ea, $56, $c3, $cd, $07, $2d
 
+
+; ================================================================================================================
+; Leftover_2C_6C0F_FORRETRY_DATATRANS
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 25 bytes of code FORRETRY_DATATRANS of the printer library of an older build, the Japanese
 ; Prn_RestoreHeaderPtr (00:1873, exact match, instruction ratio 1.00); address and name from symbol table $2A; code
 ; that this build never runs (typed data)
@@ -1340,6 +2530,13 @@ Leftover_2C_6C0F_FORRETRY_DATATRANS::
     db $fa, $46, $c3, $ea, $44, $c3, $fa, $47, $c3, $ea, $45, $c3, $fa, $4e, $c3, $ea
     db $4c, $c3, $fa, $4f, $c3, $ea, $4d, $c3, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6C28_TRANSCHECKSUM
+; -- cross-references, generated from the code --
+; Data: 23 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 23 bytes of code TRANSCHECKSUM of the printer library of an older build, the Japanese
 ; Prn_SendChecksumByte (00:188C, exact match, instruction ratio 1.00); address and name from symbol table $2A; code
 ; that this build never runs (typed data)
@@ -1347,6 +2544,13 @@ Leftover_2C_6C28_TRANSCHECKSUM::
     db $4f, $06, $00, $21, $54, $c3, $09, $7e, $e0, $01, $3e, $01, $e0, $02, $3e, $81
     db $e0, $02, $21, $43, $c3, $34, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6C3F_TRANSDUMMY
+; -- cross-references, generated from the code --
+; Data: 26 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 26 bytes of code TRANSDUMMY of the printer library of an older build, the Japanese Prn_SendTrailerByte
 ; (00:18A3, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1354,6 +2558,13 @@ Leftover_2C_6C3F_TRANSDUMMY::
     db $f0, $01, $ea, $59, $c3, $af, $e0, $01, $3e, $01, $e0, $02, $3e, $81, $e0, $02
     db $21, $57, $c3, $34, $7e, $fe, $02, $28, $aa, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6C59_GETPRINTERSTATUS
+; -- cross-references, generated from the code --
+; Data: 68 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 68 bytes of code GETPRINTERSTATUS of the printer library of an older build, the Japanese
 ; Prn_ReceiveStatus (00:18BD, near match, instruction ratio 0.90); address and name from symbol table $2A; code that
 ; this build never runs (typed data)
@@ -1364,21 +2575,49 @@ Leftover_2C_6C59_GETPRINTERSTATUS::
     db $01, $20, $03, $ea, $3e, $c3, $3c, $ea, $56, $c3, $fa, $5d, $c3, $a7, $20, $04
     db $af, $ea, $6c, $c3
 
+
+; ================================================================================================================
+; Leftover_2C_6C9D_SIOFORCEEND
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code SIOFORCEEND of the printer library of an older build, too short to pair with a Japanese
 ; routine; address and name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_6C9D_SIOFORCEEND::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6C9E_SIOERRORRET
+; -- cross-references, generated from the code --
+; Data: 3 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 3 bytes of code SIOERRORRET of the printer library of an older build, too short to pair with a Japanese
 ; routine; address and name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_6C9E_SIOERRORRET::
     db $af, $e0, $02
 
+
+; ================================================================================================================
+; Leftover_2C_6CA1_SIOINTRET
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 1 bytes of code SIOINTRET of the printer library of an older build, too short to pair with a Japanese
 ; routine; address and name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_6CA1_SIOINTRET::
     db $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6CA2_PRINT_PICTURE_MAKE
+; -- cross-references, generated from the code --
+; Data: 62 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 62 bytes of code PRINT_PICTURE_MAKE of the printer library of an older build, no Japanese counterpart
 ; of 0.8 or more; address and name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_6CA2_PRINT_PICTURE_MAKE::
@@ -1387,11 +2626,25 @@ Leftover_2C_6CA2_PRINT_PICTURE_MAKE::
     db $06, $01, $cd, $cc, $2c, $21, $00, $80, $06, $05, $0e, $00, $2a, $12, $13, $0d
     db $20, $fa, $e5, $21, $40, $00, $19, $5d, $54, $e1, $05, $20, $ed, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6CE0_SIOHIBERNATE
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 5 bytes of code SIOHIBERNATE of the printer library of an older build, too short to pair with a
 ; Japanese routine; address and name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_6CE0_SIOHIBERNATE::
     db $af, $e0, $02, $e0, $01
 
+
+; ================================================================================================================
+; Leftover_2C_6CE5_SIOINITIALIZE
+; -- cross-references, generated from the code --
+; Data: 24 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 24 bytes of code SIOINITIALIZE of the printer library of an older build, the Japanese Prn_EngineStop
 ; (00:1914, near match, instruction ratio 0.90); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1399,12 +2652,26 @@ Leftover_2C_6CE5_SIOINITIALIZE::
     db $af, $e0, $01, $e0, $02, $ea, $3e, $c3, $3d, $ea, $58, $c3, $ea, $59, $c3, $3e
     db $80, $ea, $38, $c3, $cd, $fd, $2c, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6CFD_SIOFLAGINIT
+; -- cross-references, generated from the code --
+; Data: 10 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 10 bytes of code SIOFLAGINIT of the printer library of an older build, the Japanese Prn_ClearTxFlags
 ; (00:1927, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
 Leftover_2C_6CFD_SIOFLAGINIT::
     db $af, $ea, $56, $c3, $ea, $5b, $c3, $ea, $6c, $c3
 
+
+; ================================================================================================================
+; Leftover_2C_6D07_CLEARFLAGS
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 32 bytes of code CLEARFLAGS of the printer library of an older build, the Japanese Prn_ResetPacketState
 ; (00:1931, near match, instruction ratio 0.96); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1412,6 +2679,13 @@ Leftover_2C_6D07_CLEARFLAGS::
     db $af, $ea, $40, $c3, $ea, $41, $c3, $ea, $42, $c3, $ea, $43, $c3, $ea, $57, $c3
     db $ea, $54, $c3, $ea, $55, $c3, $ea, $4a, $c3, $ea, $4b, $c3, $ea, $6d, $c3, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6D27_CONNECTPRN
+; -- cross-references, generated from the code --
+; Data: 27 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 27 bytes of code CONNECTPRN of the printer library of an older build, the Japanese Prn_SendInit
 ; (00:1954, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1419,6 +2693,13 @@ Leftover_2C_6D27_CONNECTPRN::
     db $fa, $6c, $c3, $a7, $28, $04, $cd, $42, $2d, $d0, $fa, $3f, $c3, $fe, $01, $20
     db $04, $cd, $42, $2d, $d0, $cd, $62, $2f, $c3, $25, $30
 
+
+; ================================================================================================================
+; Leftover_2C_6D42_CHECKENDOFTRANS
+; -- cross-references, generated from the code --
+; Data: 67 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 67 bytes of code CHECKENDOFTRANS of the printer library of an older build, the Japanese Prn_CheckTxDone
 ; (00:196F, near match, instruction ratio 0.81); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1429,6 +2710,13 @@ Leftover_2C_6D42_CHECKENDOFTRANS::
     db $0c, $37, $c9, $af, $ea, $3f, $c3, $3d, $3c, $ea, $3e, $c3, $3d, $a7, $c9, $af
     db $3e, $f0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6D85_INSTRUCTPRN
+; -- cross-references, generated from the code --
+; Data: 51 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 51 bytes of code INSTRUCTPRN of the printer library of an older build, the Japanese Prn_SendPrint
 ; (00:19B2, near match, instruction ratio 0.94); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1438,6 +2726,13 @@ Leftover_2C_6D85_INSTRUCTPRN::
     db $02, $20, $04, $cd, $42, $2d, $d0, $fa, $58, $c3, $fe, $ff, $c8, $cd, $6f, $2f
     db $c3, $25, $30
 
+
+; ================================================================================================================
+; Leftover_2C_6DB8_DATATRANSPRN
+; -- cross-references, generated from the code --
+; Data: 254 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 254 bytes of code DATATRANSPRN of the printer library of an older build, no Japanese counterpart of 0.8
 ; or more; address and name from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_6DB8_DATATRANSPRN::
@@ -1458,6 +2753,13 @@ Leftover_2C_6DB8_DATATRANSPRN::
     db $fa, $51, $c3, $67, $c3, $1f, $2e, $f5, $3e, $01, $ea, $6d, $c3, $f1, $f5, $af
     db $ea, $5d, $c3, $ea, $6c, $c3, $f1, $c9, $cd, $17, $30, $c3, $25, $30
 
+
+; ================================================================================================================
+; Leftover_2C_6EB6_BREAKPRN
+; -- cross-references, generated from the code --
+; Data: 51 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 51 bytes of code BREAKPRN of the printer library of an older build, the Japanese Prn_SendBreak_Dead
 ; (00:1AEB, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1467,6 +2769,13 @@ Leftover_2C_6EB6_BREAKPRN::
     db $04, $20, $04, $cd, $42, $2d, $d0, $fa, $58, $c3, $fe, $ff, $c8, $cd, $fd, $2f
     db $c3, $25, $30
 
+
+; ================================================================================================================
+; Leftover_2C_6EE9_NULTRANSPRN
+; -- cross-references, generated from the code --
+; Data: 40 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 40 bytes of code NULTRANSPRN of the printer library of an older build, the Japanese Prn_SendInquiry
 ; (00:1B1E, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1475,6 +2784,13 @@ Leftover_2C_6EE9_NULTRANSPRN::
     db $f0, $c9, $fa, $6c, $c3, $a7, $28, $04, $cd, $42, $2d, $d0, $fa, $58, $c3, $fe
     db $ff, $c8, $cd, $0a, $30, $c3, $25, $30
 
+
+; ================================================================================================================
+; Leftover_2C_6F11_INITDATATRANS
+; -- cross-references, generated from the code --
+; Data: 43 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 43 bytes of code INITDATATRANS of the printer library of an older build, the Japanese Prn_QueuePacket
 ; (00:1B46, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1483,44 +2799,100 @@ Leftover_2C_6F11_INITDATATRANS::
     db $4d, $c3, $ea, $4f, $c3, $79, $ea, $44, $c3, $ea, $46, $c3, $78, $ea, $45, $c3
     db $ea, $47, $c3, $af, $ea, $56, $c3, $cd, $07, $2d, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6F3C_PREAMBLEDATA
+; -- cross-references, generated from the code --
+; Data: 2 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 2 bytes of data PREAMBLEDATA of the printer library of an older build, the Japanese Prn_SyncBytes
 ; (00:1B71, exact match, instruction ratio 1.00); address and name from symbol table $2A; nothing in this build reads
 ; it
 Leftover_2C_6F3C_PREAMBLEDATA::
     db $88, $33
 
+
+; ================================================================================================================
+; Leftover_2C_6F3E_PACKET1
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 8 bytes of data PACKET1 of the printer library of an older build, the Japanese Prn_PktInit (00:1B73,
 ; exact match, instruction ratio 1.00); address and name from symbol table $2A; nothing in this build reads it
 Leftover_2C_6F3E_PACKET1::
     db $01, $00, $00, $00, $01, $00, $00, $00
 
+
+; ================================================================================================================
+; Leftover_2C_6F46_PACKET2
+; -- cross-references, generated from the code --
+; Data: 4 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 4 bytes of data PACKET2 of the printer library of an older build, the Japanese Prn_PktPrintHdr
 ; (00:1B7B, exact match, instruction ratio 1.00); address and name from symbol table $2A; nothing in this build reads
 ; it
 Leftover_2C_6F46_PACKET2::
     db $02, $00, $04, $00
 
+
+; ================================================================================================================
+; Leftover_2C_6F4A_PACKET6
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 8 bytes of data PACKET6 of the printer library of an older build, the Japanese Prn_PktDataEnd (00:1B7F,
 ; exact match, instruction ratio 1.00); address and name from symbol table $2A; nothing in this build reads it
 Leftover_2C_6F4A_PACKET6::
     db $04, $00, $00, $00, $04, $00, $00, $00
 
+
+; ================================================================================================================
+; Leftover_2C_6F52_PACKET4
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 8 bytes of data PACKET4 of the printer library of an older build, the Japanese Prn_PktBreak (00:1B87,
 ; exact match, instruction ratio 1.00); address and name from symbol table $2A; nothing in this build reads it
 Leftover_2C_6F52_PACKET4::
     db $08, $00, $00, $00, $08, $00, $00, $00
 
+
+; ================================================================================================================
+; Leftover_2C_6F5A_PACKET5
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 8 bytes of data PACKET5 of the printer library of an older build, the Japanese Prn_PktInquiry (00:1B8F,
 ; exact match, instruction ratio 1.00); address and name from symbol table $2A; nothing in this build reads it
 Leftover_2C_6F5A_PACKET5::
     db $0f, $00, $00, $00, $0f, $00, $00, $00
 
+
+; ================================================================================================================
+; Leftover_2C_6F62_PREPAREPACKET1
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 13 bytes of code PREPAREPACKET1 of the printer library of an older build, the Japanese Prn_QueueInit
 ; (00:1B97, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
 Leftover_2C_6F62_PREPAREPACKET1::
     db $3e, $01, $16, $00, $21, $3e, $2f, $01, $08, $00, $c3, $11, $2f
 
+
+; ================================================================================================================
+; Leftover_2C_6F6F_PREPAREPACKET2
+; -- cross-references, generated from the code --
+; Data: 90 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 90 bytes of code PREPAREPACKET2 of the printer library of an older build, the Japanese Prn_QueuePrint
 ; (00:1BA4, near match, instruction ratio 0.83); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1532,6 +2904,13 @@ Leftover_2C_6F6F_PREPAREPACKET2::
     db $cd, $c2, $2f, $7b, $ea, $66, $c3, $7a, $ea, $67, $c3, $af, $ea, $68, $c3, $ea
     db $69, $c3, $c9, $83, $5f, $7a, $ce, $00, $57, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6FC9_PREPAREPACKET3
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 52 bytes of code PREPAREPACKET3 of the printer library of an older build, the Japanese Prn_QueueData
 ; (00:1BFB, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
@@ -1541,24 +2920,52 @@ Leftover_2C_6FC9_PREPAREPACKET3::
     db $2f, $ea, $5e, $c3, $fa, $3d, $c3, $ea, $5f, $c3, $c1, $79, $ea, $60, $c3, $78
     db $ea, $61, $c3, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_6FFD_PREPAREPACKET4
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 13 bytes of code PREPAREPACKET4 of the printer library of an older build, the Japanese Prn_QueueInit
 ; (00:1B97, near match, instruction ratio 0.80); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
 Leftover_2C_6FFD_PREPAREPACKET4::
     db $3e, $04, $16, $00, $21, $52, $2f, $01, $08, $00, $c3, $11, $2f
 
+
+; ================================================================================================================
+; Leftover_2C_700A_PREPAREPACKET5
+; -- cross-references, generated from the code --
+; Data: 13 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 13 bytes of code PREPAREPACKET5 of the printer library of an older build, the Japanese Prn_QueueInquiry
 ; (00:1C3C, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
 Leftover_2C_700A_PREPAREPACKET5::
     db $3e, $05, $16, $00, $21, $5a, $2f, $01, $08, $00, $c3, $11, $2f
 
+
+; ================================================================================================================
+; Leftover_2C_7017_PREPAREPACKET6
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 14 bytes of code PREPAREPACKET6 of the printer library of an older build, the Japanese Prn_QueueDataEnd
 ; (00:1C49, near match, instruction ratio 0.91); address and name from symbol table $2A; code that this build never
 ; runs (typed data)
 Leftover_2C_7017_PREPAREPACKET6::
     db $3e, $06, $16, $01, $21, $4a, $2f, $01, $08, $00, $c3, $11, $2f, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_7025_STARTSTRINGTRANS
+; -- cross-references, generated from the code --
+; Data: 60 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 60 bytes of code STARTSTRINGTRANS of the printer library of an older build, the Japanese
 ; Prn_StartTransmit (00:1C57, exact match, instruction ratio 1.00); address and name from symbol table $2A; code that
 ; this build never runs (typed data)
@@ -1568,6 +2975,13 @@ Leftover_2C_7025_STARTSTRINGTRANS::
     db $c3, $ea, $3f, $c3, $3e, $01, $ea, $4a, $c3, $ea, $6c, $c3, $fa, $3c, $2f, $e0
     db $01, $3e, $01, $e0, $02, $3e, $81, $e0, $02, $3e, $f0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_7061_CHG_AUTO_SET
+; -- cross-references, generated from the code --
+; Data: 182 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 182 bytes of code CHG_AUTO_SET of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_7061_CHG_AUTO_SET::
@@ -1584,6 +2998,13 @@ Leftover_2C_7061_CHG_AUTO_SET::
     db $21, $ea, $fb, $c0, $3e, $10, $ea, $00, $40, $fa, $fa, $c0, $ea, $02, $a0, $fa
     db $fb, $c0, $ea, $03, $a0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_7117_LINE_CHECK
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 52 bytes of code LINE_CHECK of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; code that this build never runs (typed data)
 Leftover_2C_7117_LINE_CHECK::
@@ -1592,6 +3013,13 @@ Leftover_2C_7117_LINE_CHECK::
     db $9f, $31, $13, $13, $cd, $9f, $31, $13, $13, $cd, $9f, $31, $f0, $88, $3d, $c8
     db $e0, $88, $18, $d0
 
+
+; ================================================================================================================
+; Leftover_2C_714B_SCREEN_CHECK
+; -- cross-references, generated from the code --
+; Data: 84 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 84 bytes of code SCREEN_CHECK of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_714B_SCREEN_CHECK::
@@ -1602,16 +3030,37 @@ Leftover_2C_714B_SCREEN_CHECK::
     db $19, $54, $5d, $cd, $9f, $31, $21, $04, $00, $19, $54, $5d, $f0, $88, $3d, $c8
     db $e0, $88, $18, $b0
 
+
+; ================================================================================================================
+; Leftover_2C_719F_BIT_COUNT
+; -- cross-references, generated from the code --
+; Data: 25 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 25 bytes of code BIT_COUNT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_719F_BIT_COUNT::
     db $26, $3e, $1a, $13, $6f, $6e, $26, $00, $09, $44, $4d, $26, $3e, $1a, $13, $6f
     db $6e, $cb, $25, $26, $00, $09, $44, $4d, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_71B8_SET_DITH_MATRIX
+; -- cross-references, generated from the code --
+; Data: binary (374 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 374 bytes of code SET_DITH_MATRIX of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_71B8_SET_DITH_MATRIX::
     INCBIN "data/bank_2c/Leftover_2C_71B8_SET_DITH_MATRIX.bin" ; $71B8, 374 bytes
+
+; ================================================================================================================
+; Leftover_2C_732E_REGISTER_SETTING
+; -- cross-references, generated from the code --
+; Data: 199 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 199 bytes of code REGISTER_SETTING of the bank 0 of an older build (the build of table $2A); address
 ; and name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_732E_REGISTER_SETTING::
@@ -1629,6 +3078,13 @@ Leftover_2C_732E_REGISTER_SETTING::
     db $c0, $3e, $e2, $ea, $01, $a0, $ea, $f9, $c0, $78, $e6, $f0, $c6, $03, $cb, $ff
     db $ea, $04, $a0, $ea, $fc, $c0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_73F5_GET_OFFSET
+; -- cross-references, generated from the code --
+; Data: 131 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 131 bytes of code GET_OFFSET of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_73F5_GET_OFFSET::
@@ -1642,12 +3098,26 @@ Leftover_2C_73F5_GET_OFFSET::
     db $cd, $98, $34, $b7, $28, $e0, $fa, $fa, $c0, $ea, $02, $a0, $fa, $fb, $c0, $ea
     db $03, $a0, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_7478_CHECK_BLACK
+; -- cross-references, generated from the code --
+; Data: 32 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 32 bytes of code CHECK_BLACK of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_7478_CHECK_BLACK::
     db $af, $ea, $00, $40, $21, $70, $a7, $1e, $10, $2a, $fe, $ff, $20, $0b, $1d, $20
     db $f8, $3e, $10, $ea, $00, $40, $3e, $01, $c9, $3e, $10, $ea, $00, $40, $af, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_7498_OFFSET_DOWN
+; -- cross-references, generated from the code --
+; Data: 52 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 52 bytes of code OFFSET_DOWN of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_7498_OFFSET_DOWN::
@@ -1656,6 +3126,13 @@ Leftover_2C_7498_OFFSET_DOWN::
     db $18, $03, $3c, $06, $00, $4f, $fa, $fd, $c0, $e6, $c0, $b1, $ea, $fd, $c0, $ea
     db $05, $a0, $78, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_74CC_TRANSFER_TO_BUF
+; -- cross-references, generated from the code --
+; Data: 100 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 100 bytes of code TRANSFER_TO_BUF of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A, called in its bank; code that this build never runs (typed data)
 Leftover_2C_74CC_TRANSFER_TO_BUF::
@@ -1667,45 +3144,108 @@ Leftover_2C_74CC_TRANSFER_TO_BUF::
     db $2f, $35, $af, $ea, $00, $40, $21, $00, $a1, $11, $00, $d0, $06, $0e, $cd, $e7
     db $26, $18, $00, $c9
 
+
+; ================================================================================================================
+; Leftover_2C_7530_TRA_BUF_J_TBL
+; -- cross-references, generated from the code --
+; Data: 8 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 8 bytes of data TRA_BUF_J_TBL of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_7530_TRA_BUF_J_TBL::
     db $3e, $20, $1e, $20, $fa, $20, $97, $22
 
+
+; ================================================================================================================
+; Leftover_2C_7538_CONT_PATTERN
+; -- cross-references, generated from the code --
+; Data: binary (702 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 702 bytes of data CONT_PATTERN of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_7538_CONT_PATTERN::
     INCBIN "data/bank_2c/Leftover_2C_7538_CONT_PATTERN.bin" ; $7538, 702 bytes
+
+; ================================================================================================================
+; Leftover_2C_77F6_NO_DITHER_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of data NO_DITHER_PAT of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_77F6_NO_DITHER_PAT::
     db $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
 
+
+; ================================================================================================================
+; Leftover_2C_7806_BAYER_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of data BAYER_PAT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_7806_BAYER_PAT::
     db $00, $08, $02, $0a, $0c, $04, $0e, $06, $03, $0b, $01, $09, $0f, $07, $0d, $05
 
+
+; ================================================================================================================
+; Leftover_2C_7816_HARF_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of data HARF_PAT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_7816_HARF_PAT::
     db $0a, $04, $06, $08, $0c, $00, $01, $0e, $07, $09, $0b, $05, $03, $0f, $0d, $01
 
+
+; ================================================================================================================
+; Leftover_2C_7826_SCREW_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of data SCREW_PAT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_7826_SCREW_PAT::
     db $0d, $07, $06, $0c, $08, $01, $00, $05, $09, $02, $03, $04, $0e, $0a, $0b, $0f
 
+
+; ================================================================================================================
+; Leftover_2C_7836_SCREW2_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of data SCREW2_PAT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_7836_SCREW2_PAT::
     db $0f, $04, $08, $0c, $0b, $00, $01, $05, $07, $03, $02, $09, $0e, $0a, $06, $0d
 
+
+; ================================================================================================================
+; Leftover_2C_7846_TYUUKAN_PAT
+; -- cross-references, generated from the code --
+; Data: 16 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 16 bytes of data TYUUKAN_PAT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_7846_TYUUKAN_PAT::
     db $0c, $04, $08, $0e, $0b, $00, $02, $06, $07, $03, $01, $0a, $0f, $09, $05, $0d
 
+
+; ================================================================================================================
+; Leftover_2C_7856_CONCENT_PAT
+; -- cross-references, generated from the code --
+; Data: 96 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 96 bytes of data CONCENT_PAT of the bank 0 of an older build (the build of table $2A); address and name
 ; from symbol table $2A; nothing in this build reads it
 Leftover_2C_7856_CONCENT_PAT::
@@ -1716,6 +3256,13 @@ Leftover_2C_7856_CONCENT_PAT::
     db $07, $03, $07, $0b, $03, $00, $03, $07, $07, $03, $07, $0b, $0b, $07, $0b, $0f
     db $08, $08, $08, $00, $08, $0f, $08, $00, $08, $08, $08, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Leftover_2C_78B6_CHG_TIME_TBL_U
+; -- cross-references, generated from the code --
+; Data: 169 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 169 bytes of data CHG_TIME_TBL_U of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_78B6_CHG_TIME_TBL_U::
@@ -1731,18 +3278,46 @@ Leftover_2C_78B6_CHG_TIME_TBL_U::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Leftover_2C_795F_CHG_TIME_TBL_D
+; -- cross-references, generated from the code --
+; Data: binary (929 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 929 bytes of data CHG_TIME_TBL_D of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_795F_CHG_TIME_TBL_D::
     INCBIN "data/bank_2c/Leftover_2C_795F_CHG_TIME_TBL_D.bin" ; $795F, 929 bytes
+
+; ================================================================================================================
+; Leftover_2C_7D00_MIRROR_TABLE
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 256 bytes of data MIRROR_TABLE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_7D00_MIRROR_TABLE::
     INCBIN "data/bank_2c/Leftover_2C_7D00_MIRROR_TABLE.bin" ; $7D00, 256 bytes
+
+; ================================================================================================================
+; Leftover_2C_7E00_COUNT_TABLE
+; -- cross-references, generated from the code --
+; Data: binary (511 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: leftover: 512 bytes of data COUNT_TABLE of the bank 0 of an older build (the build of table $2A); address and
 ; name from symbol table $2A; nothing in this build reads it
 Leftover_2C_7E00_COUNT_TABLE::
     INCBIN "data/bank_2c/Leftover_2C_7E00_COUNT_TABLE.bin" ; $7E00, 511 bytes
+
+; ================================================================================================================
+; BankNumber_2C_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_2C_7FFF::
     db $2c

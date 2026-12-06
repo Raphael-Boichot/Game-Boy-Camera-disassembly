@@ -4,10 +4,23 @@
 
 SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
 
+
+; ================================================================================================================
+; BankNumber_11_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_11_4000::
     db $11
 
+
+; ================================================================================================================
+; Leftover_11_4001_PcRam
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 2364 bytes (11:4001-493C), a leftover run that holds 28 names of the old symbol tables as
 ; length-prefixed strings (LOOP_COUNT / LOOP_COUNT2 / MABIKI2 / MABIKI_BYTE), records of a symbol list held in memory;
 ; 34 records of the linker's symbol list as held in memory ...
@@ -137,16 +150,37 @@ Leftover_11_4001_PcRam::
     db $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01
     db $00, $00, $00, $00, $00
 
+
+; ================================================================================================================
+; Leftover_11_493D_Grid381Digits
+; -- cross-references, generated from the code --
+; Data: binary (7620 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: 7620 bytes: structured array of unknown kind (owner, 2026-11-23: set aside as typed data of unknown kind): part
 ; of the second of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code
 ; $30-$3F a byte, the value 0-15; tools/proto_grids.py, README, the two ...
 Leftover_11_493D_Grid381Digits::
     INCBIN "data/bank_11/Leftover_11_493D_Grid381Digits.bin" ; $493D, 7620 bytes
+
+; ================================================================================================================
+; Leftover_11_6701_Grid381Digits
+; -- cross-references, generated from the code --
+; Data: binary (6398 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover array: 6398 bytes; structured array of unknown kind (owner, 2026-11-23): the second 381-column array
 ; (banks $11-$19, tools/proto_grids.py) runs on here, mostly the digit $30, single bytes $00 / $10 / $40 380-381 bytes
 ; apart (one a row), and two runs of $20 and of $50 of nearly the same ...
 Leftover_11_6701_Grid381Digits::
     INCBIN "data/bank_11/Leftover_11_6701_Grid381Digits.bin" ; $6701, 6398 bytes
+
+; ================================================================================================================
+; BankNumber_11_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_11_7FFF::
     db $11

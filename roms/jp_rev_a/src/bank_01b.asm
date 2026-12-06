@@ -4,16 +4,38 @@
 
 SECTION "ROM Bank $01b", ROMX[$4000], BANK[$1b]
 
+
+; ================================================================================================================
+; Gfx_1B_4000_Mode1C_State08_PrintJob
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: CommentEditor_Sub0_Init (to $9000, $0800 bytes), Mode1C_State08_PrintJob_CommentCard (to $9000, $0800
+;     bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1C_State08_PrintJob, CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name
 ; gives: a shared asset or table; first organic loader in the core: 09:42CC
 Gfx_1B_4000_Mode1C_State08_PrintJob::
     INCBIN "data/bank_1b/Gfx_1B_4000_Mode1C_State08_PrintJob.2bpp" ; $4000, 2048 bytes
+
+; ================================================================================================================
+; Gfx_1B_4800_Mode1C_State08_PrintJob
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: CommentEditor_Sub0_Init (to $8800, $0800 bytes), Mode1C_State08_PrintJob_CommentCard (to $8800, $0800
+;     bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1C_State08_PrintJob, CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name
 ; gives: a shared asset or table; first organic loader in the core: 09:42DA
 Gfx_1B_4800_Mode1C_State08_PrintJob::
     INCBIN "data/bank_1b/Gfx_1B_4800_Mode1C_State08_PrintJob.2bpp" ; $4800, 2048 bytes
+
+; ================================================================================================================
+; Gfx_1B_5000_CommentEditor_Sub0_Init
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
 ; BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1B_5000_CommentEditor_Sub0_Init::
@@ -24,25 +46,59 @@ Gfx_1B_5000_CommentEditor_Sub0_Init::
     ; padding
     ds $d0, $00
 
+
+; ================================================================================================================
+; Gfx_1B_5100_Mode20_State09_ResultInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 256 tiles (4096 bytes, INCBIN)
+; Copied by: Mode20_State09_ResultInit (to $8000, $1000 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode20_State09_ResultInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
 ; in BGB in 1 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1B_5100_Mode20_State09_ResultInit::
     INCBIN "data/bank_1b/Gfx_1B_5100_Mode20_State09_ResultInit.2bpp" ; $5100, 4096 bytes
+
+; ================================================================================================================
+; Gfx_1B_6100_Mode21_State02_RaceSceneInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 88 tiles (1408 bytes, INCBIN)
+; Copied by: Mode21_State02_RaceSceneInit (to $8a80, $0580 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State02_RaceSceneInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 21)
 Gfx_1B_6100_Mode21_State02_RaceSceneInit::
     INCBIN "data/bank_1b/Gfx_1B_6100_Mode21_State02_RaceSceneInit.2bpp" ; $6100, 1408 bytes
+
+; ================================================================================================================
+; Gfx_1B_6680_Mode21_State02_RaceSceneInit
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode21_State02_RaceSceneInit (to $8000, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State02_RaceSceneInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 21)
 Gfx_1B_6680_Mode21_State02_RaceSceneInit::
     INCBIN "data/bank_1b/Gfx_1B_6680_Mode21_State02_RaceSceneInit.2bpp" ; $6680, 2048 bytes
+
+; ================================================================================================================
+; Gfx_1B_6E80_Run_DrawTimerDigitB
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 20 tiles (320 bytes, INCBIN)
+; Address taken by: Run_DrawTimerDigitB
+; ================================================================================================================
 ; C: 10 digits 0-9 of 32 bytes (2 tiles, 8 x 16 pixels), rendered; Run_DrawTimerDigitB (09:717E) copies 32 bytes from
 ; $6E80 + digit x 32 to VRAM; the last 8 digits were Data_1B_6EA0 / Gfx_1B_6EBA_Unref / Gfx_1B_6F7C_Unref (never shown
 ; in a run)
 Gfx_1B_6E80_Run_DrawTimerDigitB::
     INCBIN "data/bank_1b/Gfx_1B_6E80_Run_DrawTimerDigitB.2bpp" ; $6E80, 320 bytes
+
+; ================================================================================================================
+; Gfx_1B_6FC0_Mode21_State05_ReadySteadyGo
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode21_State05_ReadySteadyGo (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 21)
@@ -61,11 +117,24 @@ Gfx_1B_6FC0_Mode21_State05_ReadySteadyGo::
     ; padding
     ds $a0, $00
 
+
+; ================================================================================================================
+; Gfx_1B_7100_Mode1D_State06_LoadWaitScreen
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
+; Copied by: Mode1D_State06_LoadWaitScreen (to $9000, $0800 bytes)
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_1B_7100_Mode1D_State06_LoadWaitScreen::
     INCBIN "data/bank_1b/Gfx_1B_7100_Mode1D_State06_LoadWaitScreen.2bpp" ; $7100, 2048 bytes
+
+; ================================================================================================================
+; Gfx_1B_7900_Mode1D_State06_LoadWaitScreen
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)

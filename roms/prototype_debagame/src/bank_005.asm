@@ -4,30 +4,71 @@
 
 SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
 
+
+; ================================================================================================================
+; BankNumber_05_4000
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_05_4000::
     db $05
 
+
+; ================================================================================================================
+; Unused_TCRF_FacePhoto7_HOI_U_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: face photo 7 of 10, head turned up (HOI_U in the old
 ; symbol tables), a 128 x 112 camera picture (3,584 B); pixel match against the TCRF image, 0 differing tiles; never
 ; read nor run in the L2 runs (trace/cov_proto_runs.npz); no type row, ...
 Unused_TCRF_FacePhoto7_HOI_U_Gfx::
     INCBIN "data/bank_05/Unused_TCRF_FacePhoto7_HOI_U_Gfx.2bpp" ; $4001, 3584 bytes
+
+; ================================================================================================================
+; Unused_TCRF_FacePhoto8_HOI_D_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: face photo 8 of 10, head turned down (HOI_D), a 128
 ; x 112 camera picture (3,584 B); pixel match against the TCRF image, 0 differing tiles; never read nor run in the L2
 ; runs (trace/cov_proto_runs.npz); no type row, copy site or pointer of ...
 Unused_TCRF_FacePhoto8_HOI_D_Gfx::
     INCBIN "data/bank_05/Unused_TCRF_FacePhoto8_HOI_D_Gfx.2bpp" ; $4E01, 3584 bytes
+
+; ================================================================================================================
+; Unused_TCRF_FacePhoto9_HOI_L_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: face photo 9 of 10, head turned left (HOI_L), a 128
 ; x 112 camera picture (3,584 B); pixel match against the TCRF image, 0 differing tiles; never read nor run in the L2
 ; runs (trace/cov_proto_runs.npz); no type row, copy site or pointer of ...
 Unused_TCRF_FacePhoto9_HOI_L_Gfx::
     INCBIN "data/bank_05/Unused_TCRF_FacePhoto9_HOI_L_Gfx.2bpp" ; $5C01, 3584 bytes
+
+; ================================================================================================================
+; Unused_TCRF_FacePhoto10_HOI_R_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: face photo 10 of 10, head turned right (HOI_R), a
 ; 128 x 112 camera picture (3,584 B); pixel match against the TCRF image, 0 differing tiles; never read nor run in the
 ; L2 runs (trace/cov_proto_runs.npz); no type row, copy site or pointer ...
 Unused_TCRF_FacePhoto10_HOI_R_Gfx::
     INCBIN "data/bank_05/Unused_TCRF_FacePhoto10_HOI_R_Gfx.2bpp" ; $6A01, 3584 bytes
+
+; ================================================================================================================
+; Leftover_05_7801_PcRam
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; I: leftover PC memory: 2046 bytes (05:7801-7FFE), a leftover run that holds 1 strings of the development PC's RAM
 ; (C:\WINDOWS\SYSTEM\KERNEL32.DLL ...); nothing in this build reads, runs or explains it; only those proofs are
 ; proven, the rest of the run is taken as the same memory (owner 2026-11-23: any ...
@@ -112,6 +153,13 @@ Leftover_05_7801_PcRam::
     ; padding
     ds $294, $00
 
+
+; ================================================================================================================
+; BankNumber_05_7FFF
+; -- cross-references, generated from the code --
+; Data: 1 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
 ; C: the bank number, compared by the ROM self-test 00:06F5 (BANK_TEST)
 BankNumber_05_7FFF::
     db $05

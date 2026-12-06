@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $02e", ROMX[$4000], BANK[$2e]
 
+
+; ================================================================================================================
+; StampCat06_07_Hiragana_Gfx
+; -- cross-references, generated from the code --
+; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
+; ================================================================================================================
 ; C: stamp categories 6 and 7 (same graphics, different mask fill): hiragana, 90 items x $40 B (4 tiles)
 StampCat06_07_Hiragana_Gfx::
     db $00, $00, $00, $00, $0e, $04, $05, $06, $27, $1f, $00, $3e, $05, $02, $03, $0f
@@ -370,6 +376,12 @@ StampCat06_07_Hiragana_Gfx::
     ; padding
     ds $180, $00
 
+
+; ================================================================================================================
+; StampCat14_15_Kanji_Gfx
+; -- cross-references, generated from the code --
+; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
+; ================================================================================================================
 ; C: stamp categories 14 and 15 (same graphics, different mask fill): kanji, 90 items x $40 B
 StampCat14_15_Kanji_Gfx::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $01, $00, $2f, $1f
@@ -738,6 +750,12 @@ StampCat14_15_Kanji_Gfx::
     ; padding
     ds $173, $00
 
+
+; ================================================================================================================
+; StampCat02_Mask
+; -- cross-references, generated from the code --
+; Listed in: Stamp_IconSrcMaskTbl
+; ================================================================================================================
 ; C: 1bpp mask of stamp category 2 (20 items x $C8 B), record 2 of 04:548B
 StampCat02_Mask::
     db $ff, $ff, $df, $ef, $ff, $ff, $df, $cf, $ff, $ff, $7f, $3f, $3f, $1f, $1e, $1e

@@ -4,10 +4,24 @@
 
 SECTION "ROM Bank $02d", ROMX[$4000], BANK[$2d]
 
+
+; ================================================================================================================
+; StampCat01_BigStamps_Gfx
+; -- cross-references, generated from the code --
+; Data: 2bpp tiles, 768 tiles (12288 bytes, INCBIN)
+; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
+; ================================================================================================================
 ; C: stamp category 1 (big stamps): the stamp tiles, 256 bytes per stamp; block to 2D:7000, room for 48 stamps (an
 ; upper bound)
 StampCat01_BigStamps_Gfx::
     INCBIN "data/bank_2d/StampCat01_BigStamps_Gfx.2bpp" ; $4000, 12288 bytes
+
+; ================================================================================================================
+; StampCat00_SmallFace_Mask
+; -- cross-references, generated from the code --
+; Data: binary (4096 bytes, INCBIN)
+; Listed in: Stamp_IconSrcMaskTbl
+; ================================================================================================================
 ; C: stamp category 0 (small face parts): the 1bpp masks, 64 bytes per stamp; block to 2D:8000, room for 64 stamps (an
 ; upper bound)
 StampCat00_SmallFace_Mask::

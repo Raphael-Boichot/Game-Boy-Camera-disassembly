@@ -4,6 +4,12 @@
 
 SECTION "ROM Bank $029", ROMX[$4000], BANK[$29]
 
+
+; ================================================================================================================
+; Credits_ScrollRowTbl
+; -- cross-references, generated from the code --
+; Address taken by: ScrollEngine_Sub1_FetchRow
+; ================================================================================================================
 ; C: 234 records of 32 bytes (5-byte header + tile numbers, $FF/$FE = blank): ScrollEngine_Sub1_FetchRow loads bank
 ; $29 and addresses $4000 + row*32 (ScrollEngine_RowToOffset). L3 pass 2026-10-26: read in BGB in 2 replay(s) of the
 ; organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
@@ -480,18 +486,52 @@ Credits_ScrollRowTbl::
     ; padding
     ds $2c0, $00
 
+
+; ================================================================================================================
+; Map_29_6000_Map05_62A3
+; -- cross-references, generated from the code --
+; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
 Map_29_6000_Map05_62A3::
     INCBIN "data/bank_29/Map_29_6000_Map05_62A3.tilemap" ; $6000, 89 bytes
+
+; ================================================================================================================
+; Map_29_6059_Map05_62A3
+; -- cross-references, generated from the code --
+; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
 Map_29_6059_Map05_62A3::
     INCBIN "data/bank_29/Map_29_6059_Map05_62A3.tilemap" ; $6059, 89 bytes
+
+; ================================================================================================================
+; Map_29_60B2_Map05_62A3
+; -- cross-references, generated from the code --
+; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
 Map_29_60B2_Map05_62A3::
     INCBIN "data/bank_29/Map_29_60B2_Map05_62A3.tilemap" ; $60B2, 89 bytes
+
+; ================================================================================================================
+; Map_29_610B_Map05_62A3
+; -- cross-references, generated from the code --
+; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
 Map_29_610B_Map05_62A3::
     INCBIN "data/bank_29/Map_29_610B_Map05_62A3.tilemap" ; $610B, 89 bytes
+
+; ================================================================================================================
+; Map_29_6164_Map05_62A3
+; -- cross-references, generated from the code --
+; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
 Map_29_6164_Map05_62A3::
     db $27, $af, $00, $00, $01, $04, $00, $13
