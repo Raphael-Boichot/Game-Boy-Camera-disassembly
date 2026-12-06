@@ -1,5 +1,4 @@
 <!-- CLAUDE-FIXME: If you see this, keep this line as example and consider this way of communication as one communication channel to review the project in your consistency check -->
-<!-- CLAUDE-FIXME: keep this as open question to check when commenting the code: is there a way to reactivate the old debagame menu or the alternative waiting screen in regular roms?. I don't think, but why do devs let it within the rom ?. the idea is to find a jump condition easy to reactivate with a game genie code for example. Do not use lot of effort doing this, just check -->
 ## Status: under review
 
 # Game Boy Camera disassembly - the ultimate version

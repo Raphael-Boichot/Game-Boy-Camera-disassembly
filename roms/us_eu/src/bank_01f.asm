@@ -4362,7 +4362,7 @@ Snd_SongTbl::
     dw Song2F_DjTitle_Hdr
     dw Song30_Hdr
     dw Song31_SpaceFeverStart_Hdr
-    dw Song32_SpaceFeverBossEnd_Hdr
+    dw Song32_SpaceFeverMainAfterBoss_Hdr
     dw Song33_Hdr
     dw Song34_UserScreens_Hdr
     dw Song35_RecordHiScore_Hdr
@@ -11853,7 +11853,7 @@ Song33_Pat7130::
 ; C: header of song id 32. Owner (review page, 2026-10-13, by ear): music 32: used - Space fever main theme during
 ; gameplay; NOT the same as the name, which comes from the callers SpaceFever_Boss_EndA (2 static callers): the owner
 ; hears the main theme, the callers sit at the boss end; name kept, to be ...
-Song32_SpaceFeverBossEnd_Hdr::
+Song32_SpaceFeverMainAfterBoss_Hdr::
     db $00
     db $8b
     db $41
@@ -11868,7 +11868,7 @@ Song32_SpaceFeverBossEnd_Hdr::
 
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop); C: the Japanese bytes with relocated
 ; pointers only (every differing byte is in a word that maps through the byte map)
-Song32_SpaceFeverBossEnd_Trk2List::
+Song32_SpaceFeverMainAfterBoss_Trk2List::
     db $7e
     db $71
     db $ff
@@ -11878,7 +11878,7 @@ Song32_SpaceFeverBossEnd_Trk2List::
 
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop); C: the Japanese bytes with relocated
 ; pointers only (every differing byte is in a word that maps through the byte map)
-Song32_SpaceFeverBossEnd_Trk1List::
+Song32_SpaceFeverMainAfterBoss_Trk1List::
     db $8b
     db $71
     db $ff
@@ -11888,7 +11888,7 @@ Song32_SpaceFeverBossEnd_Trk1List::
 
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop); C: the Japanese bytes with relocated
 ; pointers only (every differing byte is in a word that maps through the byte map)
-Song32_SpaceFeverBossEnd_Trk3List::
+Song32_SpaceFeverMainAfterBoss_Trk3List::
     db $98
     db $71
     db $ff
@@ -11897,7 +11897,7 @@ Song32_SpaceFeverBossEnd_Trk3List::
     db $73
 
 ; C: note pattern ($00 ends it)
-Song32_SpaceFeverBossEnd_Pat717E::
+Song32_SpaceFeverMainAfterBoss_Pat717E::
     db $9d
     db $d0
     db $00
@@ -11913,7 +11913,7 @@ Song32_SpaceFeverBossEnd_Pat717E::
     db $00
 
 ; C: note pattern ($00 ends it)
-Song32_SpaceFeverBossEnd_Pat718B::
+Song32_SpaceFeverMainAfterBoss_Pat718B::
     db $9d
     db $e0
     db $00
@@ -11929,7 +11929,7 @@ Song32_SpaceFeverBossEnd_Pat718B::
     db $00
 
 ; C: note pattern ($00 ends it)
-Song32_SpaceFeverBossEnd_Pat7198::
+Song32_SpaceFeverMainAfterBoss_Pat7198::
     db $9d
     db $f2
     db $40

@@ -2406,13 +2406,13 @@ bank,addr,name,conf,note,source
 06,6864,Shoot_Options_DrawCursorB,C,"L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 06,68A2,Shoot_Options_DrawCursorB_Tbl68A2,C,"auto: 10 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",auto
 06,68AC,Shoot_Options_DrawCursorB_Tbl68AC,C,"auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",auto
-06,68B2,Mode14_State07_OptionPalette,C,,hand+auto
+06,68B2,Mode14_State07_OptionFlipEffect,C,,hand+auto
 06,68F5,Shoot_Options_RedrawArrowC,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
 06,6915,Shoot_Options_ReadKeysC,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 06,696A,Shoot_Options_DrawCursorC,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 06,69A8,Shoot_Options_DrawCursorC_Gfx69A8,C,"auto: 6 bytes, tile data; referenced by Shoot_Options_DrawCursorC. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",auto
 06,69AE,Shoot_Options_DrawCursorC_Tbl69AE,C,"auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorC. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",auto
-06,69B4,Mode14_State08_OptionFlipEffect,C,,hand+auto
+06,69B4,Mode14_State08_OptionPalette,C,,hand+auto
 06,6A35,Shoot_Options_RedrawArrowD,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
 06,6A55,Shoot_Options_ReadKeysD,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 06,6AAD,Shoot_Options_DrawCursorD,C,"L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
@@ -4626,13 +4626,13 @@ bank,addr,name,conf,note,source
 1F,7113,Song33_Pat7113,C,note pattern ($00 ends it),hand+auto
 1F,711C,Song33_Pat711C,C,note pattern ($00 ends it),hand+auto
 1F,7125,Song33_Pat7125,C,note pattern ($00 ends it),hand+auto
-1F,7156,Song32_SpaceFeverBossEnd_Hdr,C,"header of song id 32. Owner (review page, 2026-10-13, by ear): music 32: used - Space fever main theme during gameplay; NOT the same as the name, which comes from the callers SpaceFever_Boss_EndA (2 static callers): the owner hears the main theme, the callers sit at the boss end; name kept, to be settled. The request in SpaceFever_Boss_EndA (state 10, 'boss gone; back to wave state 2') can as well restart the gameplay music: the name was built from the place of the call, not from the tune. Requested 12 times from frame 3128 in the Space Fever II key-log replay (organic, after the boss music $42; sf2_sounds.csv), so it is NOT 'only reached when forced'. What plays in waves 1-3 of that replay ($31 runs 138 frames at the start) was not checked.",fix
-1F,7161,Song32_SpaceFeverBossEnd_Trk2List,C,pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop),hand+auto
-1F,7167,Song32_SpaceFeverBossEnd_Trk1List,C,pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop),hand+auto
-1F,716D,Song32_SpaceFeverBossEnd_Trk3List,C,pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop),hand+auto
-1F,7173,Song32_SpaceFeverBossEnd_Pat7173,C,note pattern ($00 ends it),hand+auto
-1F,7180,Song32_SpaceFeverBossEnd_Pat7180,C,note pattern ($00 ends it),hand+auto
-1F,718D,Song32_SpaceFeverBossEnd_Pat718D,C,note pattern ($00 ends it),hand+auto
+1F,7156,Song32_SpaceFeverMainAfterBoss_Hdr,C,"header of song id 32. Owner (review page, 2026-10-13, by ear): music 32: used - Space fever main theme during gameplay; NOT the same as the name, which comes from the callers SpaceFever_Boss_EndA (2 static callers): the owner hears the main theme, the callers sit at the boss end; name kept, to be settled. The request in SpaceFever_Boss_EndA (state 10, 'boss gone; back to wave state 2') can as well restart the gameplay music: the name was built from the place of the call, not from the tune. Requested 12 times from frame 3128 in the Space Fever II key-log replay (organic, after the boss music $42; sf2_sounds.csv), so it is NOT 'only reached when forced'. What plays in waves 1-3 of that replay ($31 runs 138 frames at the start) was not checked.",fix
+1F,7161,Song32_SpaceFeverMainAfterBoss_Trk2List,C,pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop),hand+auto
+1F,7167,Song32_SpaceFeverMainAfterBoss_Trk1List,C,pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop),hand+auto
+1F,716D,Song32_SpaceFeverMainAfterBoss_Trk3List,C,pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop),hand+auto
+1F,7173,Song32_SpaceFeverMainAfterBoss_Pat7173,C,note pattern ($00 ends it),hand+auto
+1F,7180,Song32_SpaceFeverMainAfterBoss_Pat7180,C,note pattern ($00 ends it),hand+auto
+1F,718D,Song32_SpaceFeverMainAfterBoss_Pat718D,C,note pattern ($00 ends it),hand+auto
 1F,719A,Song1D_Hdr,C,header of song id 1D,hand+auto
 1F,71A5,Song1D_Trk1List,C,pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop),hand+auto
 1F,71AB,Song1D_Trk2List,C,pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop),hand+auto

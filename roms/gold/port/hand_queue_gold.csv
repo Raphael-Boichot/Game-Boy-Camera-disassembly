@@ -955,10 +955,10 @@ name_differs,1f,7101,,Song33_Hdr,content differs: 3 of 11 bytes
 name_differs,1f,710c,,Song33_Trk1List,content differs: 2 of 6 bytes
 name_differs,1f,7112,,Song33_Trk2List,content differs: 2 of 6 bytes
 name_differs,1f,7118,,Song33_Trk3List,content differs: 2 of 6 bytes
-name_differs,1f,7161,,Song32_SpaceFeverBossEnd_Hdr,content differs: 3 of 11 bytes
-name_differs,1f,716c,,Song32_SpaceFeverBossEnd_Trk2List,content differs: 2 of 6 bytes
-name_differs,1f,7172,,Song32_SpaceFeverBossEnd_Trk1List,content differs: 2 of 6 bytes
-name_differs,1f,7178,,Song32_SpaceFeverBossEnd_Trk3List,content differs: 2 of 6 bytes
+name_differs,1f,7161,,Song32_SpaceFeverMainAfterBoss_Hdr,content differs: 3 of 11 bytes
+name_differs,1f,716c,,Song32_SpaceFeverMainAfterBoss_Trk2List,content differs: 2 of 6 bytes
+name_differs,1f,7172,,Song32_SpaceFeverMainAfterBoss_Trk1List,content differs: 2 of 6 bytes
+name_differs,1f,7178,,Song32_SpaceFeverMainAfterBoss_Trk3List,content differs: 2 of 6 bytes
 name_differs,1f,71a5,,Song1D_Hdr,content differs: 4 of 11 bytes
 name_differs,1f,71b0,,Song1D_Trk1List,content differs: 2 of 6 bytes
 name_differs,1f,71b6,,Song1D_Trk2List,content differs: 2 of 6 bytes

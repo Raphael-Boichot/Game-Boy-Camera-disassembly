@@ -48,6 +48,7 @@ def Cam_MainDispatch(setpoint):                      # setpoint = D59A, default 
     band 3 (reg1 $E8, 2-D edge):       e >= $C000 -> band 4, e = $8500;      e < $2800 -> band 2, e = $4500
     band 4 (reg1 $0A,  positive):      (saturates at $FFFF);                 e < $6000 -> band 3, e = $8C00
     # on a switch to band n: reg1 as above, reg7 = D5C1+n (V), reg0 = D5C6+n | $80 (O): the five boot results; dither matrix rebuilt
+    #   on 1->2, 2->1, 2->3, 3->2 only: 0<->1 keep the gain and bands 3, 4 both use table $7C20, so the matrix would not change (C, 2026-12-06)
     write A002/A003 = e                              # the five registers go out with the next capture start
 ```
 

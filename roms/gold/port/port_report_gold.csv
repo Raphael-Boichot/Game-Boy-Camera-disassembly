@@ -2406,13 +2406,13 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 06,6864,Shoot_Options_DrawCursorB,06:6868,Shoot_Options_DrawCursorB,code,
 06,68a2,Shoot_Options_DrawCursorB_Tbl68A2,06:68a6,Shoot_Options_DrawCursorB_Tbl68A6,data,
 06,68ac,Shoot_Options_DrawCursorB_Tbl68AC,06:68b0,Shoot_Options_DrawCursorB_Tbl68B0,data,
-06,68b2,Mode14_State07_OptionPalette,06:68b6,Mode14_State07_OptionPalette,code,
+06,68b2,Mode14_State07_OptionFlipEffect,06:68b6,Mode14_State07_OptionFlipEffect,code,
 06,68f5,Shoot_Options_RedrawArrowC,06:68f9,Shoot_Options_RedrawArrowC,code,
 06,6915,Shoot_Options_ReadKeysC,06:6919,Shoot_Options_ReadKeysC,code,
 06,696a,Shoot_Options_DrawCursorC,06:696e,Shoot_Options_DrawCursorC,code,
 06,69a8,Shoot_Options_DrawCursorC_Gfx69A8,06:69ac,Shoot_Options_DrawCursorC_Gfx69AC,data,
 06,69ae,Shoot_Options_DrawCursorC_Tbl69AE,06:69b2,Shoot_Options_DrawCursorC_Tbl69B2,data,
-06,69b4,Mode14_State08_OptionFlipEffect,06:69b8,Mode14_State08_OptionFlipEffect,code,
+06,69b4,Mode14_State08_OptionPalette,06:69b8,Mode14_State08_OptionPalette,code,
 06,6a35,Shoot_Options_RedrawArrowD,06:6a39,Shoot_Options_RedrawArrowD,code,
 06,6a55,Shoot_Options_ReadKeysD,06:6a59,Shoot_Options_ReadKeysD,code,
 06,6aad,Shoot_Options_DrawCursorD,06:6ab1,Shoot_Options_DrawCursorD,code,
@@ -4626,13 +4626,13 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 1f,7113,Song33_Pat7113,1f:711e,Song33_Pat711E,data,
 1f,711c,Song33_Pat711C,1f:7127,Song33_Pat7127,data,
 1f,7125,Song33_Pat7125,1f:7130,Song33_Pat7130,data,
-1f,7156,Song32_SpaceFeverBossEnd_Hdr,1f:7161,Song32_SpaceFeverBossEnd_Hdr,data-differs,content differs: 3 of 11 bytes
-1f,7161,Song32_SpaceFeverBossEnd_Trk2List,1f:716c,Song32_SpaceFeverBossEnd_Trk2List,data-differs,content differs: 2 of 6 bytes
-1f,7167,Song32_SpaceFeverBossEnd_Trk1List,1f:7172,Song32_SpaceFeverBossEnd_Trk1List,data-differs,content differs: 2 of 6 bytes
-1f,716d,Song32_SpaceFeverBossEnd_Trk3List,1f:7178,Song32_SpaceFeverBossEnd_Trk3List,data-differs,content differs: 2 of 6 bytes
-1f,7173,Song32_SpaceFeverBossEnd_Pat7173,1f:717e,Song32_SpaceFeverBossEnd_Pat717E,data,
-1f,7180,Song32_SpaceFeverBossEnd_Pat7180,1f:718b,Song32_SpaceFeverBossEnd_Pat718B,data,
-1f,718d,Song32_SpaceFeverBossEnd_Pat718D,1f:7198,Song32_SpaceFeverBossEnd_Pat7198,data,
+1f,7156,Song32_SpaceFeverMainAfterBoss_Hdr,1f:7161,Song32_SpaceFeverMainAfterBoss_Hdr,data-differs,content differs: 3 of 11 bytes
+1f,7161,Song32_SpaceFeverMainAfterBoss_Trk2List,1f:716c,Song32_SpaceFeverMainAfterBoss_Trk2List,data-differs,content differs: 2 of 6 bytes
+1f,7167,Song32_SpaceFeverMainAfterBoss_Trk1List,1f:7172,Song32_SpaceFeverMainAfterBoss_Trk1List,data-differs,content differs: 2 of 6 bytes
+1f,716d,Song32_SpaceFeverMainAfterBoss_Trk3List,1f:7178,Song32_SpaceFeverMainAfterBoss_Trk3List,data-differs,content differs: 2 of 6 bytes
+1f,7173,Song32_SpaceFeverMainAfterBoss_Pat7173,1f:717e,Song32_SpaceFeverMainAfterBoss_Pat717E,data,
+1f,7180,Song32_SpaceFeverMainAfterBoss_Pat7180,1f:718b,Song32_SpaceFeverMainAfterBoss_Pat718B,data,
+1f,718d,Song32_SpaceFeverMainAfterBoss_Pat718D,1f:7198,Song32_SpaceFeverMainAfterBoss_Pat7198,data,
 1f,719a,Song1D_Hdr,1f:71a5,Song1D_Hdr,data-differs,content differs: 4 of 11 bytes
 1f,71a5,Song1D_Trk1List,1f:71b0,Song1D_Trk1List,data-differs,content differs: 2 of 6 bytes
 1f,71ab,Song1D_Trk2List,1f:71b6,Song1D_Trk2List,data-differs,content differs: 2 of 6 bytes

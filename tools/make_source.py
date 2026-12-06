@@ -11,7 +11,8 @@ writes the word / far-pointer tables, the RAM names, the constants, the state na
   * moves every graphics, map or font block, and every other block of plain `db` rows of at least BIG bytes, into its own file under `data/bank_BB/`
     (`.2bpp` tiles, `.tilemap` tile maps, `.bin` anything else) and writes `INCBIN` in its place, after checking that the file holds exactly the ROM bytes;
   * keeps the ROM address of every instruction as a comment (`; $4A0B`) and drops the raw opcode bytes;
-  * writes the tag and the note of every label of roms/jp_rev_a/disasm/sym_names_jp.csv above it (cut at NOTE characters; the CSV has the full text).
+  * writes the tag and the note of every label of roms/jp_rev_a/disasm/sym_names_jp.csv above it (cut at NOTE characters; the CSV has the full text);
+  * merges the comment layer roms/<folder>/disasm/comments_<tag>.csv last (tools/source_comments.py: headers, steps, trailing comments).
 Everything in src/ is overwritten: edit the tables of roms/jp_rev_a/disasm/ and run this again, or edit src/ by hand and stop regenerating it.
 `--check` assembles the new tree with rgbasm / rgblink / rgbfix (rgbds 1.0.4 in PATH, or RGBDS=dir) and requires md5 fdcfe686cf4df461e870b6e53b2b5a8b.
 The Makefile at the top of the repository builds it: `make` (build/jp_rev_a/pocketcamera_jp.gb), `make check`, `make source ROM=... MGBDIS=...`."""
@@ -573,6 +574,9 @@ def main():
         ren = {'ram_jp.inc': 'ram_%s.inc' % tag, 'const_jp.inc': 'const_%s.inc' % tag}
         for inc in ('hardware.inc', 'ram_jp.inc', 'const_jp.inc', 'charmap_us.inc', 'charmap_gold.inc', 'charmap_jp.inc'):
             if os.path.exists(os.path.join(lst, inc)): shutil.copy(os.path.join(lst, inc), os.path.join(out, ren.get(inc, inc)))
+        import source_comments                    # the comment layer (ROADMAP item 16): disasm/comments_<tag>.csv, merged after the includes are in place so a regen keeps it
+        cs = source_comments.apply(out, os.path.join(T['dir'], 'disasm', 'comments_%s.csv' % T.get('suffix', 'jp')))
+        if cs['comment_rows']: print('make_source: comment layer: %(comment_rows)d rows (%(comment_headers)d headers, %(comment_steps)d steps, %(comment_trailing)d trailing)' % cs)
         g = open(os.path.join(lst, 'game.asm'), encoding='utf-8').read().split('\n')
         g = [re.sub(r'INCLUDE "(ram_jp|const_jp)\.inc"', lambda m: 'INCLUDE "%s"' % ren[m.group(1) + '.inc'], l) for l in g]
         g = ['; %s%s, md5 %s.' % (T['title'], '' if T.get('nofix') else ' (SGB Enhanced)', MD5),

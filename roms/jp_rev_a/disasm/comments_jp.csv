@@ -1,0 +1,194 @@
+bank,addr,place,label,tag,text
+0A,4000,header,Cam_MainDispatch,C,"The auto-exposure step, once per live-view frame after a capture (docs §10, §18.6). It meters the last frame, corrects the 16-bit exposure by 2^-s of itself and, when the exposure leaves the current band's range, switches the sensor to the next band (gain, edge mode, Vref, offset). // In: A = the BRIGHTNESS setpoint (`wCamBrightnessSetpoint`, default 84); the last frame in SRAM bank 0. // Out: the new exposure in `wCamExposureShadow` and in the sensor registers C1:C0 ($A002/$A003); on a band switch also reg 1, reg 7, reg 0 ($A001, $A004, $A005) and their shadows, and the dither matrix for some switches. Leaves SRAM bank $10 (the MAC-GBD registers) selected. // Uses: `hScratchA` = the metering level L, `hScratchB` = the shift s. // Called by: `Cam_FarStub_MainDispatch` (far call from `Mode14_State01_LiveView`). Checked against a real camera's bus (207 of 207 live steps) and BGB (2,377 dispatches)."
+0A,4003,step,Cam_MainDispatch,C,"Meter the last frame: SRAM bank 0 holds the 128x128 frame buffer. Cam_PopcountSampleLoop returns BC = 2 x S1 + S2, a centre-weighted sum of 168 sparse tile-row reads (the larger, the darker the picture; docs §10 B)."
+0A,400B,trailing,Cam_MainDispatch,C,"the read pattern starts at $A320 (tile row 3, column 2)"
+0A,4011,step,Cam_MainDispatch,C,"Level L = floor(sum / setpoint), by repeated subtraction, capped at 159; the remainder is dropped."
+0A,401F,trailing,Cam_MainDispatch,C,B wrapped below 0: the sum is used up
+0A,4023,trailing,Cam_MainDispatch,C,dead load: A is reloaded at once
+0A,4029,trailing,Cam_MainDispatch,C,cap: 159 levels (the shift table has 160 entries)
+0A,402D,step,Cam_MainDispatch,C,"s = Cam_ExposureShiftTable[L] (0A:7B00): 2 for a very bright picture, 16 (no change) at L = 35-37, the dead band around the setpoint, 3 from L = 80 on."
+0A,403A,step,Cam_MainDispatch,C,HL = DE = the current exposure e (C1:C0).
+0A,4046,trailing,Cam_MainDispatch,C,"L < 36: the picture is too bright, shorten the exposure"
+0A,404A,step,Cam_MainDispatch,C,"L >= 36 (too dark): e = e + (e >> s), saturating at $FFFF."
+0A,4061,step,Cam_MainDispatch,C,L < 36 (too bright): e = e - (e >> s).
+0A,406E,trailing,Cam_MainDispatch,C,"DE = -(e >> s), two's complement"
+0A,4076,step,Cam_MainDispatch,C,Select RAM bank $10 (the MAC-GBD registers) and keep the new exposure in its shadow.
+0A,4083,step,Cam_MainDispatch,C,"Band dispatch on the band id `wCamGainSel` (reg 1's gain field): `wCamGainAlt` = band 2, 8 = band 3, $0A = band 4; otherwise band 0 or 1, told apart by N (bit 7) of the reg 1 shadow."
+0A,40A2,step,Cam_MainDispatch,C,"Band 0 (H-edge mode, N = 0, VH = 01): e >= $0030 (0.732 ms) goes to band 1; below $0010 the exposure is held at $0010, the band's floor."
+0A,40A2,trailing,Cam_MainDispatch,C,HL + $FFD0 carries when e >= $0030
+0A,40AB,trailing,Cam_MainDispatch,C,carries when e >= $0010: no floor needed
+0A,40B2,trailing,Cam_MainDispatch,C,"e < $0010 here, so its high byte is already 0"
+0A,40BA,header,Cam_MainDispatch_EnterBand1,C,"Band 0 -> band 1: same gain (the boot's choice `wCamGainCommitted`), 2-D edge mode (reg 1 = gain | $E0: N = 1, VH = 11), restart at e = $0048, reg 7 = V and reg 0 = O of band 1 from the boot results (`wCamBootV`, `wCamBootO`). The dither matrix is not rebuilt (same gain). Docs §10, §18.6."
+0A,40E3,trailing,Cam_MainDispatch_EnterBand1,C,Z = 10: zero-point calibration for a positive signal
+0A,40EE,header,Cam_MainDispatch_Band1,C,"Band 1 (2-D edge mode at the boot's gain): e < $0031 goes back to band 0, e >= $1200 goes on to band 2 (gain `wCamGainAlt`, 4 or 5, docs §18.15) at e = $0D80 with band 2's V and O, and the dither matrix is rebuilt for the new gain. In: HL = BC = the new exposure e."
+0A,40F2,trailing,Cam_MainDispatch_Band1,C,no carry: e < $0031
+0A,40FB,trailing,Cam_MainDispatch_Band1,C,"no carry: e < $1200, stay in band 1"
+0A,410C,trailing,Cam_MainDispatch_Band1,C,e = $0D80: only the shadow; Cam_MainDispatch_WriteExposure sends it
+0A,412A,step,Cam_MainDispatch_Band1,C,Rebuild the dither matrix for the new band id (B) and the CONTRAST row (C).
+0A,4138,header,Cam_MainDispatch_EnterBand0,C,"Band 1 -> band 0: H-edge mode at the boot's gain (reg 1 = gain | $20: N = 0, VH = 01), restart at e = $001F, reg 7 / reg 0 of band 0. The dither matrix is not rebuilt (same gain). Docs §10, §18.6."
+0A,416C,header,Cam_MainDispatch_Band2,C,"Band 2 (2-D edge mode, gain `wCamGainAlt`): e < $0800 goes back to band 1 (e = $0B00), e >= $6000 goes on to band 3 (gain 8 = 26 dB, e = $3500); both rebuild the dither matrix and write the exposure directly, then return. In: HL = the new exposure e. Docs §10, §18.6."
+0A,4172,trailing,Cam_MainDispatch_Band2,C,no carry: e < $0800
+0A,417A,trailing,Cam_MainDispatch_Band2,C,"no carry: e < $6000, stay in band 2"
+0A,417D,step,Cam_MainDispatch_Band2,C,"To band 3: band id 8, reg 1 = $E8, e = $3500, V / O of band 3."
+0A,41B9,step,Cam_MainDispatch_Band2,C,"To band 1: the boot's gain, reg 1 = gain | $E0, e = $0B00, V / O of band 1."
+0A,41F7,header,Cam_MainDispatch_Band3,C,"Band 3 (2-D edge mode, gain 8 = 26 dB): e < $2800 goes back to band 2 (e = $4500, dither matrix rebuilt), e >= $C000 goes on to band 4 (reg 1 = $0A: N = 0, VH = 00, gain $0A = 32 dB; e = $8500), without rebuilding the matrix: bands 3 and 4 both use `Cam_DitherRamp_ParamsA`, so it would not change. In: HL = the new exposure e. Docs §10, §18.6."
+0A,41FD,trailing,Cam_MainDispatch_Band3,C,no carry: e < $2800
+0A,4201,trailing,Cam_MainDispatch_Band3,C,HL + $4000 carries when e >= $C000
+0A,4205,trailing,Cam_MainDispatch_Band3,C,e < $C000: stay in band 3
+0A,4208,step,Cam_MainDispatch_Band3,C,"To band 4: band id and reg 1 = $0A, e = $8500, V / O of band 4; the matrix is kept."
+0A,4237,step,Cam_MainDispatch_Band3,C,"To band 2: band id `wCamGainAlt`, reg 1 = it | $E0, e = $4500, V / O of band 2, matrix rebuilt."
+0A,4274,header,Cam_MainDispatch_Band4,C,"Band 4 (positive mode, 32 dB): the exposure saturates at $FFFF (1.0 s) in Cam_MainDispatch; e < $6000 goes back to band 3 (reg 1 = $E8, e = $8C00, V / O of band 3), without rebuilding the dither matrix (the same anchor table for both bands). In: HL = the new exposure e. Docs §10, §18.6."
+0A,427A,trailing,Cam_MainDispatch_Band4,C,"carry: e >= $6000, stay in band 4"
+0A,42AD,header,Cam_MainDispatch_WriteExposure,C,"Common tail of the band handlers: copies the exposure shadow to the sensor registers C1:C0 ($A002/$A003). The MAC-GBD sends them with the next capture start ($A000 = $03), with the other registers. Docs §18.2."
+0A,42BA,header,Cam_BuildDitherMatrix,C,"Fills the MAC-GBD's 4x4 dither matrix ($A006-$A035: 16 cells x 3 thresholds, the 2-bit quantiser of the pixels) for the current band and CONTRAST setting (docs §7, §18.12). // In: B = the band id (`wCamGainSel`), C = the CONTRAST row 1-16 (`wCamContrastRow`). // Out: the four anchors of the row in `wDitherParams` ($D583-$D586), then the matrix written by the variant `wCamDitherMode` selects: 0 = `Cam_Dither_Flat` (option ベタぬり ON), 1 = `Cam_Dither_RampA` (Bayer 4x4, the ordinary live view), 2 = `Cam_Dither_RampB` (2x2 blocks of four levels, three SHOOT variants). Leaves RAM bank $10 selected. // Called by: the band switches of `Cam_MainDispatch`, `Cam_LiveInit`, and from bank 6 through `Cam_FarStub_BuildDitherMatrix` (`Cam_SetGainContrast`, `Shoot_ContrastKeys`, `Shoot_Options_RedrawArrowA`)."
+0A,42BF,step,Cam_BuildDitherMatrix,C,Pick the anchor table: `Cam_DitherRamp_ParamsB` (0A:7C60) only for band 2's gain `wCamGainAlt`; `Cam_DitherRamp_ParamsA` (0A:7C20) for every other band. Two of the three tests lead to the same table.
+0A,42E2,step,Cam_BuildDitherMatrix,C,Row C-1 of the table: 4 bytes per row.
+0A,42E5,trailing,Cam_BuildDitherMatrix,C,C = 1..16; C = 0 would wrap to 255 rows (not used by the callers)
+0A,42EB,step,Cam_BuildDitherMatrix,C,"Copy the row's four anchors a, b, c, d to `wDitherParams`."
+0A,42F9,step,Cam_BuildDitherMatrix,C,Dispatch on the dither variant; 2 falls through into Cam_Dither_RampB.
+0A,4306,header,Cam_Dither_RampB,C,"Dither variant 2 (`wCamDitherMode` = 2; the SHOOT variants with `wShootVariant` $0A, $0B, $15): four threshold levels, one per 2x2 block of cells (top-left level 0, bottom-right 1, bottom-left 2, top-right 3). Byte k of a cell at level g = a_k + floor(g (a_k+1 - a_k) / 4), from the anchors in `wDitherParams`. Cell n is at $A006 + 3n, rows of four cells. Docs §7, §18.12; reached by fall-through from `Cam_BuildDitherMatrix`."
+0A,4306,step,Cam_Dither_RampB,C,"Threshold 1 of every cell, from anchors a -> b. BC = (b - a) x 16 as an 8.8 step of (b - a) / 16; four additions make one level, (b - a) / 4."
+0A,431E,trailing,Cam_Dither_RampB,C,"level 0: cells 0, 4, 1, 5 (the top-left block)"
+0A,432F,trailing,Cam_Dither_RampB,C,"level 1: cells 10, 14, 11, 15 (bottom-right)"
+0A,4340,trailing,Cam_Dither_RampB,C,"level 2: cells 8, 12, 9, 13 (bottom-left)"
+0A,4351,trailing,Cam_Dither_RampB,C,"level 3: cells 2, 6, 3, 7 (top-right)"
+0A,435D,step,Cam_Dither_RampB,C,"Threshold 2 of every cell, from anchors b -> c, same block order."
+0A,43B4,step,Cam_Dither_RampB,C,"Threshold 3 of every cell, from anchors c -> d, same block order."
+0A,440C,header,Cam_Dither_Flat,C,"Dither variant 0 (`wCamDitherMode` = 0, option ベタぬり ON): writes the same three thresholds, anchors a, b, c of `wDitherParams`, into all 16 cells: no spatial dithering. Not the flat matrices of the boot and calibration captures, which fill $A006-$A035 with one value through their own loops (docs §7). Reached from `Cam_BuildDitherMatrix`."
+0A,441B,trailing,Cam_Dither_Flat,C,16 cells
+0A,4427,header,Cam_Dither_RampA,C,"Dither variant 1 (`wCamDitherMode` = 1, the ordinary live view): a 16-level ramp in 4x4 Bayer order. Cell levels by rows of four cells: 0 12 3 15 / 8 4 11 7 / 2 14 1 13 / 10 6 9 5 (the textbook Bayer matrix, transposed); byte k of a cell at level r = a_k + floor(r (a_k+1 - a_k) / 16), from the anchors in `wDitherParams`. Cell n is at $A006 + 3n. Docs §7, §18.12; reached from `Cam_BuildDitherMatrix`."
+0A,4427,step,Cam_Dither_RampA,C,"Threshold 1 of the 16 cells, from anchors a -> b: BC = (b - a) / 16 as an 8.8 step, one addition per level, the cells written in level order."
+0A,443F,trailing,Cam_Dither_RampA,C,level 0: cell 0
+0A,4444,trailing,Cam_Dither_RampA,C,level 1: cell 10
+0A,4449,trailing,Cam_Dither_RampA,C,level 2: cell 8
+0A,444E,trailing,Cam_Dither_RampA,C,level 3: cell 2
+0A,4453,trailing,Cam_Dither_RampA,C,level 4: cell 5
+0A,448D,step,Cam_Dither_RampA,C,"Threshold 2 of the 16 cells, from anchors b -> c, same cell order."
+0A,44F3,step,Cam_Dither_RampA,C,"Threshold 3 of the 16 cells, from anchors c -> d, same cell order."
+0A,455A,header,Cam_CalibSanityCheck_Measure,C,"The measurement of the hidden fast calibration sanity check (docs §8, §3.3): runs the two parts of the factory calibration again (12 offset searches, 12 threshold scans) and compares the last two bytes of the new vector, slots 10 and 11 (`wCamCalibVector` + 10, + 11), with the stored ones at $AFFC / $AFFD. The tolerances are the two SRAM bytes before the record, $AFF0 (27) and $AFF1 (19). Nothing is written to SRAM. // Out: `hCalibSanityPassFlag` = 0 (both differences within tolerance) or $FF; the two differences in `hDiffOrValue` / `hDiff2` and a sign tile ($24 when the stored byte is the larger or equal, $25 otherwise) in `hScratchD` / `hPrevOrSign`, for the screen. // Called by: `Cam_FarStub_CalibSanityCheck` (far call from `Cam_CalibSanityCheck`)."
+0A,455A,step,Cam_CalibSanityCheck_Measure,C,"Part 1: the 12 offset searches, with the pixel test on tile 8 ($A082)."
+0A,455C,trailing,Cam_CalibSanityCheck_Measure,C,hScratchC:hScratchD = the address of the 12 test pixels
+0A,4565,step,Cam_CalibSanityCheck_Measure,C,"Part 2: the 12 threshold scans, pixel test on tile 0 ($A002); their results are the new vector in `wCamCalibVector`."
+0A,4570,step,Cam_CalibSanityCheck_Measure,C,|new slot 10 - stored $AFFC| and its sign (RAM bank 2: the primary record).
+0A,4591,step,Cam_CalibSanityCheck_Measure,C,|new slot 11 - stored $AFFD| and its sign.
+0A,45AD,step,Cam_CalibSanityCheck_Measure,C,Pass when difference 1 <= [$AFF0] and difference 2 <= [$AFF1].
+0A,45C9,header,Cam_Calib_ValidityCheck,C,"Boot: loads the 12-byte calibration vector into WRAM (`wCamCalibVector`, $D5B5) from the primary SRAM copy ($AFF2, bank 2) or its echo ($BFF2, bank 8), repairing one copy from the other when only one checksum is good; when neither can be used, writes a fixed default vector into WRAM only (never to SRAM). Then `Cam_Calib_Loader`. Docs §6, §3.3. // Out: as `Cam_Calib_Loader` (A = $FF: both SRAM copies are twelve $AA, never calibrated). // Called by: `Cam_FarStub_ValidityCheck` (far call from `Cam_BootSelfTest_Entry`)."
+0A,45CC,trailing,Cam_Calib_ValidityCheck,C,A = 0: a copy was loaded (or repaired)
+0A,45CF,step,Cam_Calib_ValidityCheck,C,"No usable copy (both checksums bad, or both good but different): the default vector 7E 7F 7F 7F 7E 7D 7E 7E 7D 7E 7D 6A, in WRAM only."
+0A,460F,header,Cam_Calib_ReadPrimaryCopy,C,"Checks the primary calibration record (RAM bank 2, $AFF2-$AFFF): the checksum of the 12 bytes is sum + $0D and xor + $23, against the two bytes that follow. Falls through into `Cam_Calib_EchoCompare`. Docs §6. // Out: `hScratchA` = 1 when valid, else 0; the two stored checksum bytes in `hScratchB` / `hScratchC` (valid copy only)."
+0A,4614,step,Cam_Calib_ReadPrimaryCopy,C,"B = sum, C = xor of the 12 bytes."
+0A,462F,step,Cam_Calib_ReadPrimaryCopy,C,Compare with the stored bytes $AFFE / $AFFF.
+0A,4645,header,Cam_Calib_EchoCompare,C,"The same check on the echo (RAM bank 8, $BFF2-$BFFF), then the decision (docs §6): both valid with the same checksum bytes: load the primary, A = 0; primary valid, echo not: repair the echo (`Cam_Calib_RepairPaths`), A = 0; echo valid, primary not: repair the primary, A = 0; both invalid, or both valid with different checksum bytes: no repair, A = $FF. // In: `hScratchA` / `hScratchB` / `hScratchC` from `Cam_Calib_ReadPrimaryCopy`. Uses `hScratchD` / `hDiffOrValue` for the echo's checksum bytes."
+0A,4665,step,Cam_Calib_EchoCompare,C,Compare with the stored bytes $BFFE / $BFFF.
+0A,4671,step,Cam_Calib_EchoCompare,C,Echo valid: echo only -> repair the primary (jr_00a_46b7); both -> compare the checksum bytes.
+0A,4678,step,Cam_Calib_EchoCompare,C,Echo invalid: primary valid -> repair the echo; neither -> A = $FF.
+0A,467F,step,Cam_Calib_EchoCompare,C,"Both valid: the same checksum bytes -> load the primary, A = 0; different -> A = $FF (the pair is not resolved)."
+0A,469F,header,Cam_Calib_RepairPaths,C,"Primary good, echo bad: loads the primary into `wCamCalibVector` and writes it, with its own checksum bytes, over the echo ($BFF2, bank 8). A = 0. Its mirror (jr_00a_46b7, below) writes the echo over the primary. Docs §6. // Reached from `Cam_Calib_EchoCompare` only."
+0A,46B7,step,Cam_Calib_RepairPaths,C,"Echo good, primary bad: load the echo and write it over the primary ($AFF2, bank 2). A = 0."
+0A,46CF,header,Cam_Calib_CopyFromSram,C,"Copies a calibration record from SRAM to WRAM: the 12 bytes to `wCamCalibVector`, the 2 checksum bytes to `hScratchB` / `hScratchC`. // In: HL = the record ($AFF2 or $BFF2), its RAM bank selected. Out: HL past the record."
+0A,46E1,header,Cam_Calib_CopyToSram,C,"Writes `wCamCalibVector` and the checksum bytes in `hScratchB` / `hScratchC` (not recomputed) to a record in SRAM, with SRAM writes enabled only for the copy. // In: HL = the record ($AFF2 or $BFF2), its RAM bank selected."
+0A,46E3,trailing,Cam_Calib_CopyToSram,C,enable SRAM writes
+0A,46F9,trailing,Cam_Calib_CopyToSram,C,disable SRAM writes
+0A,46FD,header,Cam_Calib_Loader,C,"The factory calibration gate (docs §6, §8): if either SRAM copy of the vector differs from twelve $AA anywhere, goes on to the ordinary boot measurement (`Cam_Calib_BootMeasureSeq`, a tail jump); when both copies are twelve $AA (never calibrated) returns A = $FF, and the caller runs the factory calibration (STORE PLEASE WAIT). // Called by: `Cam_Calib_ValidityCheck`."
+0A,4710,step,Cam_Calib_Loader,C,The primary is blank: test the echo.
+0A,4724,header,Cam_Calib_BootMeasureSeq,C,"The ordinary boot measurement (docs §18.4): the gain probe, then five offset searches, one per live band. Each search fills the matrix with one reference byte of the calibration vector (the level at which a black frame flips in that mode) and finds the offset O that puts the black level there; the (V, O) pairs become the registers of bands 0-4 (`wCamBootV`, `wCamBootO`, read by the band switches of `Cam_MainDispatch`). Captures at C = $0010 (0.244 ms). // Out: A = 0. // Reached by a tail jump from `Cam_Calib_Loader` (any vector that is not all $AA). 111 captures in BGB, 58 register loads on a real camera's bus."
+0A,4724,step,Cam_Calib_BootMeasureSeq,C,The gain probe; the pixel test reads tile 0 ($A002).
+0A,472F,step,Cam_Calib_BootMeasureSeq,C,"Search 1 (band 0): matrix = reference `wCamBootMatrixRef` (chosen by the probe), H-edge mode at the boot gain (reg 1 = gain | $20), C = $0010, reg 7 = $03 (E = 0, V = 3)."
+0A,473B,trailing,Cam_Calib_BootMeasureSeq,C,"48 matrix bytes, $A006-$A035"
+0A,4745,trailing,Cam_Calib_BootMeasureSeq,C,the capture-start shadow: $A000 = $02 | 1 at each capture
+0A,476F,step,Cam_Calib_BootMeasureSeq,C,Keep V (reg 7 bits 2-0) and O (reg 0 without its Z bit) for band 0.
+0A,477F,step,Cam_Calib_BootMeasureSeq,I,"Search 2 (band 1): matrix = `wCamBootMatrixRef` + 1, H-edge mode at the boot gain with E = 2 (reg 7 = $23). Bands 1-3 run in 2-D edge mode, but the search exposure is below the datasheet's minimum for it (0.768 ms), so the nearest allowed mode stands in."
+0A,47B6,step,Cam_Calib_BootMeasureSeq,C,"Search 3 (band 2): matrix = `wCamBootMatrixRef` + 2, H-edge mode at band 2's gain `wCamGainAlt` (4 or 5), E = 2."
+0A,47ED,step,Cam_Calib_BootMeasureSeq,C,"Search 4 (band 3): matrix = vector slot 10, H-edge mode at gain 8 (26 dB, reg 1 = $28), E = 2."
+0A,4823,step,Cam_Calib_BootMeasureSeq,C,"Search 5 (band 4): matrix = vector slot 11, positive mode at gain $0A (32 dB, reg 1 = $0A), reg 7 = $03."
+0A,4859,header,Cam_ExposureBandSelect,C,"The gain probe (docs §18.4, §18.15): tries the gain index G = 0, 1, 2 (positive mode, C = $0010, Vref 2.5 V) and keeps the first at which a black frame passes the pixel test; if none passes, G = 3. Then picks band 2's gain and the three reference bytes of boot searches 1-3 from the calibration vector (table in docs §6). // In: hScratchC:hScratchD = the address of the 12 test pixels. // Out: `wCamGainSel` = `wCamGainCommitted` = G; `wCamGainAlt` = 4 (G = 0, 1) or 5 (G = 2, 3); `wCamBootMatrixRef` + 0..2 = vector slots G, 4 + G, and 8 (G = 0, 1) or 9 (G = 2, 3). // Called by: `Cam_Calib_BootMeasureSeq`, `Cam_LiveInit` (and the unused far stub `Unused_Cam_FarStub_GainProbe`). The real cameras of the recordings passed at G = 0."
+0A,4862,step,Cam_ExposureBandSelect,C,"One trial: reg 1 = G (N = 0, VH = 00), C = $0010, reg 7 = $05 (V = 5 = 2.5 V), reg 0 = $80, matrix $D5 (2.5 V); then the offset search."
+0A,4878,trailing,Cam_ExposureBandSelect,C,"only the register: the shadow `wCamA004Shadow` keeps its old value (a quirk: the search's V steps start from the stale shadow, docs §18.4)"
+0A,4895,step,Cam_ExposureBandSelect,C,Capture again with the found offset O but Z = 00 (bit 7 cleared) and the matrix at $80 (1.5 V); the pixel test with H = 9 decides.
+0A,48BC,trailing,Cam_ExposureBandSelect,C,wait for the end of the capture: $A000 bit 0 = busy
+0A,48C9,trailing,Cam_ExposureBandSelect,C,passed: keep this gain
+0A,48D2,trailing,Cam_ExposureBandSelect,C,"after G = 2 fails, G = 3 is kept untested"
+0A,48D6,step,Cam_ExposureBandSelect,C,"Commit G, then band 2's gain and the three reference bytes, by G."
+0A,48DF,step,Cam_ExposureBandSelect,C,"G = 0: band 2's gain 4, slots 0, 4, 8."
+0A,48F7,step,Cam_ExposureBandSelect,C,"G = 1: slots 1, 5, 8."
+0A,4913,step,Cam_ExposureBandSelect,C,"G = 2: band 2's gain 5, slots 2, 6, 9."
+0A,492F,step,Cam_ExposureBandSelect,C,"G = 3: band 2's gain 5, slots 3, 7, 9."
+0A,4947,header,Cam_FullCalibration,C,"The factory calibration (docs §6, §18.5), made in the dark with the lens covered: part 1, 12 offset searches at the 12 operating points (`Cam_FactoryMeasure1`, test pixels in tile 8); part 2, 12 threshold scans (`Cam_FactoryMeasure2`, tile 0) whose results are the 12-byte vector; then both SRAM copies written with their checksums (`Cam_CommitVectorToSRAM`). 172 register loads on a real camera's bus, 537 captures in BGB. // Called by: `Cam_FarStub_FullCalibration` (far call from `Cam_FactoryCalibration`, STORE PLEASE WAIT)."
+0A,4961,header,Cam_FactoryMeasure1,C,"Part 1 of the factory calibration and of the fast sanity check (docs §18.5): 12 offset searches with the matrix flat at $80 (1.5 V), reg 7 = $03, at the 12 operating points: reg 1 = $20-$23 (H-edge, gains 0-3) at C = $0030; $E0-$E3 (2-D edge, gains 0-3) at $0900; $E4, $E5 at $2000; $E8 at $3200; $0A (positive, 32 dB) at $8000. Each point's V and O go to `wCamFactoryVo` (V at + 0..11, O at + 12..23), for part 2. // In: hScratchC:hScratchD = the address of the test pixels. Called by: `Cam_FullCalibration`, `Cam_CalibSanityCheck_Measure` (and the unused stub `Unused_Cam_FarStub_FactoryMeasure1`)."
+0A,4961,step,Cam_FactoryMeasure1,C,Matrix flat at $80 for all 12 searches.
+0A,4975,step,Cam_FactoryMeasure1,C,"Point 1: reg 1 = $20, C = $0030 (0.732 ms, the datasheet's minimum for the edge modes), reg 7 = $03."
+0A,49A1,trailing,Cam_FactoryMeasure1,C,V of point 1
+0A,49A9,trailing,Cam_FactoryMeasure1,C,O of point 1 (without Z)
+0A,49AC,step,Cam_FactoryMeasure1,C,"Points 2-4: gains 1-3, same exposure."
+0A,4A15,step,Cam_FactoryMeasure1,C,"Points 5-8: 2-D edge mode (reg 1 = $E0-$E3), C = $0900 (35.2 ms)."
+0A,4AB0,step,Cam_FactoryMeasure1,C,"Points 9-10: 2-D edge mode at gains 4 and 5 (reg 1 = $E4, $E5), C = $2000 (125 ms)."
+0A,4B05,step,Cam_FactoryMeasure1,C,"Point 11: 2-D edge mode at gain 8 (reg 1 = $E8, 26 dB), C = $3200 (195 ms)."
+0A,4B37,step,Cam_FactoryMeasure1,C,"Point 12: positive mode at gain $0A (reg 1 = $0A, 32 dB), C = $8000 (500 ms)."
+0A,4B6A,header,Cam_ORegister_SAR_Search,C,"The offset search (docs §18.3): finds, for the registers and the matrix in place, the offset O (reg 0, Z = 10) at which the pixel test flips, with a coarse Vref step if O alone cannot reach it. 1) O = +1 V ($BF): while the test passes, V += 1 (up to 7); 2) if it failed at once, O = -1 V ($9F): while the test fails, V -= 1 (down to 1); 3) `Cam_ORegister_SAR_Tail`: six captures of a sign-magnitude binary search from O = 0. Usually 8 captures. // In: reg 1, C, reg 7 and the matrix set by the caller; hScratchC:hScratchD = the test pixels. Out: the result in reg 0 and `wCamA005Shadow`; V in `wCamA004Shadow` bits 2-0. Uses `hSarScratch` (= $FF once the +1 V test has passed) and `hScratchB`. // Called by: `Cam_Calib_BootMeasureSeq` (5 searches), `Cam_ExposureBandSelect`, `Cam_FactoryMeasure1` (12)."
+0A,4B72,step,Cam_ORegister_SAR_Search,C,"Step 1: O = +1 V ($BF = Z 10, O $3F)."
+0A,4B7F,trailing,Cam_ORegister_SAR_Search,C,capture start: $A000 = $02 | 1
+0A,4B8F,trailing,Cam_ORegister_SAR_Search,C,fails: no V step needed upwards
+0A,4B91,step,Cam_ORegister_SAR_Search,C,"Passes (at least 9 of the 12 pixels still below the threshold even with the maximum lift): V + 1 (reg 7 bits 2-0), capture again; at V = 7 go to the binary search."
+0A,4BAF,step,Cam_ORegister_SAR_Search,C,Failed after V had been raised: the binary search. Failed at once: step 2.
+0A,4BB5,step,Cam_ORegister_SAR_Search,C,"Step 2: O = -1 V ($9F = Z 10, O $1F)."
+0A,4BD2,trailing,Cam_ORegister_SAR_Search,C,passes: go to the binary search
+0A,4BD4,step,Cam_ORegister_SAR_Search,C,"Fails even at -1 V: V - 1, capture again, down to V = 1."
+0A,4BEC,header,Cam_ORegister_SAR_Tail,C,"Step 3 of `Cam_ORegister_SAR_Search`: six captures from O = 0 ($A0); after each, the next reg 0 is `Cam_ORegSAR_Table_Above`[O] when the pixel test passed and `Cam_ORegSAR_Table_Below`[O] when it failed (0A:7BA0 / 0A:7BE0): steps of 16, 8, 4, 2, 1 LSB of 32 mV around zero. The table entry after the sixth capture is the result. Every step of the real recordings is one of the two entries: 35/35 at boot, 60/60 in calibration (docs §18.3). Reached by jumps from `Cam_ORegister_SAR_Search`."
+0A,4BF4,trailing,Cam_ORegister_SAR_Tail,C,six captures
+0A,4C17,step,Cam_ORegister_SAR_Tail,C,"Next reg 0 = table[O], O = reg 0 bits 5-0."
+0A,4C30,header,Cam_PixelTestHelper,C,"The pixel test (docs §10 A, §18.3): counts the set bits 6-4 (columns 1-3) of four bytes of the last capture, [DE], [DE+2], [DE+4], [DE+6] (plane 0 of rows 1-4 of one tile): 12 pixels, a one-bit comparator read-out of the sensor under a flat matrix, not photometry. The tiles are in the first tile row of the frame, above the 112 lines of the photo. // In: A = H (9, or 8 in the second half of a threshold scan); hScratchC:hScratchD = the address ($A002 = tile 0 or $A082 = tile 8). Out: A = 1 when the count >= H, else 0. Selects SRAM bank 0 for the read and RAM bank $10 again before returning. // Called by: the offset search, the gain probe and the threshold scans."
+0A,4C3D,trailing,Cam_PixelTestHelper,C,"4 bytes, every second byte (plane 0)"
+0A,4C51,trailing,Cam_PixelTestHelper,C,"bit 3 is tested but always jumped over: 3 pixels per byte, not 4"
+0A,4C53,header,Unused_Cam_FactoryMeasure2_Tail,C,"Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it always jumps (the test reads 12 pixels, not 16). The label comes from the dead-code scan; nothing calls or jumps here. Docs §10 A."
+0A,4C6C,header,Cam_FactoryMeasure2,C,"Part 2 of the factory calibration and of the fast sanity check (docs §18.5): 12 threshold scans (`Cam_ThresholdConverge`) at C = $0010 with each point's V and O from part 1 (`wCamFactoryVo`); scan n's result is byte n of the calibration vector (`wCamCalibVector`). Scans 1-4: H-edge mode, E = 0, gains 0-3; scans 5-11: H-edge mode, E = 2 (reg 7 = V | $20), gains 0, 1, 2, 3, 4, 5, 8, with V and O of the 2-D points 5-11; scan 12: positive mode at gain $0A. A vector byte is the flat threshold at which a black frame flips in that mode: a reference level per mode. // In: hScratchC:hScratchD = the test pixels. Called by: `Cam_FullCalibration`, `Cam_CalibSanityCheck_Measure`."
+0A,4C71,step,Cam_FactoryMeasure2,C,"Scan 1: reg 1 = $20, C = $0010, V and O of point 1 (Z = 10)."
+0A,4CA6,trailing,Cam_FactoryMeasure2,C,vector slot 0
+0A,4CA9,step,Cam_FactoryMeasure2,C,"Scans 2-4: gains 1-3, E = 0."
+0A,4D15,step,Cam_FactoryMeasure2,C,"Scans 5-11: H-edge mode with E = 2 (reg 7 = V | $20), gains 0, 1, 2, 3, 4, 5, 8; V and O of points 5-11."
+0A,4E1F,step,Cam_FactoryMeasure2,C,"Scan 12: positive mode at gain $0A, V and O of point 12; vector slot 11."
+0A,4E44,header,Cam_ThresholdConverge,C,"The threshold scan (docs §18.3): with the registers fixed, moves the flat matrix value t one step per capture to find the level between the 8th and 9th of the 12 test pixels. From t = $80: if the test (H = 9) fails, `Cam_ThresholdConverge_Up` raises t until it passes; if it passes, t goes down until it fails. That gives t1; t then goes on down until the test with H = 8 fails (t2). Result (t1 + t2) / 2. A scan lasts about $81 - result captures when the result is below $80. // Out: `hDiffOrValue` = the result; `hPrevOrSign` = t1. Called by: `Cam_FactoryMeasure2` (12 scans)."
+0A,4E6B,trailing,Cam_ThresholdConverge,C,fails at $80: scan upwards
+0A,4E6E,step,Cam_ThresholdConverge,C,Passed at $80: t - 1 per capture while the H = 9 test passes (stops at 1).
+0A,4E9E,step,Cam_ThresholdConverge,C,t1 = the first t that failed.
+0A,4EA2,step,Cam_ThresholdConverge,C,t - 1 per capture while the H = 8 test passes (stops at 0).
+0A,4ED0,step,Cam_ThresholdConverge,C,Result = (t1 + t2) / 2.
+0A,4EE3,header,Cam_ThresholdConverge_Up,C,"The upward half of `Cam_ThresholdConverge`, when the test failed at $80: t + 1 per capture until the H = 9 test passes (or t = $FF) = t1, then t - 1 per capture while the H = 8 test passes = t2; result (t1 + t2) / 2 in `hDiffOrValue`. Docs §18.3."
+0A,4F13,step,Cam_ThresholdConverge_Up,C,t1 = the first t that passed; then down while H = 8 passes.
+0A,4F45,step,Cam_ThresholdConverge_Up,C,Result = (t1 + t2) / 2.
+0A,4F58,header,Cam_CommitVectorToSRAM,C,"The end of the factory calibration: writes `wCamCalibVector` (12 bytes) with its two checksum bytes (sum + $0D, xor + $23) to the primary record ($AFF2, RAM bank 2) and to the echo ($BFF2, RAM bank 8), SRAM writes enabled for the copy. The tolerance bytes $AFF0-$AFF1 before the record are not written. Docs §6, §3.3. // Called by: `Cam_FullCalibration`."
+0A,4F5D,step,Cam_CommitVectorToSRAM,C,"The primary copy, bank 2: the bytes and their running sum (B) and xor (C)."
+0A,4F82,step,Cam_CommitVectorToSRAM,C,Its checksum bytes.
+0A,4F8A,step,Cam_CommitVectorToSRAM,C,"The echo, bank 8, the same way."
+0A,4FBD,header,Cam_PopcountSampleLoop,C,"The exposure metering of the live view (docs §10 B): 168 reads of one 8-pixel tile row each, sparse and centre-weighted. Loop 1: 10 passes of 12 reads inside x 16-119, y 24-103 (120 reads), its sum doubled; loop 2: 6 passes of 8 reads inside the central box x 32-95, y 40-87 (48 reads), added once. So BC = 2 S1 + S2, at most 6,912; the larger, the darker the picture. The pattern is one tile right of centre (centroid x 68.6 against 63.5), and every second pass of loop 1 starts on an odd address, so half of its reads pair plane 1 of a row with plane 0 of the next; both are what the ROM does (the developers' reasons are not known). // In: DE = $A320 (loop 1's first read), BC = 0, SRAM bank 0 selected. Out: BC = the sum. Uses `hScratchA` as the pass counter. // Called by: `Cam_MainDispatch`. Checked in BGB: the 168 addresses of every dispatch, and the sum of a real frame."
+0A,4FBD,step,Cam_PopcountSampleLoop,C,"Loop 1: 10 passes; in each, 12 reads stepping +22 or +6 bytes (a read takes 2 bytes, then +20 or +4)."
+0A,5027,step,Cam_PopcountSampleLoop,C,"Next pass: + $4F after the last read (a step of $103 from the pass's first read: one tile row down, + 3 rows inside the tile, odd every second pass)."
+0A,5036,step,Cam_PopcountSampleLoop,C,"Double the sum of loop 1, then loop 2: 6 passes of 8 reads from $A540."
+0A,5083,trailing,Cam_PopcountSampleLoop,C,next pass of loop 2
+0A,5091,header,Cam_PopcountSampleLoop_inner,C,"One metering read: BC += popcount(plane 0) + 2 x popcount(plane 1) of the tile row at DE, the sum of the 2-bit values of its 8 pixels, through the 256-byte popcount table `Cam_PopcountTable256` (page-aligned). // In: DE = the row's first byte; Out: DE + 2. Docs §10 B, §5."
+0A,50A2,trailing,Cam_PopcountSampleLoop_inner,C,plane 1 counts double
+0A,50AA,header,Cam_LiveInit,C,"Sets up the live view at boot (docs §18.4, §18.6): runs the gain probe once more, then starts in band 2 (reg 1 = `wCamGainAlt` | $E0, 2-D edge mode) with C = $1000 (62.5 ms), band 2's V and O from the boot searches, BRIGHTNESS setpoint 84, dither variant 1 (Bayer) and CONTRAST row 8, and builds the dither matrix. // Called by: `Cam_FarStub_LiveInit` (far call from `Cam_BootSelfTest_Entry`)."
+0A,50AD,step,Cam_LiveInit,C,Band 2 registers.
+0A,50E8,step,Cam_LiveInit,C,"The live-view defaults: setpoint 84, dither variant 1, CONTRAST row 8; then the matrix for band 2."
+0A,6A52,header,Cam_BootSelfTest_Entry,C,"The camera part of the boot (docs §8, §18.4), far-called from `Main_Entry`. Keys held at power-on choose a hidden screen: all but B -> the fast calibration sanity check (`Cam_CalibSanityCheck`), all eight -> the factory calibration (`Cam_FactoryCalibration`); both end in an endless loop. Otherwise the calibration vector is loaded and checked (`Cam_FarStub_ValidityCheck`, which also runs the boot measurement); A = $FF there (both SRAM copies twelve $AA, never calibrated) also leads to the factory calibration. Then the live-view registers (`Cam_FarStub_LiveInit`). // Reached by a far call; returns through `Far_Call_Return`."
+0A,6A54,trailing,Cam_BootSelfTest_Entry,C,all keys but B
+0A,6A59,trailing,Cam_BootSelfTest_Entry,C,"all eight keys (BGB's demo input $FF reads as 0 here, so only the core reaches it from the keys)"
+0A,6A6B,trailing,Cam_BootSelfTest_Entry,C,A = $FF: never calibrated
+0A,6A7B,header,Cam_CalibSanityCheck,C,"The hidden fast calibration sanity check screen (power-on with all keys but B; docs §8, §18.5), used to check cameras in production, in the dark with the lens covered. Shows the tolerances $AFF0 / $AFF1 and the stored slots 10 / 11 ($AFFC / $AFFD) in hex, runs `Cam_CalibSanityCheck_Measure` (both calibration parts, no SRAM write), then shows the re-measured slots, the signs and the differences, and the OK row with its jingle or the NG row with another; then loops forever until the power is cut. // Tiles: `Gfx_24_57E0_Unused_Link_LoadTiles` (hex digits at tile ids 0-15, so a nibble is its own tile id); map `Map_25_5840_Cam_CalibSanityCheck`."
+0A,6AB1,step,Cam_CalibSanityCheck,C,"The stored values, from the primary record (RAM bank 2), the LCD still off."
+0A,6AED,step,Cam_CalibSanityCheck,C,"Measure (about 537 captures in BGB), then the results with the LCD on."
+0A,6B23,step,Cam_CalibSanityCheck,C,"OK or NG row, jingle, endless loop."
+0A,6B56,header,Cam_CalibSanityCheck_HexDigitWrite,C,Writes A as two hex digits at HL (high nibble first) with plain writes: for the screen while the LCD is off. The nibble is the tile id. Out: HL + 2.
+0A,6B61,header,Cam_CalibSanityCheck_NibbleToTile_hi,C,"Writes the nibble in A at HL as a tile id, plain write (LCD off). Out: HL + 1. The tail of `Cam_CalibSanityCheck_HexDigitWrite`; the ""_hi"" / ""_lo"" of the two names tell the plain and the VRAM-safe writer apart, not the nibbles."
+0A,6B63,header,Cam_CalibSanityCheck_ByteToTiles,C,Writes A as two hex digits at HL with `Vram_WriteByteSafe` (LCD on). Out: HL + 2.
+0A,6B6E,header,Cam_CalibSanityCheck_NibbleToTile_lo,C,Writes the nibble (or a sign tile) in A at HL with `Vram_WriteByteSafe`. Out: HL + 1.
+0A,6B73,header,Cam_FactoryCalibration,C,"The factory calibration screen (STORE PLEASE WAIT; docs §6, §8): shown when both SRAM copies of the vector are twelve $AA, or at power-on with all keys held. Runs `Cam_FullCalibration` (172 register loads, the vector written to both SRAM copies), shows the end row and its jingle, then loops forever (`Cam_FactoryCalibration_EndLoop`) until the power is cut. // Tiles: `Gfx_24_57E0_Unused_Link_LoadTiles`; maps `Map_25_5AC0_Cam_FactoryCalibration`, end row `Map_25_5D00_Cam_FactoryCalibration`."
+0A,6BDB,header,Cam_FactoryCalibration_EndLoop,C,The end of the factory calibration: an endless loop; the camera has to be switched off.
+0A,7CE0,header,Cam_FarStub_CalibSanityCheck,C,"Far-call entry: calls `Cam_CalibSanityCheck_Measure`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Cam_CalibSanityCheck`."
+0A,7CE6,header,Unused_Cam_FarStub_GainProbe,C,"Far-call entry for `Cam_ExposureBandSelect`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
+0A,7CEC,header,Unused_Cam_FarStub_FactoryMeasure1,C,"Far-call entry for `Cam_FactoryMeasure1`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
+0A,7CF2,header,Cam_FarStub_BuildDitherMatrix,C,"Far-call entry: calls `Cam_BuildDitherMatrix`, then returns to the caller's bank through `Far_Call_Return`. Far-called from bank 6: `Cam_SetGainContrast`, `Shoot_ContrastKeys`, `Shoot_Options_RedrawArrowA`."
+0A,7CF8,header,Cam_FarStub_MainDispatch,C,"Far-call entry: calls `Cam_MainDispatch`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Mode14_State01_LiveView`."
+0A,7CFE,header,Cam_FarStub_DispatchEffect,C,"Far-call entry: calls `Cam_DispatchEffect`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Shoot_SetupCapture`."
+0A,7D04,header,Cam_FarStub_ValidityCheck,C,"Far-call entry: calls `Cam_Calib_ValidityCheck`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Cam_BootSelfTest_Entry`."
+0A,7D0A,header,Cam_FarStub_FullCalibration,C,"Far-call entry: calls `Cam_FullCalibration`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Cam_FactoryCalibration`."
+0A,7D10,header,Cam_FarStub_LiveInit,C,"Far-call entry: calls `Cam_LiveInit`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Cam_BootSelfTest_Entry`."

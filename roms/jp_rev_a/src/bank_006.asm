@@ -4296,8 +4296,8 @@ Mode14_StateTable::
     dw Mode14_State04_OptionsPage
     dw Mode14_State05_OptionDither
     dw Mode14_State06_OptionShutterSound
-    dw Mode14_State07_OptionPalette
-    dw Mode14_State08_OptionFlipEffect
+    dw Mode14_State07_OptionFlipEffect
+    dw Mode14_State08_OptionPalette
     dw Mode14_State09_LeaveByVariant
     dw Mode14_State0A_ResultPrepare
     dw Mode14_State0B_ResultScreen
@@ -5311,7 +5311,7 @@ jr_006_6682:
     dec b                                         ; $6692
     jr nz, jr_006_6682                            ; $6693
 
-    set_state STATE_14_OPTION_PALETTE             ; $6695
+    set_state STATE_14_OPTION_FLIP_EFFECT         ; $6695
     ret                                           ; $669A
 
 
@@ -5345,7 +5345,7 @@ jr_006_66dd:
     dec b                                         ; $66ED
     jr nz, jr_006_66dd                            ; $66EE
 
-    set_state STATE_14_OPTION_FLIP_EFFECT         ; $66F0
+    set_state STATE_14_OPTION_PALETTE             ; $66F0
     ret                                           ; $66F5
 
 
@@ -5687,7 +5687,7 @@ Shoot_Options_DrawCursorB_Tbl68AC::
     db $a0, $10, $a1, $0b, $a1, $ff
 
 ; C
-Mode14_State07_OptionPalette::
+Mode14_State07_OptionFlipEffect::
     call Shoot_Options_ReadKeysC                  ; $68B2
     call Shoot_Options_DrawCursorC                ; $68B5
     ldh a, [hKeysNew]                             ; $68B8
@@ -5864,7 +5864,7 @@ Shoot_Options_DrawCursorC_Tbl69AE::
     db $a0, $10, $a1, $0b, $a1, $ff
 
 ; C
-Mode14_State08_OptionFlipEffect::
+Mode14_State08_OptionPalette::
     call Shoot_Options_ReadKeysD                  ; $69B4
     call Shoot_Options_DrawCursorD                ; $69B7
     ldh a, [hKeysNew]                             ; $69BA

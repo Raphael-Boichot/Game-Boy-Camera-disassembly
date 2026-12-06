@@ -32,6 +32,7 @@ Keys (TAG = jp, us, gold, kitty, proto):
   kitty.ram.hand / jp / auto  its rows by source (tools/kitty_ram_names.py: the hand layer, a paired Japanese site, routine + address)
   TAG.wram.sites / addrs     rows of wram/wram_access_TAG.csv and its distinct addresses; TAG.sram.sites: rows of sram/sram_access_TAG.csv
   TAG.sram.rows              rows of sram/sram_map_TAG.csv; kitty.sram.checks / failed: rows of sram/sram_saves_kitty.csv and those not ok
+  TAG.comments, TAG.comments.header / step / trailing   rows of disasm/comments_TAG.csv (the comment layer, ROADMAP item 16) and per place
   TAG.const.mode / state / sound   named modes (const_names_TAG.csv group mode), states (state_names_TAG.csv), sound ids (sound_names_TAG.csv)
 """
 import sys, os, csv, re, json, argparse, subprocess, tempfile, collections
@@ -167,6 +168,11 @@ def facts():
         p = os.path.join(REPO, 'roms', 'hello_kitty', 'trace', 'puzzle_%s_kitty.csv' % w)
         if os.path.exists(p):
             rows = list(csv.DictReader(open(p))); F['kitty.puzzle.%s_games' % w] = len(rows); F['kitty.puzzle.%s_solved' % w] = sum(r['solved'] == 'yes' for r in rows)
+    for t, d in DIRS.items():                          # the comment layer of the commenting pass (disasm/comments_TAG.csv, tools/source_comments.py)
+        p = os.path.join(REPO, 'roms', d, 'disasm', 'comments_%s.csv' % t)
+        if os.path.exists(p):
+            rows = list(csv.DictReader(open(p, encoding='utf-8'))); F['%s.comments' % t] = len(rows)
+            for k in ('header', 'step', 'trailing'): F['%s.comments.%s' % (t, k)] = sum(r['place'] == k for r in rows)
     return F
 
 F = facts()

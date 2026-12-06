@@ -1398,6 +1398,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 09,ResultScreen_MessageTbl,ptr,record,$6080,28:6080,Gfx_28_6080_MsgStripB,"C: handed with its bank in A to a banked copy, a far call or the far return; the word was read by 09:738D, the next byte is its bank",yes
 09,UserMap_DrawCursor_PtrTbl529B,?,dw,$6F6F,,,no reader that loads it as a word found,
 09,UserMap_DrawCursor_PtrTbl529B,?,dw,$716F,,,no reader that loads it as a word found,
+0A,0A:4201,num,expr,Cam_MainDispatch,,$4000,"C: `ld de, $4000` then `add hl, de`: the band-3 test e >= $C000 (carry out of e + $4000), a number; the listing had named it after the label at 0A:4000 (commenting pass, 2026-12-06)",
 0A,0A:45CF,num,lo/hi,$7F7E,,,I: two bytes stored to wCamCalibVector; no label at that address (data),
 0A,0A:5091,ptr,h,$73,0A:7300,HIGH(Cam_PopcountTable256),"C: page of a 256-byte table in H, dereferenced with the low byte as index",yes
 0A,0A:509C,ptr,h,$73,0A:7300,HIGH(Cam_PopcountTable256),"C: page of a 256-byte table in H, dereferenced with the low byte as index",yes

@@ -4320,7 +4320,7 @@ Snd_SongTbl::
     dw Song2F_DjTitle_Hdr
     dw Song30_Hdr
     dw Song31_SpaceFeverStart_Hdr
-    dw Song32_SpaceFeverBossEnd_Hdr
+    dw Song32_SpaceFeverMainAfterBoss_Hdr
     dw Song33_Hdr
     dw Song34_UserScreens_Hdr
     dw Song35_RecordHiScore_Hdr
@@ -6089,31 +6089,31 @@ Song33_Pat7125::
 ; C: header of song id 32. Owner (review page, 2026-10-13, by ear): music 32: used - Space fever main theme during
 ; gameplay; NOT the same as the name, which comes from the callers SpaceFever_Boss_EndA (2 static callers): the owner
 ; hears the main theme, the callers sit at the boss end; name kept, to be ...
-Song32_SpaceFeverBossEnd_Hdr::
+Song32_SpaceFeverMainAfterBoss_Hdr::
     db $00, $8b, $41, $67, $71, $61, $71, $6d, $71, $00, $00
 
 ; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop)
-Song32_SpaceFeverBossEnd_Trk2List::
+Song32_SpaceFeverMainAfterBoss_Trk2List::
     db $73, $71, $ff, $ff, $2e, $73
 
 ; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop)
-Song32_SpaceFeverBossEnd_Trk1List::
+Song32_SpaceFeverMainAfterBoss_Trk1List::
     db $80, $71, $ff, $ff, $36, $73
 
 ; C: pattern list of track 3 (word hi $00 = song end; $FFxx + word = loop)
-Song32_SpaceFeverBossEnd_Trk3List::
+Song32_SpaceFeverMainAfterBoss_Trk3List::
     db $8d, $71, $ff, $ff, $3e, $73
 
 ; C: note pattern ($00 ends it)
-Song32_SpaceFeverBossEnd_Pat7173::
+Song32_SpaceFeverMainAfterBoss_Pat7173::
     db $9d, $d0, $00, $81, $a1, $58, $5a, $5c, $5e, $60, $a4, $62, $00
 
 ; C: note pattern ($00 ends it)
-Song32_SpaceFeverBossEnd_Pat7180::
+Song32_SpaceFeverMainAfterBoss_Pat7180::
     db $9d, $e0, $00, $41, $a1, $1e, $20, $22, $24, $26, $a4, $28, $00
 
 ; C: note pattern ($00 ends it)
-Song32_SpaceFeverBossEnd_Pat718D::
+Song32_SpaceFeverMainAfterBoss_Pat718D::
     db $9d, $f2, $40, $20, $a1, $60, $62, $64, $66, $68, $a4, $6a, $00
 
 ; C: header of song id 1D

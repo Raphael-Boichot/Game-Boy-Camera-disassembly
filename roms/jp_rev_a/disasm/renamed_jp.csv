@@ -1986,3 +1986,12 @@ bank,addr,old_name,new_name,old_conf,new_conf,reason
 25,5AA0,Map_25_5AA0_Cam_FactoryDiag_AllButtonsExceptB,Map_25_5AA0_Cam_CalibSanityCheck_NgRow,C,C,"owner 2026-11-02: the two hidden boot screens are named ""factory calibration"" and ""fast calibration sanity check"""
 25,5AC0,Map_25_5AC0_Cam_FirstBoot_StorePleaseWait,Map_25_5AC0_Cam_FactoryCalibration,C,C,"owner 2026-11-02: the two hidden boot screens are named ""factory calibration"" and ""fast calibration sanity check"""
 25,5D00,Map_25_5D00_Cam_FirstBoot_StorePleaseWait,Map_25_5D00_Cam_FactoryCalibration,C,C,"owner 2026-11-02: the two hidden boot screens are named ""factory calibration"" and ""fast calibration sanity check"""
+06,68B2,Mode14_State07_OptionPalette,Mode14_State07_OptionFlipEffect,C,C,"docs §18 (2026-11-29): the Up key panel; names swapped against the screen, applied in the commenting pass (2026-12-06)"
+06,69B4,Mode14_State08_OptionFlipEffect,Mode14_State08_OptionPalette,C,C,docs §18 (2026-11-29): the Down key panel (パレット); applied in the commenting pass (2026-12-06)
+1F,7156,Song32_SpaceFeverBossEnd_Hdr,Song32_SpaceFeverMainAfterBoss_Hdr,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
+1F,7161,Song32_SpaceFeverBossEnd_Trk2List,Song32_SpaceFeverMainAfterBoss_Trk2List,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
+1F,7167,Song32_SpaceFeverBossEnd_Trk1List,Song32_SpaceFeverMainAfterBoss_Trk1List,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
+1F,716D,Song32_SpaceFeverBossEnd_Trk3List,Song32_SpaceFeverMainAfterBoss_Trk3List,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
+1F,7173,Song32_SpaceFeverBossEnd_Pat7173,Song32_SpaceFeverMainAfterBoss_Pat7173,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
+1F,7180,Song32_SpaceFeverBossEnd_Pat7180,Song32_SpaceFeverMainAfterBoss_Pat7180,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
+1F,718D,Song32_SpaceFeverBossEnd_Pat718D,Song32_SpaceFeverMainAfterBoss_Pat718D,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
