@@ -2941,8 +2941,9 @@ jr_007_5166:
 
 ; ================================================================================================================
 ; Mode02_ViewMenu
-; Mode $02, the VIEW menu: Left / Right choose the album grid (mode $0A) or the SHOW menu (mode $0B), over the
-; animated face picture (docs, the View menu frames). Dispatches on `wState`.
+; Mode $02, the VIEW menu: Left the album (mode $0A), Right the SHOW menu (mode $0B), over the animated face
+; picture whose frames run forward or backward with the choice; Up / Down held speed it up or slow it down. B: the
+; main menu. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -3015,7 +3016,7 @@ Mode02_State00_Init::
 
 ; ================================================================================================================
 ; Mode02_State01_Choose
-; VIEW menu state 1: the choice, with the animated background.
+; VIEW menu state 1: the background animation, Left / Right, the cursor; A or B ends (`wAbResult`).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx1, ViewMenu_AnimateBackground, ViewMenu_DrawCursor, ViewMenu_ReadChoice
 ; Reads: hKeysNew
@@ -3049,7 +3050,9 @@ Mode02_State01_Choose::
 
 ; ================================================================================================================
 ; Mode02_State02_Leave
-; VIEW menu state 2: the mode of the choice, from the table at 07:52E5.
+; VIEW menu state 2: B: the main menu. A: the mode of `ViewMenu_TargetModeTbl`, and 24 frames with the chosen
+; side's marker tiles ($FC / $FD) and its cursor before the screen goes off ($FF in the table would return to
+; state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, ViewMenu_DrawCursorOnce, Vram_WriteByteSafe
 ; Reads: wAbResult, wYesnoH
@@ -3141,7 +3144,8 @@ ViewMenu_TargetModeTbl::
 
 ; ================================================================================================================
 ; ViewMenu_ReadChoice
-; VIEW menu (mode $02): Left/Right toggles D5EC.
+; Left: choice 0, Right: choice 1 (`wYesnoH`), a sound on a change. The animation speed from the keys held: Up
+; every 4 frames, Down every 16, else every 8 (`wBgAnimMask`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State01_Choose
 ; Reads: hKeysHeld, hKeysNew
@@ -3195,7 +3199,8 @@ jr_007_52d9:
 
 ; ================================================================================================================
 ; ViewMenu_DrawCursor
-; VIEW menu: the cursor.
+; The cursor at the choice's position (ViewMenu_DrawCursor_Tbl5340 (Japanese ROM)), one of 4 frames every 8
+; frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State01_Choose
 ; Calls: Oam_AddMeta_B02_52D4
@@ -3299,7 +3304,8 @@ ViewMenu_DrawCursorOnce_Tbl5327::
 
 ; ================================================================================================================
 ; ViewMenu_AnimateBackground
-; VIEW menu (mode $02): Speed set at 07:5304 from Up/Down (README 16.18).
+; On the frames allowed by `wBgAnimMask`, the next of the 8 frames of the face picture (forward for choice 0,
+; backward for choice 1): its 12 map rows ($180 bytes) to $9840.
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State01_Choose
 ; Calls: Vram_CopyFromBank
@@ -3375,7 +3381,7 @@ ViewMenu_AnimateBackground_Map5368::
 
 ; ================================================================================================================
 ; Mode03_SpecialMenu
-; Mode $03, the SPECIAL menu: a vertical choice of two, to the hot-spot editor (mode $1A) or COMPOSE (mode $17).
+; Mode $03, the SPECIAL menu: Up the hot-spot editor (mode $1A), Down COMPOSE (mode $17); B the main menu.
 ; Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
@@ -3435,7 +3441,7 @@ Mode03_State00_Init::
 
 ; ================================================================================================================
 ; Mode03_State01_Choose
-; SPECIAL menu state 1: the choice.
+; SPECIAL menu state 1: Up / Down (with repeat), the cursor blinking every 16 frames; A or B ends.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx1, SpecialMenu_DrawCursor, SpecialMenu_ReadChoice
 ; Reads: hFrameCounter, hKeysNew
@@ -3470,7 +3476,7 @@ Mode03_State01_Choose::
 
 ; ================================================================================================================
 ; Mode03_State02_Leave
-; SPECIAL menu state 2: to the chosen mode.
+; SPECIAL menu state 2: B: the main menu. A: the chosen mode, the cursor blinking 20 frames, screen off.
 ; -- cross-references, generated from the code --
 ; Calls: SpecialMenu_DrawCursor
 ; Reads: hFrameCounter, wAbResult, wYesnoV7
@@ -3541,7 +3547,7 @@ SpecialMenu_TargetModeTbl::
 
 ; ================================================================================================================
 ; SpecialMenu_ReadChoice
-; SPECIAL menu: Up / Down toggle the choice.
+; Up: choice 0, Down: choice 1 (`wYesnoV7`, no wrap), with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode03_State01_Choose
 ; Reads: hKeysNewRepeat, wYesnoV7
@@ -9282,8 +9288,10 @@ jr_007_71a6:
 
 ; ================================================================================================================
 ; Mode00_MainMenu
-; Mode $00, the main menu: two pages, SHOOT / VIEW / PLAY above, DOODLE / LINK / SPECIAL / EDIT below, with
-; animated icons and sliding transitions. Dispatches on `wState`.
+; Mode $00, the main menu, two pages. Upper: VIEW (left), SHOOT (right), PLAY (below). Lower, in a diamond: LINK
+; (top), DOODLE (left), SPECIAL (right), EDIT (bottom). Select turns the page; A opens the item
+; (`MainMenu_ItemModeTbl`); on the upper page B goes to the title scenes and Start to the owner screens.
+; Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -9316,7 +9324,9 @@ Mode00_StateTable::
 
 ; ================================================================================================================
 ; Mode00_State00_Init
-; Main menu state 0: loads the background, the base and icon tiles.
+; Main menu state 0: a new owner ID if there is none (`Owner_GenerateId_Far`), the icon and base tiles and the
+; background of the page of `wMenuItem`, LCD on, fade in, the menu music; then the state of the item last chosen
+; (Mode00_State00_Init_Tbl7259 (Japanese ROM)).
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_LoadBackground, MainMenu_LoadBaseTiles, MainMenu_LoadIconTilesA, MainMenu_LoadIconTilesB,
 ;     Mem_CopyFromBank, Mem_FillBc1, Owner_GenerateId_Far, Pal_FadeIn
@@ -9382,7 +9392,8 @@ Mode00_State00_Init_Tbl7270::
 
 ; ================================================================================================================
 ; Mode00_State01_Item0_Shoot
-; Main menu state 1: item 0 (SHOOT) selected.
+; Main menu state 1, SHOOT: A, B or Start: state 8 (launch); Left: VIEW (with a slide); Down: PLAY; Select: the
+; lower page.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawUpperItem0, MainMenu_SlideA_Begin, MainMenu_TransitionToLowerPage, Snd_Sfx1
 ; Reads: hKeysNew, wState
@@ -9462,7 +9473,8 @@ jr_007_72e5:
 
 ; ================================================================================================================
 ; Mode00_State02_Item1_View
-; Main menu state 2: item 1 (VIEW) selected.
+; Main menu state 2, VIEW: A, B or Start: state 8; Right: SHOOT; Down: PLAY (remembering the left column); Select:
+; the lower page.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawUpperItem1, MainMenu_SlideA_Begin, MainMenu_TransitionToLowerPage, Snd_Sfx1
 ; Reads: hKeysNew, wState
@@ -9535,7 +9547,8 @@ jr_007_7366:
 
 ; ================================================================================================================
 ; Mode00_State03_Item2_Arcade
-; Main menu state 3: item 2 (PLAY) selected.
+; Main menu state 3, PLAY: A, B or Start: state 8; Select: the lower page; Right: SHOOT; Left: VIEW; Up: the item
+; above that it came from (`wMenuUpCol`).
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawUpperItem2, MainMenu_SlideA_Begin, MainMenu_TransitionToLowerPage, Snd_Sfx1,
 ;     Vram_CopyFromBank
@@ -9621,7 +9634,8 @@ jr_007_73fb:
 
 ; ================================================================================================================
 ; MainMenu_TransitionToLowerPage
-; Main menu: the screen shake and the slide to the lower page (items 3-6).
+; Select on the upper page: the icon slides out, the screen shakes 3 frames by a random -1 to +2 pixels, the lower
+; page slides in, and the lower item last chosen (`wMenuSelLower`) is selected.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State01_Item0_Shoot, Mode00_State02_Item1_View, Mode00_State03_Item2_Arcade
 ; Calls: MainMenu_SlideB_Begin, MainMenu_SlideC_Begin, Rng_Next, Vram_CopyFromBank
@@ -9712,7 +9726,8 @@ MainMenu_TransitionToLowerPage_74BF:
 
 ; ================================================================================================================
 ; Mode00_State04_Item3_Doodle
-; Main menu state 4: item 3 (DOODLE) selected.
+; Main menu state 4, DOODLE: A: state 8; Up: LINK; Right: SPECIAL; Down: EDIT; Select: the upper page (remembering
+; DOODLE).
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawLowerItem3, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wState
@@ -9794,7 +9809,7 @@ jr_007_7560:
 
 ; ================================================================================================================
 ; Mode00_State05_Item4_Link
-; Main menu state 5: item 4 (LINK) selected.
+; Main menu state 5, LINK: A: state 8; Left: DOODLE; Right: SPECIAL; Down: EDIT; Select: the upper page.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawLowerItem4, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wState
@@ -9876,7 +9891,7 @@ jr_007_7608:
 
 ; ================================================================================================================
 ; Mode00_State06_Item5_Special
-; Main menu state 6: item 5 (SPECIAL) selected.
+; Main menu state 6, SPECIAL: A: state 8; Up: LINK; Left: DOODLE; Down: EDIT; Select: the upper page.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawLowerItem5, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wState
@@ -9958,7 +9973,7 @@ jr_007_76b1:
 
 ; ================================================================================================================
 ; Mode00_State07_Item6_Edit
-; Main menu state 7: item 6 (EDIT) selected.
+; Main menu state 7, EDIT: A: state 8; Up: LINK; Right: SPECIAL; Left: DOODLE; Select: the upper page.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawLowerItem6, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wState
@@ -10040,7 +10055,8 @@ jr_007_775a:
 
 ; ================================================================================================================
 ; MainMenu_TransitionToUpperPage
-; Main menu: the slide back to the upper page (items 0-2).
+; Select on the lower page: the page slides out and the upper one in; the upper item last chosen (`wMenuSelUpper`)
+; is selected.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State04_Item3_Doodle, Mode00_State05_Item4_Link, Mode00_State06_Item5_Special,
 ;     Mode00_State07_Item6_Edit
@@ -10088,7 +10104,7 @@ MainMenu_NoDrawCallback::
 
 ; ================================================================================================================
 ; MainMenu_ReturnToUpperItem
-; Back to state 1, 2 or 3 by the upper item that was selected.
+; Back to VIEW (1) or PLAY (2) after the slide to the upper page.
 ; -- cross-references, generated from the code --
 ; Jumped to from: MainMenu_TransitionToUpperPage
 ; Writes: wMenuItem
@@ -10115,7 +10131,9 @@ jr_007_77bb:
 
 ; ================================================================================================================
 ; Mode00_State08_Launch
-; Main menu state 8: A, the mode of the item; B, the title scenes (mode $19); Start, the owner screens (mode $08).
+; Main menu state 8. A: the mode of the item (`MainMenu_ItemModeTbl`), state 0, screen off (a value of
+; `MODE_COUNT` or more would return to the item's state). B: the title scenes (mode $19). Start: the owner screens
+; (mode $08).
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult, wMenuItem, wMenuStateCopy
 ; Writes: wDoodleFromShutterbug, wMode, wState

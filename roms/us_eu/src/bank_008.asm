@@ -4271,7 +4271,8 @@ Print_Layout4_InfoPage::
 
 ; ================================================================================================================
 ; Mode19_TitleScreens
-; The title scenes (mode $19): Mode 19: copyright; title scene.
+; Mode $19, the copyright screens and the title animation (at power-on, and from the main menu with B). Draws a
+; random number every frame (`Rng_Next`) before dispatching on `wState`.
 ; -- cross-references, generated from the code --
 ; Calls: Rng_Next
 ; Reads: wState
@@ -4302,7 +4303,10 @@ Mode19_StateTable::
 
 ; ================================================================================================================
 ; Mode19_State00_CopyrightScreens
-; The title scenes (mode $19): 2nd copyright screen if the CoroCoro tag matches.
+; Title state 0 (power-on): the title map `Map_3F_7280_Mode19_State00_CopyrightScreens` to VRAM, from which
+; `Title_BuildAnimScript` reads the title script, then the copyright screen over it (88 frames, fade to black); if
+; the CoroCoro tag is in SRAM (`Title_CheckCoroTag`), `wCoroFlag` = 1, 30 Album B pictures instead of 24, and a
+; second copyright screen (docs §16.5).
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Mem_CopyFromBank, Oam_ClearShadow, Pal_AllWhite, Pal_FadeIn, Sgb_MaskCancel,
 ;     Title_BgpFadeToBlack, Title_BuildAnimScript (+ 2 more)
@@ -4348,7 +4352,8 @@ Mode19_State00_CopyrightScreens::
 
 ; ================================================================================================================
 ; Title_CheckCoroTag
-; The title scenes (mode $19): SRAM $BFFD-$BFFF vs 56 56 53: carry when >= 2 bytes match.
+; Compares SRAM bank 0 $BFFD-$BFFF with `Title_CoroTagConst` ($56 $56 $53); at least 2 of the 3 bytes equal:
+; rewrites the 3 bytes and returns carry (docs §16.5).
 ; -- cross-references, generated from the code --
 ; Called by: Mode19_State00_CopyrightScreens
 ; ================================================================================================================
@@ -4415,7 +4420,7 @@ Title_CoroTagConst::
 
 ; ================================================================================================================
 ; Title_BgpFadeToBlack
-; The title scenes (mode $19): BGP $F9; $FE; $FF.
+; BGP $F9, $FE, $FF, 4 frames each.
 ; -- cross-references, generated from the code --
 ; Called by: Mode19_State00_CopyrightScreens
 ; Calls: Wait_Frames
@@ -4441,7 +4446,7 @@ Title_BgpFadeToBlack::
 
 ; ================================================================================================================
 ; Title_BgpFadeToNormal
-; The title scenes (mode $19): BGP $FE; $F9; $E4.
+; BGP $FE, $F9, $E4, 4 frames each.
 ; -- cross-references, generated from the code --
 ; Called by: Mode19_State01_TitleFirst
 ; Calls: Wait_Frames
@@ -4467,7 +4472,8 @@ Title_BgpFadeToNormal::
 
 ; ================================================================================================================
 ; Mode19_State01_TitleFirst
-; The title scenes (mode $19): Title scene after the copyright screens; music 1.
+; Title state 1 (after the copyright screens): the title screen with its split at line $5C (STAT handler 1), the
+; first scene, the title music, a fade from black, 12 steps of the script; state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Title_BgpFadeToNormal, Title_StepAnimScript, Vram_CopyFromBank
 ; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex,
@@ -4519,7 +4525,8 @@ jr_008_73ec:
 
 ; ================================================================================================================
 ; Mode19_State02_TitleFromMenu
-; The title scenes (mode $19): B in the main menu enters here.
+; Title state 2 (B in the main menu): the title screen loaded again, the script rebuilt, the music, fade in; state
+; 3.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Oam_ClearShadow, Pal_FadeIn, Title_BuildAnimScript, Title_StepAnimScript
 ; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit1Latch, hStatHandlerIndex, wPaletteTarget,
@@ -4565,7 +4572,9 @@ Mode19_State02_TitleFromMenu::
 
 ; ================================================================================================================
 ; Mode19_State03_TitleWait
-; The title scenes (mode $19): Up = faster; Down = slower; any key -> state 4.
+; Title state 3: one step of the script per frame. Up held: every step ends at once and the routine loops on
+; itself without returning to the main loop, so the animation races until Up is released. Down held: no key is
+; read. A, B or Start (sticky): state 4.
 ; -- cross-references, generated from the code --
 ; Calls: Title_StepAnimScript
 ; Reads: hKeysHeld, hKeysNewSticky
@@ -4604,7 +4613,7 @@ jr_008_7489:
 
 ; ================================================================================================================
 ; Mode19_State04_Leave
-; Title scenes state 4: to the main menu (mode $00).
+; Title state 4: screen off, split off, the main menu.
 ; -- cross-references, generated from the code --
 ; Writes: wMode
 ; Listed in: Mode19_StateTable
@@ -4622,7 +4631,9 @@ Mode19_State04_Leave::
 
 ; ================================================================================================================
 ; Title_StepAnimScript
-; The title scenes (mode $19): Frame / tick script at $C000.
+; One frame of the title script at `wAnimScript` (2-byte entries: scene, duration): a new scene loads its tiles
+; (`Title_LoadScene`); when the tick reaches the duration, the next entry, or after the $FF end mark the entry it
+; names (0).
 ; -- cross-references, generated from the code --
 ; Called by: Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu, Mode19_State03_TitleWait
 ; Calls: Title_LoadScene
@@ -4668,7 +4679,7 @@ jr_008_74d9:
 
 ; ================================================================================================================
 ; Title_LoadScene
-; The title scenes (mode $19): Tiles of scene D815 from Title_SceneTbl.
+; Scene A of `Title_SceneTbl`: $900 bytes of tiles to $8000, then $500 to $9000.
 ; -- cross-references, generated from the code --
 ; Called by: Title_StepAnimScript
 ; Calls: Vram_CopyFromBank
@@ -4727,7 +4738,9 @@ Title_SceneTbl::
 
 ; ================================================================================================================
 ; Title_BuildAnimScript
-; The title scenes (mode $19): 12 map entries x 4 rows from VRAM $9814 / $9834 to $C000.
+; Builds the title script from the title map in VRAM (`Map_3F_7280_Mode19_State00_CopyrightScreens`): the scene
+; numbers from the hidden columns 20-31 of map rows 0 and 2 ($9814), the durations from rows 1 and 3 ($9834), 24
+; entries, then $FF $00 (loop to entry 0). The script is data kept off screen in the map.
 ; -- cross-references, generated from the code --
 ; Called by: Mode19_State00_CopyrightScreens, Mode19_State02_TitleFromMenu
 ; Writes: wAnimScript

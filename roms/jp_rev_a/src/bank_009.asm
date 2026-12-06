@@ -2011,8 +2011,8 @@ jr_009_4876:
 
 ; ================================================================================================================
 ; Mode08_UserScreens
-; Mode $08, the owner screens (Start in the main menu): a map of four planets leading to the owner card and its
-; editor, the record counters, the high scores and the credits. Dispatches on `wState`.
+; Mode $08, the owner screens (Start in the main menu): a map of four planets leading to the owner card (with its
+; editor), the record counters, the high scores and the credits. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -2060,7 +2060,8 @@ Mode08_StateTable::
 
 ; ================================================================================================================
 ; Mode08_State00_Init
-; Owner screens state 0: the planet map.
+; Owner screens state 0: coming back from a planet with B (screen still on), the map scrolls out and the main menu
+; follows; else the planet map screen, the planet tiles of the cursor, fade in, the music.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn, UserMap_LoadPlanetTiles, UserMap_ScrollOut
 ; Reads: wAbResult, wChoice4Cursor
@@ -2116,7 +2117,8 @@ jr_009_48d4:
 
 ; ================================================================================================================
 ; Mode08_State01_PlanetMap
-; Owner screens state 1: four planets, Left / Right move, A opens.
+; Owner screens state 1: Left / Right over the four planets (`UserMap_ReadKeys`), their sprites; A, B or Start:
+; state 2.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx1, UserMap_DrawSprites, UserMap_ReadKeys
 ; Reads: hKeysNew
@@ -2149,7 +2151,9 @@ Mode08_State01_PlanetMap::
 
 ; ================================================================================================================
 ; Mode08_State02_PlanetOpen
-; Owner screens state 2: opens the planet's screen.
+; Owner screens state 2: B or Start: the map scrolls out and the main menu follows. A: the planet's state from
+; `Mode08_State02_PlanetOpen_Tbl49CB`: the owner card (3; the editor, state 6, when the owner name is still
+; empty), the record (state $0C), the high scores (state $0F), the credits (state $12).
 ; -- cross-references, generated from the code --
 ; Calls: Owner_Load_Far, UserMap_ScrollOut
 ; Reads: wAbResult, wChoice4Cursor, wState
@@ -2214,6 +2218,7 @@ jr_009_49be:
 
 ; ================================================================================================================
 ; Mode08_State02_PlanetOpen_Tbl49CB
+; The state of each planet: $03 card, $0C record, $0F high scores, $12 credits.
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
 ; Shown on: mode $08 state $02 (USER - planet open)
@@ -2227,7 +2232,8 @@ Mode08_State02_PlanetOpen_Tbl49CB::
 
 ; ================================================================================================================
 ; Mode08_State03_CardInit
-; Owner screens state 3: the owner card, from SRAM (far call).
+; Owner screens state 3: the owner card from SRAM: ID, name, sex, birth date and blood type drawn, a split at line
+; $50, the card music; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_FillBc1, Owner_Load_Far, OwnerCard_DrawBirthDate, OwnerCard_DrawBloodType,
 ;     OwnerCard_DrawGender, OwnerCard_DrawOwnerId, OwnerCard_LoadNameGlyphs (+ 1 more)
@@ -2282,7 +2288,7 @@ Mode08_State03_CardInit::
 
 ; ================================================================================================================
 ; Mode08_State04_CardShow
-; Owner screens state 4: shows the card.
+; Owner screens state 4: the blinking title; B or Start: state 5.
 ; -- cross-references, generated from the code --
 ; Calls: OwnerCard_BlinkTitle
 ; Reads: hKeysNew
@@ -2304,7 +2310,7 @@ Mode08_State04_CardShow::
 
 ; ================================================================================================================
 ; OwnerCard_BlinkTitle
-; Owner card: the blinking title.
+; On 7 frames of 8, below line $30, the title's tiles in one of two versions every 8 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State04_CardShow
 ; Calls: Vram_CopyFromBank
@@ -2340,7 +2346,7 @@ jr_009_4aab:
 
 ; ================================================================================================================
 ; Mode08_State05_CardLeave
-; Owner screens state 5: leaves the card.
+; Owner screens state 5: Start: the card editor (state 6); B: back to the map (state 0).
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Listed in: Mode08_StateTable
@@ -2367,7 +2373,8 @@ jr_009_4ae4:
 
 ; ================================================================================================================
 ; Mode08_State06_EditorInit
-; Owner screens state 6: the on-screen keyboard of the card editor.
+; Owner screens state 6: the card editor with its on-screen keyboard: keyboard cursor and page reset, the glyph
+; set of the name page, the tiles of the name, sex, birth date and blood type; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Kb_LoadGlyphSetA, Mem_CopyFromBank, Mem_FillBc1, OwnerCard_LoadBirthTiles, OwnerCard_LoadBloodTiles,
 ;     OwnerCard_LoadGenderTiles, OwnerCard_LoadNameGlyphsB, Pal_FadeIn
@@ -2486,7 +2493,7 @@ Mode08_State0A_EditBloodType::
 
 ; ================================================================================================================
 ; Mode08_State0B_SaveOwner
-; Owner screens state $0B: stores the owner card in SRAM (far call), back to state 3.
+; Owner screens state $0B: the owner block saved (`Owner_Store_Far`), back to the card (state 3).
 ; -- cross-references, generated from the code --
 ; Calls: Owner_Store_Far
 ; Writes: hFarcallAArg
@@ -2504,7 +2511,7 @@ Mode08_State0B_SaveOwner::
 
 ; ================================================================================================================
 ; Mode08_State0C_RecordInit
-; Owner screens state $0C: the record counters.
+; Owner screens state $0C: the record screen: the counters loaded and drawn (`Record_DrawCounters`), the music.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn, Record_DrawCounters
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
@@ -2542,7 +2549,7 @@ Mode08_State0C_RecordInit::
 
 ; ================================================================================================================
 ; Mode08_State0D_RecordWait
-; Owner screens state $0D: waits.
+; Owner screens state $0D: A or B: state $0E.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Listed in: Mode08_StateTable
@@ -2560,7 +2567,7 @@ Mode08_State0D_RecordWait::
 
 ; ================================================================================================================
 ; Mode08_State0E_RecordLeave
-; Owner screens state $0E: leaves.
+; Owner screens state $0E: screen off, the map (state 0).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode08_StateTable
 ; ================================================================================================================
@@ -2574,7 +2581,8 @@ Mode08_State0E_RecordLeave::
 
 ; ================================================================================================================
 ; Mode08_State0F_HiScoreInit
-; Owner screens state $0F: the high scores.
+; Owner screens state $0F: the high-score screen: the best scores loaded and drawn (`HiScore_DrawScores`), the
+; music.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, HiScore_DrawScores, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
@@ -2612,7 +2620,7 @@ Mode08_State0F_HiScoreInit::
 
 ; ================================================================================================================
 ; Mode08_State10_HiScoreWait
-; Owner screens state $10: waits.
+; Owner screens state $10: A or B: state $11.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Listed in: Mode08_StateTable
@@ -2630,7 +2638,7 @@ Mode08_State10_HiScoreWait::
 
 ; ================================================================================================================
 ; Mode08_State11_HiScoreLeave
-; Owner screens state $11: leaves.
+; Owner screens state $11: screen off, the map (state 0).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode08_StateTable
 ; ================================================================================================================
@@ -2657,7 +2665,9 @@ Mode08_CreditsAbort::
 
 ; ================================================================================================================
 ; Mode08_State12_CreditsEntry
-; Owner screens state $12: the credits; a record counter at $7799 or more chooses the real staff credits.
+; Owner screens state $12, the credits planet: with the RUN! RUN! RUN! record `wBestRun` at $7799 or more
+; (displayed 22:00 or better, docs §15.2), the staff credits (`Mode08_CreditsReal`); else only the dancing man
+; with a jingle (state $17).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn
 ; Reads: wBestRun
@@ -2717,7 +2727,7 @@ jr_009_4d0e:
 
 ; ================================================================================================================
 ; Mode08_CreditsReal
-; The real staff credits.
+; The staff credits: their screen, the credits music; next state ($13).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode08_State12_CreditsEntry
 ; Calls: Lcd_On, Mem_CopyFromBank, Pal_AllWhite, Pal_FadeIn

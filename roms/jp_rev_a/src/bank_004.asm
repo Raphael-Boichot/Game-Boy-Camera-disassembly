@@ -8362,8 +8362,11 @@ Album_LoadNumeralTile::
 
 ; ================================================================================================================
 ; Mode01_ShootParlor
-; Mode $01, the SHOOT parlor: a menu drawn as a battle window of a role-playing game, over three pages of
-; commands. Dispatches on `wState`.
+; Mode $01, the SHOOT parlor, a menu drawn as the battle window of a role-playing game: SHOOT (mode $15 state 0),
+; ITEMS (page C: the self-timer or the interval shot, mode $15 states 1 / 5), MAGIC (SHUTTERBUG, mode $16), CHECK
+; (the album, mode $09), RUN (a result-screen message, then the parlor again). Page A and page B are the same menu
+; with two captions and musics (B one time in four); B in pages A / B leaves to the main menu, in page C back to
+; the parlor. Each page opens and closes with a spiral wipe. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -8487,7 +8490,8 @@ Parlor_PageA_CursorPosTbl::
 
 ; ================================================================================================================
 ; Mode01_State02_ApplyPageA
-; Parlor state 2: a spiral wipe, then the chosen mode.
+; Parlor state 2: the spiral wipe out; B: the main menu; A: the slider photo set to the last photo, then mode and
+; state from `Parlor_PageA_TargetTbl` [item] (screen off unless the target is the parlor itself: ITEMS and RUN).
 ; -- cross-references, generated from the code --
 ; Calls: Map_SpiralWipeOut, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: wAbResult, wMode, wMode1CursorA, wPhotoCount
@@ -8627,7 +8631,7 @@ Parlor_PageB_CursorPosTbl::
 
 ; ================================================================================================================
 ; Mode01_State05_ApplyPageB
-; Parlor state 5: a spiral wipe, then the chosen mode.
+; Parlor state 5: as state 2, with `Parlor_PageB_TargetTbl` (the same five targets).
 ; -- cross-references, generated from the code --
 ; Calls: Map_SpiralWipeOut
 ; Reads: wAbResult, wMode, wMode1CursorA, wPhotoCount
@@ -8764,7 +8768,8 @@ Parlor_PageC_CursorPosTbl::
 
 ; ================================================================================================================
 ; Mode01_State08_ApplyPageC
-; Parlor state 8: a spiral wipe, then the chosen mode.
+; Parlor state 8: the spiral wipe out; B: the parlor again (state 0); A: the self-timer (mode $15 state 1) or the
+; interval shot (mode $15 state 5).
 ; -- cross-references, generated from the code --
 ; Calls: Map_SpiralWipeOut
 ; Reads: wAbResult, wMode1CursorB
@@ -8813,7 +8818,8 @@ Parlor_PageC_TargetTbl::
 
 ; ================================================================================================================
 ; Mode01_State09_RunInit
-; Parlor state 9: RUN, picks message $0E or, 30 % of the time, $04.
+; Parlor state 9, RUN: the message $0E, or $04 when the random byte is below $4C (76 / 256, about 30 %); then the
+; result screen (state $0A).
 ; -- cross-references, generated from the code --
 ; Calls: Rng_Next
 ; Writes: wResultMsgId, wSubstate
@@ -8857,7 +8863,8 @@ Mode01_State0A_RunResult::
 
 ; ================================================================================================================
 ; Mode01_State0B_RunEnd
-; Parlor state $0B: the end of RUN.
+; Parlor state $0B: after message $04, a second chance of 76 / 256 shows message $08 next; otherwise back to the
+; parlor (state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Rng_Next
 ; Reads: wResultMsgId
@@ -8898,7 +8905,9 @@ jr_004_7207:
 
 ; ================================================================================================================
 ; Parlor_MenuInput
-; SHOOT parlor (mode $01): Up / Down moves the cursor in a table of items.
+; The parlor cursor: from the cursor graph at HL (one offset byte per item, then per item a list of {new-key mask,
+; next item} ended by 0), the first entry whose keys are pressed (with repeat) gives the new item at DE, with the
+; key's sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State01_MenuPageA, Mode01_State04_MenuPageB, Mode01_State07_MenuPageC
 ; Calls: Snd_Sfx1

@@ -10898,7 +10898,7 @@ HotSpotEd_SoundList::
 
 ; ================================================================================================================
 ; Mode06_LinkMenu
-; Mode $06, the LINK menu (ACCESS): PRINT or TRANSFER. Dispatches on `wState`.
+; Mode $06, the LINK menu: PRINT (mode $1B) or TRANSFER (mode $0E); B the main menu. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -10925,7 +10925,8 @@ Mode06_StateTable::
 
 ; ================================================================================================================
 ; Mode06_State00_Init
-; LINK menu state 0: loads the menu (bank $12) and the item tiles.
+; LINK menu state 0: the menu (bank $12), the window at X $67, Y $16 with its bouncing animation, a split at line
+; $50 (STAT handler 4), the music; the two items' tiles (highlighted for `wLinkMenuCursor`); fade in.
 ; -- cross-references, generated from the code --
 ; Calls: LinkMenu_LoadTilesDeselected, LinkMenu_LoadTilesSelected, Mem_CopyFromBank, Pal_FadeIn
 ; Reads: wLinkMenuCursor
@@ -10985,7 +10986,8 @@ Mode06_State00_Init::
 
 ; ================================================================================================================
 ; Mode06_State01_Choose
-; LINK menu state 1: Up / Down move between PRINT and TRANSFER.
+; LINK menu state 1: the cursor, Up / Left PRINT, Down / Right TRANSFER, the window animation, the spark; A or B
+; ends.
 ; -- cross-references, generated from the code --
 ; Calls: LinkMenu_AnimateWindow, LinkMenu_DrawCursor, LinkMenu_DrawSpark, LinkMenu_MoveCursor, Snd_Sfx1
 ; Reads: hKeysNew
@@ -11020,7 +11022,7 @@ Mode06_State01_Choose::
 
 ; ================================================================================================================
 ; LinkMenu_AnimateWindow
-; LINK menu (mode $06): moves the window up or down following the table at 03:779E.
+; The window's Y from `LinkMenu_WindowAnimTbl` (Y, duration pairs; a $FF next entry holds the last).
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State01_Choose
 ; Reads: wSpriteAnimFrame, wSpriteAnimTick
@@ -11078,7 +11080,8 @@ LinkMenu_WindowAnimTbl::
 
 ; ================================================================================================================
 ; Mode06_State02_Dispatch
-; LINK menu state 2: B back to the main menu (mode $00); A to the item's mode (table after the code).
+; LINK menu state 2: B: the main menu. A: the item's mode (`LinkMenu_TargetModeTbl`; a value of `MODE_COUNT` or
+; more: the refusal beep and back to state 1), the item blinking 24 frames, screen off.
 ; -- cross-references, generated from the code --
 ; Calls: LinkMenu_DrawCursor, LinkMenu_DrawSpark, LinkMenu_LoadTilesDeselected, LinkMenu_LoadTilesSelected,
 ;     Oam_HideUnused
@@ -11167,7 +11170,7 @@ LinkMenu_TargetModeTbl::
 
 ; ================================================================================================================
 ; LinkMenu_DrawCursor
-; LINK menu: draws the cursor sprite.
+; The cursor: sprite list $EE + item at Y $36, X $4A.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State01_Choose, Mode06_State02_Dispatch
 ; Calls: Oam_AddMeta_B01_4000
@@ -11186,7 +11189,7 @@ LinkMenu_DrawCursor::
 
 ; ================================================================================================================
 ; LinkMenu_MoveCursor
-; LINK menu: moves the cursor and swaps the highlight tiles of the two items.
+; Up or Left: item 0, Down or Right: item 1 (with repeat and a sound); the tiles of both items swapped.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State01_Choose
 ; Calls: LinkMenu_LoadTilesDeselected, LinkMenu_LoadTilesSelected
@@ -11236,7 +11239,8 @@ jr_003_789e:
 
 ; ================================================================================================================
 ; LinkMenu_DrawSpark
-; LINK menu: the sweeping spark sprite.
+; The spark: a 16-bit position + 3 a frame; drawn ($F0 / $F1 alternating) every 4th step while its high byte is
+; below $5D, at X = high byte - 16, Y 3.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State01_Choose, Mode06_State02_Dispatch
 ; Calls: Oam_AddMeta_B01_4000
@@ -11331,7 +11335,8 @@ jr_003_7923:
 
 ; ================================================================================================================
 ; Mode0B_ShowMenu
-; Mode $0B, the SHOW menu: SLIDE SHOW, ANIMATION, HOT-SPOT. Dispatches on `wState`.
+; Mode $0B, the SHOW menu: SLIDE SHOW (mode $0D), ANIMATION (the player, mode $13), HOT-SPOT (mode $0C); B the
+; VIEW menu. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -11393,7 +11398,7 @@ Mode0B_State00_Init::
 
 ; ================================================================================================================
 ; Mode0B_State01_Choose
-; SHOW menu state 1: Up / Down move the cursor (3 items).
+; SHOW menu state 1: Up / Down over the 3 items, the cursor; A or B ends.
 ; -- cross-references, generated from the code --
 ; Calls: ShowMenu_DrawCursor, ShowMenu_MoveCursor, Snd_Sfx1
 ; Reads: hKeysNew
@@ -11426,7 +11431,8 @@ Mode0B_State01_Choose::
 
 ; ================================================================================================================
 ; Mode0B_State02_Dispatch
-; SHOW menu state 2: B back to the VIEW menu (mode $02); A to the item's mode (table at 03:79E0).
+; SHOW menu state 2: B: the VIEW menu (mode $02). A: the item's mode (`ShowMenu_TargetModeTbl`), the item blinking
+; 24 frames, screen off.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, ShowMenu_DrawCursor, ShowMenu_LoadHighlightTiles, ShowMenu_LoadNormalTiles
 ; Reads: wAbResult, wShowMenuCursor
@@ -11595,7 +11601,8 @@ ShowMenu_DrawCursor_Tbl7A60::
 
 ; ================================================================================================================
 ; ShowMenu_MoveCursor
-; SHOW menu: moves the cursor and swaps the highlight tiles.
+; Up: item - 1, Down: item + 1 (0-2, no wrap, with repeat and a sound); the item rows' tiles swapped (3 map rows
+; of 32 bytes at $9900 + item x $60).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0B_State01_Choose
 ; Calls: ShowMenu_LoadHighlightTiles, ShowMenu_LoadNormalTiles
@@ -11707,7 +11714,8 @@ ShowMenu_LoadNormalTiles::
 
 ; ================================================================================================================
 ; Mode04_DoodleMenu
-; Mode $04, the doodle menu: STAMP or PAINT. Dispatches on `wState`.
+; Mode $04, the DOODLE menu: STAMP (mode $11) or PAINT (mode $10); B back to the main menu, or to the SHUTTERBUG
+; menu when opened from it (`wDoodleFromShutterbug`). Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -11793,8 +11801,9 @@ Mode04_State01_Choose::
 
 ; ================================================================================================================
 ; Mode04_State02_Dispatch
-; Doodle menu state 2: B back to the main menu (or the SHOOT menu that opened it); A to the tool's mode (table at
-; 03:7B8E).
+; Doodle menu state 2: B: the main menu or the SHUTTERBUG menu (mode $16). A: the tool's mode
+; (`DoodleMenu_TargetModeTbl`); opened from SHUTTERBUG, it starts at the tool's photo set-up (`wAbResult` 1, state
+; 2) instead of its photo picker.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult, wDoodleFromShutterbug, wDoodleMenuCursor
 ; Writes: wAbResult, wMode, wState
@@ -11905,7 +11914,8 @@ jr_003_7bdb:
 
 ; ================================================================================================================
 ; DoodleMenu_MoveCursor
-; Doodle menu: moves the cursor.
+; Up or Right: STAMP, Down or Left: PAINT (with repeat and a sound); the cursor held steady 32 frames after a
+; move.
 ; -- cross-references, generated from the code --
 ; Called by: Mode04_State01_Choose
 ; Reads: hKeysNewRepeat, wDoodleMenuCursor
@@ -11987,7 +11997,8 @@ jr_003_7c30:
 
 ; ================================================================================================================
 ; Mode05_EditMenu
-; Mode $05, the EDIT menu: ALBUM or ANIMATION. Dispatches on `wState`.
+; Mode $05, the EDIT menu: ALBUM (the DELETE / COPY screen, mode $0F) or ANIMATION (the animation editor, mode
+; $12); B the main menu. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -12092,8 +12103,8 @@ Mode05_State01_Choose::
 
 ; ================================================================================================================
 ; Mode05_State02_Dispatch
-; EDIT menu state 2: B back to the main menu; A plays the exit animation and goes to the item's mode (table at
-; 03:7D17).
+; EDIT menu state 2: B: the main menu. A: the item's mode (`EditMenu_TargetModeTbl`), its icon's exit animation
+; (40 frames), screen off.
 ; -- cross-references, generated from the code --
 ; Calls: EditMenu_AnimateIcons, EditMenu_DrawBlinker, Oam_HideUnused
 ; Reads: wAbResult, wEditMenuCursor
@@ -12321,7 +12332,7 @@ EditMenu_DrawBlinker::
 
 ; ================================================================================================================
 ; EditMenu_MoveCursor
-; EDIT menu: moves the cursor.
+; Up or Right: ALBUM, Down or Left: ANIMATION (with repeat and a sound), the icon animation reset.
 ; -- cross-references, generated from the code --
 ; Called by: Mode05_State01_Choose
 ; Reads: hKeysNewRepeat, wEditMenuCursor
