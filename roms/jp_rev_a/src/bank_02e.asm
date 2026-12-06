@@ -7,6 +7,7 @@ SECTION "ROM Bank $02e", ROMX[$4000], BANK[$2e]
 
 ; ================================================================================================================
 ; StampCat06_07_Hiragana_Gfx
+; Stamp categories 6 and 7 (same graphics, different mask fill): hiragana, 90 items x $40 B (4 tiles).
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
@@ -379,6 +380,7 @@ StampCat06_07_Hiragana_Gfx::
 
 ; ================================================================================================================
 ; StampCat14_15_Kanji_Gfx
+; Stamp categories 14 and 15 (same graphics, different mask fill): kanji, 90 items x $40 B.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
@@ -753,6 +755,7 @@ StampCat14_15_Kanji_Gfx::
 
 ; ================================================================================================================
 ; StampCat02_Mask
+; 1bpp mask of stamp category 2 (20 items x $C8 B), record 2 of 04:548B.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================

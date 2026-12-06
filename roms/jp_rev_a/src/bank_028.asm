@@ -137,6 +137,7 @@ Gfx_28_5E00_MsgStripB::
 
 ; ================================================================================================================
 ; Gfx_28_6080_MsgStripB
+; Entry 14 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch).
 ; -- cross-references, generated from the code --
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================

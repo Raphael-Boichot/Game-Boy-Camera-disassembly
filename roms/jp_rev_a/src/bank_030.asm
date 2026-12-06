@@ -7,6 +7,7 @@ SECTION "ROM Bank $030", ROMX[$4000], BANK[$30]
 
 ; ================================================================================================================
 ; StampCat08_09_Katakana_Gfx
+; Stamp categories 8 and 9 (same graphics, different mask fill): katakana, 85 items x $40 B.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
@@ -359,6 +360,8 @@ StampCat08_09_Katakana_Gfx::
 
 ; ================================================================================================================
 ; StampCat12_13_Latin_Gfx
+; Stamp categories 12 and 13 (same graphics, different mask fill): Latin capitals and lower case, 60 items x $40
+; B.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
@@ -611,6 +614,7 @@ StampCat12_13_Latin_Gfx::
 
 ; ================================================================================================================
 ; StampCat16_Mask
+; 1bpp mask of stamp category 16 (65 items x $20 B); categories 4-15 have no mask data (constant fill $00 / $FF).
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================

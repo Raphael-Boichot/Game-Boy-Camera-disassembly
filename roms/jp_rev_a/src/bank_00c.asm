@@ -365,6 +365,8 @@ Gfx_0C_6730_Mode12_State17_ExitDialogOpen::
 
 ; ================================================================================================================
 ; Gfx_0C_68D0_AnimEdKanaStrips
+; Kana strips of the Animation-editor dialogs (by eye); 68D0-6AB0 is inside the 0x380 bytes that
+; Mode12_State17_ExitDialogOpen copies from 6730 (copy site 03:4F62), so the tiles are loaded.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -421,6 +423,8 @@ Gfx_0C_6C00_Mode12_State1D_SortDialogOpen_Aux::
 
 ; ================================================================================================================
 ; Gfx_0C_6C30_Mode12_State1D_SortDialogOpen
+; Far pointer loaded by Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
+; 880 from the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -489,6 +493,8 @@ Gfx_0C_6C30_Mode12_State1D_SortDialogOpen::
 
 ; ================================================================================================================
 ; Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen
+; Far pointer loaded by Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
+; 656 from the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -614,6 +620,9 @@ Gfx_0C_7C00_Album_LoadSliderScreen::
 
 ; ================================================================================================================
 ; Gfx_0C_7E00_Album_LoadNumeralTile
+; Numeral table: Album_LoadNumeralTile (04:6F80) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32
+; (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries
+; 10-11 are not explained; the second half was Gfx_0C_7E20_Album_LoadNumeralTile_Aux.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTile
 ; ================================================================================================================

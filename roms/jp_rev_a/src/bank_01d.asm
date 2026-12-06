@@ -92,6 +92,7 @@ Gfx_1D_4F00_ResultPic3_Equator_Tune2A::
 
 ; ================================================================================================================
 ; Gfx_1D_5D00_Mode20_State02_GameSetup
+; Copied to VRAM/WRAM by Mode20_State02_GameSetup.
 ; -- cross-references, generated from the code --
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
@@ -333,6 +334,9 @@ Sheet_MenusShootMenu_1D_6B10::
 
 ; ================================================================================================================
 ; Gfx_1D_6D11_Parlor_Page0
+; Inside record 1 of page 0 (1D:6B00 +$0800 -> $9000, VRAM $9211 onward) of Parlor_PageTbl (04:7436), loaded by
+; Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content =
+; tile data by its look (I).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -454,6 +458,9 @@ Sheet_MenusShootMenu_1D_72A0::
 
 ; ================================================================================================================
 ; Gfx_1D_7631_Parlor_Page0
+; Inside record 2 of page 0 (1D:7300 +$0800 -> $8800, VRAM $8B31 onward) of Parlor_PageTbl (04:7436), loaded by
+; Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content =
+; tile data by its look (I).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -696,6 +703,8 @@ Src_1D_7EE0_Tbl539D_25::
 
 ; ================================================================================================================
 ; Src_1D_7F40_Tbl539D_20
+; Target 20 of the {lo,hi,bank} table 04:539D.; C from the code: target 20 of the stamp-category icon table
+; 04:539D (Stamp_CatIconSrcTbl2).
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================

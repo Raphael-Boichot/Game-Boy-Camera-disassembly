@@ -122,6 +122,8 @@ Src_20_6660_OwnerCard_LoadBirthNumberTiles::
 
 ; ================================================================================================================
 ; Gfx_20_6680_OwnerCard_LoadBloodTiles
+; Far pointer loaded by OwnerCard_LoadBloodTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64
+; from the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; Address taken by: OwnerCard_LoadBloodTiles
 ; ================================================================================================================
@@ -149,6 +151,7 @@ Gfx_20_66C0_Kb_Page0_Press::
 
 ; ================================================================================================================
 ; Gfx_20_67C0_Mode08_State06_EditorInit
+; Copied to VRAM/WRAM by Mode08_State06_EditorInit.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -234,6 +237,7 @@ Gfx_20_7180_Mode15_DrawTwoDigits::
 
 ; ================================================================================================================
 ; Gfx_20_72C0_Mode15_State01_TimerInit
+; Copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

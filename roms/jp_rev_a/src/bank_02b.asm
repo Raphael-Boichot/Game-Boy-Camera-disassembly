@@ -7,6 +7,8 @@ SECTION "ROM Bank $02b", ROMX[$4000], BANK[$2b]
 
 ; ================================================================================================================
 ; StampCat03_CoroCoro_Gfx
+; Stamp category 3 (only if $D582 = 1): CoroCoro stamps in the Japanese ROM (Mario and Luigi in the international
+; one), 10 items x $1E0 B (30 tiles).
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
@@ -320,6 +322,7 @@ StampCat03_CoroCoro_Gfx::
 
 ; ================================================================================================================
 ; StampCat03_Mask
+; 1bpp mask of stamp category 3 (10 items x $F0 B), record 3 of 04:548B.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================

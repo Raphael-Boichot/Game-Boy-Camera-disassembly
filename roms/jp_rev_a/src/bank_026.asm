@@ -315,6 +315,8 @@ Map_26_7BC0_Parlor_Page2::
 
 ; ================================================================================================================
 ; Gfx_26_7E00_Album_LoadNumeralTileB
+; Numeral table: Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the
+; album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTileB
 ; ================================================================================================================

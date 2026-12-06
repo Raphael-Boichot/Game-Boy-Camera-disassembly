@@ -22,6 +22,9 @@ Sheet_MenusShootMenu_1C_4010::
 
 ; ================================================================================================================
 ; Gfx_1C_4241_Parlor_Page1
+; Inside record 1 of page 1 (1C:4000 +$0800 -> $9000, VRAM $9241 onward) of Parlor_PageTbl (04:7436), loaded by
+; Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content =
+; tile data by its look (I).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -86,6 +89,8 @@ Gfx_1C_44B0_Parlor_Page1::
 
 ; ================================================================================================================
 ; Sheet_MenusShootMenu_1C_4670
+; Spriter's Resource sheet "Menus - Shoot Menu", 151 tiles | also inside record 1 of page 1 of Parlor_PageTbl
+; (1C:4000 +$0800 -> $9000, C).
 ; -- cross-references, generated from the code --
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
@@ -225,6 +230,8 @@ Sheet_MenusShootMenu_1C_4670::
 
 ; ================================================================================================================
 ; Gfx_1C_4F60_Mode1A_State02_Setup
+; Copied to VRAM/WRAM by Mode1A_State02_Setup | also inside record 2 of page 1 of Parlor_PageTbl (1C:4800 +$0800
+; -> $8800, C).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

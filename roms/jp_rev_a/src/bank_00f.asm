@@ -63,6 +63,8 @@ Gfx_0F_5780_UserMap_LoadPlanetTiles::
 
 ; ================================================================================================================
 ; Gfx_0F_5A00_UserMap_LoadPlanetTiles
+; Far pointer loaded by UserMap_LoadPlanetTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 640
+; from the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -110,6 +112,8 @@ Gfx_0F_5A00_UserMap_LoadPlanetTiles::
 
 ; ================================================================================================================
 ; Gfx_0F_5C80_UserMap_LoadPlanetTiles
+; Far pointer loaded by UserMap_LoadPlanetTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 640
+; from the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

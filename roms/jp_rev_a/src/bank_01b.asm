@@ -33,6 +33,7 @@ Gfx_1B_4800_Mode1C_State08_PrintJob::
 
 ; ================================================================================================================
 ; Gfx_1B_5000_CommentEditor_Sub0_Init
+; Copied to VRAM/WRAM by CommentEditor_Sub0_Init.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -96,6 +97,7 @@ Gfx_1B_6E80_Run_DrawTimerDigitB::
 
 ; ================================================================================================================
 ; Gfx_1B_6FC0_Mode21_State05_ReadySteadyGo
+; Copied to VRAM/WRAM by Mode21_State05_ReadySteadyGo .; read in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -132,6 +134,7 @@ Gfx_1B_7100_Mode1D_State06_LoadWaitScreen::
 
 ; ================================================================================================================
 ; Gfx_1B_7900_Mode1D_State06_LoadWaitScreen
+; Copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

@@ -80,6 +80,7 @@ Gfx_0D_5A80_Strip06_4B17::
 
 ; ================================================================================================================
 ; Gfx_0D_5D00_MsgStrip
+; Entry 13 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch).
 ; -- cross-references, generated from the code --
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4FAA, PhotoPicker_MessageStripTbl, ResultScreen_MessageTbl
 ; ================================================================================================================

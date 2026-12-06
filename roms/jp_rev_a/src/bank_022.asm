@@ -164,6 +164,7 @@ Gfx_22_6AA0_Mode1A_State02_Setup::
 
 ; ================================================================================================================
 ; Gfx_22_6AB0_Mode11_State02_Setup
+; Copied to VRAM/WRAM by Mode11_State02_Setup.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

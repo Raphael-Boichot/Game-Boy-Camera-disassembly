@@ -188,6 +188,7 @@ Gfx_13_6D00_Icon04_44DC::
 
 ; ================================================================================================================
 ; Gfx_13_6E00_Icon04_44DC
+; Entry 6 of the {lo,hi,bank} table 04:44DC, 256 bytes each (constant pitch).
 ; -- cross-references, generated from the code --
 ; Listed in: LinkPick_LoadIcon_Gfx4FF6, PhotoPicker_IconTbl
 ; ================================================================================================================

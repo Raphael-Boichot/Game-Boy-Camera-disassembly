@@ -7,6 +7,9 @@ SECTION "ROM Bank $003", ROMX[$4000], BANK[$3]
 
 ; ================================================================================================================
 ; Mode12_AnimationEditor
+; Mode $12, the animation editor (EDIT > ANIMATION): a list of 47 entries, each a photo number shown for a time,
+; with a speed, loop ranges, a border, the tools LOOP / SORT / PACK / TEST / CLEAR and the SAVE / exit / CLEAR /
+; SORT dialogs. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -64,6 +67,7 @@ Mode12_StateTable::
 
 ; ================================================================================================================
 ; Mode12_State00_Init
+; Animation editor state 0: loads the editor graphics, the saved list and the timing markers.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawTimingMarkers, AnimEd_InitEditor, AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed, AnimEd_StartDecorations (+ 3 more)
@@ -111,6 +115,7 @@ Mode12_State00_Init::
 
 ; ================================================================================================================
 ; Mode12_State01_Browse
+; Animation editor state 1: the D-pad moves the entry cursor; A selects the entry's value.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawHandSprite, AnimEd_LoadEntryThumb,
 ;     AnimEd_MoveEntryCursor, AnimEd_PreviewTick, AnimEd_ShowEntryValue, AnimEd_UpdateSparks (+ 1 more)
@@ -205,6 +210,7 @@ jr_003_4150:
 
 ; ================================================================================================================
 ; Mode12_State02_EntryReleased
+; Animation editor state 2: A released: writes the entry value into the grid.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ChangeEntryValue, AnimEd_DrawEntryCursor, AnimEd_DrawHandSprite, AnimEd_PreviewTick,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_SpawnSpark, AnimEd_UpdateSparks (+ 1 more)
@@ -269,6 +275,7 @@ jr_003_4188:
 
 ; ================================================================================================================
 ; Mode12_State03_EditSpeed
+; Animation editor state 3: A held: Up / Down change the animation speed.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawSpeedHand, AnimEd_ShowSpeed, AnimEd_UpdateSparks,
 ;     Vram_CopyFromBank
@@ -380,6 +387,7 @@ jr_003_4260:
 
 ; ================================================================================================================
 ; AnimEd_DrawSpeedHand
+; Animation editor (mode $12): Animated hand sprite beside the speed digits.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State03_EditSpeed
 ; Calls: Oam_AddMeta_B01_4000
@@ -443,6 +451,7 @@ AnimEd_DrawSpeedHand_Gfx429D::
 
 ; ================================================================================================================
 ; Mode12_State04_ToggleLoop
+; Animation editor state 4: toggles the loop-at-end flag.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawLoopHand, AnimEd_LoadEntryThumb,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowLoopFlag, AnimEd_UpdateSparks (+ 2 more)
@@ -560,6 +569,7 @@ jr_003_4357:
 
 ; ================================================================================================================
 ; AnimEd_DrawLoopHand
+; Animation editor (mode $12): Animated hand sprite beside the loop indicator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State04_ToggleLoop
 ; Calls: Oam_AddMeta_B01_4000
@@ -623,6 +633,7 @@ AnimEd_DrawLoopHand_Map4394::
 
 ; ================================================================================================================
 ; Mode12_State05_Exit
+; Animation editor state 5: fades out and returns to the EDIT menu (mode $05).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_StartExitTransition, Lcd_Off
 ; Reads: wAbResult
@@ -653,6 +664,7 @@ jr_003_43b4:
 
 ; ================================================================================================================
 ; Mode12_State06_ToolsOpen
+; Animation editor state 6: loads the tools window.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; Listed in: Mode12_StateTable
@@ -668,6 +680,7 @@ Mode12_State06_ToolsOpen::
 
 ; ================================================================================================================
 ; Mode12_State07_ToolsSlideIn
+; Animation editor state 7: slides the tools window in.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hScyShadow
@@ -703,6 +716,8 @@ jr_003_43f4:
 
 ; ================================================================================================================
 ; Mode12_State08_ToolsMenu
+; Animation editor state 8: the tools menu (LOOP, SORT, PACK, TEST, CLEAR); the choice goes through the table at
+; 03:449D.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadMenuTiles, AnimEd_ToolsMenuCursor, AnimEd_ToolsMenuMove, Oam_ClearShadow, Oam_HideUnused,
 ;     Snd_Sfx1, Vram_CopyFromBank, Wait_Frames
@@ -803,6 +818,7 @@ AnimEd_ToolsStateTbl::
 
 ; ================================================================================================================
 ; AnimEd_ToolsMenuMove
+; Animation editor (mode $12): Up / Down moves the tool selection (0..4).
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State08_ToolsMenu
 ; Reads: hKeysNewRepeat, wEditorMenuOption
@@ -840,6 +856,7 @@ jr_003_44b8:
 
 ; ================================================================================================================
 ; AnimEd_ToolsMenuCursor
+; Animation editor (mode $12): Draws the tool menu cursor sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State08_ToolsMenu
 ; Calls: Oam_AddMeta_B01_4000
@@ -878,6 +895,7 @@ AnimEd_ToolsMenuCursor_Tbl44DB::
 
 ; ================================================================================================================
 ; Mode12_State09_RangeBrowse
+; Animation editor state 9: the range mode (loop markers): the cursor moves.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawHandSprite, AnimEd_MoveEntryCursor, AnimEd_PreviewTick,
 ;     Vram_CopyFromBank
@@ -1015,6 +1033,7 @@ jr_003_45a6:
 
 ; ================================================================================================================
 ; Mode12_State0A_RangeAnim
+; Animation editor state $0A: the animated start of a range.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawRangeArrow, AnimEd_DrawRangeEndCursor, AnimEd_LoadEntryThumb,
 ;     AnimEd_PutGridTile, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_StepRangeAnim (+ 1 more)
@@ -1202,6 +1221,7 @@ jr_003_468b:
 
 ; ================================================================================================================
 ; AnimEd_DrawRangeArrow
+; Animation editor (mode $12): Draws a range-edit arrow sprite.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_RangeConfirmAnim, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
 ; Calls: Oam_AddMeta_B01_4000
@@ -1246,6 +1266,7 @@ jr_003_471d:
 
 ; ================================================================================================================
 ; AnimEd_StepRangeAnim
+; Animation editor (mode $12): Advances the range arrow animation.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_RangeConfirmAnim, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
 ; Takes the address of: wRangeAnimDone, wRangeCursorXy, wSpriteAnimFrame, wSpriteAnimTick
@@ -1380,6 +1401,7 @@ AnimEd_DrawRangeArrow_Tbl4790::
 
 ; ================================================================================================================
 ; Mode12_State0B_RangeSelect
+; Animation editor state $0B: Left / Right extend the range.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawRangeArrow, AnimEd_DrawRangeEndCursor, AnimEd_DrawTimingMarkers,
 ;     AnimEd_MoveRangeEnd, AnimEd_PreviewTick, AnimEd_PutGridTile, AnimEd_RangeConfirmAnim (+ 1 more)
@@ -1484,6 +1506,7 @@ jr_003_48b5:
 
 ; ================================================================================================================
 ; AnimEd_DrawRangeEndCursor
+; Animation editor: the cursor at the end of a range.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
 ; Calls: Oam_AddMeta_B01_4000
@@ -1516,6 +1539,7 @@ jr_003_48cd:
 
 ; ================================================================================================================
 ; AnimEd_MoveRangeEnd
+; Animation editor (mode $12): Left / Right moves the moving end of the range.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State0B_RangeSelect
 ; Calls: AnimEd_LoadEntryThumb, AnimEd_PutGridTile, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue
@@ -1701,6 +1725,7 @@ jr_003_499d:
 
 ; ================================================================================================================
 ; AnimEd_RangeConfirmAnim
+; Animation editor (mode $12): Confirm animation of the range arrows.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State0B_RangeSelect
 ; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawRangeArrow, AnimEd_StepRangeAnim, Oam_HideUnused
@@ -1766,6 +1791,7 @@ jr_003_4a27:
 
 ; ================================================================================================================
 ; Mode12_State0C_LoopCount
+; Animation editor state $0C: the number of loops of the range, 1-50.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawLoopCountSprite, AnimEd_PutGridTile
 ; Reads: hKeysHeld, hKeysNew, hKeysNewRepeat, wRangeAnchor, wRangeDirection, wRangeMovingEnd, wSpriteAnimTick
@@ -1886,6 +1912,7 @@ jr_003_4aae:
 
 ; ================================================================================================================
 ; AnimEd_DrawLoopCountSprite
+; Animation editor (mode $12): Blinking digits of the loop count.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State0C_LoopCount
 ; Calls: Oam_AddMeta_B01_4000
@@ -1973,6 +2000,7 @@ jr_003_4b37:
 
 ; ================================================================================================================
 ; Mode12_State0D_LoopApply
+; Animation editor state $0D: writes the loop markers into the timing list.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_PutGridTile, AnimEd_SetTiming, Wait_Frames
 ; Reads: wRangeAnchor, wRangeDirection, wRangeMovingEnd, wSpriteAnimTick
@@ -2078,6 +2106,7 @@ jr_003_4baa:
 
 ; ================================================================================================================
 ; AnimEd_SetTiming
+; Animation editor: sets the timing of entry A.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State0D_LoopApply
 ; Takes the address of: wAnimTiming
@@ -2097,6 +2126,7 @@ AnimEd_SetTiming::
 
 ; ================================================================================================================
 ; Mode12_State0E_LoopClear
+; Animation editor state $0E: removes the loop markers of the range.
 ; -- cross-references, generated from the code --
 ; Reads: wRangeAnchor
 ; Takes the address of: wAnimTiming, wDirtyFlag
@@ -2132,6 +2162,7 @@ jr_003_4bda:
 
 ; ================================================================================================================
 ; Mode12_State0F_ClearAll
+; Animation editor state $0F: clears the whole list (after the CLEAR dialog).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ClearAll, AnimEd_DrawFrameSprites, AnimEd_DrawTimingMarkers, AnimEd_InitEditor,
 ;     AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue (+ 4 more)
@@ -2161,6 +2192,7 @@ Mode12_State0F_ClearAll::
 
 ; ================================================================================================================
 ; Mode12_State10_Pack
+; Animation editor state $10: PACK, removes the blank entries and reloads the screen.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawFrameSprites, AnimEd_DrawTimingMarkers, AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowLoopFlag, AnimEd_ShowSpeed (+ 2 more)
@@ -2301,6 +2333,7 @@ jr_003_4ceb:
 
 ; ================================================================================================================
 ; Mode12_State11_TestStart
+; Animation editor state $11: TEST, prepares the play and fades to the player screen.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadEntryPhoto, AnimEd_StartExitTransition, Border_LoadMap_LcdOff, Mem_CopyFromBank, Mem_Zero,
 ;     Pal_FadeIn
@@ -2398,6 +2431,7 @@ jr_003_4d58:
 
 ; ================================================================================================================
 ; Mode12_State12_TestRun
+; Animation editor state $12: TEST, steps the entries at the animation speed.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadEntryPhoto
 ; Reads: hKeysNewSticky, wAnimLoopFlag, wAnimSpeed, wPlayDone, wPlayLoopStart, wSpriteAnimTick
@@ -2516,6 +2550,7 @@ jr_003_4e5e:
 
 ; ================================================================================================================
 ; Mode12_State13_TestEnd
+; Animation editor state $13: TEST ends, back to the editor screen.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawTimingMarkers, AnimEd_InitEditor, AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed, AnimEd_StartDecorations (+ 2 more)
@@ -2560,6 +2595,7 @@ Mode12_State13_TestEnd::
 
 ; ================================================================================================================
 ; Mode12_State14_SaveDialogOpen
+; Animation editor state $14: the SAVE? dialog slides in.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_WindowSlideOut, Oam_ClearShadow, Vram_CopyFromBank
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
@@ -2589,6 +2625,7 @@ Mode12_State14_SaveDialogOpen_4F0E:
 
 ; ================================================================================================================
 ; Mode12_State15_SaveDialogWait
+; Animation editor state $15: waits for A or B.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Writes: wAbResult
@@ -2608,6 +2645,7 @@ Mode12_State15_SaveDialogWait::
 
 ; ================================================================================================================
 ; Mode12_State16_SaveDialogClose
+; Animation editor state $16: A stores the animation list in SRAM (far call to bank 2).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_WindowSlideIn, Settings_StoreAnimTranslated_Far, Vram_CopyFromBank
 ; Reads: wAbResult
@@ -2642,6 +2680,7 @@ Mode12_State16_SaveDialogClose_4F53:
 
 ; ================================================================================================================
 ; Mode12_State17_ExitDialogOpen
+; Animation editor state $17: the exit dialog slides in.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_WindowSlideOut, Oam_ClearShadow, Vram_CopyFromBank
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
@@ -2671,6 +2710,7 @@ Mode12_State17_ExitDialogOpen_4F84:
 
 ; ================================================================================================================
 ; Mode12_State18_ExitDialogWait
+; Animation editor state $18: waits for A or B.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Writes: wAbResult
@@ -2690,6 +2730,7 @@ Mode12_State18_ExitDialogWait::
 
 ; ================================================================================================================
 ; Mode12_State19_ExitDialogClose
+; Animation editor state $19: A leaves the editor, B goes back to browsing.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_WindowSlideIn, Vram_CopyFromBank
 ; Reads: wAbResult
@@ -2724,6 +2765,7 @@ Mode12_State19_ExitDialogClose_4FC6:
 
 ; ================================================================================================================
 ; Mode12_State1A_ClearDialogOpen
+; Animation editor state $1A: the CLEAR dialog slides in.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_WindowSlideOut, Oam_ClearShadow, Vram_CopyFromBank
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
@@ -2753,6 +2795,7 @@ Mode12_State1A_ClearDialogOpen_4FF7:
 
 ; ================================================================================================================
 ; Mode12_State1B_ClearDialogWait
+; Animation editor state $1B: waits for A or B.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Writes: wAbResult
@@ -2772,6 +2815,7 @@ Mode12_State1B_ClearDialogWait::
 
 ; ================================================================================================================
 ; Mode12_State1C_ClearDialogClose
+; Animation editor state $1C: A clears all (state $0F).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_WindowSlideIn, Vram_CopyFromBank
 ; Reads: wAbResult
@@ -2806,6 +2850,7 @@ Mode12_State1C_ClearDialogClose_5039:
 
 ; ================================================================================================================
 ; Mode12_State1D_SortDialogOpen
+; Animation editor state $1D: the SORT dialog (CANCEL / Normal / Shuffle) slides in.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_WindowSlideOut, Oam_ClearShadow, Vram_CopyFromBank
 ; Writes: wAutofillMode, wSpriteAnimFrame, wSpriteAnimTick
@@ -2830,6 +2875,7 @@ Mode12_State1D_SortDialogOpen::
 
 ; ================================================================================================================
 ; Mode12_State1E_SortDialogWait
+; Animation editor state $1E: Left / Right pick the fill mode.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_SortChoiceCursor, AnimEd_SortChoiceMove, Snd_Sfx1
 ; Reads: hKeysNew
@@ -2859,6 +2905,7 @@ Mode12_State1E_SortDialogWait::
 
 ; ================================================================================================================
 ; AnimEd_SortChoiceMove
+; Animation editor (mode $12): Left / Right changes autofill_mode 0..2.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State1E_SortDialogWait
 ; Reads: hKeysNew, wAutofillMode
@@ -2896,6 +2943,7 @@ jr_003_50af:
 
 ; ================================================================================================================
 ; AnimEd_SortChoiceCursor
+; Animation editor (mode $12): Draws the sort dialog cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State1E_SortDialogWait
 ; Calls: Oam_AddMeta_B01_4000
@@ -2981,6 +3029,7 @@ AnimEd_SortChoiceCursor_Tbl5104::
 
 ; ================================================================================================================
 ; Mode12_State1F_SortDialogClose
+; Animation editor state $1F: A fills the list in the chosen order.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawTimingMarkers, AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits, AnimEd_ShowEntryIndex,
 ;     AnimEd_ShowEntryValue, AnimEd_ShowLoopFlag, AnimEd_ShowSpeed, AnimEd_ShuffleList (+ 3 more)
@@ -3064,6 +3113,7 @@ jr_003_519b:
 
 ; ================================================================================================================
 ; AnimEd_ShuffleList
+; Animation editor (mode $12): 10 random swaps within B entries starting at the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State1F_SortDialogClose
 ; Calls: Rng_Scaled
@@ -3115,6 +3165,7 @@ jr_003_51ab:
 
 ; ================================================================================================================
 ; Mode12_State20_BorderRow
+; Animation editor state $20: the cursor on the border indicator; A opens the border picker.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ClearSparks, AnimEd_DrawBorderHand, AnimEd_DrawEntryCursor, AnimEd_UpdateSparks, Vram_CopyFromBank
 ; Reads: hKeysNew, wAnimBorder, wDirtyFlag
@@ -3178,6 +3229,7 @@ jr_003_523d:
 
 ; ================================================================================================================
 ; AnimEd_DrawBorderHand
+; Animation editor (mode $12): Animated hand beside the border digits.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State20_BorderRow
 ; Calls: Oam_AddMeta_B01_4000
@@ -3241,6 +3293,7 @@ AnimEd_DrawBorderHand_Gfx527A::
 
 ; ================================================================================================================
 ; Mode12_State21_FarBorderPicker
+; Animation editor state $21: the border picker (far call to bank 8).
 ; -- cross-references, generated from the code --
 ; Calls: BorderPicker_Far
 ; Writes: hFarcallAArg
@@ -3256,6 +3309,7 @@ Mode12_State21_FarBorderPicker::
 
 ; ================================================================================================================
 ; Mode12_State22_BorderPickerReturn
+; Animation editor state $22: keeps the picked border and rebuilds the editor screen.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawTimingMarkers, AnimEd_LoadEntryThumb, AnimEd_LoadMenuTiles, AnimEd_ShowBorderDigits,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed, AnimEd_StartDecorations (+ 2 more)
@@ -3312,6 +3366,7 @@ jr_003_529c:
 
 ; ================================================================================================================
 ; AnimEd_LoadEntryPhoto
+; Animation editor (mode $12): Loads the photo of play_entry into VRAM (far 02:5110).
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State11_TestStart, Mode12_State12_TestRun, Mode13_State03_PlayPrepare, Mode13_State04_PlayRun
 ; Calls: Photo_LoadToVram_Far
@@ -3339,6 +3394,7 @@ jr_003_532c:
 
 ; ================================================================================================================
 ; AnimEd_DrawTimingMarkers
+; Animation editor (mode $12): Draws the timing / loop markers of the 47 entries on the grid.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State00_Init, Mode12_State0B_RangeSelect, Mode12_State0F_ClearAll, Mode12_State10_Pack,
 ;     Mode12_State13_TestEnd, Mode12_State1F_SortDialogClose, Mode12_State22_BorderPickerReturn
@@ -3406,6 +3462,7 @@ jr_003_536a:
 
 ; ================================================================================================================
 ; AnimEd_PutGridTile
+; Animation editor (mode $12): A = entry index.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_DrawTimingMarkers, AnimEd_MoveRangeEnd, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect,
 ;     Mode12_State0C_LoopCount, Mode12_State0D_LoopApply
@@ -3438,6 +3495,7 @@ AnimEd_PutGridTile::
 
 ; ================================================================================================================
 ; AnimEd_DrawEntryCursor
+; Animation editor (mode $12): Animated cursor sprite on the current entry.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_RangeConfirmAnim, Mode12_State01_Browse, Mode12_State02_EntryReleased,
 ;     Mode12_State03_EditSpeed, Mode12_State04_ToggleLoop, Mode12_State09_RangeBrowse, Mode12_State0A_RangeAnim,
@@ -3525,6 +3583,7 @@ AnimEd_DrawEntryCursor_Tbl53EB::
 
 ; ================================================================================================================
 ; AnimEd_DrawHandSprite
+; Animation editor (mode $12): Animated pointer sprite (position from the table at 5466).
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State09_RangeBrowse
 ; Calls: Oam_AddMeta_B01_4000
@@ -3657,6 +3716,7 @@ AnimEd_DrawHandSprite_Tbl54DC::
 
 ; ================================================================================================================
 ; AnimEd_ChangeEntryValue
+; Animation editor (mode $12): Up / Down changes the photo of the current entry.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State02_EntryReleased
 ; Calls: AnimEd_LoadEntryThumb, AnimEd_ShowEntryValue, AnimEd_StepPhotoValue, AnimEd_StepStockValue
@@ -3700,6 +3760,7 @@ jr_003_5506:
 
 ; ================================================================================================================
 ; AnimEd_StepPhotoValue
+; Animation editor (mode $12): Steps through the album photos.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ChangeEntryValue
 ; Calls: AnimEd_ReadStepKeys
@@ -3742,6 +3803,7 @@ jr_003_5549:
 
 ; ================================================================================================================
 ; AnimEd_StepStockValue
+; Animation editor (mode $12): Steps through the stock pictures.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ChangeEntryValue
 ; Calls: AnimEd_ReadStepKeys
@@ -3793,6 +3855,7 @@ jr_003_5563:
 
 ; ================================================================================================================
 ; AnimEd_ReadStepKeys
+; Animation editor (mode $12): Left / Right repeat -> -1 / +1 with a blip.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_StepPhotoValue, AnimEd_StepStockValue
 ; ================================================================================================================
@@ -3819,6 +3882,7 @@ jr_003_558d:
 
 ; ================================================================================================================
 ; AnimEd_MoveEntryCursor
+; Animation editor (mode $12): D-pad moves the entry cursor; carry at the end of the list.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State01_Browse, Mode12_State09_RangeBrowse
 ; Calls: AnimEd_CursorLeftRight, AnimEd_CursorUpDown, AnimEd_LoadEntryThumb, AnimEd_ShowEntryIndex,
@@ -3881,6 +3945,7 @@ jr_003_55b8:
 
 ; ================================================================================================================
 ; AnimEd_CursorLeftRight
+; Animation editor: Left / Right move the entry cursor.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_MoveEntryCursor
 ; ================================================================================================================
@@ -3907,6 +3972,7 @@ jr_003_55e7:
 
 ; ================================================================================================================
 ; AnimEd_CursorUpDown
+; Animation editor (mode $12): Moves by 16 entries (one row).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_MoveEntryCursor
 ; ================================================================================================================
@@ -3939,6 +4005,7 @@ jr_003_5604:
 
 ; ================================================================================================================
 ; AnimEd_StartDecorations
+; Animation editor (mode $12): Sets the three decoration contexts (5691 / 57BE / 5847).
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State00_Init, Mode12_State0F_ClearAll, Mode12_State10_Pack, Mode12_State13_TestEnd,
 ;     Mode12_State1F_SortDialogClose, Mode12_State22_BorderPickerReturn
@@ -3974,6 +4041,8 @@ AnimEd_StartDecorations::
 
 ; ================================================================================================================
 ; AnimEd_CoroYield
+; Animation editor (mode $12): Saves the registers of the running context and resumes the next of three (rst 08
+; after the third).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_Ctx0_Decor_RowLoop, AnimEd_Ctx1_Decor, AnimEd_Ctx2_Decor
 ; Calls: Oam_HideUnused
@@ -4055,6 +4124,7 @@ AnimEd_Decor_CtxEntryTbl::
 
 ; ================================================================================================================
 ; AnimEd_Ctx0_Decor
+; Animation editor (mode $12): Context 0: draws the tool bar tiles.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_StartDecorations
 ; Calls: Vram_CopyFromBank
@@ -4082,6 +4152,8 @@ jr_003_56b3:
 
 ; ================================================================================================================
 ; AnimEd_Ctx0_Decor_RowLoop
+; Animation editor (mode $12): Row loop top (3 rows) of the decor strip drawn by context 0: two map cells per row
+; from the table at DE, then 16 columns with a sprite sweep.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield, Oam_AddMeta_B01_4000, Vram_CopyFromBank, Vram_WriteByteSafe
 ; Reads: wSprXTmp, wSprYTmp
@@ -4239,6 +4311,7 @@ AnimEd_Ctx0_Decor_Map57A6::
 
 ; ================================================================================================================
 ; AnimEd_Ctx1_Decor
+; Animation editor (mode $12): Context 1: border animation (sprites and tiles).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield, AnimEd_Ctx1_BorderSprite, Oam_AddMeta_B01_4000, Vram_WriteByteSafe
 ; Address taken by: AnimEd_StartDecorations
@@ -4304,6 +4377,7 @@ jr_003_581a:
 
 ; ================================================================================================================
 ; AnimEd_Ctx1_BorderSprite
+; Animation editor: the border sprite of context 1.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_Ctx1_Decor
 ; Calls: Oam_AddMeta_B01_4000
@@ -4346,6 +4420,7 @@ AnimEd_Ctx1_BorderSprite_PtrTbl583F::
 
 ; ================================================================================================================
 ; AnimEd_Ctx2_Decor
+; Animation editor (mode $12): Context 2: second border animation.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield, AnimEd_Ctx2_BorderSprite, AnimEd_Ctx2_InRange, Oam_AddMeta_B01_4000, Vram_WriteByteSafe
 ; Address taken by: AnimEd_StartDecorations
@@ -4437,6 +4512,7 @@ jr_003_58c1:
 
 ; ================================================================================================================
 ; AnimEd_Ctx2_InRange
+; Animation editor (mode $12): Carry if the tile column is within the inner range.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_Ctx2_Decor
 ; ================================================================================================================
@@ -4466,6 +4542,7 @@ jr_003_58dd:
 
 ; ================================================================================================================
 ; AnimEd_Ctx2_BorderSprite
+; Animation editor: the border sprite of context 2.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_Ctx2_Decor
 ; Calls: Oam_AddMeta_B01_4000
@@ -4508,6 +4585,7 @@ AnimEd_Ctx2_BorderSprite_PtrTbl58F8::
 
 ; ================================================================================================================
 ; AnimEd_StartExitTransition
+; Animation editor (mode $12): Sets the three exit contexts and draws the transition tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State05_Exit, Mode12_State11_TestStart
 ; Calls: AnimEd_ExitCtx0, Oam_AddMeta_B01_4000, Oam_HideUnused, Vram_CopyFromBank, Vram_WriteByteSafe
@@ -4585,6 +4663,7 @@ AnimEd_StartExitTransition::
 
 ; ================================================================================================================
 ; AnimEd_CoroYield_B
+; Animation editor (mode $12): Same switch as 5649 for the exit contexts.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ExitCtx0_RowLoop, AnimEd_ExitCtx1, AnimEd_ExitCtx2
 ; Calls: Oam_HideUnused
@@ -4667,6 +4746,7 @@ AnimEd_Exit_CtxEntryTbl::
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx0
+; Animation editor (mode $12): Exit context 0.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_StartExitTransition
 ; Address taken by: AnimEd_StartExitTransition
@@ -4681,6 +4761,8 @@ AnimEd_ExitCtx0::
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx0_RowLoop
+; Animation editor (mode $12): Row loop top (3 rows) of the exit sweep of context 0: blanks two cells per row
+; ($FE) and sweeps 16 columns with a sprite.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield_B, Oam_AddMeta_B01_4000, Vram_WriteByteSafe
 ; Reads: wSprXTmp, wSprYTmp
@@ -4778,6 +4860,7 @@ jr_003_5a74:
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx1
+; Animation editor (mode $12): Exit context 1.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield_B, AnimEd_ExitCtx1_Sprite, Vram_WriteByteSafe
 ; Address taken by: AnimEd_StartExitTransition
@@ -4843,6 +4926,7 @@ jr_003_5ad8:
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx1_Sprite
+; Animation editor: the exit sprite of context 1.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ExitCtx1
 ; Calls: Oam_AddMeta_B01_4000
@@ -4885,6 +4969,7 @@ AnimEd_ExitCtx1_Sprite_PtrTbl5AF8::
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx2
+; Animation editor (mode $12): Exit context 2.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield_B, AnimEd_ExitCtx2_InRange, AnimEd_ExitCtx2_Sprite, Vram_WriteByteSafe
 ; Address taken by: AnimEd_StartExitTransition
@@ -4978,6 +5063,7 @@ jr_003_5b7e:
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx2_InRange
+; Animation editor: the range test of the exit, context 2.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ExitCtx2
 ; ================================================================================================================
@@ -5007,6 +5093,7 @@ jr_003_5b95:
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx2_Sprite
+; Animation editor: the exit sprite of context 2.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ExitCtx2
 ; Calls: Oam_AddMeta_B01_4000
@@ -5049,6 +5136,7 @@ AnimEd_ExitCtx2_Sprite_PtrTbl5BB0::
 
 ; ================================================================================================================
 ; AnimEd_DrawFrameSprites
+; Animation editor (mode $12): Two fixed sprites of the editor frame.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State0F_ClearAll, Mode12_State10_Pack
 ; Calls: Oam_AddMeta_B01_4000
@@ -5068,6 +5156,8 @@ AnimEd_DrawFrameSprites::
 
 ; ================================================================================================================
 ; AnimEd_LoadEntryThumb
+; Animation editor (mode $12): Loads the thumbnail tiles of the current entry (far 02:517B) or the blank picture
+; tiles.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ChangeEntryValue, AnimEd_MoveEntryCursor, AnimEd_MoveRangeEnd, Mode12_State00_Init,
 ;     Mode12_State01_Browse, Mode12_State04_ToggleLoop, Mode12_State0A_RangeAnim, Mode12_State0F_ClearAll (+ 4
@@ -5149,6 +5239,7 @@ jr_003_5c1e:
 
 ; ================================================================================================================
 ; AnimEd_PreviewTick
+; Animation editor (mode $12): After 5 frames reduces the entry's photo to 64x56 and copies it to VRAM $9100.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State09_RangeBrowse,
 ;     Mode12_State0B_RangeSelect
@@ -5220,6 +5311,7 @@ jr_003_5c78:
 
 ; ================================================================================================================
 ; AnimEd_ShowBorderDigits
+; Animation editor (mode $12): Two digit tiles of the border number.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State00_Init, Mode12_State0F_ClearAll, Mode12_State10_Pack, Mode12_State13_TestEnd,
 ;     Mode12_State1F_SortDialogClose, Mode12_State22_BorderPickerReturn
@@ -5242,6 +5334,7 @@ AnimEd_ShowBorderDigits::
 
 ; ================================================================================================================
 ; AnimEd_ShowEntryValue
+; Animation editor (mode $12): Digits of the current entry value or the empty marker.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ChangeEntryValue, AnimEd_MoveEntryCursor, AnimEd_MoveRangeEnd, Mode12_State00_Init,
 ;     Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State04_ToggleLoop, Mode12_State0A_RangeAnim (+
@@ -5285,6 +5378,7 @@ jr_003_5cf1:
 
 ; ================================================================================================================
 ; AnimEd_ShowEntryIndex
+; Animation editor (mode $12): Digits of the entry index.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_MoveEntryCursor, AnimEd_MoveRangeEnd, Mode12_State00_Init, Mode12_State02_EntryReleased,
 ;     Mode12_State04_ToggleLoop, Mode12_State0A_RangeAnim, Mode12_State0F_ClearAll, Mode12_State10_Pack (+ 3 more)
@@ -5307,6 +5401,7 @@ AnimEd_ShowEntryIndex::
 
 ; ================================================================================================================
 ; AnimEd_ShowLoopFlag
+; Animation editor (mode $12): Loop on / off indicator tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State04_ToggleLoop, Mode12_State0F_ClearAll, Mode12_State10_Pack,
 ;     Mode12_State1F_SortDialogClose
@@ -5333,6 +5428,7 @@ jr_003_5d36:
 
 ; ================================================================================================================
 ; AnimEd_ShowSpeed
+; Animation editor (mode $12): Digits of the animation speed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State00_Init, Mode12_State03_EditSpeed, Mode12_State0F_ClearAll, Mode12_State10_Pack,
 ;     Mode12_State13_TestEnd, Mode12_State1F_SortDialogClose, Mode12_State22_BorderPickerReturn
@@ -5357,6 +5453,7 @@ AnimEd_ShowSpeed::
 
 ; ================================================================================================================
 ; AnimEd_ClearAll
+; Animation editor (mode $12): Empties the list ($FE).
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State0F_ClearAll
 ; Writes: wAnimBorder, wAnimSpeed
@@ -5400,6 +5497,7 @@ jr_003_5d7f:
 
 ; ================================================================================================================
 ; AnimEd_InitEditor
+; Animation editor (mode $12): Resets the editor variables and loads the first entry.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State00_Init, Mode12_State0F_ClearAll, Mode12_State13_TestEnd
 ; Calls: AnimEd_LoadMenuTiles
@@ -5442,6 +5540,7 @@ jr_003_5db8:
 
 ; ================================================================================================================
 ; AnimEd_LoadMenuTiles
+; Animation editor (mode $12): Tiles for the highlighted tool menu entry.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_InitEditor, Mode12_State08_ToolsMenu, Mode12_State22_BorderPickerReturn
 ; Calls: Vram_CopyFromBank
@@ -5502,6 +5601,7 @@ AnimEd_LoadMenuTiles_Tbl5DF1::
 
 ; ================================================================================================================
 ; AnimEd_ClearSparks
+; Animation editor (mode $12): Zeroes the 16 spark lifetimes.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State01_Browse, Mode12_State03_EditSpeed, Mode12_State04_ToggleLoop, Mode12_State20_BorderRow
 ; Takes the address of: wSparkLife
@@ -5523,6 +5623,7 @@ jr_003_5e15:
 
 ; ================================================================================================================
 ; AnimEd_SpawnSpark
+; Animation editor (mode $12): Starts a spark sprite at the cursor (sound $36).
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State02_EntryReleased
 ; Reads: wCurEntryIndex, wCurEntryValue, wSparkRingIdx
@@ -5637,6 +5738,7 @@ jr_003_5e66:
 
 ; ================================================================================================================
 ; AnimEd_UpdateSparks
+; Animation editor (mode $12): Moves the sparks.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State03_EditSpeed,
 ;     Mode12_State04_ToggleLoop, Mode12_State20_BorderRow
@@ -5679,6 +5781,7 @@ jr_003_5edc:
 
 ; ================================================================================================================
 ; AnimEd_DrawSpark
+; Animation editor: one spark sprite.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_UpdateSparks
 ; Calls: Oam_AddMeta_B01_4000
@@ -5737,6 +5840,7 @@ AnimEd_DrawSpark_Tbl5F1B::
 
 ; ================================================================================================================
 ; AnimEd_CopyDigitTile
+; Animation editor (mode $12): Copies a digit glyph from bank 0C to VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ShowBorderDigits, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed
 ; Calls: Vram_CopyFromBank
@@ -5760,6 +5864,7 @@ AnimEd_CopyDigitTile::
 
 ; ================================================================================================================
 ; AnimEd_SplitDecimal
+; Animation editor (mode $12): A+1 -> C = tens.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ShowBorderDigits, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed
 ; ================================================================================================================
@@ -5780,6 +5885,7 @@ jr_003_5f46:
 
 ; ================================================================================================================
 ; AnimEd_WindowSlideIn
+; Animation editor (mode $12): Moves the window up with the table 00:2FE5 and runs the contexts.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State16_SaveDialogClose, Mode12_State19_ExitDialogClose, Mode12_State1C_ClearDialogClose,
 ;     Mode12_State1F_SortDialogClose
@@ -5810,6 +5916,7 @@ jr_003_5f5a:
 
 ; ================================================================================================================
 ; AnimEd_WindowSlideIn_Resume
+; Animation editor: resumes the window slide in after a frame.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused
 ; Address taken by: AnimEd_WindowSlideIn
@@ -5834,6 +5941,7 @@ AnimEd_WindowSlideIn_Resume::
 
 ; ================================================================================================================
 ; AnimEd_WindowSlideOut
+; Animation editor (mode $12): Reverse slide.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State14_SaveDialogOpen, Mode12_State17_ExitDialogOpen, Mode12_State1A_ClearDialogOpen,
 ;     Mode12_State1D_SortDialogOpen
@@ -5864,6 +5972,7 @@ jr_003_5f83:
 
 ; ================================================================================================================
 ; AnimEd_WindowSlideOut_Resume
+; Animation editor: resumes the window slide out after a frame.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused
 ; Address taken by: AnimEd_WindowSlideOut
@@ -5888,6 +5997,8 @@ AnimEd_WindowSlideOut_Resume::
 
 ; ================================================================================================================
 ; Mode13_AnimationPlayer
+; Mode $13, the animation player (SHOW > ANIMATION): the music choice, then the saved animation played with its
+; speed, loops and border. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -5919,6 +6030,7 @@ Mode13_StateTable::
 
 ; ================================================================================================================
 ; Mode13_State00_Init
+; Animation player state 0: loads the player screen (bank $17) and shows the music number.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode13_State08_Restart
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, Player_ShowMusicNumber, Snd_PlayFromList
@@ -5970,6 +6082,7 @@ Mode13_State00_Init::
 
 ; ================================================================================================================
 ; Mode13_State01_MusicSelect
+; Animation player state 1: Select cycles the music, 0-31, from the list at 03:61FD.
 ; -- cross-references, generated from the code --
 ; Calls: Player_ShowMusicNumber, Snd_PlayFromList, Snd_Sfx1
 ; Reads: hKeysNew, hKeysNewRepeat, wPlayerMusic
@@ -6023,6 +6136,7 @@ jr_003_6062:
 
 ; ================================================================================================================
 ; Player_ShowMusicNumber
+; Animation player: the music number as two digit tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode13_State00_Init, Mode13_State01_MusicSelect
 ; Calls: Player_CopyDigitTile
@@ -6051,6 +6165,7 @@ jr_003_6095:
 
 ; ================================================================================================================
 ; Player_CopyDigitTile
+; Animation player: copies one digit glyph from bank $17 to VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Player_ShowMusicNumber
 ; Calls: Vram_CopyFromBank
@@ -6074,6 +6189,7 @@ Player_CopyDigitTile::
 
 ; ================================================================================================================
 ; Mode13_State02_Start
+; Animation player state 2: B back to the SHOW menu (mode $0B); A shows the start banner and fades out.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_Off, Pal_FadeOut, Vram_CopyFromBank, Wait_Frames
 ; Reads: wAbResult
@@ -6112,6 +6228,7 @@ jr_003_60d6:
 
 ; ================================================================================================================
 ; Mode13_State03_PlayPrepare
+; Animation player state 3: loads the animation list (far call to bank 2), the border and the first photo.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadEntryPhoto, Border_LoadMap_LcdOff, Mem_CopyFromBank, Mem_FillWords, Pal_FadeIn,
 ;     Settings_LoadAnimTranslated_Far, Snd_PlayFromList, Wait_Frames
@@ -6265,6 +6382,7 @@ Mode13_State00_Init_Tbl61FD::
 
 ; ================================================================================================================
 ; Mode13_State04_PlayRun
+; Animation player state 4: steps the entries at the animation speed, with the loops.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadEntryPhoto
 ; Reads: wAnimLoopFlag, wAnimSpeed, wPlayDone, wPlayerPause, wPlayLoopStart, wSpriteAnimTick
@@ -6378,6 +6496,7 @@ jr_003_62c4:
 
 ; ================================================================================================================
 ; Mode13_State04_PlayRun_Keys
+; The keys of the play: B ends, Start toggles the pause.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode13_State04_PlayRun
 ; Reads: hKeysNewSticky, wPlayerPause
@@ -6407,6 +6526,7 @@ jr_003_62d3:
 
 ; ================================================================================================================
 ; Mode13_State05_Exit
+; Animation player state 5: fades out, back to state 0.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
@@ -6421,6 +6541,7 @@ Mode13_State05_Exit::
 
 ; ================================================================================================================
 ; Mode13_State06_EndMessageSetup
+; Animation player state 6: selects result message 6.
 ; -- cross-references, generated from the code --
 ; Writes: wResultMsgId, wSubstate
 ; Listed in: Mode13_StateTable
@@ -6438,6 +6559,7 @@ Mode13_State06_EndMessageSetup::
 
 ; ================================================================================================================
 ; Mode13_State07_FarResultScreen
+; Animation player state 7: the shared result screen (far call to bank 9).
 ; -- cross-references, generated from the code --
 ; Calls: ResultScreen_Far
 ; Writes: hFarcallAArg
@@ -6453,6 +6575,7 @@ Mode13_State07_FarResultScreen::
 
 ; ================================================================================================================
 ; Mode13_State08_Restart
+; Animation player state 8: back to state 0.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================
@@ -6464,6 +6587,8 @@ Mode13_State08_Restart::
 
 ; ================================================================================================================
 ; Mode0C_HotSpotViewer
+; Mode $0C, the hot-spot viewer (SHOW > HOT SPOT): pick a photo, then move the pointer hand over it; A on a hot
+; spot plays its effect (docs §16.8). Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -6491,6 +6616,7 @@ Mode0C_StateTable::
 
 ; ================================================================================================================
 ; Mode0C_State00_Init
+; Hot-spot viewer state 0: the message strip and icon of the photo picker.
 ; -- cross-references, generated from the code --
 ; Writes: wIconSel, wMsgStripSel, wStockNavAllowed, wSubstate
 ; Listed in: Mode0C_StateTable
@@ -6511,6 +6637,7 @@ Mode0C_State00_Init::
 
 ; ================================================================================================================
 ; Mode0C_State01_FarPhotoPicker
+; Hot-spot viewer state 1: the photo grid (far call to bank 4).
 ; -- cross-references, generated from the code --
 ; Calls: PhotoPicker_Far
 ; Writes: hFarcallAArg
@@ -6526,6 +6653,7 @@ Mode0C_State01_FarPhotoPicker::
 
 ; ================================================================================================================
 ; Mode0C_State02_Setup
+; Hot-spot viewer state 2: B back to the SHOW menu; A builds the viewer screen and loads the photo.
 ; -- cross-references, generated from the code --
 ; Calls: Anim_ClearSlots, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn,
 ;     Photo_LoadHotspotsTranslated_Far, Photo_LoadImage_Far
@@ -6603,6 +6731,7 @@ jr_003_6351:
 
 ; ================================================================================================================
 ; Mode0C_State03_Browse
+; Hot-spot viewer state 3: the pointer hand moves over the photo.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_DrawPointer, HotSpot_PointerMove
 ; Reads: hKeysNew
@@ -6625,6 +6754,7 @@ Mode0C_State03_Browse::
 
 ; ================================================================================================================
 ; Mode0C_State04_Activate
+; Hot-spot viewer state 4: A looks for a hot spot under the pointer and plays its effect; B leaves.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_FindUnderPointer, HotSpot_LoadTargetPhoto, HotSpot_PlayJingle, HotSpot_PointerAnimWait,
 ;     HotSpot_RunEffect, Photo_LoadHotspotsTranslated_Far
@@ -6674,6 +6804,8 @@ jr_003_6476:
 
 ; ================================================================================================================
 ; HotSpot_PointerAnimWait
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Runs the pointer animation until frame E.; executed
+; in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate
 ; Calls: HotSpot_DrawPointer, Oam_HideUnused
@@ -6705,6 +6837,7 @@ jr_003_6483:
 
 ; ================================================================================================================
 ; HotSpot_DrawPointer
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Draws the pointer hand at (cursor_x.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_PointerAnimWait, Mode0C_State03_Browse
 ; Calls: Oam_AddMeta_B01_4000
@@ -6771,6 +6904,7 @@ HotSpot_DrawPointer_Tbl64DE::
 
 ; ================================================================================================================
 ; HotSpot_PointerMove
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): D-pad moves the pointer (x 0..14.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State03_Browse
 ; Calls: HotSpot_PointerMoveX, HotSpot_PointerMoveY
@@ -6793,6 +6927,7 @@ HotSpot_PointerMove::
 
 ; ================================================================================================================
 ; HotSpot_PointerMoveX
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_PointerMove
 ; ================================================================================================================
@@ -6823,6 +6958,7 @@ jr_003_6504:
 
 ; ================================================================================================================
 ; HotSpot_PointerMoveY
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_PointerMove
 ; ================================================================================================================
@@ -6853,6 +6989,9 @@ jr_003_6514:
 
 ; ================================================================================================================
 ; HotSpot_PlayJingle
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Plays the sound list of the hot spot.; C from the
+; code: plays the sound of a hot spot (byte $0F of its record in wHotspotBlock, $FF = none) through
+; HotSpotEd_SoundList.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate
 ; Calls: Snd_PlayFromList
@@ -6876,6 +7015,7 @@ HotSpot_PlayJingle::
 
 ; ================================================================================================================
 ; HotSpot_LoadTargetPhoto
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Far call 02:4C80 for the JUMP target photo.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate
 ; Calls: Photo_LoadImage_Far
@@ -6901,6 +7041,8 @@ HotSpot_LoadTargetPhoto::
 
 ; ================================================================================================================
 ; HotSpot_RunEffect
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Dispatches the effect number through the table at
+; 655D.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate
 ; Takes the address of: wHotspotBlock
@@ -6928,6 +7070,8 @@ HotSpot_RunEffect::
 
 ; ================================================================================================================
 ; HotSpot_RunEffect_Return
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): C from the code: pop bc / ret tail of
+; HotSpot_RunEffect.
 ; -- cross-references, generated from the code --
 ; Address taken by: HotSpot_RunEffect
 ; ================================================================================================================
@@ -6968,6 +7112,8 @@ HotSpot_EffectTbl::
 
 ; ================================================================================================================
 ; HotSpot_WaitFrame
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Rst 08 keeping BC / DE / HL.; C from the code:
+; waits one VBlank keeping BC, DE, HL (hot-spot tile effects).
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_00_Checkerboard
 ; ================================================================================================================
@@ -6987,6 +7133,9 @@ HotSpot_WaitFrame::
 
 ; ================================================================================================================
 ; HotSpot_CopyTile
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): A = tile number: copies the 16-byte tile of the
+; working buffer to VRAM.; C from the code: copies tile A of the photo (wPhotoImage) to its own VRAM slot ($8000 /
+; $9000 by bit 7), used by the spiral steps of the hot-spot effects.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_00_Checkerboard, HotSpotFx_CopyColumn14, HotSpotFx_SpiralStepDown,
 ;     HotSpotFx_SpiralStepLeft, HotSpotFx_SpiralStepRight, HotSpotFx_SpiralStepUp
@@ -7034,6 +7183,8 @@ jr_003_6596:
 
 ; ================================================================================================================
 ; HotSpot_CopyTileFrom
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): A = destination tile.; C from the code: copies
+; photo tile C to the VRAM slot of tile A (hot-spot effects).
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_01_StripeWipe
 ; Calls: Vram_CopyFromBank
@@ -7085,6 +7236,8 @@ jr_003_65c1:
 
 ; ================================================================================================================
 ; HotSpot_MoveTileInVram
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): A = destination tile.; C from the code: copies VRAM
+; tile C to the slot of tile A (hot-spot effects).
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_MoveColumn14
 ; Calls: Vram_CopyFromBank_4
@@ -7144,6 +7297,7 @@ jr_003_660f:
 
 ; ================================================================================================================
 ; HotSpotFx_FF_PlainSwap
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): No effect: copies the new photo to VRAM.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; Takes the address of: wPhotoImage
@@ -7167,6 +7321,7 @@ HotSpotFx_FF_PlainSwap::
 
 ; ================================================================================================================
 ; HotSpotFx_00_Checkerboard
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Dissolve through a checkerboard of tiles.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_CopyTile, HotSpot_WaitFrame
 ; Listed in: HotSpot_EffectTbl
@@ -7262,6 +7417,7 @@ HotSpotFx_00_Checkerboard_CellTbl::
 
 ; ================================================================================================================
 ; HotSpotFx_01_StripeWipe
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Ragged stripe wipe.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_CopyTileFrom
 ; Listed in: HotSpot_EffectTbl
@@ -7316,6 +7472,7 @@ jr_003_66bf:
 
 ; ================================================================================================================
 ; HotSpotFx_02_FadeThroughBlack
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Fade through black.
 ; -- cross-references, generated from the code --
 ; Calls: Photo_LoadImage_Far, Vram_CopyFromBank, Vram_CopyFromBank_4
 ; Reads: wHotSpotShownPhoto
@@ -7453,6 +7610,7 @@ jr_003_677f:
 
 ; ================================================================================================================
 ; HotSpotFx_03_Negative
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Inverts the palette for 60 frames.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Reads: hBgpShadow
@@ -7486,6 +7644,7 @@ HotSpotFx_03_Negative::
 
 ; ================================================================================================================
 ; HotSpotFx_04_WhiteFlash
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Flash to white.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Reads: hBgpShadow
@@ -7525,6 +7684,7 @@ HotSpotFx_04_WhiteFlash::
 
 ; ================================================================================================================
 ; HotSpotFx_05_ColumnShear
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Columns shear and re-form.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotFx_CopyColumn14, HotSpotFx_MirrorColumnsDE, HotSpotFx_MoveColumn14
 ; Listed in: HotSpot_EffectTbl
@@ -7581,6 +7741,9 @@ jr_003_685b:
 
 ; ================================================================================================================
 ; HotSpotFx_MirrorColumnsDE
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): D ^= $0F, E ^= $0F: mirrors the column (low nibble) of the
+; two tile indices D and E (tile index = row x 16 + column, HotSpot_CopyTile: offset = index x 16 from $9000 /
+; $8000); used by HotSpotFx_05_ColumnShear between its column passes. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_05_ColumnShear
 ; ================================================================================================================
@@ -7600,6 +7763,8 @@ HotSpotFx_MirrorColumnsDE::
 
 ; ================================================================================================================
 ; HotSpotFx_MoveColumn14
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Moves the 14 tiles of a column inside VRAM:
+; HotSpot_MoveTileInVram(tile D -> tile E), then D += $10, E += $10, 14 times. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_05_ColumnShear
 ; Calls: HotSpot_MoveTileInVram
@@ -7632,6 +7797,8 @@ jr_003_687e:
 
 ; ================================================================================================================
 ; HotSpotFx_CopyColumn14
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies the 14 tiles of column E from the work buffer to
+; VRAM: HotSpot_CopyTile(E), E += $10, 14 times. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_05_ColumnShear
 ; Calls: HotSpot_CopyTile
@@ -7660,6 +7827,7 @@ jr_003_6895:
 
 ; ================================================================================================================
 ; HotSpotFx_06_CentreWindow
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Rectangular window opens at the centre.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotFx_SpiralStepDown, HotSpotFx_SpiralStepLeft, HotSpotFx_SpiralStepRight, HotSpotFx_SpiralStepUp
 ; Listed in: HotSpot_EffectTbl
@@ -7691,6 +7859,9 @@ jr_003_68a9:
 
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepLeft
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking left: HotSpot_CopyTile(E), delay, E
+; -= 1 (tile index = row x 16 + column). The old name said Up; the four steps of HotSpotFx_06_CentreWindow (left,
+; up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -7712,6 +7883,8 @@ HotSpotFx_SpiralStepLeft::
 
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepRight
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking right: HotSpot_CopyTile(E), delay, E
+; += 1. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -7731,6 +7904,8 @@ HotSpotFx_SpiralStepRight::
 
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepUp
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking up: HotSpot_CopyTile(E), delay, E -=
+; $10 (one tile row up). The old name said Down. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -7753,6 +7928,8 @@ HotSpotFx_SpiralStepUp::
 
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepDown
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking down: HotSpot_CopyTile(E), delay, E
+; += $10 (one tile row down). The old name said Left. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -7775,6 +7952,8 @@ HotSpotFx_SpiralStepDown::
 
 ; ================================================================================================================
 ; HotSpotFx_Delay
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait: 255 passes of dec b / jr nz (about 1,000 cycles)
+; between two tiles of the spiral. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_SpiralStepDown, HotSpotFx_SpiralStepLeft, HotSpotFx_SpiralStepRight, HotSpotFx_SpiralStepUp
 ; ================================================================================================================
@@ -7794,6 +7973,7 @@ jr_003_68fc:
 
 ; ================================================================================================================
 ; HotSpotFx_07_Wave
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Sinusoidal row displacement (S shape icon).
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotFx_Delay2, Vram_CopyFromBank
 ; Takes the address of: wPhotoImage
@@ -7888,6 +8068,8 @@ HotSpotFx_WaveTbl::
 
 ; ================================================================================================================
 ; HotSpotFx_Delay2
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait of 4 passes (dec a / jr nz) between two scanlines
+; of the wave. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_07_Wave
 ; ================================================================================================================
@@ -7905,6 +8087,7 @@ jr_003_697f:
 
 ; ================================================================================================================
 ; HotSpotFx_08_to_0F_PageFlip
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Quick page flip used by the eight unused values.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotFx_PageFlipRamp, Vram_CopyFromBank
 ; Takes the address of: wPhotoImage
@@ -7929,6 +8112,9 @@ HotSpotFx_08_to_0F_PageFlip::
 
 ; ================================================================================================================
 ; HotSpotFx_PageFlipRamp
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Raster effect of HotSpotFx_08_to_0F_PageFlip: for c = 1..7,
+; on every scanline LY from $0F to $7E, SCY = b - LY with b += 1 every c scanlines, SCY back to 0 afterwards. Code
+; read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_08_to_0F_PageFlip
 ; Calls: HotSpotFx_Delay3
@@ -8011,6 +8197,8 @@ Unused_HotSpotFx_PageFlipTbl::
 
 ; ================================================================================================================
 ; HotSpotFx_Delay3
+; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait of 4 passes (dec a / jr nz), the same code as
+; HotSpotFx_Delay2, between two scanlines of the page flip. Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_PageFlipRamp
 ; ================================================================================================================
@@ -8029,6 +8217,8 @@ jr_003_69f1:
 
 ; ================================================================================================================
 ; Mode1A_HotSpotEditor
+; Mode $1A, the hot-spot editor (SPECIAL > HOT SPOT EDIT): pick a photo, then place up to five hot spots, each
+; with a sound, a transition effect and a JUMP target photo; save at the end (docs §16.8). Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -8067,6 +8257,7 @@ Mode1A_StateTable::
 
 ; ================================================================================================================
 ; Mode1A_State00_Init
+; Hot-spot editor state 0: the message strip and icon of the photo picker.
 ; -- cross-references, generated from the code --
 ; Writes: wIconSel, wMsgStripSel, wStockNavAllowed, wSubstate
 ; Listed in: Mode1A_StateTable
@@ -8087,6 +8278,7 @@ Mode1A_State00_Init::
 
 ; ================================================================================================================
 ; Mode1A_State01_FarPhotoPicker
+; Hot-spot editor state 1: the photo grid (far call to bank 4).
 ; -- cross-references, generated from the code --
 ; Calls: PhotoPicker_Far
 ; Writes: hFarcallAArg
@@ -8102,6 +8294,7 @@ Mode1A_State01_FarPhotoPicker::
 
 ; ================================================================================================================
 ; Mode1A_State02_Setup
+; Hot-spot editor state 2: B back to the SPECIAL menu (mode $03); A builds the editor screen and loads the photo.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_ClearAnim, Mem_CopyFromBank, Pal_FadeIn, Photo_LoadHotspotsTranslated_Far, Photo_LoadToVram_Far
 ; Reads: wAbResult, wCopyPhotoIdxE, wPhotoIndex
@@ -8180,6 +8373,7 @@ jr_003_6a4c:
 
 ; ================================================================================================================
 ; Mode1A_State03_Browse
+; Hot-spot editor state 3: the pointer moves and selects a hot-spot slot; A edits or places a spot.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpot_FindUnderPointer, HotSpotEd_DialogSlideIn, HotSpotEd_DrawPointer, HotSpotEd_DrawSlotPointer,
 ;     HotSpotEd_DrawSlots, HotSpotEd_LoadSpotFields, HotSpotEd_NewSpot, HotSpotEd_PointerMove (+ 3 more)
@@ -8278,6 +8472,7 @@ jr_003_6bbb:
 
 ; ================================================================================================================
 ; HotSpotEd_NewSpot
+; Hot-spot editor (mode $1A): Initialises a new hot spot in the block (position 7.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Reads: wHsSelected
@@ -8330,6 +8525,7 @@ HotSpotEd_NewSpot::
 
 ; ================================================================================================================
 ; HotSpotEd_LoadSpotFields
+; Hot-spot editor (mode $1A): Copies sound / effect / jump of the selected spot to the edit variables.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Reads: wHsSelected
@@ -8361,6 +8557,7 @@ HotSpotEd_LoadSpotFields::
 
 ; ================================================================================================================
 ; Mode1A_State04_PlaceOrDelete
+; Hot-spot editor state 4: A opens the sound picker for the spot.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawSlots, HotSpotEd_MoveSpot, HotSpotEd_PickerSlideIn, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wHsSelected
@@ -8409,6 +8606,8 @@ jr_003_6c7d:
 
 ; ================================================================================================================
 ; Mode1A_State05_PickSound
+; Hot-spot editor state 5: picks the spot's sound (values $20-$3F are songs; B here leaves with a song playing,
+; docs §16.29 C16).
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawArrows, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
 ;     HotSpotEd_DrawSoundIcon, HotSpotEd_PickerScroll, HotSpotEd_PickerSlideOut, HotSpotEd_ShowSound (+ 1 more)
@@ -8467,6 +8666,7 @@ jr_003_6ce7:
 
 ; ================================================================================================================
 ; HotSpotEd_StoreSpotFields
+; Hot-spot editor (mode $1A): Copies the edit variables back to the block; Z if the spot is not new.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State05_PickSound
 ; Reads: wHsEditEffect, wHsEditJump, wHsEditSound, wHsIsNew, wHsSelected
@@ -8497,6 +8697,7 @@ HotSpotEd_StoreSpotFields::
 
 ; ================================================================================================================
 ; Mode1A_State06_PickEffect
+; Hot-spot editor state 6: picks the transition effect, 0-7.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawArrows, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
 ;     HotSpotEd_DrawSoundIcon, HotSpotEd_PickerScroll, HotSpotEd_ShowEffect
@@ -8547,6 +8748,7 @@ jr_003_6d49:
 
 ; ================================================================================================================
 ; Mode1A_State07_PickJump
+; Hot-spot editor state 7: picks the JUMP target photo.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawArrows, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
 ;     HotSpotEd_DrawSoundIcon, HotSpotEd_PickerScroll, HotSpotEd_ShowJump
@@ -8601,6 +8803,7 @@ jr_003_6d9c:
 
 ; ================================================================================================================
 ; Mode1A_State08_PickConfirm
+; Hot-spot editor state 8: A confirms, with the button animation.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon, HotSpotEd_DrawSoundIcon,
 ;     HotSpotEd_PickerSlideOut, Oam_HideUnused
@@ -8660,6 +8863,7 @@ jr_003_6def:
 
 ; ================================================================================================================
 ; Mode1A_State09_ExitDialog
+; Hot-spot editor state 9: the keep / discard dialog when leaving.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DialogChoiceA, HotSpotEd_DialogSlideIn, HotSpotEd_DialogSlideOut, HotSpotEd_PickerSlideIn,
 ;     Vram_CopyFromBank
@@ -8706,6 +8910,7 @@ jr_003_6e5d:
 
 ; ================================================================================================================
 ; Mode1A_State09_ExitDialog_Cancel
+; B in the exit dialog: slides it out and returns to state 3.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode1A_State09_ExitDialog
 ; Calls: HotSpotEd_DialogSlideOut
@@ -8723,6 +8928,7 @@ Mode1A_State09_ExitDialog_Cancel::
 
 ; ================================================================================================================
 ; HotSpotEd_DialogChoiceA
+; Hot-spot editor (mode $1A): Left / Right toggles dialog_choice and swaps the dialog tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State09_ExitDialog
 ; Calls: Vram_CopyFromBank
@@ -8768,6 +8974,7 @@ jr_003_6ed2:
 
 ; ================================================================================================================
 ; Mode1A_State0A_DeleteDialog
+; Hot-spot editor state $0A: the delete-this-hot-spot dialog.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DialogChoiceB, HotSpotEd_DialogSlideOut, Wait_Frames
 ; Reads: hKeysNew, wDialogChoice, wHsSelected
@@ -8828,6 +9035,7 @@ jr_003_6f28:
 
 ; ================================================================================================================
 ; HotSpotEd_DialogChoiceB
+; Hot-spot editor (mode $1A): Same for the delete dialog.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State0A_DeleteDialog
 ; Calls: Vram_CopyFromBank
@@ -8873,6 +9081,7 @@ jr_003_6f6c:
 
 ; ================================================================================================================
 ; Mode1A_State0B_Unused
+; Hot-spot editor state $0B: a lone `ret`.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode1A_StateTable
 ; ================================================================================================================
@@ -8884,6 +9093,7 @@ Mode1A_State0B_Unused::
 
 ; ================================================================================================================
 ; Mode1A_State0C_Exit
+; Hot-spot editor state $0C: fades out, back to state 0.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode1A_StateTable
 ; ================================================================================================================
@@ -8898,6 +9108,7 @@ Mode1A_State0C_Exit::
 
 ; ================================================================================================================
 ; Mode1A_State0D_SavePrepare
+; Hot-spot editor state $0D: the parameters of the save dialog.
 ; -- cross-references, generated from the code --
 ; Reads: wCopyPhotoIdxE
 ; Writes: wSaveDialogWhat, wSaveTargetPhoto, wSubstate
@@ -8918,6 +9129,7 @@ Mode1A_State0D_SavePrepare::
 
 ; ================================================================================================================
 ; Mode1A_State0E_FarSaveRoutine
+; Hot-spot editor state $0E: the save dialog (far call to bank 7).
 ; -- cross-references, generated from the code --
 ; Calls: SaveDialog_Far
 ; Writes: hFarcallAArg
@@ -8933,6 +9145,7 @@ Mode1A_State0E_FarSaveRoutine::
 
 ; ================================================================================================================
 ; Mode1A_State0F_SaveResult
+; Hot-spot editor state $0F: back to browsing, or leave.
 ; -- cross-references, generated from the code --
 ; Reads: wSaveDialogResult
 ; Listed in: Mode1A_StateTable
@@ -8955,6 +9168,7 @@ jr_003_6fbd:
 
 ; ================================================================================================================
 ; HotSpotEd_DrawSlots
+; Hot-spot editor (mode $1A): Draws the five hot-spot slot sprites (blinking when not selected).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse, Mode1A_State04_PlaceOrDelete
 ; Reads: wHsSelected
@@ -8974,6 +9188,8 @@ jr_003_6fcb:
 
 ; ================================================================================================================
 ; HotSpotEd_DrawSlots_SlotLoop
+; Hot-spot editor (mode $1A): Per-slot loop top (B counts the slots, C the slot number): draws the slot icon when
+; it is the cursor slot or its flag is set.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_SlotIconFlags, HotSpotEd_SlotXY, Oam_AddMeta_B01_4000
 ; Reads: hFrameCounter, wHsSelected
@@ -9074,6 +9290,7 @@ jr_003_703a:
 
 ; ================================================================================================================
 ; HotSpotEd_SlotIconFlags
+; Hot-spot editor (mode $1A): E = bit mask of the fields (sound / effect / jump) that are set.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_DrawSlots_SlotLoop
 ; Takes the address of: wHotspotBlock
@@ -9114,6 +9331,7 @@ jr_003_7061:
 
 ; ================================================================================================================
 ; HotSpotEd_SlotXY
+; Hot-spot editor (mode $1A): B / C = screen position of slot C.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_DrawSlots_SlotLoop
 ; Takes the address of: wHotspotBlock
@@ -9180,6 +9398,7 @@ HotSpotEd_SlotAnimTbl::
 
 ; ================================================================================================================
 ; HotSpotEd_DrawPointer
+; Hot-spot editor (mode $1A): Animated pointer at (cursor_x.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Calls: Oam_AddMeta_B01_4000
@@ -9246,6 +9465,7 @@ HotSpotEd_DrawPointer_Tbl715A::
 
 ; ================================================================================================================
 ; HotSpotEd_DrawSlotPointer
+; Hot-spot editor (mode $1A): Animated pointer in slot-selection mode.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Calls: Oam_AddMeta_B01_4000
@@ -9310,6 +9530,7 @@ HotSpotEd_DrawSlotPointer_Tbl719F::
 
 ; ================================================================================================================
 ; HotSpotEd_PointerMove
+; Hot-spot editor (mode $1A): D-pad moves the pointer; Down at the bottom switches to slot selection.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Calls: HotSpotEd_PointerMoveX, HotSpotEd_PointerMoveY
@@ -9352,6 +9573,7 @@ jr_003_71d4:
 
 ; ================================================================================================================
 ; HotSpotEd_PointerMoveX
+; Hot-spot editor: moves the pointer horizontally.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PointerMove
 ; ================================================================================================================
@@ -9384,6 +9606,7 @@ jr_003_71e8:
 
 ; ================================================================================================================
 ; HotSpotEd_PointerMoveY
+; Hot-spot editor: moves the pointer vertically.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PointerMove
 ; Writes: wHsCursorMode
@@ -9426,6 +9649,7 @@ jr_003_7216:
 
 ; ================================================================================================================
 ; HotSpotEd_SlotMove
+; Hot-spot editor (mode $1A): Left / Right selects the slot.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Calls: HotSpotEd_SlotMoveUp, HotSpotEd_SlotMoveX
@@ -9457,6 +9681,7 @@ HotSpotEd_SlotMove::
 
 ; ================================================================================================================
 ; HotSpotEd_SlotMoveX
+; Hot-spot editor: moves the slot cursor horizontally.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_SlotMove
 ; ================================================================================================================
@@ -9489,6 +9714,7 @@ jr_003_7257:
 
 ; ================================================================================================================
 ; HotSpotEd_SlotMoveUp
+; Hot-spot editor: moves the slot cursor up.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_SlotMove
 ; Writes: wHsCursorMode
@@ -9508,6 +9734,7 @@ HotSpotEd_SlotMoveUp::
 
 ; ================================================================================================================
 ; HotSpotEd_MoveSpot
+; Hot-spot editor (mode $1A): D-pad moves the selected spot over the photo.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State04_PlaceOrDelete
 ; Calls: HotSpotEd_MoveSpotX, HotSpotEd_MoveSpotY
@@ -9537,6 +9764,7 @@ HotSpotEd_MoveSpot::
 
 ; ================================================================================================================
 ; HotSpotEd_MoveSpotX
+; Hot-spot editor: moves the spot horizontally.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_MoveSpot
 ; ================================================================================================================
@@ -9569,6 +9797,7 @@ jr_003_72a0:
 
 ; ================================================================================================================
 ; HotSpotEd_MoveSpotY
+; Hot-spot editor: moves the spot vertically.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_MoveSpot
 ; ================================================================================================================
@@ -9601,6 +9830,8 @@ jr_003_72be:
 
 ; ================================================================================================================
 ; HotSpot_FindUnderPointer
+; Hot spots (viewer mode $0C and editor mode $1A, docs §16.8): Carry and C = index when a spot is at the pointer
+; position.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State04_Activate, Mode1A_State03_Browse
 ; Reads: wHsCursorX, wHsCursorY
@@ -9649,6 +9880,7 @@ jr_003_72f2:
 
 ; ================================================================================================================
 ; HotSpotEd_PickerSlideOut
+; Hot-spot editor (mode $1A): Slides the picker window out (WY table 00:2FE5) keeping the icons drawn.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State05_PickSound, Mode1A_State08_PickConfirm
 ; Calls: HotSpotEd_ClearAnim, HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon,
@@ -9687,6 +9919,7 @@ jr_003_7305:
 
 ; ================================================================================================================
 ; HotSpotEd_PickerSlideIn
+; Hot-spot editor (mode $1A): Draws the three pickers and slides the window in.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog
 ; Calls: HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon, HotSpotEd_DrawSoundIcon,
@@ -9736,6 +9969,7 @@ jr_003_7346:
 
 ; ================================================================================================================
 ; HotSpotEd_DialogSlideOut
+; Hot-spot editor (mode $1A): Slides a dialog out.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State09_ExitDialog, Mode1A_State09_ExitDialog_Cancel, Mode1A_State0A_DeleteDialog
 ; Reads: hWyShadow
@@ -9767,6 +10001,7 @@ jr_003_737c:
 
 ; ================================================================================================================
 ; HotSpotEd_DialogSlideIn
+; Hot-spot editor (mode $1A): Slides a dialog in.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse, Mode1A_State09_ExitDialog
 ; Reads: hWyShadow
@@ -9799,6 +10034,7 @@ jr_003_7398:
 
 ; ================================================================================================================
 ; HotSpotEd_DrawSoundIcon
+; Hot-spot editor: the sound icon of the picker.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideIn, HotSpotEd_PickerSlideOut, Mode1A_State05_PickSound,
 ;     Mode1A_State06_PickEffect, Mode1A_State07_PickJump, Mode1A_State08_PickConfirm
@@ -9841,6 +10077,7 @@ jr_003_73bf:
 
 ; ================================================================================================================
 ; HotSpotEd_DrawEffectIcon
+; Hot-spot editor: the effect icon of the picker.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideIn, HotSpotEd_PickerSlideOut, Mode1A_State05_PickSound,
 ;     Mode1A_State06_PickEffect, Mode1A_State07_PickJump, Mode1A_State08_PickConfirm
@@ -9876,6 +10113,7 @@ jr_003_73dd:
 
 ; ================================================================================================================
 ; HotSpotEd_DrawJumpIcon
+; Hot-spot editor: the JUMP icon of the picker.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideIn, HotSpotEd_PickerSlideOut, Mode1A_State05_PickSound,
 ;     Mode1A_State06_PickEffect, Mode1A_State07_PickJump, Mode1A_State08_PickConfirm
@@ -9911,6 +10149,7 @@ jr_003_73fb:
 
 ; ================================================================================================================
 ; HotSpotEd_DrawButtonIcon
+; Hot-spot editor: the button icon of the picker.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideIn, HotSpotEd_PickerSlideOut, Mode1A_State05_PickSound,
 ;     Mode1A_State06_PickEffect, Mode1A_State07_PickJump, Mode1A_State08_PickConfirm
@@ -9955,6 +10194,7 @@ jr_003_7424:
 
 ; ================================================================================================================
 ; HotSpotEd_ShowSound
+; Hot-spot editor (mode $1A): Shows the number of the chosen sound.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideIn, Mode1A_State05_PickSound
 ; Calls: HotSpotEd_ShowNumber
@@ -10002,6 +10242,7 @@ jr_003_7459:
 
 ; ================================================================================================================
 ; HotSpotEd_ShowEffect
+; Hot-spot editor (mode $1A): Shows the number and icon of the chosen effect.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideIn, Mode1A_State06_PickEffect
 ; Calls: HotSpotEd_ShowNumber
@@ -10028,6 +10269,7 @@ HotSpotEd_ShowEffect::
 
 ; ================================================================================================================
 ; HotSpotEd_ShowJump
+; Hot-spot editor (mode $1A): Shows the chosen jump target.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideIn, Mode1A_State07_PickJump
 ; Calls: HotSpotEd_ShowNumber, Vram_CopyFromBank
@@ -10057,6 +10299,7 @@ jr_003_749d:
 
 ; ================================================================================================================
 ; HotSpotEd_ShowNumber
+; Hot-spot editor (mode $1A): Two digit tiles from bank 1C.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_ShowEffect, HotSpotEd_ShowJump, HotSpotEd_ShowSound
 ; Calls: HotSpotEd_CopyNumberTile
@@ -10103,6 +10346,7 @@ jr_003_74c1:
 
 ; ================================================================================================================
 ; HotSpotEd_CopyNumberTile
+; Hot-spot editor: copies a number tile to VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_ShowNumber
 ; Calls: Vram_CopyFromBank
@@ -10125,6 +10369,8 @@ HotSpotEd_CopyNumberTile::
 
 ; ================================================================================================================
 ; HotSpotEd_ShowEffect_CopyThumb
+; Hot-spot editor (mode $1A): Copies the 64-byte effect thumbnail of the current slot ($5760 + 64 x effect id,
+; bank $1C) to $8CF0.
 ; -- cross-references, generated from the code --
 ; Jumped to from: HotSpotEd_ShowEffect
 ; Calls: Vram_CopyFromBank
@@ -10162,6 +10408,7 @@ HotSpotEd_ShowEffect_CopyThumb::
 
 ; ================================================================================================================
 ; HotSpotEd_ShowJumpThumb
+; Hot-spot editor (mode $1A): Thumbnail of the jump target.
 ; -- cross-references, generated from the code --
 ; Jumped to from: HotSpotEd_ShowJump
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -10232,6 +10479,7 @@ jr_003_7556:
 
 ; ================================================================================================================
 ; HotSpotEd_PickerScroll
+; Hot-spot editor (mode $1A): Scrolls the value picker while Up / Down is held; Z/NZ.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State05_PickSound, Mode1A_State06_PickEffect, Mode1A_State07_PickJump
 ; Calls: HotSpotEd_PickerScrollStep
@@ -10289,6 +10537,7 @@ jr_003_75ad:
 
 ; ================================================================================================================
 ; HotSpotEd_PickerScrollStep
+; Hot-spot editor: one step of the picker's scroll.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerScroll
 ; ================================================================================================================
@@ -10322,6 +10571,9 @@ jr_003_75bb:
 
 ; ================================================================================================================
 ; HotSpotEd_DrawArrows
+; Hot-spot editor (mode $1A): Arrow sprite of the HotSpotEd pickers: the caller puts the position in BC (the
+; effect picker passes x = $3F, y = $78 through `ld bc`); the meta is $CF while no key is held, $D1 while Up
+; ($FFA1 bit 6) and $D0 while Down (bit 7) is held, drawn by Oam_AddMeta_B01_4000.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State05_PickSound, Mode1A_State06_PickEffect, Mode1A_State07_PickJump
 ; Calls: Oam_AddMeta_B01_4000
@@ -10353,6 +10605,7 @@ jr_003_75d5:
 
 ; ================================================================================================================
 ; HotSpotEd_ClearAnim
+; Hot-spot editor (mode $1A): Zeroes the pointer animation state.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideOut, Mode1A_State02_Setup
 ; Takes the address of: wSpriteAnimFrame, wSpriteAnimTick
@@ -10378,6 +10631,7 @@ jr_003_75e2:
 
 ; ================================================================================================================
 ; HotSpotEd_PreviewSound
+; Hot-spot editor (mode $1A): Plays the chosen sound from the list at 7615.
 ; -- cross-references, generated from the code --
 ; Jumped to from: HotSpotEd_ShowSound
 ; Calls: Snd_PlayFromList
@@ -10491,6 +10745,7 @@ HotSpotEd_SoundList::
 
 ; ================================================================================================================
 ; Mode06_LinkMenu
+; Mode $06, the LINK menu (ACCESS): PRINT or TRANSFER. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -10516,6 +10771,7 @@ Mode06_StateTable::
 
 ; ================================================================================================================
 ; Mode06_State00_Init
+; LINK menu state 0: loads the menu (bank $12) and the item tiles.
 ; -- cross-references, generated from the code --
 ; Calls: LinkMenu_LoadTilesDeselected, LinkMenu_LoadTilesSelected, Mem_CopyFromBank, Pal_FadeIn
 ; Reads: wLinkMenuCursor
@@ -10575,6 +10831,7 @@ Mode06_State00_Init::
 
 ; ================================================================================================================
 ; Mode06_State01_Choose
+; LINK menu state 1: Up / Down move between PRINT and TRANSFER.
 ; -- cross-references, generated from the code --
 ; Calls: LinkMenu_AnimateWindow, LinkMenu_DrawCursor, LinkMenu_DrawSpark, LinkMenu_MoveCursor, Snd_Sfx1
 ; Reads: hKeysNew
@@ -10609,6 +10866,7 @@ Mode06_State01_Choose::
 
 ; ================================================================================================================
 ; LinkMenu_AnimateWindow
+; LINK menu (mode $06): moves the window up or down following the table at 03:779E.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State01_Choose
 ; Reads: wSpriteAnimFrame, wSpriteAnimTick
@@ -10665,6 +10923,7 @@ LinkMenu_WindowAnimTbl::
 
 ; ================================================================================================================
 ; Mode06_State02_Dispatch
+; LINK menu state 2: B back to the main menu (mode $00); A to the item's mode (table after the code).
 ; -- cross-references, generated from the code --
 ; Calls: LinkMenu_DrawCursor, LinkMenu_DrawSpark, LinkMenu_LoadTilesDeselected, LinkMenu_LoadTilesSelected,
 ;     Oam_HideUnused
@@ -10752,6 +11011,7 @@ LinkMenu_TargetModeTbl::
 
 ; ================================================================================================================
 ; LinkMenu_DrawCursor
+; LINK menu: draws the cursor sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State01_Choose, Mode06_State02_Dispatch
 ; Calls: Oam_AddMeta_B01_4000
@@ -10770,6 +11030,7 @@ LinkMenu_DrawCursor::
 
 ; ================================================================================================================
 ; LinkMenu_MoveCursor
+; LINK menu: moves the cursor and swaps the highlight tiles of the two items.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State01_Choose
 ; Calls: LinkMenu_LoadTilesDeselected, LinkMenu_LoadTilesSelected
@@ -10819,6 +11080,7 @@ jr_003_7870:
 
 ; ================================================================================================================
 ; LinkMenu_DrawSpark
+; LINK menu: the sweeping spark sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State01_Choose, Mode06_State02_Dispatch
 ; Calls: Oam_AddMeta_B01_4000
@@ -10855,6 +11117,7 @@ LinkMenu_DrawSpark::
 
 ; ================================================================================================================
 ; LinkMenu_LoadTilesSelected
+; LINK menu: the highlight tiles of the selected item.
 ; -- cross-references, generated from the code --
 ; Called by: LinkMenu_MoveCursor, Mode06_State00_Init, Mode06_State02_Dispatch
 ; Calls: Vram_CopyFromBank
@@ -10882,6 +11145,7 @@ jr_003_78c0:
 
 ; ================================================================================================================
 ; LinkMenu_LoadTilesDeselected
+; LINK menu: the normal tiles of the item left.
 ; -- cross-references, generated from the code --
 ; Called by: LinkMenu_MoveCursor, Mode06_State00_Init, Mode06_State02_Dispatch
 ; Calls: Vram_CopyFromBank
@@ -10909,6 +11173,7 @@ jr_003_78e7:
 
 ; ================================================================================================================
 ; Mode0B_ShowMenu
+; Mode $0B, the SHOW menu: SLIDE SHOW, ANIMATION, HOT-SPOT. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -10934,6 +11199,7 @@ Mode0B_StateTable::
 
 ; ================================================================================================================
 ; Mode0B_State00_Init
+; SHOW menu state 0: loads the menu (bank $16) and the highlight tiles.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, ShowMenu_LoadHighlightTiles
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wSpriteAnimFrame, wSpriteAnimTick
@@ -10968,6 +11234,7 @@ Mode0B_State00_Init::
 
 ; ================================================================================================================
 ; Mode0B_State01_Choose
+; SHOW menu state 1: Up / Down move the cursor (3 items).
 ; -- cross-references, generated from the code --
 ; Calls: ShowMenu_DrawCursor, ShowMenu_MoveCursor, Snd_Sfx1
 ; Reads: hKeysNew
@@ -11000,6 +11267,7 @@ Mode0B_State01_Choose::
 
 ; ================================================================================================================
 ; Mode0B_State02_Dispatch
+; SHOW menu state 2: B back to the VIEW menu (mode $02); A to the item's mode (table at 03:79E0).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, ShowMenu_DrawCursor, ShowMenu_LoadHighlightTiles, ShowMenu_LoadNormalTiles
 ; Reads: wAbResult, wShowMenuCursor
@@ -11082,6 +11350,7 @@ ShowMenu_TargetModeTbl::
 
 ; ================================================================================================================
 ; ShowMenu_DrawCursor
+; SHOW menu: the cursor sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0B_State01_Choose, Mode0B_State02_Dispatch
 ; Calls: Oam_AddMeta_B01_4000
@@ -11162,6 +11431,7 @@ ShowMenu_DrawCursor_Tbl7A24::
 
 ; ================================================================================================================
 ; ShowMenu_MoveCursor
+; SHOW menu: moves the cursor and swaps the highlight tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0B_State01_Choose
 ; Calls: ShowMenu_LoadHighlightTiles, ShowMenu_LoadNormalTiles
@@ -11205,6 +11475,7 @@ jr_003_7a53:
 
 ; ================================================================================================================
 ; ShowMenu_LoadHighlightTiles
+; SHOW menu: the highlight tiles of the selected item.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0B_State00_Init, Mode0B_State02_Dispatch, ShowMenu_MoveCursor
 ; Calls: Vram_CopyFromBank
@@ -11238,6 +11509,7 @@ ShowMenu_LoadHighlightTiles::
 
 ; ================================================================================================================
 ; ShowMenu_LoadNormalTiles
+; SHOW menu: the normal tiles of an item.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0B_State02_Dispatch, ShowMenu_MoveCursor
 ; Calls: Vram_CopyFromBank
@@ -11271,6 +11543,7 @@ ShowMenu_LoadNormalTiles::
 
 ; ================================================================================================================
 ; Mode04_DoodleMenu
+; Mode $04, the doodle menu: STAMP or PAINT. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -11296,6 +11569,7 @@ Mode04_StateTable::
 
 ; ================================================================================================================
 ; Mode04_State00_Init
+; Doodle menu state 0: loads the menu (bank $15).
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wBlinkHold, wPaletteTarget
@@ -11329,6 +11603,7 @@ Mode04_State00_Init::
 
 ; ================================================================================================================
 ; Mode04_State01_Choose
+; Doodle menu state 1: Left / Right move between STAMP and PAINT.
 ; -- cross-references, generated from the code --
 ; Calls: DoodleMenu_DrawBlinker, DoodleMenu_DrawCursor, DoodleMenu_MoveCursor
 ; Reads: hKeysNew
@@ -11352,6 +11627,8 @@ Mode04_State01_Choose::
 
 ; ================================================================================================================
 ; Mode04_State02_Dispatch
+; Doodle menu state 2: B back to the main menu (or the SHOOT menu that opened it); A to the tool's mode (table at
+; 03:7B8E).
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult, wDoodleFromShutterbug, wDoodleMenuCursor
 ; Writes: wAbResult, wMode, wState
@@ -11430,6 +11707,7 @@ DoodleMenu_TargetModeTbl::
 
 ; ================================================================================================================
 ; DoodleMenu_DrawCursor
+; Doodle menu: the cursor sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode04_State01_Choose
 ; Calls: Oam_AddMeta_B01_4000
@@ -11460,6 +11738,7 @@ jr_003_7b9f:
 
 ; ================================================================================================================
 ; DoodleMenu_MoveCursor
+; Doodle menu: moves the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode04_State01_Choose
 ; Reads: hKeysNewRepeat, wDoodleMenuCursor
@@ -11508,6 +11787,7 @@ jr_003_7bd7:
 
 ; ================================================================================================================
 ; DoodleMenu_DrawBlinker
+; Doodle menu: the blinking sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode04_State01_Choose
 ; Calls: Oam_AddMeta_B01_4000
@@ -11540,6 +11820,7 @@ jr_003_7bf4:
 
 ; ================================================================================================================
 ; Mode05_EditMenu
+; Mode $05, the EDIT menu: ALBUM or ANIMATION. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -11565,6 +11846,7 @@ Mode05_StateTable::
 
 ; ================================================================================================================
 ; Mode05_State00_Init
+; EDIT menu state 0: loads the menu (bank $18) and its icon animation.
 ; -- cross-references, generated from the code --
 ; Calls: EditMenu_ResetIconAnim, Mem_CopyFromBank, Pal_FadeIn
 ; Reads: wEditMenuCursor
@@ -11608,6 +11890,7 @@ jr_003_7c22:
 
 ; ================================================================================================================
 ; Mode05_State01_Choose
+; EDIT menu state 1: Up / Down move between ALBUM and ANIMATION.
 ; -- cross-references, generated from the code --
 ; Calls: EditMenu_AnimateIcons, EditMenu_DrawBlinker, EditMenu_MoveCursor, Snd_Sfx1
 ; Reads: hKeysNew
@@ -11641,6 +11924,8 @@ Mode05_State01_Choose::
 
 ; ================================================================================================================
 ; Mode05_State02_Dispatch
+; EDIT menu state 2: B back to the main menu; A plays the exit animation and goes to the item's mode (table at
+; 03:7D17).
 ; -- cross-references, generated from the code --
 ; Calls: EditMenu_AnimateIcons, EditMenu_DrawBlinker, Oam_HideUnused
 ; Reads: wAbResult, wEditMenuCursor
@@ -11730,6 +12015,7 @@ EditMenu_TargetModeTbl::
 
 ; ================================================================================================================
 ; EditMenu_AnimateIcons
+; EDIT menu: the icon animation.
 ; -- cross-references, generated from the code --
 ; Called by: Mode05_State01_Choose, Mode05_State02_Dispatch
 ; Calls: Oam_AddMeta_B01_4000
@@ -11838,6 +12124,7 @@ EditMenu_AnimateIcons_Tbl7D74::
 
 ; ================================================================================================================
 ; EditMenu_DrawBlinker
+; EDIT menu: the blinking sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode05_State01_Choose, Mode05_State02_Dispatch
 ; Calls: Oam_AddMeta_B01_4000
@@ -11863,6 +12150,7 @@ EditMenu_DrawBlinker::
 
 ; ================================================================================================================
 ; EditMenu_MoveCursor
+; EDIT menu: moves the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode05_State01_Choose
 ; Reads: hKeysNewRepeat, wEditMenuCursor
@@ -11907,6 +12195,7 @@ jr_003_7ddd:
 
 ; ================================================================================================================
 ; EditMenu_ResetIconAnim
+; EDIT menu: resets the icon animation.
 ; -- cross-references, generated from the code --
 ; Called by: Mode05_State00_Init
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick

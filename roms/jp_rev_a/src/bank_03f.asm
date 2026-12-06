@@ -63,6 +63,7 @@ Gfx_3F_7100_Mode19_State01_TitleFirst::
 
 ; ================================================================================================================
 ; Map_3F_7280_Mode19_State00_CopyrightScreens
+; Copied to VRAM/WRAM by Mode19_State00_CopyrightScreens, Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -109,6 +110,7 @@ Map_3F_7280_Mode19_State00_CopyrightScreens::
 
 ; ================================================================================================================
 ; Gfx_3F_7700_Mode0C_State02_Setup
+; Copied to VRAM/WRAM by Mode0C_State02_Setup .; read in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -154,6 +156,7 @@ Gfx_3F_7700_Mode0C_State02_Setup::
 
 ; ================================================================================================================
 ; Map_3F_7D00_Mode0C_State02_Setup
+; Copied to VRAM/WRAM by Mode0C_State02_Setup .; read in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

@@ -210,6 +210,7 @@ Sgb_DataSndPackets::
 
 ; ================================================================================================================
 ; Sgb_MaskEnPackets
+; Super Game Boy: MASK_EN freeze $B9 $01 (6A66) and cancel $B9 $00 (6A76).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sgb_MaskCancel, Sgb_MaskFreeze
 ; ================================================================================================================

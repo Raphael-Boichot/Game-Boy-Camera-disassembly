@@ -19,6 +19,14 @@ Gfx_14_4000_Mode0E_ExchangeAlt_Tiles::
 
 ; ================================================================================================================
 ; Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr
+; Tiles 85 (from its 5th byte) to 258 of the same unreferenced screen (tile set 14:4000, map 23:5CC0). Only reader
+; seen: the thumbnail reducer (nibble expander 00:289C) from the stray pointer 14:4554 (bytes 54 45 54 at 02:527B
+; = AlbumB_SlotTbl[33], past its 30 entries; bank $54 = $14 on the 6-bit mapper), which is why the read starts 4
+; bytes into a tile; the display tracker sees the bytes reach the screen only as that reducer's thumbnail. Re-
+; checked 2026-10-18: the visible 20 x 18 cells of map 23:5CC0 use 160 distinct ids from 85 to 244 (270 cells),
+; all inside this span (tile 85 starts at 14:4550), so the span is the tail of the 14:4000 tile set that the map
+; indexes (I, like 14:4000; the screen itself was identified by eye).; read in the organic runs of the core
+; emulator.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -333,6 +341,7 @@ Gfx_14_7E30_Mode10_State02_Setup::
 
 ; ================================================================================================================
 ; Gfx_14_7F00_Mode10_State02_Setup
+; Copied to VRAM/WRAM by Mode10_State02_Setup.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

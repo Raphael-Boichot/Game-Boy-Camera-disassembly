@@ -106,6 +106,11 @@ Gfx_1E_6580_Mode17_State00_Init::
 
 ; ================================================================================================================
 ; Gfx_1E_6590_Mode17_State00_Init_LowerHalves
+; 4 tiles (6590, 65A0, 65B0, 65C0) of which Mode17_State00_Init (06:4D3A-4D62) reads only the second 8 bytes (rows
+; 4-7): 6598, 65A8, 65B8 and 65C8, because Mem_CopyFromBank (copy site 06:4D45) advances HL and DE by 8 and the
+; loop then adds 8 again; the four 8-byte pieces go to $93C8, $93D8, $93E8 and $93F8 (the second halves of 4
+; consecutive VRAM tiles) and the whole loop runs 4 times, +$100 each time; the first halves are not read (C); was
+; Gfx_1E_6590_Mode16_DrawCaptionBlink_Aux.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode17_State00_Init
 ; ================================================================================================================
@@ -127,6 +132,10 @@ Gfx_1E_6590_Mode17_State00_Init_LowerHalves::
 
 ; ================================================================================================================
 ; Unused_TCRF_CannotCombineSamePicture_Gfx
+; Never run (no caller in the code; kept as code, tagged unused): TCRF unused graphic "cannot combine the same
+; picture" (prohibition sign + the two lines of Japanese text): exact match of the TCRF image, 56 of 56 tiles (the
+; first two are blank, 1E:6600 / 6610), laid out 8 tiles wide; never on screen in any replay and never read in an
+; organic run (README 16.24).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -207,6 +216,8 @@ Gfx_1E_6A00_ResultPic1_BaldMan_Tune29Totaka::
 
 ; ================================================================================================================
 ; Gfx_1E_7800_SaveDialog_Substate3_FullInit
+; Far pointer loaded by SaveDialog_Substate3_FullInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
+; 1264 from the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -300,6 +311,8 @@ Gfx_1E_7800_SaveDialog_Substate3_FullInit::
 
 ; ================================================================================================================
 ; Gfx_1E_7D00_Unref
+; Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
+; Owner (review page, 2026-10-13): graphic, by eye.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

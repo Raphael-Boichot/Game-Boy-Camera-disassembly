@@ -224,6 +224,7 @@ Gfx_19_7310_Run_PodiumSetup_Part7338::
 
 ; ================================================================================================================
 ; Gfx_19_7310_Run_PodiumSetup_Part7340
+; Copied to VRAM/WRAM by Run_PodiumSetup.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -273,6 +274,8 @@ Gfx_19_7560_Mode0F_State0A_EraseAll::
 
 ; ================================================================================================================
 ; Gfx_19_77E0_Mode0F_State0A_EraseAll
+; Far pointer loaded by Mode0F_State0A_EraseAll (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1536
+; from the nearby ld bc.; C from the code: tiles loaded by Mode0F_State0A_EraseAll (04:4D4A).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

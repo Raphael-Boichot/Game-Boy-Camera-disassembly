@@ -7,6 +7,7 @@ SECTION "ROM Bank $02f", ROMX[$4000], BANK[$2f]
 
 ; ================================================================================================================
 ; StampCat01_Mask
+; 1bpp mask of stamp category 1 (45 items x $80 B), record 1 of 04:548B.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================
@@ -389,6 +390,7 @@ Sheet_MiscellaneousStampsJpn_2F_57F5::
 
 ; ================================================================================================================
 ; StampCat16_Symbols_Gfx
+; Stamp category 16: symbols (suits, stars, currency, line pieces, arrows), 65 items x $40 B.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
@@ -661,6 +663,8 @@ StampCat16_Symbols_Gfx::
 
 ; ================================================================================================================
 ; StampCat10_11_Digits_Gfx
+; Stamp categories 10 and 11 (same graphics, different mask fill): digits 0-9 and kanji numerals, 20 items x $40
+; B.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================

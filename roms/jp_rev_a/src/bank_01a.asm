@@ -65,6 +65,8 @@ TileGap_1A_5160::
 
 ; ================================================================================================================
 ; Gfx_1A_5182_Unref
+; Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
+; Owner (review page, 2026-10-13): graphic, by eye.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -106,6 +108,7 @@ Gfx_1A_5A00_Mode08_State03_CardInit::
 
 ; ================================================================================================================
 ; Gfx_1A_6200_Mode08_State03_CardInit
+; Copied to VRAM/WRAM by Mode08_State03_CardInit.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -198,6 +201,7 @@ Gfx_1A_7C90_Album_ShowPageScreenB_ArrowGlyph::
 
 ; ================================================================================================================
 ; Gfx_1A_7600_Album_ShowPageScreenB_Cont
+; Continues Gfx_1A_7600_Album_ShowPageScreenB (after the arrow glyph at 1A:7C90).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -217,6 +221,9 @@ Gfx_1A_7600_Album_ShowPageScreenB_Cont::
 
 ; ================================================================================================================
 ; Unused_TCRF_PhotoOption_BCancel_Gfx
+; Never run (no caller in the code; kept as code, tagged unused): TCRF unused graphic "B CANCEL" (circled B + the
+; word CANCEL, 6 tiles): exact match of the TCRF image (2x upscale, 0 differing pixels of 384); never on screen in
+; any replay and never read in an organic run (README 16.24).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -236,6 +243,8 @@ Unused_TCRF_PhotoOption_BCancel_Gfx::
 
 ; ================================================================================================================
 ; Gfx_1A_7E00_Unref
+; Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
+; Owner (review page, 2026-10-13): graphic, by eye.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

@@ -290,6 +290,7 @@ Gfx_15_6C00_Mode0E_State06_ExchangeSetup_Part6F00::
 
 ; ================================================================================================================
 ; Gfx_15_7400_Mode0E_State06_ExchangeSetup
+; Copied to VRAM/WRAM by Mode0E_State06_ExchangeSetup, Mode0E_State0A_ExchangeSetupB.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

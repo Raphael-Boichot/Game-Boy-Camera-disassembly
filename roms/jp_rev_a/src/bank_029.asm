@@ -7,6 +7,8 @@ SECTION "ROM Bank $029", ROMX[$4000], BANK[$29]
 
 ; ================================================================================================================
 ; Credits_ScrollRowTbl
+; 234 records of 32 bytes (5-byte header + tile numbers, $FF/$FE = blank): ScrollEngine_Sub1_FetchRow loads bank
+; $29 and addresses $4000 + row*32 (ScrollEngine_RowToOffset).
 ; -- cross-references, generated from the code --
 ; Address taken by: ScrollEngine_Sub1_FetchRow
 ; ================================================================================================================
@@ -529,6 +531,7 @@ Map_29_610B_Map05_62A3::
 
 ; ================================================================================================================
 ; Map_29_6164_Map05_62A3
+; Entry 2 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch).
 ; -- cross-references, generated from the code --
 ; Listed in: DjEd_SetFieldCursor_Tbl62A3
 ; ================================================================================================================

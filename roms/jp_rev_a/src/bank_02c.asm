@@ -7,6 +7,8 @@ SECTION "ROM Bank $02c", ROMX[$4000], BANK[$2c]
 
 ; ================================================================================================================
 ; StampCat00_Face_Gfx
+; Stamp category 0: face parts (eyes, brows, noses, mouths), 63 items x $80 B (8 tiles 2bpp); tables
+; Stamp_PageGfxTbl 04:5337 / Stamp_IconSrcGfxTbl 04:5436, loaded by Stamp_LoadPageGfx 04:589E.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
@@ -524,6 +526,7 @@ StampCat00_Face_Gfx::
 
 ; ================================================================================================================
 ; StampCat02_Pokemon_Gfx
+; Stamp category 2: the 20 Pokemon stamps, 20 items x $190 B (25 tiles, 40x40 px); pages shown limited by $D642.
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================

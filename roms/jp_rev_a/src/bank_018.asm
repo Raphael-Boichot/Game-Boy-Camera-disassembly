@@ -261,6 +261,7 @@ Gfx_18_7E80_Mode0F_State05_ConfirmInit::
 
 ; ================================================================================================================
 ; Gfx_18_7F60_Mode1C_State02_ShowPrintScreen
+; Copied to VRAM/WRAM by Mode1C_State02_ShowPrintScreen, Mode1C_DrawPrintScreen.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

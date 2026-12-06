@@ -8805,6 +8805,8 @@ FxShared_ReduceBody_G0::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G0_PassTop
+; Pass top of the shared reduction body, group 0 loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
+; re-entered after a source / destination pointer step.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G0_GroupTop
 ; Writes: hScratchB
@@ -8818,6 +8820,8 @@ FxShared_ReduceBody_G0_PassTop::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G0_GroupTop
+; Group top of the shared reduction body, group 0 loop: sets the column counter $FF8D = 4, then reads the next
+; tile rows through the lookup table.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchC, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchC, hScratchD
@@ -8966,6 +8970,8 @@ FxShared_ReduceBody_G1::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G1_PassTop
+; Pass top of the shared reduction body, group 1 loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
+; re-entered after a source / destination pointer step.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G1_GroupTop
 ; Writes: hScratchB
@@ -8979,6 +8985,8 @@ FxShared_ReduceBody_G1_PassTop::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G1_GroupTop
+; Group top of the shared reduction body, group 1 loop: sets the column counter $FF8D = 4, then reads the next
+; tile rows through the lookup table.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchC, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchC, hScratchD
@@ -9130,6 +9138,8 @@ FxShared_ReduceBody_G2::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G2_PassTop
+; Pass top of the shared reduction body, group 2 loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
+; re-entered after a source / destination pointer step.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G2_OuterLoopTail
 ; Writes: hScratchB
@@ -9143,6 +9153,8 @@ FxShared_ReduceBody_G2_PassTop::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G2_GroupTop
+; Group top of the shared reduction body, group 2 loop: sets the column counter $FF8D = 4, then reads the next
+; tile rows through the lookup table.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchB, hScratchC, hScratchD
 ; Writes: hScratchB, hScratchC, hScratchD
@@ -9263,6 +9275,10 @@ jr_00a_69f9:
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G2_OuterLoopTail
+; Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh
+; a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e
+; += $A0, inc h, l := 0 and jp 0A:69B3. The old name Cam_BootHiddenCombo_Check was wrong: the boot key-combination
+; test is Cam_BootSelfTest_Entry (0A:6A52). Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G2_GroupTop
 ; Reads: hScratchA

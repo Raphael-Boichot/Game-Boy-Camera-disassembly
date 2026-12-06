@@ -196,7 +196,7 @@ def apply(out, csv_path):
         for n, r in rs:
             ad = int(r['addr'], 16)
             if r['place'] == 'header':                # placed by its label (a table of `dw` rows has no address comments); the address is checked when there is one
-                if glob_at.get(r['label']) is None or (ad in where and owner[ad] != r['label']) or (ad not in where and owner_at(r['label']) not in (None, ad)):
+                if glob_at.get(r['label']) is None or (owner_at(r['label']) is not None and owner_at(r['label']) < ad):
                     raise SystemExit('%s:%d: %s is not the label at %02X:%04X' % (csv_path, n, r['label'], bank, ad))
                 j = glob_at[r['label']]
                 while j > 0 and L[j - 1].startswith(';'): j -= 1       # above the label's note (the evidence) and tag

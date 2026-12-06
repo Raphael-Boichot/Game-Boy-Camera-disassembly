@@ -7,6 +7,7 @@ SECTION "ROM Bank $02d", ROMX[$4000], BANK[$2d]
 
 ; ================================================================================================================
 ; StampCat01_Icons_Gfx
+; Stamp category 1: icons (wings, flowers, paw, dog, stars...), 45 items x $100 B (16 tiles 2bpp).
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcGfxTbl, Stamp_PageGfxTbl
 ; ================================================================================================================
@@ -739,6 +740,7 @@ StampCat01_Icons_Gfx::
 
 ; ================================================================================================================
 ; StampCat00_Mask
+; 1bpp mask of stamp category 0 (63 items x $40 B), copied by Stamp_PrepareBuffers (record 0 of 04:548B).
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_IconSrcMaskTbl
 ; ================================================================================================================

@@ -131,6 +131,7 @@ Gfx_12_7000_Mode03_State00_Init::
 
 ; ================================================================================================================
 ; Gfx_12_7800_Mode03_State00_Init
+; Copied to VRAM/WRAM by Mode03_State00_Init.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
