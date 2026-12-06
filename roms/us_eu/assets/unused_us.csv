@@ -46,7 +46,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 09,673E,673F,1,Mode21_State0D_Unused,data,not_tcrf,,,
 09,6D83,6D95,18,Unused_Run_Sub16,data,not_tcrf,,,
 09,7288,72AA,34,Unused_Run_LoadCharacterGraphicsD,data,not_tcrf,,,
-0A,4C53,4C6C,25,Unused_Cam_FactoryMeasure2_Tail,data,not_tcrf,,,
+0A,4C53,4C6C,25,Unused_Cam_PixelTest_Bit3Count,data,not_tcrf,,,
 0A,7CE6,7CEC,6,Unused_Cam_FarStub_GainProbe,data,not_tcrf,,,
 0A,7CEC,7CF2,6,Unused_Cam_FarStub_FactoryMeasure1,data,not_tcrf,,,
 0D,7660,77E0,384,Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx,data,tcrf,https://tcrf.net/Game_Boy_Camera,Unused Graphics,"the four kanji 'Middle, Before, After, Have'"
@@ -71,7 +71,6 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 1F,53F2,541A,40,Unused_Snd_Pan_Step,data,not_tcrf,,,
 1F,574E,577C,46,Unused_Snd_Vib_Tail,data,not_tcrf,,,
 1F,7FF3,7FF6,3,Unused_Snd_StopEntry,data,not_tcrf,,,
-24,57E0,58E0,256,Gfx_24_57E0_Unused_Link_LoadTiles,data,not_tcrf,,,
 25,73A0,75E0,576,Map_25_73A0_Unused_PhotoScreen,data,not_tcrf,,,
 25,75E0,7820,576,Map_25_75E0_Unused_MainMenu,data,not_tcrf,,,
 26,4500,4880,896,Map_26_4500_Unused_IconFrame,data,not_tcrf,,,

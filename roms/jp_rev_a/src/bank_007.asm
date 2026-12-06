@@ -1367,7 +1367,7 @@ jr_007_4bb6:
 
 ; I: UNREFERENCED
 Unused_Link_LoadTiles::
-    farcopy Mem_CopyFromBank, Gfx_24_57E0_Unused_Link_LoadTiles, $8ef0, $0100 ; $4BC3
+    farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $8ef0, $0100 ; $4BC3
     ld hl, $9a30                                  ; $4BD1
     ld a, [wUnusedLinkBufSum]                     ; $4BD4
     call Unused_Link_WriteHexByte                 ; $4BD7

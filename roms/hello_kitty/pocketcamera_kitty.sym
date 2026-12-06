@@ -2099,7 +2099,7 @@
 31:4000 Frame_31_4000_Mode02_TakePhotos_State01
 31:4700 Frame_31_4700_Mode02_TakePhotos_State01
 31:4e00 Gfx_31_4E00_Mode11_StrawberryChannel_State07
-31:64f0 Gfx_31_64F0_Unused_Link_LoadTiles
+31:64f0 Gfx_31_64F0_Cam_CalibScreenTiles
 31:6770 Gfx_31_6770_Mode00_BootAndTitle_State04
 31:67f0 Map_31_67F0_Mode00_BootAndTitle_State00
 31:69f0 Map_31_69F0_Cam_CalibSanityCheck

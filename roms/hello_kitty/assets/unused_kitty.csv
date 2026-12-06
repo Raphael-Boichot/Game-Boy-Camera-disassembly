@@ -87,7 +87,6 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 26,7A60,7C20,448,Leftover_26_7A60,data,not_tcrf,,,
 2E,7800,7C00,1024,Map_2E_7800_PompompurinPicture,data,tcrf,https://tcrf.net/Hello_Kitty_Pocket_Camera,Pompompurin Picture,an apparently unused picture of Pompompurin (Game Genie 183-63B-E6E)
 2F,61E0,67B0,1488,Leftover_2F_61E0_Tiles,data,not_tcrf,,,
-31,64F0,6770,640,Gfx_31_64F0_Unused_Link_LoadTiles,data,not_tcrf,,,
 31,7CB0,7EF0,576,Leftover_31_7CB0,data,not_tcrf,,,
 33,6C40,6E50,528,Leftover_33_6C40_Tiles,data,not_tcrf,,,
 35,7DDD,7E60,131,Leftover_35_7DDD,data,not_tcrf,,,

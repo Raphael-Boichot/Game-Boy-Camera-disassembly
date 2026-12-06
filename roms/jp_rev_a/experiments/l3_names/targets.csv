@@ -627,7 +627,7 @@ bank,addr,size,kind,name
 0A,4B6A,1,x,Cam_ORegister_SAR_Search
 0A,4BEC,1,x,Cam_ORegister_SAR_Tail
 0A,4C30,1,x,Cam_PixelTestHelper
-0A,4C53,1,x,Unused_Cam_FactoryMeasure2_Tail
+0A,4C53,1,x,Unused_Cam_PixelTest_Bit3Count
 0A,4C6C,1,x,Cam_FactoryMeasure2
 0A,4E44,1,x,Cam_ThresholdConverge
 0A,4EE3,1,x,Cam_ThresholdConverge_Up
@@ -638,9 +638,9 @@ bank,addr,size,kind,name
 0A,6A52,1,x,Cam_BootSelfTest_Entry
 0A,6A7B,1,x,Cam_CalibSanityCheck
 0A,6B56,1,x,Cam_CalibSanityCheck_HexDigitWrite
-0A,6B61,1,x,Cam_CalibSanityCheck_NibbleToTile_hi
+0A,6B61,1,x,Cam_CalibSanityCheck_NibbleToTileLcdOff
 0A,6B63,1,x,Cam_CalibSanityCheck_ByteToTiles
-0A,6B6E,1,x,Cam_CalibSanityCheck_NibbleToTile_lo
+0A,6B6E,1,x,Cam_CalibSanityCheck_NibbleToTileSafe
 0A,6B73,1,x,Cam_FactoryCalibration
 0A,6BDB,1,x,Cam_FactoryCalibration_EndLoop
 0A,7900,256,r,Cam_ReduceTbl_Lo
@@ -1084,7 +1084,7 @@ bank,addr,size,kind,name
 24,53C0,256,r,Map_24_53C0_Mode0E_State06_ExchangeSetup
 24,54C0,64,r,Map_24_54C0_Mode0F_State00_Init
 24,5500,512,r,Map_24_5500_PhotoPicker_PageTransitionPrev
-24,57E0,256,r,Gfx_24_57E0_Unused_Link_LoadTiles
+24,57E0,256,r,Gfx_24_57E0_Cam_CalibScreenTiles
 24,58E0,512,r,Gfx_24_57E0_Cam_CalibSanityCheck_Part58E0
 24,5AE0,544,r,Map_24_5AE0_Mode08_State03_CardInit
 24,5D00,32,r,Map_24_5D00_OwnerCard_BlinkTitle

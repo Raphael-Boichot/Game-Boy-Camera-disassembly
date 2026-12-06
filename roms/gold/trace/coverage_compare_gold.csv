@@ -112,7 +112,7 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 0A:6861,Fx5B_Nop,1,1,0,1,0
 0A:6A7B,Cam_CalibSanityCheck,219,124,219,0,95
 0A:6B63,Cam_CalibSanityCheck_ByteToTiles,11,0,11,0,11
-0A:6B6E,Cam_CalibSanityCheck_NibbleToTile_lo,5,0,5,0,5
+0A:6B6E,Cam_CalibSanityCheck_NibbleToTileSafe,5,0,5,0,5
 0A:7CE0,Cam_FarStub_CalibSanityCheck,6,3,6,0,3
 1F:43EC,Sfx1_Step_24_LoopTone,11,11,5,6,0
 1F:49C3,Sfx1_Init_33,16,0,16,0,16

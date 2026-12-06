@@ -1366,7 +1366,7 @@ jr_007_4b73:
 ; Unused_Link_LoadTiles (07:4BC3) is I; that something is never used rests on the absence of evidence (the Japanese
 ; convention)
 Unused_Link_LoadTiles::
-    farcopy Mem_CopyFromBank, Gfx_24_57E0_Unused_Link_LoadTiles, $8ef0, $0100 ; $4B80
+    farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $8ef0, $0100 ; $4B80
     ld hl, $9a30                                  ; $4B8E
     ld a, [wUnusedLinkBufSum]                     ; $4B91
     call Unused_Link_WriteHexByte                 ; $4B94

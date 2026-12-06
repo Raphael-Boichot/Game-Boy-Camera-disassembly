@@ -1835,8 +1835,8 @@ jr_00a_4c4f:
 
 ; I: tail piece: B vs H compare; result in A. Dead-code root: nothing calls it; assembled as code tagged unused (owner
 ; decision 2026-10-26, README 13.6).; L3 unref: no routine of this build names it; evidence I (2026-11-02): the
-; Japanese label Unused_Cam_FactoryMeasure2_Tail (0A:4C53) is I; that ...
-Unused_Cam_FactoryMeasure2_Tail::
+; Japanese label Unused_Cam_PixelTest_Bit3Count (0A:4C53) is I; that ...
+Unused_Cam_PixelTest_Bit3Count::
     inc b                                         ; $4C53
 
 jr_00a_4c54:
@@ -7339,7 +7339,7 @@ Cam_CalibSanityCheck::
     xor a                                         ; $6A90
     ldh [hScxShadow], a                           ; $6A91
     ldh [hScyShadow], a                           ; $6A93
-    farcopy Mem_CopyFromBank, Gfx_24_57E0_Unused_Link_LoadTiles, $9000, $0300 ; $6A95
+    farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $9000, $0300 ; $6A95
     farcopy Mem_CopyFromBank, Map_25_5840_Cam_CalibSanityCheck, $9800, $0240 ; $6AA3
     ld a, $02                                     ; $6AB1
     ld [rRAMB], a                                 ; $6AB3
@@ -7368,12 +7368,12 @@ Cam_CalibSanityCheck::
     call Cam_CalibSanityCheck_ByteToTiles         ; $6B06
     ld hl, $9910                                  ; $6B09
     ldh a, [hScratchD]                            ; $6B0C
-    call Cam_CalibSanityCheck_NibbleToTile_lo     ; $6B0E
+    call Cam_CalibSanityCheck_NibbleToTileSafe    ; $6B0E
     ldh a, [hDiffOrValue]                         ; $6B11
     call Cam_CalibSanityCheck_ByteToTiles         ; $6B13
     ld hl, $9970                                  ; $6B16
     ldh a, [hPrevOrSign]                          ; $6B19
-    call Cam_CalibSanityCheck_NibbleToTile_lo     ; $6B1B
+    call Cam_CalibSanityCheck_NibbleToTileSafe    ; $6B1B
     ldh a, [hDiff2]                               ; $6B1E
     call Cam_CalibSanityCheck_ByteToTiles         ; $6B20
     ldh a, [hCalibSanityPassFlag]                 ; $6B23
@@ -7397,13 +7397,13 @@ Cam_CalibSanityCheck_HexDigitWrite::
     push af                                       ; $6B56
     swap a                                        ; $6B57
     and $0f                                       ; $6B59
-    call Cam_CalibSanityCheck_NibbleToTile_hi     ; $6B5B
+    call Cam_CalibSanityCheck_NibbleToTileLcdOff  ; $6B5B
     pop af                                        ; $6B5E
     and $0f                                       ; $6B5F
 
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
-Cam_CalibSanityCheck_NibbleToTile_hi::
+Cam_CalibSanityCheck_NibbleToTileLcdOff::
     ld [hl+], a                                   ; $6B61
     ret                                           ; $6B62
 
@@ -7414,13 +7414,13 @@ Cam_CalibSanityCheck_ByteToTiles::
     push af                                       ; $6B63
     swap a                                        ; $6B64
     and $0f                                       ; $6B66
-    call Cam_CalibSanityCheck_NibbleToTile_lo     ; $6B68
+    call Cam_CalibSanityCheck_NibbleToTileSafe    ; $6B68
     pop af                                        ; $6B6B
     and $0f                                       ; $6B6C
 
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
-Cam_CalibSanityCheck_NibbleToTile_lo::
+Cam_CalibSanityCheck_NibbleToTileSafe::
     call Vram_WriteByteSafe                       ; $6B6E
     inc hl                                        ; $6B71
     ret                                           ; $6B72
@@ -7439,7 +7439,7 @@ Cam_FactoryCalibration::
     xor a                                         ; $6B88
     ldh [hScxShadow], a                           ; $6B89
     ldh [hScyShadow], a                           ; $6B8B
-    farcopy Mem_CopyFromBank, Gfx_24_57E0_Unused_Link_LoadTiles, $9000, $0300 ; $6B8D
+    farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $9000, $0300 ; $6B8D
     farcopy Mem_CopyFromBank, Map_25_5AC0_Cam_FactoryCalibration, $9800, $0240 ; $6B9B
     screen_on                                     ; $6BA9
     play_music MUSIC_JINGLE                       ; $6BB2

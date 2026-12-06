@@ -627,7 +627,7 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 0A,4B6A,Cam_ORegister_SAR_Search,x,seen,205,4510,00,00:00,,
 0A,4BEC,Cam_ORegister_SAR_Tail,x,seen,205,4510,00,00:00,,
 0A,4C30,Cam_PixelTestHelper,x,seen,205,45510,00,00:00,,
-0A,4C53,Unused_Cam_FactoryMeasure2_Tail,x,never,0,0,,,,
+0A,4C53,Unused_Cam_PixelTest_Bit3Count,x,never,0,0,,,,
 0A,4C6C,Cam_FactoryMeasure2,x,never,0,0,,,,
 0A,4E44,Cam_ThresholdConverge,x,never,0,0,,,,
 0A,4EE3,Cam_ThresholdConverge_Up,x,never,0,0,,,,
@@ -638,9 +638,9 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 0A,6A52,Cam_BootSelfTest_Entry,x,seen,205,205,00,00:00,,
 0A,6A7B,Cam_CalibSanityCheck,x,never,0,0,,,,
 0A,6B56,Cam_CalibSanityCheck_HexDigitWrite,x,never,0,0,,,,
-0A,6B61,Cam_CalibSanityCheck_NibbleToTile_hi,x,never,0,0,,,,
+0A,6B61,Cam_CalibSanityCheck_NibbleToTileLcdOff,x,never,0,0,,,,
 0A,6B63,Cam_CalibSanityCheck_ByteToTiles,x,never,0,0,,,,
-0A,6B6E,Cam_CalibSanityCheck_NibbleToTile_lo,x,never,0,0,,,,
+0A,6B6E,Cam_CalibSanityCheck_NibbleToTileSafe,x,never,0,0,,,,
 0A,6B73,Cam_FactoryCalibration,x,never,0,0,,,,
 0A,6BDB,Cam_FactoryCalibration_EndLoop,x,never,0,0,,,,
 0A,7900,Cam_ReduceTbl_Lo,r,never,0,0,,,,
@@ -1084,7 +1084,7 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 24,53C0,Map_24_53C0_Mode0E_State06_ExchangeSetup,r,never,0,0,,,,0E
 24,54C0,Map_24_54C0_Mode0F_State00_Init,r,seen,83,13504,0A 0F 10 11 1A 1C,11:01 0F:00 0A:01 1A:01 1C:01 10:01 0F:01,0468,0F
 24,5500,Map_24_5500_PhotoPicker_PageTransitionPrev,r,seen,83,140288,0A 0F 10 11 1A 1C,11:01 0F:00 0A:01 1A:01 1C:01 0F:03 10:01 0F:01,0468 061D 0620 0630 0633 0636,
-24,57E0,Gfx_24_57E0_Unused_Link_LoadTiles,r,never,0,0,,,,
+24,57E0,Gfx_24_57E0_Cam_CalibScreenTiles,r,never,0,0,,,,
 24,58E0,Gfx_24_57E0_Cam_CalibSanityCheck_Part58E0,r,never,0,0,,,,
 24,5AE0,Map_24_5AE0_Mode08_State03_CardInit,r,seen,1,4128,08,08:04 08:03,061D 0620 0630 0633 0636 0639,08
 24,5D00,Map_24_5D00_OwnerCard_BlinkTitle,r,seen,1,928,08,08:04 08:03,061D 0620 0630 0633 0636 0639,

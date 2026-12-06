@@ -283,11 +283,11 @@ Frame_31_4700_Mode02_TakePhotos_State01::
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_31_4E00_Mode11_StrawberryChannel_State07::
     INCBIN "data/bank_31/Gfx_31_4E00_Mode11_StrawberryChannel_State07.2bpp" ; $4E00, 5872 bytes
-; C: the same 640 bytes as the Japanese Gfx_24_57E0_Unused_Link_LoadTiles (24:57E0); named by the code of
+; C: the same 640 bytes as the Japanese Gfx_24_57E0_Cam_CalibScreenTiles (24:57E0); named by the code of
 ; Mode0D_State00, Mode0D_State03 (05:439C 05:44B6); read in the runs by Vram_CopyHBlank; first read on the screen
 ; Mode11_StrawberryChannel_State00 (trace/read_screens_kitty*.npz)
-Gfx_31_64F0_Unused_Link_LoadTiles::
-    INCBIN "data/bank_31/Gfx_31_64F0_Unused_Link_LoadTiles.2bpp" ; $64F0, 640 bytes
+Gfx_31_64F0_Cam_CalibScreenTiles::
+    INCBIN "data/bank_31/Gfx_31_64F0_Cam_CalibScreenTiles.2bpp" ; $64F0, 640 bytes
 ; C: named by the code of Mode00_State04 (05:4214); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
 ; tools/kitty_layout_kinds.py

@@ -1995,3 +1995,7 @@ bank,addr,old_name,new_name,old_conf,new_conf,reason
 1F,7173,Song32_SpaceFeverBossEnd_Pat7173,Song32_SpaceFeverMainAfterBoss_Pat7173,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
 1F,7180,Song32_SpaceFeverBossEnd_Pat7180,Song32_SpaceFeverMainAfterBoss_Pat7180,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
 1F,718D,Song32_SpaceFeverBossEnd_Pat718D,Song32_SpaceFeverMainAfterBoss_Pat718D,C,C,owner 2026-11-30: the main theme with its own opening (§16.24); applied 2026-12-06
+0A,4C53,Unused_Cam_FactoryMeasure2_Tail,Unused_Cam_PixelTest_Bit3Count,I,C,"owner 2026-12-06 (commenting pass): the never-run bit-3 count of Cam_PixelTestHelper, not a tail of Cam_FactoryMeasure2"
+0A,6B61,Cam_CalibSanityCheck_NibbleToTile_hi,Cam_CalibSanityCheck_NibbleToTileLcdOff,C,C,"owner 2026-12-06: _hi / _lo told the plain (LCD off) and the VRAM-safe writers apart, not the nibbles"
+0A,6B6E,Cam_CalibSanityCheck_NibbleToTile_lo,Cam_CalibSanityCheck_NibbleToTileSafe,C,C,"owner 2026-12-06: _hi / _lo told the plain (LCD off) and the VRAM-safe writers apart, not the nibbles"
+24,57E0,Gfx_24_57E0_Unused_Link_LoadTiles,Gfx_24_57E0_Cam_CalibScreenTiles,C,C,owner 2026-12-06: loaded by the two hidden calibration screens (the dead Unused_Link_LoadTiles copies it too)

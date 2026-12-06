@@ -119,11 +119,11 @@ Map_24_54C0_Mode0F_State00_Init::
 ; replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C ...
 Map_24_5500_PhotoPicker_PageTransitionPrev::
     INCBIN "data/bank_24/Map_24_5500_PhotoPicker_PageTransitionPrev.tilemap" ; $5500, 736 bytes
-; C: copied to VRAM/WRAM by Unused_Link_LoadTiles, Cam_CalibSanityCheck, Cam_FactoryCalibration
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
-; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00)
-Gfx_24_57E0_Unused_Link_LoadTiles::
-    INCBIN "data/bank_24/Gfx_24_57E0_Unused_Link_LoadTiles.2bpp" ; $57E0, 256 bytes
+; C: the tile set of the two hidden calibration screens (hex digits at tile ids 0-15), the only code that runs and
+; loads it; also copied by the dead Unused_Link_LoadTiles, which gave the old name (renamed 2026-12-06, owner). copied
+; to VRAM/WRAM by Unused_Link_LoadTiles, Cam_CalibSanityCheck, ...
+Gfx_24_57E0_Cam_CalibScreenTiles::
+    INCBIN "data/bank_24/Gfx_24_57E0_Cam_CalibScreenTiles.2bpp" ; $57E0, 256 bytes
 ; C: copied to VRAM/WRAM by Cam_CalibSanityCheck, Cam_FactoryCalibration (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 00)

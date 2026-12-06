@@ -2100,7 +2100,7 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 31,4000,Frame_31_4000_Mode02_TakePhotos_State01,C,data,none,,,
 31,4700,Frame_31_4700_Mode02_TakePhotos_State01,C,data,none,,,
 31,4E00,Gfx_31_4E00_Mode11_StrawberryChannel_State07,C,data,none,,,
-31,64F0,Gfx_31_64F0_Unused_Link_LoadTiles,C,data,same_but_address,Gfx_24_57E0_Unused_Link_LoadTiles,24:57E0,"data, the same 640 bytes"
+31,64F0,Gfx_31_64F0_Cam_CalibScreenTiles,C,data,same_but_address,Gfx_24_57E0_Cam_CalibScreenTiles,24:57E0,"data, the same 640 bytes"
 31,6770,Gfx_31_6770_Mode00_BootAndTitle_State04,C,data,none,,,
 31,67F0,Map_31_67F0_Mode00_BootAndTitle_State00,C,data,none,,,
 31,69F0,Map_31_69F0_Cam_CalibSanityCheck,C,data,same_but_address,Map_25_5840_Cam_CalibSanityCheck,25:5840,"data, the same 576 bytes"

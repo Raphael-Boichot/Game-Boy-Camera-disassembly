@@ -151,8 +151,8 @@
 0a:6a52 Cam_BootSelfTest_Entry
 0a:6a7b Cam_CalibSanityCheck
 0a:6b56 Cam_CalibSanityCheck_HexDigitWrite
-0a:6b61 Cam_CalibSanityCheck_NibbleToTile_hi
-0a:6b6e Cam_CalibSanityCheck_NibbleToTile_lo
+0a:6b61 Cam_CalibSanityCheck_NibbleToTileLcdOff
+0a:6b6e Cam_CalibSanityCheck_NibbleToTileSafe
 0a:6b73 Cam_BootAllButtons_or_SensorFail
 0a:6bdb Cam_FactoryCalibration_EndLoop
 0a:7d04 Cam_BootPing1

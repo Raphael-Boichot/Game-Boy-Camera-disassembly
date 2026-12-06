@@ -125,8 +125,8 @@ Map_24_5500_PhotoPicker_PageTransitionPrev::
 ; C: copied to VRAM/WRAM by Unused_Link_LoadTiles, Cam_CalibSanityCheck, Cam_FactoryCalibration
 ; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
 ; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00)
-Gfx_24_57E0_Unused_Link_LoadTiles::
-    INCBIN "data/bank_24/Gfx_24_57E0_Unused_Link_LoadTiles.2bpp" ; $57E0, 256 bytes
+Gfx_24_57E0_Cam_CalibScreenTiles::
+    INCBIN "data/bank_24/Gfx_24_57E0_Cam_CalibScreenTiles.2bpp" ; $57E0, 256 bytes
 ; C: copied to VRAM/WRAM by Cam_CalibSanityCheck, Cam_FactoryCalibration (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 00)

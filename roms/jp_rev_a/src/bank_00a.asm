@@ -2189,14 +2189,15 @@ jr_00a_4c4f:
 
 
 ; ================================================================================================================
-; Unused_Cam_FactoryMeasure2_Tail
+; Unused_Cam_PixelTest_Bit3Count
 ; Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it
-; always jumps (the test reads 12 pixels, not 16). The label comes from the dead-code scan; nothing calls or jumps
-; here. Docs §10 A.
+; always jumps (the test reads 12 pixels, not 16). Nothing calls or jumps here; kept as code tagged unused. Docs
+; §10 A.
 ; ================================================================================================================
-; I: tail piece: B vs H compare; result in A. Dead-code root: nothing calls it; assembled as code tagged unused (owner
-; decision 2026-10-26, README 13.6).
-Unused_Cam_FactoryMeasure2_Tail::
+; I: the `inc b` that would count bit 3 of the tested byte in Cam_PixelTestHelper; never run, the `jr` at 0A:4C51
+; always jumps over it (the test counts 12 pixels, not 16; docs §10 A). Renamed 2026-12-06 (owner): it is not a tail
+; of Cam_FactoryMeasure2. Dead-code root: nothing calls it; assembled as code ...
+Unused_Cam_PixelTest_Bit3Count::
     inc b                                         ; $4C53
 
 jr_00a_4c54:
@@ -7797,7 +7798,7 @@ Cam_BootSelfTest_Entry::
 ; slots 10 / 11 ($AFFC / $AFFD) in hex, runs `Cam_CalibSanityCheck_Measure` (both calibration parts, no SRAM
 ; write), then shows the re-measured slots, the signs and the differences, and the OK row with its jingle or the
 ; NG row with another; then loops forever until the power is cut.
-; Tiles: `Gfx_24_57E0_Unused_Link_LoadTiles` (hex digits at tile ids 0-15, so a nibble is its own tile id); map
+; Tiles: `Gfx_24_57E0_Cam_CalibScreenTiles` (hex digits at tile ids 0-15, so a nibble is its own tile id); map
 ; `Map_25_5840_Cam_CalibSanityCheck`.
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
@@ -7813,7 +7814,7 @@ Cam_CalibSanityCheck::
     xor a                                         ; $6A90
     ldh [hScxShadow], a                           ; $6A91
     ldh [hScyShadow], a                           ; $6A93
-    farcopy Mem_CopyFromBank, Gfx_24_57E0_Unused_Link_LoadTiles, $9000, $0300 ; $6A95
+    farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $9000, $0300 ; $6A95
     farcopy Mem_CopyFromBank, Map_25_5840_Cam_CalibSanityCheck, $9800, $0240 ; $6AA3
 
     ; The stored values, from the primary record (RAM bank 2), the LCD still off.
@@ -7846,12 +7847,12 @@ Cam_CalibSanityCheck::
     call Cam_CalibSanityCheck_ByteToTiles         ; $6B06
     ld hl, $9910                                  ; $6B09
     ldh a, [hScratchD]                            ; $6B0C
-    call Cam_CalibSanityCheck_NibbleToTile_lo     ; $6B0E
+    call Cam_CalibSanityCheck_NibbleToTileSafe    ; $6B0E
     ldh a, [hDiffOrValue]                         ; $6B11
     call Cam_CalibSanityCheck_ByteToTiles         ; $6B13
     ld hl, $9970                                  ; $6B16
     ldh a, [hPrevOrSign]                          ; $6B19
-    call Cam_CalibSanityCheck_NibbleToTile_lo     ; $6B1B
+    call Cam_CalibSanityCheck_NibbleToTileSafe    ; $6B1B
     ldh a, [hDiff2]                               ; $6B1E
     call Cam_CalibSanityCheck_ByteToTiles         ; $6B20
 
@@ -7883,20 +7884,20 @@ Cam_CalibSanityCheck_HexDigitWrite::
     push af                                       ; $6B56
     swap a                                        ; $6B57
     and $0f                                       ; $6B59
-    call Cam_CalibSanityCheck_NibbleToTile_hi     ; $6B5B
+    call Cam_CalibSanityCheck_NibbleToTileLcdOff  ; $6B5B
     pop af                                        ; $6B5E
     and $0f                                       ; $6B5F
 
 
 ; ================================================================================================================
-; Cam_CalibSanityCheck_NibbleToTile_hi
+; Cam_CalibSanityCheck_NibbleToTileLcdOff
 ; Writes the nibble in A at HL as a tile id, plain write (LCD off). Out: HL + 1. The tail of
-; `Cam_CalibSanityCheck_HexDigitWrite`; the "_hi" / "_lo" of the two names tell the plain and the VRAM-safe writer
-; apart, not the nibbles.
+; `Cam_CalibSanityCheck_HexDigitWrite`.
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
-Cam_CalibSanityCheck_NibbleToTile_hi::
+; C: writes the nibble in A at HL as a tile id with a plain write (LCD off); the tail of
+; Cam_CalibSanityCheck_HexDigitWrite. Renamed 2026-12-06 (owner): was _hi, which named the writer, not the nibble.
+; from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; ...
+Cam_CalibSanityCheck_NibbleToTileLcdOff::
     ld [hl+], a                                   ; $6B61
     ret                                           ; $6B62
 
@@ -7912,18 +7913,19 @@ Cam_CalibSanityCheck_ByteToTiles::
     push af                                       ; $6B63
     swap a                                        ; $6B64
     and $0f                                       ; $6B66
-    call Cam_CalibSanityCheck_NibbleToTile_lo     ; $6B68
+    call Cam_CalibSanityCheck_NibbleToTileSafe    ; $6B68
     pop af                                        ; $6B6B
     and $0f                                       ; $6B6C
 
 
 ; ================================================================================================================
-; Cam_CalibSanityCheck_NibbleToTile_lo
+; Cam_CalibSanityCheck_NibbleToTileSafe
 ; Writes the nibble (or a sign tile) in A at HL with `Vram_WriteByteSafe`. Out: HL + 1.
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
-Cam_CalibSanityCheck_NibbleToTile_lo::
+; C: writes the nibble (or a sign tile) in A at HL with Vram_WriteByteSafe (LCD on). Renamed 2026-12-06 (owner): was
+; _lo. from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed
+; in the organic runs of the core emulator ...
+Cam_CalibSanityCheck_NibbleToTileSafe::
     call Vram_WriteByteSafe                       ; $6B6E
     inc hl                                        ; $6B71
     ret                                           ; $6B72
@@ -7936,7 +7938,7 @@ Cam_CalibSanityCheck_NibbleToTile_lo::
 ; twelve $AA, or at power-on with all keys held. Runs `Cam_FullCalibration` (172 register loads, the vector
 ; written to both SRAM copies), shows the end row and its jingle, then loops forever
 ; (`Cam_FactoryCalibration_EndLoop`) until the power is cut.
-; Tiles: `Gfx_24_57E0_Unused_Link_LoadTiles`; maps `Map_25_5AC0_Cam_FactoryCalibration`, end row
+; Tiles: `Gfx_24_57E0_Cam_CalibScreenTiles`; maps `Map_25_5AC0_Cam_FactoryCalibration`, end row
 ; `Map_25_5D00_Cam_FactoryCalibration`.
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
@@ -7952,7 +7954,7 @@ Cam_FactoryCalibration::
     xor a                                         ; $6B88
     ldh [hScxShadow], a                           ; $6B89
     ldh [hScyShadow], a                           ; $6B8B
-    farcopy Mem_CopyFromBank, Gfx_24_57E0_Unused_Link_LoadTiles, $9000, $0300 ; $6B8D
+    farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $9000, $0300 ; $6B8D
     farcopy Mem_CopyFromBank, Map_25_5AC0_Cam_FactoryCalibration, $9800, $0240 ; $6B9B
     screen_on                                     ; $6BA9
     play_music MUSIC_JINGLE                       ; $6BB2

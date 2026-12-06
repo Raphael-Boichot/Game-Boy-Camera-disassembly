@@ -1683,7 +1683,7 @@ jp_bank,jp_addr,jp_name,jp_tag,bytes,instructions,kitty,hits,kind
 0A,4B6A,Cam_ORegister_SAR_Search,C,130,62,,0,
 0A,4BEC,Cam_ORegister_SAR_Tail,C,68,32,04:564A,1,masked
 0A,4C30,Cam_PixelTestHelper,C,35,21,,0,
-0A,4C53,Unused_Cam_FactoryMeasure2_Tail,I,25,16,,0,
+0A,4C53,Unused_Cam_PixelTest_Bit3Count,I,25,16,,0,
 0A,4C6C,Cam_FactoryMeasure2,C,472,174,,0,
 0A,4E44,Cam_ThresholdConverge,C,159,84,04:58AB,1,masked
 0A,4EE3,Cam_ThresholdConverge_Up,C,117,63,04:594A,1,masked
