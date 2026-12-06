@@ -265,6 +265,16 @@ if os.path.exists(US + 'disasm/sym_names_us.csv'):
         shutil.rmtree(tmp, ignore_errors=True)
 else:
     bad('port', 'roms/us_eu/disasm/sym_names_us.csv missing')
+# ------------------------------------------------------------------ the comment layers carried from the Japanese one (tools/comments_port.py, ROADMAP item 16, 2026-12-06)
+for _t, _f in (('us', 'us_eu'), ('gold', 'gold'), ('kitty', 'hello_kitty')):
+    _c = os.path.join(ROOT, 'roms', _f, 'disasm', 'comments_%s.csv' % _t)
+    if not os.path.exists(_c): continue
+    with tempfile.TemporaryDirectory() as _d:
+        _o = os.path.join(_d, 'c.csv')
+        _r = subprocess.run([sys.executable, 'tools/comments_port.py', _t, '--out', _o], capture_output=True, text=True, cwd=ROOT)
+        if _r.returncode: bad('comments', 'comments_port.py %s failed: %s' % (_t, (_r.stderr or _r.stdout)[-200:]))
+        elif open(_o, encoding='utf-8').read() != open(_c, encoding='utf-8').read(): bad('comments', 'roms/%s/disasm/comments_%s.csv is not what tools/comments_port.py %s writes today: rerun it' % (_f, _t, _t))
+        else: ok('comments', 'comments_%s.csv fresh' % _t)
 # ------------------------------------------------------------------ L5 of the Gold edition: roms/gold/src/ is what make_source.py --tree gold writes, and it builds byte-exact
 if A.roundtrip and getattr(A, 'rom_gold', None) and os.path.isdir('roms/gold/src'):
     tmpg = tempfile.mkdtemp(prefix='cons_gold_'); fr = os.path.join(tmpg, 'src_gold'); rp = os.path.join(tmpg, 'rom_operands_gold.csv')

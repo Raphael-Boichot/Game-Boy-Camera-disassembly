@@ -3347,6 +3347,7 @@ jr_005_563a:
 
 ; ================================================================================================================
 ; Stamp_BuildGraphicsLayer
+; STAMP tool: builds the graphics layer of the stamp.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_LoadSelected
 ; Reads: hScratchA, wStamp_SelectCategory_D9DA, wStamp_SelectCategory_D9DB
@@ -3429,6 +3430,7 @@ jr_005_5691:
 
 ; ================================================================================================================
 ; Stamp_BuildMaskLayer
+; STAMP tool: builds the mask layer of the stamp.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_LoadSelected
 ; Reads: hScratchA, wStamp_SelectCategory_D9DA, wStamp_SelectCategory_D9DB
@@ -3541,6 +3543,7 @@ Stamp_MirrorIfFlagged::
 
 ; ================================================================================================================
 ; Stamp_MirrorBuffer
+; STAMP tool (mode $11): Bit-reverses the rows of a 2 bpp buffer.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_MirrorIfFlagged
 ; Reads: hScratchA, wStamp_SelectCategory_D9DA
@@ -3641,6 +3644,7 @@ jr_005_5762:
 
 ; ================================================================================================================
 ; Stamp_MirrorGfxBuffer
+; STAMP tool (mode $11): Same for the graphics layer.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_MirrorIfFlagged
 ; Reads: hScratchA, wStamp_SelectCategory_D9DA
@@ -3744,6 +3748,7 @@ jr_005_57cb:
 
 ; ================================================================================================================
 ; Stamp_MirrorMaskBuffer
+; STAMP tool (mode $11): Same for the mask layer.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_MirrorIfFlagged
 ; Reads: hScratchA, wStamp_SelectCategory_D9DA
@@ -4299,6 +4304,7 @@ jr_005_5eb9:
 
 ; ================================================================================================================
 ; Blit_MakePatchEntry
+; Blitter: Computes the tile address for one cell through the row table 00:2170 and stores a patch record.
 ; -- cross-references, generated from the code --
 ; Called by: Blit_BuildPatchList
 ; ================================================================================================================
@@ -4342,6 +4348,7 @@ Blit_MakePatchEntry::
 
 ; ================================================================================================================
 ; Blit_BuildPatchList
+; Blitter: Builds the 5-byte patch list at $C800 for the destination rectangle.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_BlitOnPhoto
 ; Calls: Blit_MakePatchEntry
@@ -4479,6 +4486,7 @@ Stamp_SetShiftMasks_Tbl5F86::
 
 ; ================================================================================================================
 ; Blit_ApplyPatchList
+; Blitter: Applies the $C800 patch list to the tile buffer.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_BlitOnPhoto
 ; ================================================================================================================

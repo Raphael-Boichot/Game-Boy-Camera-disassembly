@@ -212,6 +212,7 @@ jr_001_4767:
 
 ; ================================================================================================================
 ; Sram_ComputeImageChecksums
+; SRAM (docs §3): Sum and xor of the 3584-byte image at $C000 -> tag_image_check $DA8F / $DA90.
 ; -- cross-references, generated from the code --
 ; Writes: wTagImageCheck
 ; Takes the address of: wPhotoImage
@@ -309,6 +310,7 @@ jr_001_47a3:
 
 ; ================================================================================================================
 ; Sram_CompareMagic
+; SRAM (docs §3): Compares 5 bytes at HL with the Magic string.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckCountersMagic, Sram_VerifyIdCard, Sram_VerifyPhotoInfo, Sram_VerifyVector
 ; ================================================================================================================
@@ -1282,6 +1284,7 @@ Photo_FindSlotA::
 
 ; ================================================================================================================
 ; Photo_FindSlot_Far
+; Photos in SRAM (docs §3): A = photo slot id; returns its rank in the vector or carry.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Photo_FindSlotA
 ; Takes the address of: wPhotoVectorRam

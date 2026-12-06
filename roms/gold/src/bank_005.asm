@@ -7,6 +7,8 @@ SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
 
 ; ================================================================================================================
 ; Mode1F_DjEditor
+; Mode $1F, D.J. (TRIPY-H), the music editor: the start menus (source, song, performer), the performance screen,
+; the three edit pages SOUND I, SOUND II and NOISE, the save and quit panels. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -43,6 +45,7 @@ Mode1F_StateTable::
 
 ; ================================================================================================================
 ; Mode1F_State00_TitleInit
+; D.J. state 0: the title screen, its music and the defaults.
 ; -- cross-references, generated from the code --
 ; Calls: Dj_LoadTune_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn
 ; Reads: wGamefacePresent, wSavedTunePresent
@@ -93,6 +96,7 @@ jr_005_405e:
 
 ; ================================================================================================================
 ; Mode1F_State01_MenuSource
+; D.J. state 1: start menu 1, the source of the tune (a factory song, blank, the saved tune).
 ; -- cross-references, generated from the code --
 ; Calls: DjTitle_DrawMenu1, DjTitle_DrawSongNumber, DjTitle_ReadSourceKeys
 ; Reads: hKeysNew, wSavedTunePresent, wStartTuneSource
@@ -149,6 +153,7 @@ jr_005_40cb:
 
 ; ================================================================================================================
 ; DjTitle_ReadSourceKeys
+; D.J. editor (mode $1F), the start menus: Left / Right changes start_menu_1 (0..2; saved only if present).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State01_MenuSource
 ; Reads: hKeysNewRepeat, wStartTuneSource
@@ -186,6 +191,7 @@ jr_005_40fc:
 
 ; ================================================================================================================
 ; DjTitle_DrawMenu1
+; D.J. start menu 1: draws it with its arrows.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State01_MenuSource
 ; Calls: DjTitle_DrawArrowLeft, DjTitle_DrawArrowRight, DjTitle_DrawPerformer, DjTitle_DrawSourceSprite
@@ -202,6 +208,7 @@ DjTitle_DrawMenu1::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite
+; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -228,6 +235,9 @@ DjTitle_DrawSourceSprite::
 
 ; ================================================================================================================
 ; DjTitle_DrawArrowLeft
+; D.J. editor (mode $1F), the start menus: Left arrow of the tune-source selector ($D9D5 = 0 factory songs / 1
+; blank / 2 saved): drawn when $D9D5 >= 1 at x = $13 (value 1) or $2B (value 2), y = $59, meta $60 + frame; the
+; sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -259,6 +269,9 @@ jr_005_4137:
 
 ; ================================================================================================================
 ; DjTitle_DrawArrowRight
+; D.J. editor (mode $1F), the start menus: Right arrow of the tune-source selector: drawn when $D9D5 < 2 at x =
+; $2D (value 0) or $45 (value 1), y = $59, meta $5E + frame; the sprite alternates between two frames every 4
+; frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -291,6 +304,8 @@ jr_005_4154:
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformer
+; D.J. editor (mode $1F), the start menus: Performer sprite from start_menu_performer_character.; executed in the
+; organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -310,6 +325,7 @@ DjTitle_DrawPerformer::
 
 ; ================================================================================================================
 ; Mode1F_State02_MenuSong
+; D.J. state 2: start menu 2, the factory song (4 songs).
 ; -- cross-references, generated from the code --
 ; Calls: DjTitle_DrawMenu2, DjTitle_ReadSongKeys
 ; Reads: hKeysNew
@@ -342,6 +358,7 @@ jr_005_4186:
 
 ; ================================================================================================================
 ; DjTitle_ReadSongKeys
+; D.J. start menu 2: the keys of the factory song number.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State02_MenuSong
 ; Calls: DjTitle_DrawSongNumber
@@ -381,6 +398,7 @@ jr_005_41ab:
 
 ; ================================================================================================================
 ; DjTitle_DrawMenu2
+; D.J. start menu 2: draws it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State02_MenuSong
 ; Calls: DjTitle_DrawArrowDown2, DjTitle_DrawArrowUp2, DjTitle_DrawFrame2, DjTitle_DrawPerformer2,
@@ -399,6 +417,8 @@ DjTitle_DrawMenu2::
 
 ; ================================================================================================================
 ; DjTitle_DrawFrame2
+; D.J. editor (mode $1F), the start menus: Two sprites $6E / $6F.; executed in the organic runs of the core
+; emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -419,6 +439,9 @@ DjTitle_DrawFrame2::
 
 ; ================================================================================================================
 ; DjTitle_DrawArrowUp2
+; D.J. editor (mode $1F), the start menus: Up arrow of the factory-song selector ($D9D6 = 0-3): drawn when $D9D6
+; >= 1 at x = $3E, y = $54, meta $6A + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2
+; & 1) through Oam_AddMeta_B02_6E4B.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -445,6 +468,9 @@ DjTitle_DrawArrowUp2::
 
 ; ================================================================================================================
 ; DjTitle_DrawArrowDown2
+; D.J. editor (mode $1F), the start menus: Down arrow of the factory-song selector: drawn when $D9D6 < 3 at x =
+; $4E, y = $54, meta $6C + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through
+; Oam_AddMeta_B02_6E4B.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -471,6 +497,7 @@ DjTitle_DrawArrowDown2::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite2
+; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -491,6 +518,7 @@ DjTitle_DrawSourceSprite2::
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformer2
+; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -510,6 +538,7 @@ DjTitle_DrawPerformer2::
 
 ; ================================================================================================================
 ; DjTitle_DrawSongNumber
+; D.J. editor (mode $1F), the start menus: Song number as two numeral tiles at $8800.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_ReadSongKeys, Mode1F_State01_MenuSource, Mode1F_State03_MenuPerformer
 ; Calls: DjTitle_LoadNumeralTile
@@ -539,6 +568,7 @@ jr_005_4231:
 
 ; ================================================================================================================
 ; DjTitle_LoadNumeralTile
+; D.J. editor (mode $1F), the start menus: 32-byte numeral tile from 10:7400.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawSongNumber
 ; Calls: Vram_CopyFromBank
@@ -561,6 +591,7 @@ DjTitle_LoadNumeralTile::
 
 ; ================================================================================================================
 ; Mode1F_State03_MenuPerformer
+; D.J. state 3: start menu 3, the performer; A loads the tune and starts.
 ; -- cross-references, generated from the code --
 ; Calls: Dj_LoadTune_Far, DjEd_ResetCursors, DjEd_SetFieldCursor, DjSnd_BuildWaveStaging, DjSnd_LoadWaveRam,
 ;     DjTitle_DrawMenu3, DjTitle_DrawSongNumber, DjTitle_ReadPerformerKeys
@@ -641,6 +672,7 @@ jr_005_42c5:
 
 ; ================================================================================================================
 ; DjTitle_ReadPerformerKeys
+; D.J. start menu 3: the keys of the performer.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State03_MenuPerformer
 ; Reads: hKeysNewRepeat, wStartPerformerSet
@@ -678,6 +710,7 @@ jr_005_42e1:
 
 ; ================================================================================================================
 ; DjTitle_DrawMenu3
+; D.J. start menu 3: draws it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State03_MenuPerformer
 ; Calls: DjTitle_DrawArrowLeft3, DjTitle_DrawArrowRight3, DjTitle_DrawFrame3, DjTitle_DrawPerformerBlink,
@@ -696,6 +729,7 @@ DjTitle_DrawMenu3::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite3
+; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -716,6 +750,7 @@ DjTitle_DrawSourceSprite3::
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformerBlink
+; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -745,6 +780,9 @@ jr_005_4318:
 
 ; ================================================================================================================
 ; DjTitle_DrawArrowLeft3
+; D.J. editor (mode $1F), the start menus: Left arrow of the performer-set selector ($D9D3 = 0-2): drawn when
+; $D9D3 >= 1 at x = $1E, y = $8D, meta $66 + frame; the sprite alternates between two frames every 4 frames ($FFC8
+; >> 2 & 1) through Oam_AddMeta_B02_6E4B.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -771,6 +809,9 @@ DjTitle_DrawArrowLeft3::
 
 ; ================================================================================================================
 ; DjTitle_DrawArrowRight3
+; D.J. editor (mode $1F), the start menus: Right arrow of the performer-set selector: drawn when $D9D3 < 2 at x =
+; $42, y = $8D, meta $68 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through
+; Oam_AddMeta_B02_6E4B.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -797,6 +838,7 @@ DjTitle_DrawArrowRight3::
 
 ; ================================================================================================================
 ; DjTitle_DrawFrame3
+; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -822,6 +864,7 @@ DjTitle_DrawFrame3::
 
 ; ================================================================================================================
 ; Mode1F_State04_PerformanceSetup
+; D.J. state 4: the performance screen, the three channel indicators, the tempo and level digits.
 ; -- cross-references, generated from the code --
 ; Calls: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State, DjPerf_DrawLevelDigit,
 ;     DjPerf_DrawTempo, DjPerf_Init, DjTitle_LoadPerformerGfx, GameFace_LoadTiles_Far (+ 2 more)
@@ -893,6 +936,7 @@ Mode1F_State04_PerformanceSetup::
 
 ; ================================================================================================================
 ; Mode1F_State05_Performance
+; D.J. state 5: plays the tune; Select goes to the edit pages.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_LoadPerformerTiles9480, DjEd_Tick, DjPanel_SlideOut, DjPanel_WaitLine, DjPerf_Animate,
 ;     DjPerf_ChannelFade, DjPerf_Input, DjPerf_NR51MaskAll (+ 5 more)
@@ -952,6 +996,7 @@ jr_005_446d:
 
 ; ================================================================================================================
 ; Mode1F_State06_SavePanel
+; D.J. state 6: the save panel; A stores the tune in SRAM (far call to bank 2).
 ; -- cross-references, generated from the code --
 ; Calls: Dj_StoreTune_Far, DjPanel_SlideIn, DjPanel_SlideOut, DjPanel_WaitLine, DjPerf_AnimateSprites,
 ;     DjPerf_UpdatePerformerTiles, Oam_ClearShadow, Oam_HideUnused (+ 1 more)
@@ -997,6 +1042,7 @@ jr_005_44ce:
 
 ; ================================================================================================================
 ; Mode1F_State07_QuitPanel
+; D.J. state 7: the quit panel; A back to the title, B to the performance.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_LoadPerformerTiles8D80, DjEd_LoadPerformerTiles9480, DjPanel_SlideIn, DjPerf_AnimateSprites,
 ;     DjPerf_NR51MaskFromChannels, DjPerf_UpdatePerformerTiles, Oam_HideUnused
@@ -1048,6 +1094,7 @@ jr_005_4534:
 
 ; ================================================================================================================
 ; Mode1F_State08_EditPagesSetup
+; D.J. state 8: builds the edit pages, the wave graph and the cursors.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabs, DjPerf_Init, DjSnd_BuildWaveStaging, Lcd_On, Mem_CopyFromBank,
 ;     Mem_FillBc1, Oam_ClearShadow (+ 3 more)
@@ -1156,6 +1203,7 @@ Mode1F_State08_EditPagesSetup::
 
 ; ================================================================================================================
 ; DjEd_DrawPageTabs
+; D.J. editor (mode $1F): Page tab sprites $A5 / $A7.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State08_EditPagesSetup, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
 ;     Mode1F_State0B_PageNoise
@@ -1175,6 +1223,7 @@ DjEd_DrawPageTabs::
 
 ; ================================================================================================================
 ; Mode1F_State09_PageSound1
+; D.J. state 9: the SOUND I page: field editor, redraw, page keys.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabs, DjEd_Tick, DjS1_DrawAllValues, DjS1_DrawModAndLoop,
 ;     DjS1_FieldDispatch, DjS2_DrawValueRow, DjSnd_Tick (+ 3 more)
@@ -1252,6 +1301,7 @@ jr_005_475e:
 
 ; ================================================================================================================
 ; DjS1_FieldDispatch
+; D.J. editor (mode $1F), SOUND I page: Rst $18 on the SOUND I field cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State09_PageSound1
 ; Reads: wSound1FieldCursor
@@ -1287,6 +1337,7 @@ DjS1_FieldTbl::
 
 ; ================================================================================================================
 ; Mode1F_State0A_PageSound2
+; D.J. state $0A: the SOUND II page.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabNoise, DjEd_DrawPageTabs, DjEd_Tick, DjS2_DrawAllValues,
 ;     DjS2_FieldDispatch, DjS2_RedrawWaveGraphStep, DjS2_WaveGraphToVram (+ 6 more)
@@ -1342,6 +1393,7 @@ jr_005_4809:
 
 ; ================================================================================================================
 ; DjS2_FieldDispatch
+; D.J. editor (mode $1F), SOUND II page: Rst $18 on the SOUND II field cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0A_PageSound2
 ; Reads: wSound2FieldCursor
@@ -1375,6 +1427,7 @@ DjS2_FieldTbl::
 
 ; ================================================================================================================
 ; Mode1F_State0B_PageNoise
+; D.J. state $0B: the NOISE page.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabNoise, DjEd_DrawPageTabs, DjEd_Tick, DjNs_DrawAllValues,
 ;     DjNs_DrawPlayCursor, DjNs_FieldDispatch, DjSnd_Tick (+ 3 more)
@@ -1445,6 +1498,7 @@ jr_005_48be:
 
 ; ================================================================================================================
 ; DjEd_DrawPageTabNoise
+; D.J. editor (mode $1F): Tab sprite $A6.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0A_PageSound2, Mode1F_State0B_PageNoise
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -1462,6 +1516,7 @@ DjEd_DrawPageTabNoise::
 
 ; ================================================================================================================
 ; DjNs_FieldDispatch
+; D.J. editor (mode $1F), NOISE page: Rst $18 on the NOISE field cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0B_PageNoise
 ; Reads: wNoiseFieldCursor
@@ -1493,6 +1548,7 @@ DjNs_FieldTbl::
 
 ; ================================================================================================================
 ; Mode1F_State0C_Restart
+; D.J. state $0C: back to the performance (state 4) with a fade.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode1F_StateTable
 ; ================================================================================================================
@@ -1507,6 +1563,7 @@ Mode1F_State0C_Restart::
 
 ; ================================================================================================================
 ; DjEd_StepValue_Right
+; D.J. editor (mode $1F): A held: Left / Right steps A within [B;C] with auto repeat and a blip (variant 1).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field01_Edit, DjNs_Field02_Edit, DjNs_Field03_Edit, DjNs_Field04_Edit, DjS1_Field02_Edit,
 ;     DjS1_Field03_Edit, DjS1_Field04_Edit, DjS1_Field05_Edit (+ 7 more)
@@ -1555,6 +1612,7 @@ jr_005_4923:
 
 ; ================================================================================================================
 ; DjEd_StepValue_Up
+; D.J. editor (mode $1F): Same for Up / Down (bits 6 / 7).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field00_Edit, DjS1_Field00_Edit, DjS1_Field01_Edit, DjS1_Field07_Edit, DjS2_Field00_Edit,
 ;     DjS2_Field05_Edit
@@ -1603,6 +1661,7 @@ jr_005_495e:
 
 ; ================================================================================================================
 ; DjEd_StepValue_LeftRight
+; D.J. editor (mode $1F): Same for Left / Right (bits 5 / 4).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field04_Edit, DjS1_Field08_Edit, DjS2_Field01_Edit, DjS2_Field06_Edit
 ; Takes the address of: hKeysHeld, hKeysNewRepeat
@@ -1650,6 +1709,7 @@ jr_005_4999:
 
 ; ================================================================================================================
 ; DjEd_StepLeftRight
+; D.J. editor (mode $1F): Left / Right step A between B and C (no A held needed).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_Edit, DjNs_Field06_Edit, DjNs_Field07_Edit, DjPerf_Input, DjS1_Field09_Edit,
 ;     DjS1_Field0A_Edit, DjS1_Field0B_Edit, DjS2_Field07_Edit (+ 2 more)
@@ -1684,6 +1744,7 @@ jr_005_49bd:
 
 ; ================================================================================================================
 ; DjEd_StepUpDown
+; D.J. editor (mode $1F): Up / Down step A between B and C.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field06_Edit
 ; Takes the address of: hKeysNewRepeat
@@ -1717,6 +1778,7 @@ jr_005_49dd:
 
 ; ================================================================================================================
 ; DjEd_StepDownUp
+; D.J. editor (mode $1F): Down / Up step with auto repeat.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Input_LevelKeys, DjPerf_Input_Tbl54F7
 ; Takes the address of: hKeysNewRepeat
@@ -1750,6 +1812,7 @@ jr_005_49fd:
 
 ; ================================================================================================================
 ; DjEd_Tick
+; D.J. editor (mode $1F): Tempo accumulator: +tempo each frame; tick at 900; advances the three playback steps.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
 ;     Mode1F_State0B_PageNoise
@@ -1799,6 +1862,7 @@ jr_005_4a29:
 
 ; ================================================================================================================
 ; DjEd_ResetCursors
+; D.J. editor (mode $1F): Field cursors to their first fields and steps to 0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State03_MenuPerformer
 ; Writes: wNoiseFieldCursor, wNoisePlayStep, wSound1FieldCursor, wSound1PlayStep, wSound2FieldCursor,
@@ -1841,6 +1905,7 @@ DjEd_StepAndDrawPlayCursor::
 
 ; ================================================================================================================
 ; DjEd_DrawPlayCursor
+; D.J. editor (mode $1F): Playback step cursor sprite.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B01_5D2B
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -1872,6 +1937,7 @@ jr_005_4a7e:
 
 ; ================================================================================================================
 ; DjEd_DrawNoteStepCursor
+; D.J. editor: the cursor on a note step.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_DrawCursor, DjNs_Field06_DrawCursor, DjNs_Field07_DrawCursor, DjS1_Field09_DrawCursor,
 ;     DjS1_Field0A_DrawCursor, DjS1_Field0B_DrawCursor, DjS2_Field07_DrawCursor, DjS2_Field08_DrawCursor (+ 1
@@ -1904,6 +1970,8 @@ DjEd_DrawNoteStepCursor::
 
 ; ================================================================================================================
 ; DjEd_ColumnVisible
+; D.J. editor (mode $1F): Tests whether a column is inside the scrolled window.; executed in the organic runs of
+; the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor
 ; Takes the address of: hScxBand1
@@ -1965,6 +2033,7 @@ jr_005_4ac7:
 
 ; ================================================================================================================
 ; DjEd_DrawNoteMarker
+; D.J. editor (mode $1F): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_DrawCursor, DjS1_Field09_DrawCursor, DjS2_Field07_DrawCursor
 ; ================================================================================================================
@@ -1985,6 +2054,7 @@ DjEd_DrawNoteMarker::
 
 ; ================================================================================================================
 ; DjEd_DrawNoteCursorBlink
+; D.J. editor (mode $1F): Blinking cursor on the note grid (blink table at 4B84).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field06_DrawCursor, DjS1_Field0A_DrawCursor, DjS2_Field08_DrawCursor
 ; Calls: DjEd_ColumnVisible
@@ -2011,6 +2081,9 @@ DjEd_DrawNoteCursorBlink::
 
 ; ================================================================================================================
 ; DjEd_DrawNoteCursor_BlinkTail
+; D.J. editor (mode $1F): Shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink
+; table 4B84 by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter
+; $D892 / phase $D893.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjEd_DrawNoteMarker
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -2082,6 +2155,7 @@ DjEd_DrawNoteCursorBlink_Tbl4B2E::
 
 ; ================================================================================================================
 ; DjEd_DrawNoteColumn
+; D.J. editor: a column of the note grid.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_DrawCursor, DjNs_Field06_DrawCursor, DjNs_Field07_DrawCursor, DjS1_Field09_DrawCursor,
 ;     DjS1_Field0A_DrawCursor, DjS1_Field0B_DrawCursor, DjS2_Field07_DrawCursor, DjS2_Field08_DrawCursor (+ 1
@@ -2148,6 +2222,7 @@ DjEd_DrawNoteColumn_Tbl4B5C::
 
 ; ================================================================================================================
 ; DjEd_DrawWidthFlag
+; D.J. editor (mode $1F): NOISE width flag sprite.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_DrawCursor, DjNs_Field06_DrawCursor, DjNs_Field07_DrawCursor
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -2172,6 +2247,7 @@ DjEd_DrawWidthFlag::
 
 ; ================================================================================================================
 ; DjEd_DrawLoopBar
+; D.J. editor (mode $1F): Loop-length bar sprites $74 / $6E.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_DrawPlayCursor, DjNs_Field04_LoopLength, DjS1_Field08_LoopLength, DjS2_DrawValueRow,
 ;     DjS2_Field06_LoopLength, DjS2_WaveRedrawTick
@@ -2194,6 +2270,7 @@ DjEd_DrawLoopBar::
 
 ; ================================================================================================================
 ; DjEd_DrawLoopBarNoise
+; D.J. editor (mode $1F): C from the code: draws the loop bar sprite of the NOISE page (meta $74 at $8073).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_DrawPlayCursor, DjNs_Field04_LoopLength
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -2243,6 +2320,7 @@ DjEd_DrawNoteCursorBlink_Tbl4BF9::
 
 ; ================================================================================================================
 ; DjEd_DrawNoteRow
+; D.J. editor (mode $1F): One row of 16 notes to the BG at $9923.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State08_EditPagesSetup, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
 ;     Mode1F_State0B_PageNoise
@@ -2290,6 +2368,7 @@ jr_005_4c93:
 
 ; ================================================================================================================
 ; DjEd_DrawNoteRowOffset
+; D.J. editor: the offset of a note row.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_Edit, DjNs_Field06_DrawMarker, DjS1_Field09_Edit, DjS1_Field0A_DrawMarker,
 ;     DjS2_Field07_Edit, DjS2_Field08_DrawMarker
@@ -2330,6 +2409,7 @@ jr_005_4cb6:
 
 ; ================================================================================================================
 ; DjEd_DrawFieldCursor
+; D.J. editor (mode $1F): Pop-in cursor for the highlighted field (frame counter D891).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field00_DrawCursor, DjNs_Field01_DrawCursor, DjNs_Field02_DrawCursor, DjNs_Field03_DrawCursor,
 ;     DjNs_Field04_DrawCursor, DjNs_Field05_DrawCursor, DjNs_Field06_DrawCursor, DjNs_Field07_DrawCursor (+ 22
@@ -2376,6 +2456,8 @@ DjEd_DrawFieldCursor_Tbl4CE5::
 
 ; ================================================================================================================
 ; DjPerf_Init
+; D.J. editor (mode $1F), the performance screen: Performance state: pose; channel states; NR51 mask; animation
+; slots.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State04_PerformanceSetup, Mode1F_State08_EditPagesSetup
 ; Reads: wPerfLevel, wTempo
@@ -2420,6 +2502,7 @@ DjPerf_Init::
 
 ; ================================================================================================================
 ; DjPerf_Animate
+; D.J. editor (mode $1F), the performance screen: Performer; equaliser; speaker and control sprites.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance
 ; Calls: DjPerf_AnimateControlCursor, DjPerf_AnimateSpeakerBlink, DjPerf_BounceOffset, DjPerf_DrawLevelSlider,
@@ -2446,6 +2529,7 @@ DjPerf_Animate::
 
 ; ================================================================================================================
 ; DjPerf_AnimateSprites
+; D.J. editor (mode $1F), the performance screen: Sprites only.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State06_SavePanel, Mode1F_State07_QuitPanel
 ; Calls: DjPerf_AnimateControlCursor, DjPerf_AnimateSpeakerBlink, DjPerf_DrawLevelSlider, DjPerf_DrawPlayIcon,
@@ -2466,6 +2550,7 @@ DjPerf_AnimateSprites::
 
 ; ================================================================================================================
 ; DjPerf_AnimateControlCursor
+; D.J. performance screen: the animated control cursor.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites
 ; Calls: DjPerf_Animator
@@ -2545,6 +2630,7 @@ DjPerf_AnimateControlCursor_Tbl4DCA::
 
 ; ================================================================================================================
 ; DjPerf_UpdatePose
+; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerformerTilesShown, wTickFlag
@@ -2606,6 +2692,7 @@ DjPerf_UpdatePose_Tbl4E2A::
 
 ; ================================================================================================================
 ; DjPerf_ScrollPerformer
+; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerformerPose
@@ -2643,6 +2730,7 @@ DjPerf_ScrollPerformer_Tbl4E41::
 
 ; ================================================================================================================
 ; DjPerf_StepBeatPhase
+; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wNoisePlayStep, wPerfChannelState, wPerformerBeatPhase, wPerformerBounceCounter, wPerformerPose,
@@ -2740,6 +2828,7 @@ DjPerf_StepBeatPhase_Tbl4EA2::
 
 ; ================================================================================================================
 ; DjPerf_BounceOffset
+; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerformerBounceCounter, wPerformerFrameGroup
@@ -2774,6 +2863,7 @@ DjPerf_BounceOffset_Tbl4EBF::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript
+; D.J. editor (mode $1F), the performance screen: Runs the performer animation script ids 0..8.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerfChannelState, wPerformerScriptId, wSound1PlayStep, wSound2PlayStep
@@ -2897,6 +2987,8 @@ DjPerf_PerformerScript_Tbl4F48::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript_Id1
+; D.J. editor (mode $1F), the performance screen: Case 1 of the performer script dispatch (script id in $D897 =
+; 1).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_PerformerScript
 ; Calls: DjPerf_Animator
@@ -2940,6 +3032,8 @@ DjPerf_PerformerScript_Tbl4FB0::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript_Id2
+; D.J. editor (mode $1F), the performance screen: Case 2 of the performer script dispatch (script id in $D897 =
+; 2).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_PerformerScript
 ; Calls: DjPerf_Animator
@@ -2983,6 +3077,8 @@ DjPerf_PerformerScript_Tbl4FCF::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript_Id3
+; D.J. editor (mode $1F), the performance screen: Case 3 of the performer script dispatch (script id in $D897 =
+; 3).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_PerformerScript
 ; Calls: DjPerf_Animator
@@ -3026,6 +3122,8 @@ DjPerf_PerformerScript_Tbl4FEE::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript_Id4
+; D.J. editor (mode $1F), the performance screen: Case 4 of the performer script dispatch (script id in $D897 =
+; 4).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_PerformerScript
 ; Calls: DjPerf_Animator
@@ -3069,6 +3167,8 @@ DjPerf_PerformerScript_Tbl500D::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript_Id5
+; D.J. editor (mode $1F), the performance screen: Case 5 of the performer script dispatch (script id in $D897 =
+; 5).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_PerformerScript
 ; Calls: DjPerf_Animator
@@ -3112,6 +3212,8 @@ DjPerf_PerformerScript_Tbl502C::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript_Id6
+; D.J. editor (mode $1F), the performance screen: Case 6 of the performer script dispatch (script id in $D897 =
+; 6): sets $D8B8 = 1 and runs the longer step with the $D8A6 counter.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_PerformerScript
 ; Calls: DjPerf_Animator
@@ -3199,6 +3301,8 @@ DjPerf_PerformerScript_Tbl5082::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript_Id7
+; D.J. editor (mode $1F), the performance screen: Case 7 of the performer script dispatch (script id in $D897 =
+; 7).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_PerformerScript
 ; Calls: DjPerf_Animator
@@ -3244,6 +3348,8 @@ DjPerf_PerformerScript_Tbl50A7::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript_Id8
+; D.J. editor (mode $1F), the performance screen: Case 8 of the performer script dispatch (script id in $D897 =
+; 8).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_PerformerScript
 ; Calls: DjPerf_Animator
@@ -3288,6 +3394,7 @@ DjPerf_PerformerScript_Tbl50CA::
 
 ; ================================================================================================================
 ; DjPerf_UpdatePerformerTiles
+; D.J. editor (mode $1F), the performance screen: Performer sprite tile change at most every 4 frames.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites, Mode1F_State05_Performance, Mode1F_State06_SavePanel,
 ;     Mode1F_State07_QuitPanel
@@ -3349,6 +3456,7 @@ jr_005_510b:
 
 ; ================================================================================================================
 ; DjPerf_AnimateSpeakerBlink
+; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites
 ; Calls: DjPerf_Animator
@@ -3429,6 +3537,7 @@ DjPerf_AnimateSpeakerBlink_Tbl5169::
 
 ; ================================================================================================================
 ; DjPerf_Equaliser
+; D.J. editor (mode $1F), the performance screen: Equaliser animation phase built in D000..D013.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Calls: DjPerf_CopyEqualiserRow, Mem_CopyFromBank, Vram_CopyFromBank
@@ -3529,6 +3638,7 @@ jr_005_5202:
 
 ; ================================================================================================================
 ; DjPerf_CopyEqualiserRow
+; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Equaliser
 ; ================================================================================================================
@@ -3613,6 +3723,7 @@ DjPerf_Equaliser_Map522E::
 
 ; ================================================================================================================
 ; DjPerf_DrawPlayIcon
+; D.J. performance screen: the play icon.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -3640,6 +3751,7 @@ jr_005_5241:
 
 ; ================================================================================================================
 ; DjPerf_DrawTempoNeedle
+; D.J. performance screen: the tempo needle.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites
 ; Calls: Math_MulAL, Oam_AddMeta_B01_5D2B
@@ -3680,6 +3792,7 @@ DjPerf_DrawTempoNeedle::
 
 ; ================================================================================================================
 ; DjPerf_DrawSpeakingIcon
+; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -3708,6 +3821,7 @@ jr_005_528e:
 
 ; ================================================================================================================
 ; DjPerf_DrawLevelSlider
+; D.J. performance screen: the level slider.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -3727,6 +3841,7 @@ DjPerf_DrawLevelSlider::
 
 ; ================================================================================================================
 ; DjPerf_Animator
+; D.J. editor (mode $1F), the performance screen: Animation slot stepper.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_AnimateControlCursor, DjPerf_AnimateSpeakerBlink, DjPerf_PerformerScript_Id1,
 ;     DjPerf_PerformerScript_Id2, DjPerf_PerformerScript_Id3, DjPerf_PerformerScript_Id4,
@@ -3791,6 +3906,7 @@ jr_005_52c4:
 
 ; ================================================================================================================
 ; DjPerf_AnimatorDraw
+; D.J. editor (mode $1F), the performance screen: Draws one animation slot.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animator
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -3887,6 +4003,8 @@ DjPerf_AnimatorDraw_Tbl532B::
 
 ; ================================================================================================================
 ; DjPerf_Input
+; D.J. editor (mode $1F), the performance screen: Performance screen control: tempo / channels / level; Start; A;
+; B; Left / Right pitch.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance
 ; Calls: DjEd_StepLeftRight, DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State,
@@ -4201,6 +4319,8 @@ jr_005_5526:
 
 ; ================================================================================================================
 ; DjPerf_Input_Channel1Keys
+; D.J. editor (mode $1F), the performance screen: Selector $D8B3 = 1: Up / Down held ($FFA3 and $C0) step channel
+; 1 ($D8B4) and redraw its state; restarts the performer script when idle.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_Input
 ; Calls: DjPerf_ChannelToggleKeys, DjPerf_DrawChannel1State
@@ -4239,6 +4359,7 @@ DjPerf_Input_Channel1Keys::
 
 ; ================================================================================================================
 ; DjPerf_Input_Channel2Keys
+; D.J. editor (mode $1F), the performance screen: Selector $D8B3 = 2: Up / Down step channel 2 ($D8B5).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_Input
 ; Calls: DjPerf_ChannelToggleKeys, DjPerf_DrawChannel2State
@@ -4276,6 +4397,7 @@ DjPerf_Input_Channel2Keys::
 
 ; ================================================================================================================
 ; DjPerf_Input_Channel3Keys
+; D.J. editor (mode $1F), the performance screen: Selector $D8B3 = 3: Up / Down step channel 3 ($D8B6).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_Input
 ; Calls: DjPerf_ChannelToggleKeys, DjPerf_DrawChannel3State
@@ -4313,6 +4435,8 @@ DjPerf_Input_Channel3Keys::
 
 ; ================================================================================================================
 ; DjPerf_Input_LevelKeys
+; D.J. editor (mode $1F), the performance screen: Any other selector value: Up / Down step the level $D8B7
+; (DjEd_StepDownUp, 8 steps) and redraw the level digit.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_Input
 ; Calls: DjEd_StepDownUp, DjPerf_DrawLevelDigit
@@ -4366,6 +4490,8 @@ jr_005_55d9:
 
 ; ================================================================================================================
 ; DjPerf_ChannelToggleKeys
+; D.J. editor (mode $1F), the performance screen: C from the code: Up / Down step the channel state 0-3 on the
+; performance screen (paused: A / B shortcuts to 3 / 2).
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Input_Channel1Keys, DjPerf_Input_Channel2Keys, DjPerf_Input_Channel3Keys
 ; Takes the address of: hKeysNew, wPerfPaused
@@ -4418,6 +4544,7 @@ jr_005_561f:
 
 ; ================================================================================================================
 ; DjPerf_ChannelFade
+; D.J. editor (mode $1F), the performance screen: Fades the three channels in and out on each tick.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance
 ; Calls: DjPerf_ChannelStep, DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State,
@@ -4453,6 +4580,7 @@ DjPerf_ChannelFade::
 
 ; ================================================================================================================
 ; DjPerf_ChannelStep
+; D.J. editor (mode $1F), the performance screen: One channel state machine (0 off .. 3 fading in).
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_ChannelFade
 ; Reads: wPerfNr51Mask
@@ -4533,6 +4661,7 @@ jr_005_569a:
 
 ; ================================================================================================================
 ; DjPerf_DrawTempo
+; D.J. editor (mode $1F), the performance screen: Tempo digits to VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Input_Tbl54F7, Mode1F_State04_PerformanceSetup
 ; Calls: Vram_CopyFromBank
@@ -4596,6 +4725,7 @@ jr_005_56b6:
 
 ; ================================================================================================================
 ; DjPerf_ToggleBlink
+; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State
 ; Reads: hScratchA
@@ -4648,6 +4778,7 @@ DjPerf_ToggleBlink_Tbl5715::
 
 ; ================================================================================================================
 ; DjPerf_Write2Tiles
+; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State
 ; Calls: Vram_WriteByteSafe
@@ -4671,6 +4802,7 @@ DjPerf_Write2Tiles::
 
 ; ================================================================================================================
 ; DjPerf_DrawChannel1State
+; D.J. editor (mode $1F), the performance screen: Indicator tiles of SOUND I.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_ChannelFade, DjPerf_Input, DjPerf_Input_Channel1Keys, Mode1F_State04_PerformanceSetup
 ; Calls: DjPerf_ToggleBlink, DjPerf_Write2Tiles, Vram_WriteByteSafe
@@ -4712,6 +4844,7 @@ jr_005_5751:
 
 ; ================================================================================================================
 ; DjPerf_DrawChannel2State
+; D.J. performance screen: the state of channel 2.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_ChannelFade, DjPerf_Input, DjPerf_Input_Channel2Keys, Mode1F_State04_PerformanceSetup
 ; Calls: DjPerf_ToggleBlink, DjPerf_Write2Tiles, Vram_WriteByteSafe
@@ -4753,6 +4886,7 @@ jr_005_577d:
 
 ; ================================================================================================================
 ; DjPerf_DrawChannel3State
+; D.J. performance screen: the state of channel 3.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_ChannelFade, DjPerf_Input, DjPerf_Input_Channel3Keys, Mode1F_State04_PerformanceSetup
 ; Calls: DjPerf_ToggleBlink, DjPerf_Write2Tiles, Vram_WriteByteSafe
@@ -4794,6 +4928,7 @@ jr_005_57a9:
 
 ; ================================================================================================================
 ; DjPerf_DrawLevelDigit
+; D.J. performance screen: the level digit.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Input_LevelKeys, Mode1F_State04_PerformanceSetup
 ; Calls: Vram_CopyFromBank
@@ -4818,6 +4953,7 @@ DjPerf_DrawLevelDigit::
 
 ; ================================================================================================================
 ; DjPerf_NR51MaskAll
+; D.J. editor (mode $1F), the performance screen: NR51 mask = $11.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Input, Mode1F_State05_Performance
 ; Writes: wPerfNr51Mask
@@ -4832,6 +4968,7 @@ DjPerf_NR51MaskAll::
 
 ; ================================================================================================================
 ; DjPerf_NR51MaskFromChannels
+; D.J. performance screen: the NR51 panning mask from the channels switched on.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Input, Mode1F_State07_QuitPanel
 ; Reads: wPerfChannelState
@@ -4872,6 +5009,7 @@ jr_005_57f8:
 
 ; ================================================================================================================
 ; DjPanel_SlideIn
+; D.J. editor (mode $1F), the save / quit panels: Sound $12 and window slide.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State06_SavePanel, Mode1F_State07_QuitPanel
 ; Calls: DjPanel_WaitLine
@@ -4904,6 +5042,7 @@ jr_005_5809:
 
 ; ================================================================================================================
 ; DjPanel_SlideOut
+; D.J. editor (mode $1F), the save / quit panels: Sound $13 and window slide back.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance, Mode1F_State06_SavePanel
 ; Calls: DjPanel_WaitLine
@@ -4936,6 +5075,8 @@ jr_005_5827:
 
 ; ================================================================================================================
 ; DjPanel_WaitLine
+; D.J. editor (mode $1F), the save / quit panels: Waits for LY to pass the window line.; executed in the organic
+; runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjPanel_SlideIn, DjPanel_SlideOut, Mode1F_State05_Performance, Mode1F_State06_SavePanel
 ; ================================================================================================================
@@ -4971,6 +5112,7 @@ jr_005_584a:
 
 ; ================================================================================================================
 ; DjEd_DivMod10
+; D.J. editor (mode $1F): C = A / 10; A = A mod 10.
 ; -- cross-references, generated from the code --
 ; Called by: DjEd_DrawLoopDigitsAndPrint, DjEd_DrawModDepthDigits, DjEd_DrawModSpeedDigits, DjEd_DrawVolumeDigits
 ; ================================================================================================================
@@ -4989,6 +5131,7 @@ jr_005_5858:
 
 ; ================================================================================================================
 ; DjEd_DrawVolumeDigits
+; D.J. editor: the volume digits.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_DrawAllValues, DjS1_DrawAllValues
 ; Calls: DjEd_DivMod10, Oam_AddMeta_B01_5D2B
@@ -5016,6 +5159,7 @@ jr_005_5870:
 
 ; ================================================================================================================
 ; DjEd_DrawEnvPeriodDigit
+; D.J. editor: the envelope period digit.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_DrawAllValues, DjS1_DrawAllValues
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -5037,6 +5181,7 @@ jr_005_5882:
 
 ; ================================================================================================================
 ; DjEd_DrawLengthDigit
+; D.J. editor: the length digit.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_DrawAllValues, DjS1_DrawAllValues
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -5066,6 +5211,7 @@ jr_005_5891:
 
 ; ================================================================================================================
 ; DjEd_DrawModDepthDigits
+; D.J. editor: the modulation depth digits.
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_DrawAllValues, DjS1_DrawModAndLoop, DjS2_RedrawWaveGraphStep
 ; Calls: DjEd_DivMod10, Oam_AddMeta_B01_5D2B
@@ -5093,6 +5239,7 @@ jr_005_58b3:
 
 ; ================================================================================================================
 ; DjEd_DrawModSpeedDigits
+; D.J. editor: the modulation speed digits.
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_DrawAllValues, DjS1_DrawModAndLoop, DjS2_RedrawWaveGraphStep
 ; Calls: DjEd_DivMod10, Oam_AddMeta_B01_5D2B
@@ -5120,6 +5267,7 @@ jr_005_58cd:
 
 ; ================================================================================================================
 ; DjEd_DrawLoopDigitsAndPrint
+; D.J. editor (mode $1F): Loop digits; during print also the printer loop (A / rows).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_DrawAllValues, DjS1_DrawAllValues, DjS1_DrawModAndLoop, DjS2_DrawAllValues,
 ;     DjS2_RedrawWaveGraphStep
@@ -5158,6 +5306,9 @@ jr_005_58e8:
 
 ; ================================================================================================================
 ; DjPrint_Job
+; Prints the score sheet of the music editor (TRIPY-H): A while Start is held in the editor. Starts the serial
+; printer handler, INITIALIZE, then the sheet in bands built row by row from a 39-entry table, the PRINT commands,
+; and the end. Docs §16.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode1F_State09_PageSound1
 ; Calls: DjPrint_BeginSerial, DjPrint_EndSerial, DjPrint_RowDispatch, DjPrint_SendBand, DjPrint_SendInitWait,
@@ -5251,6 +5402,7 @@ jr_005_5969:
 
 ; ================================================================================================================
 ; DjPrint_BeginSerial
+; Enables the printer handler of the serial interrupt and the status poll.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_Job
 ; Writes: hSerialHandlerIndex, wPrnPollEnable
@@ -5269,6 +5421,7 @@ DjPrint_BeginSerial::
 
 ; ================================================================================================================
 ; DjPrint_SendInitWait
+; Sends INITIALIZE until the engine no longer answers $F0 (busy).
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_Job
 ; Calls: Prn_SendInit
@@ -5304,6 +5457,7 @@ jr_005_5996:
 
 ; ================================================================================================================
 ; DjPrint_SendBand
+; Sends one band of the score sheet as DATA packets.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_Job
 ; Calls: Prn_SendData
@@ -5340,6 +5494,7 @@ jr_005_59b2:
 
 ; ================================================================================================================
 ; DjPrint_SendPrint
+; Sends PRINT with the margins of the band.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_Job
 ; Calls: Prn_SendPrint
@@ -5392,6 +5547,7 @@ jr_005_59e5:
 
 ; ================================================================================================================
 ; DjPrint_WaitDone
+; Waits for the printer's status to show the page done.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_Job
 ; Calls: Wait_Frames
@@ -5423,6 +5579,7 @@ jr_005_59fb:
 
 ; ================================================================================================================
 ; DjPrint_EndSerial
+; Ends the print: the status poll off.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_Job
 ; Writes: wPrnPollEnable
@@ -5439,6 +5596,7 @@ DjPrint_EndSerial::
 
 ; ================================================================================================================
 ; DjPrint_RowDispatch
+; Builds the next printed row: jumps through the 39-entry row table at 05:5A67 by `wPerfPrintRow`.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_Job
 ; Reads: wPerfPrintRow
@@ -5513,6 +5671,7 @@ DjPrint_RowTbl::
 
 ; ================================================================================================================
 ; DjPrintRow_Text0
+; Score-sheet row builder: a fixed text line (rows 0 and 4).
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
@@ -5537,6 +5696,7 @@ DjPrintRow_Text0_Tbl5A6F::
 
 ; ================================================================================================================
 ; DjPrintRow_Text1
+; Score-sheet row builder: a fixed text line (rows 1 and 3).
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
@@ -5562,6 +5722,7 @@ DjPrintRow_Text1_Tbl5A89::
 
 ; ================================================================================================================
 ; DjPrintRow_Text2
+; Score-sheet row builder: a fixed text line (row 2).
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
@@ -5589,6 +5750,7 @@ DjPrintRow_Text2_Tbl5AA3::
 
 ; ================================================================================================================
 ; DjPrintRow_Text3
+; Score-sheet row builder: a fixed text line (row 6).
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
@@ -5615,6 +5777,7 @@ DjPrintRow_Text3_Tbl5ABD::
 
 ; ================================================================================================================
 ; DjPrintRow_Text4
+; Score-sheet row builder: a fixed text line (row 16).
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
@@ -5641,6 +5804,7 @@ DjPrintRow_Text4_Tbl5AD7::
 
 ; ================================================================================================================
 ; DjPrintRow_Text5
+; Score-sheet row builder: a fixed text line (row 30).
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
@@ -5667,6 +5831,7 @@ DjPrintRow_Text5_Tbl5AF1::
 
 ; ================================================================================================================
 ; DjPrintRow_Text6
+; Score-sheet row builder: a fixed text line (row 38).
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
@@ -5691,6 +5856,7 @@ DjPrintRow_Text6_Tbl5B0B::
 
 ; ================================================================================================================
 ; DjPrintRow_Text7
+; Score-sheet row builder: a fixed text line (rows 7, 17, 31).
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
@@ -5717,6 +5883,7 @@ DjPrintRow_Text7_Tbl5B25::
 
 ; ================================================================================================================
 ; DjPrintRow_S1Notes0
+; Score-sheet row: SOUND I notes 0-3 and their stereo codes.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSound1Notes, wSound1Stereo
 ; Listed in: DjPrint_RowTbl
@@ -5732,6 +5899,7 @@ DjPrintRow_S1Notes0::
 
 ; ================================================================================================================
 ; DjPrintRow_S1Notes1
+; Score-sheet row: SOUND I notes 4-7.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSound1Notes, wSound1Stereo
 ; Listed in: DjPrint_RowTbl
@@ -5747,6 +5915,7 @@ DjPrintRow_S1Notes1::
 
 ; ================================================================================================================
 ; DjPrintRow_S1Notes2
+; Score-sheet row: SOUND I notes 8-11.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSound1Notes, wSound1Stereo
 ; Listed in: DjPrint_RowTbl
@@ -5762,6 +5931,7 @@ DjPrintRow_S1Notes2::
 
 ; ================================================================================================================
 ; DjPrintRow_S1Notes3
+; Score-sheet row: SOUND I notes 12-15.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSound1Notes, wSound1Stereo
 ; Listed in: DjPrint_RowTbl
@@ -5777,6 +5947,7 @@ DjPrintRow_S1Notes3::
 
 ; ================================================================================================================
 ; DjPrintRow_S2Notes0
+; Score-sheet row: SOUND II notes 0-3.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSound2Notes, wSound2Stereo
 ; Listed in: DjPrint_RowTbl
@@ -5792,6 +5963,7 @@ DjPrintRow_S2Notes0::
 
 ; ================================================================================================================
 ; DjPrintRow_S2Notes1
+; Score-sheet row: SOUND II notes 4-7.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSound2Notes, wSound2Stereo
 ; Listed in: DjPrint_RowTbl
@@ -5807,6 +5979,7 @@ DjPrintRow_S2Notes1::
 
 ; ================================================================================================================
 ; DjPrintRow_S2Notes2
+; Score-sheet row: SOUND II notes 8-11.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSound2Notes, wSound2Stereo
 ; Listed in: DjPrint_RowTbl
@@ -5822,6 +5995,7 @@ DjPrintRow_S2Notes2::
 
 ; ================================================================================================================
 ; DjPrintRow_S2Notes3
+; Score-sheet row: SOUND II notes 12-15.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSound2Notes, wSound2Stereo
 ; Listed in: DjPrint_RowTbl
@@ -5837,6 +6011,7 @@ DjPrintRow_S2Notes3::
 
 ; ================================================================================================================
 ; DjPrintRow_NsNotes0
+; Score-sheet row: NOISE notes 0-3.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wNoiseNotes, wNoiseStereoWidth
 ; Listed in: DjPrint_RowTbl
@@ -5852,6 +6027,7 @@ DjPrintRow_NsNotes0::
 
 ; ================================================================================================================
 ; DjPrintRow_NsNotes1
+; Score-sheet row: NOISE notes 4-7.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wNoiseNotes, wNoiseStereoWidth
 ; Listed in: DjPrint_RowTbl
@@ -5867,6 +6043,7 @@ DjPrintRow_NsNotes1::
 
 ; ================================================================================================================
 ; DjPrintRow_NsNotes2
+; Score-sheet row: NOISE notes 8-11.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wNoiseNotes, wNoiseStereoWidth
 ; Listed in: DjPrint_RowTbl
@@ -5882,6 +6059,7 @@ DjPrintRow_NsNotes2::
 
 ; ================================================================================================================
 ; DjPrintRow_NsNotes3
+; Score-sheet row: NOISE notes 12-15; falls into the shared note-row builder.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wNoiseNotes, wNoiseStereoWidth
 ; Listed in: DjPrint_RowTbl
@@ -5897,6 +6075,8 @@ DjPrintRow_NsNotes3::
 
 ; ================================================================================================================
 ; DjPrintRow_NsNotes_Build
+; Shared tail of the note rows: copies the 20-byte row template to $C480, then writes the notes of one group of
+; four.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPrintRow_NsNotes0, DjPrintRow_NsNotes1, DjPrintRow_NsNotes2, DjPrintRow_NsNotes3,
 ;     DjPrintRow_S1Notes0, DjPrintRow_S1Notes1, DjPrintRow_S1Notes2, DjPrintRow_S1Notes3 (+ 4 more)
@@ -6036,6 +6216,7 @@ DjPrintRow_NsNotes3_Tbl5C46::
 
 ; ================================================================================================================
 ; DjPrintRow_S1Duty
+; Score-sheet row: SOUND I duty and length.
 ; -- cross-references, generated from the code --
 ; Reads: wSound1DutyLen
 ; Takes the address of: wTextLineSrc
@@ -6097,6 +6278,7 @@ DjPrintRow_S1Duty_Tbl5C98::
 
 ; ================================================================================================================
 ; DjPrintRow_S1Envelope
+; Score-sheet row: SOUND I envelope.
 ; -- cross-references, generated from the code --
 ; Reads: wSound1DutyLen, wSound1Envelope
 ; Writes: hScratchA, hScratchB, hScratchC, hScratchD
@@ -6118,6 +6300,7 @@ DjPrintRow_S1Envelope::
 
 ; ================================================================================================================
 ; DjPrintRow_NsEnvelope
+; Score-sheet row: NOISE envelope.
 ; -- cross-references, generated from the code --
 ; Reads: wNoiseEnvelope, wNoiseGateLoop
 ; Writes: hScratchA, hScratchB, hScratchC, hScratchD
@@ -6139,6 +6322,7 @@ DjPrintRow_NsEnvelope::
 
 ; ================================================================================================================
 ; DjPrintRow_NsEnvelope_Build
+; Shared tail of the envelope rows: the template, then the step number, a dash and the envelope values.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPrintRow_NsEnvelope, DjPrintRow_S1Envelope
 ; Calls: DjPrint_PutDash, DjPrint_PutDigitOrBlank, DjPrint_PutNumber2
@@ -6193,6 +6377,7 @@ DjPrintRow_NsEnvelope_Tbl5CFE::
 
 ; ================================================================================================================
 ; DjPrintRow_S2WavePattern
+; Score-sheet row: SOUND II wave pattern.
 ; -- cross-references, generated from the code --
 ; Calls: DjPrint_PutDigitOrBlank
 ; Reads: wSound2WaveLen
@@ -6235,6 +6420,7 @@ DjPrintRow_S2WavePattern_Tbl5D2F::
 
 ; ================================================================================================================
 ; DjPrintRow_S1Modulation
+; Score-sheet row: SOUND I modulation.
 ; -- cross-references, generated from the code --
 ; Reads: wSound1Modulation
 ; Writes: hScratchA, hScratchB, hScratchC
@@ -6254,6 +6440,7 @@ DjPrintRow_S1Modulation::
 
 ; ================================================================================================================
 ; DjPrintRow_S2Modulation
+; Score-sheet row: SOUND II modulation.
 ; -- cross-references, generated from the code --
 ; Reads: wSound2Modulation
 ; Writes: hScratchA, hScratchB, hScratchC
@@ -6273,6 +6460,7 @@ DjPrintRow_S2Modulation::
 
 ; ================================================================================================================
 ; DjPrintRow_S2Modulation_Build
+; Shared tail of the modulation rows: the template, then the numbers and dashes.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPrintRow_S1Modulation, DjPrintRow_S2Modulation
 ; Calls: DjPrint_PutDash, DjPrint_PutNumber2
@@ -6342,6 +6530,7 @@ DjPrintRow_S2Modulation_Tbl5DB0::
 
 ; ================================================================================================================
 ; DjPrintRow_S1Loop
+; Score-sheet row: SOUND I loop length.
 ; -- cross-references, generated from the code --
 ; Reads: wLoopLengths
 ; Writes: hScratchA
@@ -6357,6 +6546,7 @@ DjPrintRow_S1Loop::
 
 ; ================================================================================================================
 ; DjPrintRow_S2Loop
+; Score-sheet row: SOUND II loop length.
 ; -- cross-references, generated from the code --
 ; Reads: wLoopLengths
 ; Writes: hScratchA
@@ -6372,6 +6562,7 @@ DjPrintRow_S2Loop::
 
 ; ================================================================================================================
 ; DjPrintRow_NsLoop
+; Score-sheet row: NOISE loop length.
 ; -- cross-references, generated from the code --
 ; Reads: wNoiseGateLoop
 ; Writes: hScratchA
@@ -6387,6 +6578,7 @@ DjPrintRow_NsLoop::
 
 ; ================================================================================================================
 ; DjPrintRow_NsLoop_Build
+; Shared tail of the loop rows: the template, the step number, then the row rendered.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPrintRow_NsLoop, DjPrintRow_S1Loop, DjPrintRow_S2Loop
 ; Calls: DjPrint_PutNumber2
@@ -6430,6 +6622,7 @@ DjPrintRow_NsLoop_Tbl5DE7::
 
 ; ================================================================================================================
 ; DjPrintRow_Tempo
+; Score-sheet row: the tempo.
 ; -- cross-references, generated from the code --
 ; Calls: DjPrint_PutTempo
 ; Reads: wTempo
@@ -6472,6 +6665,7 @@ DjPrintRow_Tempo_Tbl5E18::
 
 ; ================================================================================================================
 ; DjPrintRow_S2WaveTitle
+; Score-sheet row: the SOUND II wave title.
 ; -- cross-references, generated from the code --
 ; Reads: wPerfPrintRow, wSound2WaveLen
 ; Writes: wPerfPrintRow
@@ -6544,6 +6738,7 @@ DjPrintRow_S2WaveTitle_Tbl5E72::
 
 ; ================================================================================================================
 ; DjPrintRow_S2WaveGraph0
+; Score-sheet row: band 0 of the SOUND II wave graph (ruler, filled columns and bars).
 ; -- cross-references, generated from the code --
 ; Calls: DjPrint_ClearBand, DjPrint_DrawRuler, DjPrint_FillCol, DjPrint_FillRow, DjPrint_PlotBars4
 ; Takes the address of: wBandBuffer, wSound2UserWave
@@ -6599,6 +6794,7 @@ jr_005_5eaf:
 
 ; ================================================================================================================
 ; DjPrintRow_S2WaveGraph1
+; Score-sheet row: band 1 of the SOUND II wave graph.
 ; -- cross-references, generated from the code --
 ; Calls: DjPrint_ClearBand, DjPrint_DrawRuler, DjPrint_FillRow, DjPrint_PlotBars4
 ; Takes the address of: wBandBuffer, wSound2UserWave
@@ -6652,6 +6848,7 @@ jr_005_5ee8:
 
 ; ================================================================================================================
 ; DjPrintRow_S2WaveGraph2
+; Score-sheet row: band 2 of the SOUND II wave graph.
 ; -- cross-references, generated from the code --
 ; Calls: DjPrint_ClearBand, DjPrint_DrawRuler, DjPrint_FillRow, DjPrint_PlotBars4B
 ; Takes the address of: wBandBuffer, wSound2UserWave
@@ -6707,6 +6904,7 @@ jr_005_5f23:
 
 ; ================================================================================================================
 ; DjPrintRow_S2WaveGraph3
+; Score-sheet row: band 3 of the SOUND II wave graph.
 ; -- cross-references, generated from the code --
 ; Calls: DjPrint_ClearBand, DjPrint_DrawRuler, DjPrint_FillCol, DjPrint_PlotBars4B
 ; Takes the address of: wBandBuffer, wSound2UserWave
@@ -6762,6 +6960,7 @@ jr_005_5f5e:
 
 ; ================================================================================================================
 ; DjPrint_ClearBand
+; Clears the 20 x 2 tile band buffer of the score sheet.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1, DjPrintRow_S2WaveGraph2, DjPrintRow_S2WaveGraph3
 ; Takes the address of: wBandBuffer
@@ -6786,6 +6985,7 @@ jr_005_5f68:
 
 ; ================================================================================================================
 ; DjPrint_DrawRuler
+; Draws the ruler marks of a wave-graph band (long and short marks).
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1, DjPrintRow_S2WaveGraph2, DjPrintRow_S2WaveGraph3
 ; Calls: DjPrint_RulerLong, DjPrint_RulerShort
@@ -6807,6 +7007,7 @@ DjPrint_DrawRuler::
 
 ; ================================================================================================================
 ; DjPrint_RulerLong
+; A long ruler mark of the wave graph.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_DrawRuler
 ; ================================================================================================================
@@ -6837,6 +7038,7 @@ jr_005_5f9a:
 
 ; ================================================================================================================
 ; DjPrint_RulerShort
+; A short ruler mark of the wave graph.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_DrawRuler
 ; ================================================================================================================
@@ -6867,6 +7069,7 @@ jr_005_5fad:
 
 ; ================================================================================================================
 ; DjPrint_FillCol
+; Fills a column of the wave graph.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph3
 ; ================================================================================================================
@@ -6890,6 +7093,7 @@ jr_005_5fba:
 
 ; ================================================================================================================
 ; DjPrint_FillRow
+; Fills a row of the wave graph.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1, DjPrintRow_S2WaveGraph2
 ; ================================================================================================================
@@ -6912,6 +7116,7 @@ jr_005_5fc8:
 
 ; ================================================================================================================
 ; DjPrint_PlotBars4
+; Plots four bars of the wave graph (upper bands).
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1
 ; Calls: DjPrint_OrC3
@@ -6965,6 +7170,7 @@ jr_005_5fff:
 
 ; ================================================================================================================
 ; DjPrint_PlotBars4B
+; Plots four bars of the wave graph (lower bands).
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_S2WaveGraph2, DjPrintRow_S2WaveGraph3
 ; Calls: DjPrint_OrC3
@@ -7018,6 +7224,7 @@ jr_005_6032:
 
 ; ================================================================================================================
 ; DjPrint_OrC3
+; ORs C into the three bytes at HL.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_PlotBars4, DjPrint_PlotBars4B
 ; ================================================================================================================
@@ -7048,6 +7255,7 @@ DjPrint_OrC3::
 
 ; ================================================================================================================
 ; DjPrint_PutDash
+; Writes a dash glyph into the row being built.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_NsEnvelope_Build, DjPrintRow_S2Modulation_Build
 ; ================================================================================================================
@@ -7063,6 +7271,7 @@ DjPrint_PutDash::
 
 ; ================================================================================================================
 ; DjPrint_PutDigitOrBlank
+; Writes a digit, or a blank, into the row being built.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_NsEnvelope_Build, DjPrintRow_S2WavePattern
 ; ================================================================================================================
@@ -7088,6 +7297,7 @@ jr_005_6054:
 
 ; ================================================================================================================
 ; DjPrint_PutNumber2
+; Writes a two-digit number into the row being built.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_NsEnvelope_Build, DjPrintRow_NsLoop_Build, DjPrintRow_S2Modulation_Build
 ; ================================================================================================================
@@ -7125,6 +7335,7 @@ jr_005_606d:
 
 ; ================================================================================================================
 ; DjPrint_PutTempo
+; Writes the tempo value into the row being built.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_Tempo
 ; ================================================================================================================
@@ -7182,6 +7393,8 @@ jr_005_609c:
 
 ; ================================================================================================================
 ; DjPrint_RenderTextRow
+; Expands a 20-character row of print glyph codes (HL) into the band at $C200, glyph by glyph (space, digit and
+; special cases); the last step of every row builder.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPrintRow_NsEnvelope_Build, DjPrintRow_NsLoop_Build, DjPrintRow_NsNotes_Build,
 ;     DjPrintRow_S1Duty, DjPrintRow_S2Modulation_Build, DjPrintRow_S2WavePattern, DjPrintRow_S2WaveTitle,
@@ -7197,6 +7410,7 @@ DjPrint_RenderTextRow::
 
 ; ================================================================================================================
 ; DjPrint_RenderTextRow_CharLoop
+; The per-character loop of `DjPrint_RenderTextRow` (B counts the 20 characters).
 ; -- cross-references, generated from the code --
 ; Calls: Gfx_Copy16FromBank10
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7352,6 +7566,7 @@ DjPrint_PutTempo_Tbl615A::
 
 ; ================================================================================================================
 ; DjTitle_LoadPerformerGfx
+; D.J. editor (mode $1F), the start menus: Toggles the double buffer and loads the performer tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State04_PerformanceSetup
 ; Calls: DjTitle_PickGraphicsBank, Mem_CopyFromBank, StockFace_GetGfxPart_Far
@@ -7394,6 +7609,7 @@ DjTitle_LoadPerformerGfx::
 
 ; ================================================================================================================
 ; DjEd_LoadPerformerTiles8D80
+; D.J. editor: the performer's tiles to $8D80.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State07_QuitPanel
 ; Calls: DjTitle_PickGraphicsBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
@@ -7414,6 +7630,8 @@ DjEd_LoadPerformerTiles8D80::
 
 ; ================================================================================================================
 ; Unused_DjEd_LoadPerformerTiles9100
+; Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and
+; `DjEd_LoadPerformerTiles9480`.
 ; -- cross-references, generated from the code --
 ; Calls: DjTitle_PickGraphicsBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
@@ -7435,6 +7653,7 @@ Unused_DjEd_LoadPerformerTiles9100::
 
 ; ================================================================================================================
 ; DjEd_LoadPerformerTiles9480
+; D.J. editor: the performer's tiles to $9480.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance, Mode1F_State07_QuitPanel
 ; Calls: DjTitle_PickGraphicsBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
@@ -7455,6 +7674,7 @@ DjEd_LoadPerformerTiles9480::
 
 ; ================================================================================================================
 ; DjTitle_PickGraphicsBank
+; D.J. editor (mode $1F), the start menus: Bank for the performer set (hidden Game Face set when present).
 ; -- cross-references, generated from the code --
 ; Called by: DjEd_LoadPerformerTiles8D80, DjEd_LoadPerformerTiles9480, DjTitle_LoadPerformerGfx,
 ;     Unused_DjEd_LoadPerformerTiles9100
@@ -7500,6 +7720,7 @@ DjTitle_PickGraphicsBank_Tbl622B::
 
 ; ================================================================================================================
 ; DjEd_SetFieldCursor
+; D.J. editor (mode $1F): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State03_MenuPerformer
 ; Calls: Dj_LoadTune_FromDE_Far, Mem_CopyFromBank
@@ -7588,6 +7809,7 @@ jr_005_627c:
 
 ; ================================================================================================================
 ; DjS1_DrawAllValues
+; D.J. editor, SOUND I page: draws every value.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State09_PageSound1
 ; Calls: DjEd_DrawEnvPeriodDigit, DjEd_DrawLengthDigit, DjEd_DrawLoopDigitsAndPrint, DjEd_DrawModDepthDigits,
@@ -7614,6 +7836,7 @@ DjS1_DrawAllValues::
 
 ; ================================================================================================================
 ; DjS1_DrawModAndLoop
+; D.J. editor, SOUND I page: the modulation and loop values.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State09_PageSound1
 ; Calls: DjEd_DrawLoopDigitsAndPrint, DjEd_DrawModDepthDigits, DjEd_DrawModSpeedDigits
@@ -7633,6 +7856,7 @@ DjS1_DrawModAndLoop::
 
 ; ================================================================================================================
 ; DjS1_Field00_Duty
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 0.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field00_DrawCursor, DjS1_Field00_DrawMarker, DjS1_Field00_Edit, DjS1_Field00_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -7675,6 +7899,8 @@ jr_005_62d8:
 
 ; ================================================================================================================
 ; DjS1_Field00_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $00: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field00_Duty
 ; Calls: Vram_WriteByteSafe
@@ -7704,6 +7930,8 @@ DjS1_Field00_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field00_Edit
+; D.J. editor (mode $1F), SOUND I page, field $00: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field00_Duty
 ; Calls: DjEd_StepValue_Up
@@ -7726,6 +7954,8 @@ DjS1_Field00_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field00_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $00: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field00_Duty
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -7754,6 +7984,8 @@ DjS1_Field00_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field00_DrawMarker
+; D.J. editor (mode $1F), SOUND I page: C from the code: draws the SOUND I duty marker (tile $C9 in the row of
+; wSound1DutyLen).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field00_Duty
 ; Calls: Vram_WriteByteSafe
@@ -7777,6 +8009,7 @@ DjS1_Field00_DrawMarker::
 
 ; ================================================================================================================
 ; DjS1_Field01_EnvDir
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 1.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field01_DrawCursor, DjS1_Field01_Edit, DjS1_Field01_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -7827,6 +8060,8 @@ jr_005_638b:
 
 ; ================================================================================================================
 ; DjS1_Field01_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $01: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field01_EnvDir
 ; Reads: wSound1FieldCursor
@@ -7846,6 +8081,8 @@ DjS1_Field01_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field01_Edit
+; D.J. editor (mode $1F), SOUND I page, field $01: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field01_EnvDir
 ; Calls: DjEd_StepValue_Up, Vram_WriteByteSafe
@@ -7871,6 +8108,8 @@ DjS1_Field01_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field01_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $01: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field01_EnvDir
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -7899,6 +8138,7 @@ DjS1_Field01_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field02_Volume
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 2.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field02_DrawCursor, DjS1_Field02_Edit, DjS1_Field02_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -7947,6 +8187,8 @@ jr_005_6413:
 
 ; ================================================================================================================
 ; DjS1_Field02_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $02: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field02_Volume
 ; Reads: wSound1FieldCursor
@@ -7966,6 +8208,8 @@ DjS1_Field02_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field02_Edit
+; D.J. editor (mode $1F), SOUND I page, field $02: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field02_Volume
 ; Calls: DjEd_StepValue_Right
@@ -7988,6 +8232,8 @@ DjS1_Field02_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field02_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $02: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field02_Volume
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -8011,6 +8257,7 @@ DjS1_Field02_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field03_EnvPeriod
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 3.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field03_DrawCursor, DjS1_Field03_Edit, DjS1_Field03_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -8059,6 +8306,8 @@ jr_005_648a:
 
 ; ================================================================================================================
 ; DjS1_Field03_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $03: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field03_EnvPeriod
 ; Reads: wSound1FieldCursor
@@ -8078,6 +8327,8 @@ DjS1_Field03_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field03_Edit
+; D.J. editor (mode $1F), SOUND I page, field $03: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field03_EnvPeriod
 ; Calls: DjEd_StepValue_Right
@@ -8100,6 +8351,8 @@ DjS1_Field03_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field03_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $03: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field03_EnvPeriod
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -8123,6 +8376,7 @@ DjS1_Field03_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field04_Length
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 4.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field04_DrawCursor, DjS1_Field04_Edit, DjS1_Field04_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -8173,6 +8427,8 @@ jr_005_6505:
 
 ; ================================================================================================================
 ; DjS1_Field04_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $04: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field04_Length
 ; Reads: wSound1FieldCursor
@@ -8192,6 +8448,8 @@ DjS1_Field04_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field04_Edit
+; D.J. editor (mode $1F), SOUND I page, field $04: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field04_Length
 ; Calls: DjEd_StepValue_Right
@@ -8214,6 +8472,8 @@ DjS1_Field04_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field04_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $04: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field04_Length
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -8237,6 +8497,7 @@ DjS1_Field04_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field05_ModDepth
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 5.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field05_DrawCursor, DjS1_Field05_Edit, DjS1_Field05_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -8287,6 +8548,8 @@ jr_005_6580:
 
 ; ================================================================================================================
 ; DjS1_Field05_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $05: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field05_ModDepth
 ; Reads: wSound1FieldCursor
@@ -8306,6 +8569,8 @@ DjS1_Field05_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field05_Edit
+; D.J. editor (mode $1F), SOUND I page, field $05: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field05_ModDepth
 ; Calls: DjEd_StepValue_Right
@@ -8324,6 +8589,8 @@ DjS1_Field05_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field05_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $05: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field05_ModDepth
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -8347,6 +8614,7 @@ DjS1_Field05_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field06_ModSpeed
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 6.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field06_DrawCursor, DjS1_Field06_Edit, DjS1_Field06_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -8395,6 +8663,8 @@ jr_005_65f4:
 
 ; ================================================================================================================
 ; DjS1_Field06_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $06: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field06_ModSpeed
 ; Reads: wSound1FieldCursor
@@ -8414,6 +8684,8 @@ DjS1_Field06_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field06_Edit
+; D.J. editor (mode $1F), SOUND I page, field $06: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field06_ModSpeed
 ; Calls: DjEd_StepValue_Right
@@ -8432,6 +8704,8 @@ DjS1_Field06_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field06_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $06: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field06_ModSpeed
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -8455,6 +8729,7 @@ DjS1_Field06_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field07_ModMode
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 7.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field07_DrawCursor, DjS1_Field07_DrawMarker, DjS1_Field07_Edit, DjS1_Field07_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -8495,6 +8770,8 @@ jr_005_665a:
 
 ; ================================================================================================================
 ; DjS1_Field07_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $07: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field07_ModMode
 ; Calls: Vram_WriteByteSafe
@@ -8524,6 +8801,8 @@ DjS1_Field07_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field07_Edit
+; D.J. editor (mode $1F), SOUND I page, field $07: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field07_ModMode
 ; Calls: DjEd_StepValue_Up
@@ -8542,6 +8821,8 @@ DjS1_Field07_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field07_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $07: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field07_ModMode
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -8570,6 +8851,7 @@ DjS1_Field07_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field07_DrawMarker
+; D.J. editor (mode $1F), SOUND I page: C from the code: draws the marker of SOUND I field 7 (modulation mode).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field07_ModMode
 ; Calls: Vram_WriteByteSafe
@@ -8593,6 +8875,7 @@ DjS1_Field07_DrawMarker::
 
 ; ================================================================================================================
 ; DjS1_Field08_LoopLength
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 8.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawLoopBar, DjS1_Field08_DrawCursor, DjS1_Field08_Edit, DjS1_Field08_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -8632,6 +8915,8 @@ jr_005_66fa:
 
 ; ================================================================================================================
 ; DjS1_Field08_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $08: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field08_LoopLength
 ; Reads: wSound1FieldCursor
@@ -8651,6 +8936,8 @@ DjS1_Field08_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field08_Edit
+; D.J. editor (mode $1F), SOUND I page, field $08: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field08_LoopLength
 ; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right
@@ -8673,6 +8960,8 @@ DjS1_Field08_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field08_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $08: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field08_LoopLength
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -8696,6 +8985,7 @@ DjS1_Field08_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field09_NoteGrid
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 9.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field09_DrawCursor, DjS1_Field09_Edit, DjS1_Field09_SyncCursor
 ; Reads: hKeysNew
@@ -8742,6 +9032,8 @@ jr_005_677b:
 
 ; ================================================================================================================
 ; DjS1_Field09_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $09: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field09_NoteGrid
 ; Reads: wSound1FieldCursor
@@ -8761,6 +9053,8 @@ DjS1_Field09_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field09_Edit
+; D.J. editor (mode $1F), SOUND I page, field $09: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field09_NoteGrid
 ; Calls: DjEd_DrawNoteRowOffset, DjEd_StepLeftRight
@@ -8794,6 +9088,8 @@ DjS1_Field09_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field09_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $09: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field09_NoteGrid
 ; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteMarker, DjEd_DrawNoteStepCursor,
@@ -8836,6 +9132,7 @@ jr_005_67dd:
 
 ; ================================================================================================================
 ; DjS1_Field0A_NoteEdit
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 10.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field0A_DrawCursor, DjS1_Field0A_DrawMarker, DjS1_Field0A_Edit, DjS1_Field0A_SyncCursor
 ; Reads: hKeysHeld
@@ -8861,6 +9158,8 @@ DjS1_Field0A_NoteEdit::
 
 ; ================================================================================================================
 ; DjS1_Field0A_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $0A: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field0A_NoteEdit
 ; Reads: wSound1FieldCursor
@@ -8880,6 +9179,8 @@ DjS1_Field0A_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field0A_Edit
+; D.J. editor (mode $1F), SOUND I page, field $0A: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field0A_NoteEdit
 ; Calls: DjEd_StepLeftRight, DjS1_Field0A_DrawMarker
@@ -8909,6 +9210,8 @@ DjS1_Field0A_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field0A_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $0A: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field0A_NoteEdit
 ; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor,
@@ -8948,6 +9251,7 @@ DjS1_Field0A_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field0A_DrawMarker
+; D.J. editor (mode $1F), SOUND I page: C from the code: draws the marker of SOUND I field 10 (note edit).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field0A_Edit, DjS1_Field0A_NoteEdit
 ; Calls: DjEd_DrawNoteRowOffset
@@ -8966,6 +9270,7 @@ DjS1_Field0A_DrawMarker::
 
 ; ================================================================================================================
 ; DjS1_Field0B_StereoEdit
+; D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 11.
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field0B_DrawCursor, DjS1_Field0B_Edit, DjS1_Field0B_SyncCursor
 ; Reads: hKeysHeld
@@ -8990,6 +9295,8 @@ DjS1_Field0B_StereoEdit::
 
 ; ================================================================================================================
 ; DjS1_Field0B_SyncCursor
+; D.J. editor (mode $1F), SOUND I page, field $0B: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field0B_StereoEdit
 ; Reads: wSound1FieldCursor, wSound1NoteCursor
@@ -9018,6 +9325,8 @@ DjS1_Field0B_SyncCursor::
 
 ; ================================================================================================================
 ; DjS1_Field0B_Edit
+; D.J. editor (mode $1F), SOUND I page, field $0B: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field0B_StereoEdit
 ; Calls: DjEd_StepLeftRight
@@ -9044,6 +9353,8 @@ DjS1_Field0B_Edit::
 
 ; ================================================================================================================
 ; DjS1_Field0B_DrawCursor
+; D.J. editor (mode $1F), SOUND I page, field $0B: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field0B_StereoEdit
 ; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteStepCursor, Oam_AddMeta_B01_5D2B
@@ -9082,6 +9393,7 @@ DjS1_Field0B_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_DrawValueRow
+; D.J. editor (mode $1F), SOUND II page: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State09_PageSound1
 ; Calls: DjEd_DrawLoopBar, DjEd_StepAndDrawPlayCursor
@@ -9111,6 +9423,7 @@ DjS2_DrawValueRow::
 
 ; ================================================================================================================
 ; DjS2_RedrawWaveGraphStep
+; D.J. editor, SOUND II page: one step of the wave graph redraw.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0A_PageSound2
 ; Calls: DjEd_DrawLoopDigitsAndPrint, DjEd_DrawModDepthDigits, DjEd_DrawModSpeedDigits, Oam_AddMeta_B01_5D2B
@@ -9147,6 +9460,7 @@ jr_005_692f:
 
 ; ================================================================================================================
 ; DjS2_DrawAllValues
+; D.J. editor, SOUND II page: draws every value.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0A_PageSound2
 ; Calls: DjEd_DrawLoopDigitsAndPrint
@@ -9163,6 +9477,7 @@ DjS2_DrawAllValues::
 
 ; ================================================================================================================
 ; DjS2_Field00_WavePattern
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 0.
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field00_DrawCursor, DjS2_Field00_DrawMarker, DjS2_Field00_Edit, DjS2_Field00_SyncCursor
 ; Reads: hKeysHeld, hKeysNew, wSound2FieldCursor, wSound2WaveLen
@@ -9221,6 +9536,8 @@ jr_005_699c:
 
 ; ================================================================================================================
 ; DjS2_Field00_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $00: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field00_WavePattern
 ; Calls: DjS2_WaveRedrawStart, DjSnd_BuildWaveStaging, Vram_WriteByteSafe
@@ -9255,6 +9572,8 @@ DjS2_Field00_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field00_Edit
+; D.J. editor (mode $1F), SOUND II page, field $00: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field00_WavePattern
 ; Calls: DjEd_StepValue_Up, DjS2_WaveRedrawStart, DjSnd_BuildWaveStaging
@@ -9279,6 +9598,8 @@ DjS2_Field00_Edit::
 
 ; ================================================================================================================
 ; DjS2_Field00_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $00: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field00_WavePattern
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -9326,6 +9647,7 @@ jr_005_6a26:
 
 ; ================================================================================================================
 ; DjS2_Field00_DrawMarker
+; D.J. editor (mode $1F), SOUND II page: Wave pattern marker tile $CB.
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field00_WavePattern
 ; Calls: Vram_WriteByteSafe
@@ -9348,6 +9670,7 @@ DjS2_Field00_DrawMarker::
 
 ; ================================================================================================================
 ; DjS2_Field01_WaveGrid
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 1.
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field01_DrawCursor, DjS2_Field01_DrawMarker, DjS2_Field01_Edit, DjS2_Field01_SyncCursor
 ; Reads: hKeysHeld, wSound2WaveCursor
@@ -9379,6 +9702,8 @@ jr_005_6a66:
 
 ; ================================================================================================================
 ; DjS2_Field01_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $01: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field01_WaveGrid
 ; Calls: DjS2_WaveRedrawStart, Vram_WriteByteSafe
@@ -9406,6 +9731,8 @@ DjS2_Field01_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field01_Edit
+; D.J. editor (mode $1F), SOUND II page, field $01: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field01_WaveGrid
 ; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right, DjS2_WaveGraphColumn
@@ -9449,6 +9776,8 @@ jr_005_6a9c:
 
 ; ================================================================================================================
 ; DjS2_Field01_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $01: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field01_WaveGrid
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -9476,6 +9805,8 @@ DjS2_Field01_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field01_DrawMarker
+; D.J. editor (mode $1F), SOUND II page: C from the code: draws the cursor of SOUND II field 1
+; (DjEd_DrawFieldCursor $A1 at $051C).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field01_WaveGrid
 ; Calls: DjEd_DrawFieldCursor
@@ -9492,6 +9823,7 @@ DjS2_Field01_DrawMarker::
 
 ; ================================================================================================================
 ; DjS2_Field02_Length
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 2.
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field02_DrawCursor, DjS2_Field02_Edit, DjS2_Field02_SyncCursor
 ; Reads: hKeysNew, wSound2FieldCursor
@@ -9544,6 +9876,8 @@ jr_005_6b15:
 
 ; ================================================================================================================
 ; DjS2_Field02_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $02: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field02_Length
 ; Reads: wSound2FieldCursor
@@ -9561,6 +9895,8 @@ DjS2_Field02_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field02_Edit
+; D.J. editor (mode $1F), SOUND II page, field $02: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field02_Length
 ; Calls: DjEd_StepValue_Right
@@ -9583,6 +9919,8 @@ DjS2_Field02_Edit::
 
 ; ================================================================================================================
 ; DjS2_Field02_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $02: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field02_Length
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -9606,6 +9944,7 @@ DjS2_Field02_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field03_ModDepth
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 3.
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field03_DrawCursor, DjS2_Field03_Edit, DjS2_Field03_SyncCursor
 ; Reads: hKeysNew, wSound2FieldCursor
@@ -9656,6 +9995,8 @@ jr_005_6b8f:
 
 ; ================================================================================================================
 ; DjS2_Field03_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $03: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field03_ModDepth
 ; Reads: wSound2FieldCursor
@@ -9677,6 +10018,8 @@ DjS2_Field03_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field03_Edit
+; D.J. editor (mode $1F), SOUND II page, field $03: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field03_ModDepth
 ; Calls: DjEd_StepValue_Right
@@ -9695,6 +10038,8 @@ DjS2_Field03_Edit::
 
 ; ================================================================================================================
 ; DjS2_Field03_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $03: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field03_ModDepth
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -9718,6 +10063,7 @@ DjS2_Field03_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field04_ModSpeed
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 4.
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field04_DrawCursor, DjS2_Field04_Edit, DjS2_Field04_SyncCursor
 ; Reads: hKeysNew, wSound2FieldCursor
@@ -9766,6 +10112,8 @@ jr_005_6c06:
 
 ; ================================================================================================================
 ; DjS2_Field04_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $04: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field04_ModSpeed
 ; Reads: wSound2FieldCursor
@@ -9787,6 +10135,8 @@ DjS2_Field04_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field04_Edit
+; D.J. editor (mode $1F), SOUND II page, field $04: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field04_ModSpeed
 ; Calls: DjEd_StepValue_Right
@@ -9805,6 +10155,8 @@ DjS2_Field04_Edit::
 
 ; ================================================================================================================
 ; DjS2_Field04_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $04: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field04_ModSpeed
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -9828,6 +10180,7 @@ DjS2_Field04_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field05_ModMode
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 5.
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field05_DrawCursor, DjS2_Field05_DrawMarker, DjS2_Field05_Edit, DjS2_Field05_SyncCursor
 ; Reads: hKeysNew, wSound2FieldCursor
@@ -9868,6 +10221,8 @@ jr_005_6c6f:
 
 ; ================================================================================================================
 ; DjS2_Field05_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $05: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field05_ModMode
 ; Calls: Vram_WriteByteSafe
@@ -9899,6 +10254,8 @@ DjS2_Field05_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field05_Edit
+; D.J. editor (mode $1F), SOUND II page, field $05: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field05_ModMode
 ; Calls: DjEd_StepValue_Up
@@ -9917,6 +10274,8 @@ DjS2_Field05_Edit::
 
 ; ================================================================================================================
 ; DjS2_Field05_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $05: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field05_ModMode
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -9945,6 +10304,7 @@ DjS2_Field05_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field05_DrawMarker
+; D.J. editor (mode $1F), SOUND II page: C from the code: draws the marker of SOUND II field 5 (modulation mode).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field05_ModMode
 ; Calls: Vram_WriteByteSafe
@@ -9968,6 +10328,7 @@ DjS2_Field05_DrawMarker::
 
 ; ================================================================================================================
 ; DjS2_Field06_LoopLength
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 6.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawLoopBar, DjS2_Field06_DrawCursor, DjS2_Field06_Edit, DjS2_Field06_SyncCursor
 ; Reads: hKeysNew, wSound2FieldCursor
@@ -10007,6 +10368,8 @@ jr_005_6d12:
 
 ; ================================================================================================================
 ; DjS2_Field06_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $06: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field06_LoopLength
 ; Reads: wSound2FieldCursor
@@ -10026,6 +10389,8 @@ DjS2_Field06_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field06_Edit
+; D.J. editor (mode $1F), SOUND II page, field $06: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field06_LoopLength
 ; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right
@@ -10048,6 +10413,8 @@ DjS2_Field06_Edit::
 
 ; ================================================================================================================
 ; DjS2_Field06_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $06: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field06_LoopLength
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -10071,6 +10438,7 @@ DjS2_Field06_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field07_NoteGrid
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 7.
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field07_DrawCursor, DjS2_Field07_Edit, DjS2_Field07_SyncCursor
 ; Reads: hKeysNew
@@ -10117,6 +10485,8 @@ jr_005_6d93:
 
 ; ================================================================================================================
 ; DjS2_Field07_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $07: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field07_NoteGrid
 ; Reads: wSound2FieldCursor
@@ -10136,6 +10506,8 @@ DjS2_Field07_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field07_Edit
+; D.J. editor (mode $1F), SOUND II page, field $07: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field07_NoteGrid
 ; Calls: DjEd_DrawNoteRowOffset, DjEd_StepLeftRight
@@ -10169,6 +10541,8 @@ DjS2_Field07_Edit::
 
 ; ================================================================================================================
 ; DjS2_Field07_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $07: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field07_NoteGrid
 ; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteMarker, DjEd_DrawNoteStepCursor,
@@ -10211,6 +10585,7 @@ jr_005_6df5:
 
 ; ================================================================================================================
 ; DjS2_Field08_NoteEdit
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 8.
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field08_DrawCursor, DjS2_Field08_DrawMarker, DjS2_Field08_Edit, DjS2_Field08_SyncCursor
 ; Reads: hKeysHeld
@@ -10236,6 +10611,8 @@ DjS2_Field08_NoteEdit::
 
 ; ================================================================================================================
 ; DjS2_Field08_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $08: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field08_NoteEdit
 ; Reads: wSound2FieldCursor
@@ -10255,6 +10632,8 @@ DjS2_Field08_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field08_Edit
+; D.J. editor (mode $1F), SOUND II page, field $08: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field08_NoteEdit
 ; Calls: DjEd_StepLeftRight, DjS2_Field08_DrawMarker
@@ -10284,6 +10663,8 @@ DjS2_Field08_Edit::
 
 ; ================================================================================================================
 ; DjS2_Field08_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $08: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field08_NoteEdit
 ; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor,
@@ -10323,6 +10704,7 @@ DjS2_Field08_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field08_DrawMarker
+; D.J. editor (mode $1F), SOUND II page: C from the code: draws the marker of SOUND II field 8 (note edit).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field08_Edit, DjS2_Field08_NoteEdit
 ; Calls: DjEd_DrawNoteRowOffset
@@ -10341,6 +10723,7 @@ DjS2_Field08_DrawMarker::
 
 ; ================================================================================================================
 ; DjS2_Field09_StereoEdit
+; D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 9.
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field09_DrawCursor, DjS2_Field09_Edit, DjS2_Field09_SyncCursor
 ; Reads: hKeysHeld
@@ -10365,6 +10748,8 @@ DjS2_Field09_StereoEdit::
 
 ; ================================================================================================================
 ; DjS2_Field09_SyncCursor
+; D.J. editor (mode $1F), SOUND II page, field $09: moves the page cursor onto the field (one of three handlers
+; per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field09_StereoEdit
 ; Reads: wSound2FieldCursor, wSound2NoteCursor
@@ -10393,6 +10778,8 @@ DjS2_Field09_SyncCursor::
 
 ; ================================================================================================================
 ; DjS2_Field09_Edit
+; D.J. editor (mode $1F), SOUND II page, field $09: edits the field value with the keys and redraws it (one of
+; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field09_StereoEdit
 ; Calls: DjEd_StepLeftRight
@@ -10419,6 +10806,8 @@ DjS2_Field09_Edit::
 
 ; ================================================================================================================
 ; DjS2_Field09_DrawCursor
+; D.J. editor (mode $1F), SOUND II page, field $09: draws the cursor on the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field09_StereoEdit
 ; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteStepCursor, Oam_AddMeta_B01_5D2B
@@ -10457,6 +10846,7 @@ DjS2_Field09_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_WaveRedrawTick
+; D.J. editor, SOUND II page: the frame tick of the wave redraw.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0A_PageSound2
 ; Calls: DjEd_DrawLoopBar, DjEd_StepAndDrawPlayCursor
@@ -10485,6 +10875,7 @@ DjS2_WaveRedrawTick::
 
 ; ================================================================================================================
 ; DjS2_WaveRedrawStart
+; D.J. editor, SOUND II page: starts the wave redraw.
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field00_Edit, DjS2_Field00_SyncCursor, DjS2_Field01_SyncCursor
 ; Writes: wWaveGraphPhase
@@ -10499,6 +10890,7 @@ DjS2_WaveRedrawStart::
 
 ; ================================================================================================================
 ; DjS2_WaveRedrawColumns
+; D.J. editor (mode $1F), SOUND II page: 8 columns per frame.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0A_PageSound2
 ; Calls: DjS2_WaveGraphColumn
@@ -10538,6 +10930,7 @@ jr_005_6f5a:
 
 ; ================================================================================================================
 ; DjS2_WaveGraphColumn
+; D.J. editor (mode $1F), SOUND II page: Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field01_Edit, DjS2_WaveRedrawColumns
 ; Takes the address of: wLevelTileStaging
@@ -10563,6 +10956,8 @@ DjS2_WaveGraphColumn::
 
 ; ================================================================================================================
 ; DjS2_WaveGraphColumn_RowLoop
+; D.J. editor (mode $1F), SOUND II page: Per-row loop top of one wave-graph column (B counts down, bit 3 of B
+; selects the compare direction).
 ; -- cross-references, generated from the code --
 ; Writes: wWaveRedrawCountdown
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -10665,6 +11060,7 @@ DjS2_WaveGraphColumn_Tbl6FC9::
 
 ; ================================================================================================================
 ; DjS2_WaveGraphToVram
+; D.J. editor (mode $1F), SOUND II page: Copies the wave graph to VRAM $9200 / $9300.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0A_PageSound2
 ; Calls: Vram_CopyFromBank
@@ -10715,6 +11111,7 @@ jr_005_6ff5:
 
 ; ================================================================================================================
 ; DjNs_DrawAllValues
+; D.J. editor, NOISE page: draws every value.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0B_PageNoise
 ; Calls: DjEd_DrawEnvPeriodDigit, DjEd_DrawLengthDigit, DjEd_DrawLoopDigitsAndPrint, DjEd_DrawVolumeDigits
@@ -10736,6 +11133,7 @@ DjNs_DrawAllValues::
 
 ; ================================================================================================================
 ; DjNs_Field00_EnvDir
+; D.J. editor (mode $1F), NOISE page: Handler of the DjNs field cursor value 0.
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field00_DrawCursor, DjNs_Field00_Edit, DjNs_Field00_SyncCursor
 ; Reads: hKeysNew, wNoiseFieldCursor
@@ -10774,6 +11172,8 @@ jr_005_704a:
 
 ; ================================================================================================================
 ; DjNs_Field00_SyncCursor
+; D.J. editor (mode $1F), NOISE page, field $00: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field00_EnvDir
 ; Reads: wNoiseFieldCursor
@@ -10793,6 +11193,8 @@ DjNs_Field00_SyncCursor::
 
 ; ================================================================================================================
 ; DjNs_Field00_Edit
+; D.J. editor (mode $1F), NOISE page, field $00: edits the field value with the keys and redraws it (one of three
+; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field00_EnvDir
 ; Calls: DjEd_StepValue_Up, Vram_WriteByteSafe
@@ -10818,6 +11220,8 @@ DjNs_Field00_Edit::
 
 ; ================================================================================================================
 ; DjNs_Field00_DrawCursor
+; D.J. editor (mode $1F), NOISE page, field $00: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field00_EnvDir
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -10846,6 +11250,7 @@ DjNs_Field00_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field01_Volume
+; D.J. editor (mode $1F), NOISE page: Handler of the DjNs field cursor value 1.
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field01_DrawCursor, DjNs_Field01_Edit, DjNs_Field01_SyncCursor
 ; Reads: hKeysNew, wNoiseFieldCursor
@@ -10894,6 +11299,8 @@ jr_005_70d2:
 
 ; ================================================================================================================
 ; DjNs_Field01_SyncCursor
+; D.J. editor (mode $1F), NOISE page, field $01: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field01_Volume
 ; Reads: wNoiseFieldCursor
@@ -10913,6 +11320,8 @@ DjNs_Field01_SyncCursor::
 
 ; ================================================================================================================
 ; DjNs_Field01_Edit
+; D.J. editor (mode $1F), NOISE page, field $01: edits the field value with the keys and redraws it (one of three
+; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field01_Volume
 ; Calls: DjEd_StepValue_Right
@@ -10935,6 +11344,8 @@ DjNs_Field01_Edit::
 
 ; ================================================================================================================
 ; DjNs_Field01_DrawCursor
+; D.J. editor (mode $1F), NOISE page, field $01: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field01_Volume
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -10958,6 +11369,7 @@ DjNs_Field01_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field02_EnvPeriod
+; D.J. editor (mode $1F), NOISE page: Handler of the DjNs field cursor value 2.
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field02_DrawCursor, DjNs_Field02_Edit, DjNs_Field02_SyncCursor
 ; Reads: hKeysNew, wNoiseFieldCursor
@@ -11006,6 +11418,8 @@ jr_005_7149:
 
 ; ================================================================================================================
 ; DjNs_Field02_SyncCursor
+; D.J. editor (mode $1F), NOISE page, field $02: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field02_EnvPeriod
 ; Reads: wNoiseFieldCursor
@@ -11027,6 +11441,8 @@ DjNs_Field02_SyncCursor::
 
 ; ================================================================================================================
 ; DjNs_Field02_Edit
+; D.J. editor (mode $1F), NOISE page, field $02: edits the field value with the keys and redraws it (one of three
+; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field02_EnvPeriod
 ; Calls: DjEd_StepValue_Right
@@ -11049,6 +11465,8 @@ DjNs_Field02_Edit::
 
 ; ================================================================================================================
 ; DjNs_Field02_DrawCursor
+; D.J. editor (mode $1F), NOISE page, field $02: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field02_EnvPeriod
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -11072,6 +11490,7 @@ DjNs_Field02_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field03_Gate
+; D.J. editor (mode $1F), NOISE page: Handler of the DjNs field cursor value 3.
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field03_DrawCursor, DjNs_Field03_Edit, DjNs_Field03_SyncCursor
 ; Reads: hKeysNew, wNoiseFieldCursor
@@ -11110,6 +11529,8 @@ jr_005_71b2:
 
 ; ================================================================================================================
 ; DjNs_Field03_SyncCursor
+; D.J. editor (mode $1F), NOISE page, field $03: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field03_Gate
 ; Reads: wNoiseFieldCursor
@@ -11131,6 +11552,8 @@ DjNs_Field03_SyncCursor::
 
 ; ================================================================================================================
 ; DjNs_Field03_Edit
+; D.J. editor (mode $1F), NOISE page, field $03: edits the field value with the keys and redraws it (one of three
+; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field03_Gate
 ; Calls: DjEd_StepValue_Right
@@ -11153,6 +11576,8 @@ DjNs_Field03_Edit::
 
 ; ================================================================================================================
 ; DjNs_Field03_DrawCursor
+; D.J. editor (mode $1F), NOISE page, field $03: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field03_Gate
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -11176,6 +11601,7 @@ DjNs_Field03_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field04_LoopLength
+; D.J. editor (mode $1F), NOISE page: Handler of the DjNs field cursor value 4.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawLoopBar, DjEd_DrawLoopBarNoise, DjNs_Field04_DrawCursor, DjNs_Field04_Edit,
 ;     DjNs_Field04_SyncCursor
@@ -11217,6 +11643,8 @@ jr_005_7220:
 
 ; ================================================================================================================
 ; DjNs_Field04_SyncCursor
+; D.J. editor (mode $1F), NOISE page, field $04: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field04_LoopLength
 ; Reads: wNoiseFieldCursor
@@ -11236,6 +11664,8 @@ DjNs_Field04_SyncCursor::
 
 ; ================================================================================================================
 ; DjNs_Field04_Edit
+; D.J. editor (mode $1F), NOISE page, field $04: edits the field value with the keys and redraws it (one of three
+; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field04_LoopLength
 ; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right
@@ -11258,6 +11688,8 @@ DjNs_Field04_Edit::
 
 ; ================================================================================================================
 ; DjNs_Field04_DrawCursor
+; D.J. editor (mode $1F), NOISE page, field $04: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field04_LoopLength
 ; Calls: DjEd_DrawFieldCursor, Oam_AddMeta_B01_5D2B
@@ -11281,6 +11713,7 @@ DjNs_Field04_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field05_NoteGrid
+; D.J. editor (mode $1F), NOISE page: Handler of the DjNs field cursor value 5.
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field05_DrawCursor, DjNs_Field05_Edit, DjNs_Field05_SyncCursor
 ; Reads: hKeysNew
@@ -11327,6 +11760,8 @@ jr_005_72a4:
 
 ; ================================================================================================================
 ; DjNs_Field05_SyncCursor
+; D.J. editor (mode $1F), NOISE page, field $05: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_NoteGrid
 ; Reads: wNoiseFieldCursor
@@ -11346,6 +11781,8 @@ DjNs_Field05_SyncCursor::
 
 ; ================================================================================================================
 ; DjNs_Field05_Edit
+; D.J. editor (mode $1F), NOISE page, field $05: edits the field value with the keys and redraws it (one of three
+; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_NoteGrid
 ; Calls: DjEd_DrawNoteRowOffset, DjEd_StepLeftRight
@@ -11379,6 +11816,8 @@ DjNs_Field05_Edit::
 
 ; ================================================================================================================
 ; DjNs_Field05_DrawCursor
+; D.J. editor (mode $1F), NOISE page, field $05: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_NoteGrid
 ; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteMarker, DjEd_DrawNoteStepCursor,
@@ -11425,6 +11864,7 @@ jr_005_7306:
 
 ; ================================================================================================================
 ; DjNs_Field06_NoteEdit
+; D.J. editor (mode $1F), NOISE page: Handler of the DjNs field cursor value 6.
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field06_DrawCursor, DjNs_Field06_DrawMarker, DjNs_Field06_Edit, DjNs_Field06_SyncCursor
 ; Reads: hKeysHeld
@@ -11450,6 +11890,8 @@ DjNs_Field06_NoteEdit::
 
 ; ================================================================================================================
 ; DjNs_Field06_SyncCursor
+; D.J. editor (mode $1F), NOISE page, field $06: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field06_NoteEdit
 ; Reads: wNoiseFieldCursor
@@ -11469,6 +11911,8 @@ DjNs_Field06_SyncCursor::
 
 ; ================================================================================================================
 ; DjNs_Field06_Edit
+; D.J. editor (mode $1F), NOISE page, field $06: edits the field value with the keys and redraws it (one of three
+; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field06_NoteEdit
 ; Calls: DjEd_StepLeftRight, DjEd_StepUpDown, DjNs_Field06_DrawMarker
@@ -11522,6 +11966,8 @@ jr_005_736e:
 
 ; ================================================================================================================
 ; DjNs_Field06_DrawCursor
+; D.J. editor (mode $1F), NOISE page, field $06: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field06_NoteEdit
 ; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor,
@@ -11565,6 +12011,7 @@ DjNs_Field06_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field06_DrawMarker
+; D.J. editor (mode $1F), NOISE page: C from the code: draws the marker of NOISE field 6 (note edit).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field06_Edit, DjNs_Field06_NoteEdit
 ; Calls: DjEd_DrawNoteRowOffset
@@ -11583,6 +12030,7 @@ DjNs_Field06_DrawMarker::
 
 ; ================================================================================================================
 ; DjNs_Field07_StereoEdit
+; D.J. editor (mode $1F), NOISE page: Handler of the DjNs field cursor value 7.
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field07_DrawCursor, DjNs_Field07_Edit, DjNs_Field07_SyncCursor
 ; Reads: hKeysHeld
@@ -11607,6 +12055,8 @@ DjNs_Field07_StereoEdit::
 
 ; ================================================================================================================
 ; DjNs_Field07_SyncCursor
+; D.J. editor (mode $1F), NOISE page, field $07: moves the page cursor onto the field (one of three handlers per
+; field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field07_StereoEdit
 ; Reads: wNoiseFieldCursor, wNoiseNoteCursor
@@ -11635,6 +12085,8 @@ DjNs_Field07_SyncCursor::
 
 ; ================================================================================================================
 ; DjNs_Field07_Edit
+; D.J. editor (mode $1F), NOISE page, field $07: edits the field value with the keys and redraws it (one of three
+; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field07_StereoEdit
 ; Calls: DjEd_StepLeftRight
@@ -11666,6 +12118,8 @@ DjNs_Field07_Edit::
 
 ; ================================================================================================================
 ; DjNs_Field07_DrawCursor
+; D.J. editor (mode $1F), NOISE page, field $07: draws the cursor on the field (one of three handlers per field,
+; from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field07_StereoEdit
 ; Calls: DjEd_DrawFieldCursor, DjEd_DrawNoteColumn, DjEd_DrawNoteStepCursor, DjEd_DrawWidthFlag,
@@ -11714,6 +12168,7 @@ DjNs_Field07_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_DrawPlayCursor
+; D.J. editor, NOISE page: the play cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State0B_PageNoise
 ; Calls: DjEd_DrawLoopBar, DjEd_DrawLoopBarNoise, DjEd_StepAndDrawPlayCursor
@@ -11743,6 +12198,8 @@ DjNs_DrawPlayCursor::
 
 ; ================================================================================================================
 ; Mode20_Ball
+; Mode $20, BALL (a juggling game of the PLAY menu): the menu, the game with its demo, pause and game over, the
+; result. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -11778,6 +12235,7 @@ Mode20_StateTable::
 
 ; ================================================================================================================
 ; Mode20_State00_MenuInit
+; BALL state 0: the character and music menu.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawMenuBall, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn
 ; Reads: wGamefacePresent
@@ -11823,6 +12281,7 @@ jr_005_74ed:
 
 ; ================================================================================================================
 ; Mode20_State01_Menu
+; BALL state 1: the menu.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawMenuBall, Ball_MenuAnimA, Ball_MenuAnimate, Ball_MenuBlinkSelection, Ball_MenuDrawCursor,
 ;     Ball_MenuInput
@@ -11869,6 +12328,7 @@ jr_005_7574:
 
 ; ================================================================================================================
 ; Ball_MenuInput
+; BALL menu: the keys.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State01_Menu
 ; Calls: Ball_MenuLoadRow
@@ -11936,6 +12396,7 @@ jr_005_75d2:
 
 ; ================================================================================================================
 ; Ball_MenuDrawCursor
+; BALL menu: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State01_Menu
 ; Calls: Oam_AddMeta_B02_52D4
@@ -11986,6 +12447,7 @@ Ball_MenuDrawCursor_Tbl7602::
 
 ; ================================================================================================================
 ; Ball_MenuAnimate
+; BALL menu: the animations.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State01_Menu
 ; Calls: Ball_MenuAnimB, Ball_MenuAnimC
@@ -12001,6 +12463,7 @@ Ball_MenuAnimate::
 
 ; ================================================================================================================
 ; Ball_MenuAnimB
+; BALL menu: animation B.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_MenuAnimate
 ; Calls: Oam_AddMeta_B02_52D4
@@ -12086,6 +12549,7 @@ Ball_MenuAnimB_Tbl765E::
 
 ; ================================================================================================================
 ; Ball_MenuAnimC
+; BALL menu: animation C.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_MenuAnimate
 ; Calls: Oam_AddMeta_B02_52D4
@@ -12171,6 +12635,7 @@ Ball_MenuAnimC_Tbl76AB::
 
 ; ================================================================================================================
 ; Ball_MenuAnimA
+; BALL menu: animation A.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State01_Menu
 ; Calls: Oam_AddMeta_B02_52D4
@@ -12245,6 +12710,7 @@ Ball_MenuAnimA_Tbl76EA::
 
 ; ================================================================================================================
 ; Ball_DrawMenuBall
+; BALL menu: the ball sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_MenuBlinkSelection, Mode20_State00_MenuInit, Mode20_State01_Menu
 ; Calls: Oam_AddMeta_B02_52D4
@@ -12261,6 +12727,7 @@ Ball_DrawMenuBall::
 
 ; ================================================================================================================
 ; Ball_MenuBlinkSelection
+; BALL menu: blinks the selection.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State01_Menu
 ; Calls: Ball_DrawMenuBall, Oam_HideUnused
@@ -12309,6 +12776,7 @@ jr_005_770f:
 
 ; ================================================================================================================
 ; Ball_MenuLoadRow
+; BALL (mode $20): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_MenuInput
 ; Calls: Vram_CopyFromBank
@@ -12333,6 +12801,7 @@ jr_005_773c:
 
 ; ================================================================================================================
 ; Mode20_State02_GameSetup
+; BALL state 2: loads the game screen, the character and the counters.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud, Ball_LoadCharacterGfx, Counters_Load_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank
 ; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxBand1, hScxBand2, hScxShadow, hScyBand1, hScyBand2 (+ 4
@@ -12384,6 +12853,7 @@ Mode20_State02_GameSetup::
 
 ; ================================================================================================================
 ; Mode20_State03_GameStart
+; BALL state 3: resets the game and draws the score.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud, Ball_DrawScore, Ball_LoadGfx8D80, Ball_ResetGame, Pal_FadeIn, Snd_PlayFromList
 ; Reads: wPickMusic
@@ -12420,6 +12890,7 @@ Mode20_State03_GameStart_Tbl77F2::
 
 ; ================================================================================================================
 ; Mode20_State04_Play
+; BALL state 4: one frame of play: animation, collisions, drawing.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_Animate, Ball_Collide, Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer, Ball_PlayerInput,
 ;     Ball_PoseScroll, Ball_ScrollBg (+ 2 more)
@@ -12452,6 +12923,7 @@ Mode20_State04_Play::
 
 ; ================================================================================================================
 ; Mode20_State05_PlayDemo
+; BALL state 5: the demo, with the input of the autopilot.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_Animate, Ball_Collide, Ball_DemoInput, Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer,
 ;     Ball_PlayerInput, Ball_PoseScroll (+ 3 more)
@@ -12493,6 +12965,7 @@ jr_005_7863:
 
 ; ================================================================================================================
 ; Mode20_State06_GameOver
+; BALL state 6: game over, the blinking text and its time-out.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer, Ball_DrawScore, Ball_FlipPalettes, Ball_LoadGfx8D80,
 ;     Ball_ResetGame
@@ -12564,6 +13037,7 @@ jr_005_78ba:
 
 ; ================================================================================================================
 ; Mode20_State07_Pause
+; BALL state 7: pause.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud, Ball_DrawPauseText, Ball_DrawPlayer, Snd_PlayFromList, Wait_Frames
 ; Reads: hKeysNew, wPickMusic
@@ -12605,6 +13079,7 @@ jr_005_7909:
 
 ; ================================================================================================================
 ; Ball_DrawPauseText
+; BALL: the pause text.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State07_Pause
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -12621,6 +13096,7 @@ Ball_DrawPauseText::
 
 ; ================================================================================================================
 ; Mode20_State08_Leave
+; BALL state 8: leaves.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud
 ; Reads: wMode20Caller
@@ -12649,6 +13125,7 @@ jr_005_7945:
 
 ; ================================================================================================================
 ; Mode20_State09_ResultInit
+; BALL state 9: the result screen.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
@@ -12677,6 +13154,7 @@ Mode20_State09_ResultInit::
 
 ; ================================================================================================================
 ; Mode20_State0A_ResultKeys
+; BALL state $0A: the result screen's keys.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Writes: wAbResult
@@ -12706,6 +13184,7 @@ jr_005_79a6:
 
 ; ================================================================================================================
 ; Mode20_State0B_ResultLeave
+; BALL state $0B: leaves the result screen.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult, wMode20Caller
 ; Writes: wMode
@@ -12741,6 +13220,7 @@ jr_005_79db:
 
 ; ================================================================================================================
 ; Ball_ResetGame
+; BALL (mode $20): Score; positions; directions; speed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State03_GameStart, Mode20_State06_GameOver
 ; Writes: wBallBlinkCounter, wBallBlinkPhase, wBallDir, wBallNextIndex, wBallPlayerPos, wBallPos, wBallPose,
@@ -12773,6 +13253,7 @@ Ball_ResetGame::
 
 ; ================================================================================================================
 ; Ball_PlayerInput
+; BALL: moves the player with the keys.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Reads: wBallPlayerPos
@@ -12819,6 +13300,7 @@ jr_005_7a3c:
 
 ; ================================================================================================================
 ; Ball_DrawPlayer
+; BALL: the player sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo, Mode20_State06_GameOver, Mode20_State07_Pause
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -12863,6 +13345,7 @@ Ball_DrawPlayer_Tbl7A61::
 
 ; ================================================================================================================
 ; Ball_ScrollBg
+; BALL: scrolls the background band.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Reads: wBallPlayerPos
@@ -12899,6 +13382,7 @@ Ball_ScrollBg_Tbl7A80::
 
 ; ================================================================================================================
 ; Ball_PoseScroll
+; BALL: scrolls the pose band.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Reads: wBallPlayerPos, wBallPose
@@ -12951,6 +13435,7 @@ Ball_PoseScroll_Tbl7AA4::
 
 ; ================================================================================================================
 ; Ball_StepObjects
+; BALL (mode $20): Speed table 05:7B6D; objects 0..2; bounce / miss; end of game.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Calls: Ball_StoreBest, Snd_Sfx1
@@ -13115,6 +13600,7 @@ Ball_StepObjects_Tbl7BBB::
 
 ; ================================================================================================================
 ; Ball_DrawObjects
+; BALL: draws the balls.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo, Mode20_State06_GameOver
 ; Calls: Ball_DrawObject
@@ -13137,6 +13623,7 @@ Ball_DrawObjects::
 
 ; ================================================================================================================
 ; Ball_DrawObject
+; BALL: draws one ball, blinking when it is about to fall.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_DrawObjects
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -13222,6 +13709,7 @@ Ball_DrawObjects_Tbl7C37::
 
 ; ================================================================================================================
 ; Ball_Collide
+; BALL: the collisions of the balls with the player; a catch scores a point.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Calls: Ball_AddPoint
@@ -13341,6 +13829,7 @@ jr_005_7cd6:
 
 ; ================================================================================================================
 ; Ball_Animate
+; BALL: the player's animation and idle poses.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Reads: hKeysNew, wBallAnimTick, wBallIdleFrames
@@ -13402,6 +13891,7 @@ jr_005_7d26:
 
 ; ================================================================================================================
 ; Ball_AddPoint
+; BALL (mode $20): Sound $23 and +1 on the BCD score (saturating at 9999).
 ; -- cross-references, generated from the code --
 ; Called by: Ball_Collide
 ; Calls: Bcd_AddSaturate
@@ -13418,6 +13908,7 @@ Ball_AddPoint::
 
 ; ================================================================================================================
 ; Ball_DrawScore
+; BALL: the score.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State03_GameStart, Mode20_State06_GameOver
 ; Calls: Vram_WriteByteSafe
@@ -13491,6 +13982,7 @@ jr_005_7d81:
 
 ; ================================================================================================================
 ; Ball_DrawHud
+; BALL: the HUD sprites.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State02_GameSetup, Mode20_State03_GameStart, Mode20_State04_Play, Mode20_State05_PlayDemo,
 ;     Mode20_State06_GameOver, Mode20_State07_Pause, Mode20_State08_Leave
@@ -13508,6 +14000,7 @@ Ball_DrawHud::
 
 ; ================================================================================================================
 ; Ball_FlipPalettes
+; BALL (mode $20): Game-over blink.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State06_GameOver
 ; Reads: hBgpShadow, hObp0Shadow, hObp1Shadow
@@ -13533,6 +14026,7 @@ Ball_FlipPalettes::
 
 ; ================================================================================================================
 ; Ball_DemoInput
+; BALL: the autopilot of the demo.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State05_PlayDemo
 ; Reads: hFrameCounter, wBallDir, wBallNextIndex, wBallPlayerPos, wBallPos, wDemoInputHoldoff
@@ -13691,6 +14185,8 @@ jr_005_7e56:
 
 ; ================================================================================================================
 ; Ball_DemoInput_SetHoldoff
+; BALL (mode $20): Sets wDemoInputHoldoff ($D9EA) = 1 and returns: the autopilot waits one more frame; shared by
+; the cases where $D9D7 (ball player position) fits no move.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Ball_DemoInput
 ; Writes: wDemoInputHoldoff
@@ -13706,6 +14202,7 @@ Ball_DemoInput_SetHoldoff::
 
 ; ================================================================================================================
 ; Ball_StoreBest
+; BALL (mode $20): Best score compare and far store.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_StepObjects
 ; Calls: Counters_Store_Far
@@ -13753,6 +14250,7 @@ jr_005_7e8c:
 
 ; ================================================================================================================
 ; Ball_LoadCharacterGfx
+; BALL: loads the character's graphics (a photo through the far helper).
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State02_GameSetup
 ; Calls: Ball_PickGfxBank, Mem_CopyFromBank, StockFace_GetGfxPart_Far
@@ -13795,6 +14293,7 @@ Ball_LoadCharacterGfx::
 
 ; ================================================================================================================
 ; Ball_LoadGfx8D80
+; BALL: graphics to $8D80.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State03_GameStart, Mode20_State06_GameOver
 ; Calls: Ball_PickGfxBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
@@ -13815,6 +14314,7 @@ Ball_LoadGfx8D80::
 
 ; ================================================================================================================
 ; Unused_Ball_LoadGfx9100
+; Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_PickGfxBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
@@ -13836,6 +14336,7 @@ Unused_Ball_LoadGfx9100::
 
 ; ================================================================================================================
 ; Unused_Ball_LoadGfx9480
+; Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_PickGfxBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
@@ -13857,6 +14358,7 @@ Unused_Ball_LoadGfx9480::
 
 ; ================================================================================================================
 ; Ball_PickGfxBank
+; BALL: the bank of the character's graphics.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_LoadCharacterGfx, Ball_LoadGfx8D80, Unused_Ball_LoadGfx9100, Unused_Ball_LoadGfx9480
 ; Reads: wPickCharacter, wPickGfxToggle

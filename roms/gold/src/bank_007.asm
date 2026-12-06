@@ -7,6 +7,9 @@ SECTION "ROM Bank $007", ROMX[$4000], BANK[$7]
 
 ; ================================================================================================================
 ; Mode0E_LinkTransfer
+; Mode $0E, the photo exchange by link cable (docs §14): SEND / RECEIVE, the handshake, the photo pick (local or
+; by browsing the peer's thumbnails), the confirmation dialogs, the transfer screens with their bars and lamps,
+; the result. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -51,6 +54,8 @@ Mode0E_StateTable::
 
 ; ================================================================================================================
 ; Mode0E_State00_Init
+; Exchange state 0: loads the SEND / RECEIVE screen and its animators and selects the link handler of the serial
+; interrupt.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Link_DrawAnimators, Mem_CopyFromBank, Oam_ClearShadow, Pal_AllWhite, Pal_FadeIn,
 ;     Vram_CopyFromBank
@@ -121,6 +126,7 @@ jr_007_40e3:
 
 ; ================================================================================================================
 ; Mode0E_LeaveToLinkMenu
+; The shared leave / abort tail of mode $0E: stops the link and returns to the LINK menu (mode $06).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0E_State04_PickDone, Mode0E_State0B_ExchangeBarsB, Mode0E_State14_Abort
 ; Calls: Delay_Frames_Busy, Link_Stop
@@ -145,6 +151,8 @@ Mode0E_LeaveToLinkMenu::
 
 ; ================================================================================================================
 ; Mode0E_State01_Handshake
+; Exchange state 1: Left / Right choose SEND or RECEIVE; A sends the hello; the roles are settled from the hello
+; and info bytes (docs §14.3), or the exchange ends with a reason.
 ; -- cross-references, generated from the code --
 ; Calls: Link_ChooseSendReceive, Link_DrawAnimators, Link_DrawPressAText, Link_Init, Link_SendHello29, Link_Stop,
 ;     Link_UpdateInfoByte
@@ -282,6 +290,7 @@ jr_007_41c2:
 
 ; ================================================================================================================
 ; Unused_Mode0E_GotoState12
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: state := $12. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -296,6 +305,7 @@ Unused_Mode0E_GotoState12::
 
 ; ================================================================================================================
 ; Link_AnimateLamps
+; The lamp animation of the SEND / RECEIVE screen.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_AbortReasonMsgTbl
 ; Reads: wSavedDc52
@@ -332,6 +342,7 @@ jr_007_41e6:
 
 ; ================================================================================================================
 ; Link_DrawPressAText
+; The blinking PRESS A text.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State01_Handshake
 ; Calls: Vram_CopyFromBank
@@ -365,6 +376,7 @@ jr_007_4222:
 
 ; ================================================================================================================
 ; Link_AnimateStep3
+; The third animator of the SEND / RECEIVE screen.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_AbortReasonMsgTbl
 ; Calls: Vram_CopyFromBank
@@ -402,6 +414,7 @@ jr_007_4263:
 
 ; ================================================================================================================
 ; Link_ChooseSendReceive
+; Left selects SEND, Right RECEIVE (the flag at $D5F5), with their tile animations.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State01_Handshake
 ; Calls: Vram_CopyFromBank
@@ -460,6 +473,7 @@ jr_007_42b0:
 
 ; ================================================================================================================
 ; Link_DrawAnimators
+; Draws the four animator sprites of the screen.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_AbortReasonMsgTbl, Mode0E_State00_Init, Mode0E_State01_Handshake
 ; Calls: Link_DrawAnimatorSlot
@@ -514,6 +528,7 @@ Link_DrawAnimators::
 
 ; ================================================================================================================
 ; Link_DrawAnimatorSlot
+; Draws one animator sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Link_DrawAnimators
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -576,6 +591,7 @@ Link_DrawAnimatorSlot_Tbl4354::
 
 ; ================================================================================================================
 ; Mode0E_State02_MessageStrip
+; Exchange state 2: the message strip of the unit's role.
 ; -- cross-references, generated from the code --
 ; Reads: wSavedDc52
 ; Writes: wAbResult, wIconSel, wMsgStripSel, wSubstate
@@ -612,6 +628,7 @@ jr_007_43b5:
 
 ; ================================================================================================================
 ; Mode0E_State03_PickPhoto
+; Exchange state 3: the photo pick dialog (`LinkPick_Far`).
 ; -- cross-references, generated from the code --
 ; Calls: LinkPick_Far
 ; Writes: hFarcallAArg
@@ -627,6 +644,8 @@ Mode0E_State03_PickPhoto::
 
 ; ================================================================================================================
 ; Mode0E_State04_PickDone
+; Exchange state 4: after the pick, loads the chosen photo into the link buffer and builds the confirmation
+; screen.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow, Owner_Load_Far, Pal_FadeIn, Photo_LoadImage_Far
 ; Reads: wAbResult, wOwnerGenderBlood, wPhotoIndex, wSavedDc52
@@ -699,6 +718,7 @@ Mode0E_State04_PickDone::
 
 ; ================================================================================================================
 ; Mode0E_State05_InitiatorConfirmSend
+; Exchange state 5: the sending initiator's confirmation dialog (docs §14.3).
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawAbortJitter
 ; Reads: hKeysNew
@@ -732,6 +752,8 @@ jr_007_44db:
 
 ; ================================================================================================================
 ; Mode0E_State06_ExchangeSetup
+; Exchange state 6: the transfer screen (the ukiyo-e stand-by picture, the bars, the lamps) and the command of the
+; first direction.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0E_State04_PickDone
 ; Calls: Link_QueueCommand, Mem_CopyFromBank, Pal_FadeIn
@@ -785,6 +807,7 @@ jr_007_4574:
 
 ; ================================================================================================================
 ; Mode0E_State07_ExchangeBarsA
+; Exchange state 7: the transfer bars, first direction, while the data moves.
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawProgressBars, Wait_Frames
 ; Reads: wLnkHalfDone, wLnkIndex
@@ -825,6 +848,8 @@ jr_007_45ab:
 
 ; ================================================================================================================
 ; Mode0E_State08_ExchangeWaitA
+; Exchange state 8: waits for the first direction to end, with the 180-frame watchdog (`Link_TimeoutTick`); a
+; timeout is a link error.
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawProgressBars, Link_TimeoutTick
 ; Reads: wLnkEnded
@@ -860,6 +885,8 @@ jr_007_45d7:
 
 ; ================================================================================================================
 ; Mode0E_State09_ExchangeDoneA
+; Exchange state 9: counts the transfer in the owner statistics (and the sender's sex,
+; `Counters_IncReceivedBySender`) and shows the received picture.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncReceivedBySender, Counters_IncTransferred, Link_ShowScreenA, Link_ShowScreenB,
 ;     Photo_Erase_Far, Photo_Erase_UnlinkAll_Far, Photo_SaveReceived_Far
@@ -898,6 +925,7 @@ jr_007_4606:
 
 ; ================================================================================================================
 ; Mode0E_State0A_ExchangeSetupB
+; Exchange state $0A: the transfer screen for the second direction.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State0F_Ready
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
@@ -929,6 +957,8 @@ Mode0E_State0A_ExchangeSetupB::
 
 ; ================================================================================================================
 ; Mode0E_State0B_ExchangeBarsB
+; Exchange state $0B: the transfer bars, second direction; on the sending responder also serves the thumbnail
+; pages the receiver asks for.
 ; -- cross-references, generated from the code --
 ; Calls: Album_LoadThumbPage_Far, Link_DrawProgressBars
 ; Reads: wLnkCmdRx, wSavedDc52
@@ -999,6 +1029,7 @@ jr_007_46f0:
 
 ; ================================================================================================================
 ; Mode0E_State0C_ExchangeWaitB
+; Exchange state $0C: waits for the second direction to end, with the watchdog.
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawProgressBars, Link_TimeoutTick
 ; Reads: wLnkHalfDone
@@ -1036,6 +1067,7 @@ jr_007_4717:
 
 ; ================================================================================================================
 ; Mode0E_State0D_PickSecond
+; Exchange state $0D: the responder that sends prepares the asked photo and its confirmation screen.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow, Owner_Load_Far, Pal_FadeIn, Photo_LoadImage_Far
 ; Reads: wOwnerGenderBlood, wPhotoIndex
@@ -1100,6 +1132,8 @@ Mode0E_State0D_PickSecond::
 
 ; ================================================================================================================
 ; Mode0E_State0E_ResponderConfirmSend
+; Exchange state $0E: the sending responder's dialog: A sends the photo (state $0F), B refuses ($EF in the SYNC
+; loop) and goes back to waiting (docs §14.3, §14.7).
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawAbortJitter
 ; Reads: hKeysNew
@@ -1136,6 +1170,7 @@ jr_007_4817:
 
 ; ================================================================================================================
 ; Mode0E_State0F_Ready
+; Exchange state $0F: marks the photo ready to send after the A of the dialog.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0E_State0A_ExchangeSetupB
 ; Writes: wLnkReadyTx
@@ -1154,6 +1189,7 @@ Mode0E_State0F_Ready::
 
 ; ================================================================================================================
 ; Mode0E_State10_ExchangeWaitC
+; Exchange state $10: waits for the transfer, with the watchdog.
 ; -- cross-references, generated from the code --
 ; Calls: Link_DrawProgressBars, Link_TimeoutTick
 ; Reads: wLnkEnded
@@ -1189,6 +1225,7 @@ jr_007_485c:
 
 ; ================================================================================================================
 ; Mode0E_State11_ExchangeDoneB
+; Exchange state $11: counts the transfer (and the sender's sex) and shows the received picture.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncReceivedBySender, Counters_IncTransferred, Link_ShowScreenA, Link_ShowScreenB,
 ;     Photo_Erase_Far, Photo_Erase_UnlinkAll_Far, Photo_SaveReceived_Far
@@ -1227,6 +1264,7 @@ jr_007_488b:
 
 ; ================================================================================================================
 ; Mode0E_State12_ResultPrepare
+; Exchange state $12: prepares the result screen.
 ; -- cross-references, generated from the code --
 ; Writes: wSubstate
 ; Listed in: Mode0E_StateTable
@@ -1243,6 +1281,7 @@ Mode0E_State12_ResultPrepare::
 
 ; ================================================================================================================
 ; Mode0E_State13_ResultScreen
+; Exchange state $13: the shared result / error screen (far call to bank 9).
 ; -- cross-references, generated from the code --
 ; Calls: ResultScreen_Far
 ; Writes: hFarcallAArg
@@ -1258,6 +1297,7 @@ Mode0E_State13_ResultScreen::
 
 ; ================================================================================================================
 ; Mode0E_State14_Abort
+; Exchange state $14: the abort, through `Mode0E_LeaveToLinkMenu`.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
@@ -1269,6 +1309,7 @@ Mode0E_State14_Abort::
 
 ; ================================================================================================================
 ; Unused_Link_DrawLamps
+; Draws the lamps of the transfer screen from their script at 07:499E.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B02_52D4, Unused_Link_FlickerLamp3
 ; Reads: wLinkLampScript
@@ -1323,6 +1364,7 @@ jr_007_4908:
 
 ; ================================================================================================================
 ; Unused_Link_FlickerLamp3
+; Random flicker of the third lamp.
 ; -- cross-references, generated from the code --
 ; Called by: Unused_Link_DrawLamps
 ; Calls: Oam_AddMeta_B02_52D4, Rng_Next
@@ -1416,6 +1458,7 @@ Link_LampScriptTbl::
 
 ; ================================================================================================================
 ; Link_DrawProgressBars
+; Draws the two progress bars that cross the transfer screen.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State07_ExchangeBarsA, Mode0E_State08_ExchangeWaitA, Mode0E_State0B_ExchangeBarsB,
 ;     Mode0E_State0C_ExchangeWaitB, Mode0E_State10_ExchangeWaitC
@@ -1483,6 +1526,8 @@ jr_007_49b0:
 
 ; ================================================================================================================
 ; Counters_IncReceivedBySender
+; The owner statistics counters (SRAM, docs §3): Received photos: counter chosen by the sender gender bit (CFFF
+; bit 0).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Counters_Load_Far, Counters_Store_Far
@@ -1529,6 +1574,7 @@ jr_007_49fe:
 
 ; ================================================================================================================
 ; Unused_Link_DrawPhotoNumber
+; Never run (no caller): draws a photo number on a link screen.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; Reads: wPhotoIndex
@@ -1580,6 +1626,7 @@ jr_007_4a19:
 
 ; ================================================================================================================
 ; Link_DrawAbortJitter
+; The confirmation dialog's sprite, with a random jitter.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State05_InitiatorConfirmSend, Mode0E_State0E_ResponderConfirmSend
 ; Calls: Oam_AddMeta_B02_52D4, Rng_Next
@@ -1625,6 +1672,7 @@ jr_007_4a5d:
 
 ; ================================================================================================================
 ; Link_TimeoutTick
+; The watchdog of the waiting states: counts `wLinkTimeout` down; Z when it reaches 0 (a link error).
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_RequestRemotePage, Mode0E_State08_ExchangeWaitA, Mode0E_State0C_ExchangeWaitB,
 ;     Mode0E_State10_ExchangeWaitC
@@ -1649,6 +1697,7 @@ jr_007_4a92:
 
 ; ================================================================================================================
 ; Counters_IncTransferred
+; The owner statistics counters (SRAM, docs §3): Transferred photos + 1.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Bcd_AddSaturate, Counters_Load_Far, Counters_Store_Far
@@ -1671,6 +1720,7 @@ Counters_IncTransferred::
 
 ; ================================================================================================================
 ; Link_ShowScreenA
+; Shows the received picture (screen A) after a transfer.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
@@ -1709,6 +1759,7 @@ jr_007_4b0e:
 
 ; ================================================================================================================
 ; Link_ShowScreenB
+; Shows the received picture (screen B) after a transfer.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
@@ -1747,6 +1798,8 @@ jr_007_4b73:
 
 ; ================================================================================================================
 ; Unused_Link_LoadTiles
+; Never run (no caller): loads the tile set `Gfx_24_57E0_Cam_CalibScreenTiles` and writes hex bytes with it (a
+; debug display of the link code).
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Unused_Link_WriteHexByte
 ; Reads: wUnusedLinkBufSum, wUnusedLinkBufXor
@@ -1765,6 +1818,7 @@ Unused_Link_LoadTiles::
 
 ; ================================================================================================================
 ; Unused_Link_WriteHexByte
+; Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`).
 ; -- cross-references, generated from the code --
 ; Called by: Unused_Link_LoadTiles
 ; Calls: Unused_Link_WriteHexNibble
@@ -1781,6 +1835,7 @@ Unused_Link_WriteHexByte::
 
 ; ================================================================================================================
 ; Unused_Link_WriteHexNibble
+; Never run: writes one hex digit.
 ; -- cross-references, generated from the code --
 ; Called by: Unused_Link_WriteHexByte
 ; ================================================================================================================
@@ -1797,6 +1852,8 @@ Unused_Link_WriteHexNibble::
 
 ; ================================================================================================================
 ; Unused_Link_SumSlotBuffer
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit sum of the $1000 byte
+; buffer. (I)
 ; -- cross-references, generated from the code --
 ; Writes: wUnusedLinkBufSum, wUnusedLinkBufXor
 ; Takes the address of: wPhotoImage
@@ -1833,6 +1890,8 @@ jr_007_4bb0:
 
 ; ================================================================================================================
 ; LinkPick_Far
+; The photo pick dialog of the exchange, three substates: init, browse, exit. On a receiver it browses the peer's
+; album page by page over the cable (docs §14.10).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State03_PickPhoto
 ; Reads: wSubstate
@@ -1859,6 +1918,7 @@ LinkPick_SubstateTbl::
 
 ; ================================================================================================================
 ; LinkPick_Substate0_Init
+; Pick dialog: loads the thumbnails of the first page, the message strip, the icon and the cursor.
 ; -- cross-references, generated from the code --
 ; Calls: LinkPick_ClearThumbSlot, LinkPick_DrawCursor, LinkPick_LoadBigThumb, LinkPick_LoadIcon,
 ;     LinkPick_LoadMessageStrip, LinkPick_LoadPageThumbs, LinkPick_LoadPhotoIndex, LinkPick_NoPhotoHere (+ 7 more)
@@ -1966,6 +2026,7 @@ jr_007_4c8d:
 
 ; ================================================================================================================
 ; LinkPick_SetBrowseLimit
+; Pick dialog: the number of photos that can be chosen.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate0_Init
 ; Reads: wLnkOwnCount, wLnkPeerCount, wLnkRoleRx
@@ -1992,6 +2053,7 @@ jr_007_4cb2:
 
 ; ================================================================================================================
 ; LinkPick_Substate1_Browse
+; Pick dialog: moves the cursor; A asks for the photo (command $40 + slot), B cancels ($EF).
 ; -- cross-references, generated from the code --
 ; Calls: Link_QueueCommand, LinkPick_DrawCursor, LinkPick_Navigate, LinkPick_NoPhotoHere
 ; Reads: hKeysNew, wLinkCancelLatch, wLnkCmdRx
@@ -2056,6 +2118,7 @@ jr_007_4d12:
 
 ; ================================================================================================================
 ; LinkPick_Substate2_Exit
+; Pick dialog: closes it.
 ; -- cross-references, generated from the code --
 ; Calls: LinkPick_DrawCursor, Oam_HideUnused
 ; Reads: wAbResult
@@ -2101,6 +2164,7 @@ jr_007_4d33:
 
 ; ================================================================================================================
 ; LinkPick_DrawCursor
+; Pick dialog: the cursor sprite.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init, LinkPick_Substate1_Browse, LinkPick_Substate2_Exit
 ; Calls: Oam_AddMeta_B01_4000
@@ -2139,6 +2203,8 @@ LinkPick_DrawCursor_Tbl4D6D::
 
 ; ================================================================================================================
 ; LinkPick_Navigate
+; Pick dialog: the D-pad moves in the page; past its edge, the page turns (the next eight thumbnails, asked for
+; over the cable on a receiver).
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate1_Browse
 ; Calls: LinkPick_ClearThumbSlot, LinkPick_DrawCursor, LinkPick_LoadBigThumb, LinkPick_LoadPhotoIndex,
@@ -2258,6 +2324,7 @@ LinkPick_Navigate_Tbl4E1A::
 
 ; ================================================================================================================
 ; LinkPick_ReadDirection
+; Pick dialog: reads the direction pressed.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate
 ; Reads: hKeysNewRepeat
@@ -2303,6 +2370,7 @@ jr_007_4ecd:
 
 ; ================================================================================================================
 ; LinkPick_LoadThumbOfCursor
+; Pick dialog: the thumbnail of the photo under the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
@@ -2328,6 +2396,7 @@ LinkPick_LoadThumbOfCursor::
 
 ; ================================================================================================================
 ; LinkPick_LoadBigThumb
+; Pick dialog: the big thumbnail.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
@@ -2347,6 +2416,7 @@ LinkPick_LoadBigThumb::
 
 ; ================================================================================================================
 ; LinkPick_ClearThumbSlot
+; Pick dialog: blanks a thumbnail slot.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
 ; Calls: Vram_FillViaVBlank
@@ -2369,6 +2439,7 @@ LinkPick_ClearThumbSlot::
 
 ; ================================================================================================================
 ; LinkPick_LoadPageThumbs
+; Pick dialog: loads the eight thumbnails of a page; positions past the album's end are drawn blank.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev, LinkPick_Substate0_Init
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank, Vram_FillViaVBlank
@@ -2425,6 +2496,7 @@ jr_007_4f40:
 
 ; ================================================================================================================
 ; LinkPick_LoadMessageStrip
+; Pick dialog: the message strip.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate0_Init
 ; Calls: Vram_CopyFromBank
@@ -2482,6 +2554,7 @@ LinkPick_LoadMessageStrip_Gfx4F67::
 
 ; ================================================================================================================
 ; LinkPick_LoadIcon
+; Pick dialog: the icon.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate0_Init
 ; Calls: Vram_CopyFromBank
@@ -2533,6 +2606,7 @@ LinkPick_LoadIcon_Gfx4FB3::
 
 ; ================================================================================================================
 ; LinkPick_LoadPhotoIndex
+; Pick dialog: the photo index under the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
 ; Reads: wPhotoIndex
@@ -2545,6 +2619,7 @@ LinkPick_LoadPhotoIndex::
 
 ; ================================================================================================================
 ; LinkPick_PageTilesRight
+; Pick dialog: the page-turn tiles, right.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
 ; Calls: Vram_CopyFromBank
@@ -2580,6 +2655,7 @@ LinkPick_PageTilesRight::
 
 ; ================================================================================================================
 ; Unused_LinkPick_LoadPhotoIndexB
+; Never run (no caller in the code; kept as code, tagged unused): Entry of arbitrary address (README 16.14). (I)
 ; -- cross-references, generated from the code --
 ; Reads: wPhotoIndex
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2593,6 +2669,7 @@ Unused_LinkPick_LoadPhotoIndexB::
 
 ; ================================================================================================================
 ; LinkPick_PageTilesLeft
+; Pick dialog: the page-turn tiles, left.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
 ; Calls: Vram_CopyFromBank
@@ -2628,6 +2705,7 @@ LinkPick_PageTilesLeft::
 
 ; ================================================================================================================
 ; LinkPick_PageTurnNext
+; Pick dialog: turns to the next page.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate
 ; Calls: LinkPick_LoadPageThumbs, LinkPick_PageTilesLeft, LinkPick_PageTilesRight, LinkPick_RequestRemotePage,
@@ -2663,6 +2741,7 @@ LinkPick_PageTurnNext::
 
 ; ================================================================================================================
 ; LinkPick_PageTurnPrev
+; Pick dialog: turns to the previous page.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate
 ; Calls: LinkPick_LoadPageThumbs, LinkPick_PageTilesLeft, LinkPick_PageTilesRight, LinkPick_RequestRemotePage,
@@ -2698,6 +2777,7 @@ LinkPick_PageTurnPrev::
 
 ; ================================================================================================================
 ; LinkPick_NoPhotoHere
+; Carry when the photo index is past the number of photos that can be chosen.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init, LinkPick_Substate1_Browse
 ; Reads: wPhotoIndex
@@ -2715,6 +2795,7 @@ LinkPick_NoPhotoHere::
 
 ; ================================================================================================================
 ; LinkPick_ThumbBufferAddress
+; H = $C0 + (A & 7): the buffer page of thumbnail A.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_LoadBigThumb, LinkPick_LoadPageThumbs, LinkPick_LoadThumbOfCursor
 ; ================================================================================================================
@@ -2732,6 +2813,8 @@ LinkPick_ThumbBufferAddress::
 
 ; ================================================================================================================
 ; LinkPick_RequestRemotePage
+; On a receiver: asks the peer for a page of thumbnails ($80 + page) and waits for it with the 180-frame deadline
+; (docs §14.10: on real cameras the pages arrive 2.2-5.8 frames before it).
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev, LinkPick_Substate0_Init
 ; Calls: Album_LoadThumbPage_Far, Link_QueuePageRequest, Link_TimeoutTick
@@ -2787,6 +2870,8 @@ jr_007_5166:
 
 ; ================================================================================================================
 ; Mode02_ViewMenu
+; Mode $02, the VIEW menu: Left / Right choose the album grid (mode $0A) or the SHOW menu (mode $0B), over the
+; animated face picture (docs, the View menu frames). Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -2813,6 +2898,7 @@ Mode02_StateTable::
 
 ; ================================================================================================================
 ; Mode02_State00_Init
+; VIEW menu state 0: loads the menu (tiles of bank $13, map of bank $26).
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
 ; Writes: hLcdcShadow, hLycShadowSplit1, hScxShadow, hScyShadow, hSplit2Line, hStatHandlerIndex, wBgAnimFrame,
@@ -2858,6 +2944,7 @@ Mode02_State00_Init::
 
 ; ================================================================================================================
 ; Mode02_State01_Choose
+; VIEW menu state 1: the choice, with the animated background.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx1, ViewMenu_AnimateBackground, ViewMenu_DrawCursor, ViewMenu_ReadChoice
 ; Reads: hKeysNew
@@ -2891,6 +2978,7 @@ Mode02_State01_Choose::
 
 ; ================================================================================================================
 ; Mode02_State02_Leave
+; VIEW menu state 2: the mode of the choice, from the table at 07:52E5.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, ViewMenu_DrawCursorOnce, Vram_WriteByteSafe
 ; Reads: wAbResult, wYesnoH
@@ -2981,6 +3069,7 @@ ViewMenu_TargetModeTbl::
 
 ; ================================================================================================================
 ; ViewMenu_ReadChoice
+; VIEW menu (mode $02): Left/Right toggles D5EC.
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State01_Choose
 ; Reads: hKeysHeld, hKeysNew
@@ -3034,6 +3123,7 @@ jr_007_52d9:
 
 ; ================================================================================================================
 ; ViewMenu_DrawCursor
+; VIEW menu: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State01_Choose
 ; Calls: Oam_AddMeta_B02_52D4
@@ -3092,6 +3182,7 @@ ViewMenu_DrawCursor_PtrTbl5306::
 
 ; ================================================================================================================
 ; ViewMenu_DrawCursorOnce
+; VIEW menu: the cursor, once, when leaving.
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State02_Leave
 ; Calls: Oam_AddMeta_B02_52D4
@@ -3133,6 +3224,7 @@ ViewMenu_DrawCursorOnce_Tbl5327::
 
 ; ================================================================================================================
 ; ViewMenu_AnimateBackground
+; VIEW menu (mode $02): Speed set at 07:5304 from Up/Down (README 16.18).
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State01_Choose
 ; Calls: Vram_CopyFromBank
@@ -3207,6 +3299,8 @@ ViewMenu_AnimateBackground_Map5368::
 
 ; ================================================================================================================
 ; Mode03_SpecialMenu
+; Mode $03, the SPECIAL menu: a vertical choice of two, to the hot-spot editor (mode $1A) or COMPOSE (mode $17).
+; Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -3233,6 +3327,7 @@ Mode03_StateTable::
 
 ; ================================================================================================================
 ; Mode03_State00_Init
+; SPECIAL menu state 0: loads the menu.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, SpecialMenu_DrawCursor
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
@@ -3264,6 +3359,7 @@ Mode03_State00_Init::
 
 ; ================================================================================================================
 ; Mode03_State01_Choose
+; SPECIAL menu state 1: the choice.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx1, SpecialMenu_DrawCursor, SpecialMenu_ReadChoice
 ; Reads: hFrameCounter, hKeysNew
@@ -3298,6 +3394,7 @@ Mode03_State01_Choose::
 
 ; ================================================================================================================
 ; Mode03_State02_Leave
+; SPECIAL menu state 2: to the chosen mode.
 ; -- cross-references, generated from the code --
 ; Calls: SpecialMenu_DrawCursor
 ; Reads: hFrameCounter, wAbResult, wYesnoV7
@@ -3367,6 +3464,7 @@ SpecialMenu_TargetModeTbl::
 
 ; ================================================================================================================
 ; SpecialMenu_ReadChoice
+; SPECIAL menu: Up / Down toggle the choice.
 ; -- cross-references, generated from the code --
 ; Called by: Mode03_State01_Choose
 ; Reads: hKeysNewRepeat, wYesnoV7
@@ -3404,6 +3502,7 @@ jr_007_546f:
 
 ; ================================================================================================================
 ; SpecialMenu_DrawCursor
+; SPECIAL menu: the cursor tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode03_State00_Init, Mode03_State01_Choose, Mode03_State02_Leave
 ; Calls: Vram_CopyFromBank
@@ -3434,6 +3533,8 @@ jr_007_54a0:
 
 ; ================================================================================================================
 ; Mode07_ArcadeSpaceFever
+; Mode $07, Space Fever II, the shooting game of the PLAY menu, and its game-over menu that leads to the other
+; games (D.J., BALL, RUN!). Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -3466,6 +3567,7 @@ Mode07_StateTable::
 
 ; ================================================================================================================
 ; Mode07_State00_Init
+; Space Fever state 0: resets the score and the wave, loads the screen and the Game Face.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn, SpaceFever_AddScore
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wShootScoreBcd, wShootWaveState
@@ -3505,6 +3607,7 @@ Mode07_State00_Init::
 
 ; ================================================================================================================
 ; Mode07_State01_Start
+; Space Fever state 1: music $31, the field and the sprites.
 ; -- cross-references, generated from the code --
 ; Calls: Anim_ClearSlots, Oam_HideUnused, SpaceFever_AddScore, SpaceFever_DrawChoiceText, SpaceFever_LoadHudTiles,
 ;     SpaceFever_ResetGame, SpaceFever_UpdateStars
@@ -3552,6 +3655,7 @@ jr_007_5576:
 
 ; ================================================================================================================
 ; Mode07_State02_Play
+; Space Fever state 2: one frame of play: the player, the shot, the wave, the stars; hit by an enemy, state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, SpaceFever_Collide_Boss, SpaceFever_Collide_Waves, SpaceFever_DrawBestHud,
 ;     SpaceFever_DrawGameOverHud, SpaceFever_DrawHitFlash, SpaceFever_DrawPlayer, SpaceFever_DrawShots (+ 4 more)
@@ -3646,6 +3750,7 @@ jr_007_5602:
 
 ; ================================================================================================================
 ; Mode07_State03_TargetMenuA
+; Space Fever state 3: game over, the choice menu over the wave.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SpaceFever_DrawChoiceCursor, SpaceFever_DrawChoiceText, SpaceFever_DrawShots,
 ;     SpaceFever_ReadChoice, SpaceFever_UpdateStars, SpaceFever_WaveStep
@@ -3691,6 +3796,7 @@ jr_007_5645:
 
 ; ================================================================================================================
 ; Mode07_State04_TargetMenuB
+; Space Fever state 4: the choice menu: Up / Down, A goes, B leaves.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SpaceFever_DrawChoiceCursor, SpaceFever_DrawChoiceText, SpaceFever_LoadBossTilesC,
 ;     SpaceFever_ReadChoice, SpaceFever_UpdateStars
@@ -3733,6 +3839,7 @@ jr_007_567b:
 
 ; ================================================================================================================
 ; Mode07_State05_GotoDj
+; Space Fever state 5: to D.J. (mode $1F), keeping the counters.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Store_Far, SpaceFever_UpdateStars
 ; Writes: hFarcallAArg, wMode
@@ -3753,6 +3860,7 @@ Mode07_State05_GotoDj::
 
 ; ================================================================================================================
 ; Mode07_State06_GotoBall
+; Space Fever state 6: to BALL (mode $20).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Store_Far, SpaceFever_UpdateStars
 ; Writes: hFarcallAArg, wMode
@@ -3773,6 +3881,7 @@ Mode07_State06_GotoBall::
 
 ; ================================================================================================================
 ; Mode07_State07_GotoRun
+; Space Fever state 7: to RUN! RUN! RUN! (mode $21).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Store_Far, SpaceFever_UpdateStars
 ; Writes: hFarcallAArg, wMode
@@ -3793,6 +3902,7 @@ Mode07_State07_GotoRun::
 
 ; ================================================================================================================
 ; SpaceFever_DrawChoiceCursor
+; Space Fever II (mode $07, the shooting game of PLAY): Sprite $60 with bob (5747/5749).
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -3854,6 +3964,7 @@ SpaceFever_DrawChoiceCursor_Tbl570B::
 
 ; ================================================================================================================
 ; SpaceFever_ReadChoice
+; Space Fever II (mode $07, the shooting game of PLAY): Up/Down changes shoot_choice.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB
 ; Reads: hKeysNew
@@ -3887,6 +3998,7 @@ jr_007_5725:
 
 ; ================================================================================================================
 ; SpaceFever_MovePlayer
+; Space Fever II (mode $07, the shooting game of PLAY): Left/Right with limits.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play
 ; Reads: wShootPlayerX, wSpriteAnimFrame
@@ -3929,6 +4041,7 @@ jr_007_5752:
 
 ; ================================================================================================================
 ; SpaceFever_DrawPlayer
+; Space Fever II: the player's ship.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -3993,6 +4106,7 @@ SpaceFever_DrawPlayer_Tbl578C::
 
 ; ================================================================================================================
 ; SpaceFever_FireShots
+; Space Fever II (mode $07, the shooting game of PLAY): Single / rapid fire; up to 8 shot slots.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play
 ; Reads: hFrameCounter, hKeysHeld, hKeysNew, wShootPlayerX, wShootRapidFlag
@@ -4085,6 +4199,7 @@ jr_007_57fc:
 
 ; ================================================================================================================
 ; SpaceFever_DrawShots
+; Space Fever II (mode $07, the shooting game of PLAY): Sprite $5D; 4 px up per frame.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play, Mode07_State03_TargetMenuA
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -4128,6 +4243,7 @@ jr_007_584b:
 
 ; ================================================================================================================
 ; SpaceFever_DrawHitFlash
+; Space Fever II (mode $07, the shooting game of PLAY): Sprite $61; sound $0E.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -4161,6 +4277,7 @@ jr_007_5865:
 
 ; ================================================================================================================
 ; SpaceFever_UpdateStars
+; Space Fever II (mode $07, the shooting game of PLAY): Background stars; sprite $5E + type.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State01_Start, Mode07_State02_Play, Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB,
 ;     Mode07_State05_GotoDj, Mode07_State06_GotoBall, Mode07_State07_GotoRun
@@ -4239,6 +4356,7 @@ jr_007_58cc:
 
 ; ================================================================================================================
 ; Mode07_State08_Leave
+; Space Fever state 8: back to the main menu.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Store_Far
 ; Writes: hFarcallAArg, wMode
@@ -4258,6 +4376,7 @@ Mode07_State08_Leave::
 
 ; ================================================================================================================
 ; SpaceFever_ResetGame
+; Space Fever II (mode $07, the shooting game of PLAY): Shots; enemies; score; best score copy.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State01_Start
 ; Calls: Rng_Next
@@ -4335,6 +4454,7 @@ jr_007_5941:
 
 ; ================================================================================================================
 ; SpaceFever_WaveStep
+; Space Fever II (mode $07, the shooting game of PLAY): Rst18 over shoot_wave_state.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play, Mode07_State03_TargetMenuA
 ; Reads: wShootWaveState
@@ -4370,6 +4490,7 @@ SpaceFever_WaveJumpTbl::
 
 ; ================================================================================================================
 ; SpaceFever_Wave0_Init
+; Space Fever II (mode $07, the shooting game of PLAY): Opening wave: the three game targets.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_ClearBullets, SpaceFever_DecodePath, SpaceFever_ResetEnemies
 ; Reads: wBestShooter
@@ -4461,6 +4582,7 @@ SpaceFever_Wave0_Init_Tbl59FB::
 
 ; ================================================================================================================
 ; SpaceFever_ResetEnemies
+; Space Fever II (mode $07, the shooting game of PLAY): Enemies off screen; path pos 0.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave0_Init, SpaceFever_Wave0_Play
 ; Writes: wShootFinishedMask, wShootStartDelay, wSpriteAnimFrame
@@ -4519,6 +4641,7 @@ jr_007_5a23:
 
 ; ================================================================================================================
 ; SpaceFever_Wave0_Play
+; Space Fever II, wave 0: one frame.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_DrawEnemies, SpaceFever_MoveEnemies, SpaceFever_ResetEnemies, SpaceFever_Wave0_CheckTargetHit,
 ;     SpaceFever_Wave0_ReapKilled
@@ -4554,6 +4677,7 @@ SpaceFever_Wave0_Play::
 
 ; ================================================================================================================
 ; SpaceFever_Wave0_ReapKilled
+; Space Fever II (mode $07, the shooting game of PLAY): Starts the death animation of a hit target.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave0_Play
 ; Calls: SpaceFever_AddScore
@@ -4600,6 +4724,8 @@ jr_007_5ab6:
 
 ; ================================================================================================================
 ; SpaceFever_Wave0_CheckTargetHit
+; Space Fever II (mode $07, the shooting game of PLAY): $D502/$D503/$D504 = $0A selects mode $20/$1F/$21 (state
+; 6/5/7).
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave0_Play
 ; Reads: wSpriteAnimFrame
@@ -4648,6 +4774,7 @@ SpaceFever_Wave0_Play_Tbl5AE2::
 
 ; ================================================================================================================
 ; SpaceFever_Wave1_Init
+; Space Fever II, wave 1: sets it up.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_ClearBullets, SpaceFever_DecodePath, SpaceFever_Wave1_RandomBase
 ; Reads: wShootRound
@@ -4731,6 +4858,7 @@ SpaceFever_Wave1_Init_Tbl5B4D::
 
 ; ================================================================================================================
 ; SpaceFever_Wave1_RandomBase
+; Space Fever II (mode $07, the shooting game of PLAY): Random base offsets and enemy reset.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave1_Init, SpaceFever_Wave1_Play
 ; Calls: Rng_Next
@@ -4793,6 +4921,7 @@ jr_007_5c51:
 
 ; ================================================================================================================
 ; SpaceFever_Wave1_Play
+; Space Fever II, wave 1: one frame.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_DrawEnemies, SpaceFever_MoveEnemies, SpaceFever_Wave1_RandomBase, SpaceFever_Wave1_ReapKilled
 ; Reads: wShootFinishedMask
@@ -4825,6 +4954,7 @@ SpaceFever_Wave1_Play::
 
 ; ================================================================================================================
 ; SpaceFever_Wave1_ReapKilled
+; Space Fever II, wave 1: removes the killed enemies and scores them.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave1_Play
 ; Calls: SpaceFever_AddScore
@@ -4883,6 +5013,7 @@ SpaceFever_Wave1_Play_Tbl5CD7::
 
 ; ================================================================================================================
 ; SpaceFever_Wave2_Init
+; Space Fever II, wave 2: sets it up.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_ClearBullets, SpaceFever_DecodePath, SpaceFever_Wave2_RandomBase
 ; Reads: wShootRound
@@ -4962,6 +5093,7 @@ SpaceFever_Wave2_Init_Tbl5D36::
 
 ; ================================================================================================================
 ; SpaceFever_Wave2_RandomBase
+; Space Fever II, wave 2: random start delays.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave2_Init, SpaceFever_Wave2_Play
 ; Calls: Rng_Next
@@ -5024,6 +5156,7 @@ jr_007_5df5:
 
 ; ================================================================================================================
 ; SpaceFever_Wave2_Play
+; Space Fever II, wave 2: one frame.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_CountBullets, SpaceFever_DrawBullets, SpaceFever_DrawEnemies, SpaceFever_MoveEnemies,
 ;     SpaceFever_Wave2_EnemyFire, SpaceFever_Wave2_RandomBase, SpaceFever_Wave2_ReapKilled
@@ -5063,6 +5196,7 @@ SpaceFever_Wave2_Play::
 
 ; ================================================================================================================
 ; SpaceFever_Wave2_ReapKilled
+; Space Fever II, wave 2: removes the killed enemies and scores them.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave2_Play
 ; Calls: SpaceFever_AddScore
@@ -5109,6 +5243,8 @@ jr_007_5e80:
 
 ; ================================================================================================================
 ; SpaceFever_Wave2_EnemyFire
+; Space Fever II (mode $07, the shooting game of PLAY): Enemy shoots when low enough and fewer than 5 bullets are
+; up.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave2_Play
 ; Calls: Rng_Next, SpaceFever_CountBullets, SpaceFever_FireBullet
@@ -5168,6 +5304,7 @@ SpaceFever_Wave2_Play_Tbl5EB5::
 
 ; ================================================================================================================
 ; SpaceFever_Wave3_Init
+; Space Fever II, wave 3: sets it up.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_ClearBullets, SpaceFever_DecodePath, SpaceFever_Wave3_RandomBase
 ; Reads: wShootRound
@@ -5253,6 +5390,7 @@ SpaceFever_Wave3_Init_Tbl5F20::
 
 ; ================================================================================================================
 ; SpaceFever_Wave3_RandomBase
+; Space Fever II, wave 3: random start delays.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave3_Init, SpaceFever_Wave3_Play
 ; Calls: Rng_Next
@@ -5321,6 +5459,7 @@ jr_007_5fde:
 
 ; ================================================================================================================
 ; SpaceFever_Wave3_Play
+; Space Fever II, wave 3: one frame.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_DrawBullets, SpaceFever_DrawEnemies, SpaceFever_MoveEnemies, SpaceFever_Wave3_RandomBase,
 ;     SpaceFever_Wave3_ReapKilled
@@ -5355,6 +5494,7 @@ SpaceFever_Wave3_Play::
 
 ; ================================================================================================================
 ; SpaceFever_Wave3_ReapKilled
+; Space Fever II (mode $07, the shooting game of PLAY): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave3_Play
 ; Calls: SpaceFever_AddScore
@@ -5431,6 +5571,7 @@ SpaceFever_Wave3_Play_Tbl6083::
 
 ; ================================================================================================================
 ; SpaceFever_Boss_Init
+; Space Fever II (mode $07, the shooting game of PLAY): Boss graphics; speed table 07:6130; music.
 ; -- cross-references, generated from the code --
 ; Calls: Sf2_BuildBossMasks, SpaceFever_Boss_ResetPass, SpaceFever_ClearBullets, SpaceFever_DecodePath,
 ;     SpaceFever_LoadBossTilesA, SpaceFever_LoadBossTilesB, SpaceFever_LoadBossTilesC
@@ -5523,6 +5664,7 @@ SpaceFever_Boss_Init_Tbl60FB::
 
 ; ================================================================================================================
 ; SpaceFever_Boss_ResetPass
+; Space Fever II, the boss: starts a new pass.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Init
 ; Calls: Rng_Next
@@ -5566,6 +5708,7 @@ SpaceFever_Boss_ResetPass::
 
 ; ================================================================================================================
 ; SpaceFever_Boss_Play
+; Space Fever II, the boss: one frame.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_Boss_EnemyFire, SpaceFever_Boss_StartFinalPass, SpaceFever_DrawBullets,
 ;     SpaceFever_DrawEnemies, SpaceFever_MoveEnemies
@@ -5641,6 +5784,8 @@ jr_007_6239:
 
 ; ================================================================================================================
 ; SpaceFever_Boss_StartFinalPass
+; Space Fever II (mode $07, the shooting game of PLAY): Path pos := $4500.; executed in the organic runs of the
+; core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Play
 ; Takes the address of: wShootFinishedMask, wShootPathPos
@@ -5661,6 +5806,7 @@ SpaceFever_Boss_StartFinalPass::
 
 ; ================================================================================================================
 ; SpaceFever_Boss_EnemyFire
+; Space Fever II (mode $07, the shooting game of PLAY): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Play
 ; Calls: Rng_Next, SpaceFever_CountBullets, SpaceFever_FireBulletPair
@@ -5710,6 +5856,7 @@ SpaceFever_Boss_Play_Tbl626B::
 
 ; ================================================================================================================
 ; SpaceFever_Boss_EndA
+; Space Fever II (mode $07, the shooting game of PLAY): State 10: boss gone; back to wave state 2 (README 16.18).
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; Reads: wShootBossVariant, wSpriteAnimFrame
@@ -5753,6 +5900,7 @@ jr_007_62b7:
 
 ; ================================================================================================================
 ; SpaceFever_Boss_EndB
+; Space Fever II, the boss: the end, second part (wave state 11).
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; Reads: wSpriteAnimFrame, wSpriteAnimTick
@@ -5828,6 +5976,7 @@ SpaceFever_Boss_EndFrameLimitTbl::
 
 ; ================================================================================================================
 ; SpaceFever_MoveEnemies
+; Space Fever II (mode $07, the shooting game of PLAY): Steps the path of each enemy.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Play, SpaceFever_Wave0_Play, SpaceFever_Wave1_Play, SpaceFever_Wave2_Play,
 ;     SpaceFever_Wave3_Play
@@ -5875,6 +6024,7 @@ jr_007_6352:
 
 ; ================================================================================================================
 ; SpaceFever_MoveEnemy
+; Space Fever II (mode $07, the shooting game of PLAY): Path point to screen x;y with offsets and mirror.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_MoveEnemies
 ; Takes the address of: wShootEnemyBaseX, wShootEnemyBaseY, wShootEnemyState, wShootEnemyX, wShootEnemyY,
@@ -5977,6 +6127,7 @@ SpaceFever_MoveEnemy_Tbl63DE::
 
 ; ================================================================================================================
 ; SpaceFever_DrawEnemies
+; Space Fever II (mode $07, the shooting game of PLAY): Sprite x = value + $48.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Play, SpaceFever_Wave0_Play, SpaceFever_Wave1_Play, SpaceFever_Wave2_Play,
 ;     SpaceFever_Wave3_Play
@@ -6052,6 +6203,7 @@ jr_007_6425:
 
 ; ================================================================================================================
 ; SpaceFever_DrawEnemySprite
+; Space Fever II (mode $07, the shooting game of PLAY): Sprite ids from $62 up are boss pieces.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_DrawEnemies
 ; Writes: wShootBossMaskIdx
@@ -6081,6 +6233,7 @@ jr_007_6446:
 
 ; ================================================================================================================
 ; SpaceFever_FireBullet
+; Space Fever II (mode $07, the shooting game of PLAY): Round-robin of 8 bullet slots.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave2_EnemyFire
 ; Takes the address of: wShootBulletRr, wShootBulletX, wShootBulletY, wShootEnemyX, wShootEnemyY
@@ -6129,6 +6282,7 @@ SpaceFever_FireBullet::
 
 ; ================================================================================================================
 ; SpaceFever_ClearBullets
+; Space Fever II: clears the enemy bullets.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Init, SpaceFever_Wave0_Init, SpaceFever_Wave1_Init, SpaceFever_Wave2_Init,
 ;     SpaceFever_Wave3_Init
@@ -6151,6 +6305,7 @@ jr_007_648a:
 
 ; ================================================================================================================
 ; SpaceFever_CountBullets
+; Space Fever II (mode $07, the shooting game of PLAY): A = bullets on screen.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_EnemyFire, SpaceFever_Wave2_EnemyFire, SpaceFever_Wave2_Play
 ; Takes the address of: wShootBulletY
@@ -6178,6 +6333,7 @@ jr_007_649b:
 
 ; ================================================================================================================
 ; SpaceFever_FireBulletPair
+; Space Fever II (mode $07, the shooting game of PLAY): Alternates single / pair at x-16; x+16.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_EnemyFire
 ; Calls: SpaceFever_FireBulletAt
@@ -6203,6 +6359,9 @@ SpaceFever_FireBulletPair::
 
 ; ================================================================================================================
 ; SpaceFever_FireBulletAt
+; Space Fever II (mode $07, the shooting game of PLAY): Spawns one bullet slot from enemy DE with the x offset in
+; scratch_a ($FF8A); called twice by SpaceFever_FireBulletPair (single bullet: falls through from the toggle).;
+; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_FireBulletPair
 ; Jumped to from: SpaceFever_FireBulletPair
@@ -6256,6 +6415,7 @@ SpaceFever_FireBulletAt::
 
 ; ================================================================================================================
 ; SpaceFever_DrawBullets
+; Space Fever II (mode $07, the shooting game of PLAY): 2 px down per frame; sprite $5D.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Play, SpaceFever_Wave2_Play, SpaceFever_Wave3_Play
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -6297,6 +6457,7 @@ jr_007_6513:
 
 ; ================================================================================================================
 ; SpaceFever_DecodePath
+; Space Fever II (mode $07, the shooting game of PLAY): Run-length delta list to $CE00 x;y pairs (README 2.4).
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Init, SpaceFever_Wave0_Init, SpaceFever_Wave1_Init, SpaceFever_Wave2_Init,
 ;     SpaceFever_Wave3_Init
@@ -6359,6 +6520,8 @@ jr_007_653f:
 
 ; ================================================================================================================
 ; SpaceFever_Collide_Waves
+; Space Fever II (mode $07, the shooting game of PLAY): Shots vs enemies; enemies vs player; bullets vs
+; player/shots.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play
 ; Calls: SpaceFever_BulletVsPlayer, SpaceFever_EnemyVsPlayer, SpaceFever_ShotVsBullet, SpaceFever_ShotVsEnemy
@@ -6375,6 +6538,7 @@ SpaceFever_Collide_Waves::
 
 ; ================================================================================================================
 ; SpaceFever_Collide_Boss
+; Space Fever II (mode $07, the shooting game of PLAY): Shots vs boss; player collisions.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play
 ; Calls: SpaceFever_BulletVsPlayer, SpaceFever_EnemyVsPlayer, SpaceFever_ShotVsBoss, SpaceFever_ShotVsBullet
@@ -6391,6 +6555,7 @@ SpaceFever_Collide_Boss::
 
 ; ================================================================================================================
 ; SpaceFever_ShotVsEnemy
+; Space Fever II: the player's shot against the enemies.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Collide_Waves
 ; Calls: SpaceFever_EnemyHit
@@ -6445,6 +6610,7 @@ jr_007_6594:
 
 ; ================================================================================================================
 ; SpaceFever_EnemyHit
+; Space Fever II (mode $07, the shooting game of PLAY): Double-shot bonus.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_ShotVsEnemy
 ; Reads: wShootDoubleHits, wShootFireCount
@@ -6495,6 +6661,7 @@ jr_007_65d6:
 
 ; ================================================================================================================
 ; SpaceFever_EnemyVsPlayer
+; Space Fever II: an enemy against the player.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Collide_Boss, SpaceFever_Collide_Waves
 ; Calls: SpaceFever_PlayerDie
@@ -6539,6 +6706,7 @@ jr_007_65ff:
 
 ; ================================================================================================================
 ; SpaceFever_PlayerDie
+; Space Fever II: the player dies.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_EnemyVsPlayer
 ; Writes: wShootPlayerDied, wSpriteAnimFrame, wSpriteAnimTick
@@ -6558,6 +6726,7 @@ SpaceFever_PlayerDie::
 
 ; ================================================================================================================
 ; SpaceFever_BulletVsPlayer
+; Space Fever II: an enemy bullet against the player.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Collide_Boss, SpaceFever_Collide_Waves
 ; Calls: SpaceFever_PlayerDieB
@@ -6602,6 +6771,7 @@ jr_007_6642:
 
 ; ================================================================================================================
 ; SpaceFever_PlayerDieB
+; Space Fever II (mode $07, the shooting game of PLAY): Duplicate of 6644.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_BulletVsPlayer
 ; Writes: wShootPlayerDied, wSpriteAnimFrame, wSpriteAnimTick
@@ -6621,6 +6791,7 @@ SpaceFever_PlayerDieB::
 
 ; ================================================================================================================
 ; SpaceFever_ShotVsBullet
+; Space Fever II: the player's shot against the enemy bullets.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Collide_Boss, SpaceFever_Collide_Waves
 ; Calls: SpaceFever_ShotCancelsBullet
@@ -6675,6 +6846,7 @@ jr_007_6691:
 
 ; ================================================================================================================
 ; SpaceFever_ShotCancelsBullet
+; Space Fever II: a shot cancels a bullet and scores.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_ShotVsBullet
 ; Calls: SpaceFever_AddScore
@@ -6698,6 +6870,7 @@ SpaceFever_ShotCancelsBullet::
 
 ; ================================================================================================================
 ; SpaceFever_ShotVsBoss
+; Space Fever II (mode $07, the shooting game of PLAY): Only in wave state 9.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Collide_Boss
 ; Calls: SpaceFever_BossHit
@@ -6765,6 +6938,7 @@ jr_007_66f7:
 
 ; ================================================================================================================
 ; SpaceFever_BossHit
+; Space Fever II (mode $07, the shooting game of PLAY): 50 hits kill it; bonus 50 x table[D88F].
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_ShotVsBoss
 ; Calls: SpaceFever_AddScoreRepeat, SpaceFever_LoadBossTilesC
@@ -6835,6 +7009,7 @@ SpaceFever_BossHit_Tbl6754::
 
 ; ================================================================================================================
 ; SpaceFever_UpdateBest
+; Space Fever II (mode $07, the shooting game of PLAY): Compares the score with DAA0-DAA3 (SRAM $10C5).
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_AddScore
 ; Writes: wShootNewBestFlag
@@ -6881,6 +7056,7 @@ jr_007_6774:
 
 ; ================================================================================================================
 ; SpaceFever_AddScoreRepeat
+; Space Fever II (mode $07, the shooting game of PLAY): Repeated Bcd_AddSaturate.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_BossHit
 ; Calls: Bcd_AddSaturate
@@ -6902,6 +7078,7 @@ jr_007_6781:
 
 ; ================================================================================================================
 ; SpaceFever_AddScore
+; Space Fever II (mode $07, the shooting game of PLAY): A = points (BCD) to $D868-$D86B; then draws at $980A.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State00_Init, Mode07_State01_Start, SpaceFever_ShotCancelsBullet, SpaceFever_Wave0_ReapKilled,
 ;     SpaceFever_Wave1_ReapKilled, SpaceFever_Wave2_ReapKilled, SpaceFever_Wave3_ReapKilled
@@ -6925,6 +7102,7 @@ SpaceFever_AddScore::
 
 ; ================================================================================================================
 ; SpaceFever_LoadHudTiles
+; Space Fever II: the HUD tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State01_Start
 ; Calls: SpaceFever_CopyTextRows, Vram_CopyFromBank
@@ -6944,6 +7122,7 @@ SpaceFever_LoadHudTiles::
 
 ; ================================================================================================================
 ; SpaceFever_DrawGameOverHud
+; Space Fever II: the game-over HUD.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play
 ; Calls: SpaceFever_CopyTextRows, SpaceFever_DrawScore
@@ -6970,6 +7149,7 @@ SpaceFever_DrawGameOverHud::
 
 ; ================================================================================================================
 ; SpaceFever_DrawBestHud
+; Space Fever II: the best-score HUD.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play
 ; Calls: SpaceFever_CopyTextRows, SpaceFever_DrawScore, Vram_CopyFromBank
@@ -6998,6 +7178,7 @@ SpaceFever_DrawBestHud::
 
 ; ================================================================================================================
 ; SpaceFever_DrawScore
+; Space Fever II (mode $07, the shooting game of PLAY): 8 BCD digits with leading zeros skipped.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_AddScore, SpaceFever_DrawBestHud, SpaceFever_DrawGameOverHud
 ; Calls: SpaceFever_DrawDigit
@@ -7029,6 +7210,7 @@ jr_007_6843:
 
 ; ================================================================================================================
 ; SpaceFever_DrawDigit
+; Space Fever II: one digit of the score.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_DrawScore
 ; Calls: Vram_WriteByteSafe
@@ -7086,6 +7268,7 @@ SpaceFever_DigitTileTbl::
 
 ; ================================================================================================================
 ; SpaceFever_DrawChoiceText
+; Space Fever II: the text of the choice menu.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State01_Start, Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB
 ; Calls: SpaceFever_CopyTextRows
@@ -7103,6 +7286,7 @@ SpaceFever_DrawChoiceText::
 
 ; ================================================================================================================
 ; SpaceFever_CopyTextRows
+; Space Fever II (mode $07, the shooting game of PLAY): B rows of 10 tiles from bank A to HL.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_DrawBestHud, SpaceFever_DrawChoiceText, SpaceFever_DrawGameOverHud,
 ;     SpaceFever_LoadHudTiles
@@ -7145,6 +7329,7 @@ jr_007_68b3:
 
 ; ================================================================================================================
 ; SpaceFever_LoadBossTilesA
+; Space Fever II: the boss tiles to $8000.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Init
 ; Calls: SpaceFever_CopyBossTiles, SpaceFever_GetBossGfxBank, StockFace_GetGfxPart_Far
@@ -7164,6 +7349,7 @@ SpaceFever_LoadBossTilesA::
 
 ; ================================================================================================================
 ; SpaceFever_LoadBossTilesB
+; Space Fever II: the boss tiles to $8400.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Init
 ; Calls: SpaceFever_CopyBossTiles, SpaceFever_GetBossGfxBank, StockFace_GetGfxPart_Far
@@ -7183,6 +7369,7 @@ SpaceFever_LoadBossTilesB::
 
 ; ================================================================================================================
 ; SpaceFever_LoadBossTilesC
+; Space Fever II: the boss tiles to $8C00.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State04_TargetMenuB, SpaceFever_Boss_Init, SpaceFever_BossHit
 ; Calls: SpaceFever_CopyBossTiles, SpaceFever_GetBossGfxBank, StockFace_GetGfxPart_Far
@@ -7202,6 +7389,7 @@ SpaceFever_LoadBossTilesC::
 
 ; ================================================================================================================
 ; SpaceFever_GetBossGfxBank
+; Space Fever II: the bank of the boss graphics.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_LoadBossTilesA, SpaceFever_LoadBossTilesB, SpaceFever_LoadBossTilesC
 ; Reads: wShootBossVariant
@@ -7245,6 +7433,7 @@ SpaceFever_BossGfxBankTbl::
 
 ; ================================================================================================================
 ; SpaceFever_CopyBossTiles
+; Space Fever II: copies the boss tiles.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_LoadBossTilesA, SpaceFever_LoadBossTilesB, SpaceFever_LoadBossTilesC
 ; Calls: SpaceFever_ClearVramBlock, Vram_CopyFromBank_4
@@ -7300,6 +7489,7 @@ jr_007_6940:
 
 ; ================================================================================================================
 ; SpaceFever_ClearVramBlock
+; Space Fever II: clears a block of VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_CopyBossTiles
 ; Calls: Vram_ClearSafe
@@ -7321,6 +7511,7 @@ SpaceFever_ClearVramBlock::
 
 ; ================================================================================================================
 ; SaveDialog_Far
+; The save dialog (bank 7): Save-photo dialog (far call from banks 3/4; 6 substates).
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State09_SaveDialog, Mode11_State07_SaveDialog, Mode1A_State0E_FarSaveRoutine
 ; Reads: wSubstate
@@ -7350,6 +7541,7 @@ SaveDialog_SubstateTbl::
 
 ; ================================================================================================================
 ; SaveDialog_Substate0_Init
+; The save dialog (bank 7): Album full (>= $1E) goes to substate 3.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Reads: wSaveTargetPhoto
@@ -7383,6 +7575,7 @@ jr_007_697d:
 
 ; ================================================================================================================
 ; SaveDialog_Substate1_WaitKey
+; The save dialog: waits for A or B.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx3
 ; Reads: hKeysNew
@@ -7415,6 +7608,7 @@ SaveDialog_Substate1_WaitKey::
 
 ; ================================================================================================================
 ; SaveDialog_Substate2_Answer
+; The save dialog (bank 7): A saves the photo.
 ; -- cross-references, generated from the code --
 ; Calls: SaveDialog_SlideOut, SaveDialog_StoreEditedPhoto
 ; Reads: wAbResult, wSaveTargetPhoto
@@ -7441,6 +7635,7 @@ jr_007_69df:
 
 ; ================================================================================================================
 ; SaveDialog_StoreEditedPhoto
+; The save dialog (bank 7): VRAM to $C000 buffer; far calls 02:47C4 / 02:4C37 / 02:488F.
 ; -- cross-references, generated from the code --
 ; Called by: SaveDialog_Substate2_Answer
 ; Calls: GameFace_Store_Far, Photo_StoreHotspotsTranslated_Far, Photo_StoreImage_Far, Vram_CopyFromBank_4
@@ -7496,6 +7691,7 @@ jr_007_6a36:
 
 ; ================================================================================================================
 ; SaveDialog_Substate3_FullInit
+; The save dialog (bank 7): Album-full message.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Writes: wSaveDialogScratch
@@ -7519,6 +7715,7 @@ SaveDialog_Substate3_FullInit::
 
 ; ================================================================================================================
 ; SaveDialog_Substate4_WaitKey
+; The save dialog: waits for A or B (second question).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx3
 ; Reads: hKeysNew
@@ -7552,6 +7749,7 @@ SaveDialog_Substate4_WaitKey::
 
 ; ================================================================================================================
 ; SaveDialog_Substate5_Finish
+; The save dialog (bank 7): Save_dialog_result := 0 (A) or $FF.
 ; -- cross-references, generated from the code --
 ; Calls: SaveDialog_SlideOut
 ; Reads: wAbResult
@@ -7580,6 +7778,7 @@ jr_007_6aa9:
 
 ; ================================================================================================================
 ; SaveDialog_SlideOut
+; The save dialog (bank 7): Window moves down with the WY delta table; sound $12.
 ; -- cross-references, generated from the code --
 ; Called by: SaveDialog_Substate2_Answer, SaveDialog_Substate5_Finish
 ; Reads: hWyShadow
@@ -7610,6 +7809,7 @@ jr_007_6abf:
 
 ; ================================================================================================================
 ; SaveDialog_SlideIn
+; The save dialog: slides it in (sound $13).
 ; -- cross-references, generated from the code --
 ; Called by: SaveDialog_Substate0_Init, SaveDialog_Substate3_FullInit
 ; Reads: hWyShadow
@@ -7640,6 +7840,8 @@ jr_007_6ada:
 
 ; ================================================================================================================
 ; Mode0D_SlideShow
+; Mode $0D, the slide show: a hub screen with two wandering figures and the options (BGM or P.VOICE, random or in
+; order), then the automatic viewer. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -7675,6 +7877,7 @@ Mode0D_StateTable::
 
 ; ================================================================================================================
 ; Mode0D_State00_Init
+; Slide show state 0: loads the hub screen.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0D_State0B_Restart
 ; Calls: Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn
@@ -7748,6 +7951,7 @@ Mode0D_State00_Init_Gfx6B99::
 
 ; ================================================================================================================
 ; Mode0D_State01_Hub
+; Slide show state 1: the hub; Select opens the options, A starts, B leaves.
 ; -- cross-references, generated from the code --
 ; Calls: SlideHub_RandomizeSpeed, SlideHub_UpdateActors, SlideHub_WalkActors, Snd_Sfx1, Vram_CopyFromBank
 ; Reads: hKeysNewSticky
@@ -7792,6 +7996,7 @@ jr_007_6bd8:
 
 ; ================================================================================================================
 ; SlideHub_UpdateActors
+; Slide-show hub: the two wandering figures.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State01_Hub
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -7833,6 +8038,7 @@ jr_007_6bf9:
 
 ; ================================================================================================================
 ; SlideHub_ActorDurations
+; Slide-show hub: the figures' random durations.
 ; -- cross-references, generated from the code --
 ; Calls: Rng_Next
 ; Takes the address of: wActorCycleFlag, wActorFrame, wActorPhase, wActorSpeed, wActorTick
@@ -7913,6 +8119,7 @@ SlideHub_ActorAnimTbl::
 
 ; ================================================================================================================
 ; SlideHub_RandomizeSpeed
+; Slide-show hub: a random speed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State01_Hub
 ; Calls: Rng_Next
@@ -7959,6 +8166,7 @@ jr_007_6cd9:
 
 ; ================================================================================================================
 ; SlideHub_WalkActors
+; Slide-show hub: the figures' random walk (-1, 0, 0, +1 per frame) inside limits.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State01_Hub
 ; Calls: Rng_Next
@@ -8051,6 +8259,7 @@ SlideHub_WalkActors_Tbl6D28::
 
 ; ================================================================================================================
 ; Mode0D_State02_OptionsMenu
+; Slide show state 2: the options menu, Up / Down pick a row.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B02_6F2D, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNewSticky, hKeysRepeatSticky, hScyShadow, wBlinkCounter, wPlayOptA, wPlayOptB
@@ -8152,6 +8361,8 @@ jr_007_6dbf:
 
 ; ================================================================================================================
 ; Mode0D_State03_OptionA
+; Slide show state 3: option A: BGM (song $21) or P.VOICE (no music; after each photo its four checksum digits are
+; spoken, sfx1 $10).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Oam_HideUnused, SlideOptA_DrawArrow, SlideOptA_DrawValue, SlideOptA_ReadKeys, Snd_Sfx1,
 ;     Vram_CopyFromBank
@@ -8241,6 +8452,7 @@ jr_007_6e41:
 
 ; ================================================================================================================
 ; SlideOptA_ReadKeys
+; Slide-show option A: Left / Right toggle it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State03_OptionA
 ; Reads: hKeysNew
@@ -8275,6 +8487,7 @@ jr_007_6e71:
 
 ; ================================================================================================================
 ; SlideOptA_DrawArrow
+; Slide-show option A: the arrow, at its position for the value.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State03_OptionA
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -8353,6 +8566,7 @@ SlideOptA_DrawArrow_Tbl6EC0::
 
 ; ================================================================================================================
 ; SlideOptA_DrawValue
+; Slide-show option A: the value.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State03_OptionA
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -8393,6 +8607,7 @@ SlideOptA_ValuePosTbl::
 
 ; ================================================================================================================
 ; Mode0D_State04_OptionB
+; Slide show state 4: option B: random order or in order.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Oam_HideUnused, SlideOptB_DrawArrow, SlideOptB_DrawValue, SlideOptB_ReadKeys, Snd_Sfx1,
 ;     Vram_CopyFromBank
@@ -8485,6 +8700,7 @@ jr_007_6f58:
 
 ; ================================================================================================================
 ; SlideOptB_ReadKeys
+; Slide-show option B: Left / Right toggle it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State04_OptionB
 ; Reads: hKeysNew
@@ -8519,6 +8735,7 @@ jr_007_6f88:
 
 ; ================================================================================================================
 ; SlideOptB_DrawArrow
+; Slide-show option B: the arrow.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State04_OptionB
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -8595,6 +8812,7 @@ SlideOptB_DrawArrow_Tbl6FD7::
 
 ; ================================================================================================================
 ; SlideOptB_DrawValue
+; Slide-show option B: the value.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State04_OptionB
 ; Calls: Oam_AddMeta_B02_6F2D
@@ -8637,6 +8855,7 @@ SlideOptB_ValuePosTbl::
 
 ; ================================================================================================================
 ; Mode0D_State05_FadeOutHub
+; Slide show state 5: fades the hub out; B goes back to mode $0B, A on to the play.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Writes: wMode
@@ -8663,6 +8882,7 @@ jr_007_7018:
 
 ; ================================================================================================================
 ; Mode0D_State06_PlayInit
+; Slide show state 6: starts the play with the first photo; with no photo, the message state.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, Photo_LoadTagFields_Far, Photo_LoadToVram_Far, Rng_Scaled,
 ;     Snd_PlayTagDigits
@@ -8751,6 +8971,8 @@ jr_007_70ba:
 
 ; ================================================================================================================
 ; Mode0D_State07_Play
+; Slide show state 7: counts down and shows the next photo; Left / Right change the direction, Up / Down the
+; interval.
 ; -- cross-references, generated from the code --
 ; Calls: SlidePlay_ReadKeys, SlidePlay_ShowNext
 ; Reads: hKeysNewSticky, wPlayInterval
@@ -8783,6 +9005,7 @@ jr_007_70e4:
 
 ; ================================================================================================================
 ; Mode0D_State08_PlayExit
+; Slide show state 8: leaves the play.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Listed in: Mode0D_StateTable
@@ -8807,6 +9030,7 @@ jr_007_7111:
 
 ; ================================================================================================================
 ; Mode0D_State09_NoPhotosMessage
+; Slide show state 9: no photo: the message of the result screen.
 ; -- cross-references, generated from the code --
 ; Writes: wResultMsgId, wSubstate
 ; Listed in: Mode0D_StateTable
@@ -8824,6 +9048,7 @@ Mode0D_State09_NoPhotosMessage::
 
 ; ================================================================================================================
 ; Mode0D_State0A_ResultScreen
+; Slide show state $0A: the shared result screen (far call to bank 9).
 ; -- cross-references, generated from the code --
 ; Calls: ResultScreen_Far
 ; Writes: hFarcallAArg
@@ -8839,6 +9064,7 @@ Mode0D_State0A_ResultScreen::
 
 ; ================================================================================================================
 ; Mode0D_State0B_Restart
+; Slide show state $0B: back to state 0.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode0D_StateTable
 ; ================================================================================================================
@@ -8850,6 +9076,8 @@ Mode0D_State0B_Restart::
 
 ; ================================================================================================================
 ; SlidePlay_ShowNext
+; Random (Rng_Scaled) or next/previous; far calls 02:5110 and 02:4E5F; with the P.VOICE option ($D7D2 = 1) also
+; Snd_PlayTagDigits (07:7169-717E).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State07_Play
 ; Calls: Photo_LoadTagFields_Far, Photo_LoadToVram_Far, Rng_Scaled, Snd_PlayTagDigits
@@ -8906,6 +9134,7 @@ jr_007_7157:
 
 ; ================================================================================================================
 ; SlidePlay_ReadKeys
+; Left/Right = direction; Up/Down = interval 1..$FA.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State07_Play
 ; Reads: hKeysHeldSticky, hKeysNewSticky, wPlayInterval
@@ -8960,6 +9189,8 @@ jr_007_71a6:
 
 ; ================================================================================================================
 ; Mode00_MainMenu
+; Mode $00, the main menu: two pages, SHOOT / VIEW / PLAY above, DOODLE / LINK / SPECIAL / EDIT below, with
+; animated icons and sliding transitions. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -8992,6 +9223,7 @@ Mode00_StateTable::
 
 ; ================================================================================================================
 ; Mode00_State00_Init
+; Main menu state 0: loads the background, the base and icon tiles.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_LoadBackground, MainMenu_LoadBaseTiles, MainMenu_LoadIconTilesA, MainMenu_LoadIconTilesB,
 ;     Mem_CopyFromBank, Mem_FillBc1, Owner_GenerateId_Far, Pal_FadeIn
@@ -9056,6 +9288,7 @@ Mode00_State00_Init_Tbl7270::
 
 ; ================================================================================================================
 ; Mode00_State01_Item0_Shoot
+; Main menu state 1: item 0 (SHOOT) selected.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawUpperItem0, MainMenu_SlideA_Begin, MainMenu_TransitionToLowerPage, Snd_Sfx1
 ; Reads: hKeysNew, wState
@@ -9135,6 +9368,7 @@ jr_007_72e5:
 
 ; ================================================================================================================
 ; Mode00_State02_Item1_View
+; Main menu state 2: item 1 (VIEW) selected.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawUpperItem1, MainMenu_SlideA_Begin, MainMenu_TransitionToLowerPage, Snd_Sfx1
 ; Reads: hKeysNew, wState
@@ -9207,6 +9441,7 @@ jr_007_7366:
 
 ; ================================================================================================================
 ; Mode00_State03_Item2_Arcade
+; Main menu state 3: item 2 (PLAY) selected.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawUpperItem2, MainMenu_SlideA_Begin, MainMenu_TransitionToLowerPage, Snd_Sfx1,
 ;     Vram_CopyFromBank
@@ -9292,6 +9527,7 @@ jr_007_73fb:
 
 ; ================================================================================================================
 ; MainMenu_TransitionToLowerPage
+; Main menu: the screen shake and the slide to the lower page (items 3-6).
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State01_Item0_Shoot, Mode00_State02_Item1_View, Mode00_State03_Item2_Arcade
 ; Calls: MainMenu_SlideB_Begin, MainMenu_SlideC_Begin, Rng_Next, Vram_CopyFromBank
@@ -9382,6 +9618,7 @@ MainMenu_TransitionToLowerPage_74BF:
 
 ; ================================================================================================================
 ; Mode00_State04_Item3_Doodle
+; Main menu state 4: item 3 (DOODLE) selected.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawLowerItem3, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wState
@@ -9463,6 +9700,7 @@ jr_007_7560:
 
 ; ================================================================================================================
 ; Mode00_State05_Item4_Link
+; Main menu state 5: item 4 (LINK) selected.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawLowerItem4, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wState
@@ -9544,6 +9782,7 @@ jr_007_7608:
 
 ; ================================================================================================================
 ; Mode00_State06_Item5_Special
+; Main menu state 6: item 5 (SPECIAL) selected.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawLowerItem5, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wState
@@ -9625,6 +9864,7 @@ jr_007_76b1:
 
 ; ================================================================================================================
 ; Mode00_State07_Item6_Edit
+; Main menu state 7: item 6 (EDIT) selected.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_DrawLowerItem6, MainMenu_TransitionToUpperPage, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wState
@@ -9706,6 +9946,7 @@ jr_007_775a:
 
 ; ================================================================================================================
 ; MainMenu_TransitionToUpperPage
+; Main menu: the slide back to the upper page (items 0-2).
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State04_Item3_Doodle, Mode00_State05_Item4_Link, Mode00_State06_Item5_Special,
 ;     Mode00_State07_Item6_Edit
@@ -9741,6 +9982,7 @@ MainMenu_TransitionToUpperPage::
 
 ; ================================================================================================================
 ; MainMenu_NoDrawCallback
+; A bare `ret` used as the draw callback of a slide.
 ; -- cross-references, generated from the code --
 ; Address taken by: MainMenu_TransitionToUpperPage
 ; ================================================================================================================
@@ -9752,6 +9994,7 @@ MainMenu_NoDrawCallback::
 
 ; ================================================================================================================
 ; MainMenu_ReturnToUpperItem
+; Back to state 1, 2 or 3 by the upper item that was selected.
 ; -- cross-references, generated from the code --
 ; Jumped to from: MainMenu_TransitionToUpperPage
 ; Writes: wMenuItem
@@ -9778,6 +10021,7 @@ jr_007_77bb:
 
 ; ================================================================================================================
 ; Mode00_State08_Launch
+; Main menu state 8: A, the mode of the item; B, the title scenes (mode $19); Start, the owner screens (mode $08).
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult, wMenuItem, wMenuStateCopy
 ; Writes: wDoodleFromShutterbug, wMode, wState
@@ -9845,6 +10089,7 @@ MainMenu_ItemModeTbl::
 
 ; ================================================================================================================
 ; MainMenu_LoadIconTilesA
+; Main menu: the icon tiles, set A.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State00_Init
 ; Calls: Mem_CopyFromBank
@@ -9877,6 +10122,7 @@ jr_007_784b:
 
 ; ================================================================================================================
 ; MainMenu_LoadIconTilesB
+; Main menu: the icon tiles, set B.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State00_Init
 ; Calls: Mem_CopyFromBank
@@ -9901,6 +10147,7 @@ jr_007_7870:
 
 ; ================================================================================================================
 ; MainMenu_LoadBaseTiles
+; Main menu: the base tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State00_Init
 ; Calls: Mem_CopyFromBank
@@ -9916,6 +10163,7 @@ MainMenu_LoadBaseTiles::
 
 ; ================================================================================================================
 ; MainMenu_LoadBackground
+; Main menu: the background map.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State00_Init
 ; Calls: Mem_CopyFromBank
@@ -9963,6 +10211,7 @@ jr_007_7908:
 
 ; ================================================================================================================
 ; MainMenu_StepIconAnimators
+; Steps B icon animators of 6-byte entries at HL.
 ; -- cross-references, generated from the code --
 ; Called by: MainMenu_DrawLowerItem3, MainMenu_DrawLowerItem4, MainMenu_DrawLowerItem5, MainMenu_DrawLowerItem6,
 ;     MainMenu_DrawUpperItem0, MainMenu_DrawUpperItem1, MainMenu_DrawUpperItem2
@@ -10024,6 +10273,7 @@ jr_007_7939:
 
 ; ================================================================================================================
 ; MainMenu_StepIconAnimators_Next
+; The loop tail of `MainMenu_StepIconAnimators`.
 ; -- cross-references, generated from the code --
 ; Address taken by: MainMenu_StepIconAnimators
 ; ================================================================================================================
@@ -10045,6 +10295,7 @@ MainMenu_StepIconAnimators_Next::
 
 ; ================================================================================================================
 ; MainMenu_DrawUpperItem1
+; Main menu, upper page: draws item 0 (SHOOT) and its animation.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State02_Item1_View
 ; Calls: MainMenu_StepIconAnimators, Oam_AddMeta_B02_52D4
@@ -10103,6 +10354,7 @@ MainMenu_UpperItem1_AnimTbl::
 
 ; ================================================================================================================
 ; MainMenu_DrawUpperItem0
+; Main menu, upper page: draws item 1 (VIEW).
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State01_Item0_Shoot
 ; Calls: MainMenu_StepIconAnimators, Oam_AddMeta_B02_52D4
@@ -10160,6 +10412,7 @@ MainMenu_UpperItem0_AnimTbl::
 
 ; ================================================================================================================
 ; MainMenu_DrawUpperItem2
+; Main menu, upper page: draws item 2 (PLAY), with its phase counter.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State03_Item2_Arcade
 ; Calls: MainMenu_StepIconAnimators, Vram_CopyFromBank
@@ -10233,6 +10486,7 @@ MainMenu_DrawUpperItem2_Gfx7A06::
 
 ; ================================================================================================================
 ; MainMenu_DrawLowerItem3
+; Main menu, lower page: item 3 (DOODLE).
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State04_Item3_Doodle
 ; Calls: MainMenu_StepIconAnimators
@@ -10269,6 +10523,7 @@ MainMenu_LowerItem3_AnimTbl::
 
 ; ================================================================================================================
 ; MainMenu_DrawLowerItem4
+; Main menu, lower page: item 4 (LINK).
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State05_Item4_Link
 ; Calls: MainMenu_StepIconAnimators
@@ -10305,6 +10560,7 @@ MainMenu_LowerItem4_AnimTbl::
 
 ; ================================================================================================================
 ; MainMenu_DrawLowerItem5
+; Main menu, lower page: item 5 (SPECIAL).
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State06_Item5_Special
 ; Calls: MainMenu_StepIconAnimators
@@ -10341,6 +10597,7 @@ MainMenu_LowerItem5_AnimTbl::
 
 ; ================================================================================================================
 ; MainMenu_DrawLowerItem6
+; Main menu, lower page: item 6 (EDIT).
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State07_Item6_Edit
 ; Calls: MainMenu_StepIconAnimators
@@ -10377,6 +10634,7 @@ MainMenu_LowerItem6_AnimTbl::
 
 ; ================================================================================================================
 ; MainMenu_IconCallback0
+; Icon animator callback 0.
 ; -- cross-references, generated from the code --
 ; Listed in: MainMenu_DrawUpperItem2_Gfx7A06, MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl,
 ;     MainMenu_LowerItem5_AnimTbl, MainMenu_LowerItem6_AnimTbl, MainMenu_UpperItem0_AnimTbl,
@@ -10390,6 +10648,7 @@ MainMenu_IconCallback0::
 
 ; ================================================================================================================
 ; MainMenu_IconCallback1
+; Icon animator callback 1.
 ; -- cross-references, generated from the code --
 ; Listed in: MainMenu_DrawUpperItem2_Gfx7A06, MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl,
 ;     MainMenu_LowerItem5_AnimTbl, MainMenu_LowerItem6_AnimTbl, MainMenu_UpperItem0_AnimTbl,
@@ -10403,6 +10662,7 @@ MainMenu_IconCallback1::
 
 ; ================================================================================================================
 ; MainMenu_IconCallback2
+; Icon animator callback 2.
 ; -- cross-references, generated from the code --
 ; Listed in: MainMenu_DrawUpperItem2_Gfx7A06, MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl,
 ;     MainMenu_LowerItem5_AnimTbl, MainMenu_LowerItem6_AnimTbl, MainMenu_UpperItem0_AnimTbl,
@@ -10416,6 +10676,7 @@ MainMenu_IconCallback2::
 
 ; ================================================================================================================
 ; MainMenu_IconCallback3
+; Icon animator callback 3.
 ; -- cross-references, generated from the code --
 ; Listed in: MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl, MainMenu_LowerItem5_AnimTbl,
 ;     MainMenu_LowerItem6_AnimTbl
@@ -10428,6 +10689,7 @@ MainMenu_IconCallback3::
 
 ; ================================================================================================================
 ; MainMenu_IconCallback4
+; Icon animator callback 4; falls into the common body.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B02_52D4
 ; Takes the address of: wMenuAnimFrame, wMenuAnimTick, wMenuAnimX, wMenuAnimY
@@ -10510,6 +10772,7 @@ MainMenu_IconFrameTbl::
 
 ; ================================================================================================================
 ; MainMenu_SlideA_Begin
+; Page slide A: 4 steps of 32 tiles to $9100 from a table of {source, bank} records, with the draw callback in HL.
 ; -- cross-references, generated from the code --
 ; Called by: MainMenu_TransitionToUpperPage, Mode00_State01_Item0_Shoot, Mode00_State02_Item1_View,
 ;     Mode00_State03_Item2_Arcade
@@ -10543,6 +10806,7 @@ jr_007_7baa:
 
 ; ================================================================================================================
 ; MainMenu_SlideA_Step
+; One step of page slide A: record C of the table, $200 bytes to $9100, then the wait.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_SlideWait, Vram_CopyFromBank
 ; Address taken by: MainMenu_SlideA_Begin
@@ -10648,6 +10912,7 @@ MainMenu_SlideA_Tbl3::
 
 ; ================================================================================================================
 ; MainMenu_SlideB_Begin
+; Page slide B: the same loop, 80 tiles a step to $9200.
 ; -- cross-references, generated from the code --
 ; Called by: MainMenu_TransitionToLowerPage, MainMenu_TransitionToUpperPage
 ; Calls: Oam_HideUnused
@@ -10679,6 +10944,7 @@ jr_007_7c19:
 
 ; ================================================================================================================
 ; MainMenu_SlideB_Step
+; One step of page slide B: $500 bytes to $9200, then the wait.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_SlideWait, Vram_CopyFromBank
 ; Address taken by: MainMenu_SlideB_Begin
@@ -10777,6 +11043,7 @@ MainMenu_SlideB_Tbl3::
 
 ; ================================================================================================================
 ; MainMenu_SlideC_Begin
+; Page slide C: the same loop for the map strip.
 ; -- cross-references, generated from the code --
 ; Called by: MainMenu_TransitionToLowerPage, MainMenu_TransitionToUpperPage
 ; Calls: Oam_HideUnused
@@ -10808,6 +11075,7 @@ jr_007_7c88:
 
 ; ================================================================================================================
 ; MainMenu_SlideC_Step
+; One step of page slide C: $1C0 bytes (14 map rows) to $9860, then the wait.
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_SlideWait, Vram_CopyFromBank
 ; Address taken by: MainMenu_SlideC_Begin
@@ -10881,6 +11149,7 @@ MainMenu_SlideC_Tbl1::
 
 ; ================================================================================================================
 ; MainMenu_SlideWait
+; The shared wait of the slides: one step takes 4 frames from its start stamp.
 ; -- cross-references, generated from the code --
 ; Called by: MainMenu_SlideA_Step, MainMenu_SlideB_Step, MainMenu_SlideC_Step
 ; Calls: Oam_HideUnused
@@ -10911,6 +11180,7 @@ jr_007_7ce0:
 
 ; ================================================================================================================
 ; MainMenu_SlideWaitLoop
+; One frame of the wait: hides the unused sprites, waits for VBlank, counts down.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused
 ; Address taken by: MainMenu_SlideWait

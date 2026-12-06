@@ -7,6 +7,8 @@ SECTION "ROM Bank $004", ROMX[$4000], BANK[$4]
 
 ; ================================================================================================================
 ; PhotoPicker_Far
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Photo grid shared by the modes (substate
+; table at 4004): far call with message strip / icon chosen in $D5D6 / $D5D7.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0A_State01_PickPhoto, Mode0C_State01_FarPhotoPicker, Mode10_State01_PickPhoto,
 ;     Mode11_State01_PickPhoto, Mode1A_State01_FarPhotoPicker, Mode1C_State01_PickPhoto
@@ -34,6 +36,8 @@ PhotoPicker_SubstateTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_Init
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the grid graphics (banks 13 / 24)
+; and the first page of thumbnails.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_Zero, Pal_FadeIn, PhotoPicker_ClearThumbSlot, PhotoPicker_DrawCursor,
 ;     PhotoPicker_LoadBigThumb, PhotoPicker_LoadIcon, PhotoPicker_LoadMessageStrip (+ 3 more)
@@ -138,6 +142,7 @@ jr_004_40b9:
 
 ; ================================================================================================================
 ; PhotoPicker_Choose
+; Photo grid picker: moves the cursor; A or B ends the pick.
 ; -- cross-references, generated from the code --
 ; Calls: PhotoPicker_DrawCursor, PhotoPicker_MoveCursor, PhotoPicker_NoPhotoHere, PhotoPicker_Wobble, Snd_Sfx1
 ; Reads: hKeysNew
@@ -188,6 +193,8 @@ jr_004_4104:
 
 ; ================================================================================================================
 ; PhotoPicker_Finish
+; The photo grid picker (bank 4, shared by the modes that pick a photo): B: fade out and next state; A: cursor
+; blink then fade out.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, PhotoPicker_DrawCursor, PhotoPicker_Wobble
 ; Reads: wAbResult
@@ -236,6 +243,8 @@ jr_004_412f:
 
 ; ================================================================================================================
 ; PhotoPicker_Wobble
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Background scroll wobble from the table
+; at 417D.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State02_Browse, Mode0F_State03_Selected, Mode0F_State04_LeaveSelected,
 ;     Mode0F_State0C_CopyBrowse, PhotoPicker_Choose, PhotoPicker_Finish
@@ -286,6 +295,8 @@ PhotoPicker_WobbleTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_DrawCursor
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Cursor sprite on the current photo of the
+; page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State02_Browse, Mode0F_State03_Selected, Mode0F_State04_LeaveSelected,
 ;     Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll, Mode0F_State0C_CopyBrowse, Mode0F_State0E_CopyDo,
@@ -333,6 +344,8 @@ PhotoPicker_CursorPosTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_MoveCursor
+; The photo grid picker (bank 4, shared by the modes that pick a photo): D-pad moves inside the page; leaving the
+; page changes the page with a transition.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State02_Browse, Mode0F_State0C_CopyBrowse, PhotoPicker_Choose
 ; Calls: Oam_ClearShadow, Oam_HideUnused, PhotoPicker_ClearThumbSlot, PhotoPicker_DrawCursor,
@@ -474,6 +487,7 @@ PhotoPicker_NeighborTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_ReadDirection
+; Photo grid picker: the direction pressed (1 = left ...).
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_MoveCursor
 ; Reads: hKeysNewRepeat
@@ -519,6 +533,8 @@ jr_004_43ac:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadThumbToVram
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the thumbnail of the current photo
+; into its tile slot.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State02_Browse, Mode0F_State0C_CopyBrowse, PhotoPicker_MoveCursor
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -554,6 +570,7 @@ jr_004_43c9:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadBigThumb
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the 16-tile thumbnail to $8700.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State03_Selected, Mode0F_State09_EraseOne,
 ;     Mode0F_State0A_EraseAll, Mode0F_State0E_CopyDo, PhotoPicker_Init, PhotoPicker_MoveCursor
@@ -578,6 +595,8 @@ PhotoPicker_LoadBigThumb::
 
 ; ================================================================================================================
 ; PhotoPicker_ClearThumbSlot
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Clears the tile slot of the current
+; photo.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State03_Selected, Mode0F_State09_EraseOne,
 ;     Mode0F_State0A_EraseAll, Mode0F_State0E_CopyDo, PhotoPicker_Init, PhotoPicker_MoveCursor
@@ -608,6 +627,8 @@ jr_004_43fc:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageThumbs
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Loads the eight thumbnails of a page (own
+; photos.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State00_Init, Mode0F_State01_ReInit, Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll,
 ;     Mode0F_State0E_CopyDo, PhotoPicker_Init, PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev
@@ -692,6 +713,8 @@ jr_004_446c:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadMessageStrip
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Message strip tiles chosen by
+; msg_strip_sel.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_PressA, Mode0F_State00_Init, Mode0F_State01_ReInit, Mode0F_State02_Browse,
 ;     Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll, Mode0F_State0C_CopyBrowse, Mode0F_State0E_CopyDo (+ 1
@@ -749,6 +772,7 @@ PhotoPicker_MessageStripTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_LoadIcon
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Icon tiles chosen by icon_sel.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_PressA, Mode0F_State00_Init, Mode0F_State01_ReInit, Mode0F_State0A_EraseAll, PhotoPicker_Init
 ; Calls: Vram_CopyFromBank
@@ -797,6 +821,7 @@ PhotoPicker_IconTbl::
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageTabs
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Page tab tiles of the current photo.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State00_Init, Mode0F_State01_ReInit, Mode0F_State0A_EraseAll, PhotoPicker_Init,
 ;     PhotoPicker_MoveCursor
@@ -810,6 +835,7 @@ PhotoPicker_LoadPageTabs::
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageTabsFor
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Same for the photo in A.
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev
 ; Calls: Vram_CopyFromBank
@@ -852,6 +878,7 @@ jr_004_44fa:
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageTabs2
+; Photo grid picker: the page tabs, for the turn to the previous page.
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_PageTransitionPrev
 ; Reads: wPhotoIndex
@@ -864,6 +891,7 @@ PhotoPicker_LoadPageTabs2::
 
 ; ================================================================================================================
 ; PhotoPicker_LoadPageTabs2For
+; Photo grid picker: the page tabs, for the turn to the next page.
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_PageTransitionNext
 ; Calls: Vram_CopyFromBank
@@ -906,6 +934,7 @@ jr_004_4532:
 
 ; ================================================================================================================
 ; PhotoPicker_PageTransitionNext
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Tile-map transition to the next page.
 ; -- cross-references, generated from the code --
 ; Called by: PhotoPicker_MoveCursor
 ; Calls: PhotoPicker_LoadPageTabs2For, PhotoPicker_LoadPageTabsFor, PhotoPicker_LoadPageThumbs, Vram_CopyFromBank
@@ -939,6 +968,7 @@ PhotoPicker_PageTransitionNext::
 
 ; ================================================================================================================
 ; PhotoPicker_PageTransitionPrev
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Tile-map transition to the previous page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected, PhotoPicker_MoveCursor
 ; Calls: PhotoPicker_LoadPageTabs2, PhotoPicker_LoadPageTabsFor, PhotoPicker_LoadPageThumbs, Vram_CopyFromBank
@@ -972,6 +1002,8 @@ PhotoPicker_PageTransitionPrev::
 
 ; ================================================================================================================
 ; PhotoPicker_NoPhotoHere
+; The photo grid picker (bank 4, shared by the modes that pick a photo): Carry when the cursor is on an empty
+; slot.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_EraseOneAnimated, Mode0F_State01_ReInit, Mode0F_State02_Browse, Mode0F_State03_Selected,
 ;     Mode0F_State0A_EraseAll, Mode0F_State0C_CopyBrowse, PhotoPicker_Choose, PhotoPicker_Init (+ 1 more)
@@ -993,6 +1025,8 @@ PhotoPicker_NoPhotoHere::
 
 ; ================================================================================================================
 ; Mode0F_DeletePhoto
+; Mode $0F, DELETE: pick a photo in the grid and confirm with YES / NO, or erase all (docs §16.14); its states $0C
+; / $0E are the Copy item of the album editor. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -1030,6 +1064,7 @@ Mode0F_StateTable::
 
 ; ================================================================================================================
 ; Mode0F_State00_Init
+; Delete state 0: the first entry: the message strip, the icon and the photo grid.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_Zero, Pal_FadeIn, PhotoPicker_LoadIcon, PhotoPicker_LoadMessageStrip,
 ;     PhotoPicker_LoadPageTabs, PhotoPicker_LoadPageThumbs
@@ -1127,6 +1162,7 @@ jr_004_46e8:
 
 ; ================================================================================================================
 ; Mode0F_State01_ReInit
+; Delete state 1: redraws the grid after a fade (also states 8 and $0B).
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_Zero, Pal_FadeIn, PhotoPicker_ClearThumbSlot, PhotoPicker_LoadBigThumb,
 ;     PhotoPicker_LoadIcon, PhotoPicker_LoadMessageStrip, PhotoPicker_LoadPageTabs (+ 2 more)
@@ -1222,6 +1258,7 @@ jr_004_47db:
 
 ; ================================================================================================================
 ; Mode0F_State02_Browse
+; Delete state 2: the cursor moves over the grid; A picks the photo.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Oam_HideUnused, PhotoPicker_DrawCursor, PhotoPicker_LoadMessageStrip,
 ;     PhotoPicker_LoadThumbToVram, PhotoPicker_MoveCursor, PhotoPicker_NoPhotoHere, PhotoPicker_Wobble
@@ -1355,6 +1392,8 @@ jr_004_48ad:
 
 ; ================================================================================================================
 ; Mode0F_State03_Selected
+; Delete state 3: a photo is picked: the arrows go to the neighbour page, A asks DELETE??, B back (also state
+; $0D).
 ; -- cross-references, generated from the code --
 ; Calls: Mode0F_DrawBigCursor, Mode0F_PressA, Mode0F_TargetDown, Mode0F_TargetLeft, Mode0F_TargetRight,
 ;     Oam_ClearShadow, Oam_HideUnused, PhotoPicker_ClearThumbSlot (+ 5 more)
@@ -1482,6 +1521,7 @@ jr_004_496a:
 
 ; ================================================================================================================
 ; Mode0F_TargetLeft
+; Left in the picked state: the target is the previous page; carry when already on the first page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected
 ; Reads: wPhotoIndex
@@ -1524,6 +1564,7 @@ jr_004_4997:
 
 ; ================================================================================================================
 ; Mode0F_TargetRight
+; Right in the picked state: the target is the first photo of the page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected
 ; Reads: wPhotoIndex
@@ -1556,6 +1597,7 @@ jr_004_49b1:
 
 ; ================================================================================================================
 ; Mode0F_TargetDown
+; Down in the picked state: the target is the first photo of the page, | 2.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected
 ; Reads: wPhotoIndex
@@ -1589,6 +1631,7 @@ jr_004_49d0:
 
 ; ================================================================================================================
 ; Mode0F_PressA
+; A in the picked state: the DELETE?? strip and icon.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State03_Selected
 ; Calls: Mode0F_DrawBigCursor, Oam_HideUnused, PhotoPicker_LoadIcon, PhotoPicker_LoadMessageStrip, Wait_Frames
@@ -1654,6 +1697,7 @@ jr_004_4a19:
 
 ; ================================================================================================================
 ; Mode0F_State04_LeaveSelected
+; Delete state 4: B leaves to mode $05; A blinks the cursor and fades.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, PhotoPicker_DrawCursor, PhotoPicker_Wobble
 ; Reads: wAbResult
@@ -1705,6 +1749,7 @@ jr_004_4a7a:
 
 ; ================================================================================================================
 ; Mode0F_State05_ConfirmInit
+; Delete state 5: loads the DELETE?? YES / NO screen with the photo and its frame.
 ; -- cross-references, generated from the code --
 ; Calls: Border_LoadMap_LcdOff, Mem_CopyFromBank, Pal_FadeIn, Photo_LoadBorder_Far,
 ;     Photo_LoadHotspotsTranslated_Far, Photo_LoadToVram_Far
@@ -1767,6 +1812,7 @@ Mode0F_State05_ConfirmInit::
 
 ; ================================================================================================================
 ; Mode0F_State06_ConfirmChoose
+; Delete state 6: YES (A) or NO (B), with a jittering cursor.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0F_DrawYesNoJitter, Snd_Sfx1
 ; Reads: hKeysNew
@@ -1798,6 +1844,7 @@ Mode0F_State06_ConfirmChoose::
 
 ; ================================================================================================================
 ; Mode0F_DrawYesNoJitter
+; The YES / NO cursor sprite ($C5), shaking by one pixel.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State06_ConfirmChoose
 ; Calls: Oam_AddMeta_B02_52BD, Rng_Next
@@ -1845,6 +1892,8 @@ jr_004_4bdc:
 
 ; ================================================================================================================
 ; Mode0F_State07_ConfirmApply
+; Delete state 7: YES erases the photo and its references, counts it (owner statistics), then back to mode $09 or
+; $0A.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncErased, Mode0F_EraseJingleTiles, Mode0F_LeaveScreen, Photo_Erase_Far,
 ;     Photo_Erase_UnlinkAll_Far
@@ -1914,6 +1963,7 @@ jr_004_4c6c:
 
 ; ================================================================================================================
 ; Mode0F_LeaveScreen
+; Fades out, turns the LCD off and clears the STAT mode-0 interrupt bits.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State07_ConfirmApply
 ; ================================================================================================================
@@ -1927,6 +1977,7 @@ Mode0F_LeaveScreen::
 
 ; ================================================================================================================
 ; Mode0F_State09_EraseOne
+; Delete state 9: the erase animation of one photo, then the counters.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncErased, EraseAnim_Run, Oam_ClearShadow, Oam_HideUnused, Photo_Erase_Far,
 ;     Photo_Erase_UnlinkAll_Far, PhotoPicker_ClearThumbSlot, PhotoPicker_DrawCursor (+ 4 more)
@@ -2010,6 +2061,7 @@ Unused_Mode0F_State09_EraseOne_Tbl4D09::
 
 ; ================================================================================================================
 ; Mode0F_State0A_EraseAll
+; Delete state $0A: erase all: A erases every photo (and forgets the animations), B cancels (docs §16.14).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncErased, Mode0F_DrawEraseAllJitter, Mode0F_EraseOneAnimated, Mode0F_ForgetAllAnimations,
 ;     Oam_ClearShadow, Oam_HideUnused, Photo_Erase_Far, PhotoPicker_ClearThumbSlot (+ 9 more)
@@ -2112,6 +2164,7 @@ jr_004_4dea:
 
 ; ================================================================================================================
 ; Mode0F_DrawEraseAllJitter
+; The two sprites of the erase-all prompt ($B4 / $B5), shaking by one pixel.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0A_EraseAll
 ; Calls: Oam_AddMeta_B02_52BD, Rng_Next
@@ -2148,6 +2201,7 @@ jr_004_4e0b:
 
 ; ================================================================================================================
 ; Mode0F_ForgetAllAnimations
+; Erase all: marks every entry of the saved animation $FE (blank) and stores it back (far calls to bank 2).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0A_EraseAll
 ; Calls: Settings_LoadAnimTranslated_Far, Settings_StoreAnimTranslated_Far
@@ -2181,6 +2235,7 @@ jr_004_4e3c:
 
 ; ================================================================================================================
 ; Mode0F_State0C_CopyBrowse
+; Album Copy: the grid with the copy counter.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0F_DrawCopiedMarker, Oam_ClearShadow, Oam_HideUnused, PhotoPicker_DrawCursor,
 ;     PhotoPicker_LoadMessageStrip, PhotoPicker_LoadThumbToVram, PhotoPicker_MoveCursor, PhotoPicker_NoPhotoHere
@@ -2317,6 +2372,7 @@ jr_004_4f14:
 
 ; ================================================================================================================
 ; Mode0F_State0E_CopyDo
+; Album Copy: copies the picked photo into a free slot (far call to bank 2) and updates the count.
 ; -- cross-references, generated from the code --
 ; Calls: Mode0F_DrawCopiedMarker, Mode0F_DrawCopyCount, Oam_HideUnused, Photo_LoadImage_Far, Photo_SaveCopy_Far,
 ;     PhotoPicker_ClearThumbSlot, PhotoPicker_DrawCursor, PhotoPicker_LoadBigThumb (+ 3 more)
@@ -2382,6 +2438,7 @@ jr_004_4f3a:
 
 ; ================================================================================================================
 ; Mode0F_DrawBigCursor
+; The big cursor sprite of the picked state.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_PressA, Mode0F_State03_Selected
 ; Calls: Oam_AddMeta_B01_4000
@@ -2399,6 +2456,7 @@ Mode0F_DrawBigCursor::
 
 ; ================================================================================================================
 ; Mode0F_DrawCopyCount
+; Album Copy: the number of copies of the photo, two digits as tile copies.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0E_CopyDo
 ; Calls: Vram_CopyFromBank
@@ -2478,6 +2536,7 @@ Mode0F_CopiedMarkerPosTbl::
 
 ; ================================================================================================================
 ; Mode0F_DrawCopiedMarker
+; Album Copy: the sprite showing that a copy was made; counts its timer down.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0C_CopyBrowse, Mode0F_State0E_CopyDo
 ; Calls: Oam_AddMeta_B01_4000
@@ -2526,6 +2585,7 @@ jr_004_5036:
 
 ; ================================================================================================================
 ; Mode0F_EraseJingleTiles
+; Plays sound $45 and builds the four quadrant tiles of the erase animation.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State07_ConfirmApply
 ; Calls: Mode0F_CopyPieceToVram
@@ -2619,6 +2679,7 @@ Mode0F_EraseTileTbl::
 
 ; ================================================================================================================
 ; Mode0F_CopyPieceToVram
+; Copies one tile piece of the erase animation from a bank to VRAM (A bit 7 picks $9000 or $8800).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_EraseJingleTiles
 ; Calls: Vram_CopyFromBank
@@ -2671,6 +2732,7 @@ jr_004_50c7:
 
 ; ================================================================================================================
 ; Counters_IncErased
+; The owner statistics counters (SRAM, docs §3): Counters block: erased photos + 1 (BCD) and store.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State07_ConfirmApply, Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll
 ; Calls: Bcd_AddSaturate, Counters_Load_Far, Counters_Store_Far
@@ -2693,6 +2755,7 @@ Counters_IncErased::
 
 ; ================================================================================================================
 ; Mode0F_EraseOneAnimated
+; Erase all: loads the big thumbnail of photo A, then runs its erase animation.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0A_EraseAll
 ; Calls: EraseAnim_Run, PhotoPicker_ClearThumbSlot, PhotoPicker_LoadBigThumb, PhotoPicker_NoPhotoHere
@@ -2723,6 +2786,7 @@ jr_004_5117:
 
 ; ================================================================================================================
 ; EraseAnim_Run
+; The erase animation: Photo shatters into 16 sprites that fly out and fall (del_* variables).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_EraseOneAnimated, Mode0F_State09_EraseOne
 ; Calls: EraseAnim_DrawParticles, EraseAnim_Fall, EraseAnim_Spin, Oam_HideUnused
@@ -2938,6 +3002,7 @@ EraseAnim_Run_Tbl51CD::
 
 ; ================================================================================================================
 ; EraseAnim_Spin
+; The erase animation: Adds 2 to the 16 angles.
 ; -- cross-references, generated from the code --
 ; Called by: EraseAnim_Run
 ; Calls: EraseAnim_Particle
@@ -2994,6 +3059,7 @@ jr_004_5254:
 
 ; ================================================================================================================
 ; EraseAnim_Particle
+; The erase animation: X = cx + cos * radius; y = cy + sin * radius.
 ; -- cross-references, generated from the code --
 ; Called by: EraseAnim_Spin
 ; Calls: Math_Cos, Math_MulAL, Math_NegHL, Math_Sin
@@ -3046,6 +3112,7 @@ EraseAnim_Particle::
 
 ; ================================================================================================================
 ; Math_NegHL
+; HL = -HL.
 ; -- cross-references, generated from the code --
 ; Called by: EraseAnim_Particle
 ; ================================================================================================================
@@ -3067,6 +3134,7 @@ Math_NegHL::
 
 ; ================================================================================================================
 ; EraseAnim_Fall
+; The erase animation: Phase 2: gravity on the 16 sprites.
 ; -- cross-references, generated from the code --
 ; Called by: EraseAnim_Run
 ; Reads: hFrameCounter, wDelVariant
@@ -3163,6 +3231,7 @@ jr_004_5306:
 
 ; ================================================================================================================
 ; EraseAnim_DrawParticles
+; The erase animation: Writes 16 OAM entries from del_x / del_y at $D4xx (04:530A).
 ; -- cross-references, generated from the code --
 ; Called by: EraseAnim_Run
 ; Calls: EraseAnim_DrawOne
@@ -3191,6 +3260,7 @@ jr_004_530f:
 
 ; ================================================================================================================
 ; EraseAnim_DrawOne
+; The erase animation: One OAM entry: y + 8.
 ; -- cross-references, generated from the code --
 ; Called by: EraseAnim_DrawParticles
 ; Takes the address of: wDelX, wDelY
@@ -3664,6 +3734,7 @@ Stamp_PageStrideJmpTbl::
 
 ; ================================================================================================================
 ; Stamp_PageTimes2
+; STAMP tool (mode $11): A = stamp_page * 2.
 ; -- cross-references, generated from the code --
 ; Reads: wStampPage
 ; Listed in: Stamp_PageStrideJmpTbl
@@ -3679,6 +3750,7 @@ Stamp_PageTimes2::
 
 ; ================================================================================================================
 ; Stamp_PageTimes3
+; STAMP tool (mode $11): A = stamp_page * 3.
 ; -- cross-references, generated from the code --
 ; Reads: wStampPage
 ; Listed in: Stamp_PageStrideJmpTbl
@@ -3696,6 +3768,7 @@ Stamp_PageTimes3::
 
 ; ================================================================================================================
 ; Stamp_PageTimes5
+; STAMP tool (mode $11): A = stamp_page * 5.
 ; -- cross-references, generated from the code --
 ; Reads: wStampPage
 ; Listed in: Stamp_PageStrideJmpTbl
@@ -3799,6 +3872,8 @@ Stamp_Commit_Tbl564B::
 
 ; ================================================================================================================
 ; Mode11_Stamp
+; Mode $11, the STAMP tool: pick a photo, then pick stamps from a palette of 17 categories and place them; save at
+; the end. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -3831,6 +3906,7 @@ Mode11_StateTable::
 
 ; ================================================================================================================
 ; Mode11_State00_Init
+; STAMP state 0: the caller, the message strip and icon of the photo picker.
 ; -- cross-references, generated from the code --
 ; Writes: wCallerCode, wIconSel, wMsgStripSel, wStockNavAllowed, wSubstate
 ; Listed in: Mode11_StateTable
@@ -3852,6 +3928,7 @@ Mode11_State00_Init::
 
 ; ================================================================================================================
 ; Mode11_State01_PickPhoto
+; STAMP state 1: the photo grid (far call).
 ; -- cross-references, generated from the code --
 ; Calls: PhotoPicker_Far
 ; Writes: hFarcallAArg
@@ -3867,6 +3944,8 @@ Mode11_State01_PickPhoto::
 
 ; ================================================================================================================
 ; Mode11_State02_Setup
+; STAMP state 2: loads the stamp palette screen and its 17 categories (the CoroCoro category only with the flag,
+; docs §16.12) and the photo.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, GameFace_Load_Far, Mem_CopyFromBank, Pal_FadeIn, Photo_LoadToVram_Far,
 ;     Stamp_PrepareBuffers
@@ -3994,6 +4073,7 @@ jr_004_57da:
 
 ; ================================================================================================================
 ; Stamp_ReloadTilemapIfDifferent
+; STAMP tool (mode $11): Loads the fallback tilemap (bank 27) when the pointers of two categories differ.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State03_Palette
 ; Calls: Vram_CopyFromBank
@@ -4041,6 +4121,7 @@ jr_004_5839:
 
 ; ================================================================================================================
 ; Stamp_LoadPageGfx
+; STAMP tool (mode $11): Page graphics of the current category to $8A00 / $8510.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State03_Palette, Mode11_State04_Place, Mode11_State08_SaveResult, Stamp_PaletteInput
 ; Calls: Vram_CopyFromBank
@@ -4149,6 +4230,7 @@ jr_004_58b0:
 
 ; ================================================================================================================
 ; Stamp_LoadCategoryIcons
+; STAMP tool (mode $11): Two 96-byte tile sets ($8F00.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State03_Palette, Mode11_State04_Place, Mode11_State08_SaveResult
 ; Calls: Vram_CopyFromBank
@@ -4208,6 +4290,7 @@ Stamp_LoadCategoryIcons::
 
 ; ================================================================================================================
 ; Mode11_State03_Palette
+; STAMP state 3: the category column and the stamp grid; A takes a stamp and slides the palette away.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Stamp_DrawPaletteCursor, Stamp_LoadCategoryIcons, Stamp_LoadPageGfx, Stamp_PaletteInput,
 ;     Stamp_PaletteSlideIn, Stamp_PrepareBuffers, Stamp_ReloadTilemapIfDifferent
@@ -4330,6 +4413,7 @@ jr_004_59ab:
 
 ; ================================================================================================================
 ; Stamp_PrepareBuffers
+; STAMP tool (mode $11): Clears the four work buffers and rebuilds graphics and mask of the current stamp.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State02_Setup, Mode11_State03_Palette, Mode11_State08_SaveResult
 ; Calls: Mem_Zero, Stamp_BuildGraphicsLayer, Stamp_BuildMaskLayer, Stamp_CopyStampTiles, Vram_CopyFromBank
@@ -4376,6 +4460,7 @@ Stamp_PrepareBuffers::
 
 ; ================================================================================================================
 ; Stamp_CopyStampTiles
+; STAMP tool (mode $11): Copies the graphics of the current stamp into a buffer.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_PrepareBuffers
 ; Calls: Mem_CopyFromBank
@@ -4442,6 +4527,7 @@ jr_004_5a4d:
 
 ; ================================================================================================================
 ; Stamp_BuildGraphicsLayer
+; STAMP tool: builds the graphics layer of the stamp.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_PrepareBuffers
 ; Reads: hScratchA, wCategoryIndex
@@ -4529,6 +4615,7 @@ jr_004_5aa1:
 
 ; ================================================================================================================
 ; Stamp_BuildMaskLayer
+; STAMP tool: builds the mask layer of the stamp.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_PrepareBuffers
 ; Reads: hScratchA, wCategoryIndex
@@ -4620,6 +4707,7 @@ jr_004_5af3:
 
 ; ================================================================================================================
 ; Stamp_DrawPaletteCursor
+; STAMP tool (mode $11): Blinking cursor on the category or on the stamp.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State03_Palette
 ; Calls: Oam_AddMeta_B01_4000, Stamp_PageStrideCall
@@ -4683,6 +4771,7 @@ jr_004_5b10:
 
 ; ================================================================================================================
 ; Stamp_PaletteInput
+; STAMP tool (mode $11): D-pad moves in the grid or changes page; A / B changes the focus.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State03_Palette
 ; Calls: Joy_DpadBitToIndex, Stamp_LoadPageGfx, Stamp_PageStrideCall
@@ -4794,6 +4883,7 @@ jr_004_5bcc:
 
 ; ================================================================================================================
 ; Stamp_PageStrideCall
+; STAMP tool (mode $11): Jumps through the 17-entry table at 560B.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_DrawPaletteCursor, Stamp_PaletteInput
 ; Reads: wCategoryIndex
@@ -4816,6 +4906,7 @@ Stamp_PageStrideCall::
 
 ; ================================================================================================================
 ; Mode11_State04_Place
+; STAMP state 4: the cursor moves the stamp; A stamps (held A mirrors); Start back to the palette; B asks to save.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Stamp_Commit, Stamp_DrawCursor, Stamp_HoldAMirror, Stamp_LoadCategoryIcons,
 ;     Stamp_LoadPageGfx, Stamp_MoveCursor, Stamp_PaletteSlideOut (+ 1 more)
@@ -4894,6 +4985,7 @@ jr_004_5c54:
 
 ; ================================================================================================================
 ; Mode11_State05_Leave
+; STAMP state 5: keeps the palette position and returns to the caller or to mode $04.
 ; -- cross-references, generated from the code --
 ; Reads: wCallerCode, wCategoryIndex, wDoodleFromShutterbug, wStampItem, wStampPage
 ; Writes: wAbResult, wMode
@@ -4956,6 +5048,7 @@ jr_004_5cbb:
 
 ; ================================================================================================================
 ; Mode11_State06_SaveInit
+; STAMP state 6: the save dialog for the target photo.
 ; -- cross-references, generated from the code --
 ; Reads: wCopyPhotoIdxD
 ; Writes: wSaveDialogWhat, wSaveTargetPhoto, wSubstate
@@ -4976,6 +5069,7 @@ Mode11_State06_SaveInit::
 
 ; ================================================================================================================
 ; Mode11_State07_SaveDialog
+; STAMP state 7: the save dialog (far call to bank 7).
 ; -- cross-references, generated from the code --
 ; Calls: SaveDialog_Far
 ; Writes: hFarcallAArg
@@ -4991,6 +5085,7 @@ Mode11_State07_SaveDialog::
 
 ; ================================================================================================================
 ; Mode11_State08_SaveResult
+; STAMP state 8: YES, saved, back to the palette or the placement; NO, leave.
 ; -- cross-references, generated from the code --
 ; Calls: Stamp_LoadCategoryIcons, Stamp_LoadPageGfx, Stamp_PaletteSlideOut, Stamp_PrepareBuffers,
 ;     Vram_CopyFromBank
@@ -5032,6 +5127,7 @@ jr_004_5d1a:
 
 ; ================================================================================================================
 ; Stamp_DrawCursor
+; STAMP tool (mode $11): Cursor metasprite $41 at (x + 16.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place
 ; Calls: Oam_AddMeta_B01_4000
@@ -5053,6 +5149,7 @@ Stamp_DrawCursor::
 
 ; ================================================================================================================
 ; Stamp_MoveCursor
+; STAMP tool (mode $11): D-pad movement with edge detection and velocity.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place
 ; Reads: hKeysHeld, hScratchA, wCategoryIndex, wCursorVx, wCursorVy
@@ -5199,6 +5296,7 @@ jr_004_5dd7:
 
 ; ================================================================================================================
 ; Stamp_HoldAMirror
+; STAMP tool (mode $11): A held: every 100 frames mirrors the stamp horizontally.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place
 ; Calls: Oam_ClearShadow, Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer, Vram_CopyFromBank
@@ -5248,6 +5346,7 @@ jr_004_5df2:
 
 ; ================================================================================================================
 ; Stamp_MirrorBuffer
+; STAMP tool (mode $11): Bit-reverses the rows of a 2 bpp buffer.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_HoldAMirror
 ; Reads: hScratchA, wCategoryIndex
@@ -5354,6 +5453,7 @@ jr_004_5e9c:
 
 ; ================================================================================================================
 ; Stamp_MirrorGfxBuffer
+; STAMP tool (mode $11): Same for the graphics layer.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_HoldAMirror
 ; Reads: hScratchA, wCategoryIndex
@@ -5462,6 +5562,7 @@ jr_004_5f0f:
 
 ; ================================================================================================================
 ; Stamp_MirrorMaskBuffer
+; STAMP tool (mode $11): Same for the mask layer.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_HoldAMirror
 ; Reads: hScratchA, wCategoryIndex
@@ -5572,6 +5673,7 @@ jr_004_5f86:
 
 ; ================================================================================================================
 ; Stamp_Commit
+; STAMP tool (mode $11): A released: blits the stamp into the picture and sets dirty_flag.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place
 ; Calls: Blit_SpriteToBg
@@ -5610,6 +5712,7 @@ Stamp_Commit::
 
 ; ================================================================================================================
 ; Stamp_PaletteSlideIn
+; STAMP tool (mode $11): Sound $12 and window slide with Slide_WyDeltaTbl.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State03_Palette
 ; Reads: hWyShadow
@@ -5640,6 +5743,7 @@ jr_004_5fcb:
 
 ; ================================================================================================================
 ; Stamp_PaletteSlideOut
+; STAMP tool (mode $11): Sound $13 and window slide back.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place, Mode11_State08_SaveResult
 ; Reads: hWyShadow
@@ -5670,6 +5774,8 @@ jr_004_5fe6:
 
 ; ================================================================================================================
 ; Mode10_Paint
+; Mode $10, the PAINT tool: pick a photo, then draw with a pen whose size, pattern and speed are set in a menu;
+; save at the end. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -5704,6 +5810,7 @@ Mode10_StateTable::
 
 ; ================================================================================================================
 ; Mode10_State00_Init
+; PAINT state 0: the caller, the message strip and icon of the photo picker.
 ; -- cross-references, generated from the code --
 ; Writes: wCallerCode, wIconSel, wMsgStripSel, wStockNavAllowed, wSubstate
 ; Listed in: Mode10_StateTable
@@ -5725,6 +5832,7 @@ Mode10_State00_Init::
 
 ; ================================================================================================================
 ; Mode10_State01_PickPhoto
+; PAINT state 1: the photo grid (far call).
 ; -- cross-references, generated from the code --
 ; Calls: PhotoPicker_Far
 ; Writes: hFarcallAArg
@@ -5740,6 +5848,7 @@ Mode10_State01_PickPhoto::
 
 ; ================================================================================================================
 ; Mode10_State02_Setup
+; PAINT state 2: loads the paint screen and the photo.
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_Load_Far, Mem_CopyFromBank, Pal_FadeIn, Photo_LoadToVram_Far
 ; Reads: wAbResult, wDoodleFromShutterbug, wPhotoIndex
@@ -5842,6 +5951,7 @@ jr_004_6107:
 
 ; ================================================================================================================
 ; Mode10_State03_Draw
+; PAINT state 3: the pen moves; A draws; Start opens the pen menu.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Pen_Draw, Pen_DrawCursor, Pen_Update, PenMenu_SlideClose
 ; Reads: hKeysHeld, hKeysNew, wDirtyFlag, wEdgeCount, wEdgeDir
@@ -5905,6 +6015,7 @@ jr_004_6182:
 
 ; ================================================================================================================
 ; Mode10_State04_MenuSize
+; PAINT state 4: pen menu, the size.
 ; -- cross-references, generated from the code --
 ; Calls: PenMenu_BuildSize, PenMenu_DrawCursor, PenMenu_Input, PenMenu_SlideOpen, Wait_Frames
 ; Reads: hKeysNew, wPenMenuFocus, wPenMenuItem
@@ -5944,6 +6055,7 @@ jr_004_61b4:
 
 ; ================================================================================================================
 ; Mode10_State05_MenuPattern
+; PAINT state 5: pen menu, the pattern.
 ; -- cross-references, generated from the code --
 ; Calls: PenMenu_BuildPattern, PenMenu_DrawCursor, PenMenu_Input, PenMenu_SlideOpen, Wait_Frames
 ; Reads: hKeysNew, wPenMenuFocus, wPenMenuItem
@@ -5983,6 +6095,7 @@ jr_004_61e9:
 
 ; ================================================================================================================
 ; Mode10_State06_MenuSpeed
+; PAINT state 6: pen menu, the speed.
 ; -- cross-references, generated from the code --
 ; Calls: PenMenu_BuildSpeed, PenMenu_DrawCursor, PenMenu_Input, PenMenu_SlideOpen, Wait_Frames
 ; Reads: hKeysNew, wPenMenuFocus, wPenMenuItem
@@ -6022,6 +6135,7 @@ jr_004_621e:
 
 ; ================================================================================================================
 ; PenMenu_Input
+; PAINT pen menu (mode $10): D-pad changes the item or the row.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State04_MenuSize, Mode10_State05_MenuPattern, Mode10_State06_MenuSpeed
 ; Calls: Oam_ClearShadow, PenMenu_Build
@@ -6137,6 +6251,7 @@ PenMenu_ItemCountTbl::
 
 ; ================================================================================================================
 ; PenMenu_DrawCursor
+; PAINT pen menu (mode $10): Blinking cursor on the current item.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State04_MenuSize, Mode10_State05_MenuPattern, Mode10_State06_MenuSpeed
 ; Calls: Oam_AddMeta_B01_4000
@@ -6217,6 +6332,7 @@ PenMenu_DrawCursor_Tbl630F::
 
 ; ================================================================================================================
 ; Mode10_State07_Leave
+; PAINT state 7: back to mode $04 or to the caller.
 ; -- cross-references, generated from the code --
 ; Reads: wCallerCode, wDoodleFromShutterbug
 ; Writes: wAbResult, wMode
@@ -6267,6 +6383,7 @@ jr_004_634e:
 
 ; ================================================================================================================
 ; Mode10_State08_SaveInit
+; PAINT state 8: the save dialog for the target photo.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow
 ; Reads: wCopyPhotoIdxF
@@ -6296,6 +6413,7 @@ Mode10_State08_SaveInit::
 
 ; ================================================================================================================
 ; Mode10_State09_SaveDialog
+; PAINT state 9: the save dialog (far call to bank 7).
 ; -- cross-references, generated from the code --
 ; Calls: SaveDialog_Far
 ; Writes: hFarcallAArg
@@ -6311,6 +6429,7 @@ Mode10_State09_SaveDialog::
 
 ; ================================================================================================================
 ; Mode10_State0A_SaveResult
+; PAINT state $0A: the dialog's answer.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; Reads: wSaveDialogResult
@@ -6335,6 +6454,8 @@ jr_004_6399:
 
 ; ================================================================================================================
 ; Unused_LoadTilemap24_7120
+; Never run (no caller in the code; kept as code, tagged unused): Dead code: copies the tilemap 24:7120 to $9800
+; (UNREFERENCED, README 16.15). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6350,6 +6471,8 @@ Unused_LoadTilemap24_7120::
 
 ; ================================================================================================================
 ; Unused_LoadTilemap25_4B00
+; Never run (no caller in the code; kept as code, tagged unused): Dead code: copies the tilemap 25:4B00 to $9800
+; (UNREFERENCED, README 16.15). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -6365,6 +6488,7 @@ Unused_LoadTilemap25_4B00::
 
 ; ================================================================================================================
 ; Pen_DrawCursor
+; PAINT tool: the pen cursor sprite by pen size, blinking every 16 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State03_Draw
 ; Calls: Oam_AddMeta_B01_4000
@@ -6413,6 +6537,7 @@ Pen_CursorSpriteTbl::
 
 ; ================================================================================================================
 ; Pen_Update
+; PAINT tool: moves the cursor with an acceleration ramp, counting the edges, at the pen speed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State03_Draw
 ; Reads: hFrameCounter, hKeysHeld, hScratchA, wCursorVx, wCursorVy, wPenIdleTimer, wPenKeys, wPenRampIndex (+ 2
@@ -6694,6 +6819,7 @@ Pen_Update_Tbl6538::
 
 ; ================================================================================================================
 ; Pen_Draw
+; PAINT tool: while A is held, blits the pen pattern into the picture; a sound every 32 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State03_Draw
 ; Calls: Blit_SpriteToBg
@@ -6825,6 +6951,7 @@ Pen_Draw_Tbl65FC::
 
 ; ================================================================================================================
 ; PenMenu_SlideOpen
+; PAINT pen menu (mode $10): Sound $12 and window slide.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State04_MenuSize, Mode10_State05_MenuPattern, Mode10_State06_MenuSpeed
 ; Calls: Oam_ClearShadow
@@ -6858,6 +6985,7 @@ jr_004_6678:
 
 ; ================================================================================================================
 ; PenMenu_SlideClose
+; PAINT pen menu (mode $10): Build the panel then sound $13 and slide back.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State03_Draw
 ; Calls: PenMenu_Build
@@ -6890,6 +7018,7 @@ jr_004_6696:
 
 ; ================================================================================================================
 ; PenMenu_Build
+; PAINT pen menu (mode $10): Loads the panel graphics and builds the page of the current row.
 ; -- cross-references, generated from the code --
 ; Called by: PenMenu_Input, PenMenu_SlideClose
 ; Calls: PenMenu_BuildPattern, PenMenu_BuildSize, PenMenu_BuildSpeed, Vram_CopyFromBank
@@ -6929,6 +7058,7 @@ jr_004_66f9:
 
 ; ================================================================================================================
 ; PenMenu_BuildSize
+; PAINT pen menu: builds the size page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State04_MenuSize, PenMenu_Build
 ; Calls: Vram_CopyFromBank
@@ -6977,6 +7107,7 @@ PenMenu_BuildSize_PtrTbl6751::
 
 ; ================================================================================================================
 ; PenMenu_BuildPattern
+; PAINT pen menu: builds the pattern page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State05_MenuPattern, PenMenu_Build
 ; Calls: Vram_CopyFromBank
@@ -7025,6 +7156,7 @@ PenMenu_BuildPattern_PtrTbl679B::
 
 ; ================================================================================================================
 ; PenMenu_BuildSpeed
+; PAINT pen menu: builds the speed page.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State06_MenuSpeed, PenMenu_Build
 ; Calls: Vram_CopyFromBank
@@ -7072,6 +7204,8 @@ PenMenu_BuildSpeed_PtrTbl67E5::
 
 ; ================================================================================================================
 ; Mode09_AlbumEdit
+; Mode $09, the album viewer with the edit pages: a slider of photo numbers, then the photo with four arrows, each
+; opening a page (Paint / Stamp, Frame / Comment, Print, Delete). Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -7109,6 +7243,7 @@ Mode09_StateTable::
 
 ; ================================================================================================================
 ; Mode09_State00_Init
+; Album edit state 0: loads the viewer and the photo number.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode09_State0A_FrameSave, Mode09_State0D_CommentSave
 ; Calls: Album_DrawPhotoNumber, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn, Photo_LoadToVram_Far
@@ -7167,6 +7302,7 @@ Mode09_State00_Init::
 
 ; ================================================================================================================
 ; Mode09_State01_SliderBrowse
+; Album edit state 1: the slider of photo numbers; Left / Right move it.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawPhotoNumber, Album_ShowPageScreenB, Oam_HideUnused, Photo_LoadToVram_Far, Slider_DrawBar,
 ;     Slider_Input, Slider_Update
@@ -7228,6 +7364,7 @@ jr_004_690c:
 
 ; ================================================================================================================
 ; Mode09_State02_PhotoArrows
+; Album edit state 2: the photo with four blinking arrows; each direction opens a page.
 ; -- cross-references, generated from the code --
 ; Calls: Album_ShowPageScreen, Oam_AddMeta_B01_4000, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, hKeysNewRepeat, hScxShadow, hScyShadow, wBlinkCounter
@@ -7394,6 +7531,7 @@ jr_004_6a53:
 
 ; ================================================================================================================
 ; Mode09_State03_PageLeft
+; Album edit state 3: the left page, Paint or Stamp.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawChoiceA, AlbumPage_ReadChoiceA, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, wArrowAnimFrame, wChoiceCursorA
@@ -7452,6 +7590,7 @@ jr_004_6aaf:
 
 ; ================================================================================================================
 ; Mode09_State03_PageLeft_SlideOut
+; The tail of the left page: slides the page out with the 16-step table at 00:2FB5, then state 2 or the fade-out.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode09_State03_PageLeft
 ; Calls: Oam_ClearShadow
@@ -7517,6 +7656,7 @@ jr_004_6b13:
 
 ; ================================================================================================================
 ; Mode09_State04_PageRight
+; Album edit state 4: the right page, Frame or Comment.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawChoiceB, AlbumPage_ReadChoiceB, Oam_ClearShadow, Oam_HideUnused,
 ;     Snd_Sfx1
@@ -7617,6 +7757,7 @@ jr_004_6b9b:
 
 ; ================================================================================================================
 ; Mode09_State05_PageUp
+; Album edit state 5: the up page, Print (mode $1C).
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawUp, Oam_ClearShadow, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wPhotoNumberSel
@@ -7717,6 +7858,7 @@ jr_004_6c0b:
 
 ; ================================================================================================================
 ; Mode09_State06_PageDown
+; Album edit state 6: the down page, Delete (mode $0F).
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawDown, Oam_ClearShadow, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wPhotoNumberSel
@@ -7816,6 +7958,7 @@ jr_004_6caa:
 
 ; ================================================================================================================
 ; Mode09_State07_LeaveToShoot
+; Album edit state 7: B, back to mode $01.
 ; -- cross-references, generated from the code --
 ; Writes: wMode
 ; Listed in: Mode09_StateTable
@@ -7833,6 +7976,7 @@ Mode09_State07_LeaveToShoot::
 
 ; ================================================================================================================
 ; Mode09_State08_FrameInit
+; Album edit state 8: loads the photo's frame (far call).
 ; -- cross-references, generated from the code --
 ; Calls: Photo_LoadBorder_Far
 ; Reads: wPhotoNumberSel
@@ -7855,6 +7999,7 @@ Mode09_State08_FrameInit::
 
 ; ================================================================================================================
 ; Mode09_State09_FrameEdit
+; Album edit state 9: the border picker (far call to bank 8).
 ; -- cross-references, generated from the code --
 ; Calls: BorderPicker_Far
 ; Writes: hFarcallAArg
@@ -7870,6 +8015,7 @@ Mode09_State09_FrameEdit::
 
 ; ================================================================================================================
 ; Mode09_State0A_FrameSave
+; Album edit state $0A: stores the frame, then restarts the viewer.
 ; -- cross-references, generated from the code --
 ; Calls: Photo_StoreBorder_Far
 ; Reads: wPhotoNumberSel
@@ -7887,6 +8033,7 @@ Mode09_State0A_FrameSave::
 
 ; ================================================================================================================
 ; Mode09_State0B_CommentInit
+; Album edit state $0B: loads the photo's tag fields (far call).
 ; -- cross-references, generated from the code --
 ; Calls: Photo_LoadTagFields_Far
 ; Reads: wPhotoNumberSel
@@ -7910,6 +8057,7 @@ Mode09_State0B_CommentInit::
 
 ; ================================================================================================================
 ; Mode09_State0C_CommentEdit
+; Album edit state $0C: the comment editor (far call to bank 9).
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_Far
 ; Writes: hFarcallAArg
@@ -7925,6 +8073,7 @@ Mode09_State0C_CommentEdit::
 
 ; ================================================================================================================
 ; Mode09_State0D_CommentSave
+; Album edit state $0D: stores the comment, then restarts the viewer.
 ; -- cross-references, generated from the code --
 ; Calls: Photo_StoreTagFields_Far
 ; Reads: wPhotoNumberSel
@@ -7944,6 +8093,7 @@ Mode09_State0D_CommentSave::
 
 ; ================================================================================================================
 ; Album_ShowPageScreen
+; The album (modes $09, $0A): Tilemap 27:4470 and the number tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State02_PhotoArrows
 ; Calls: Album_DrawPhotoNumber, Oam_ClearShadow, Vram_CopyFromBank
@@ -7971,6 +8121,7 @@ Album_ShowPageScreen::
 
 ; ================================================================================================================
 ; Album_ShowPageScreenB
+; The album (modes $09, $0A): Same with other palettes.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01_SliderBrowse
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
@@ -7995,6 +8146,7 @@ Album_ShowPageScreenB::
 
 ; ================================================================================================================
 ; Slider_Update
+; Album slider: slides the knob towards the target photo.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01_SliderBrowse
 ; Calls: Oam_AddMeta_B01_4000
@@ -8085,6 +8237,7 @@ jr_004_6e97:
 
 ; ================================================================================================================
 ; Slider_DrawBar
+; Album slider: the bar sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01_SliderBrowse
 ; Calls: Oam_AddMeta_B01_4000
@@ -8101,6 +8254,7 @@ Slider_DrawBar::
 
 ; ================================================================================================================
 ; Slider_Input
+; Album slider: Left / Right (held too) change the target photo, with wrap.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01_SliderBrowse
 ; Reads: hKeysHeld, hKeysHeldSticky, wPhotoNumberSel, wSliderTarget
@@ -8167,6 +8321,7 @@ jr_004_6ee3:
 
 ; ================================================================================================================
 ; Album_DrawPhotoNumber
+; The album (modes $09, $0A): Photo number +1 as two decimal digits (stock pictures count from 1 again).
 ; -- cross-references, generated from the code --
 ; Called by: Album_ShowPageScreen, Mode09_State00_Init, Mode09_State01_SliderBrowse
 ; Calls: Album_LoadNumeralTile
@@ -8205,6 +8360,7 @@ jr_004_6f1f:
 
 ; ================================================================================================================
 ; Album_LoadNumeralTile
+; The album (modes $09, $0A): Loads one numeral tile (32 bytes) from bank 0C:7E00.
 ; -- cross-references, generated from the code --
 ; Called by: Album_DrawPhotoNumber
 ; Calls: Vram_CopyFromBank
@@ -8227,6 +8383,8 @@ Album_LoadNumeralTile::
 
 ; ================================================================================================================
 ; Mode01_ShootParlor
+; Mode $01, the SHOOT parlor: a menu drawn as a battle window of a role-playing game, over three pages of
+; commands. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -8262,6 +8420,7 @@ Mode01_StateTable::
 
 ; ================================================================================================================
 ; Mode01_State00_Intro
+; Parlor state 0: one chance in four to start on the second page, else page A with music 6.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, Parlor_DrawPortraits, Parlor_LoadPage, Parlor_ScreenOn, Parlor_SpiralWipeIn, Rng_Next,
 ;     Vram_CopyFromBank
@@ -8297,6 +8456,7 @@ jr_004_6f6b:
 
 ; ================================================================================================================
 ; Mode01_State01_MenuPageA
+; Parlor state 1: the command menu of page A.
 ; -- cross-references, generated from the code --
 ; Calls: Parlor_Animate, Parlor_DrawCursor, Parlor_MenuInput, Snd_Sfx1
 ; Reads: hKeysNew
@@ -8348,6 +8508,7 @@ Parlor_PageA_CursorPosTbl::
 
 ; ================================================================================================================
 ; Mode01_State02_ApplyPageA
+; Parlor state 2: a spiral wipe, then the chosen mode.
 ; -- cross-references, generated from the code --
 ; Calls: Map_SpiralWipeOut, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: wAbResult, wMode, wMode1CursorA, wPhotoCount
@@ -8413,6 +8574,7 @@ Parlor_PageA_TargetTbl::
 
 ; ================================================================================================================
 ; Mode01_State03_IntroPageB
+; Parlor state 3: page B, music 7.
 ; -- cross-references, generated from the code --
 ; Calls: Parlor_LoadPage, Parlor_ScreenOn, Parlor_SpiralWipeIn
 ; Writes: wMenuPageShadow
@@ -8433,6 +8595,7 @@ Mode01_State03_IntroPageB::
 
 ; ================================================================================================================
 ; Mode01_State04_MenuPageB
+; Parlor state 4: the command menu of page B.
 ; -- cross-references, generated from the code --
 ; Calls: Parlor_AnimateB, Parlor_DrawCursor, Parlor_MenuInput, Snd_Sfx1
 ; Reads: hKeysNew
@@ -8484,6 +8647,7 @@ Parlor_PageB_CursorPosTbl::
 
 ; ================================================================================================================
 ; Mode01_State05_ApplyPageB
+; Parlor state 5: a spiral wipe, then the chosen mode.
 ; -- cross-references, generated from the code --
 ; Calls: Map_SpiralWipeOut
 ; Reads: wAbResult, wMode, wMode1CursorA, wPhotoCount
@@ -8546,6 +8710,7 @@ Parlor_PageB_TargetTbl::
 
 ; ================================================================================================================
 ; Mode01_State06_IntroPageC
+; Parlor state 6: page C, music $0E.
 ; -- cross-references, generated from the code --
 ; Calls: Parlor_LoadPage, Parlor_ScreenOn, Parlor_SpiralWipeIn
 ; Writes: wMenuPageShadow
@@ -8566,6 +8731,7 @@ Mode01_State06_IntroPageC::
 
 ; ================================================================================================================
 ; Mode01_State07_MenuPageC
+; Parlor state 7: the command menu of page C (second cursor and table).
 ; -- cross-references, generated from the code --
 ; Calls: Parlor_AnimateC, Parlor_DrawCursor, Parlor_MenuInput, Snd_Sfx1
 ; Reads: hKeysNew
@@ -8617,6 +8783,7 @@ Parlor_PageC_CursorPosTbl::
 
 ; ================================================================================================================
 ; Mode01_State08_ApplyPageC
+; Parlor state 8: a spiral wipe, then the chosen mode.
 ; -- cross-references, generated from the code --
 ; Calls: Map_SpiralWipeOut
 ; Reads: wAbResult, wMode1CursorB
@@ -8664,6 +8831,7 @@ Parlor_PageC_TargetTbl::
 
 ; ================================================================================================================
 ; Mode01_State09_RunInit
+; Parlor state 9: RUN, picks message $0E or, 30 % of the time, $04.
 ; -- cross-references, generated from the code --
 ; Calls: Rng_Next
 ; Writes: wResultMsgId, wSubstate
@@ -8691,6 +8859,7 @@ jr_004_7178:
 
 ; ================================================================================================================
 ; Mode01_State0A_RunResult
+; Parlor state $0A: the result screen (far call to bank 9).
 ; -- cross-references, generated from the code --
 ; Calls: ResultScreen_Far
 ; Writes: hFarcallAArg
@@ -8706,6 +8875,7 @@ Mode01_State0A_RunResult::
 
 ; ================================================================================================================
 ; Mode01_State0B_RunEnd
+; Parlor state $0B: the end of RUN.
 ; -- cross-references, generated from the code --
 ; Calls: Rng_Next
 ; Reads: wResultMsgId
@@ -8746,6 +8916,7 @@ jr_004_71b3:
 
 ; ================================================================================================================
 ; Parlor_MenuInput
+; SHOOT parlor (mode $01): Up / Down moves the cursor in a table of items.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State01_MenuPageA, Mode01_State04_MenuPageB, Mode01_State07_MenuPageC
 ; Calls: Snd_Sfx1
@@ -8839,6 +9010,7 @@ Parlor_PageC_NavTbl::
 
 ; ================================================================================================================
 ; Parlor_DrawCursor
+; SHOOT parlor: the cursor sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State01_MenuPageA, Mode01_State04_MenuPageB, Mode01_State07_MenuPageC
 ; Calls: Oam_AddMeta_B01_4000
@@ -8858,6 +9030,7 @@ Parlor_DrawCursor::
 
 ; ================================================================================================================
 ; Parlor_Animate
+; SHOOT parlor (mode $01): Animates the queen tiles and sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State01_MenuPageA
 ; Calls: Parlor_AnimQueenSprite, Parlor_AnimQueenTiles
@@ -8872,6 +9045,7 @@ Parlor_Animate::
 
 ; ================================================================================================================
 ; Parlor_AnimQueenTiles
+; SHOOT parlor: the queen's tile animation.
 ; -- cross-references, generated from the code --
 ; Called by: Parlor_Animate
 ; Calls: Rng_Next, Vram_CopyFromBank
@@ -8941,6 +9115,7 @@ Parlor_AnimQueenTiles_Tbl7276::
 
 ; ================================================================================================================
 ; Parlor_AnimQueenSprite
+; SHOOT parlor: the queen's sprite animation.
 ; -- cross-references, generated from the code --
 ; Called by: Parlor_Animate
 ; Calls: Oam_AddMeta_B01_4000, Rng_Next
@@ -9009,6 +9184,7 @@ Parlor_AnimQueenSprite_Tbl72CD::
 
 ; ================================================================================================================
 ; Parlor_AnimateB
+; SHOOT parlor: the animation of page B.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State04_MenuPageB
 ; Calls: Rng_Next, Vram_CopyFromBank
@@ -9064,6 +9240,7 @@ Parlor_AnimateB_PtrTbl731E::
 
 ; ================================================================================================================
 ; Parlor_AnimateC
+; SHOOT parlor: the animation of page C.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State07_MenuPageC
 ; Calls: Oam_AddMeta_B01_4000
@@ -9120,6 +9297,7 @@ Parlor_AnimateC_Tbl734E::
 
 ; ================================================================================================================
 ; Parlor_DrawPortraits
+; SHOOT parlor (mode $01): Metasprites $DD / $DE.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State00_Intro
 ; Calls: Oam_AddMeta_B01_4000
@@ -9139,6 +9317,7 @@ Parlor_DrawPortraits::
 
 ; ================================================================================================================
 ; Parlor_ScreenOn
+; SHOOT parlor (mode $01): Clears OAM and fades the screen in once; sets lcdc and palettes.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State00_Intro, Mode01_State03_IntroPageB, Mode01_State06_IntroPageC
 ; Calls: Lcd_On, Oam_ClearShadow, Pal_AllWhite, Pal_FadeIn
@@ -9179,6 +9358,7 @@ jr_004_737f:
 
 ; ================================================================================================================
 ; Parlor_LoadPage
+; SHOOT parlor (mode $01): Graphics and map of page A in the table at 7436 (A = page).
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State00_Intro, Mode01_State03_IntroPageB, Mode01_State06_IntroPageC
 ; Calls: Vram_CopyFromBank
@@ -9278,6 +9458,7 @@ Parlor_PageTbl::
 
 ; ================================================================================================================
 ; Parlor_SpiralWipeIn
+; SHOOT parlor (mode $01): Spiral wipe in of the map saved in menu_map_ptr.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State00_Intro, Mode01_State03_IntroPageB, Mode01_State06_IntroPageC
 ; Calls: Map_SpiralWipeIn
@@ -9297,6 +9478,8 @@ Parlor_SpiralWipeIn::
 
 ; ================================================================================================================
 ; Mode0A_AlbumView
+; Mode $0A, the VIEW album: pick a photo, then browse with a slider and the edit pages (as mode $09). Dispatches
+; on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -9336,6 +9519,7 @@ Mode0A_StateTable::
 
 ; ================================================================================================================
 ; Mode0A_State00_Init
+; VIEW album state 0: the message strip and icon of the photo picker.
 ; -- cross-references, generated from the code --
 ; Writes: wIconSel, wMsgStripSel, wStockNavAllowed, wSubstate
 ; Listed in: Mode0A_StateTable
@@ -9357,6 +9541,7 @@ Mode0A_State00_Init::
 
 ; ================================================================================================================
 ; Mode0A_State01_PickPhoto
+; VIEW album state 1: the photo grid (far call).
 ; -- cross-references, generated from the code --
 ; Calls: PhotoPicker_Far
 ; Writes: hFarcallAArg
@@ -9372,6 +9557,7 @@ Mode0A_State01_PickPhoto::
 
 ; ================================================================================================================
 ; Mode0A_State02_Setup
+; VIEW album state 2: loads the viewer, the border and the slider number.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0A_State0C_FrameSave, Mode0A_State0F_CommentSave
 ; Calls: Album_DrawSliderNumber, Border_LoadMap_LcdOff, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn,
@@ -9447,6 +9633,7 @@ jr_004_748d:
 
 ; ================================================================================================================
 ; Mode0A_State03_SliderBrowse
+; VIEW album state 3: the slider of photo numbers.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawSliderNumber, Album_LoadBorderScreen, Border_LoadMap_Safe, Oam_HideUnused,
 ;     Photo_LoadBorder_Far, Photo_LoadToVram_Far, Slider_DrawTimerSpark, Vram_CopyFromBank
@@ -9518,6 +9705,7 @@ jr_004_75b1:
 
 ; ================================================================================================================
 ; Mode0A_State04_PhotoArrows
+; VIEW album state 4: the photo with four blinking arrows.
 ; -- cross-references, generated from the code --
 ; Calls: Album_LoadSliderScreen, Oam_AddMeta_B01_4000, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, hKeysNewRepeat, hScxShadow, hScyShadow, wBlinkCounter
@@ -9684,6 +9872,7 @@ jr_004_76f8:
 
 ; ================================================================================================================
 ; Mode0A_State05_PageLeft
+; VIEW album state 5: the left page.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawChoiceA, AlbumPage_ReadChoiceA, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, wArrowAnimFrame, wChoiceCursorA
@@ -9742,6 +9931,7 @@ jr_004_7754:
 
 ; ================================================================================================================
 ; Mode0A_State05_PageLeft_SlideOut
+; The tail of the left page of mode $0A (the table at 00:2FB5, as in mode $09).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0A_State05_PageLeft
 ; Calls: Oam_ClearShadow
@@ -9807,6 +9997,7 @@ jr_004_77b8:
 
 ; ================================================================================================================
 ; AlbumPage_ReadChoiceA
+; The album's edit pages (modes $09, $0A): Up / Down toggles choice_cursor_a with a blip.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State03_PageLeft, Mode0A_State05_PageLeft
 ; Reads: hKeysNew
@@ -9838,6 +10029,7 @@ jr_004_77d1:
 
 ; ================================================================================================================
 ; AlbumPage_DrawChoiceA
+; The album's edit pages (modes $09, $0A): Arrow sprite at the choice A position.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State03_PageLeft, Mode0A_State05_PageLeft
 ; Calls: Oam_AddMeta_B01_4000
@@ -9914,6 +10106,7 @@ AlbumPage_ArrowAnimTbl::
 
 ; ================================================================================================================
 ; Mode0A_State06_PageRight
+; VIEW album state 6: the right page.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawChoiceB, AlbumPage_ReadChoiceB, Oam_ClearShadow, Oam_HideUnused,
 ;     Snd_Sfx1
@@ -10014,6 +10207,7 @@ jr_004_78a2:
 
 ; ================================================================================================================
 ; AlbumPage_ReadChoiceB
+; Album edit pages: the keys of the right page (Frame / Comment).
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State04_PageRight, Mode0A_State06_PageRight
 ; Reads: hKeysNew
@@ -10045,6 +10239,7 @@ jr_004_78b6:
 
 ; ================================================================================================================
 ; AlbumPage_DrawChoiceB
+; Album edit pages: the right page's choice sprites.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State04_PageRight, Mode0A_State06_PageRight
 ; Calls: Oam_AddMeta_B01_4000
@@ -10121,6 +10316,7 @@ AlbumPage_DrawChoiceB_Tbl7904::
 
 ; ================================================================================================================
 ; Mode0A_State07_PageUp
+; VIEW album state 7: the up page (Print).
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawUp, Oam_ClearShadow, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wCopyPhotoIdxA
@@ -10221,6 +10417,7 @@ jr_004_7974:
 
 ; ================================================================================================================
 ; AlbumPage_DrawUp
+; The album's edit pages (modes $09, $0A): Single item page (Print).
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State05_PageUp, Mode0A_State07_PageUp
 ; Calls: Oam_AddMeta_B01_4000
@@ -10277,6 +10474,7 @@ AlbumPage_DrawUp_Tbl79DA::
 
 ; ================================================================================================================
 ; Mode0A_State08_PageDown
+; VIEW album state 8: the down page (Delete).
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawDown, Oam_ClearShadow, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wCopyPhotoIdxA
@@ -10376,6 +10574,7 @@ jr_004_7a4a:
 
 ; ================================================================================================================
 ; AlbumPage_DrawDown
+; The album's edit pages (modes $09, $0A): Single item page (Delete).
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State06_PageDown, Mode0A_State08_PageDown
 ; Calls: Oam_AddMeta_B01_4000
@@ -10432,6 +10631,7 @@ AlbumPage_DrawDown_Tbl7AB0::
 
 ; ================================================================================================================
 ; Mode0A_State09_Leave
+; VIEW album state 9: leaves.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode0A_StateTable
 ; ================================================================================================================
@@ -10446,6 +10646,7 @@ Mode0A_State09_Leave::
 
 ; ================================================================================================================
 ; Mode0A_State0A_FrameInit
+; VIEW album state $0A: prepares the frame edit.
 ; -- cross-references, generated from the code --
 ; Writes: wSubstate
 ; Listed in: Mode0A_StateTable
@@ -10463,6 +10664,7 @@ Mode0A_State0A_FrameInit::
 
 ; ================================================================================================================
 ; Mode0A_State0B_FrameEdit
+; VIEW album state $0B: the border picker (far call to bank 8).
 ; -- cross-references, generated from the code --
 ; Calls: BorderPicker_Far
 ; Writes: hFarcallAArg
@@ -10478,6 +10680,7 @@ Mode0A_State0B_FrameEdit::
 
 ; ================================================================================================================
 ; Mode0A_State0C_FrameSave
+; VIEW album state $0C: stores the frame.
 ; -- cross-references, generated from the code --
 ; Calls: Photo_StoreBorder_Far
 ; Reads: wCopyPhotoIdxA
@@ -10497,6 +10700,7 @@ Mode0A_State0C_FrameSave::
 
 ; ================================================================================================================
 ; Mode0A_State0D_CommentInit
+; VIEW album state $0D: loads the tag fields.
 ; -- cross-references, generated from the code --
 ; Calls: Photo_LoadTagFields_Far
 ; Reads: wCopyPhotoIdxA
@@ -10520,6 +10724,7 @@ Mode0A_State0D_CommentInit::
 
 ; ================================================================================================================
 ; Mode0A_State0E_CommentEdit
+; VIEW album state $0E: the comment editor (far call to bank 9).
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_Far
 ; Writes: hFarcallAArg
@@ -10535,6 +10740,7 @@ Mode0A_State0E_CommentEdit::
 
 ; ================================================================================================================
 ; Mode0A_State0F_CommentSave
+; VIEW album state $0F: stores the comment.
 ; -- cross-references, generated from the code --
 ; Calls: Photo_StoreTagFields_Far
 ; Reads: wCopyPhotoIdxA
@@ -10554,6 +10760,7 @@ Mode0A_State0F_CommentSave::
 
 ; ================================================================================================================
 ; Album_DrawChoiceMarker
+; The album (modes $09, $0A): Writes the 2x2 marker tiles $AC..$AF at HL.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State03_PageLeft, Mode09_State04_PageRight, Mode09_State05_PageUp, Mode09_State06_PageDown,
 ;     Mode0A_State05_PageLeft, Mode0A_State06_PageRight, Mode0A_State07_PageUp, Mode0A_State08_PageDown
@@ -10579,6 +10786,7 @@ Album_DrawChoiceMarker::
 
 ; ================================================================================================================
 ; Album_LoadSliderScreen
+; Album: loads the slider screen with the photo's border.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0A_State04_PhotoArrows
 ; Calls: Album_DrawSliderNumber, Border_LoadMap_Safe, Oam_ClearShadow, Photo_LoadBorder_Far, Vram_CopyFromBank
@@ -10611,6 +10819,7 @@ Album_LoadSliderScreen::
 
 ; ================================================================================================================
 ; Album_LoadBorderScreen
+; Album: loads the border screen.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0A_State03_SliderBrowse
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
@@ -10634,6 +10843,7 @@ Album_LoadBorderScreen::
 
 ; ================================================================================================================
 ; Slider_DrawTimerSpark
+; Album slider: the jittering sprite while the slider timer runs.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0A_State03_SliderBrowse
 ; Calls: Oam_AddMeta_B01_4000, Rng_Next
@@ -10674,6 +10884,8 @@ jr_004_7c33:
 
 ; ================================================================================================================
 ; Unused_Mode0A_PhotoStepWrap
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: Left / Right steps
+; copy_photo_idx_a with wrap in 0..29 / 30..59. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Photo_StepWrap
 ; Reads: wCopyPhotoIdxA
@@ -10727,6 +10939,7 @@ jr_004_7c6f:
 
 ; ================================================================================================================
 ; Photo_StepWrap
+; Photos in SRAM (docs §3): B = first C = last: Left/Right (bit 5 / 4 of HL) step A.
 ; -- cross-references, generated from the code --
 ; Called by: Unused_Mode0A_PhotoStepWrap
 ; ================================================================================================================
@@ -10768,6 +10981,7 @@ jr_004_7ca1:
 
 ; ================================================================================================================
 ; Album_DrawSliderNumber
+; Album: the photo number of the slider.
 ; -- cross-references, generated from the code --
 ; Called by: Album_LoadSliderScreen, Mode0A_State02_Setup, Mode0A_State03_SliderBrowse
 ; Calls: Album_LoadNumeralTileB
@@ -10810,6 +11024,7 @@ jr_004_7cba:
 
 ; ================================================================================================================
 ; Album_LoadNumeralTileB
+; The album (modes $09, $0A): Numeral tile (32 bytes) from bank 26:7E00.
 ; -- cross-references, generated from the code --
 ; Called by: Album_DrawSliderNumber
 ; Calls: Vram_CopyFromBank

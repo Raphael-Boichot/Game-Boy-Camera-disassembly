@@ -653,6 +653,7 @@ Pal_08_6A26_Sgb_InitDataSnd_Palettes::
 
 ; ================================================================================================================
 ; Sgb_Delay
+; Super Game Boy: the wait between two packets.
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_Detect, Sgb_SendPacket
 ; ================================================================================================================
@@ -694,6 +695,7 @@ Sgb_SendPacketInline::
 
 ; ================================================================================================================
 ; Sgb_SendPacket
+; Super Game Boy: A = bank; HL = packets (16 bytes each.
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_Detect, Sgb_FreezeScreen, Sgb_UnfreezeScreen, Sgb_VramTransferInline
 ; Calls: Sgb_Delay

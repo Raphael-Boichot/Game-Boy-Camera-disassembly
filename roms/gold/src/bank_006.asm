@@ -7,6 +7,8 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 ; ================================================================================================================
 ; Mode15_SelfTimerInterval
+; Mode $15, the SELF-TIMER and INTERVAL settings of the SHOOT mode: the delay in seconds, or the interval and
+; number of shots, then back to the shooting (mode $14) with the variant set. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -40,6 +42,7 @@ Mode15_StateTable::
 
 ; ================================================================================================================
 ; Mode15_State00_ReturnToShoot
+; Self-timer state 0: variant 0 (plain shot) and back to mode $14.
 ; -- cross-references, generated from the code --
 ; Writes: wMode, wShootVariant
 ; Listed in: Mode15_StateTable
@@ -57,6 +60,7 @@ Mode15_State00_ReturnToShoot::
 
 ; ================================================================================================================
 ; Mode15_State01_TimerInit
+; Self-timer state 1: the self-timer screen.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mode15_DrawTwoDigits, Pal_FadeIn
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wSelftimerDelay
@@ -95,6 +99,7 @@ Mode15_State01_TimerInit::
 
 ; ================================================================================================================
 ; Mode15_State02_TimerChoose
+; Self-timer state 2: Up / Down change the delay in seconds.
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawArrows, Mode15_DrawSecondsSprite, Mode15_DrawTwoDigits, Mode15_StepValue
 ; Reads: hKeysNew, wSelftimerDelay
@@ -147,6 +152,7 @@ jr_006_4105:
 
 ; ================================================================================================================
 ; Mode15_State03_TimerConfirm
+; Self-timer state 3: the blinking OK / cancel.
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawBlinkSprite, Mode15_DrawOkSprite, Snd_Sfx1
 ; Reads: hKeysNew, wSelftimerDelay
@@ -194,6 +200,7 @@ jr_006_412b:
 
 ; ================================================================================================================
 ; Mode15_State04_TimerApply
+; Self-timer state 4: A, variant 1 (self-timer) and back to mode $14.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Writes: wMode, wShootVariant
@@ -224,6 +231,7 @@ jr_006_415a:
 
 ; ================================================================================================================
 ; Mode15_State05_IntervalInit
+; Interval state 5: the interval screen.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mode15_DrawIntervalText, Mode15_DrawTwoDigits, Mode15_DrawTwoDigitsInterval, Pal_FadeIn
 ; Reads: wIntervalIndex
@@ -276,6 +284,7 @@ Mode15_State05_IntervalInit::
 
 ; ================================================================================================================
 ; Mode15_State06_IntervalChoose
+; Interval state 6: the interval index, 0-$18.
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawArrows, Mode15_DrawIntervalText, Mode15_DrawSecondsSprite, Mode15_DrawTwoDigits,
 ;     Mode15_StepValue
@@ -365,6 +374,7 @@ Mode15_IntervalValueTbl::
 
 ; ================================================================================================================
 ; Mode15_State07_ShotsChoose
+; Interval state 7: the number of shots, up to the free photo slots.
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawArrows, Mode15_DrawOkSprite, Mode15_DrawTwoDigits, Mode15_StepValue
 ; Reads: hKeysNew, wIntervalIndex, wIntervalShots
@@ -439,6 +449,7 @@ jr_006_4303:
 
 ; ================================================================================================================
 ; Mode15_State08_IntervalConfirm
+; Interval state 8: the confirmation.
 ; -- cross-references, generated from the code --
 ; Calls: Mode15_DrawBlinkSprite, Mode15_DrawOkSprite, Snd_Sfx1
 ; Reads: hKeysNew, wIntervalIndex
@@ -497,6 +508,7 @@ jr_006_4338:
 
 ; ================================================================================================================
 ; Mode15_State09_IntervalApply
+; Interval state 9: A, variant 2 (interval) and back to mode $14.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Writes: wMode, wShootVariant
@@ -527,6 +539,7 @@ jr_006_4367:
 
 ; ================================================================================================================
 ; Mode15_DrawArrows
+; Self-timer / interval: the Left / Right arrow sprites.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose, Mode15_State07_ShotsChoose
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -572,6 +585,7 @@ jr_006_4393:
 
 ; ================================================================================================================
 ; Mode15_DrawSecondsSprite
+; Self-timer / interval: the seconds sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -590,6 +604,7 @@ Mode15_DrawSecondsSprite::
 
 ; ================================================================================================================
 ; Mode15_DrawOkSprite
+; Self-timer / interval: the OK sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State03_TimerConfirm, Mode15_State07_ShotsChoose, Mode15_State08_IntervalConfirm
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -605,6 +620,7 @@ Mode15_DrawOkSprite::
 
 ; ================================================================================================================
 ; Mode15_DrawBlinkSprite
+; Self-timer / interval: the blinking sprite of the confirmation.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State03_TimerConfirm, Mode15_State08_IntervalConfirm
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -627,6 +643,7 @@ Mode15_DrawBlinkSprite::
 
 ; ================================================================================================================
 ; Mode15_DrawTwoDigits
+; Self-timer / interval: A as two numeral tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State01_TimerInit, Mode15_State02_TimerChoose, Mode15_State05_IntervalInit,
 ;     Mode15_State06_IntervalChoose, Mode15_State07_ShotsChoose
@@ -672,6 +689,7 @@ jr_006_43c7:
 
 ; ================================================================================================================
 ; Mode15_DrawTwoDigitsInterval
+; Interval: the two digits of the interval.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State05_IntervalInit
 ; Calls: Vram_CopyFromBank
@@ -713,6 +731,7 @@ jr_006_43fe:
 
 ; ================================================================================================================
 ; Mode15_DrawIntervalText
+; Interval: the interval text, written as tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State05_IntervalInit, Mode15_State06_IntervalChoose
 ; Calls: Vram_WriteByteSafe
@@ -794,6 +813,7 @@ jr_006_448b:
 
 ; ================================================================================================================
 ; Mode15_StepValue
+; Left / Right step A between B and C.
 ; -- cross-references, generated from the code --
 ; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose, Mode15_State07_ShotsChoose
 ; ================================================================================================================
@@ -825,6 +845,8 @@ jr_006_44cb:
 
 ; ================================================================================================================
 ; Mode16_ShutterbugMagic
+; Mode $16, the SHUTTERBUG (magic) menu of the SHOOT mode: TRICK LENSES, MONTAGE, PANORAMA, GAME FACE, each with
+; its options, then the shooting (mode $14) with the variant set. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -858,6 +880,7 @@ Mode16_StateTable::
 
 ; ================================================================================================================
 ; Mode16_State00_Init
+; Shutterbug menu state 0: loads the menu, its pages and icons.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mode16_LoadIconTiles, Pal_FadeIn
 ; Reads: wOpt1Value, wOpt2Value
@@ -900,6 +923,7 @@ Mode16_State00_Init::
 
 ; ================================================================================================================
 ; Mode16_State01_Redraw
+; Shutterbug menu state 1: redraws the menu and the option list.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mode16_BuildOptionList, Mode16_LoadIconTiles, Pal_FadeIn
 ; Reads: wOpt1Value, wOpt2Value, wOptMenuCursor
@@ -961,6 +985,7 @@ Mode16_RedrawStateTbl::
 
 ; ================================================================================================================
 ; Mode16_State02_MainMenu
+; Shutterbug menu state 2: the four items.
 ; -- cross-references, generated from the code --
 ; Calls: Mode16_BuildOptionList, Mode16_DrawCursorFromTable, Mode16_StepRow, Oam_ClearShadow
 ; Reads: hKeysNew, wOptMenuCursor
@@ -1038,6 +1063,7 @@ Mode16_MenuCursorPosTbl::
 
 ; ================================================================================================================
 ; Mode16_State03_TrickLensesMenu
+; Shutterbug menu state 3: TRICK LENSES, the nine lenses.
 ; -- cross-references, generated from the code --
 ; Calls: Mode16_DrawCaptionBlink, Mode16_DrawCursorFromTable, Mode16_DrawIcon, Mode16_LoadIconTiles,
 ;     Mode16_StepRow, Mode16_StepValue, Oam_ClearShadow, Vram_CopyFromBank
@@ -1148,6 +1174,7 @@ Mode16_TrickLensIconSrcTbl::
 
 ; ================================================================================================================
 ; Mode16_State04_MontageMenu
+; Shutterbug menu state 4: MONTAGE, the seven layouts.
 ; -- cross-references, generated from the code --
 ; Calls: Mode16_DrawCaptionBlink, Mode16_DrawCursorFromTable, Mode16_DrawIcon, Mode16_LoadIconTiles,
 ;     Mode16_StepRow, Mode16_StepValue, Oam_ClearShadow, Vram_CopyFromBank
@@ -1253,6 +1280,7 @@ Mode16_MontageIconSrcTbl::
 
 ; ================================================================================================================
 ; Mode16_State05_PanoramaMenu
+; Shutterbug menu state 5: PANORAMA, its two toggles.
 ; -- cross-references, generated from the code --
 ; Calls: Mode16_DrawCursorFromTable, Mode16_DrawPanoramaHint, Mode16_DrawPanoramaToggles, Mode16_StepRow,
 ;     Mode16_StepValue, Oam_ClearShadow, Vram_CopyFromBank
@@ -1311,6 +1339,7 @@ jr_006_47e0:
 
 ; ================================================================================================================
 ; Mode16_DrawPanoramaHint
+; PANORAMA option: the hint sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State05_PanoramaMenu
 ; Calls: Oam_AddMeta_B02_52D4
@@ -1345,6 +1374,7 @@ jr_006_4819:
 
 ; ================================================================================================================
 ; Mode16_DrawPanoramaToggles
+; PANORAMA option: the two toggles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State05_PanoramaMenu
 ; Calls: Oam_AddMeta_B02_52D4
@@ -1407,6 +1437,7 @@ Mode16_PanoramaRowPosTbl::
 
 ; ================================================================================================================
 ; Mode16_State06_GameFaceMenu
+; Shutterbug menu state 6: GAME FACE, the game or the Game Face editor.
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_Load_Far, Mode16_DrawCursorFromTable, Mode16_StepRow, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, wGamefacePresent, wOpt4Cursor
@@ -1504,6 +1535,7 @@ Mode16_GameFaceRowPosTbl::
 
 ; ================================================================================================================
 ; Mode16_State07_LeaveToMode01
+; Shutterbug menu state 7: back to the SHOOT parlor (mode $01).
 ; -- cross-references, generated from the code --
 ; Writes: wMode
 ; Listed in: Mode16_StateTable
@@ -1520,6 +1552,8 @@ Mode16_State07_LeaveToMode01::
 
 ; ================================================================================================================
 ; Mode16_State08_StartShoot
+; Shutterbug menu state 8: applies the options (the variant in `wShootVariant`) and goes to the shooting (mode
+; $14).
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_Load_Far, Mem_CopyFromBank, Oam_AddMeta_B02_52D4, Oam_HideUnused, Pal_FadeIn, Rng_Next
 ; Reads: hFrameCounter, hKeysNew, wGamefacePresent, wJitterX, wJitterY, wOpt1Value, wOpt2Value, wOpt3ToggleA (+ 1
@@ -1659,6 +1693,7 @@ jr_006_4a2e:
 
 ; ================================================================================================================
 ; Mode16_State09_ToPanoramaPrint
+; Shutterbug menu state 9: to the panorama print (mode $18).
 ; -- cross-references, generated from the code --
 ; Writes: wMode
 ; Listed in: Mode16_StateTable
@@ -1675,6 +1710,7 @@ Mode16_State09_ToPanoramaPrint::
 
 ; ================================================================================================================
 ; Mode16_DrawCursorFromTable
+; The menu cursor, its position from a table.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State02_MainMenu, Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu,
 ;     Mode16_State05_PanoramaMenu, Mode16_State06_GameFaceMenu
@@ -1730,6 +1766,7 @@ Mode16_CursorAnimTbl::
 
 ; ================================================================================================================
 ; Mode16_DrawIcon
+; The icon of the current item.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu
 ; Calls: Oam_AddMeta_B02_52D4
@@ -1755,6 +1792,7 @@ Mode16_DrawIcon::
 
 ; ================================================================================================================
 ; Mode16_StepRow
+; Up / Down step the row cursor at HL, up to C.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State02_MainMenu, Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu,
 ;     Mode16_State05_PanoramaMenu, Mode16_State06_GameFaceMenu
@@ -1795,6 +1833,7 @@ jr_006_4abe:
 
 ; ================================================================================================================
 ; Mode16_StepValue
+; Left / Right step a value.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu, Mode16_State05_PanoramaMenu
 ; Reads: hKeysNewRepeat
@@ -1834,6 +1873,7 @@ jr_006_4adc:
 
 ; ================================================================================================================
 ; Unused_Mode16_LoadPageTiles
+; Loads the tiles of the menu page.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank
 ; Reads: wOptMenuCursor
@@ -1882,6 +1922,7 @@ Mode16_PageTilesSrcTbl::
 
 ; ================================================================================================================
 ; Mode16_LoadIconTiles
+; Loads the icon tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State03_TrickLensesMenu,
 ;     Mode16_State04_MontageMenu
@@ -1911,6 +1952,7 @@ Mode16_LoadIconTiles::
 
 ; ================================================================================================================
 ; Mode16_BuildOptionList
+; Builds the option list of the item: jumps through the list builders by the number of rows.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State01_Redraw, Mode16_State02_MainMenu
 ; Calls: Vram_CopyFromBank
@@ -1986,6 +2028,7 @@ Mode16_BuilderTbl::
 
 ; ================================================================================================================
 ; Mode16_BuildList0
+; Option list builder: nothing to build.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode16_BuilderTbl
 ; ================================================================================================================
@@ -1997,6 +2040,7 @@ Mode16_BuildList0::
 
 ; ================================================================================================================
 ; Mode16_BuildList2
+; Option list builder: two rows.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Listed in: Mode16_BuilderTbl
@@ -2068,6 +2112,7 @@ jr_006_4bad:
 
 ; ================================================================================================================
 ; Mode16_BuildList4
+; Option list builder: four rows.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Listed in: Mode16_BuilderTbl
@@ -2139,6 +2184,7 @@ jr_006_4c01:
 
 ; ================================================================================================================
 ; Mode16_BuildList6
+; Option list builder: six rows.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Listed in: Mode16_BuilderTbl
@@ -2221,6 +2267,7 @@ jr_006_4c64:
 
 ; ================================================================================================================
 ; Mode16_DrawCaptionBlink
+; The blinking caption sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu
 ; Calls: Oam_AddMeta_B02_52D4
@@ -2249,6 +2296,8 @@ jr_006_4c85:
 
 ; ================================================================================================================
 ; Mode17_SplitFusion
+; Mode $17, COMPOSE (SPECIAL): SPLIT, four photos reduced into a 2 x 2 picture, or FUSION, two photos combined;
+; the result can be saved. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -2292,6 +2341,7 @@ Mode17_StateTable::
 
 ; ================================================================================================================
 ; Mode17_State00_Init
+; Compose state 0: loads the screen and the layout preview.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutPreview, Mem_CopyFromBank, Pal_FadeIn
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
@@ -2369,6 +2419,7 @@ jr_006_4d50:
 
 ; ================================================================================================================
 ; Compose_DrawLayoutPreview
+; COMPOSE: the layout preview with the photo thumbnails.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State00_Init, Mode17_State01_LayoutChoose
 ; Calls: Compose_LoadHalf0, Compose_LoadHalf1, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1,
@@ -2417,6 +2468,7 @@ jr_006_4db3:
 
 ; ================================================================================================================
 ; Mode17_State01_LayoutChoose
+; Compose state 1: Left SPLIT (4 pictures), Right FUSION (2).
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutBlink, Compose_DrawLayoutPreview, Compose_ReadLayoutKeys
 ; Reads: hKeysNew, wComposeLayout
@@ -2458,6 +2510,7 @@ jr_006_4e03:
 
 ; ================================================================================================================
 ; Compose_ReadLayoutKeys
+; COMPOSE: the layout keys.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State01_LayoutChoose
 ; Reads: hKeysNew
@@ -2491,6 +2544,7 @@ jr_006_4e21:
 
 ; ================================================================================================================
 ; Compose_DrawLayoutBlink
+; COMPOSE: the blinking layout.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State01_LayoutChoose
 ; Reads: hFrameCounter
@@ -2505,6 +2559,7 @@ Compose_DrawLayoutBlink::
 
 ; ================================================================================================================
 ; Compose_DrawLayoutCursor
+; COMPOSE: the layout cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State02_Split_Cursor, Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2,
 ;     Mode17_State05_Split_Pick3, Mode17_State06_Split_Pick4, Mode17_State07_Split_Confirm,
@@ -2546,6 +2601,7 @@ Compose_DrawLayoutCursor_Tbl4E4B::
 
 ; ================================================================================================================
 ; Mode17_State02_Split_Cursor
+; Compose state 2: SPLIT, pick a quadrant.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoNumber, Compose_Split_DrawCursor, Compose_Split_ReadKeys
 ; Reads: hKeysNew, wCompose4Cursor
@@ -2632,6 +2688,7 @@ Mode17_State02_Split_Cursor_Tbl4EC8::
 
 ; ================================================================================================================
 ; Compose_Split_ReadKeys
+; COMPOSE, SPLIT: the quadrant keys.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State02_Split_Cursor
 ; Reads: hKeysNew, wCompose4Cursor
@@ -2692,6 +2749,7 @@ jr_006_4f17:
 
 ; ================================================================================================================
 ; Compose_Split_DrawCursor
+; COMPOSE, SPLIT: the quadrant cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State02_Split_Cursor
 ; Calls: Oam_AddMeta_B02_52D4
@@ -2733,6 +2791,7 @@ Compose_Split_DrawCursor_Tbl4F3A::
 
 ; ================================================================================================================
 ; Mode17_State03_Split_Pick1
+; Compose state 3: SPLIT, the photo of quadrant 1.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadPhotoThumb,
 ;     Compose_LoadQuad0, Compose_StepPhoto
@@ -2784,6 +2843,7 @@ Mode17_State03_Split_Pick1_PtrTbl4F79::
 
 ; ================================================================================================================
 ; Mode17_State04_Split_Pick2
+; Compose state 4: SPLIT, the photo of quadrant 2.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadPhotoThumb,
 ;     Compose_LoadQuad1, Compose_StepPhoto
@@ -2835,6 +2895,7 @@ Mode17_State04_Split_Pick2_PtrTbl4FB4::
 
 ; ================================================================================================================
 ; Mode17_State05_Split_Pick3
+; Compose state 5: SPLIT, the photo of quadrant 3.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadPhotoThumb,
 ;     Compose_LoadQuad2, Compose_StepPhoto
@@ -2886,6 +2947,7 @@ Mode17_State05_Split_Pick3_PtrTbl4FEF::
 
 ; ================================================================================================================
 ; Mode17_State06_Split_Pick4
+; Compose state 6: SPLIT, the photo of quadrant 4.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadPhotoThumb,
 ;     Compose_LoadQuad3, Compose_StepPhoto
@@ -2937,6 +2999,7 @@ Mode17_State06_Split_Pick4_PtrTbl502A::
 
 ; ================================================================================================================
 ; Mode17_State07_Split_Confirm
+; Compose state 7: SPLIT, Up makes the picture.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_Split_DrawMakeBlink
 ; Reads: hKeysNew, wPhotoCount
@@ -2985,6 +3048,7 @@ jr_006_5065:
 
 ; ================================================================================================================
 ; Compose_Split_DrawMakeBlink
+; COMPOSE, SPLIT: the blinking MAKE.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State07_Split_Confirm
 ; Calls: Oam_AddMeta_B02_52D4
@@ -3006,6 +3070,7 @@ Compose_Split_DrawMakeBlink::
 
 ; ================================================================================================================
 ; Mode17_State08_Split_Build
+; Compose state 8: reduces the four photos into the 2 x 2 picture.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_BuildSplit, Compose_DrawFreeCount, Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow,
 ;     Pal_FadeIn
@@ -3052,6 +3117,7 @@ Mode17_State08_Split_Build::
 
 ; ================================================================================================================
 ; Mode17_State09_Split_Result
+; Compose state 9: A saves the picture (with the tag digits sound), B cancels.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawJitter, Photo_SaveShot_Far, Snd_PlayTagDigits, Vram_CopyFromBank_4, Wait_Frames
 ; Reads: hKeysNew
@@ -3101,6 +3167,7 @@ jr_006_5144:
 
 ; ================================================================================================================
 ; Mode17_State0A_Fusion_Cursor
+; Compose state $0A: FUSION, the two-photo layout.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoNumber, Compose_Fusion_DrawCursor, Compose_Fusion_ReadKeys
 ; Reads: hKeysNew, wCompose2Cursor
@@ -3179,6 +3246,7 @@ Mode17_State0A_Fusion_Cursor_Tbl51CA::
 
 ; ================================================================================================================
 ; Compose_Fusion_ReadKeys
+; COMPOSE, FUSION: the keys.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State0A_Fusion_Cursor
 ; Reads: hKeysNew, wCompose2Cursor
@@ -3217,6 +3285,7 @@ jr_006_51f3:
 
 ; ================================================================================================================
 ; Compose_Fusion_DrawCursor
+; COMPOSE, FUSION: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State0A_Fusion_Cursor
 ; Calls: Oam_AddMeta_B02_52D4
@@ -3258,6 +3327,7 @@ Compose_Fusion_DrawCursor_Tbl5216::
 
 ; ================================================================================================================
 ; Mode17_State0B_Fusion_Pick1
+; Compose state $0B: FUSION, the first photo.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadHalf0,
 ;     Compose_LoadPhotoThumb, Compose_StepPhoto
@@ -3309,6 +3379,7 @@ Mode17_State0B_Fusion_Pick1_PtrTbl5251::
 
 ; ================================================================================================================
 ; Mode17_State0C_Fusion_Pick2
+; Compose state $0C: FUSION, the second photo.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadHalf1,
 ;     Compose_LoadPhotoThumb, Compose_StepPhoto
@@ -3361,6 +3432,7 @@ Mode17_State0C_Fusion_Pick2_PtrTbl528C::
 
 ; ================================================================================================================
 ; Mode17_State0D_Fusion_Confirm
+; Compose state $0D: FUSION, the confirmation.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_Fusion_DrawMakeBlink
 ; Reads: hKeysNew, wPhotoCount
@@ -3409,6 +3481,7 @@ jr_006_52c7:
 
 ; ================================================================================================================
 ; Compose_Fusion_DrawMakeBlink
+; COMPOSE, FUSION: the blinking MAKE.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State0D_Fusion_Confirm
 ; Calls: Oam_AddMeta_B02_52D4
@@ -3430,6 +3503,7 @@ Compose_Fusion_DrawMakeBlink::
 
 ; ================================================================================================================
 ; Mode17_State0E_Fusion_Build
+; Compose state $0E: builds the fused picture.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_BuildFusion, Compose_DrawFreeCount, Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow,
 ;     Pal_FadeIn
@@ -3476,6 +3550,7 @@ Mode17_State0E_Fusion_Build::
 
 ; ================================================================================================================
 ; Mode17_State0F_Fusion_Result
+; Compose state $0F: A saves the picture, B cancels.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawJitter, Photo_SaveShot_Far, Snd_PlayTagDigits, Vram_CopyFromBank_4, Wait_Frames
 ; Reads: hKeysNew
@@ -3525,6 +3600,7 @@ jr_006_53a6:
 
 ; ================================================================================================================
 ; Mode17_State10_Leave
+; Compose state $10: back to the SPECIAL menu (mode $03).
 ; -- cross-references, generated from the code --
 ; Writes: wMode
 ; Listed in: Mode17_StateTable
@@ -3541,6 +3617,7 @@ Mode17_State10_Leave::
 
 ; ================================================================================================================
 ; Mode17_State11_ResultPrepare
+; Compose state $11: the message of the result screen.
 ; -- cross-references, generated from the code --
 ; Writes: wResultMsgId, wSubstate
 ; Listed in: Mode17_StateTable
@@ -3560,6 +3637,7 @@ Mode17_State11_ResultPrepare::
 
 ; ================================================================================================================
 ; Mode17_State12_ResultScreen
+; Compose state $12: the shared result screen (far call to bank 9).
 ; -- cross-references, generated from the code --
 ; Calls: ResultScreen_Far
 ; Writes: hFarcallAArg
@@ -3575,6 +3653,7 @@ Mode17_State12_ResultScreen::
 
 ; ================================================================================================================
 ; Mode17_State13_Restart
+; Compose state $13: restarts.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode17_StateTable
 ; ================================================================================================================
@@ -3587,6 +3666,7 @@ Mode17_State13_Restart::
 
 ; ================================================================================================================
 ; Compose_LoadQuad0
+; COMPOSE (mode $17): Reduces picture 1 into its quadrant tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State03_Split_Pick1
 ; Calls: Img_ReduceQuadrantTo4x4Tiles, Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -3648,6 +3728,7 @@ Compose_LoadQuad0::
 
 ; ================================================================================================================
 ; Compose_LoadQuad1
+; COMPOSE: reduces the photo of quadrant 1 into VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State04_Split_Pick2
 ; Calls: Img_ReduceQuadrantTo4x4Tiles, Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -3711,6 +3792,7 @@ Compose_LoadQuad1::
 
 ; ================================================================================================================
 ; Compose_LoadQuad2
+; COMPOSE: reduces the photo of quadrant 2 into VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State05_Split_Pick3
 ; Calls: Img_ReduceQuadrantTo4x4Tiles, Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -3774,6 +3856,7 @@ Compose_LoadQuad2::
 
 ; ================================================================================================================
 ; Compose_LoadQuad3
+; COMPOSE: reduces the photo of quadrant 3 into VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State06_Split_Pick4
 ; Calls: Img_ReduceQuadrantTo4x4Tiles, Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -3837,6 +3920,7 @@ Compose_LoadQuad3::
 
 ; ================================================================================================================
 ; Compose_LoadHalf0
+; COMPOSE (mode $17): Reduces picture 1 into the left half of the fusion.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State0B_Fusion_Pick1
 ; Calls: Compose_WriteTilePair, Img_ReduceHalfTo224Wide, Photo_GetSramAddress_Far
@@ -3880,6 +3964,7 @@ jr_006_5630:
 
 ; ================================================================================================================
 ; Compose_WriteTilePair
+; COMPOSE: writes a tile pair of the map.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_LoadHalf0
 ; Calls: Vram_WriteByteSafe
@@ -3903,6 +3988,7 @@ Compose_WriteTilePair::
 
 ; ================================================================================================================
 ; Compose_LoadHalf1
+; COMPOSE: reduces the photo of half 1 into VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State0C_Fusion_Pick2
 ; Calls: Compose_WriteTilePairB, Img_ReduceHalfTo224Wide, Photo_GetSramAddress_Far
@@ -3950,6 +4036,7 @@ jr_006_5677:
 
 ; ================================================================================================================
 ; Compose_WriteTilePairB
+; COMPOSE: writes a tile pair of the map (second half).
 ; -- cross-references, generated from the code --
 ; Called by: Compose_LoadHalf1
 ; Calls: Vram_WriteByteSafe
@@ -3973,6 +4060,7 @@ Compose_WriteTilePairB::
 
 ; ================================================================================================================
 ; Compose_DrawPhotoNumber
+; COMPOSE: the photo number.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State02_Split_Cursor, Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2,
 ;     Mode17_State05_Split_Pick3, Mode17_State06_Split_Pick4, Mode17_State0A_Fusion_Cursor,
@@ -4038,6 +4126,7 @@ jr_006_56a2:
 
 ; ================================================================================================================
 ; Compose_LoadPhotoThumb
+; COMPOSE (mode $17): Far 02:517B photo to buffer then tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2,
 ;     Mode17_State05_Split_Pick3, Mode17_State06_Split_Pick4, Mode17_State0B_Fusion_Pick1,
@@ -4115,6 +4204,7 @@ jr_006_5733:
 
 ; ================================================================================================================
 ; Compose_StepPhoto
+; COMPOSE (mode $17): Left / Right steps the picture index (own pictures then stock).
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2, Mode17_State05_Split_Pick3,
 ;     Mode17_State06_Split_Pick4, Mode17_State0B_Fusion_Pick1, Mode17_State0C_Fusion_Pick2
@@ -4158,6 +4248,7 @@ jr_006_575a:
 
 ; ================================================================================================================
 ; Compose_DrawPhotoCursor
+; COMPOSE: the photo cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2, Mode17_State05_Split_Pick3,
 ;     Mode17_State06_Split_Pick4, Mode17_State0B_Fusion_Pick1, Mode17_State0C_Fusion_Pick2
@@ -4182,6 +4273,7 @@ Compose_DrawPhotoCursor::
 
 ; ================================================================================================================
 ; Compose_BuildFusion
+; COMPOSE, FUSION: builds the fused picture from the two photos.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State0E_Fusion_Build
 ; Calls: Compose_FusionMerge, Compose_FusionReduceLeft, Vram_CopyFromBank
@@ -4231,6 +4323,7 @@ Compose_BuildFusion_Tbl57A4::
 
 ; ================================================================================================================
 ; Compose_FusionReduceLeft
+; COMPOSE (mode $17): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_BuildFusion
 ; Calls: Mem_CopyFromBank, Photo_GetSramAddress_Far
@@ -4265,6 +4358,8 @@ Compose_FusionReduceLeft::
 
 ; ================================================================================================================
 ; Compose_FusionMerge
+; COMPOSE (mode $17): 2:1 reduction of the rows (mask $55 / $80).; executed in the organic runs of the core
+; emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_BuildFusion
 ; Reads: hScratchA, hScratchB
@@ -4368,6 +4463,7 @@ jr_006_57f1:
 
 ; ================================================================================================================
 ; Compose_BuildSplit
+; COMPOSE (mode $17): Four quadrants into the composite buffer.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State08_Split_Build
 ; Calls: Compose_SplitQuadrant, Vram_CopyFromBank
@@ -4409,6 +4505,7 @@ Compose_BuildSplit::
 
 ; ================================================================================================================
 ; Compose_SplitQuadrant
+; COMPOSE (mode $17): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_BuildSplit
 ; Calls: Mem_CopyFromBank, Photo_GetSramAddress_Far
@@ -4461,6 +4558,7 @@ jr_006_58da:
 
 ; ================================================================================================================
 ; Compose_DrawFreeCount
+; COMPOSE (mode $17): Photo_count + 1 as digits.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State08_Split_Build, Mode17_State0E_Fusion_Build
 ; Calls: Vram_CopyFromBank
@@ -4511,6 +4609,7 @@ jr_006_58ef:
 
 ; ================================================================================================================
 ; Compose_DrawJitter
+; COMPOSE (mode $17): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result
 ; Calls: Oam_AddMeta_B01_5D2B, Rng_Next
@@ -4572,6 +4671,8 @@ jr_006_5933:
 
 ; ================================================================================================================
 ; Mode18_PanoramaPrint
+; Mode $18, the panorama print: pick the first and last photo of the strip, then print it as one long picture.
+; Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -4599,6 +4700,7 @@ Mode18_StateTable::
 
 ; ================================================================================================================
 ; Mode18_State00_Init
+; Panorama print state 0: loads the screen and all thumbnails.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mode18_DrawArrows, Mode18_DrawThumbFrame, Mode18_LoadAllThumbs, Pal_FadeIn
 ; Reads: wBurstPhotos, wOpt3ToggleB
@@ -4653,6 +4755,7 @@ jr_006_5a10:
 
 ; ================================================================================================================
 ; Mode18_State01_PickFirst
+; Panorama print state 1: picks the first photo.
 ; -- cross-references, generated from the code --
 ; Calls: Mode18_DrawArrows, Mode18_Pick1_DrawCursor, Mode18_Pick1_Input, Snd_Sfx1
 ; Reads: hKeysNew
@@ -4686,6 +4789,7 @@ Mode18_State01_PickFirst::
 
 ; ================================================================================================================
 ; Mode18_State02_PickLast
+; Panorama print state 2: picks the last photo.
 ; -- cross-references, generated from the code --
 ; Calls: Mode18_DrawArrows, Mode18_Pick2_DrawCursor, Mode18_Pick2_Input, Snd_Sfx1
 ; Reads: hKeysNew
@@ -4719,6 +4823,7 @@ Mode18_State02_PickLast::
 
 ; ================================================================================================================
 ; Mode18_State03_PrintOrCancel
+; Panorama print state 3: A prints the strip, B cancels.
 ; -- cross-references, generated from the code --
 ; Calls: Mode18_DrawArrows, Mode18_DrawCancelLabel, Mode18_DrawPrintLabel, Mode18_StartPrint, Oam_HideUnused
 ; Reads: hFrameCounter, wAbResult
@@ -4778,6 +4883,7 @@ jr_006_5a99:
 
 ; ================================================================================================================
 ; Mode18_DrawPrintLabel
+; The PRINT label sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_52D4
@@ -4794,6 +4900,7 @@ Mode18_DrawPrintLabel::
 
 ; ================================================================================================================
 ; Mode18_DrawCancelLabel
+; The CANCEL label sprite.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_52D4
@@ -4810,6 +4917,7 @@ Mode18_DrawCancelLabel::
 
 ; ================================================================================================================
 ; Mode18_StartPrint
+; Fills the print source table with the photos of the strip and the layout, then starts the print job (mode $1D).
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State03_PrintOrCancel
 ; Calls: Photo_GetSramAddress_Far
@@ -4878,6 +4986,7 @@ jr_006_5b02:
 
 ; ================================================================================================================
 ; Mode18_Pick1_Input
+; The keys of the first pick.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State01_PickFirst
 ; Calls: Mode18_DrawThumbFrame, Mode18_LoadThumb, Mode18_Pick1_Left, Mode18_Pick1_Right
@@ -4917,6 +5026,7 @@ jr_006_5b3d:
 
 ; ================================================================================================================
 ; Mode18_Pick1_Left
+; First pick: Left.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input
 ; ================================================================================================================
@@ -4949,6 +5059,7 @@ jr_006_5b54:
 
 ; ================================================================================================================
 ; Mode18_Pick1_Right
+; First pick: Right.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input
 ; ================================================================================================================
@@ -4984,6 +5095,7 @@ jr_006_5b75:
 
 ; ================================================================================================================
 ; Mode18_Pick2_Input
+; The keys of the last pick.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State02_PickLast
 ; Calls: Mode18_DrawThumbFrame, Mode18_LoadThumb, Mode18_Pick2_Down, Mode18_Pick2_Up
@@ -5023,6 +5135,7 @@ jr_006_5ba6:
 
 ; ================================================================================================================
 ; Mode18_Pick2_Up
+; Last pick: Up.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick2_Input
 ; ================================================================================================================
@@ -5055,6 +5168,7 @@ jr_006_5bbd:
 
 ; ================================================================================================================
 ; Mode18_Pick2_Down
+; Last pick: Down.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick2_Input
 ; ================================================================================================================
@@ -5090,6 +5204,7 @@ jr_006_5bde:
 
 ; ================================================================================================================
 ; Mode18_Pick1_DrawCursor
+; First pick: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State01_PickFirst
 ; Calls: Oam_AddMeta_B02_52D4
@@ -5165,6 +5280,7 @@ Mode18_Pick1_CursorAnimTbl::
 
 ; ================================================================================================================
 ; Mode18_Pick2_DrawCursor
+; Last pick: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State02_PickLast
 ; Calls: Oam_AddMeta_B02_52D4
@@ -5243,6 +5359,7 @@ Mode18_Pick2_CursorAnimTbl::
 
 ; ================================================================================================================
 ; Mode18_DrawArrows
+; The arrow sprites.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State00_Init, Mode18_State01_PickFirst, Mode18_State02_PickLast, Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_52D4
@@ -5262,6 +5379,7 @@ Mode18_DrawArrows::
 
 ; ================================================================================================================
 ; Mode18_LoadAllThumbs
+; Loads every thumbnail of the screen.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_State00_Init
 ; Calls: Mode18_LoadThumb
@@ -5292,6 +5410,7 @@ jr_006_5c90:
 
 ; ================================================================================================================
 ; Mode18_LoadThumb
+; Loads one thumbnail from SRAM to VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_LoadAllThumbs, Mode18_Pick1_Input, Mode18_Pick2_Input
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -5454,6 +5573,7 @@ Mode18_LoadThumb_Tbl5D43::
 
 ; ================================================================================================================
 ; Mode18_DrawThumbFrame
+; Draws the frame around a thumbnail.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input, Mode18_Pick2_Input, Mode18_State00_Init
 ; Calls: Mode18_LoadTileIndexed, Vram_CopyFromBank
@@ -5519,6 +5639,7 @@ jr_006_5da4:
 
 ; ================================================================================================================
 ; Mode18_LoadTileIndexed
+; Copies one indexed tile to VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_DrawThumbFrame
 ; Calls: Vram_CopyFromBank
@@ -5539,6 +5660,9 @@ Mode18_LoadTileIndexed::
 
 ; ================================================================================================================
 ; Mode14_ShootLiveView
+; Mode $14, the shooting: the live view with BRIGHTNESS and CONTRAST, the shutter and its variants (self-timer,
+; interval, lenses, montage, panorama, Game Face), the options page (dither, shutter sound, flip, palette), the
+; save of the shot (docs §18.6, §18.7). Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -5575,6 +5699,7 @@ Mode14_StateTable::
 
 ; ================================================================================================================
 ; Mode14_State00_Init
+; Shooting state 0: sets up the live view, the sensor (`Cam_SetGainContrast`), the counters and the options.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_SetGainContrast, Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Mem_Zero,
 ;     Pal_FadeIn, Shoot_ClearEffectTiles (+ 3 more)
@@ -5703,6 +5828,8 @@ jr_006_5f71:
 
 ; ================================================================================================================
 ; Cam_SetGainContrast
+; Builds the dither matrix for the current band and CONTRAST row through the far stub of bank $0A
+; (`Cam_FarStub_BuildDitherMatrix`). In: A, the band id and the row. Called by `Mode14_State00_Init`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State00_Init
 ; Calls: Cam_FarStub_BuildDitherMatrix
@@ -5723,6 +5850,8 @@ Cam_SetGainContrast::
 
 ; ================================================================================================================
 ; Mode14_State01_LiveView
+; Shooting state 1: the live-view loop: the auto-exposure step after each capture (`Cam_FarStub_MainDispatch`),
+; the BRIGHTNESS and CONTRAST keys, the shutter, the options, the timer.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_FarStub_MainDispatch, Img_AndMaskTiles_Bank27, Shoot_BrightnessKeys, Shoot_BrightnessMarkAddr,
 ;     Shoot_CallVariantHandler, Shoot_ContrastKeys, Shoot_DrawBrightnessMark, Shoot_DrawBurstIcon (+ 8 more)
@@ -5913,6 +6042,7 @@ jr_006_60c0:
 
 ; ================================================================================================================
 ; Mode14_State01_LiveView_OptionKey
+; Select in the live view: the option panel and state 4 (the options page).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode14_State01_LiveView
 ; Calls: Shoot_DrawOptionPanel
@@ -5949,6 +6079,8 @@ Shoot_CallVariantHandler_Tbl60DE::
 
 ; ================================================================================================================
 ; Shoot_BrightnessKeys
+; Live view: Up / Down change the BRIGHTNESS setpoint `wCamBrightnessSetpoint`, the divisor of the metering sum
+; (docs §10, §18.7).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Reads: hKeysHeldSticky, wCamBrightnessSetpoint
@@ -5987,6 +6119,8 @@ jr_006_615d:
 
 ; ================================================================================================================
 ; Shoot_ContrastKeys
+; Live view: Left / Right change the CONTRAST row `wCamContrastRow` (1-16) and rebuild the dither matrix; no
+; sensor register is written (docs §7, §18.7).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Cam_FarStub_BuildDitherMatrix
@@ -6031,6 +6165,7 @@ jr_006_6186:
 
 ; ================================================================================================================
 ; Shoot_DrawShotsLeft
+; Live view: the number of photos left, as digit tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Vram_CopyFromBank
@@ -6080,6 +6215,7 @@ jr_006_61a8:
 
 ; ================================================================================================================
 ; Shoot_DrawOptionPanel
+; Live view: draws the option panel.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView_OptionKey
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
@@ -6099,6 +6235,7 @@ Shoot_DrawOptionPanel::
 
 ; ================================================================================================================
 ; Shoot_RestoreViewScreen
+; Puts the live-view tile map (24:7960) back on the background after the options.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State04_OptionsPage, Mode14_State05_OptionDither, Mode14_State06_OptionShutterSound,
 ;     Mode14_State07_OptionFlipEffect, Mode14_State08_OptionPalette
@@ -6119,6 +6256,7 @@ Shoot_RestoreViewScreen::
 
 ; ================================================================================================================
 ; Shoot_DrawBrightnessMark
+; Live view: the brightness marker sprite, its position from the setpoint.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Math_MulAL, Oam_AddMeta_B01_5D2B
@@ -6179,6 +6317,7 @@ Shoot_BrightnessMarkAddr::
 
 ; ================================================================================================================
 ; Shoot_DrawVariantIcon
+; Live view: the icon of the effect, for the variants >= 11.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Shoot_DrawIconBits
@@ -6217,6 +6356,7 @@ Shoot_DrawVariantIcon::
 
 ; ================================================================================================================
 ; Shoot_DrawIconBits
+; Draws the icon pieces of the variant.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_DrawVariantIcon
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -6262,6 +6402,7 @@ Shoot_DrawVariantIcon_Tbl62D9::
 
 ; ================================================================================================================
 ; Shoot_DrawBurstIcon
+; Live view: the burst icon.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -6297,6 +6438,7 @@ jr_006_6330:
 
 ; ================================================================================================================
 ; Mode14_State02_Shutter
+; Shooting state 2: the shutter, or the self-timer countdown.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_DrawTimerJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
 ; Reads: hKeysNew, hVblankCounter, wShootVariant
@@ -6373,6 +6515,7 @@ Mode14_State02_Shutter_JumpTbl638C::
 
 ; ================================================================================================================
 ; Shoot_ShutterVariant0
+; Shutter, variant 0 (a single shot): saves the photo (far call), counts it and loads the variant's screen.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadVariantScreen, Shoot_ResetTimer, Snd_PlayTagDigits
 ; Reads: hVblankCounter, wShootVariant
@@ -6405,6 +6548,7 @@ jr_006_63b7:
 
 ; ================================================================================================================
 ; Shoot_ShutterVariant1
+; Shutter, variant 1 (self-timer): saves the photo, counts it and updates the burst count.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadBurstIcons, Shoot_LoadVariantScreen, Snd_PlayTagDigits
 ; Reads: wBurstCount, wPhotoCount
@@ -6449,6 +6593,7 @@ jr_006_63f8:
 
 ; ================================================================================================================
 ; Shoot_ShutterVariant2
+; Shutter, variant 2 (interval): saves the photo, counts it and updates the burst count.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadBurstIcons, Shoot_LoadVariantScreen, Snd_PlayTagDigits
 ; Reads: wBurstCount, wPhotoCount
@@ -6493,6 +6638,7 @@ jr_006_6436:
 
 ; ================================================================================================================
 ; Shoot_ShutterVariant3
+; Shutter, variant 3 (Game Face): stores the face (far call).
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_Store_Far
 ; Writes: hFarcallAArg
@@ -6510,6 +6656,7 @@ Shoot_ShutterVariant3::
 
 ; ================================================================================================================
 ; Shoot_DrawTimerJitter
+; The countdown sprite of the self-timer, shaking.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State02_Shutter
 ; Calls: Oam_AddMeta_B01_5D2B, Rng_Next
@@ -6584,6 +6731,7 @@ jr_006_647d:
 
 ; ================================================================================================================
 ; Mode14_State03_Shot
+; Shooting state 3: a shot was taken: saves it and counts it (owner statistics).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Oam_ClearShadow, Oam_HideUnused, Photo_SaveShot_Far, Shoot_DrawShotJitter,
 ;     Shoot_LoadVariantScreen, Shoot_ResetTimer, Wait_Frames
@@ -6647,6 +6795,7 @@ jr_006_650b:
 
 ; ================================================================================================================
 ; Shoot_DrawShotJitter
+; The sprite shown after a shot, shaking.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State03_Shot
 ; Calls: Oam_AddMeta_B01_5D2B, Rng_Next
@@ -6688,6 +6837,7 @@ jr_006_6526:
 
 ; ================================================================================================================
 ; Mode14_State04_OptionsPage
+; Shooting state 4: the options page (flip, palette, dither, shutter sound).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B01_4000, Oam_ClearShadow, Shoot_RestoreViewScreen, Vram_CopyFromBank
 ; Reads: hKeysNew, hKeysNewRepeat, hScxShadow, hScyShadow, wBlinkCounter, wShootCaptureSel, wShootEffectSel,
@@ -6868,6 +7018,7 @@ jr_006_66e1:
 
 ; ================================================================================================================
 ; Mode14_State05_OptionDither
+; Shooting state 5: the dither option (ベタぬり).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_Options_DrawCursorA, Shoot_Options_ReadKeysA, Shoot_Options_RedrawArrowA,
 ;     Shoot_RestoreViewScreen, Snd_KeyBlips
@@ -6921,6 +7072,7 @@ jr_006_672f:
 
 ; ================================================================================================================
 ; Shoot_Options_RedrawArrowA
+; Options, the dither panel: redraws it and rebuilds the matrix with the new variant (`wCamDitherMode`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State05_OptionDither
 ; Calls: Cam_FarStub_BuildDitherMatrix, Oam_HideUnused, Shoot_Options_DrawCursorA
@@ -6963,6 +7115,7 @@ jr_006_6740:
 
 ; ================================================================================================================
 ; Shoot_Options_ReadKeysA
+; Options, the dither panel: the keys.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State05_OptionDither
 ; Calls: Snd_KeyBlips
@@ -7015,6 +7168,7 @@ jr_006_6792:
 
 ; ================================================================================================================
 ; Shoot_Options_DrawCursorA
+; Options, the dither panel: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State05_OptionDither, Shoot_Options_RedrawArrowA
 ; Calls: Oam_AddMeta_B01_4000
@@ -7097,6 +7251,7 @@ Shoot_Options_DrawCursorA_Tbl67E0::
 
 ; ================================================================================================================
 ; Mode14_State06_OptionShutterSound
+; Shooting state 6: the shutter sound option.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_Options_DrawCursorB, Shoot_Options_ReadKeysB, Shoot_Options_RedrawArrowB,
 ;     Shoot_PlayShutterSound, Shoot_RestoreViewScreen, Snd_KeyBlips
@@ -7158,6 +7313,7 @@ jr_006_6822:
 
 ; ================================================================================================================
 ; Shoot_Options_RedrawArrowB
+; Options, the shutter sound panel: redraws it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State06_OptionShutterSound
 ; Calls: Oam_HideUnused, Shoot_Options_DrawCursorB
@@ -7192,6 +7348,7 @@ jr_006_6833:
 
 ; ================================================================================================================
 ; Shoot_Options_ReadKeysB
+; Options, the shutter sound panel: the keys.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State06_OptionShutterSound
 ; Calls: Snd_KeyBlips
@@ -7231,6 +7388,7 @@ jr_006_6861:
 
 ; ================================================================================================================
 ; Shoot_Options_DrawCursorB
+; Options, the shutter sound panel: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State06_OptionShutterSound, Shoot_Options_RedrawArrowB
 ; Calls: Oam_AddMeta_B01_4000
@@ -7311,6 +7469,7 @@ Shoot_Options_DrawCursorB_Tbl68B0::
 
 ; ================================================================================================================
 ; Mode14_State07_OptionFlipEffect
+; Shooting state 7: the flip option (はんてん, the Up key panel; adds $20 / $40 to the effect slot).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_Options_DrawCursorC, Shoot_Options_ReadKeysC, Shoot_Options_RedrawArrowC,
 ;     Shoot_RestoreViewScreen, Snd_KeyBlips
@@ -7367,6 +7526,7 @@ jr_006_68f0:
 
 ; ================================================================================================================
 ; Shoot_Options_RedrawArrowC
+; Options, the flip panel: redraws it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State07_OptionFlipEffect
 ; Calls: Oam_HideUnused, Shoot_Options_DrawCursorC
@@ -7401,6 +7561,7 @@ jr_006_6901:
 
 ; ================================================================================================================
 ; Shoot_Options_ReadKeysC
+; Options, the flip panel: the keys; the new effect is applied to the live picture.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State07_OptionFlipEffect
 ; Calls: Img_AndMaskTiles_Bank27, Shoot_CallVariantHandler, Shoot_SetupCapture, Snd_KeyBlips, Vram_CopyFromBank
@@ -7461,6 +7622,7 @@ jr_006_692f:
 
 ; ================================================================================================================
 ; Shoot_Options_DrawCursorC
+; Options, the flip panel: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State07_OptionFlipEffect, Shoot_Options_RedrawArrowC
 ; Calls: Oam_AddMeta_B01_4000
@@ -7541,6 +7703,7 @@ Shoot_Options_DrawCursorC_Tbl69B2::
 
 ; ================================================================================================================
 ; Mode14_State08_OptionPalette
+; Shooting state 8: the palette option (パレット, the Down key panel; six XOR vectors).
 ; -- cross-references, generated from the code --
 ; Calls: Img_AndMaskTiles_Bank27, Oam_ClearShadow, Shoot_CallVariantHandler, Shoot_LoadEffectGfxA,
 ;     Shoot_Options_DrawCursorD, Shoot_Options_ReadKeysD, Shoot_Options_RedrawArrowD, Shoot_RestoreViewScreen (+ 3
@@ -7621,6 +7784,7 @@ jr_006_6a30:
 
 ; ================================================================================================================
 ; Shoot_Options_RedrawArrowD
+; Options, the palette panel: redraws it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State08_OptionPalette
 ; Calls: Oam_HideUnused, Shoot_Options_DrawCursorD
@@ -7655,6 +7819,7 @@ jr_006_6a41:
 
 ; ================================================================================================================
 ; Shoot_Options_ReadKeysD
+; Options, the palette panel: the keys; reloads the effect graphics for the chosen XOR vector.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State08_OptionPalette
 ; Calls: Img_AndMaskTiles_Bank27, Shoot_CallVariantHandler, Shoot_LoadEffectGfxA, Shoot_SetupCapture,
@@ -7717,6 +7882,7 @@ jr_006_6a6f:
 
 ; ================================================================================================================
 ; Shoot_Options_DrawCursorD
+; Options, the palette panel: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State08_OptionPalette, Shoot_Options_RedrawArrowD
 ; Calls: Oam_AddMeta_B01_4000
@@ -7800,6 +7966,7 @@ Shoot_Options_DrawCursorD_Tbl6B23::
 
 ; ================================================================================================================
 ; Mode14_State09_LeaveByVariant
+; Shooting state 9: leaves to the mode of the shot variant.
 ; -- cross-references, generated from the code --
 ; Reads: wShootVariant
 ; Writes: wMode, wState
@@ -7839,6 +8006,7 @@ Mode14_State09_LeaveByVariant_Tbl6B4E::
 
 ; ================================================================================================================
 ; Shoot_LoadBurstIcons
+; Loads the burst icon tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State00_Init, Mode14_State0C_Reinit, Shoot_ShutterVariant1, Shoot_ShutterVariant2
 ; Calls: Vram_CopyFromBankAuto
@@ -7895,6 +8063,7 @@ jr_006_6c1c:
 
 ; ================================================================================================================
 ; Shoot_LoadEffectGfx
+; Loads the effect graphics for the current palette option.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State00_Init, Mode14_State0C_Reinit
 ; Reads: wShootEffectSel
@@ -7907,6 +8076,7 @@ Shoot_LoadEffectGfx::
 
 ; ================================================================================================================
 ; Shoot_LoadEffectGfxA
+; Loads the effect graphics (entry with A set).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State08_OptionPalette, Shoot_Options_ReadKeysD
 ; Takes the address of: wShootFxVector
@@ -7963,6 +8133,7 @@ Shoot_LoadEffectGfxA_Tbl6C78::
 
 ; ================================================================================================================
 ; Shoot_ClearEffectTiles
+; Clears the effect tiles (VRAM $8900).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State00_Init, Mode14_State0C_Reinit, Shoot_RestoreViewScreen
 ; Calls: Shoot_ClearVram8900
@@ -7975,6 +8146,7 @@ Shoot_ClearEffectTiles::
 
 ; ================================================================================================================
 ; Shoot_LoadVariantScreen
+; Loads the screen of the shot variant (burst, timer, interval): tiles, photo, counters.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView, Mode14_State02_Shutter, Mode14_State03_Shot, Shoot_ShutterVariant0,
 ;     Shoot_ShutterVariant1, Shoot_ShutterVariant2
@@ -8034,6 +8206,7 @@ jr_006_6d2f:
 
 ; ================================================================================================================
 ; Shoot_ClearVram8900
+; Fills $F0 tiles at $8900 with $FF.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_ClearEffectTiles
 ; Calls: Vram_FillFFSafe
@@ -8071,6 +8244,7 @@ jr_006_6d4e:
 
 ; ================================================================================================================
 ; Shoot_ClearVram8900Small
+; Fills a smaller block at $8900 with $FF.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Vram_FillFFSafe
@@ -8119,6 +8293,7 @@ jr_006_6d78:
 
 ; ================================================================================================================
 ; Shoot_ClearVram8B00
+; Fills the tiles at $8B00 with $FF.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Vram_FillFFSafe
@@ -8156,6 +8331,7 @@ jr_006_6da5:
 
 ; ================================================================================================================
 ; Shoot_LoadBurstPhoto
+; Loads the last burst photo into VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBankAuto
@@ -8187,6 +8363,7 @@ Shoot_LoadBurstPhoto::
 
 ; ================================================================================================================
 ; Shoot_LoadBurstPhotoB
+; Loads the burst photo (second slot) into VRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBankAuto
@@ -8230,6 +8407,7 @@ jr_006_6df8:
 
 ; ================================================================================================================
 ; Shoot_LoadTimerScreen
+; Loads the timer / counter text of the variant.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Vram_CopyFromBankAuto
@@ -8349,6 +8527,7 @@ Shoot_LoadTimerScreen_Tbl6E36::
 
 ; ================================================================================================================
 ; Shoot_DrawPhotosLeft
+; Draws the number of photos left.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Shoot_DrawTwoDigitsAt
@@ -8379,6 +8558,7 @@ jr_006_70c7:
 
 ; ================================================================================================================
 ; Shoot_DrawTimerMinutes
+; Draws the minutes of the interval timer.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Shoot_DrawTwoDigitsAt, Vram_CopyFromBankAuto
@@ -8419,6 +8599,7 @@ jr_006_7103:
 
 ; ================================================================================================================
 ; Shoot_DrawShotsLeftTimer
+; Draws the shots left of the interval.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Shoot_DrawTwoDigitsAt
@@ -8447,6 +8628,7 @@ jr_006_7118:
 
 ; ================================================================================================================
 ; Shoot_DrawTwoDigitsAt
+; Draws two digits at a position.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_DrawPhotosLeft, Shoot_DrawShotsLeftTimer, Shoot_DrawTimerMinutes
 ; Calls: Shoot_DrawDigitAt
@@ -8465,6 +8647,7 @@ Shoot_DrawTwoDigitsAt::
 
 ; ================================================================================================================
 ; Shoot_DrawDigitAt
+; Draws one digit at a position.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_DrawTwoDigitsAt
 ; Calls: Shoot_CopyTileSafe
@@ -8495,6 +8678,7 @@ Shoot_DrawDigitAt::
 
 ; ================================================================================================================
 ; Shoot_CopyTileSafe
+; Copies a tile, with the safe copy when the LCD is on.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_DrawDigitAt
 ; Calls: Mem_CopyFromBank, Vram_CopyFromBank
@@ -8521,6 +8705,7 @@ jr_006_7158:
 
 ; ================================================================================================================
 ; Shoot_ResetTimer
+; Clears the timer: frames, seconds, minutes and the beep accumulator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State00_Init, Mode14_State02_Shutter, Mode14_State03_Shot, Shoot_ShutterVariant0
 ; Reads: wIntervalIndex, wSelftimerDelay, wShootVariant
@@ -8587,6 +8772,7 @@ Shoot_ResetTimer_Tbl719D::
 
 ; ================================================================================================================
 ; Shoot_SetCaptureMode
+; Sets the capture mode of the live view for the variant.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Reads: wShootVariant
@@ -8631,6 +8817,7 @@ Shoot_SetCaptureMode::
 
 ; ================================================================================================================
 ; Unused_Shoot_TimerKeys
+; Never run (no caller): keys of a timer screen of the shooting, with the shutter sound.
 ; -- cross-references, generated from the code --
 ; Calls: Shoot_PlayShutterSound
 ; Reads: hKeysNewSticky, hVblankCounter, wShootPhase
@@ -8696,6 +8883,7 @@ jr_006_7209:
 
 ; ================================================================================================================
 ; Shoot_TimerTick
+; Counts the frames, seconds and minutes of the timer and plays its beeps.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Reads: hVblankCounter, wTimerBeepAcc, wTimerRunning
@@ -8761,6 +8949,7 @@ jr_006_7239:
 
 ; ================================================================================================================
 ; Mode14_State0A_ResultPrepare
+; Shooting state $0A: the message of the result screen.
 ; -- cross-references, generated from the code --
 ; Writes: wResultMsgId, wSubstate
 ; Listed in: Mode14_StateTable
@@ -8780,6 +8969,7 @@ Mode14_State0A_ResultPrepare::
 
 ; ================================================================================================================
 ; Mode14_State0B_ResultScreen
+; Shooting state $0B: the shared result screen (far call to bank 9).
 ; -- cross-references, generated from the code --
 ; Calls: ResultScreen_Far
 ; Writes: hFarcallAArg
@@ -8795,6 +8985,7 @@ Mode14_State0B_ResultScreen::
 
 ; ================================================================================================================
 ; Mode14_State0C_Reinit
+; Shooting state $0C: rebuilds the live view.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_FillBc1, Mem_Zero, Pal_FadeIn, Shoot_ClearEffectTiles, Shoot_LoadBurstIcons,
 ;     Shoot_LoadEffectGfx
@@ -8866,6 +9057,7 @@ Mode14_State0C_Reinit::
 
 ; ================================================================================================================
 ; Shoot_CallVariantHandler
+; Jumps through the table at 06:73EF by the shot variant: the effect regions of the live picture.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
 ;     Shoot_Options_ReadKeysD
@@ -8941,6 +9133,7 @@ Shoot_FxHandlerTbl::
 
 ; ================================================================================================================
 ; Shoot_FxRegion00
+; Effect region entry $00 of the live picture: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Shoot_FxHandlerTbl
@@ -8955,6 +9148,7 @@ Shoot_FxRegion00::
 
 ; ================================================================================================================
 ; Shoot_FxRegion01
+; Effect region entry $01: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Shoot_FxHandlerTbl
@@ -8969,6 +9163,7 @@ Shoot_FxRegion01::
 
 ; ================================================================================================================
 ; Shoot_FxRegion02
+; Effect region entry $02: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Shoot_FxHandlerTbl
@@ -8983,6 +9178,7 @@ Shoot_FxRegion02::
 
 ; ================================================================================================================
 ; Shoot_FxRegion03
+; Effect region entry $03: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wEffRegionRow7
 ; Listed in: Shoot_FxHandlerTbl
@@ -8997,6 +9193,7 @@ Shoot_FxRegion03::
 
 ; ================================================================================================================
 ; Shoot_FxRegion04
+; Effect region entry $04: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wEffRegionRow7Right
 ; Listed in: Shoot_FxHandlerTbl
@@ -9011,6 +9208,7 @@ Shoot_FxRegion04::
 
 ; ================================================================================================================
 ; Shoot_FxRegion05
+; Effect region entry $05: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Shoot_FxHandlerTbl
@@ -9025,6 +9223,7 @@ Shoot_FxRegion05::
 
 ; ================================================================================================================
 ; Shoot_FxRegion06
+; Effect region entry $06: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Shoot_FxHandlerTbl
@@ -9039,6 +9238,7 @@ Shoot_FxRegion06::
 
 ; ================================================================================================================
 ; Shoot_FxRegion07
+; Effect region entry $07: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Shoot_FxHandlerTbl
@@ -9053,6 +9253,7 @@ Shoot_FxRegion07::
 
 ; ================================================================================================================
 ; Shoot_FxRegion08
+; Effect region entry $08: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wEffRegionRow7
 ; Listed in: Shoot_FxHandlerTbl
@@ -9067,6 +9268,7 @@ Shoot_FxRegion08::
 
 ; ================================================================================================================
 ; Shoot_FxRegion09
+; Effect region entry $09: a block of 8 tiles (`Shoot_FxXorBlockBody`).
 ; -- cross-references, generated from the code --
 ; Calls: Shoot_FxXorBlockBody
 ; Takes the address of: wEffRegionRow7, wPhotoImage
@@ -9085,6 +9287,7 @@ Shoot_FxRegion09::
 
 ; ================================================================================================================
 ; Shoot_FxRegion0A
+; Effect region entry $0A: a block of 8 tiles (`Shoot_FxXorBlockBody`).
 ; -- cross-references, generated from the code --
 ; Calls: Shoot_FxXorBlockBody
 ; Takes the address of: wEffRegionRow7, wPhotoImage
@@ -9103,6 +9306,7 @@ Shoot_FxRegion0A::
 
 ; ================================================================================================================
 ; Shoot_FxRegion0B
+; Effect region entry $0B: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Shoot_FxHandlerTbl
@@ -9117,6 +9321,7 @@ Shoot_FxRegion0B::
 
 ; ================================================================================================================
 ; Shoot_FxRegion0C
+; Effect region entry $0C: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wEffRegionRow10
 ; Listed in: Shoot_FxHandlerTbl
@@ -9131,6 +9336,7 @@ Shoot_FxRegion0C::
 
 ; ================================================================================================================
 ; Shoot_FxRegion0D
+; Effect region entry $0D: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Shoot_FxHandlerTbl
@@ -9145,6 +9351,7 @@ Shoot_FxRegion0D::
 
 ; ================================================================================================================
 ; Shoot_FxRegion0E
+; Effect region entry $0E: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wEffRegionRow4
 ; Listed in: Shoot_FxHandlerTbl
@@ -9159,6 +9366,7 @@ Shoot_FxRegion0E::
 
 ; ================================================================================================================
 ; Shoot_FxRegion0F
+; Effect region entry $0F: sets HL and A, then runs the region routine.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wEffRegionTile33
 ; Listed in: Shoot_FxHandlerTbl
@@ -9173,6 +9381,7 @@ Shoot_FxRegion0F::
 
 ; ================================================================================================================
 ; Shoot_FxXorRows
+; A lone `ret`, followed by the body of the row XOR (`Shoot_FxXorRowsBody`).
 ; -- cross-references, generated from the code --
 ; Listed in: Shoot_FxHandlerTbl
 ; ================================================================================================================
@@ -9184,6 +9393,7 @@ Shoot_FxXorRows::
 
 ; ================================================================================================================
 ; Shoot_FxXorRowsBody
+; XORs the 16-bit palette vector over A tile rows at HL: the palette option of the live picture.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Shoot_FxRegion00, Shoot_FxRegion07, Shoot_FxRegion08, Shoot_FxRegion0A, Shoot_FxRegion0B,
 ;     Shoot_FxRegion0C, Shoot_FxRegion0D, Shoot_FxRegion0E
@@ -9468,6 +9678,7 @@ jr_006_758f:
 
 ; ================================================================================================================
 ; Shoot_FxXorBlockBody
+; XORs the palette vector over a block of 8 tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_FxRegion09, Shoot_FxRegion0A
 ; Jumped to from: Shoot_FxRegion01, Shoot_FxRegion02, Shoot_FxRegion03, Shoot_FxRegion04, Shoot_FxRegion05,
@@ -9779,6 +9990,7 @@ jr_006_76b7:
 
 ; ================================================================================================================
 ; Shoot_FxMaskBlockBody
+; The masked variant of the XOR, for the single-tile region.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Shoot_FxRegion0F
 ; Reads: hScratchA, hScratchB, wShootFxVector
@@ -10089,6 +10301,8 @@ jr_006_77e8:
 
 ; ================================================================================================================
 ; Shoot_SetupCapture
+; After a capture: runs the effect slot of the variant and phase (`Cam_FarStub_DispatchEffect`) to turn the frame
+; into the picture (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
 ;     Shoot_Options_ReadKeysD
@@ -10133,6 +10347,7 @@ jr_006_7808:
 
 ; ================================================================================================================
 ; Counters_IncTaken
+; The owner statistics counters (SRAM, docs §3): Taken photos + 1 (BCD) and store (02).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State03_Shot, Shoot_ShutterVariant0, Shoot_ShutterVariant1, Shoot_ShutterVariant2
 ; Calls: Bcd_AddSaturate, Counters_Store_Far
@@ -10153,6 +10368,7 @@ Counters_IncTaken::
 
 ; ================================================================================================================
 ; Shoot_PlayShutterSound
+; Plays the shutter sound chosen in the options, from its list.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView, Mode14_State06_OptionShutterSound, Unused_Shoot_TimerKeys
 ; Calls: Snd_PlayFromList

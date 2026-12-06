@@ -7,6 +7,7 @@ SECTION "ROM Bank $009", ROMX[$4000], BANK[$9]
 
 ; ================================================================================================================
 ; ScrollEngine_Step
+; The scroll engine (the staff roll of the credits): Credits text scroller: dispatch on C00E (11 substates).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State16_CreditsScroll
 ; Reads: wScrollSubstate
@@ -40,6 +41,7 @@ ScrollEngine_SubstateTbl::
 
 ; ================================================================================================================
 ; ScrollEngine_Sub0_Reset
+; Scroll engine substate 0: resets the source and buffer rows.
 ; -- cross-references, generated from the code --
 ; Writes: wScrollBufWriteRow, wScrollSrcRow
 ; Takes the address of: wScrollSubstate
@@ -58,6 +60,8 @@ ScrollEngine_Sub0_Reset::
 
 ; ================================================================================================================
 ; ScrollEngine_Sub1_FetchRow
+; The scroll engine (the staff roll of the credits): Copy a band record from the bank-$29 script into the row
+; buffer.
 ; -- cross-references, generated from the code --
 ; Calls: ScrollEngine_CopyRowRecords, ScrollEngine_RowToOffset
 ; Reads: wScrollBufWriteRow, wScrollSrcRow
@@ -92,6 +96,7 @@ ScrollEngine_Sub1_FetchRow::
 
 ; ================================================================================================================
 ; ScrollEngine_Sub2_ReadRecord
+; Scroll engine substate 2: reads the next row record (type, pause, flags).
 ; -- cross-references, generated from the code --
 ; Calls: ScrollEngine_RowToOffset
 ; Reads: wScrollDispRow, wScrollRecFlag
@@ -134,6 +139,7 @@ jr_009_407e:
 
 ; ================================================================================================================
 ; ScrollEngine_Sub3_ScrollUp1
+; Scroll engine substate 3: scrolls up one step and draws a row.
 ; -- cross-references, generated from the code --
 ; Calls: ScrollEngine_DrawRowUp1
 ; Reads: wScrollDispRow, wScrollRecType
@@ -169,6 +175,7 @@ jr_009_409a:
 
 ; ================================================================================================================
 ; ScrollEngine_Sub4_ScrollUp2
+; Scroll engine substate 4: scrolls up the second step and draws a row.
 ; -- cross-references, generated from the code --
 ; Calls: ScrollEngine_DrawRowUp2
 ; Reads: wScrollDispRow, wScrollRecType
@@ -205,6 +212,7 @@ jr_009_40bc:
 
 ; ================================================================================================================
 ; ScrollEngine_Sub5_WaitOrEnd
+; The scroll engine (the staff roll of the credits): Pause counter; script end sets C004.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysHeld, wScrollDispRow, wScrollRecPause, wScrollRecType
 ; Writes: wScrollDispRow, wScrollScriptDone, wScrollSubstate
@@ -265,6 +273,7 @@ jr_009_40fb:
 
 ; ================================================================================================================
 ; ScrollEngine_Sub9_Nop
+; Scroll engine substate 9: a lone `ret`.
 ; -- cross-references, generated from the code --
 ; Listed in: ScrollEngine_SubstateTbl
 ; ================================================================================================================
@@ -276,6 +285,7 @@ ScrollEngine_Sub9_Nop::
 
 ; ================================================================================================================
 ; ScrollEngine_Sub6_ReadRecordB
+; Scroll engine substate 6: reads the next row record (second buffer).
 ; -- cross-references, generated from the code --
 ; Calls: ScrollEngine_RowToOffset
 ; Reads: wScrollDispRow, wScrollRecFlag
@@ -318,6 +328,7 @@ jr_009_4131:
 
 ; ================================================================================================================
 ; ScrollEngine_Sub7_ScrollUp1B
+; Scroll engine substate 7: scrolls up one step (second buffer).
 ; -- cross-references, generated from the code --
 ; Calls: ScrollEngine_DrawRowUp1
 ; Reads: wScrollDispRow, wScrollRecType
@@ -353,6 +364,7 @@ jr_009_414d:
 
 ; ================================================================================================================
 ; ScrollEngine_Sub8_ScrollUp2B
+; Scroll engine substate 8: scrolls up the second step (second buffer).
 ; -- cross-references, generated from the code --
 ; Calls: ScrollEngine_DrawRowUp2
 ; Reads: wScrollDispRow, wScrollRecType
@@ -388,6 +400,7 @@ jr_009_416f:
 
 ; ================================================================================================================
 ; ScrollEngine_SubA_ScanRowTypes
+; Scroll engine substate $0A: scans the row types.
 ; -- cross-references, generated from the code --
 ; Calls: ScrollEngine_ScanRowType
 ; Reads: wScrollDispRow
@@ -462,6 +475,7 @@ jr_009_41ab:
 
 ; ================================================================================================================
 ; ScrollEngine_ScanRowType
+; Scroll engine: the type of one row.
 ; -- cross-references, generated from the code --
 ; Called by: ScrollEngine_SubA_ScanRowTypes
 ; Calls: ScrollEngine_RowToOffset, Vram_WriteByteSafe
@@ -524,6 +538,7 @@ jr_009_41e3:
 
 ; ================================================================================================================
 ; ScrollEngine_DrawRowUp1
+; The scroll engine (the staff roll of the credits): BG row $9800 + 32 * ((C012-1) and $1F).
 ; -- cross-references, generated from the code --
 ; Called by: ScrollEngine_Sub3_ScrollUp1, ScrollEngine_Sub7_ScrollUp1B
 ; Calls: ScrollEngine_RowToOffset, Vram_CopyFromBank, Vram_FillFFSafe
@@ -563,6 +578,7 @@ ScrollEngine_DrawRowUp1::
 
 ; ================================================================================================================
 ; ScrollEngine_DrawRowUp2
+; Scroll engine: draws a row (second step).
 ; -- cross-references, generated from the code --
 ; Called by: ScrollEngine_Sub4_ScrollUp2, ScrollEngine_Sub8_ScrollUp2B
 ; Calls: ScrollEngine_RowToOffset, Vram_CopyFromBank, Vram_FillFFSafe
@@ -606,6 +622,7 @@ ScrollEngine_DrawRowUp2::
 
 ; ================================================================================================================
 ; ScrollEngine_RowToOffset
+; The scroll engine (the staff roll of the credits): A * 32 in BC.
 ; -- cross-references, generated from the code --
 ; Called by: ScrollEngine_DrawRowUp1, ScrollEngine_DrawRowUp2, ScrollEngine_ScanRowType,
 ;     ScrollEngine_Sub1_FetchRow, ScrollEngine_Sub2_ReadRecord, ScrollEngine_Sub6_ReadRecordB
@@ -627,6 +644,7 @@ ScrollEngine_RowToOffset::
 
 ; ================================================================================================================
 ; CommentEditor_Far
+; The comment editor (bank 9): Photo comment / tag editor (4 substates); far call from the album.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0C_CommentEdit, Mode0A_State0E_CommentEdit
 ; Reads: wSubstate
@@ -654,6 +672,8 @@ CommentEditor_SubstateTbl::
 
 ; ================================================================================================================
 ; CommentEditor_Sub0_Init
+; Comment editor substate 0: loads the editor with the card fields (sex, blood type, birth date, counters) and the
+; comment.
 ; -- cross-references, generated from the code --
 ; Calls: CommentCard_DrawBirthDate_Far, CommentCard_DrawBlood_Far, CommentCard_DrawComment_Far,
 ;     CommentCard_DrawCopyBadge_Far, CommentCard_DrawCounters_Far, CommentCard_DrawGender_Far,
@@ -722,6 +742,7 @@ CommentEditor_Sub0_Init::
 
 ; ================================================================================================================
 ; CommentEditor_Sub1_SlideIn
+; The comment editor (bank 9): Start slides the panel in.
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_LoadGridPage, CommentEditor_SlidePanelIn
 ; Reads: hKeysNew
@@ -756,6 +777,7 @@ jr_009_439c:
 
 ; ================================================================================================================
 ; CommentEditor_Sub2_Edit
+; The comment editor (bank 9): Character grid; cursor; delete and arrows.
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_DispatchControl, CommentEditor_DrawCaret, CommentEditor_DrawGridCursor,
 ;     CommentEditor_DrawTextCursor, CommentEditor_ReadDirections, CommentEditor_SlidePanelOut, Oam_ClearShadow
@@ -785,6 +807,7 @@ CommentEditor_Sub2_Edit::
 
 ; ================================================================================================================
 ; CommentEditor_Sub3_Exit
+; Comment editor substate 3: closes.
 ; -- cross-references, generated from the code --
 ; Listed in: CommentEditor_SubstateTbl
 ; ================================================================================================================
@@ -798,6 +821,7 @@ CommentEditor_Sub3_Exit::
 
 ; ================================================================================================================
 ; CommentEditor_DispatchControl
+; The comment editor (bank 9): Cmt_ctrl: 0 grid; 1 delete; 2 left; 3 right.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Reads: wCmtCtrl
@@ -834,6 +858,7 @@ CommentEditor_ControlJumpTbl::
 
 ; ================================================================================================================
 ; CommentEditor_CtrlGrid
+; The comment editor (bank 9): A types the character under the cursor.
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_DrawChar
 ; Reads: hKeysNew, wCmtCursor, wCmtGridCell
@@ -862,6 +887,7 @@ CommentEditor_CtrlGrid::
 
 ; ================================================================================================================
 ; CommentEditor_CtrlDelete
+; Comment editor: the delete key.
 ; -- cross-references, generated from the code --
 ; Calls: CommentEditor_DrawChar
 ; Reads: hKeysNewRepeat, wCmtCursor
@@ -896,6 +922,7 @@ CommentEditor_CtrlDelete::
 
 ; ================================================================================================================
 ; CommentEditor_CtrlRight
+; The comment editor (bank 9): Cursor limit $1A.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNewRepeat
 ; Listed in: CommentEditor_ControlJumpTbl
@@ -909,6 +936,8 @@ CommentEditor_CtrlRight::
 
 ; ================================================================================================================
 ; CommentEditor_StepCursorRight
+; The comment editor (bank 9): Moves the text cursor $DA91 one place right (limit $1A, sfx $21); the second half
+; of CommentEditor_CtrlRight, also reached after a character was typed.
 ; -- cross-references, generated from the code --
 ; Jumped to from: CommentEditor_CtrlGrid
 ; Reads: wCmtCursor
@@ -930,6 +959,7 @@ CommentEditor_StepCursorRight::
 
 ; ================================================================================================================
 ; CommentEditor_CtrlLeft
+; Comment editor: moves the text cursor left.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNewRepeat, wCmtCursor
 ; Writes: wCmtCursor
@@ -954,6 +984,7 @@ CommentEditor_CtrlLeft::
 
 ; ================================================================================================================
 ; CommentEditor_DrawTextCursor
+; The comment editor (bank 9): Blinking sprite $7D.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Calls: Oam_AddMeta_B02_52BD
@@ -974,6 +1005,7 @@ CommentEditor_DrawTextCursor::
 
 ; ================================================================================================================
 ; CommentEditor_DrawCaret
+; The comment editor (bank 9): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Calls: Oam_AddMeta_B02_52BD
@@ -1013,6 +1045,7 @@ jr_009_4486:
 
 ; ================================================================================================================
 ; CommentEditor_DrawGridCursor
+; Comment editor: the cursor on the character grid.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Calls: Oam_AddMeta_B02_52BD
@@ -1089,6 +1122,7 @@ CommentEditor_DrawGridCursor_Tbl44DF::
 
 ; ================================================================================================================
 ; CommentEditor_ReadDirections
+; The comment editor (bank 9): Moves the grid cursor; scrolls the grid page.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Calls: CommentEditor_GridRowDown, CommentEditor_GridRowUp
@@ -1219,6 +1253,7 @@ jr_009_4586:
 
 ; ================================================================================================================
 ; CommentEditor_GridRowUp
+; Comment editor: the grid row up.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_ReadDirections
 ; Calls: CommentEditor_LoadGridPage
@@ -1244,6 +1279,7 @@ jr_009_45a2:
 
 ; ================================================================================================================
 ; CommentEditor_GridRowDown
+; Comment editor: the grid row down.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_ReadDirections
 ; Calls: CommentEditor_LoadGridPage
@@ -1269,6 +1305,7 @@ jr_009_45b2:
 
 ; ================================================================================================================
 ; CommentCard_UploadThumbnail_Far
+; The comment card (printed, bank 9): Far: $CE00 thumbnail to VRAM $9600.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: Vram_CopyFromBankAuto
@@ -1302,6 +1339,7 @@ CommentCard_UploadThumbnail_Far::
 
 ; ================================================================================================================
 ; CommentEditor_DrawChar
+; Comment editor: draws one character of the comment.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_CtrlDelete, CommentEditor_CtrlGrid
 ; Calls: Glyph_LoadFromCharCode
@@ -1347,6 +1385,7 @@ jr_009_4618:
 
 ; ================================================================================================================
 ; CommentCard_DrawComment_Far
+; The comment card (printed, bank 9): Far: tag_comment to $9700.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: Glyph_LoadFromCharCode
@@ -1382,6 +1421,7 @@ jr_009_463b:
 
 ; ================================================================================================================
 ; CommentCard_DrawGender_Far
+; Comment card: the owner's sex.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: Vram_CopyFromBankAuto
@@ -1408,6 +1448,7 @@ CommentCard_DrawGender_Far::
 
 ; ================================================================================================================
 ; CommentCard_DrawBlood_Far
+; Comment card: the owner's blood type.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: Vram_CopyFromBankAuto
@@ -1438,6 +1479,7 @@ CommentCard_DrawBlood_Far::
 
 ; ================================================================================================================
 ; CommentCard_DrawBirthDate_Far
+; The comment card (printed, bank 9): Far: year; month; day.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: CommentCard_DrawNumber
@@ -1461,6 +1503,7 @@ CommentCard_DrawBirthDate_Far::
 
 ; ================================================================================================================
 ; CommentCard_DrawNumber
+; The comment card (printed, bank 9): Placeholder when all bytes are 0.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawBirthDate_Far
 ; Calls: Vram_CopyFromBankAuto
@@ -1500,6 +1543,7 @@ jr_009_46b9:
 
 ; ================================================================================================================
 ; CommentCard_DrawCounters_Far
+; The comment card (printed, bank 9): Far: tag_count_a / b as two digits.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: CommentCard_DivMod10, CommentCard_DrawDigit
@@ -1528,6 +1572,7 @@ CommentCard_DrawCounters_Far::
 
 ; ================================================================================================================
 ; CommentCard_DivMod10
+; The comment card (printed, bank 9): A -> C = tens; A = units.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawCounters_Far
 ; ================================================================================================================
@@ -1546,6 +1591,7 @@ jr_009_46f0:
 
 ; ================================================================================================================
 ; CommentCard_DrawDigit
+; Comment card: one digit of a counter.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawCounters_Far
 ; Calls: Vram_CopyFromBankAuto
@@ -1566,6 +1612,7 @@ CommentCard_DrawDigit::
 
 ; ================================================================================================================
 ; CommentCard_DrawTotal_Far
+; The comment card (printed, bank 9): Far: tag_count_total.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: CommentCard_DrawDigitB
@@ -1612,6 +1659,7 @@ jr_009_4735:
 
 ; ================================================================================================================
 ; CommentCard_DrawDigitB
+; Comment card: one digit of the total.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawTotal_Far
 ; Calls: Vram_CopyFromBankAuto
@@ -1635,6 +1683,7 @@ CommentCard_DrawDigitB::
 
 ; ================================================================================================================
 ; CommentCard_DrawCopyBadge_Far
+; The comment card (printed, bank 9): Far: tag_copy_flag chooses tile set.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: Vram_CopyFromBankAuto
@@ -1658,6 +1707,7 @@ jr_009_4768:
 
 ; ================================================================================================================
 ; CommentCard_DrawPhotoNumber_Far
+; Comment card: the photo number.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: CommentCard_DrawDigitC
@@ -1698,6 +1748,7 @@ jr_009_4791:
 
 ; ================================================================================================================
 ; CommentCard_DrawDigitC
+; Comment card: one digit of the photo number.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawPhotoNumber_Far
 ; Calls: Vram_CopyFromBankAuto
@@ -1721,6 +1772,7 @@ CommentCard_DrawDigitC::
 
 ; ================================================================================================================
 ; CommentCard_DrawOwnerName_Far
+; The comment card (printed, bank 9): Far: tag_owner_name.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: Glyph_LoadFromCharCode
@@ -1750,6 +1802,8 @@ jr_009_47c2:
 
 ; ================================================================================================================
 ; CommentCard_DrawNumber_NonZero
+; The comment card (printed, bank 9): Taken when some byte of the number is non-zero: draws the B bytes at HL one
+; after the other with CommentCard_DrawHalfByte.
 ; -- cross-references, generated from the code --
 ; Jumped to from: CommentCard_DrawNumber
 ; Calls: CommentCard_DrawHalfByte
@@ -1768,6 +1822,7 @@ CommentCard_DrawNumber_NonZero::
 
 ; ================================================================================================================
 ; CommentCard_DrawHalfByte
+; The comment card (printed, bank 9): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawNumber_NonZero
 ; Calls: CommentCard_DrawNibble
@@ -1792,6 +1847,7 @@ CommentCard_DrawHalfByte::
 
 ; ================================================================================================================
 ; CommentCard_DrawNibble
+; The comment card (printed, bank 9): Executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawHalfByte
 ; Calls: Vram_CopyFromBankAuto
@@ -1819,6 +1875,8 @@ jr_009_47f4:
 
 ; ================================================================================================================
 ; Glyph_LoadFromCharCode
+; Character code to glyph (bank in C): copies 32 B from HL + (A - 1) x 32 to DE (HL = font base: $4000 = the
+; 256-slot font, $6000 = the small-kana table); advances DE via Vram_CopyFromBankAuto.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawComment_Far, CommentCard_DrawOwnerName_Far, CommentEditor_DrawChar, Kb_WriteNameChar,
 ;     OwnerCard_LoadNameGlyphs, OwnerCard_LoadNameGlyphsB
@@ -1849,6 +1907,7 @@ Glyph_LoadFromCharCode::
 
 ; ================================================================================================================
 ; CommentEditor_SlidePanelOut
+; The comment editor (bank 9): Sound $12; WY delta table.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Reads: hScyShadow, hWyShadow
@@ -1888,6 +1947,7 @@ jr_009_4841:
 
 ; ================================================================================================================
 ; CommentEditor_SlidePanelIn
+; Comment editor: slides the panel in (sound $13).
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub1_SlideIn
 ; Reads: hScyShadow, hWyShadow
@@ -1927,6 +1987,7 @@ jr_009_4866:
 
 ; ================================================================================================================
 ; CommentEditor_LoadGridPage
+; The comment editor (bank 9): $A0 * page bytes from 2A:4000 to $8E60.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_GridRowDown, CommentEditor_GridRowUp, CommentEditor_Sub1_SlideIn
 ; Calls: Vram_CopyFromBankAuto
@@ -1957,6 +2018,8 @@ jr_009_487a:
 
 ; ================================================================================================================
 ; Mode08_UserScreens
+; Mode $08, the owner screens (Start in the main menu): a map of four planets leading to the owner card and its
+; editor, the record counters, the high scores and the credits. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -2006,6 +2069,7 @@ Mode08_StateTable::
 
 ; ================================================================================================================
 ; Mode08_State00_Init
+; Owner screens state 0: the planet map.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn, UserMap_LoadPlanetTiles, UserMap_ScrollOut
 ; Reads: wAbResult, wChoice4Cursor
@@ -2061,6 +2125,7 @@ jr_009_48da:
 
 ; ================================================================================================================
 ; Mode08_State01_PlanetMap
+; Owner screens state 1: four planets, Left / Right move, A opens.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx1, UserMap_DrawSprites, UserMap_ReadKeys
 ; Reads: hKeysNew
@@ -2093,6 +2158,7 @@ Mode08_State01_PlanetMap::
 
 ; ================================================================================================================
 ; Mode08_State02_PlanetOpen
+; Owner screens state 2: opens the planet's screen.
 ; -- cross-references, generated from the code --
 ; Calls: Owner_Load_Far, UserMap_ScrollOut
 ; Reads: wAbResult, wChoice4Cursor, wState
@@ -2169,6 +2235,7 @@ Mode08_State02_PlanetOpen_Tbl49D1::
 
 ; ================================================================================================================
 ; Mode08_State03_CardInit
+; Owner screens state 3: the owner card, from SRAM (far call).
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_FillBc1, Owner_Load_Far, OwnerCard_DrawBirthDate, OwnerCard_DrawGender,
 ;     OwnerCard_DrawOwnerId, OwnerCard_LoadNameGlyphs, Pal_FadeIn
@@ -2223,6 +2290,7 @@ Mode08_State03_CardInit::
 
 ; ================================================================================================================
 ; Mode08_State04_CardShow
+; Owner screens state 4: shows the card.
 ; -- cross-references, generated from the code --
 ; Calls: OwnerCard_BlinkTitle
 ; Reads: hKeysNew
@@ -2244,6 +2312,7 @@ Mode08_State04_CardShow::
 
 ; ================================================================================================================
 ; OwnerCard_BlinkTitle
+; Owner card: the blinking title.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State04_CardShow
 ; Calls: Vram_CopyFromBank
@@ -2279,6 +2348,7 @@ jr_009_4aae:
 
 ; ================================================================================================================
 ; Mode08_State05_CardLeave
+; Owner screens state 5: leaves the card.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult
 ; Listed in: Mode08_StateTable
@@ -2305,6 +2375,7 @@ jr_009_4ae7:
 
 ; ================================================================================================================
 ; Mode08_State06_EditorInit
+; Owner screens state 6: the on-screen keyboard of the card editor.
 ; -- cross-references, generated from the code --
 ; Calls: Kb_LoadGlyphSetA, Mem_CopyFromBank, Mem_FillBc1, OwnerCard_LoadBirthTiles, OwnerCard_LoadGenderTiles,
 ;     OwnerCard_LoadNameGlyphsB, Pal_FadeIn
@@ -2353,6 +2424,7 @@ Mode08_State06_EditorInit::
 
 ; ================================================================================================================
 ; Mode08_State07_EditName
+; Owner screens state 7: the name page.
 ; -- cross-references, generated from the code --
 ; Calls: Kb_BackspaceOnB, Kb_BlinkBackground, Kb_Page0_Draw, Kb_Page0_Navigate, Kb_Page0_Press
 ; Listed in: Mode08_StateTable
@@ -2370,6 +2442,7 @@ Mode08_State07_EditName::
 
 ; ================================================================================================================
 ; Mode08_State08_EditSex
+; Owner screens state 8: the sex page (male / female: `wOwnerGenderBlood` bits 0-1).
 ; -- cross-references, generated from the code --
 ; Calls: Kb_BlinkBackground, Kb_Page1_Draw, Kb_Page1_Navigate, Kb_Page1_PressSex
 ; Listed in: Mode08_StateTable
@@ -2386,6 +2459,7 @@ Mode08_State08_EditSex::
 
 ; ================================================================================================================
 ; Mode08_State09_EditBirthDate
+; Owner screens state 9: the birth date page.
 ; -- cross-references, generated from the code --
 ; Calls: Kb_BackspaceOnB, Kb_BlinkBackground, Kb_Page2_Draw, Kb_Page2_Navigate, Kb_Page2_PressBirthDate
 ; Listed in: Mode08_StateTable
@@ -2403,6 +2477,7 @@ Mode08_State09_EditBirthDate::
 
 ; ================================================================================================================
 ; Mode08_State0A_EditBloodType
+; Owner screens state $0A: the blood type page (Japanese ROM only).
 ; -- cross-references, generated from the code --
 ; Calls: Kb_BlinkBackground, Kb_Page3_Draw, Kb_Page3_Navigate, Kb_Page3_PressBloodType
 ; Listed in: Mode08_StateTable
@@ -2419,6 +2494,7 @@ Mode08_State0A_EditBloodType::
 
 ; ================================================================================================================
 ; Mode08_State0B_SaveOwner
+; Owner screens state $0B: stores the owner card in SRAM (far call), back to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Owner_Store_Far
 ; Writes: hFarcallAArg
@@ -2436,6 +2512,7 @@ Mode08_State0B_SaveOwner::
 
 ; ================================================================================================================
 ; Mode08_State0C_RecordInit
+; Owner screens state $0C: the record counters.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn, Record_DrawCounters
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
@@ -2473,6 +2550,7 @@ Mode08_State0C_RecordInit::
 
 ; ================================================================================================================
 ; Mode08_State0D_RecordWait
+; Owner screens state $0D: waits.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Listed in: Mode08_StateTable
@@ -2490,6 +2568,7 @@ Mode08_State0D_RecordWait::
 
 ; ================================================================================================================
 ; Mode08_State0E_RecordLeave
+; Owner screens state $0E: leaves.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode08_StateTable
 ; ================================================================================================================
@@ -2503,6 +2582,7 @@ Mode08_State0E_RecordLeave::
 
 ; ================================================================================================================
 ; Mode08_State0F_HiScoreInit
+; Owner screens state $0F: the high scores.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, HiScore_DrawScores, Mem_CopyFromBank, Mem_FillBc1, Pal_FadeIn
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
@@ -2540,6 +2620,7 @@ Mode08_State0F_HiScoreInit::
 
 ; ================================================================================================================
 ; Mode08_State10_HiScoreWait
+; Owner screens state $10: waits.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Listed in: Mode08_StateTable
@@ -2557,6 +2638,7 @@ Mode08_State10_HiScoreWait::
 
 ; ================================================================================================================
 ; Mode08_State11_HiScoreLeave
+; Owner screens state $11: leaves.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode08_StateTable
 ; ================================================================================================================
@@ -2570,6 +2652,7 @@ Mode08_State11_HiScoreLeave::
 
 ; ================================================================================================================
 ; Mode08_CreditsAbort
+; Fades out, back to state 0.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode08_State13_CreditsPageA, Mode08_State14_CreditsSheriffHelp,
 ;     Mode08_State15_CreditsSheriffBonus, Mode08_State16_CreditsScroll, Mode08_State17_CreditsWaitA
@@ -2582,6 +2665,7 @@ Mode08_CreditsAbort::
 
 ; ================================================================================================================
 ; Mode08_State12_CreditsEntry
+; Owner screens state $12: the credits; a record counter at $7799 or more chooses the real staff credits.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn
 ; Reads: wBestRun
@@ -2642,6 +2726,7 @@ jr_009_4d0e:
 
 ; ================================================================================================================
 ; Mode08_CreditsReal
+; The real staff credits.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode08_State12_CreditsEntry
 ; Calls: Lcd_On, Mem_CopyFromBank, Pal_AllWhite, Pal_FadeIn
@@ -2676,6 +2761,7 @@ Mode08_CreditsReal::
 
 ; ================================================================================================================
 ; Mode08_State13_CreditsPageA
+; Owner screens state $13: the CLIP THIS page.
 ; -- cross-references, generated from the code --
 ; Calls: Credits_PageA_FadeIn, Credits_PageA_FadeOut, Vram_CopyFromBank
 ; Reads: hKeysNew, wCredAnimPhase, wCredFrameTimer, wCredStepCounter
@@ -2915,6 +3001,7 @@ Credits_PageB_FadeIn::
 
 ; ================================================================================================================
 ; Mode08_State15_CreditsSheriffBonus
+; Owner screens state $14: the second page, with its sprites.
 ; -- cross-references, generated from the code --
 ; Calls: Credits_PageB_RowValue, Lcd_On, Mem_CopyFromBank, Mem_FillBc1, Oam_AddMeta_B02_52BD, Oam_ClearShadow,
 ;     Pal_AllWhite, Pal_FadeIn (+ 1 more)
@@ -3066,6 +3153,7 @@ Credits_PageB_RowValue::
 
 ; ================================================================================================================
 ; Mode08_State16_CreditsScroll
+; Owner screens state $15: the staff roll, scrolled by `ScrollEngine_Step`.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMetaTile_B02_52BD, Pal_AllWhite, Pal_FadeIn, Pal_FadeOut, ScrollEngine_Step, Vram_CopyFromBank
 ; Reads: hKeysNew, wCredAnimPhase, wCredFrameTimer, wCredStepCounter, wScrollScriptDone
@@ -3229,6 +3317,7 @@ Credits_ScrollFrameTbl::
 
 ; ================================================================================================================
 ; Mode08_State17_CreditsWaitA
+; Owner screens state $16: A goes on.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Listed in: Mode08_StateTable
@@ -3249,6 +3338,7 @@ Mode08_State17_CreditsWaitA::
 
 ; ================================================================================================================
 ; Mode08_State18_CreditsDancingMan
+; Owner screens state $17: the dancing man.
 ; -- cross-references, generated from the code --
 ; Calls: Credits_NextDancingFrame, Vram_CopyFromBank
 ; Reads: hKeysNew, wCredAnimPhase, wCredFrameTimer, wCredSubDivider
@@ -3347,6 +3437,7 @@ Credits_NishimuraDanceFrameTbl::
 
 ; ================================================================================================================
 ; Credits_NextDancingFrame
+; Credits: the next frame of the dancing man.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State18_CreditsDancingMan
 ; Calls: Vram_CopyFromBank
@@ -3404,6 +3495,7 @@ Credits_NishimuraDanceMapTbl::
 
 ; ================================================================================================================
 ; Mode08_State19_Leave
+; Owner screens state $18: leaves.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode08_StateTable
 ; ================================================================================================================
@@ -3417,6 +3509,7 @@ Mode08_State19_Leave::
 
 ; ================================================================================================================
 ; UserMap_ReadKeys
+; The planet map of the owner screens (mode $08): Left/Right moves choice4_cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State01_PlanetMap
 ; Reads: hKeysNewRepeat, wChoice4Cursor
@@ -3456,6 +3549,7 @@ jr_009_52a1:
 
 ; ================================================================================================================
 ; UserMap_LoadPlanetTiles
+; Owner screens: the planet tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State00_Init
 ; Calls: Vram_CopyFromBank
@@ -3493,6 +3587,7 @@ jr_009_52e6:
 
 ; ================================================================================================================
 ; UserMap_DrawSprites
+; Owner screens: the planet map sprites.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State01_PlanetMap
 ; Calls: Oam_AddMeta_B02_52BD, UserMap_AnimateDecoSprites, UserMap_DrawCursor
@@ -3513,6 +3608,7 @@ UserMap_DrawSprites::
 
 ; ================================================================================================================
 ; UserMap_AnimateDecoSprites
+; The planet map of the owner screens (mode $08): Four decorative sprites: tick; limit; phase.
 ; -- cross-references, generated from the code --
 ; Called by: UserMap_DrawSprites
 ; Calls: Oam_AddMeta_B02_52BD
@@ -3584,6 +3680,7 @@ UserMap_DecoLimitTbl::
 
 ; ================================================================================================================
 ; UserMap_DrawCursor
+; The planet map of the owner screens (mode $08): Sprite $6F/$71 at table 09:5293.
 ; -- cross-references, generated from the code --
 ; Called by: UserMap_DrawSprites
 ; Calls: Oam_AddMeta_B02_52BD
@@ -3641,6 +3738,7 @@ UserMap_DrawCursor_PtrTbl538E::
 
 ; ================================================================================================================
 ; UserMap_ScrollOut
+; The planet map of the owner screens (mode $08): Music $46; SCY ramp.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State00_Init, Mode08_State02_PlanetOpen
 ; Calls: Lcd_Off, Oam_ClearShadow, Rng_Next, UserMap_ScrollStep, Wait_Frames
@@ -3697,6 +3795,7 @@ jr_009_53c7:
 
 ; ================================================================================================================
 ; UserMap_ScrollStep
+; Owner screens: one step of the scroll out.
 ; -- cross-references, generated from the code --
 ; Called by: UserMap_ScrollOut
 ; Calls: Record_Delay8
@@ -3734,6 +3833,7 @@ jr_009_53e4:
 
 ; ================================================================================================================
 ; Record_Delay8
+; Busy loop of 8 iterations used by the statistics screen.
 ; -- cross-references, generated from the code --
 ; Called by: UserMap_ScrollStep
 ; ================================================================================================================
@@ -3752,6 +3852,7 @@ jr_009_53fd:
 
 ; ================================================================================================================
 ; Record_DrawCounters
+; Taken; erased; sent; received m/f; printed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State0C_RecordInit
 ; Calls: Record_DrawBcdByte
@@ -3788,6 +3889,7 @@ Record_DrawCounters::
 
 ; ================================================================================================================
 ; Record_DrawBcdByte
+; Two tall digits.
 ; -- cross-references, generated from the code --
 ; Called by: Record_DrawCounters
 ; Calls: Record_DrawTallDigit
@@ -3804,6 +3906,7 @@ Record_DrawBcdByte::
 
 ; ================================================================================================================
 ; Record_DrawTallDigit
+; Tile and tile+$10 one row below.
 ; -- cross-references, generated from the code --
 ; Called by: Record_DrawBcdByte
 ; Calls: Vram_WriteByteSafe
@@ -3824,6 +3927,7 @@ Record_DrawTallDigit::
 
 ; ================================================================================================================
 ; HiScore_DrawScores
+; SPACE FEVER II; BALL; RUN.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State0F_HiScoreInit
 ; Calls: HiScore_DrawBcdByte
@@ -3858,6 +3962,7 @@ HiScore_DrawScores::
 
 ; ================================================================================================================
 ; HiScore_DrawBcdByte
+; High scores: a BCD byte as two tall digits.
 ; -- cross-references, generated from the code --
 ; Called by: HiScore_DrawScores
 ; Calls: HiScore_DrawTallDigit
@@ -3874,6 +3979,7 @@ HiScore_DrawBcdByte::
 
 ; ================================================================================================================
 ; HiScore_DrawTallDigit
+; High scores: one tall digit (two tiles).
 ; -- cross-references, generated from the code --
 ; Called by: HiScore_DrawBcdByte
 ; Calls: Vram_WriteByteSafe
@@ -3894,6 +4000,8 @@ HiScore_DrawTallDigit::
 
 ; ================================================================================================================
 ; Kb_LoadGlyphSetA
+; On-screen keyboard of the owner card editor (mode $08): Loads glyph list A (09:53D3) to $8800 with
+; Kb_LoadGlyphList.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Press_GlyphSetA, Kb_Page1_PressSex_ToPage0, Mode08_State06_EditorInit
 ; ================================================================================================================
@@ -3931,6 +4039,8 @@ Kb_GlyphListA::
 
 ; ================================================================================================================
 ; Kb_LoadGlyphSetB
+; On-screen keyboard of the owner card editor (mode $08): Loads glyph list B (09:53F5) to $8800 with
+; Kb_LoadGlyphList.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Press_GlyphSetB
 ; ================================================================================================================
@@ -3968,6 +4078,8 @@ Kb_GlyphListB::
 
 ; ================================================================================================================
 ; Unused_Kb_LoadGlyphSetC
+; On-screen keyboard of the owner card editor (mode $08): Loads glyph list C (09:5417) to $8800 with
+; Kb_LoadGlyphList.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -4004,6 +4116,9 @@ Kb_GlyphListC::
 
 ; ================================================================================================================
 ; Kb_LoadGlyphList
+; On-screen keyboard of the owner card editor (mode $08): List in HL: entry n,g = n glyphs from slot g; entry
+; $80+n,g = n copies of slot g; 0 ends; each glyph = 32 B from 2A:$4000 + 32 x slot copied to DE; lists A / B / C
+; at 09:53D3 / 53F5 / 5417.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_LoadGlyphSetA, Kb_LoadGlyphSetB, Unused_Kb_LoadGlyphSetC
 ; Calls: Kb_GlyphOffset, Vram_CopyFromBank
@@ -4048,6 +4163,7 @@ jr_009_5512:
 
 ; ================================================================================================================
 ; Kb_GlyphOffset
+; On-screen keyboard of the owner card editor (mode $08): BC = A x 32 (byte offset of glyph slot A).
 ; -- cross-references, generated from the code --
 ; Called by: Kb_LoadGlyphList
 ; ================================================================================================================
@@ -4068,6 +4184,10 @@ Kb_GlyphOffset::
 
 ; ================================================================================================================
 ; Kb_FindCharInList
+; On-screen keyboard of the owner card editor (mode $08): A = key index ($DA3C), HL = one of the three glyph lists
+; Kb_GlyphListA/B/C (pairs {n, slot}, $80+n = n copies of the slot, 0 ends): returns the character code of the key
+; = slot + 1 (0 for the blank run, slot $FF); the only caller is Kb_Page0_Press (09:5BE9), which stores it in the
+; name at $DA4D + $DA3B (C).
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Press
 ; ================================================================================================================
@@ -4125,6 +4245,7 @@ jr_009_555f:
 
 ; ================================================================================================================
 ; OwnerCard_DrawOwnerId
+; The owner card (mode $08): Owner_id at $99CA.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: OwnerCard_DrawDigits
@@ -4142,6 +4263,7 @@ OwnerCard_DrawOwnerId::
 
 ; ================================================================================================================
 ; OwnerCard_DrawDigits
+; Owner card: the digits of the owner id.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawOwnerId
 ; Calls: Vram_WriteByteSafe
@@ -4186,6 +4308,7 @@ jr_009_5584:
 
 ; ================================================================================================================
 ; OwnerCard_LoadNameGlyphs
+; The owner card (mode $08): Owner_name to tiles at $8800.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: Glyph_LoadFromCharCode
@@ -4215,6 +4338,7 @@ jr_009_55a3:
 
 ; ================================================================================================================
 ; OwnerCard_LoadNameGlyphsB
+; The owner card (mode $08): Tiles at $9580.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State06_EditorInit
 ; Calls: Glyph_LoadFromCharCode
@@ -4244,6 +4368,7 @@ jr_009_55bc:
 
 ; ================================================================================================================
 ; OwnerCard_DrawGender
+; The owner card (mode $08): Table 09:5509.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: Vram_WriteByteSafe
@@ -4281,6 +4406,7 @@ OwnerCard_DrawGender_Map55E8::
 
 ; ================================================================================================================
 ; OwnerCard_LoadGenderTiles
+; Owner card: the tiles of the sex.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page1_PressSex, Mode08_State06_EditorInit
 ; Calls: Vram_CopyFromBank
@@ -4306,6 +4432,7 @@ OwnerCard_LoadGenderTiles::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBirthDate
+; Owner card: the birth date.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: OwnerCard_DrawBirthNumber
@@ -4331,6 +4458,7 @@ OwnerCard_DrawBirthDate::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBirthNumber
+; Owner card: one number of the birth date.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawBirthDate
 ; Calls: Vram_WriteByteSafe
@@ -4375,6 +4503,7 @@ jr_009_5639:
 
 ; ================================================================================================================
 ; OwnerCard_LoadBirthTiles
+; Owner card: the tiles of the birth date.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page2_PressBirthDate, Mode08_State06_EditorInit
 ; Calls: OwnerCard_LoadBirthNumberTiles
@@ -4398,6 +4527,7 @@ OwnerCard_LoadBirthTiles::
 
 ; ================================================================================================================
 ; OwnerCard_LoadBirthNumberTiles
+; Owner card: the number tiles of the birth date.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_LoadBirthTiles
 ; Calls: Vram_CopyFromBank
@@ -4437,6 +4567,7 @@ jr_009_567c:
 
 ; ================================================================================================================
 ; Unused_OwnerCard_DrawBloodType
+; The owner card (mode $08): Table 09:55CD.
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WriteByteSafe
 ; Reads: wOwnerGenderBlood
@@ -4479,6 +4610,7 @@ OwnerCard_DrawBloodType_Map56AC::
 
 ; ================================================================================================================
 ; OwnerCard_LoadBloodTiles
+; Owner card: the tiles of the blood type.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page3_PressBloodType
 ; Calls: Vram_CopyFromBank
@@ -4509,6 +4641,8 @@ OwnerCard_LoadBloodTiles::
 
 ; ================================================================================================================
 ; OwnerCard_LoadBirthNumberTiles_NonZero
+; The owner card (mode $08): Non-zero number: loops B bytes at HL through OwnerCard_DrawBloodHigh (the all-zero
+; case draws the placeholder).
 ; -- cross-references, generated from the code --
 ; Jumped to from: OwnerCard_LoadBirthNumberTiles
 ; Calls: OwnerCard_DrawBloodHigh
@@ -4527,6 +4661,7 @@ OwnerCard_LoadBirthNumberTiles_NonZero::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBloodHigh
+; Owner card: the high digit.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_LoadBirthNumberTiles_NonZero
 ; Calls: OwnerCard_DrawBloodLow
@@ -4551,6 +4686,7 @@ OwnerCard_DrawBloodHigh::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBloodLow
+; Owner card: the low digit.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawBloodHigh
 ; Calls: Vram_CopyFromBank
@@ -4580,6 +4716,8 @@ jr_009_56fb:
 
 ; ================================================================================================================
 ; OwnerCard_DrawNumber_NonZero
+; The owner card (mode $08): Non-zero number, shared by OwnerCard_DrawDigits (54A0) and OwnerCard_DrawBirthNumber
+; (5555): loops B bytes at HL through OwnerCard_DrawBloodHighB.
 ; -- cross-references, generated from the code --
 ; Jumped to from: OwnerCard_DrawBirthNumber, OwnerCard_DrawDigits
 ; Calls: OwnerCard_DrawBloodHighB
@@ -4598,6 +4736,7 @@ OwnerCard_DrawNumber_NonZero::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBloodHighB
+; Owner card: the high digit (second form).
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawNumber_NonZero
 ; Calls: OwnerCard_DrawBloodLowB
@@ -4622,6 +4761,7 @@ OwnerCard_DrawBloodHighB::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBloodLowB
+; Owner card: the low digit (second form).
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawBloodHighB
 ; Calls: Vram_WriteByteSafe
@@ -4668,6 +4808,7 @@ OwnerCard_DrawBloodLowB_Tbl5749::
 
 ; ================================================================================================================
 ; Kb_Page0_Draw
+; On-screen keyboard of the owner card editor (mode $08): Name keyboard; tab page 0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State07_EditName
 ; Calls: Kb_DrawCursor, Kb_DrawKeyHighlight, Kb_DrawPageTabSprite, Kb_DrawTabs
@@ -4707,6 +4848,7 @@ Kb_Page0_Draw_Tbl5764::
 
 ; ================================================================================================================
 ; Kb_Page1_Draw
+; Owner card keyboard, page 1 (sex): draws it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State08_EditSex
 ; Calls: Kb_DrawCursor, Kb_DrawKeyHighlight, Kb_DrawTabs
@@ -4736,6 +4878,7 @@ Kb_Page1_Draw_Tbl5811::
 
 ; ================================================================================================================
 ; Kb_Page2_Draw
+; Owner card keyboard, page 2 (birth date): draws it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State09_EditBirthDate
 ; Calls: Kb_DrawCursor, Kb_DrawKeyHighlight, Kb_DrawTabs
@@ -4766,6 +4909,7 @@ Kb_Page2_Draw_Tbl5832::
 
 ; ================================================================================================================
 ; Kb_Page3_Draw
+; Owner card keyboard, page 3 (blood type): draws it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State0A_EditBloodType
 ; Calls: Kb_DrawCursor, Kb_DrawKeyHighlight, Kb_DrawTabs
@@ -4796,6 +4940,7 @@ Kb_Page3_Draw_Tbl586F::
 
 ; ================================================================================================================
 ; Kb_DrawTabs
+; Owner card keyboard: the page tabs.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Draw, Kb_Page1_Draw, Kb_Page2_Draw, Kb_Page3_Draw
 ; Calls: Oam_AddMeta_B02_52BD
@@ -4850,6 +4995,7 @@ Kb_DrawTabs_Tbl58BC::
 
 ; ================================================================================================================
 ; Kb_DrawCursor
+; Owner card keyboard: the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Draw, Kb_Page1_Draw, Kb_Page2_Draw, Kb_Page3_Draw
 ; Calls: Oam_AddMeta_B02_52BD
@@ -4965,6 +5111,7 @@ jr_009_5936:
 
 ; ================================================================================================================
 ; Kb_TabAnimFrame
+; Owner card keyboard: the frame of the tab animation.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_DrawPageTabSprite
 ; Takes the address of: wKbTabFrame, wKbTabTick
@@ -5030,6 +5177,7 @@ Kb_TabAnimFrame_Tbl5977::
 
 ; ================================================================================================================
 ; Kb_DrawKeyHighlight
+; Owner card keyboard: the highlight of the key under the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Draw, Kb_Page1_Draw, Kb_Page2_Draw, Kb_Page3_Draw
 ; Calls: Oam_AddMeta_B02_52BD
@@ -5059,6 +5207,7 @@ Kb_DrawKeyHighlight::
 
 ; ================================================================================================================
 ; Kb_Page0_Navigate
+; On-screen keyboard of the owner card editor (mode $08): Key map tables 09:58EA / 593B / 598B.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State07_EditName
 ; Calls: Kb_NavigateGeneric
@@ -5123,6 +5272,7 @@ Kb_Page0_NavPosToIndexTbl::
 
 ; ================================================================================================================
 ; Kb_Page1_Navigate
+; Owner card keyboard, page 1: moves the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State08_EditSex
 ; Calls: Kb_NavigateGeneric
@@ -5179,6 +5329,7 @@ Kb_Page1_NavPosToIndexTbl::
 
 ; ================================================================================================================
 ; Kb_Page2_Navigate
+; Owner card keyboard, page 2: moves the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State09_EditBirthDate
 ; Calls: Kb_NavigateGeneric
@@ -5238,6 +5389,7 @@ Kb_Page2_NavPosToIndexTbl::
 
 ; ================================================================================================================
 ; Kb_Page3_Navigate
+; Owner card keyboard, page 3: moves the cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State0A_EditBloodType
 ; Calls: Kb_NavigateGeneric
@@ -5297,6 +5449,7 @@ Kb_Page3_NavPosToIndexTbl::
 
 ; ================================================================================================================
 ; Kb_NavigateGeneric
+; Owner card keyboard: the shared cursor movement (horizontal and vertical).
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Navigate, Kb_Page1_Navigate, Kb_Page2_Navigate, Kb_Page3_Navigate
 ; Calls: Kb_NavigateHorizontal, Kb_NavigateVertical
@@ -5345,6 +5498,9 @@ Kb_NavigateGeneric::
 
 ; ================================================================================================================
 ; Kb_NavigateVertical
+; On-screen keyboard of the owner card editor (mode $08): Grid step up / down: A = row, E = last row; $FFA3 bit 6
+; (Up newly pressed) decrements unless the row is 0, bit 7 (Down) increments unless the row is E; returns the new
+; row in A (C).
 ; -- cross-references, generated from the code --
 ; Called by: Kb_NavigateGeneric
 ; Takes the address of: hKeysNewRepeat
@@ -5386,6 +5542,9 @@ jr_009_5c41:
 
 ; ================================================================================================================
 ; Kb_NavigateHorizontal
+; On-screen keyboard of the owner card editor (mode $08): Grid step left / right: A = column, D = step limits of
+; the row (high nibble = left step, low nibble = right step); $FFA3 bit 5 (Left) subtracts the high nibble, bit 4
+; (Right) adds the low nibble; returns A (C).
 ; -- cross-references, generated from the code --
 ; Called by: Kb_NavigateGeneric
 ; Takes the address of: hKeysNewRepeat
@@ -5424,6 +5583,7 @@ jr_009_5c5d:
 
 ; ================================================================================================================
 ; Kb_Page0_Press
+; On-screen keyboard of the owner card editor (mode $08): A on a key; handlers via table 09:5C0E.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State07_EditName
 ; Calls: Kb_FindCharInList, Kb_WriteNameChar
@@ -5504,6 +5664,8 @@ Kb_Page0_Press_PtrTbl5CC5::
 
 ; ================================================================================================================
 ; Kb_Page0_Press_CursorRight
+; On-screen keyboard of the owner card editor (mode $08): Keys $3E-$40 of the name page: name cursor $DA3B + 1
+; (sfx $21); at the ninth place the page changes (Kb_Page0_Press_ToPage1).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page0_Press
 ; Reads: wKbCursor
@@ -5525,6 +5687,8 @@ Kb_Page0_Press_CursorRight::
 
 ; ================================================================================================================
 ; Kb_Page0_Press_CursorLeft
+; On-screen keyboard of the owner card editor (mode $08): Keys $41-$43 of the name page: name cursor $DA3B - 1
+; (sfx 4), nothing at 0.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page0_Press
 ; Reads: wKbCursor
@@ -5545,6 +5709,8 @@ Kb_Page0_Press_CursorLeft::
 
 ; ================================================================================================================
 ; Kb_Page0_Press_GlyphSetA
+; On-screen keyboard of the owner card editor (mode $08): Keys $44-$46: glyph set A ($DA41 = 1, $DA3D = 0,
+; Kb_LoadGlyphSetA, sfx $38).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page0_Press_GlyphSetSelect
 ; Calls: Kb_LoadGlyphSetA
@@ -5564,6 +5730,8 @@ Kb_Page0_Press_GlyphSetA::
 
 ; ================================================================================================================
 ; Kb_Page0_Press_GlyphSetB
+; On-screen keyboard of the owner card editor (mode $08): Keys $47-$49: glyph set B ($DA42 = 1, $DA3D = 1,
+; Kb_LoadGlyphSetB, sfx $38).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page0_Press_GlyphSetSelect
 ; Calls: Kb_LoadGlyphSetB
@@ -5598,6 +5766,8 @@ Kb_Page0_Press_GlyphSetSelect::
 
 ; ================================================================================================================
 ; Unused_Kb_Page0_Press_Dakuten
+; On-screen keyboard of the owner card editor (mode $08): Key $30 with a kana set: HL = Kb_DakutenMapTbl, then
+; Kb_ApplyMarkTable.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -5632,6 +5802,8 @@ Kb_DakutenMapTbl::
 
 ; ================================================================================================================
 ; Unused_Kb_Page0_Press_Handakuten
+; On-screen keyboard of the owner card editor (mode $08): Key $31 with a kana set: HL = Kb_HandakutenMapTbl, then
+; Kb_ApplyMarkTable.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -5663,6 +5835,9 @@ Kb_HandakutenMapTbl::
 
 ; ================================================================================================================
 ; Unused_Kb_ApplyMarkTable
+; On-screen keyboard of the owner card editor (mode $08): HL = dakuten or handakuten map: looks for the last typed
+; character (this place or the previous one) in the map ranges, replaces it, writes it with Kb_WriteNameChar and
+; advances the cursor.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Unused_Kb_Page0_Press_Dakuten, Unused_Kb_Page0_Press_Handakuten
 ; Calls: Kb_WriteNameChar
@@ -5737,6 +5912,8 @@ jr_009_5d82:
 
 ; ================================================================================================================
 ; Kb_Page0_Press_ToPage1
+; On-screen keyboard of the owner card editor (mode $08): Keys $4D and up, or the cursor past the ninth place:
+; loads the sex page (map 23:7620 to $98C0, tiles 20:64C0 to $8800), cursor 0, sfx $16, state + 1.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page0_Press, Kb_Page0_Press_CursorRight
 ; Calls: Vram_CopyFromBank
@@ -5775,6 +5952,7 @@ jr_009_5dba:
 
 ; ================================================================================================================
 ; Kb_Page1_PressSex
+; Owner card keyboard, page 1: A sets the sex (`wOwnerGenderBlood` bit 0 male, bit 1 female) and redraws it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State08_EditSex
 ; Calls: OwnerCard_LoadGenderTiles
@@ -5811,6 +5989,8 @@ Kb_Page1_PressSex::
 
 ; ================================================================================================================
 ; Kb_Page1_PressSex_ToPage0
+; On-screen keyboard of the owner card editor (mode $08): Key 4 of the sex page: back to the name page
+; (Kb_LoadGlyphSetA, map 23:74A0 to $98C0, key $41, sfx 4).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page1_PressSex
 ; Calls: Kb_LoadGlyphSetA, Vram_CopyFromBank
@@ -5836,6 +6016,8 @@ Kb_Page1_PressSex_ToPage0::
 
 ; ================================================================================================================
 ; Kb_Page1_PressSex_ToPage2
+; On-screen keyboard of the owner card editor (mode $08): Keys 3 and 5 and up of the sex page: loads the birth-
+; date page (map 24:5DC0 to $98C0), key $0C when it was key 3, else 0.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page1_PressSex
 ; Calls: Vram_CopyFromBank
@@ -5870,6 +6052,7 @@ jr_009_5e43:
 
 ; ================================================================================================================
 ; Kb_Page2_PressBirthDate
+; Owner card keyboard, page 2: A enters a digit of the birth date.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State09_EditBirthDate
 ; Calls: OwnerCard_LoadBirthTiles
@@ -5954,6 +6137,8 @@ jr_009_5eab:
 
 ; ================================================================================================================
 ; Kb_Page2_PressBirthDate_CursorRight
+; On-screen keyboard of the owner card editor (mode $08): Keys $0C-$0E: date cursor $DA3B + 1 (sfx $21); past the
+; eighth place goes to the blood-type page.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page2_PressBirthDate
 ; Reads: wKbCursor
@@ -5976,6 +6161,8 @@ Kb_Page2_PressBirthDate_CursorRight::
 
 ; ================================================================================================================
 ; Kb_Page2_PressBirthDate_CursorLeft
+; On-screen keyboard of the owner card editor (mode $08): Key $0F: date cursor $DA3B - 1 (sfx 4), at 0 leaves the
+; page.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page2_PressBirthDate
 ; Calls: Vram_CopyFromBank
@@ -6030,6 +6217,7 @@ Kb_Page2_PressBirthDate_ToSave::
 
 ; ================================================================================================================
 ; Kb_Page3_PressBloodType
+; Owner card keyboard, page 3: A sets the blood type.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State0A_EditBloodType
 ; Calls: OwnerCard_LoadBloodTiles
@@ -6068,6 +6256,7 @@ Kb_Page3_PressBloodType::
 
 ; ================================================================================================================
 ; Kb_Page3_PressBloodType_Ret
+; On-screen keyboard of the owner card editor (mode $08): RET: keys 6-10 of the blood-type page do nothing.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page3_PressBloodType
 ; ================================================================================================================
@@ -6079,6 +6268,8 @@ Kb_Page3_PressBloodType_Ret::
 
 ; ================================================================================================================
 ; Kb_Page3_PressBloodType_ToPage2
+; On-screen keyboard of the owner card editor (mode $08): Key $0B: back to the birth-date page (map 24:5DC0, key
+; $0F, set 4, sfx 4).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page3_PressBloodType
 ; Calls: Vram_CopyFromBank
@@ -6103,6 +6294,8 @@ Kb_Page3_PressBloodType_ToPage2::
 
 ; ================================================================================================================
 ; Kb_Page3_PressBloodType_Confirm
+; On-screen keyboard of the owner card editor (mode $08): Keys $0C and up: sfx $16, 10-frame wait, state + 1 (the
+; owner form is done).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page3_PressBloodType
 ; Calls: Wait_Frames
@@ -6119,6 +6312,8 @@ Kb_Page3_PressBloodType_Confirm::
 
 ; ================================================================================================================
 ; Kb_BackspaceOnB
+; On-screen keyboard of the owner card editor (mode $08): B (newly pressed, $FFA2 bit 1) moves the name cursor
+; $DA3B back by one unless it is 0: backspace without erasing (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State07_EditName, Mode08_State09_EditBirthDate
 ; Reads: hKeysNew, wKbCursor
@@ -6143,6 +6338,8 @@ Kb_BackspaceOnB::
 
 ; ================================================================================================================
 ; Kb_BlinkBackground
+; On-screen keyboard of the owner card editor (mode $08): Every 4th frame ($FFC8 & 3 = 0) xor $3C into the BGP
+; shadow $FFB0: the blinking palette of the keyboard background (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State07_EditName, Mode08_State08_EditSex, Mode08_State09_EditBirthDate,
 ;     Mode08_State0A_EditBloodType
@@ -6165,6 +6362,7 @@ Kb_BlinkBackground::
 
 ; ================================================================================================================
 ; Kb_WriteNameChar
+; On-screen keyboard of the owner card editor (mode $08): Owner_name[kb_cursor].
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Press, Unused_Kb_ApplyMarkTable
 ; Calls: Glyph_LoadFromCharCode
@@ -6204,6 +6402,7 @@ Kb_WriteNameChar::
 
 ; ================================================================================================================
 ; Boot_EraseAllPrompt_Far
+; Start+Select at power-on: A erases; B boots (README 16.18).
 ; -- cross-references, generated from the code --
 ; Called by: Boot_ColdStart, Boot_SoftReset
 ; Calls: Joy_Read, Lcd_On, Mem_CopyFromBank, Pal_AllWhite, Pal_FadeIn, Photo_RenumberVector, Sgb_MaskCancel,
@@ -6267,6 +6466,9 @@ jr_009_6050:
 
 ; ================================================================================================================
 ; Boot_EraseAllPrompt_Far_Validate
+; End of the erase prompt (and the path without prompt): far-calls 02:442C Sram_ValidateAll_Far and 02:4466
+; Photo_RenumberVector, then Far_Call_Return (the source shows `CommentEditor_DrawTextCursor` for 02:4466 only
+; because bank 9 has that name at the same address).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Boot_EraseAllPrompt_Far
 ; Calls: Photo_RenumberVector, Sram_ValidateAll_Far
@@ -6286,6 +6488,8 @@ Boot_EraseAllPrompt_Far_Validate::
 
 ; ================================================================================================================
 ; Mode21_RunRunRun
+; Mode $21, RUN! RUN! RUN!: three runners over 12 hurdles; pick the character, the countdown, the race, the
+; result. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -6325,6 +6529,7 @@ Mode21_StateTable::
 
 ; ================================================================================================================
 ; Mode21_State00_Init
+; RUN! state 0: loads the character pick screen.
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn
 ; Reads: wGamefacePresent
@@ -6381,6 +6586,7 @@ jr_009_60c0:
 
 ; ================================================================================================================
 ; Mode21_State01_PickCharacter
+; RUN! state 1: Left / Right pick the character, A confirms, B back.
 ; -- cross-references, generated from the code --
 ; Calls: Mode21_PickCharacterKeys, PickCharacter_BlinkRows, Run_DrawPickedCharacter
 ; Reads: wAbResult
@@ -6446,6 +6652,7 @@ jr_009_6181:
 
 ; ================================================================================================================
 ; Mode21_PickCharacterKeys
+; The keys of the character pick.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State01_PickCharacter
 ; Calls: Snd_Sfx1
@@ -6503,6 +6710,7 @@ jr_009_61c2:
 
 ; ================================================================================================================
 ; Mode21_State02_RaceSceneInit
+; RUN! state 2: loads the race scene and the counters.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn, Run_LoadCharacterGraphicsA
 ; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxBand1, hScxBand2, hScxShadow, hScyBand1, hScyBand2 (+ 6
@@ -6560,6 +6768,7 @@ Mode21_State02_RaceSceneInit::
 
 ; ================================================================================================================
 ; Mode21_State03_RaceSetup
+; RUN! state 3: clears the race state ($D000-$D047).
 ; -- cross-references, generated from the code --
 ; Calls: Run_ClearRaceState, Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer
 ; Writes: wRunTopSpeedFxTimer
@@ -6580,6 +6789,7 @@ Mode21_State03_RaceSetup::
 
 ; ================================================================================================================
 ; Mode21_State04_Countdown
+; RUN! state 4: the countdown, then the race counter + 1.
 ; -- cross-references, generated from the code --
 ; Calls: Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawRunner3, Run_MoveChickX, Run_MoveMoleX,
 ;     Run_MovePlayerX, Run_MoveRunner3X (+ 4 more)
@@ -6624,6 +6834,13 @@ Mode21_State04_Countdown::
 
 ; ================================================================================================================
 ; Run_PlaceRunner0
+; RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the
+; race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF
+; = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this
+; routine (called with C = 4) returns while the 16-bit position $D000/$D001 is not 0; when it is 0 it decrements C
+; and, if the speed $D002 is non-zero, stops the runner (speed := 0, animation counter $D00A and $D00C := 0, pose
+; $D009 := 5, $D00B := $0D), so that C = 0 after the four calls means all four stand on the start line; the
+; initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown
 ; Reads: wRunPlayerPos, wRunPlayerSpeedLevel
@@ -6658,6 +6875,13 @@ Run_PlaceRunner0::
 
 ; ================================================================================================================
 ; Run_PlaceRunner1
+; RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the
+; race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF
+; = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this
+; routine (called with C = 4) returns while the 16-bit position $D00E/$D00F is not 0; when it is 0 it decrements C
+; and, if the speed $D010 is non-zero, stops the runner (speed := 0, $D015 and $D00C := 0, pose $D014 := 4, $D00B
+; := $0F), so that C = 0 after the four calls means all four stand on the start line; the initial values are the
+; table Run_InitialStateTbl (09:66E1) copied to $D000 (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown
 ; Reads: wRunChickPos, wRunChickSpeed
@@ -6692,6 +6916,13 @@ Run_PlaceRunner1::
 
 ; ================================================================================================================
 ; Run_PlaceRunner2
+; RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the
+; race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF
+; = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this
+; routine (called with C = 4) returns while the 16-bit position $D017/$D018 is not 0; when it is 0 it decrements C
+; and, if the speed $D019 is non-zero, stops the runner (speed := 0, $D01E := 0, pose $D01D := 5), so that C = 0
+; after the four calls means all four stand on the start line; the initial values are the table
+; Run_InitialStateTbl (09:66E1) copied to $D000 (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown
 ; Reads: wRunMolePos, wRunMoleSpeed
@@ -6723,6 +6954,13 @@ Run_PlaceRunner2::
 
 ; ================================================================================================================
 ; Run_PlaceRunner3
+; RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the
+; race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF
+; = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this
+; routine (called with C = 4) returns while the 16-bit position $D024/$D025 is not 0; when it is 0 it decrements C
+; and, if the speed $D026 is non-zero, stops the runner (speed := 0), so that C = 0 after the four calls means all
+; four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)
+; This is the fourth runner (drawn by Run_DrawRunner3, meta $34), not an unused slot.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown
 ; Reads: wRunRunner3Pos, wRunRunner3Speed
@@ -6751,6 +6989,7 @@ Run_PlaceRunner3::
 
 ; ================================================================================================================
 ; Mode21_State05_ReadySteadyGo
+; RUN! state 5: READY, STEADY, GO.
 ; -- cross-references, generated from the code --
 ; Calls: Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawPodiumBanner, Run_DrawRunner3,
 ;     Run_MoveChickX, Run_MoveMoleX, Run_MovePlayerX (+ 1 more)
@@ -6837,6 +7076,7 @@ jr_009_6397:
 
 ; ================================================================================================================
 ; Mode21_State06_RaceLoop
+; RUN! state 6: the race; Start leaves.
 ; -- cross-references, generated from the code --
 ; Calls: Run_CompareRecord, Run_DrawBackgroundScroll, Run_DrawChick, Run_DrawFinishLine, Run_DrawHurdles,
 ;     Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawRunner3 (+ 9 more)
@@ -6885,6 +7125,7 @@ jr_009_6412:
 
 ; ================================================================================================================
 ; Mode21_State07_RaceEnd
+; RUN! state 7: the end of the race; a runner without a place gets 3rd.
 ; -- cross-references, generated from the code --
 ; Calls: Run_DrawBackgroundScroll, Run_DrawChick, Run_DrawFinishLine, Run_DrawHurdles, Run_DrawMoleAndScene,
 ;     Run_DrawPlayer, Run_DrawRunner3, Run_HurdleCollision (+ 7 more)
@@ -6972,6 +7213,7 @@ jr_009_649c:
 
 ; ================================================================================================================
 ; Mode21_State08_Unused
+; RUN! state 8: never selected (to state 3).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode21_StateTable
 ; ================================================================================================================
@@ -6984,6 +7226,7 @@ Mode21_State08_Unused::
 
 ; ================================================================================================================
 ; Mode21_State09_Unused
+; RUN! state 9: never selected (to state 3).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode21_StateTable
 ; ================================================================================================================
@@ -6996,6 +7239,7 @@ Mode21_State09_Unused::
 
 ; ================================================================================================================
 ; Mode21_State0A_Unused
+; RUN! state $0A: never selected (to state 6).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode21_StateTable
 ; ================================================================================================================
@@ -7008,6 +7252,7 @@ Mode21_State0A_Unused::
 
 ; ================================================================================================================
 ; Mode21_State0B_ResultSetup
+; RUN! state $0B: the result screen.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, Run_DrawChick, Run_DrawConfetti, Run_DrawFlag, Run_DrawMoleAndScene,
 ;     Run_DrawPlayer, Run_LoadCharacterGraphicsB (+ 2 more)
@@ -7083,6 +7328,7 @@ jr_009_657f:
 
 ; ================================================================================================================
 ; Run_PodiumSetup
+; RUN!: the podium of the result screen.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0B_ResultSetup
 ; Calls: Mem_CopyFromBank, Run_ConfettiInit, Run_DrawPodiumChick, Run_DrawPodiumMole, Run_DrawPodiumPlayer
@@ -7133,6 +7379,7 @@ jr_009_65dd:
 
 ; ================================================================================================================
 ; Run_DrawPodiumPlayer
+; RUN! RUN! RUN! (mode $21): Tables 09:6596.
 ; -- cross-references, generated from the code --
 ; Called by: Run_PodiumSetup
 ; Reads: wRunState
@@ -7180,6 +7427,7 @@ Run_PodiumPlayerTbl::
 
 ; ================================================================================================================
 ; Run_DrawPodiumChick
+; RUN!: the chick on the podium.
 ; -- cross-references, generated from the code --
 ; Called by: Run_PodiumSetup
 ; Reads: wRunState
@@ -7226,6 +7474,7 @@ Run_PodiumChickTbl::
 
 ; ================================================================================================================
 ; Run_DrawPodiumMole
+; RUN!: the mole on the podium.
 ; -- cross-references, generated from the code --
 ; Called by: Run_PodiumSetup
 ; Reads: wRunState
@@ -7272,6 +7521,9 @@ Run_PodiumMoleTbl::
 
 ; ================================================================================================================
 ; Run_ConfettiInit
+; RUN! RUN! RUN! (mode $21): Initialises the 10 confetti records of 6 bytes at $D052 and clears $D051: {x =
+; (random & $F8) + 4, dx = +2 or -2, y = random & $7F, dy = 1, frame = (9 when bit 1 of the loop counter 10..1 is
+; set, else 0) + (random & 7), 0} (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_PodiumSetup
 ; Calls: Rng_Next
@@ -7331,6 +7583,7 @@ jr_009_66b7:
 
 ; ================================================================================================================
 ; Mode21_State0C_ResultScreen
+; RUN! state $0C: the result, the celebration and the confetti; B or Start leave.
 ; -- cross-references, generated from the code --
 ; Calls: Run_Celebration, Run_ConfettiUpdate, Run_DrawChick, Run_DrawConfetti, Run_DrawCrown, Run_DrawFlag,
 ;     Run_DrawMoleAndScene, Run_DrawPlayer (+ 3 more)
@@ -7393,6 +7646,15 @@ jr_009_671d:
 
 ; ================================================================================================================
 ; Run_FlagUpConfettiDone
+; RUN! RUN! RUN! (mode $21): Returns Z when the flag is at the top of the pole (wRunFlagY = 2, where
+; Run_FlagHeight pins it with noise request $11 once A presses have hoisted it) and the y byte of all 10 confetti
+; records ($D054, step 6) is 0: once the flag is up, Run_ConfettiRespawn retires each piece that falls off the
+; screen (y = dy = 0) instead of respawning it at the top; Mode21_State0C_ResultScreen draws the confetti while NZ
+; and the celebration + crown when Z. BGB 2026-10-25 (race 1, A every 2nd frame,
+; roms/jp_rev_a/experiments/run_race/flag_up_confetti_bgb.txt): after the clamp to 2 it returned shrinking non-
+; zero ORs of the y bytes, then 0 every frame (2,316 times) with Run_DrawCrown 2,316 and Run_Celebration 1,158
+; hits, all in 21:0C. Was Run_FlagLanded (the reading 'flag at its lowest' was backwards: $D048 is a y coordinate,
+; $74 = foot, 2 = top).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0C_ResultScreen
 ; Reads: wRunFlagY
@@ -7424,6 +7686,7 @@ jr_009_6737:
 
 ; ================================================================================================================
 ; Mode21_State0D_Unused
+; RUN! state $0D: a lone `ret`.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode21_StateTable
 ; ================================================================================================================
@@ -7435,6 +7698,7 @@ Mode21_State0D_Unused::
 
 ; ================================================================================================================
 ; Mode21_State0E_Leave
+; RUN! state $0E: back to state 0.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode21_StateTable
 ; ================================================================================================================
@@ -7449,6 +7713,7 @@ Mode21_State0E_Leave::
 
 ; ================================================================================================================
 ; Run_ClearRaceState
+; RUN! RUN! RUN! (mode $21): Copies 72 B from 09:66E1 to $D000.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State03_RaceSetup
 ; Takes the address of: wRunPlayerPos
@@ -7487,6 +7752,7 @@ Run_InitialStateTbl::
 
 ; ================================================================================================================
 ; Run_UpdatePlayer
+; RUN!: the player's runner: speed, jumps, frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Run_PlayerAirB, Run_PlayerFrameFromSpeed, Run_PlayerJump, Run_PlayerLanding, Run_PlayerRun,
@@ -7507,6 +7773,7 @@ Run_UpdatePlayer::
 
 ; ================================================================================================================
 ; Run_StumbleTick
+; RUN! RUN! RUN! (mode $21): D044 counts down.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: wRunStumbleCounter
@@ -7530,6 +7797,7 @@ Run_StumbleTick::
 
 ; ================================================================================================================
 ; Run_PlayerRun
+; RUN! RUN! RUN! (mode $21): A key = one step; counter D003.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: hKeysNew, wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerSpeedLevel
@@ -7606,6 +7874,7 @@ Run_PlayerRun_Tbl6841::
 
 ; ================================================================================================================
 ; Run_PlayerJump
+; RUN! RUN! RUN! (mode $21): Up = jump; sound $35.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: hKeysNew, wRunPlayerPose, wRunPlayerRunCounter
@@ -7659,6 +7928,7 @@ Run_PlayerJump_Tbl687F::
 
 ; ================================================================================================================
 ; Run_PlayerAirB
+; RUN! RUN! RUN! (mode $21): B in the air raises D007.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: hKeysNew, wRunPlayerAirIndex, wRunPlayerPose
@@ -7715,6 +7985,7 @@ Run_PlayerAirB_Tbl68DD::
 
 ; ================================================================================================================
 ; Run_PlayerSpeedFromCounter
+; RUN!: the player's speed level from the key counter.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerSpeedLevel, wRunPlayerStepSize
@@ -7799,6 +8070,8 @@ Run_PlayerSpeedFromCounter_Tbl6976::
 
 ; ================================================================================================================
 ; Run_PlayerFrameFromSpeed
+; RUN! RUN! RUN! (mode $21): Swaps the run frame of $D00B with the counter $D003: below $2F a frame 9 becomes 6,
+; from $2F a frame 4 becomes $0B (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: wRunPlayerRunCounter, wRunState
@@ -7832,6 +8105,10 @@ jr_009_6990:
 
 ; ================================================================================================================
 ; Run_PlayerLanding
+; RUN! RUN! RUN! (mode $21): Landing logic of the jump, for the state $D009 (bit 7 ignored) >= $0C (it sets the
+; tick step $D004 := 1): in state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl696E[$D007] from the
+; height $D005 (floor 0) and when the height is below $10 clears $D00A and sets the state $10; in state $12 it
+; clears the height and takes $20 off the run counter $D003 (floor 0) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: wRunPlayerAirIndex, wRunPlayerAnimCounter, wRunPlayerJumpHeight, wRunPlayerPose, wRunPlayerRunCounter
@@ -7916,6 +8193,7 @@ Run_PlayerLanding_Tbl69F1::
 
 ; ================================================================================================================
 ; Run_UpdateChick
+; RUN! RUN! RUN! (mode $21): Table 69AB (3 px/frame) or 69B7 (5 px/frame).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Reads: wRunChickState, wRunRaceCounter
@@ -7967,6 +8245,7 @@ Run_ChickPathTblFast::
 
 ; ================================================================================================================
 ; Run_UpdateMole
+; RUN! RUN! RUN! (mode $21): Table 69DF (4 px) or 69E3 (5 px).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Reads: wRunMoleState, wRunPlayerLeads
@@ -8018,6 +8297,7 @@ Run_MolePathTblFast::
 
 ; ================================================================================================================
 ; Run_HurdleCollision
+; RUN! RUN! RUN! (mode $21): 0 < x - hurdle <= 24: stumble; sound $04.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Reads: wRunPlayerJumpHeight
@@ -8095,6 +8375,7 @@ jr_009_6ab8:
 
 ; ================================================================================================================
 ; Run_FlagHoistKeys
+; RUN! RUN! RUN! (mode $21): A presses hoist the flag.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0C_ResultScreen
 ; Reads: hKeysNew, wRunFlagCounter
@@ -8167,6 +8448,7 @@ Run_FlagHoistKeys_LevelTbl::
 
 ; ================================================================================================================
 ; Run_MovePlayerX
+; RUN! RUN! RUN! (mode $21): 16-bit position += speed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
 ;     Mode21_State07_RaceEnd
@@ -8208,6 +8490,7 @@ jr_009_6b73:
 
 ; ================================================================================================================
 ; Run_MoveChickX
+; RUN!: moves the chick.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
 ;     Mode21_State07_RaceEnd
@@ -8249,6 +8532,7 @@ jr_009_6b9d:
 
 ; ================================================================================================================
 ; Run_MoveMoleX
+; RUN! RUN! RUN! (mode $21): Sets D050 when the player leads by $A0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
 ;     Mode21_State07_RaceEnd
@@ -8314,6 +8598,8 @@ jr_009_6be5:
 
 ; ================================================================================================================
 ; Run_MoveRunner3X
+; RUN! RUN! RUN! (mode $21): Adds the signed speed byte $D026 (sign-extended) to the 16-bit position $D024/$D025
+; of the fourth runner (Run_Add16) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown
 ; Calls: Run_Add16
@@ -8331,6 +8617,8 @@ Run_MoveRunner3X::
 
 ; ================================================================================================================
 ; Run_ScrollCamera
+; RUN! RUN! RUN! (mode $21): Camera: while the player position $D000/$D001 is below $1400 the camera $D020/$D021
+; follows it (Run_CopyPlayerPos); from $1400 (the finish line) the camera is frozen at $1400 (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Run_CopyPlayerPos
@@ -8371,6 +8659,7 @@ jr_009_6c1d:
 
 ; ================================================================================================================
 ; Run_CopyPlayerPos
+; RUN! RUN! RUN! (mode $21): Copies the 16-bit player position $D000/$D001 into the camera $D020/$D021 (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_ScrollCamera
 ; Takes the address of: wRunCameraPos, wRunPlayerPos
@@ -8390,6 +8679,7 @@ Run_CopyPlayerPos::
 
 ; ================================================================================================================
 ; Run_FlagHeight
+; RUN! RUN! RUN! (mode $21): D048 = min($74; D048 + 5 or 6) - D049.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0C_ResultScreen
 ; Calls: Rng_Next
@@ -8439,6 +8729,7 @@ jr_009_6c60:
 
 ; ================================================================================================================
 ; Run_ConfettiUpdate
+; RUN! RUN! RUN! (mode $21): Updates the 10 confetti records: Run_ConfettiParticle for each record, step 6 (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0C_ResultScreen
 ; Calls: Run_ConfettiParticle
@@ -8461,6 +8752,9 @@ jr_009_6c67:
 
 ; ================================================================================================================
 ; Run_ConfettiParticle
+; RUN! RUN! RUN! (mode $21): One confetti record (offset C): by its frame number the sideways speed dx is applied
+; in full (frames 2, 6, $0B, $0F), halved (1, 3, 5, 7, $0A, $0C, $0E, $10) or replaced by a new random +-2 when
+; bit 7 is set; x stays within 4..$FB; then y += dy and a carry out of y calls Run_ConfettiRespawn (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_ConfettiUpdate
 ; Calls: Rng_Next, Run_ConfettiRespawn
@@ -8581,6 +8875,8 @@ jr_009_6cee:
 
 ; ================================================================================================================
 ; Run_ConfettiRespawn
+; RUN! RUN! RUN! (mode $21): Respawn of a confetti record: when $D048 = 2 it sets y and dy to 0 (the piece stays),
+; else a new random x ((random & $F8) + 4) and y (random & $0F) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_ConfettiParticle
 ; Calls: Rng_Next
@@ -8620,6 +8916,7 @@ jr_009_6d1c:
 
 ; ================================================================================================================
 ; Run_Celebration
+; RUN! RUN! RUN! (mode $21): Requests $30 then $16; pose table 09:6CE1.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0C_ResultScreen
 ; Reads: wRunCelebrationStep, wRunPlayerPose
@@ -8684,6 +8981,7 @@ Run_CelebrationPoseTbl::
 
 ; ================================================================================================================
 ; Run_Add16
+; RUN! RUN! RUN! (mode $21): [DE] += [HL] with sign extension.
 ; -- cross-references, generated from the code --
 ; Called by: Run_MoveChickX, Run_MoveMoleX, Run_MovePlayerX, Run_MoveRunner3X
 ; ================================================================================================================
@@ -8712,6 +9010,7 @@ jr_009_6d7e:
 
 ; ================================================================================================================
 ; Unused_Run_Sub16
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -8741,6 +9040,7 @@ jr_009_6d90:
 
 ; ================================================================================================================
 ; Run_DrawPlayer
+; RUN!: draws the player's runner.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State03_RaceSetup, Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo,
 ;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
@@ -8897,6 +9197,7 @@ Run_DrawPlayer_Tbl6E5F::
 
 ; ================================================================================================================
 ; Run_DrawChick
+; RUN!: draws the chick.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State03_RaceSetup, Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo,
 ;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
@@ -8956,6 +9257,7 @@ Run_DrawChick_Tbl6EB7::
 
 ; ================================================================================================================
 ; Run_DrawMoleAndScene
+; RUN!: draws the mole and the scene.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State03_RaceSetup, Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo,
 ;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
@@ -9013,6 +9315,8 @@ Run_DrawMoleAndScene_Tbl6F47::
 
 ; ================================================================================================================
 ; Run_DrawRunner3
+; RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position
+; $D024/$D025 is on screen (Run_ScaledPosition returns NC) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
 ;     Mode21_State07_RaceEnd
@@ -9044,6 +9348,8 @@ Run_DrawRunner3::
 
 ; ================================================================================================================
 ; Run_DrawPodiumBanner
+; RUN! RUN! RUN! (mode $21): Draws the podium banner at x = $36, y = $40 with Run_BannerSpriteTbl and the state
+; $D02A (Run_DrawMeta, tick step 1) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State05_ReadySteadyGo
 ; Calls: Run_DrawMeta
@@ -9077,6 +9383,7 @@ Run_BannerSpriteTbl::
 
 ; ================================================================================================================
 ; Run_DrawBackgroundScroll
+; RUN! RUN! RUN! (mode $21): Background scroll: $FFBC := -(camera $D020/$D021 / 2) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Reads: wRunCameraPos
@@ -9099,6 +9406,7 @@ Run_DrawBackgroundScroll::
 
 ; ================================================================================================================
 ; Run_DrawHurdles
+; RUN! RUN! RUN! (mode $21): 12 hurdles from table 09:6F9B.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Run_DrawMeta, Run_OffscreenTest
@@ -9180,6 +9488,8 @@ Run_DrawHurdles_Tbl7036::
 
 ; ================================================================================================================
 ; Run_DrawFinishLine
+; RUN! RUN! RUN! (mode $21): Draws the finish line at the world position $1400: x = $78 - (($1400 - camera) / 2)
+; (low byte) when on screen, y = $70, animation Run_DrawFinishLine_Tbl6FE6 with the state $D045 (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Run_DrawMeta, Run_OffscreenTest
@@ -9229,6 +9539,7 @@ Run_DrawFinishLine_Tbl7069::
 
 ; ================================================================================================================
 ; Run_DrawFlag
+; RUN!: the flag.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
 ; Calls: Run_DrawMeta
@@ -9263,6 +9574,7 @@ Run_FlagSpriteTbl::
 
 ; ================================================================================================================
 ; Run_DrawCrown
+; RUN!: the crown of the winner.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0C_ResultScreen
 ; Calls: Oam_AddMeta_B02_6F16
@@ -9282,6 +9594,7 @@ Run_DrawCrown::
 
 ; ================================================================================================================
 ; Run_DrawConfetti
+; RUN!: the confetti.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
 ; Calls: Run_DrawConfettiSprite
@@ -9311,6 +9624,8 @@ jr_009_709c:
 
 ; ================================================================================================================
 ; Run_DrawConfettiSprite
+; RUN! RUN! RUN! (mode $21): Draws one confetti piece: x = record x / 2, y = record y / 2 - $10, animation
+; Run_DrawConfettiSprite_AnimTbl7049 with the frame and tick bytes of the record (Run_DrawMeta) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_DrawConfetti
 ; Calls: Run_DrawMeta
@@ -9417,6 +9732,7 @@ Run_DrawPickedCharacter_Tbl7111::
 
 ; ================================================================================================================
 ; Run_DrawMeta
+; RUN! RUN! RUN! (mode $21): Sprite list with flip: bc = origin; hl = list.
 ; -- cross-references, generated from the code --
 ; Called by: Run_DrawChick, Run_DrawConfettiSprite, Run_DrawFinishLine, Run_DrawFlag, Run_DrawHurdles,
 ;     Run_DrawMoleAndScene, Run_DrawPickedCharacter, Run_DrawPlayer (+ 1 more)
@@ -9472,6 +9788,10 @@ jr_009_7146:
 
 ; ================================================================================================================
 ; Run_SplitScreenLine
+; RUN! RUN! RUN! (mode $21): Sets the LCD split parameters from the player's vertical offset C: $FFB6 (second
+; split line) := $5A - C, $FFAF (first split line) := 8 (C < $17), $1F - C ($17 <= C < $1C), 3 ($1C <= C < $80) or
+; 8 (C >= $80), and $FFBA (scroll Y of the band) := list value + C with the animation state in DE (same list
+; format as Run_DrawMeta, entries {value, duration}) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_DrawPlayer
 ; Writes: hLycShadowSplit1, hScyBand1, hSplit2Line
@@ -9551,6 +9871,10 @@ jr_009_718e:
 
 ; ================================================================================================================
 ; Run_OffscreenTest
+; RUN! RUN! RUN! (mode $21): Visibility test of a half-scale position (A = high byte, C = low byte): returns NC
+; when the position is on screen (A = 0 and C < $B0, or A = $FF and C >= $B0), carry set when it is off screen;
+; the callers draw only when NC (Run_DrawChick, Run_DrawMoleAndScene, Run_DrawRunner3, Run_DrawFinishLine,
+; Run_DrawPlayer, which then forces the position to $A0 (player) or $C0 (chick, mole) when off screen) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_DrawChick, Run_DrawFinishLine, Run_DrawHurdles, Run_DrawMoleAndScene, Run_DrawPlayer,
 ;     Run_DrawRunner3
@@ -9590,6 +9914,7 @@ jr_009_71a7:
 
 ; ================================================================================================================
 ; Run_RaceTimerTick
+; RUN! RUN! RUN! (mode $21): BCD +$000167 per frame until the player is placed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop
 ; Calls: Run_DrawTimerDigit
@@ -9636,6 +9961,8 @@ jr_009_71d2:
 
 ; ================================================================================================================
 ; Run_DrawTimerDigit
+; RUN! RUN! RUN! (mode $21): Draws a BCD byte as two digits: for the high nibble then the low nibble it calls
+; Run_DrawTimerDigitB (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_RaceTimerTick
 ; Calls: Run_DrawTimerDigitB
@@ -9652,6 +9979,8 @@ Run_DrawTimerDigit::
 
 ; ================================================================================================================
 ; Run_DrawTimerDigitB
+; RUN! RUN! RUN! (mode $21): Copies the 32 bytes of the digit (nibble x 32) from 1B:6E80 to VRAM at DE
+; (Vram_CopyFromBank) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_DrawTimerDigit
 ; Calls: Vram_CopyFromBank
@@ -9674,6 +10003,7 @@ Run_DrawTimerDigitB::
 
 ; ================================================================================================================
 ; Run_LoadCharacterGraphicsA
+; RUN!: the character's graphics, set A.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State02_RaceSceneInit
 ; Calls: Mem_CopyFromBank, Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far
@@ -9721,6 +10051,7 @@ Run_LoadCharacterGraphicsA::
 
 ; ================================================================================================================
 ; Run_LoadCharacterGraphicsB
+; RUN!: the character's graphics, set B.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0B_ResultSetup
 ; Calls: Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
@@ -9741,6 +10072,7 @@ Run_LoadCharacterGraphicsB::
 
 ; ================================================================================================================
 ; Run_LoadCharacterGraphicsC
+; RUN!: the character's graphics, set C.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0B_ResultSetup
 ; Calls: Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
@@ -9761,6 +10093,7 @@ Run_LoadCharacterGraphicsC::
 
 ; ================================================================================================================
 ; Unused_Run_LoadCharacterGraphicsD
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7206.
 ; -- cross-references, generated from the code --
 ; Calls: Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
@@ -9787,6 +10120,8 @@ Unused_Run_LoadCharacterGraphicsD::
 
 ; ================================================================================================================
 ; Run_CharacterToGfxIndex
+; RUN! RUN! RUN! (mode $21): Graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of
+; $D581 (Game Face) is clear, $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_LoadCharacterGraphicsA, Run_LoadCharacterGraphicsB, Run_LoadCharacterGraphicsC,
 ;     Unused_Run_LoadCharacterGraphicsD
@@ -9832,6 +10167,7 @@ Run_CharacterToGfxIndex_Tbl72C6::
 
 ; ================================================================================================================
 ; Run_CompareRecord
+; RUN! RUN! RUN! (mode $21): Time vs record DAA6/7 (nine complement).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop
 ; Calls: Counters_Store_Far
@@ -9883,6 +10219,7 @@ jr_009_72e7:
 
 ; ================================================================================================================
 ; ResultScreen_Far
+; The shared result / error screen (bank 9): Shared result / error screen (3 substates); Totaka tune 1 in 3.
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State0A_RunResult, Mode0D_State0A_ResultScreen, Mode0E_State13_ResultScreen,
 ;     Mode13_State07_FarResultScreen, Mode14_State0B_ResultScreen, Mode17_State12_ResultScreen,
@@ -9911,6 +10248,7 @@ ResultScreen_SubstateTbl::
 
 ; ================================================================================================================
 ; ResultScreen_Substate0_Init
+; The result screen: loads its picture and message.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_FillWords, Pal_FadeIn, ResultScreen_ChoosePicture, ResultScreen_LoadMessage,
 ;     Snd_PlayFromList
@@ -10017,6 +10355,7 @@ ResultScreen_Substate0_Init_Tbl73A7::
 
 ; ================================================================================================================
 ; ResultScreen_ChoosePicture
+; The shared result / error screen (bank 9): Id $0E forces picture 3; else random of 3.
 ; -- cross-references, generated from the code --
 ; Called by: ResultScreen_Substate0_Init
 ; Calls: Math_MulAL, Rng_Next
@@ -10043,6 +10382,7 @@ jr_009_73b9:
 
 ; ================================================================================================================
 ; ResultScreen_Substate1_WaitKey
+; The result screen: waits for a key.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Takes the address of: wSubstate
@@ -10062,6 +10402,7 @@ ResultScreen_Substate1_WaitKey::
 
 ; ================================================================================================================
 ; ResultScreen_Substate2_Exit
+; The result screen: closes.
 ; -- cross-references, generated from the code --
 ; Listed in: ResultScreen_SubstateTbl
 ; ================================================================================================================
@@ -10076,6 +10417,7 @@ ResultScreen_Substate2_Exit::
 
 ; ================================================================================================================
 ; ResultScreen_LoadMessage
+; The shared result / error screen (bank 9): Message table 09:739E; 3 bytes per entry.
 ; -- cross-references, generated from the code --
 ; Called by: ResultScreen_Substate0_Init
 ; Calls: Mem_CopyFromBank

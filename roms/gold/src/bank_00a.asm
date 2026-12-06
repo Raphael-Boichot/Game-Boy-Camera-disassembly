@@ -7,6 +7,16 @@ SECTION "ROM Bank $00a", ROMX[$4000], BANK[$a]
 
 ; ================================================================================================================
 ; Cam_MainDispatch
+; The auto-exposure step, once per live-view frame after a capture (docs §10, §18.6). It meters the last frame,
+; corrects the 16-bit exposure by 2^-s of itself and, when the exposure leaves the current band's range, switches
+; the sensor to the next band (gain, edge mode, Vref, offset).
+; In: A = the BRIGHTNESS setpoint (`wCamBrightnessSetpoint`, default 84); the last frame in SRAM bank 0.
+; Out: the new exposure in `wCamExposureShadow` and in the sensor registers C1:C0 ($A002/$A003); on a band switch
+; also reg 1, reg 7, reg 0 ($A001, $A004, $A005) and their shadows, and the dither matrix for some switches.
+; Leaves SRAM bank $10 (the MAC-GBD registers) selected.
+; Uses: `hScratchA` = the metering level L, `hScratchB` = the shift s.
+; Called by: `Cam_FarStub_MainDispatch` (far call from `Mode14_State01_LiveView`). Checked against a real camera's
+; bus (207 of 207 live steps) and BGB (2,377 dispatches).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FarStub_MainDispatch
 ; Calls: Cam_PopcountSampleLoop
@@ -19,11 +29,16 @@ SECTION "ROM Bank $00a", ROMX[$4000], BANK[$a]
 ; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_MainDispatch::
     ld [wCamBrightnessSetpoint], a                ; $4000
+
+    ; Meter the last frame: SRAM bank 0 holds the 128x128 frame buffer. Cam_PopcountSampleLoop returns BC = 2 x S1 +
+    ; S2, a centre-weighted sum of 168 sparse tile-row reads (the larger, the darker the picture; docs §10 B).
     ld a, $00                                     ; $4003
     ld [rRAMB], a                                 ; $4005
     ld bc, $0000                                  ; $4008
-    ld de, $a320                                  ; $400B
+    ld de, $a320                                  ; $400B  the read pattern starts at $A320 (tile row 3, column 2)
     call Cam_PopcountSampleLoop                   ; $400E
+
+    ; Level L = floor(sum / setpoint), by repeated subtraction, capped at 159; the remainder is dropped.
     ld a, [wCamBrightnessSetpoint]                ; $4011
     ld e, a                                       ; $4014
     xor a                                         ; $4015
@@ -37,17 +52,19 @@ jr_00a_4018:
 
     dec b                                         ; $401D
     ld a, b                                       ; $401E
-    cp $ff                                        ; $401F
+    cp $ff                                        ; $401F  B wrapped below 0: the sum is used up
     jr z, jr_00a_402d                             ; $4021
 
 jr_00a_4023:
-    ld a, c                                       ; $4023
+    ld a, c                                       ; $4023  dead load: A is reloaded at once
     ldh a, [hScratchA]                            ; $4024
     inc a                                         ; $4026
     ldh [hScratchA], a                            ; $4027
-    cp $9f                                        ; $4029
+    cp $9f                                        ; $4029  cap: 159 levels (the shift table has 160 entries)
     jr nz, jr_00a_4018                            ; $402B
 
+    ; s = Cam_ExposureShiftTable[L] (0A:7B00): 2 for a very bright picture, 16 (no change) at L = 35-37, the dead band
+    ; around the setpoint, 3 from L = 80 on.
 jr_00a_402d:
     ldh a, [hScratchA]                            ; $402D
     ld bc, Cam_ExposureShiftTable                 ; $402F
@@ -60,6 +77,8 @@ jr_00a_402d:
 jr_00a_4037:
     ld a, [bc]                                    ; $4037
     ldh [hScratchB], a                            ; $4038
+
+    ; HL = DE = the current exposure e (C1:C0).
     ld a, [wCamExposureShadow]                    ; $403A
     ld h, a                                       ; $403D
     ld d, a                                       ; $403E
@@ -67,9 +86,10 @@ jr_00a_4037:
     ld l, a                                       ; $4042
     ld e, a                                       ; $4043
     ldh a, [hScratchA]                            ; $4044
-    sub $24                                       ; $4046
+    sub $24                                       ; $4046  L < 36: the picture is too bright, shorten the exposure
     jr c, jr_00a_4061                             ; $4048
 
+    ; L >= 36 (too dark): e = e + (e >> s), saturating at $FFFF.
     ldh a, [hScratchB]                            ; $404A
 
 jr_00a_404c:
@@ -91,6 +111,7 @@ jr_00a_405c:
     ld hl, $ffff                                  ; $405C
     jr jr_00a_4076                                ; $405F
 
+    ; L < 36 (too bright): e = e - (e >> s).
 jr_00a_4061:
     ldh a, [hScratchB]                            ; $4061
 
@@ -104,7 +125,7 @@ jr_00a_4063:
     jr jr_00a_4063                                ; $406C
 
 jr_00a_406e:
-    ld a, d                                       ; $406E
+    ld a, d                                       ; $406E  DE = -(e >> s), two's complement
     cpl                                           ; $406F
     ld d, a                                       ; $4070
     ld a, e                                       ; $4071
@@ -113,6 +134,7 @@ jr_00a_406e:
     inc de                                        ; $4074
     add hl, de                                    ; $4075
 
+    ; Select RAM bank $10 (the MAC-GBD registers) and keep the new exposure in its shadow.
 jr_00a_4076:
     ld a, $10                                     ; $4076
     ld [rRAMB], a                                 ; $4078
@@ -120,6 +142,9 @@ jr_00a_4076:
     ld [wCamExposureShadow], a                    ; $407C
     ld a, l                                       ; $407F
     ld [wCamExposureShadow + $1], a               ; $4080
+
+    ; Band dispatch on the band id `wCamGainSel` (reg 1's gain field): `wCamGainAlt` = band 2, 8 = band 3, $0A = band
+    ; 4; otherwise band 0 or 1, told apart by N (bit 7) of the reg 1 shadow.
     ld a, [wCamGainAlt]                           ; $4083
     ld b, a                                       ; $4086
     ld a, [wCamGainSel]                           ; $4087
@@ -138,17 +163,19 @@ jr_00a_4076:
     bit 7, a                                      ; $409D
     jp nz, Cam_MainDispatch_Band1                 ; $409F
 
-    ld de, $ffd0                                  ; $40a2: $11 $d0 $ff (a number, not a RAM address: ram_exclude)
+    ; Band 0 (H-edge mode, N = 0, VH = 01): e >= $0030 (0.732 ms) goes to band 1; below $0010 the exposure is held at
+    ; $0010, the band's floor.
+    ld de, $ffd0                                  ; $40a2: $11 $d0 $ff (a number, not a RAM address: ram_exclude)  HL + $FFD0 carries when e >= $0030
     add hl, de                                    ; $40A5
     jp c, Cam_MainDispatch_EnterBand1             ; $40A6
 
     ld h, b                                       ; $40A9
     ld l, c                                       ; $40AA
-    ld de, $fff0                                  ; $40ab: $11 $f0 $ff (a number, not a RAM address: ram_exclude)
+    ld de, $fff0                                  ; $40ab: $11 $f0 $ff (a number, not a RAM address: ram_exclude)  carries when e >= $0010: no floor needed
     add hl, de                                    ; $40AE
     jp c, Cam_MainDispatch_WriteExposure          ; $40AF
 
-    ld a, $10                                     ; $40B2
+    ld a, $10                                     ; $40B2  e < $0010 here, so its high byte is already 0
     ld [wCamExposureShadow + $1], a               ; $40B4
     jp Cam_MainDispatch_WriteExposure             ; $40B7
 
@@ -156,6 +183,9 @@ jr_00a_4076:
 
 ; ================================================================================================================
 ; Cam_MainDispatch_EnterBand1
+; Band 0 -> band 1: same gain (the boot's choice `wCamGainCommitted`), 2-D edge mode (reg 1 = gain | $E0: N = 1,
+; VH = 11), restart at e = $0048, reg 7 = V and reg 0 = O of band 1 from the boot results (`wCamBootV`,
+; `wCamBootO`). The dither matrix is not rebuilt (same gain). Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
 ; Reads: wCamBootO, wCamBootV, wCamGainCommitted
@@ -179,7 +209,7 @@ Cam_MainDispatch_EnterBand1::
     ld [wCamA004Shadow], a                        ; $40DA
     ld [$a004], a                                 ; $40DD
     ld a, [wCamBootO + $1]                        ; $40E0
-    set 7, a                                      ; $40E3
+    set 7, a                                      ; $40E3  Z = 10: zero-point calibration for a positive signal
     ld [wCamA005Shadow], a                        ; $40E5
     ld [$a005], a                                 ; $40E8
     jp Cam_MainDispatch_WriteExposure             ; $40EB
@@ -188,6 +218,9 @@ Cam_MainDispatch_EnterBand1::
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band1
+; Band 1 (2-D edge mode at the boot's gain): e < $0031 goes back to band 0, e >= $1200 goes on to band 2 (gain
+; `wCamGainAlt`, 4 or 5, docs §18.15) at e = $0D80 with band 2's V and O, and the dither matrix is rebuilt for the
+; new gain. In: HL = BC = the new exposure e.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
 ; Calls: Cam_BuildDitherMatrix
@@ -199,20 +232,20 @@ Cam_MainDispatch_EnterBand1::
 Cam_MainDispatch_Band1::
     ld de, $ffcf                                  ; $40ee: $11 $cf $ff (a number, not a RAM address: ram_exclude)
     add hl, de                                    ; $40F1
-    jp nc, Cam_MainDispatch_EnterBand0            ; $40F2
+    jp nc, Cam_MainDispatch_EnterBand0            ; $40F2  no carry: e < $0031
 
     ld h, b                                       ; $40F5
     ld l, c                                       ; $40F6
     ld de, $ee00                                  ; $40F7
     add hl, de                                    ; $40FA
-    jp nc, Cam_MainDispatch_WriteExposure         ; $40FB
+    jp nc, Cam_MainDispatch_WriteExposure         ; $40FB  no carry: e < $1200, stay in band 1
 
     ld a, [wCamGainAlt]                           ; $40FE
     ld [wCamGainSel], a                           ; $4101
     or $e0                                        ; $4104
     ld [wCamA001Shadow], a                        ; $4106
     ld [$a001], a                                 ; $4109
-    ld a, $0d                                     ; $410C
+    ld a, $0d                                     ; $410C  e = $0D80: only the shadow; Cam_MainDispatch_WriteExposure sends it
     ld [wCamExposureShadow], a                    ; $410E
     ld a, $80                                     ; $4111
     ld [wCamExposureShadow + $1], a               ; $4113
@@ -223,6 +256,8 @@ Cam_MainDispatch_Band1::
     set 7, a                                      ; $4122
     ld [wCamA005Shadow], a                        ; $4124
     ld [$a005], a                                 ; $4127
+
+    ; Rebuild the dither matrix for the new band id (B) and the CONTRAST row (C).
     ld a, [wCamGainSel]                           ; $412A
     ld b, a                                       ; $412D
     ld a, [wCamContrastRow]                       ; $412E
@@ -234,6 +269,8 @@ Cam_MainDispatch_Band1::
 
 ; ================================================================================================================
 ; Cam_MainDispatch_EnterBand0
+; Band 1 -> band 0: H-edge mode at the boot's gain (reg 1 = gain | $20: N = 0, VH = 01), restart at e = $001F, reg
+; 7 / reg 0 of band 0. The dither matrix is not rebuilt (same gain). Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch_Band1
 ; Reads: wCamBootO, wCamBootV, wCamGainCommitted
@@ -265,6 +302,9 @@ Cam_MainDispatch_EnterBand0::
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band2
+; Band 2 (2-D edge mode, gain `wCamGainAlt`): e < $0800 goes back to band 1 (e = $0B00), e >= $6000 goes on to
+; band 3 (gain 8 = 26 dB, e = $3500); both rebuild the dither matrix and write the exposure directly, then return.
+; In: HL = the new exposure e. Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
 ; Calls: Cam_BuildDitherMatrix
@@ -278,14 +318,15 @@ Cam_MainDispatch_Band2::
     ld c, l                                       ; $416D
     ld de, $f800                                  ; $416E
     add hl, de                                    ; $4171
-    jr nc, jr_00a_41b9                            ; $4172
+    jr nc, jr_00a_41b9                            ; $4172  no carry: e < $0800
 
     ld h, b                                       ; $4174
     ld l, c                                       ; $4175
     ld de, $a000                                  ; $4176
     add hl, de                                    ; $4179
-    jp nc, Cam_MainDispatch_WriteExposure         ; $417A
+    jp nc, Cam_MainDispatch_WriteExposure         ; $417A  no carry: e < $6000, stay in band 2
 
+    ; To band 3: band id 8, reg 1 = $E8, e = $3500, V / O of band 3.
     ld a, $08                                     ; $417D
     ld [wCamGainSel], a                           ; $417F
     or $e0                                        ; $4182
@@ -312,6 +353,7 @@ Cam_MainDispatch_Band2::
     ret                                           ; $41B8
 
 
+    ; To band 1: the boot's gain, reg 1 = gain | $E0, e = $0B00, V / O of band 1.
 jr_00a_41b9:
     ld a, [wCamGainCommitted]                     ; $41B9
     ld [wCamGainSel], a                           ; $41BC
@@ -342,6 +384,10 @@ jr_00a_41b9:
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band3
+; Band 3 (2-D edge mode, gain 8 = 26 dB): e < $2800 goes back to band 2 (e = $4500, dither matrix rebuilt), e >=
+; $C000 goes on to band 4 (reg 1 = $0A: N = 0, VH = 00, gain $0A = 32 dB; e = $8500), without rebuilding the
+; matrix: bands 3 and 4 both use `Cam_DitherRamp_ParamsA`, so it would not change. In: HL = the new exposure e.
+; Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
 ; Calls: Cam_BuildDitherMatrix
@@ -355,14 +401,15 @@ Cam_MainDispatch_Band3::
     ld c, l                                       ; $41F8
     ld de, $d800                                  ; $41f9: $11 $00 $d8 (a number, not a RAM address: ram_exclude)
     add hl, de                                    ; $41FC
-    jr nc, jr_00a_4237                            ; $41FD
+    jr nc, jr_00a_4237                            ; $41FD  no carry: e < $2800
 
     ld h, b                                       ; $41FF
     ld l, c                                       ; $4200
-    ld de, Cam_MainDispatch                       ; $4201
+    ld de, Cam_MainDispatch                       ; $4201  HL + $4000 carries when e >= $C000
     add hl, de                                    ; $4204
-    jp nc, Cam_MainDispatch_WriteExposure         ; $4205
+    jp nc, Cam_MainDispatch_WriteExposure         ; $4205  e < $C000: stay in band 3
 
+    ; To band 4: band id and reg 1 = $0A, e = $8500, V / O of band 4; the matrix is kept.
     ld a, $0a                                     ; $4208
     ld [wCamGainSel], a                           ; $420A
     ld [wCamA001Shadow], a                        ; $420D
@@ -383,6 +430,7 @@ Cam_MainDispatch_Band3::
     ret                                           ; $4236
 
 
+    ; To band 2: band id `wCamGainAlt`, reg 1 = it | $E0, e = $4500, V / O of band 2, matrix rebuilt.
 jr_00a_4237:
     ld a, [wCamGainAlt]                           ; $4237
     ld [wCamGainSel], a                           ; $423A
@@ -413,6 +461,9 @@ jr_00a_4237:
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band4
+; Band 4 (positive mode, 32 dB): the exposure saturates at $FFFF (1.0 s) in Cam_MainDispatch; e < $6000 goes back
+; to band 3 (reg 1 = $E8, e = $8C00, V / O of band 3), without rebuilding the dither matrix (the same anchor table
+; for both bands). In: HL = the new exposure e. Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
 ; Reads: wCamBootO, wCamBootV
@@ -425,7 +476,7 @@ Cam_MainDispatch_Band4::
     ld c, l                                       ; $4275
     ld de, $a000                                  ; $4276
     add hl, de                                    ; $4279
-    jr c, Cam_MainDispatch_WriteExposure          ; $427A
+    jr c, Cam_MainDispatch_WriteExposure          ; $427A  carry: e >= $6000, stay in band 4
 
     ld a, $08                                     ; $427C
     ld [wCamGainSel], a                           ; $427E
@@ -451,6 +502,8 @@ Cam_MainDispatch_Band4::
 
 ; ================================================================================================================
 ; Cam_MainDispatch_WriteExposure
+; Common tail of the band handlers: copies the exposure shadow to the sensor registers C1:C0 ($A002/$A003). The
+; MAC-GBD sends them with the next capture start ($A000 = $03), with the other registers. Docs §18.2.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch, Cam_MainDispatch_Band1, Cam_MainDispatch_Band2, Cam_MainDispatch_Band3,
 ;     Cam_MainDispatch_Band4, Cam_MainDispatch_EnterBand0, Cam_MainDispatch_EnterBand1
@@ -469,6 +522,15 @@ Cam_MainDispatch_WriteExposure::
 
 ; ================================================================================================================
 ; Cam_BuildDitherMatrix
+; Fills the MAC-GBD's 4x4 dither matrix ($A006-$A035: 16 cells x 3 thresholds, the 2-bit quantiser of the pixels)
+; for the current band and CONTRAST setting (docs §7, §18.12).
+; In: B = the band id (`wCamGainSel`), C = the CONTRAST row 1-16 (`wCamContrastRow`).
+; Out: the four anchors of the row in `wDitherParams` ($D583-$D586), then the matrix written by the variant
+; `wCamDitherMode` selects: 0 = `Cam_Dither_Flat` (option ベタぬり ON), 1 = `Cam_Dither_RampA` (Bayer 4x4, the
+; ordinary live view), 2 = `Cam_Dither_RampB` (2x2 blocks of four levels, three SHOOT variants). Leaves RAM bank
+; $10 selected.
+; Called by: the band switches of `Cam_MainDispatch`, `Cam_LiveInit`, and from bank 6 through
+; `Cam_FarStub_BuildDitherMatrix` (`Cam_SetGainContrast`, `Shoot_ContrastKeys`, `Shoot_Options_RedrawArrowA`).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FarStub_BuildDitherMatrix, Cam_LiveInit, Cam_MainDispatch_Band1, Cam_MainDispatch_Band2,
 ;     Cam_MainDispatch_Band3
@@ -480,6 +542,9 @@ Cam_MainDispatch_WriteExposure::
 Cam_BuildDitherMatrix::
     ld a, $10                                     ; $42BA
     ld [rRAMB], a                                 ; $42BC
+
+    ; Pick the anchor table: `Cam_DitherRamp_ParamsB` (0A:7C60) only for band 2's gain `wCamGainAlt`;
+    ; `Cam_DitherRamp_ParamsA` (0A:7C20) for every other band. Two of the three tests lead to the same table.
     ld a, [wCamGainCommitted]                     ; $42BF
     cp b                                          ; $42C2
     jr nz, jr_00a_42ca                            ; $42C3
@@ -506,16 +571,18 @@ jr_00a_42d5:
 jr_00a_42df:
     ld hl, Cam_DitherRamp_ParamsA                 ; $42DF
 
+    ; Row C-1 of the table: 4 bytes per row.
 jr_00a_42e2:
     ld de, $0004                                  ; $42E2
 
 jr_00a_42e5:
-    dec c                                         ; $42E5
+    dec c                                         ; $42E5  C = 1..16; C = 0 would wrap to 255 rows (not used by the callers)
     jr z, jr_00a_42eb                             ; $42E6
 
     add hl, de                                    ; $42E8
     jr jr_00a_42e5                                ; $42E9
 
+    ; Copy the row's four anchors a, b, c, d to `wDitherParams`.
 jr_00a_42eb:
     ld de, wDitherParams                          ; $42EB
     ld a, [hl+]                                   ; $42EE
@@ -529,6 +596,8 @@ jr_00a_42eb:
     inc de                                        ; $42F6
     ld a, [hl+]                                   ; $42F7
     ld [de], a                                    ; $42F8
+
+    ; Dispatch on the dither variant; 2 falls through into Cam_Dither_RampB.
     ld a, [wCamDitherMode]                        ; $42F9
     cp $00                                        ; $42FC
     jp z, Cam_Dither_Flat                         ; $42FE
@@ -539,6 +608,10 @@ jr_00a_42eb:
 
 ; ================================================================================================================
 ; Cam_Dither_RampB
+; Dither variant 2 (`wCamDitherMode` = 2; the SHOOT variants with `wShootVariant` $0A, $0B, $15): four threshold
+; levels, one per 2x2 block of cells (top-left level 0, bottom-right 1, bottom-left 2, top-right 3). Byte k of a
+; cell at level g = a_k + floor(g (a_k+1 - a_k) / 4), from the anchors in `wDitherParams`. Cell n is at $A006 +
+; 3n, rows of four cells. Docs §7, §18.12; reached by fall-through from `Cam_BuildDitherMatrix`.
 ; -- cross-references, generated from the code --
 ; Reads: wDitherParams
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -546,6 +619,8 @@ jr_00a_42eb:
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_Dither_RampB::
+    ; Threshold 1 of every cell, from anchors a -> b. BC = (b - a) x 16 as an 8.8 step of (b - a) / 16; four additions
+    ; make one level, (b - a) / 4.
     ld a, [wDitherParams]                         ; $4306
     ld b, a                                       ; $4309
     ld a, [wDitherParams + $1]                    ; $430A
@@ -560,7 +635,7 @@ Cam_Dither_RampB::
     ld l, $00                                     ; $4318
     ld a, [wDitherParams]                         ; $431A
     ld h, a                                       ; $431D
-    ld [$a006], a                                 ; $431E
+    ld [$a006], a                                 ; $431E  level 0: cells 0, 4, 1, 5 (the top-left block)
     ld [$a012], a                                 ; $4321
     ld [$a009], a                                 ; $4324
     ld [$a015], a                                 ; $4327
@@ -569,7 +644,7 @@ Cam_Dither_RampB::
     add hl, bc                                    ; $432C
     add hl, bc                                    ; $432D
     ld a, h                                       ; $432E
-    ld [$a024], a                                 ; $432F
+    ld [$a024], a                                 ; $432F  level 1: cells 10, 14, 11, 15 (bottom-right)
     ld [$a030], a                                 ; $4332
     ld [$a027], a                                 ; $4335
     ld [$a033], a                                 ; $4338
@@ -578,7 +653,7 @@ Cam_Dither_RampB::
     add hl, bc                                    ; $433D
     add hl, bc                                    ; $433E
     ld a, h                                       ; $433F
-    ld [$a01e], a                                 ; $4340
+    ld [$a01e], a                                 ; $4340  level 2: cells 8, 12, 9, 13 (bottom-left)
     ld [$a02a], a                                 ; $4343
     ld [$a021], a                                 ; $4346
     ld [$a02d], a                                 ; $4349
@@ -587,10 +662,12 @@ Cam_Dither_RampB::
     add hl, bc                                    ; $434E
     add hl, bc                                    ; $434F
     ld a, h                                       ; $4350
-    ld [$a00c], a                                 ; $4351
+    ld [$a00c], a                                 ; $4351  level 3: cells 2, 6, 3, 7 (top-right)
     ld [$a018], a                                 ; $4354
     ld [$a00f], a                                 ; $4357
     ld [$a01b], a                                 ; $435A
+
+    ; Threshold 2 of every cell, from anchors b -> c, same block order.
     ld a, [wDitherParams + $1]                    ; $435D
     ld b, a                                       ; $4360
     ld a, [wDitherParams + $2]                    ; $4361
@@ -636,6 +713,8 @@ Cam_Dither_RampB::
     ld [$a019], a                                 ; $43AB
     ld [$a010], a                                 ; $43AE
     ld [$a01c], a                                 ; $43B1
+
+    ; Threshold 3 of every cell, from anchors c -> d, same block order.
     ld a, [wDitherParams + $2]                    ; $43B4
     ld b, a                                       ; $43B7
     ld a, [wDitherParams + $3]                    ; $43B8
@@ -687,6 +766,10 @@ Cam_Dither_RampB::
 
 ; ================================================================================================================
 ; Cam_Dither_Flat
+; Dither variant 0 (`wCamDitherMode` = 0, option ベタぬり ON): writes the same three thresholds, anchors a, b, c of
+; `wDitherParams`, into all 16 cells: no spatial dithering. Not the flat matrices of the boot and calibration
+; captures, which fill $A006-$A035 with one value through their own loops (docs §7). Reached from
+; `Cam_BuildDitherMatrix`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_BuildDitherMatrix
 ; Reads: wDitherParams
@@ -701,7 +784,7 @@ Cam_Dither_Flat::
     ld c, a                                       ; $4416
     ld a, [wDitherParams + $2]                    ; $4417
     ld d, a                                       ; $441A
-    ld e, $10                                     ; $441B
+    ld e, $10                                     ; $441B  16 cells
 
 jr_00a_441d:
     ld a, b                                       ; $441D
@@ -719,6 +802,10 @@ jr_00a_441d:
 
 ; ================================================================================================================
 ; Cam_Dither_RampA
+; Dither variant 1 (`wCamDitherMode` = 1, the ordinary live view): a 16-level ramp in 4x4 Bayer order. Cell levels
+; by rows of four cells: 0 12 3 15 / 8 4 11 7 / 2 14 1 13 / 10 6 9 5 (the textbook Bayer matrix, transposed); byte
+; k of a cell at level r = a_k + floor(r (a_k+1 - a_k) / 16), from the anchors in `wDitherParams`. Cell n is at
+; $A006 + 3n. Docs §7, §18.12; reached from `Cam_BuildDitherMatrix`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_BuildDitherMatrix
 ; Reads: wDitherParams
@@ -726,6 +813,8 @@ jr_00a_441d:
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_Dither_RampA::
+    ; Threshold 1 of the 16 cells, from anchors a -> b: BC = (b - a) / 16 as an 8.8 step, one addition per level, the
+    ; cells written in level order.
     ld a, [wDitherParams]                         ; $4427
     ld b, a                                       ; $442A
     ld a, [wDitherParams + $1]                    ; $442B
@@ -740,19 +829,19 @@ Cam_Dither_RampA::
     ld l, $00                                     ; $4439
     ld a, [wDitherParams]                         ; $443B
     ld h, a                                       ; $443E
-    ld [$a006], a                                 ; $443F
+    ld [$a006], a                                 ; $443F  level 0: cell 0
     add hl, bc                                    ; $4442
     ld a, h                                       ; $4443
-    ld [$a024], a                                 ; $4444
+    ld [$a024], a                                 ; $4444  level 1: cell 10
     add hl, bc                                    ; $4447
     ld a, h                                       ; $4448
-    ld [$a01e], a                                 ; $4449
+    ld [$a01e], a                                 ; $4449  level 2: cell 8
     add hl, bc                                    ; $444C
     ld a, h                                       ; $444D
-    ld [$a00c], a                                 ; $444E
+    ld [$a00c], a                                 ; $444E  level 3: cell 2
     add hl, bc                                    ; $4451
     ld a, h                                       ; $4452
-    ld [$a015], a                                 ; $4453
+    ld [$a015], a                                 ; $4453  level 4: cell 5
     add hl, bc                                    ; $4456
     ld a, h                                       ; $4457
     ld [$a033], a                                 ; $4458
@@ -786,6 +875,8 @@ Cam_Dither_RampA::
     add hl, bc                                    ; $4488
     ld a, h                                       ; $4489
     ld [$a00f], a                                 ; $448A
+
+    ; Threshold 2 of the 16 cells, from anchors b -> c, same cell order.
     ld a, [wDitherParams + $1]                    ; $448D
     ld b, a                                       ; $4490
     ld a, [wDitherParams + $2]                    ; $4491
@@ -846,6 +937,8 @@ Cam_Dither_RampA::
     add hl, bc                                    ; $44EE
     ld a, h                                       ; $44EF
     ld [$a010], a                                 ; $44F0
+
+    ; Threshold 3 of the 16 cells, from anchors c -> d, same cell order.
     ld a, [wDitherParams + $2]                    ; $44F3
     ld b, a                                       ; $44F6
     ld a, [wDitherParams + $3]                    ; $44F7
@@ -912,6 +1005,14 @@ Cam_Dither_RampA::
 
 ; ================================================================================================================
 ; Cam_CalibSanityCheck_Measure
+; The measurement of the hidden fast calibration sanity check (docs §8, §3.3): runs the two parts of the factory
+; calibration again (12 offset searches, 12 threshold scans) and compares the last two bytes of the new vector,
+; slots 10 and 11 (`wCamCalibVector` + 10, + 11), with the stored ones at $AFFC / $AFFD. The tolerances are the
+; two SRAM bytes before the record, $AFF0 (27) and $AFF1 (19). Nothing is written to SRAM.
+; Out: `hCalibSanityPassFlag` = 0 (both differences within tolerance) or $FF; the two differences in
+; `hDiffOrValue` / `hDiff2` and a sign tile ($24 when the stored byte is the larger or equal, $25 otherwise) in
+; `hScratchD` / `hPrevOrSign`, for the screen.
+; Called by: `Cam_FarStub_CalibSanityCheck` (far call from `Cam_CalibSanityCheck`).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FarStub_CalibSanityCheck
 ; Calls: Cam_FactoryMeasure1, Cam_FactoryMeasure2
@@ -921,16 +1022,22 @@ Cam_Dither_RampA::
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_CalibSanityCheck_Measure::
+    ; Part 1: the 12 offset searches, with the pixel test on tile 8 ($A082).
     ld a, $a0                                     ; $455A
-    ldh [hScratchC], a                            ; $455C
+    ldh [hScratchC], a                            ; $455C  hScratchC:hScratchD = the address of the 12 test pixels
     ld a, $82                                     ; $455E
     ldh [hScratchD], a                            ; $4560
     call Cam_FactoryMeasure1                      ; $4562
+
+    ; Part 2: the 12 threshold scans, pixel test on tile 0 ($A002); their results are the new vector in
+    ; `wCamCalibVector`.
     ld a, $a0                                     ; $4565
     ldh [hScratchC], a                            ; $4567
     ld a, $02                                     ; $4569
     ldh [hScratchD], a                            ; $456B
     call Cam_FactoryMeasure2                      ; $456D
+
+    ; |new slot 10 - stored $AFFC| and its sign (RAM bank 2: the primary record).
     ld a, $02                                     ; $4570
     ld [rRAMB], a                                 ; $4572
     ld a, [wCamCalibVector + $a]                  ; $4575
@@ -953,6 +1060,7 @@ jr_00a_4588:
     ld a, $25                                     ; $458D
     ldh [hScratchD], a                            ; $458F
 
+    ; |new slot 11 - stored $AFFD| and its sign.
 jr_00a_4591:
     ld a, [wCamCalibVector + $b]                  ; $4591
     ld b, a                                       ; $4594
@@ -974,6 +1082,7 @@ jr_00a_45a4:
     ld a, $25                                     ; $45A9
     ldh [hPrevOrSign], a                          ; $45AB
 
+    ; Pass when difference 1 <= [$AFF0] and difference 2 <= [$AFF1].
 jr_00a_45ad:
     ldh a, [hDiffOrValue]                         ; $45AD
     ld b, a                                       ; $45AF
@@ -1002,6 +1111,12 @@ jr_00a_45c8:
 
 ; ================================================================================================================
 ; Cam_Calib_ValidityCheck
+; Boot: loads the 12-byte calibration vector into WRAM (`wCamCalibVector`, $D5B5) from the primary SRAM copy
+; ($AFF2, bank 2) or its echo ($BFF2, bank 8), repairing one copy from the other when only one checksum is good;
+; when neither can be used, writes a fixed default vector into WRAM only (never to SRAM). Then `Cam_Calib_Loader`.
+; Docs §6, §3.3.
+; Out: as `Cam_Calib_Loader` (A = $FF: both SRAM copies are twelve $AA, never calibrated).
+; Called by: `Cam_FarStub_ValidityCheck` (far call from `Cam_BootSelfTest_Entry`).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FarStub_ValidityCheck
 ; Calls: Cam_Calib_Loader, Cam_Calib_ReadPrimaryCopy
@@ -1011,9 +1126,11 @@ jr_00a_45c8:
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_Calib_ValidityCheck::
     call Cam_Calib_ReadPrimaryCopy                ; $45C9
-    or a                                          ; $45CC
+    or a                                          ; $45CC  A = 0: a copy was loaded (or repaired)
     jr z, jr_00a_460b                             ; $45CD
 
+    ; No usable copy (both checksums bad, or both good but different): the default vector 7E 7F 7F 7F 7E 7D 7E 7E 7D
+    ; 7E 7D 6A, in WRAM only.
     ld a, $7e                                     ; $45CF
     ld [wCamCalibVector], a                       ; $45D1
     ld a, $7f                                     ; $45D4
@@ -1047,6 +1164,10 @@ jr_00a_460b:
 
 ; ================================================================================================================
 ; Cam_Calib_ReadPrimaryCopy
+; Checks the primary calibration record (RAM bank 2, $AFF2-$AFFF): the checksum of the 12 bytes is sum + $0D and
+; xor + $23, against the two bytes that follow. Falls through into `Cam_Calib_EchoCompare`. Docs §6.
+; Out: `hScratchA` = 1 when valid, else 0; the two stored checksum bytes in `hScratchB` / `hScratchC` (valid copy
+; only).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_Calib_ValidityCheck
 ; Writes: hScratchA, hScratchB, hScratchC
@@ -1055,6 +1176,8 @@ jr_00a_460b:
 Cam_Calib_ReadPrimaryCopy::
     ld a, $02                                     ; $460F
     ld [rRAMB], a                                 ; $4611
+
+    ; B = sum, C = xor of the 12 bytes.
     ld hl, $aff2                                  ; $4614
     ld b, $00                                     ; $4617
     ld c, $00                                     ; $4619
@@ -1077,6 +1200,8 @@ jr_00a_461d:
     ld a, c                                       ; $462B
     add $23                                       ; $462C
     ld c, a                                       ; $462E
+
+    ; Compare with the stored bytes $AFFE / $AFFF.
     ld a, [hl+]                                   ; $462F
     cp b                                          ; $4630
     jr nz, jr_00a_4641                            ; $4631
@@ -1098,6 +1223,12 @@ jr_00a_4641:
 
 ; ================================================================================================================
 ; Cam_Calib_EchoCompare
+; The same check on the echo (RAM bank 8, $BFF2-$BFFF), then the decision (docs §6): both valid with the same
+; checksum bytes: load the primary, A = 0; primary valid, echo not: repair the echo (`Cam_Calib_RepairPaths`), A =
+; 0; echo valid, primary not: repair the primary, A = 0; both invalid, or both valid with different checksum
+; bytes: no repair, A = $FF.
+; In: `hScratchA` / `hScratchB` / `hScratchC` from `Cam_Calib_ReadPrimaryCopy`. Uses `hScratchD` / `hDiffOrValue`
+; for the echo's checksum bytes.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_Calib_ReadPrimaryCopy
 ; Calls: Cam_Calib_CopyFromSram
@@ -1131,6 +1262,8 @@ jr_00a_4653:
     ld a, c                                       ; $4661
     add $23                                       ; $4662
     ld c, a                                       ; $4664
+
+    ; Compare with the stored bytes $BFFE / $BFFF.
     ld a, [hl+]                                   ; $4665
     cp b                                          ; $4666
     jr nz, jr_00a_4678                            ; $4667
@@ -1141,12 +1274,15 @@ jr_00a_4653:
     jr nz, jr_00a_4678                            ; $466D
 
     ldh [hDiffOrValue], a                         ; $466F
+
+    ; Echo valid: echo only -> repair the primary (jr_00a_46b7); both -> compare the checksum bytes.
     ldh a, [hScratchA]                            ; $4671
     and a                                         ; $4673
     jr z, jr_00a_46b7                             ; $4674
 
     jr jr_00a_467f                                ; $4676
 
+    ; Echo invalid: primary valid -> repair the echo; neither -> A = $FF.
 jr_00a_4678:
     ldh a, [hScratchA]                            ; $4678
     and a                                         ; $467A
@@ -1154,6 +1290,7 @@ jr_00a_4678:
 
     jr Cam_Calib_RepairPaths                      ; $467D
 
+    ; Both valid: the same checksum bytes -> load the primary, A = 0; different -> A = $FF (the pair is not resolved).
 jr_00a_467f:
     ldh a, [hScratchB]                            ; $467F
     ld b, a                                       ; $4681
@@ -1183,6 +1320,9 @@ jr_00a_469c:
 
 ; ================================================================================================================
 ; Cam_Calib_RepairPaths
+; Primary good, echo bad: loads the primary into `wCamCalibVector` and writes it, with its own checksum bytes,
+; over the echo ($BFF2, bank 8). A = 0. Its mirror (jr_00a_46b7, below) writes the echo over the primary. Docs §6.
+; Reached from `Cam_Calib_EchoCompare` only.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_Calib_EchoCompare
 ; Calls: Cam_Calib_CopyFromSram, Cam_Calib_CopyToSram
@@ -1202,6 +1342,7 @@ Cam_Calib_RepairPaths::
     ret                                           ; $46B6
 
 
+    ; Echo good, primary bad: load the echo and write it over the primary ($AFF2, bank 2). A = 0.
 jr_00a_46b7:
     ld a, $08                                     ; $46B7
     ld [rRAMB], a                                 ; $46B9
@@ -1218,6 +1359,9 @@ jr_00a_46b7:
 
 ; ================================================================================================================
 ; Cam_Calib_CopyFromSram
+; Copies a calibration record from SRAM to WRAM: the 12 bytes to `wCamCalibVector`, the 2 checksum bytes to
+; `hScratchB` / `hScratchC`.
+; In: HL = the record ($AFF2 or $BFF2), its RAM bank selected. Out: HL past the record.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_Calib_EchoCompare, Cam_Calib_RepairPaths
 ; Writes: hScratchB, hScratchC
@@ -1245,6 +1389,9 @@ jr_00a_46d4:
 
 ; ================================================================================================================
 ; Cam_Calib_CopyToSram
+; Writes `wCamCalibVector` and the checksum bytes in `hScratchB` / `hScratchC` (not recomputed) to a record in
+; SRAM, with SRAM writes enabled only for the copy.
+; In: HL = the record ($AFF2 or $BFF2), its RAM bank selected.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_Calib_RepairPaths
 ; Reads: hScratchB, hScratchC
@@ -1253,7 +1400,7 @@ jr_00a_46d4:
 ; C: writes the vector with SRAM enabled
 Cam_Calib_CopyToSram::
     ld a, $0a                                     ; $46E1
-    ld [rRAMG], a                                 ; $46E3
+    ld [rRAMG], a                                 ; $46E3  enable SRAM writes
     ld de, wCamCalibVector                        ; $46E6
     ld b, $0c                                     ; $46E9
 
@@ -1269,13 +1416,17 @@ jr_00a_46eb:
     ldh a, [hScratchC]                            ; $46F4
     ld [hl], a                                    ; $46F6
     ld a, $00                                     ; $46F7
-    ld [rRAMG], a                                 ; $46F9
+    ld [rRAMG], a                                 ; $46F9  disable SRAM writes
     ret                                           ; $46FC
 
 
 
 ; ================================================================================================================
 ; Cam_Calib_Loader
+; The factory calibration gate (docs §6, §8): if either SRAM copy of the vector differs from twelve $AA anywhere,
+; goes on to the ordinary boot measurement (`Cam_Calib_BootMeasureSeq`, a tail jump); when both copies are twelve
+; $AA (never calibrated) returns A = $FF, and the caller runs the factory calibration (STORE PLEASE WAIT).
+; Called by: `Cam_Calib_ValidityCheck`.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_Calib_ValidityCheck
 ; ================================================================================================================
@@ -1296,6 +1447,7 @@ jr_00a_4709:
     dec c                                         ; $470D
     jr nz, jr_00a_4709                            ; $470E
 
+    ; The primary is blank: test the echo.
     ld a, $08                                     ; $4710
     ld [rRAMB], a                                 ; $4712
     ld hl, $bff2                                  ; $4715
@@ -1316,6 +1468,14 @@ jr_00a_471a:
 
 ; ================================================================================================================
 ; Cam_Calib_BootMeasureSeq
+; The ordinary boot measurement (docs §18.4): the gain probe, then five offset searches, one per live band. Each
+; search fills the matrix with one reference byte of the calibration vector (the level at which a black frame
+; flips in that mode) and finds the offset O that puts the black level there; the (V, O) pairs become the
+; registers of bands 0-4 (`wCamBootV`, `wCamBootO`, read by the band switches of `Cam_MainDispatch`). Captures at
+; C = $0010 (0.244 ms).
+; Out: A = 0.
+; Reached by a tail jump from `Cam_Calib_Loader` (any vector that is not all $AA). 111 captures in BGB, 58
+; register loads on a real camera's bus.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_Calib_Loader
 ; Calls: Cam_ExposureBandSelect, Cam_ORegister_SAR_Search
@@ -1326,17 +1486,21 @@ jr_00a_471a:
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_Calib_BootMeasureSeq::
+    ; The gain probe; the pixel test reads tile 0 ($A002).
     ld a, $a0                                     ; $4724
     ldh [hScratchC], a                            ; $4726
     ld a, $02                                     ; $4728
     ldh [hScratchD], a                            ; $472A
     call Cam_ExposureBandSelect                   ; $472C
+
+    ; Search 1 (band 0): matrix = reference `wCamBootMatrixRef` (chosen by the probe), H-edge mode at the boot gain
+    ; (reg 1 = gain | $20), C = $0010, reg 7 = $03 (E = 0, V = 3).
     ld a, $10                                     ; $472F
     ld [rRAMB], a                                 ; $4731
     ld a, [wCamBootMatrixRef]                     ; $4734
     ld b, a                                       ; $4737
     ld hl, $a006                                  ; $4738
-    ld de, $0030                                  ; $473B
+    ld de, $0030                                  ; $473B  48 matrix bytes, $A006-$A035
 
 jr_00a_473e:
     ld [hl], b                                    ; $473E
@@ -1346,7 +1510,7 @@ jr_00a_473e:
     or e                                          ; $4742
     jr nz, jr_00a_473e                            ; $4743
 
-    ld a, $02                                     ; $4745
+    ld a, $02                                     ; $4745  the capture-start shadow: $A000 = $02 | 1 at each capture
     ld [wCamA000Shadow], a                        ; $4747
     ld a, [wCamGainCommitted]                     ; $474A
     or $20                                        ; $474D
@@ -1362,12 +1526,18 @@ jr_00a_473e:
     ld [$a004], a                                 ; $4766
     ld [wCamA004Shadow], a                        ; $4769
     call Cam_ORegister_SAR_Search                 ; $476C
+
+    ; Keep V (reg 7 bits 2-0) and O (reg 0 without its Z bit) for band 0.
     ld a, [wCamA004Shadow]                        ; $476F
     and $07                                       ; $4772
     ld [wCamBootV], a                             ; $4774
     ld a, [wCamA005Shadow]                        ; $4777
     res 7, a                                      ; $477A
     ld [wCamBootO], a                             ; $477C
+
+    ; Search 2 (band 1): matrix = `wCamBootMatrixRef` + 1, H-edge mode at the boot gain with E = 2 (reg 7 = $23).
+    ; Bands 1-3 run in 2-D edge mode, but the search exposure is below the datasheet's minimum for it (0.768 ms), so
+    ; the nearest allowed mode stands in. (I)
     ld a, [wCamBootMatrixRef + $1]                ; $477F
     ld b, a                                       ; $4782
     ld hl, $a006                                  ; $4783
@@ -1395,6 +1565,8 @@ jr_00a_4789:
     ld a, [wCamA005Shadow]                        ; $47AE
     res 7, a                                      ; $47B1
     ld [wCamBootO + $1], a                        ; $47B3
+
+    ; Search 3 (band 2): matrix = `wCamBootMatrixRef` + 2, H-edge mode at band 2's gain `wCamGainAlt` (4 or 5), E = 2.
     ld a, [wCamBootMatrixRef + $2]                ; $47B6
     ld b, a                                       ; $47B9
     ld hl, $a006                                  ; $47BA
@@ -1422,6 +1594,8 @@ jr_00a_47c0:
     ld a, [wCamA005Shadow]                        ; $47E5
     res 7, a                                      ; $47E8
     ld [wCamBootO + $2], a                        ; $47EA
+
+    ; Search 4 (band 3): matrix = vector slot 10, H-edge mode at gain 8 (26 dB, reg 1 = $28), E = 2.
     ld a, [wCamCalibVector + $a]                  ; $47ED
     ld b, a                                       ; $47F0
     ld hl, $a006                                  ; $47F1
@@ -1449,6 +1623,8 @@ jr_00a_47f7:
     ld a, [wCamA005Shadow]                        ; $481B
     res 7, a                                      ; $481E
     ld [wCamBootO + $3], a                        ; $4820
+
+    ; Search 5 (band 4): matrix = vector slot 11, positive mode at gain $0A (32 dB, reg 1 = $0A), reg 7 = $03.
     ld a, [wCamCalibVector + $b]                  ; $4823
     ld b, a                                       ; $4826
     ld hl, $a006                                  ; $4827
@@ -1482,6 +1658,14 @@ jr_00a_482d:
 
 ; ================================================================================================================
 ; Cam_ExposureBandSelect
+; The gain probe (docs §18.4, §18.15): tries the gain index G = 0, 1, 2 (positive mode, C = $0010, Vref 2.5 V) and
+; keeps the first at which a black frame passes the pixel test; if none passes, G = 3. Then picks band 2's gain
+; and the three reference bytes of boot searches 1-3 from the calibration vector (table in docs §6).
+; In: hScratchC:hScratchD = the address of the 12 test pixels.
+; Out: `wCamGainSel` = `wCamGainCommitted` = G; `wCamGainAlt` = 4 (G = 0, 1) or 5 (G = 2, 3); `wCamBootMatrixRef`
+; + 0..2 = vector slots G, 4 + G, and 8 (G = 0, 1) or 9 (G = 2, 3).
+; Called by: `Cam_Calib_BootMeasureSeq`, `Cam_LiveInit` (and the unused far stub `Unused_Cam_FarStub_GainProbe`).
+; The real cameras of the recordings passed at G = 0.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_Calib_BootMeasureSeq, Cam_LiveInit, Unused_Cam_FarStub_GainProbe
 ; Calls: Cam_ORegister_SAR_Search, Cam_PixelTestHelper
@@ -1496,6 +1680,8 @@ Cam_ExposureBandSelect::
     xor a                                         ; $485E
     ld [wCamGainSel], a                           ; $485F
 
+    ; One trial: reg 1 = G (N = 0, VH = 00), C = $0010, reg 7 = $05 (V = 5 = 2.5 V), reg 0 = $80, matrix $D5 (2.5 V);
+    ; then the offset search.
 jr_00a_4862:
     ld a, $02                                     ; $4862
     ld [wCamA000Shadow], a                        ; $4864
@@ -1506,7 +1692,7 @@ jr_00a_4862:
     ld a, $10                                     ; $4871
     ld [$a003], a                                 ; $4873
     ld a, $05                                     ; $4876
-    ld [$a004], a                                 ; $4878
+    ld [$a004], a                                 ; $4878  only the register: the shadow `wCamA004Shadow` keeps its old value (a quirk: the search's V steps start from the stale shadow, docs §18.4)
     ld a, $80                                     ; $487B
     ld [$a005], a                                 ; $487D
     ld [wCamA005Shadow], a                        ; $4880
@@ -1523,6 +1709,9 @@ jr_00a_488b:
     jr nz, jr_00a_488b                            ; $4890
 
     call Cam_ORegister_SAR_Search                 ; $4892
+
+    ; Capture again with the found offset O but Z = 00 (bit 7 cleared) and the matrix at $80 (1.5 V); the pixel test
+    ; with H = 9 decides.
     ld a, [wCamA005Shadow]                        ; $4895
     res 7, a                                      ; $4898
     ld [$a005], a                                 ; $489A
@@ -1546,27 +1735,29 @@ jr_00a_48a8:
     ld [$a000], a                                 ; $48B9
 
 jr_00a_48bc:
-    ld a, [$a000]                                 ; $48BC
+    ld a, [$a000]                                 ; $48BC  wait for the end of the capture: $A000 bit 0 = busy
     bit 0, a                                      ; $48BF
     jr nz, jr_00a_48bc                            ; $48C1
 
     ld a, $09                                     ; $48C3
     call Cam_PixelTestHelper                      ; $48C5
     or a                                          ; $48C8
-    jr nz, jr_00a_48d6                            ; $48C9
+    jr nz, jr_00a_48d6                            ; $48C9  passed: keep this gain
 
     ld a, [wCamGainSel]                           ; $48CB
     inc a                                         ; $48CE
     ld [wCamGainSel], a                           ; $48CF
-    cp $03                                        ; $48D2
+    cp $03                                        ; $48D2  after G = 2 fails, G = 3 is kept untested
     jr nz, jr_00a_4862                            ; $48D4
 
+    ; Commit G, then band 2's gain and the three reference bytes, by G.
 jr_00a_48d6:
     ld a, [wCamGainSel]                           ; $48D6
     ld [wCamGainCommitted], a                     ; $48D9
     or a                                          ; $48DC
     jr nz, jr_00a_48f7                            ; $48DD
 
+    ; G = 0: band 2's gain 4, slots 0, 4, 8.
     ld a, $04                                     ; $48DF
     ld [wCamGainAlt], a                           ; $48E1
     ld a, [wCamCalibVector]                       ; $48E4
@@ -1578,6 +1769,7 @@ jr_00a_48d6:
     ret                                           ; $48F6
 
 
+    ; G = 1: slots 1, 5, 8.
 jr_00a_48f7:
     cp $01                                        ; $48F7
     jr nz, jr_00a_4913                            ; $48F9
@@ -1593,6 +1785,7 @@ jr_00a_48f7:
     ret                                           ; $4912
 
 
+    ; G = 2: band 2's gain 5, slots 2, 6, 9.
 jr_00a_4913:
     cp $02                                        ; $4913
     jr nz, jr_00a_492f                            ; $4915
@@ -1608,6 +1801,7 @@ jr_00a_4913:
     ret                                           ; $492E
 
 
+    ; G = 3: band 2's gain 5, slots 3, 7, 9.
 jr_00a_492f:
     ld a, $05                                     ; $492F
     ld [wCamGainAlt], a                           ; $4931
@@ -1623,6 +1817,11 @@ jr_00a_492f:
 
 ; ================================================================================================================
 ; Cam_FullCalibration
+; The factory calibration (docs §6, §18.5), made in the dark with the lens covered: part 1, 12 offset searches at
+; the 12 operating points (`Cam_FactoryMeasure1`, test pixels in tile 8); part 2, 12 threshold scans
+; (`Cam_FactoryMeasure2`, tile 0) whose results are the 12-byte vector; then both SRAM copies written with their
+; checksums (`Cam_CommitVectorToSRAM`). 172 register loads on a real camera's bus, 537 captures in BGB.
+; Called by: `Cam_FarStub_FullCalibration` (far call from `Cam_FactoryCalibration`, STORE PLEASE WAIT).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FarStub_FullCalibration
 ; Calls: Cam_CommitVectorToSRAM, Cam_FactoryMeasure1, Cam_FactoryMeasure2
@@ -1648,6 +1847,12 @@ Cam_FullCalibration::
 
 ; ================================================================================================================
 ; Cam_FactoryMeasure1
+; Part 1 of the factory calibration and of the fast sanity check (docs §18.5): 12 offset searches with the matrix
+; flat at $80 (1.5 V), reg 7 = $03, at the 12 operating points: reg 1 = $20-$23 (H-edge, gains 0-3) at C = $0030;
+; $E0-$E3 (2-D edge, gains 0-3) at $0900; $E4, $E5 at $2000; $E8 at $3200; $0A (positive, 32 dB) at $8000. Each
+; point's V and O go to `wCamFactoryVo` (V at + 0..11, O at + 12..23), for part 2.
+; In: hScratchC:hScratchD = the address of the test pixels. Called by: `Cam_FullCalibration`,
+; `Cam_CalibSanityCheck_Measure` (and the unused stub `Unused_Cam_FarStub_FactoryMeasure1`).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_CalibSanityCheck_Measure, Cam_FullCalibration, Unused_Cam_FarStub_FactoryMeasure1
 ; Calls: Cam_ORegister_SAR_Search
@@ -1657,6 +1862,7 @@ Cam_FullCalibration::
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_FactoryMeasure1::
+    ; Matrix flat at $80 for all 12 searches.
     ld a, $10                                     ; $4961
     ld [rRAMB], a                                 ; $4963
     ld b, $80                                     ; $4966
@@ -1671,6 +1877,7 @@ jr_00a_496e:
     or e                                          ; $4972
     jr nz, jr_00a_496e                            ; $4973
 
+    ; Point 1: reg 1 = $20, C = $0030 (0.732 ms, the datasheet's minimum for the edge modes), reg 7 = $03.
     ld a, $02                                     ; $4975
     ld [wCamA000Shadow], a                        ; $4977
     ld a, $20                                     ; $497A
@@ -1688,10 +1895,12 @@ jr_00a_496e:
     call Cam_ORegister_SAR_Search                 ; $4999
     ld a, [wCamA004Shadow]                        ; $499C
     and $07                                       ; $499F
-    ld [wCamFactoryVo], a                         ; $49A1
+    ld [wCamFactoryVo], a                         ; $49A1  V of point 1
     ld a, [wCamA005Shadow]                        ; $49A4
     res 7, a                                      ; $49A7
-    ld [wCamFactoryVo + $c], a                    ; $49A9
+    ld [wCamFactoryVo + $c], a                    ; $49A9  O of point 1 (without Z)
+
+    ; Points 2-4: gains 1-3, same exposure.
     ld a, $21                                     ; $49AC
     ld [$a001], a                                 ; $49AE
     ld [wCamA001Shadow], a                        ; $49B1
@@ -1731,6 +1940,8 @@ jr_00a_496e:
     ld a, [wCamA005Shadow]                        ; $4A0D
     res 7, a                                      ; $4A10
     ld [wCamFactoryVo + $f], a                    ; $4A12
+
+    ; Points 5-8: 2-D edge mode (reg 1 = $E0-$E3), C = $0900 (35.2 ms).
     ld a, $e0                                     ; $4A15
     ld [$a001], a                                 ; $4A17
     ld [wCamA001Shadow], a                        ; $4A1A
@@ -1789,6 +2000,8 @@ jr_00a_496e:
     ld a, [wCamA005Shadow]                        ; $4AA8
     res 7, a                                      ; $4AAB
     ld [wCamFactoryVo + $13], a                   ; $4AAD
+
+    ; Points 9-10: 2-D edge mode at gains 4 and 5 (reg 1 = $E4, $E5), C = $2000 (125 ms).
     ld a, $e4                                     ; $4AB0
     ld [$a001], a                                 ; $4AB2
     ld [wCamA001Shadow], a                        ; $4AB5
@@ -1821,6 +2034,8 @@ jr_00a_496e:
     ld a, [wCamA005Shadow]                        ; $4AFD
     res 7, a                                      ; $4B00
     ld [wCamFactoryVo + $15], a                   ; $4B02
+
+    ; Point 11: 2-D edge mode at gain 8 (reg 1 = $E8, 26 dB), C = $3200 (195 ms).
     ld a, $e8                                     ; $4B05
     ld [$a001], a                                 ; $4B07
     ld [wCamA001Shadow], a                        ; $4B0A
@@ -1840,6 +2055,8 @@ jr_00a_496e:
     ld a, [wCamA005Shadow]                        ; $4B2F
     res 7, a                                      ; $4B32
     ld [wCamFactoryVo + $16], a                   ; $4B34
+
+    ; Point 12: positive mode at gain $0A (reg 1 = $0A, 32 dB), C = $8000 (500 ms).
     ld a, $0a                                     ; $4B37
     ld [$a001], a                                 ; $4B39
     ld [wCamA001Shadow], a                        ; $4B3C
@@ -1865,6 +2082,14 @@ jr_00a_496e:
 
 ; ================================================================================================================
 ; Cam_ORegister_SAR_Search
+; The offset search (docs §18.3): finds, for the registers and the matrix in place, the offset O (reg 0, Z = 10)
+; at which the pixel test flips, with a coarse Vref step if O alone cannot reach it. 1) O = +1 V ($BF): while the
+; test passes, V += 1 (up to 7); 2) if it failed at once, O = -1 V ($9F): while the test fails, V -= 1 (down to
+; 1); 3) `Cam_ORegister_SAR_Tail`: six captures of a sign-magnitude binary search from O = 0. Usually 8 captures.
+; In: reg 1, C, reg 7 and the matrix set by the caller; hScratchC:hScratchD = the test pixels. Out: the result in
+; reg 0 and `wCamA005Shadow`; V in `wCamA004Shadow` bits 2-0. Uses `hSarScratch` (= $FF once the +1 V test has
+; passed) and `hScratchB`.
+; Called by: `Cam_Calib_BootMeasureSeq` (5 searches), `Cam_ExposureBandSelect`, `Cam_FactoryMeasure1` (12).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_Calib_BootMeasureSeq, Cam_ExposureBandSelect, Cam_FactoryMeasure1
 ; Calls: Cam_PixelTestHelper
@@ -1878,6 +2103,8 @@ Cam_ORegister_SAR_Search::
     ld [rRAMB], a                                 ; $4B6C
     xor a                                         ; $4B6F
     ldh [hSarScratch], a                          ; $4B70
+
+    ; Step 1: O = +1 V ($BF = Z 10, O $3F).
     ld a, $bf                                     ; $4B72
     ld [wCamA005Shadow], a                        ; $4B74
     ld [$a005], a                                 ; $4B77
@@ -1885,7 +2112,7 @@ Cam_ORegister_SAR_Search::
 jr_00a_4b7a:
     ld a, [wCamA000Shadow]                        ; $4B7A
     set 0, a                                      ; $4B7D
-    ld [$a000], a                                 ; $4B7F
+    ld [$a000], a                                 ; $4B7F  capture start: $A000 = $02 | 1
 
 jr_00a_4b82:
     ld a, [$a000]                                 ; $4B82
@@ -1895,8 +2122,10 @@ jr_00a_4b82:
     ld a, $09                                     ; $4B89
     call Cam_PixelTestHelper                      ; $4B8B
     or a                                          ; $4B8E
-    jr z, jr_00a_4baf                             ; $4B8F
+    jr z, jr_00a_4baf                             ; $4B8F  fails: no V step needed upwards
 
+    ; Passes (at least 9 of the 12 pixels still below the threshold even with the maximum lift): V + 1 (reg 7 bits
+    ; 2-0), capture again; at V = 7 go to the binary search.
     ld a, $ff                                     ; $4B91
     ldh [hSarScratch], a                          ; $4B93
     ld a, [wCamA004Shadow]                        ; $4B95
@@ -1915,11 +2144,13 @@ jr_00a_4b82:
 
     jr jr_00a_4b7a                                ; $4BAD
 
+    ; Failed after V had been raised: the binary search. Failed at once: step 2.
 jr_00a_4baf:
     ldh a, [hSarScratch]                          ; $4BAF
     cp $ff                                        ; $4BB1
     jr z, Cam_ORegister_SAR_Tail                  ; $4BB3
 
+    ; Step 2: O = -1 V ($9F = Z 10, O $1F).
     ld a, $9f                                     ; $4BB5
     ld [wCamA005Shadow], a                        ; $4BB7
     ld [$a005], a                                 ; $4BBA
@@ -1937,8 +2168,9 @@ jr_00a_4bc5:
     ld a, $09                                     ; $4BCC
     call Cam_PixelTestHelper                      ; $4BCE
     or a                                          ; $4BD1
-    jr nz, Cam_ORegister_SAR_Tail                 ; $4BD2
+    jr nz, Cam_ORegister_SAR_Tail                 ; $4BD2  passes: go to the binary search
 
+    ; Fails even at -1 V: V - 1, capture again, down to V = 1.
     ld a, [wCamA004Shadow]                        ; $4BD4
     ld b, a                                       ; $4BD7
     and $07                                       ; $4BD8
@@ -1956,6 +2188,11 @@ jr_00a_4bc5:
 
 ; ================================================================================================================
 ; Cam_ORegister_SAR_Tail
+; Step 3 of `Cam_ORegister_SAR_Search`: six captures from O = 0 ($A0); after each, the next reg 0 is
+; `Cam_ORegSAR_Table_Above`[O] when the pixel test passed and `Cam_ORegSAR_Table_Below`[O] when it failed (0A:7BA0
+; / 0A:7BE0): steps of 16, 8, 4, 2, 1 LSB of 32 mV around zero. The table entry after the sixth capture is the
+; result. Every step of the real recordings is one of the two entries: 35/35 at boot, 60/60 in calibration (docs
+; §18.3). Reached by jumps from `Cam_ORegister_SAR_Search`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_ORegister_SAR_Search
 ; Calls: Cam_PixelTestHelper
@@ -1968,7 +2205,7 @@ Cam_ORegister_SAR_Tail::
     ld a, $a0                                     ; $4BEC
     ld [wCamA005Shadow], a                        ; $4BEE
     ld [$a005], a                                 ; $4BF1
-    ld a, $06                                     ; $4BF4
+    ld a, $06                                     ; $4BF4  six captures
     ldh [hScratchB], a                            ; $4BF6
 
 jr_00a_4bf8:
@@ -1992,6 +2229,7 @@ jr_00a_4c00:
 jr_00a_4c14:
     ld hl, Cam_ORegSAR_Table_Below                ; $4C14
 
+    ; Next reg 0 = table[O], O = reg 0 bits 5-0.
 jr_00a_4c17:
     ld a, [wCamA005Shadow]                        ; $4C17
     and $3f                                       ; $4C1A
@@ -2016,6 +2254,14 @@ jr_00a_4c21:
 
 ; ================================================================================================================
 ; Cam_PixelTestHelper
+; The pixel test (docs §10 A, §18.3): counts the set bits 6-4 (columns 1-3) of four bytes of the last capture,
+; [DE], [DE+2], [DE+4], [DE+6] (plane 0 of rows 1-4 of one tile): 12 pixels, a one-bit comparator read-out of the
+; sensor under a flat matrix, not photometry. The tiles are in the first tile row of the frame, above the 112
+; lines of the photo.
+; In: A = H (9, or 8 in the second half of a threshold scan); hScratchC:hScratchD = the address ($A002 = tile 0 or
+; $A082 = tile 8). Out: A = 1 when the count >= H, else 0. Selects SRAM bank 0 for the read and RAM bank $10 again
+; before returning.
+; Called by: the offset search, the gain probe and the threshold scans.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_ExposureBandSelect, Cam_ORegister_SAR_Search, Cam_ORegister_SAR_Tail, Cam_ThresholdConverge,
 ;     Cam_ThresholdConverge_Up
@@ -2032,7 +2278,7 @@ Cam_PixelTestHelper::
     ldh a, [hScratchD]                            ; $4C38
     ld e, a                                       ; $4C3A
     ld b, $00                                     ; $4C3B
-    ld c, $04                                     ; $4C3D
+    ld c, $04                                     ; $4C3D  4 bytes, every second byte (plane 0)
 
 jr_00a_4c3f:
     ld a, [de]                                    ; $4C3F
@@ -2055,11 +2301,14 @@ jr_00a_4c4a:
 
 jr_00a_4c4f:
     bit 3, a                                      ; $4C4F
-    jr jr_00a_4c54                                ; $4C51
+    jr jr_00a_4c54                                ; $4C51  bit 3 is tested but always jumped over: 3 pixels per byte, not 4
 
 
 ; ================================================================================================================
 ; Unused_Cam_PixelTest_Bit3Count
+; Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it
+; always jumps (the test reads 12 pixels, not 16). Nothing calls or jumps here; kept as code tagged unused. Docs
+; §10 A.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -2095,6 +2344,13 @@ jr_00a_4c65:
 
 ; ================================================================================================================
 ; Cam_FactoryMeasure2
+; Part 2 of the factory calibration and of the fast sanity check (docs §18.5): 12 threshold scans
+; (`Cam_ThresholdConverge`) at C = $0010 with each point's V and O from part 1 (`wCamFactoryVo`); scan n's result
+; is byte n of the calibration vector (`wCamCalibVector`). Scans 1-4: H-edge mode, E = 0, gains 0-3; scans 5-11:
+; H-edge mode, E = 2 (reg 7 = V | $20), gains 0, 1, 2, 3, 4, 5, 8, with V and O of the 2-D points 5-11; scan 12:
+; positive mode at gain $0A. A vector byte is the flat threshold at which a black frame flips in that mode: a
+; reference level per mode.
+; In: hScratchC:hScratchD = the test pixels. Called by: `Cam_FullCalibration`, `Cam_CalibSanityCheck_Measure`.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_CalibSanityCheck_Measure, Cam_FullCalibration
 ; Calls: Cam_ThresholdConverge
@@ -2106,6 +2362,8 @@ jr_00a_4c65:
 Cam_FactoryMeasure2::
     ld a, $10                                     ; $4C6C
     ld [rRAMB], a                                 ; $4C6E
+
+    ; Scan 1: reg 1 = $20, C = $0010, V and O of point 1 (Z = 10).
     ld a, $02                                     ; $4C71
     ld [wCamA000Shadow], a                        ; $4C73
     ld a, $20                                     ; $4C76
@@ -2126,7 +2384,9 @@ Cam_FactoryMeasure2::
     ld [wCamA005Shadow], a                        ; $4C9E
     call Cam_ThresholdConverge                    ; $4CA1
     ldh a, [hDiffOrValue]                         ; $4CA4
-    ld [wCamCalibVector], a                       ; $4CA6
+    ld [wCamCalibVector], a                       ; $4CA6  vector slot 0
+
+    ; Scans 2-4: gains 1-3, E = 0.
     ld a, $21                                     ; $4CA9
     ld [$a001], a                                 ; $4CAB
     ld [wCamA001Shadow], a                        ; $4CAE
@@ -2166,6 +2426,8 @@ Cam_FactoryMeasure2::
     call Cam_ThresholdConverge                    ; $4D0D
     ldh a, [hDiffOrValue]                         ; $4D10
     ld [wCamCalibVector + $3], a                  ; $4D12
+
+    ; Scans 5-11: H-edge mode with E = 2 (reg 7 = V | $20), gains 0, 1, 2, 3, 4, 5, 8; V and O of points 5-11.
     ld a, $20                                     ; $4D15
     ld [$a001], a                                 ; $4D17
     ld [wCamA001Shadow], a                        ; $4D1A
@@ -2264,6 +2526,8 @@ Cam_FactoryMeasure2::
     call Cam_ThresholdConverge                    ; $4E17
     ldh a, [hDiffOrValue]                         ; $4E1A
     ld [wCamCalibVector + $a], a                  ; $4E1C
+
+    ; Scan 12: positive mode at gain $0A, V and O of point 12; vector slot 11.
     ld a, $0a                                     ; $4E1F
     ld [$a001], a                                 ; $4E21
     ld [wCamA001Shadow], a                        ; $4E24
@@ -2283,6 +2547,12 @@ Cam_FactoryMeasure2::
 
 ; ================================================================================================================
 ; Cam_ThresholdConverge
+; The threshold scan (docs §18.3): with the registers fixed, moves the flat matrix value t one step per capture to
+; find the level between the 8th and 9th of the 12 test pixels. From t = $80: if the test (H = 9) fails,
+; `Cam_ThresholdConverge_Up` raises t until it passes; if it passes, t goes down until it fails. That gives t1; t
+; then goes on down until the test with H = 8 fails (t2). Result (t1 + t2) / 2. A scan lasts about $81 - result
+; captures when the result is below $80.
+; Out: `hDiffOrValue` = the result; `hPrevOrSign` = t1. Called by: `Cam_FactoryMeasure2` (12 scans).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FactoryMeasure2
 ; Calls: Cam_PixelTestHelper
@@ -2318,8 +2588,9 @@ jr_00a_4e5e:
     ld a, $09                                     ; $4E65
     call Cam_PixelTestHelper                      ; $4E67
     and a                                         ; $4E6A
-    jp z, Cam_ThresholdConverge_Up                ; $4E6B
+    jp z, Cam_ThresholdConverge_Up                ; $4E6B  fails at $80: scan upwards
 
+    ; Passed at $80: t - 1 per capture while the H = 9 test passes (stops at 1).
 jr_00a_4e6e:
     ldh a, [hDiffOrValue]                         ; $4E6E
     dec a                                         ; $4E70
@@ -2354,10 +2625,12 @@ jr_00a_4e8f:
     and a                                         ; $4E9B
     jr nz, jr_00a_4e6e                            ; $4E9C
 
+    ; t1 = the first t that failed.
 jr_00a_4e9e:
     ldh a, [hDiffOrValue]                         ; $4E9E
     ldh [hPrevOrSign], a                          ; $4EA0
 
+    ; t - 1 per capture while the H = 8 test passes (stops at 0).
 jr_00a_4ea2:
     ldh a, [hDiffOrValue]                         ; $4EA2
     dec a                                         ; $4EA4
@@ -2391,6 +2664,7 @@ jr_00a_4ec1:
     and a                                         ; $4ECD
     jr nz, jr_00a_4ea2                            ; $4ECE
 
+    ; Result = (t1 + t2) / 2.
 jr_00a_4ed0:
     ldh a, [hDiffOrValue]                         ; $4ED0
     ld c, a                                       ; $4ED2
@@ -2409,6 +2683,9 @@ jr_00a_4ed0:
 
 ; ================================================================================================================
 ; Cam_ThresholdConverge_Up
+; The upward half of `Cam_ThresholdConverge`, when the test failed at $80: t + 1 per capture until the H = 9 test
+; passes (or t = $FF) = t1, then t - 1 per capture while the H = 8 test passes = t2; result (t1 + t2) / 2 in
+; `hDiffOrValue`. Docs §18.3.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_ThresholdConverge
 ; Calls: Cam_PixelTestHelper
@@ -2451,6 +2728,7 @@ jr_00a_4f04:
     and a                                         ; $4F10
     jr z, Cam_ThresholdConverge_Up                ; $4F11
 
+    ; t1 = the first t that passed; then down while H = 8 passes.
 jr_00a_4f13:
     ldh a, [hDiffOrValue]                         ; $4F13
     ldh [hPrevOrSign], a                          ; $4F15
@@ -2488,6 +2766,7 @@ jr_00a_4f36:
     and a                                         ; $4F42
     jr nz, jr_00a_4f17                            ; $4F43
 
+    ; Result = (t1 + t2) / 2.
 jr_00a_4f45:
     ldh a, [hDiffOrValue]                         ; $4F45
     ld c, a                                       ; $4F47
@@ -2506,6 +2785,10 @@ jr_00a_4f45:
 
 ; ================================================================================================================
 ; Cam_CommitVectorToSRAM
+; The end of the factory calibration: writes `wCamCalibVector` (12 bytes) with its two checksum bytes (sum + $0D,
+; xor + $23) to the primary record ($AFF2, RAM bank 2) and to the echo ($BFF2, RAM bank 8), SRAM writes enabled
+; for the copy. The tolerance bytes $AFF0-$AFF1 before the record are not written. Docs §6, §3.3.
+; Called by: `Cam_FullCalibration`.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FullCalibration
 ; Reads: hScratchA, hScratchB
@@ -2517,6 +2800,8 @@ jr_00a_4f45:
 Cam_CommitVectorToSRAM::
     ld a, $0a                                     ; $4F58
     ld [rRAMG], a                                 ; $4F5A
+
+    ; The primary copy, bank 2: the bytes and their running sum (B) and xor (C).
     ld a, $02                                     ; $4F5D
     ld [rRAMB], a                                 ; $4F5F
     ld hl, $aff2                                  ; $4F62
@@ -2541,12 +2826,15 @@ jr_00a_4f70:
     ldh [hScratchA], a                            ; $4F7E
     jr nz, jr_00a_4f70                            ; $4F80
 
+    ; Its checksum bytes.
     ld a, b                                       ; $4F82
     add $0d                                       ; $4F83
     ld [hl+], a                                   ; $4F85
     ld a, c                                       ; $4F86
     add $23                                       ; $4F87
     ld [hl], a                                    ; $4F89
+
+    ; The echo, bank 8, the same way.
     ld a, $08                                     ; $4F8A
     ld [rRAMB], a                                 ; $4F8C
     ld hl, $bff2                                  ; $4F8F
@@ -2585,6 +2873,15 @@ jr_00a_4f9d:
 
 ; ================================================================================================================
 ; Cam_PopcountSampleLoop
+; The exposure metering of the live view (docs §10 B): 168 reads of one 8-pixel tile row each, sparse and centre-
+; weighted. Loop 1: 10 passes of 12 reads inside x 16-119, y 24-103 (120 reads), its sum doubled; loop 2: 6 passes
+; of 8 reads inside the central box x 32-95, y 40-87 (48 reads), added once. So BC = 2 S1 + S2, at most 6,912; the
+; larger, the darker the picture. The pattern is one tile right of centre (centroid x 68.6 against 63.5), and
+; every second pass of loop 1 starts on an odd address, so half of its reads pair plane 1 of a row with plane 0 of
+; the next; both are what the ROM does (the developers' reasons are not known).
+; In: DE = $A320 (loop 1's first read), BC = 0, SRAM bank 0 selected. Out: BC = the sum. Uses `hScratchA` as the
+; pass counter.
+; Called by: `Cam_MainDispatch`. Checked in BGB: the 168 addresses of every dispatch, and the sum of a real frame.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_MainDispatch
 ; Calls: Cam_PopcountSampleLoop_inner
@@ -2594,6 +2891,7 @@ jr_00a_4f9d:
 ; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic
 ; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_PopcountSampleLoop::
+    ; Loop 1: 10 passes; in each, 12 reads stepping +22 or +6 bytes (a read takes 2 bytes, then +20 or +4).
     ld a, $0a                                     ; $4FBD
     ldh [hScratchA], a                            ; $4FBF
 
@@ -2654,6 +2952,9 @@ jr_00a_4fc1:
     ld d, h                                       ; $5022
     ld e, l                                       ; $5023
     call Cam_PopcountSampleLoop_inner             ; $5024
+
+    ; Next pass: + $4F after the last read (a step of $103 from the pass's first read: one tile row down, + 3 rows
+    ; inside the tile, odd every second pass).
     ld hl, $004f                                  ; $5027
     add hl, de                                    ; $502A
     ld d, h                                       ; $502B
@@ -2665,6 +2966,7 @@ jr_00a_4fc1:
     ldh [hScratchA], a                            ; $5032
     jr jr_00a_4fc1                                ; $5034
 
+    ; Double the sum of loop 1, then loop 2: 6 passes of 8 reads from $A540.
 jr_00a_5036:
     sla c                                         ; $5036
     rl b                                          ; $5038
@@ -2709,7 +3011,7 @@ jr_00a_5041:
     ld d, h                                       ; $507E
     ld e, l                                       ; $507F
     call Cam_PopcountSampleLoop_inner             ; $5080
-    ld hl, $0084                                  ; $5083
+    ld hl, $0084                                  ; $5083  next pass of loop 2
     add hl, de                                    ; $5086
     ld d, h                                       ; $5087
     ld e, l                                       ; $5088
@@ -2723,6 +3025,9 @@ jr_00a_5041:
 
 ; ================================================================================================================
 ; Cam_PopcountSampleLoop_inner
+; One metering read: BC += popcount(plane 0) + 2 x popcount(plane 1) of the tile row at DE, the sum of the 2-bit
+; values of its 8 pixels, through the 256-byte popcount table `Cam_PopcountTable256` (page-aligned).
+; In: DE = the row's first byte; Out: DE + 2. Docs §10 B, §5.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_PopcountSampleLoop
 ; ================================================================================================================
@@ -2743,7 +3048,7 @@ Cam_PopcountSampleLoop_inner::
     inc de                                        ; $509F
     ld l, a                                       ; $50A0
     ld l, [hl]                                    ; $50A1
-    sla l                                         ; $50A2
+    sla l                                         ; $50A2  plane 1 counts double
     ld h, $00                                     ; $50A4
     add hl, bc                                    ; $50A6
     ld b, h                                       ; $50A7
@@ -2754,6 +3059,10 @@ Cam_PopcountSampleLoop_inner::
 
 ; ================================================================================================================
 ; Cam_LiveInit
+; Sets up the live view at boot (docs §18.4, §18.6): runs the gain probe once more, then starts in band 2 (reg 1 =
+; `wCamGainAlt` | $E0, 2-D edge mode) with C = $1000 (62.5 ms), band 2's V and O from the boot searches,
+; BRIGHTNESS setpoint 84, dither variant 1 (Bayer) and CONTRAST row 8, and builds the dither matrix.
+; Called by: `Cam_FarStub_LiveInit` (far call from `Cam_BootSelfTest_Entry`).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FarStub_LiveInit
 ; Calls: Cam_BuildDitherMatrix, Cam_ExposureBandSelect
@@ -2765,6 +3074,8 @@ Cam_PopcountSampleLoop_inner::
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_LiveInit::
     call Cam_ExposureBandSelect                   ; $50AA
+
+    ; Band 2 registers.
     ld a, $10                                     ; $50AD
     ld [rRAMB], a                                 ; $50AF
     ld a, $02                                     ; $50B2
@@ -2787,6 +3098,8 @@ Cam_LiveInit::
     set 7, a                                      ; $50E0
     ld [$a005], a                                 ; $50E2
     ld [wCamA005Shadow], a                        ; $50E5
+
+    ; The live-view defaults: setpoint 84, dither variant 1, CONTRAST row 8; then the matrix for band 2.
     ld a, $54                                     ; $50E8
     ld [wCamBrightnessSetpoint], a                ; $50EA
     ld a, $01                                     ; $50ED
@@ -2803,6 +3116,9 @@ Cam_LiveInit::
 
 ; ================================================================================================================
 ; Cam_CopyTileRows
+; Copies B pages of 256 bytes from HL to DE (an unrolled loop of 256 byte copies per page; E wraps, D steps). In:
+; HL = source, DE = destination (page-aligned), B = pages (16 tiles each). Used by the plain and partial copies of
+; the effect slots: `Fx00_Copy` copies the 14 pages of the photo.
 ; -- cross-references, generated from the code --
 ; Called by: Fx00_Copy, Fx0F_CopyTopHalf, Fx10_CopyBottomHalf, Fx13_CopyTop10Rows, Fx14_CopyBottom4Rows,
 ;     Fx15_CopyTop4Rows, Fx16_CopyBottom10Rows
@@ -2824,6 +3140,11 @@ Cam_CopyTileRows::
 
 ; ================================================================================================================
 ; Cam_DispatchEffect
+; Runs one of the 96 image effects of the SHOOT modes (docs §16.28): jumps to entry A of `Cam_EffectJumpTbl` with
+; SRAM bank 0 selected (the photo). In: A = the slot 0-95 (the variant of `wShootVariant` and the phase
+; `wShootPhase`, through the table Shoot_CallVariantHandler_Tbl60DB (Japanese ROM); bit 5 adds the left-right
+; flip, bit 6 the upside-down flip of the Up option). Out: as the effect. Called by: `Cam_FarStub_DispatchEffect`
+; (far call from `Shoot_SetupCapture`).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FarStub_DispatchEffect
 ; ================================================================================================================
@@ -2954,6 +3275,10 @@ Cam_EffectJumpTbl::
 
 ; ================================================================================================================
 ; Fx00_Copy
+; Effect slot $00 (docs §16.28): plain copy of the photo. Selected by `wShootVariant` / phase: $00-$02 (shot,
+; self-timer, interval) and $13, $14 (panorama), every phase; the first photo of each montage layout.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_CopyTileRows
 ; Takes the address of: wPhotoImage
@@ -2973,6 +3298,10 @@ Fx00_Copy::
 
 ; ================================================================================================================
 ; Fx01_MirrorRtoL
+; Effect slot $01 (docs §16.28): left half of the picture = right half of the photo mirrored. Selected by
+; `wShootVariant` / phase: $03 (lens 1), all.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -3045,6 +3374,10 @@ jr_00a_5521:
 
 ; ================================================================================================================
 ; Fx02_MirrorLtoR
+; Effect slot $02 (docs §16.28): right half of the picture = left half of the photo mirrored. Selected by
+; `wShootVariant` / phase: $04 (lens 2).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -3118,6 +3451,10 @@ jr_00a_5569:
 
 ; ================================================================================================================
 ; Fx03_MirrorBtoT
+; Effect slot $03 (docs §16.28): top half of the picture = bottom half of the photo flipped upside down. Selected
+; by `wShootVariant` / phase: $05 (lens 3).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -3185,6 +3522,10 @@ jr_00a_55ac:
 
 ; ================================================================================================================
 ; Fx04_MirrorTtoB
+; Effect slot $04 (docs §16.28): bottom half of the picture = top half of the photo flipped upside down. Selected
+; by `wShootVariant` / phase: $06 (lens 4).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -3252,6 +3593,10 @@ jr_00a_55ef:
 
 ; ================================================================================================================
 ; Fx05_StretchV2x
+; Effect slot $05 (docs §16.28): the middle band of the photo stretched to double height. Selected by
+; `wShootVariant` / phase: $07 (lens 5).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -3338,6 +3683,10 @@ jr_00a_5648:
 
 ; ================================================================================================================
 ; Fx06_StretchH2x
+; Effect slot $06 (docs §16.28): the middle columns of the photo stretched to double width. Selected by
+; `wShootVariant` / phase: $08 (lens 6).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -3405,6 +3754,10 @@ jr_00a_5689:
 
 ; ================================================================================================================
 ; Fx07_Zoom2x
+; Effect slot $07 (docs §16.28): the centre of the photo magnified x2 (both axes). Selected by `wShootVariant` /
+; phase: $09 (lens 7).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Takes the address of: wPhotoImage
@@ -3422,6 +3775,8 @@ Fx07_Zoom2x::
 
 ; ================================================================================================================
 ; Fx07_Zoom2x_PassTop
+; The pass loop of Fx07_Zoom2x: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and falls
+; into its group loop.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx07_Zoom2x_GroupTop
 ; Writes: hScratchB
@@ -3435,6 +3790,8 @@ Fx07_Zoom2x_PassTop::
 
 ; ================================================================================================================
 ; Fx07_Zoom2x_GroupTop
+; The group loop of Fx07_Zoom2x: sets the column counter `hScratchD` = 4 and transforms the next source bytes into
+; the work buffer; reached by fall-through and by the loop's jumps back.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -3573,6 +3930,10 @@ jr_00a_572d:
 
 ; ================================================================================================================
 ; Fx08_Reduce2xTile2x2
+; Effect slot $08 (docs §16.28): the photo reduced to half size (every second pixel and row) and tiled 2 x 2.
+; Selected by `wShootVariant` / phase: $0A (lens 8).
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Takes the address of: wPhotoImage
@@ -3591,6 +3952,8 @@ Fx08_Reduce2xTile2x2::
 
 ; ================================================================================================================
 ; Fx08_Reduce2xTile2x2_PassTop
+; The pass loop of Fx08_Reduce2xTile2x2: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and
+; falls into its group loop.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx08_Reduce2xTile2x2_GroupTop
 ; Writes: hScratchB
@@ -3604,6 +3967,8 @@ Fx08_Reduce2xTile2x2_PassTop::
 
 ; ================================================================================================================
 ; Fx08_Reduce2xTile2x2_GroupTop
+; The group loop of Fx08_Reduce2xTile2x2: sets the column counter `hScratchD` = 4 and transforms the next source
+; bytes into the work buffer; reached by fall-through and by the loop's jumps back.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchC, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchC, hScratchD
@@ -3808,6 +4173,12 @@ jr_00a_582a:
 
 ; ================================================================================================================
 ; Fx09_Reduce2xQuadTL
+; Effect slot $09 (docs §16.28): the photo reduced to half size (every second pixel and row) into the TL quadrant
+; (56 of 224 tiles; the rest of the buffer is left alone). Selected by `wShootVariant` / phase: $0B (lens 9) and
+; $15 (Game Face), phases 0-3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -3824,6 +4195,11 @@ Fx09_Reduce2xQuadTL::
 
 ; ================================================================================================================
 ; Fx0A_Reduce2xQuadTR
+; Effect slot $0A (docs §16.28): the photo reduced to half size (every second pixel and row) into the TR quadrant
+; (56 of 224 tiles; the rest of the buffer is left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -3840,6 +4216,11 @@ Fx0A_Reduce2xQuadTR::
 
 ; ================================================================================================================
 ; Fx0B_Reduce2xQuadBL
+; Effect slot $0B (docs §16.28): the photo reduced to half size (every second pixel and row) into the BL quadrant
+; (56 of 224 tiles; the rest of the buffer is left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wEffRegionRow7
 ; Listed in: Cam_EffectJumpTbl
@@ -3856,6 +4237,12 @@ Fx0B_Reduce2xQuadBL::
 
 ; ================================================================================================================
 ; Fx0C_Reduce2xQuadBR
+; Effect slot $0C (docs §16.28): the photo reduced to half size (every second pixel and row) into the BR quadrant
+; (56 of 224 tiles; the rest of the buffer is left alone). Selected by `wShootVariant` / phase: $0B (lens 9) and
+; $15 (Game Face), phases 0-3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wEffRegionRow7Right
 ; Listed in: Cam_EffectJumpTbl
@@ -3872,6 +4259,11 @@ Fx0C_Reduce2xQuadBR::
 
 ; ================================================================================================================
 ; Fx0D_CopyLeftHalf
+; Effect slot $0D (docs §16.28): copy of part of the photo (LeftHalf) (112 of 224 tiles; the rest of the buffer is
+; left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB
 ; Writes: hScratchA, hScratchB
@@ -3921,6 +4313,11 @@ jr_00a_589a:
 
 ; ================================================================================================================
 ; Fx0E_CopyRightHalf
+; Effect slot $0E (docs §16.28): copy of part of the photo (RightHalf) (112 of 224 tiles; the rest of the buffer
+; is left alone). Selected by `wShootVariant` / phase: $0C, phases 1, 3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB
 ; Writes: hScratchA, hScratchB
@@ -3969,6 +4366,11 @@ jr_00a_58f1:
 
 ; ================================================================================================================
 ; Fx0F_CopyTopHalf
+; Effect slot $0F (docs §16.28): copy of part of the photo (TopHalf) (112 of 224 tiles; the rest of the buffer is
+; left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_CopyTileRows
 ; Takes the address of: wPhotoImage
@@ -3988,6 +4390,11 @@ Fx0F_CopyTopHalf::
 
 ; ================================================================================================================
 ; Fx10_CopyBottomHalf
+; Effect slot $10 (docs §16.28): copy of part of the photo (BottomHalf) (112 of 224 tiles; the rest of the buffer
+; is left alone). Selected by `wShootVariant` / phase: $0D phases 1, 3; $0F phase 2.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx12_CopyQuads_TR_BL_BR
 ; Calls: Cam_CopyTileRows
@@ -4008,6 +4415,11 @@ Fx10_CopyBottomHalf::
 
 ; ================================================================================================================
 ; Fx11_CopyQuads_TR_BL
+; Effect slot $11 (docs §16.28): copy of part of the photo (Quads TR BL) (112 of 224 tiles; the rest of the buffer
+; is left alone). Selected by `wShootVariant` / phase: $0E phases 1, 3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -4068,6 +4480,11 @@ jr_00a_5964:
 
 ; ================================================================================================================
 ; Fx12_CopyQuads_TR_BL_BR
+; Effect slot $12 (docs §16.28): copy of part of the photo (Quads TR BL BR) (168 of 224 tiles; the rest of the
+; buffer is left alone). Selected by `wShootVariant` / phase: $0F phase 1.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -4103,6 +4520,11 @@ jr_00a_59ab:
 
 ; ================================================================================================================
 ; Fx13_CopyTop10Rows
+; Effect slot $13 (docs §16.28): copy of part of the photo (Top10Rows) (160 of 224 tiles; the rest of the buffer
+; is left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_CopyTileRows
 ; Takes the address of: wPhotoImage
@@ -4122,6 +4544,11 @@ Fx13_CopyTop10Rows::
 
 ; ================================================================================================================
 ; Fx14_CopyBottom4Rows
+; Effect slot $14 (docs §16.28): copy of part of the photo (Bottom4Rows) (64 of 224 tiles; the rest of the buffer
+; is left alone). Selected by `wShootVariant` / phase: $10 phases 1, 3; $11 phase 2.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_CopyTileRows
 ; Takes the address of: wEffRegionRow10
@@ -4141,6 +4568,11 @@ Fx14_CopyBottom4Rows::
 
 ; ================================================================================================================
 ; Fx15_CopyTop4Rows
+; Effect slot $15 (docs §16.28): copy of part of the photo (Top4Rows) (64 of 224 tiles; the rest of the buffer is
+; left alone). Never selected by the game.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_CopyTileRows
 ; Takes the address of: wPhotoImage
@@ -4160,6 +4592,11 @@ Fx15_CopyTop4Rows::
 
 ; ================================================================================================================
 ; Fx16_CopyBottom10Rows
+; Effect slot $16 (docs §16.28): copy of part of the photo (Bottom10Rows) (160 of 224 tiles; the rest of the
+; buffer is left alone). Selected by `wShootVariant` / phase: $11 phase 1.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_CopyTileRows
 ; Takes the address of: wEffRegionRow4
@@ -4179,6 +4616,11 @@ Fx16_CopyBottom10Rows::
 
 ; ================================================================================================================
 ; Fx17_CopyWindow
+; Effect slot $17 (docs §16.28): copy of part of the photo (Window) (80 of 224 tiles; the rest of the buffer is
+; left alone). Selected by `wShootVariant` / phase: $12 phases 1, 3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB
 ; Writes: hScratchA, hScratchB
@@ -4228,6 +4670,11 @@ jr_00a_5a60:
 
 ; ================================================================================================================
 ; Fx18_CopyQuadBR
+; Effect slot $18 (docs §16.28): copy of part of the photo (QuadBR) (56 of 224 tiles; the rest of the buffer is
+; left alone). Selected by `wShootVariant` / phase: $0F phase 3.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wEffRegionRow7Right
 ; Listed in: Cam_EffectJumpTbl
@@ -4263,6 +4710,7 @@ jr_00a_5a7a:
 
 ; ================================================================================================================
 ; Fx19_Nop
+; Effect slot $19: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -4274,6 +4722,7 @@ Fx19_Nop::
 
 ; ================================================================================================================
 ; Fx1A_Nop
+; Effect slot $1A: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -4285,6 +4734,7 @@ Fx1A_Nop::
 
 ; ================================================================================================================
 ; Fx1B_Nop
+; Effect slot $1B: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -4296,6 +4746,7 @@ Fx1B_Nop::
 
 ; ================================================================================================================
 ; Fx1C_Nop
+; Effect slot $1C: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -4307,6 +4758,7 @@ Fx1C_Nop::
 
 ; ================================================================================================================
 ; Fx1D_Nop
+; Effect slot $1D: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -4318,6 +4770,7 @@ Fx1D_Nop::
 
 ; ================================================================================================================
 ; Fx1E_Nop
+; Effect slot $1E: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -4329,6 +4782,7 @@ Fx1E_Nop::
 
 ; ================================================================================================================
 ; Fx1F_Nop
+; Effect slot $1F: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -4340,6 +4794,10 @@ Fx1F_Nop::
 
 ; ================================================================================================================
 ; Fx20_FlipH
+; Effect slot $20 (docs §16.28): the photo flipped left-right. Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Takes the address of: wPhotoImage
@@ -4358,6 +4816,8 @@ Fx20_FlipH::
 
 ; ================================================================================================================
 ; Fx20_FlipH_PassTop
+; The pass loop of Fx20_FlipH: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and falls
+; into its group loop.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx20_FlipH_GroupTop
 ; Writes: hScratchB
@@ -4371,6 +4831,8 @@ Fx20_FlipH_PassTop::
 
 ; ================================================================================================================
 ; Fx20_FlipH_GroupTop
+; The group loop of Fx20_FlipH: sets the column counter `hScratchD` = 4 and transforms the next source bytes into
+; the work buffer; reached by fall-through and by the loop's jumps back.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB
 ; Writes: hScratchA, hScratchB
@@ -4484,6 +4946,11 @@ jr_00a_5b2b:
 
 ; ================================================================================================================
 ; Fx23_MirrorBtoT_OnFlipH
+; Effect slot $23 (docs §16.28): top half of the picture = bottom half of the photo flipped upside down, = slot 03
+; applied to the photo flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`:
+; $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -4561,6 +5028,11 @@ jr_00a_5b78:
 
 ; ================================================================================================================
 ; Fx24_MirrorTtoB_OnFlipH
+; Effect slot $24 (docs §16.28): bottom half of the picture = top half of the photo flipped upside down, = slot 04
+; applied to the photo flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`:
+; $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -4638,6 +5110,11 @@ jr_00a_5bc7:
 
 ; ================================================================================================================
 ; Fx25_StretchV2x_OnFlipH
+; Effect slot $25 (docs §16.28): the middle band of the photo stretched to double height, = slot 05 applied to the
+; photo flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40 added
+; to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -4738,6 +5215,11 @@ jr_00a_5c2e:
 
 ; ================================================================================================================
 ; Fx26_StretchH2x_OnFlipH
+; Effect slot $26 (docs §16.28): the middle columns of the photo stretched to double width, = slot 06 applied to
+; the photo flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -4806,6 +5288,11 @@ jr_00a_5c72:
 
 ; ================================================================================================================
 ; Fx27_Zoom2x_OnFlipH
+; Effect slot $27 (docs §16.28): the centre of the photo magnified x2 (both axes), = slot 07 applied to the photo
+; flipped left-right. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40 added to the
+; slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Takes the address of: wPhotoImage
@@ -4823,6 +5310,8 @@ Fx27_Zoom2x_OnFlipH::
 
 ; ================================================================================================================
 ; Fx27_Zoom2x_OnFlipH_PassTop
+; The pass loop of Fx27_Zoom2x_OnFlipH: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and
+; falls into its group loop.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx27_Zoom2x_OnFlipH_GroupTop
 ; Writes: hScratchB
@@ -4836,6 +5325,8 @@ Fx27_Zoom2x_OnFlipH_PassTop::
 
 ; ================================================================================================================
 ; Fx27_Zoom2x_OnFlipH_GroupTop
+; The group loop of Fx27_Zoom2x_OnFlipH: sets the column counter `hScratchD` = 4 and transforms the next source
+; bytes into the work buffer; reached by fall-through and by the loop's jumps back.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -4974,6 +5465,11 @@ jr_00a_5d18:
 
 ; ================================================================================================================
 ; Fx28_Reduce2xTile2x2_FlipH
+; Effect slot $28 (docs §16.28): the photo reduced to half size (every second pixel and row) and tiled 2 x 2, =
+; slot 08 with its picture flipped left-right. Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Takes the address of: wPhotoImage
@@ -4992,6 +5488,8 @@ Fx28_Reduce2xTile2x2_FlipH::
 
 ; ================================================================================================================
 ; Fx28_Reduce2xTile2x2_FlipH_PassTop
+; The pass loop of Fx28_Reduce2xTile2x2_FlipH: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile
+; row) and falls into its group loop.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx28_Reduce2xTile2x2_FlipH_GroupTop
 ; Writes: hScratchB
@@ -5005,6 +5503,8 @@ Fx28_Reduce2xTile2x2_FlipH_PassTop::
 
 ; ================================================================================================================
 ; Fx28_Reduce2xTile2x2_FlipH_GroupTop
+; The group loop of Fx28_Reduce2xTile2x2_FlipH: sets the column counter `hScratchD` = 4 and transforms the next
+; source bytes into the work buffer; reached by fall-through and by the loop's jumps back.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchC, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchC, hScratchD
@@ -5210,6 +5710,13 @@ jr_00a_5e19:
 
 ; ================================================================================================================
 ; Fx29_Reduce2xQuadTL_FlipH
+; Effect slot $29 (docs §16.28): the photo reduced to half size (every second pixel and row) into the TL quadrant,
+; = slot 09 with its picture flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest
+; of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -5225,6 +5732,13 @@ Fx29_Reduce2xQuadTL_FlipH::
 
 ; ================================================================================================================
 ; Fx2A_Reduce2xQuadTR_FlipH
+; Effect slot $2A (docs §16.28): the photo reduced to half size (every second pixel and row) into the TR quadrant,
+; = slot 0A with its picture flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest
+; of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -5240,6 +5754,13 @@ Fx2A_Reduce2xQuadTR_FlipH::
 
 ; ================================================================================================================
 ; Fx2B_Reduce2xQuadBL_FlipH
+; Effect slot $2B (docs §16.28): the photo reduced to half size (every second pixel and row) into the BL quadrant,
+; = slot 0B with its picture flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest
+; of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -5255,6 +5776,13 @@ Fx2B_Reduce2xQuadBL_FlipH::
 
 ; ================================================================================================================
 ; Fx2C_Reduce2xQuadBR_FlipH
+; Effect slot $2C (docs §16.28): the photo reduced to half size (every second pixel and row) into the BR quadrant,
+; = slot 0C with its picture flipped left-right inside the part of the buffer it writes (56 of 224 tiles; the rest
+; of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -5270,6 +5798,12 @@ Fx2C_Reduce2xQuadBR_FlipH::
 
 ; ================================================================================================================
 ; Fx2D_CopyLeftHalf_OnFlipH
+; Effect slot $2D (docs §16.28): copy of part of the photo (LeftHalf), = slot 0D applied to the photo flipped
+; left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -5334,6 +5868,12 @@ jr_00a_5e72:
 
 ; ================================================================================================================
 ; Fx2E_CopyRightHalf_OnFlipH
+; Effect slot $2E (docs §16.28): copy of part of the photo (RightHalf), = slot 0E applied to the photo flipped
+; left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -5399,6 +5939,12 @@ jr_00a_5eb1:
 
 ; ================================================================================================================
 ; Fx2F_CopyTopHalf_OnFlipH
+; Effect slot $2F (docs §16.28): copy of part of the photo (TopHalf), = slot 0F applied to the photo flipped left-
+; right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -5463,6 +6009,12 @@ jr_00a_5ef1:
 
 ; ================================================================================================================
 ; Fx30_CopyBottomHalf_OnFlipH
+; Effect slot $30 (docs §16.28): copy of part of the photo (BottomHalf), = slot 10 applied to the photo flipped
+; left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -5526,6 +6078,12 @@ jr_00a_5f2e:
 
 ; ================================================================================================================
 ; Fx31_CopyQuads_TR_BL_OnFlipH
+; Effect slot $31 (docs §16.28): copy of part of the photo (Quads TR BL), = slot 11 applied to the photo flipped
+; left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -5643,6 +6201,12 @@ jr_00a_5fac:
 
 ; ================================================================================================================
 ; Fx32_CopyQuads_TR_BL_BR_OnFlipH
+; Effect slot $32 (docs §16.28): copy of part of the photo (Quads TR BL BR), = slot 12 applied to the photo
+; flipped left-right (168 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the
+; option cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -5759,6 +6323,12 @@ jr_00a_602c:
 
 ; ================================================================================================================
 ; Fx33_CopyTop10Rows_OnFlipH
+; Effect slot $33 (docs §16.28): copy of part of the photo (Top10Rows), = slot 13 applied to the photo flipped
+; left-right (160 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -5822,6 +6392,12 @@ jr_00a_6069:
 
 ; ================================================================================================================
 ; Fx34_CopyBottom4Rows_OnFlipH
+; Effect slot $34 (docs §16.28): copy of part of the photo (Bottom4Rows), = slot 14 applied to the photo flipped
+; left-right (64 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -5885,6 +6461,12 @@ jr_00a_60a6:
 
 ; ================================================================================================================
 ; Fx35_CopyTop4Rows_OnFlipH
+; Effect slot $35 (docs §16.28): copy of part of the photo (Top4Rows), = slot 15 applied to the photo flipped
+; left-right (64 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -5949,6 +6531,12 @@ jr_00a_60e3:
 
 ; ================================================================================================================
 ; Fx36_CopyBottom10Rows_OnFlipH
+; Effect slot $36 (docs §16.28): copy of part of the photo (Bottom10Rows), = slot 16 applied to the photo flipped
+; left-right (160 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -6012,6 +6600,12 @@ jr_00a_6120:
 
 ; ================================================================================================================
 ; Fx37_CopyWindow_OnFlipH
+; Effect slot $37 (docs §16.28): copy of part of the photo (Window), = slot 17 applied to the photo flipped left-
+; right (80 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -6077,6 +6671,12 @@ jr_00a_615d:
 
 ; ================================================================================================================
 ; Fx38_CopyQuadBR_OnFlipH
+; Effect slot $38 (docs §16.28): copy of part of the photo (QuadBR), = slot 18 applied to the photo flipped left-
+; right (56 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -6142,6 +6742,7 @@ jr_00a_619d:
 
 ; ================================================================================================================
 ; Fx39_Nop
+; Effect slot $39: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -6153,6 +6754,7 @@ Fx39_Nop::
 
 ; ================================================================================================================
 ; Fx3A_Nop
+; Effect slot $3A: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -6164,6 +6766,7 @@ Fx3A_Nop::
 
 ; ================================================================================================================
 ; Fx3B_Nop
+; Effect slot $3B: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -6175,6 +6778,7 @@ Fx3B_Nop::
 
 ; ================================================================================================================
 ; Fx3C_Nop
+; Effect slot $3C: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -6186,6 +6790,7 @@ Fx3C_Nop::
 
 ; ================================================================================================================
 ; Fx3D_Nop
+; Effect slot $3D: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -6197,6 +6802,7 @@ Fx3D_Nop::
 
 ; ================================================================================================================
 ; Fx3E_Nop
+; Effect slot $3E: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -6208,6 +6814,7 @@ Fx3E_Nop::
 
 ; ================================================================================================================
 ; Fx3F_Nop
+; Effect slot $3F: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -6219,6 +6826,10 @@ Fx3F_Nop::
 
 ; ================================================================================================================
 ; Fx40_FlipV
+; Effect slot $40 (docs §16.28): the photo flipped upside down. Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB
 ; Writes: hScratchA, hScratchB
@@ -6328,6 +6939,11 @@ jr_00a_620d:
 
 ; ================================================================================================================
 ; Fx41_MirrorRtoL_OnFlipV
+; Effect slot $41 (docs §16.28): left half of the picture = right half of the photo mirrored, = slot 01 applied to
+; the photo flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -6405,6 +7021,11 @@ jr_00a_625c:
 
 ; ================================================================================================================
 ; Fx42_MirrorLtoR_OnFlipV
+; Effect slot $42 (docs §16.28): right half of the picture = left half of the photo mirrored, = slot 02 applied to
+; the photo flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -6483,6 +7104,11 @@ jr_00a_62aa:
 
 ; ================================================================================================================
 ; Fx45_StretchV2x_FlipV
+; Effect slot $45 (docs §16.28): the middle band of the photo stretched to double height, = slot 05 with its
+; picture flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -6577,6 +7203,11 @@ jr_00a_630d:
 
 ; ================================================================================================================
 ; Fx46_StretchH2x_OnFlipV
+; Effect slot $46 (docs §16.28): the middle columns of the photo stretched to double width, = slot 06 applied to
+; the photo flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40
+; added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -6656,6 +7287,11 @@ jr_00a_635e:
 
 ; ================================================================================================================
 ; Fx47_Zoom2x_FlipV
+; Effect slot $47 (docs §16.28): the centre of the photo magnified x2 (both axes), = slot 07 with its picture
+; flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40 added to
+; the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Takes the address of: wPhotoImage
@@ -6673,6 +7309,8 @@ Fx47_Zoom2x_FlipV::
 
 ; ================================================================================================================
 ; Fx47_Zoom2x_FlipV_PassTop
+; The pass loop of Fx47_Zoom2x_FlipV: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and
+; falls into its group loop.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx47_Zoom2x_FlipV_GroupTop
 ; Writes: hScratchB
@@ -6686,6 +7324,8 @@ Fx47_Zoom2x_FlipV_PassTop::
 
 ; ================================================================================================================
 ; Fx47_Zoom2x_FlipV_GroupTop
+; The group loop of Fx47_Zoom2x_FlipV: sets the column counter `hScratchD` = 4 and transforms the next source
+; bytes into the work buffer; reached by fall-through and by the loop's jumps back.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -6824,6 +7464,11 @@ jr_00a_6402:
 
 ; ================================================================================================================
 ; Fx48_Reduce2xTile2x2_FlipV
+; Effect slot $48 (docs §16.28): the photo reduced to half size (every second pixel and row) and tiled 2 x 2, =
+; slot 08 with its picture flipped upside down. Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture.
 ; -- cross-references, generated from the code --
 ; Writes: hScratchA
 ; Takes the address of: wPhotoImage
@@ -6842,6 +7487,8 @@ Fx48_Reduce2xTile2x2_FlipV::
 
 ; ================================================================================================================
 ; Fx48_Reduce2xTile2x2_FlipV_PassTop
+; The pass loop of Fx48_Reduce2xTile2x2_FlipV: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile
+; row) and falls into its group loop.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx48_Reduce2xTile2x2_FlipV_GroupTop
 ; Writes: hScratchB
@@ -6855,6 +7502,8 @@ Fx48_Reduce2xTile2x2_FlipV_PassTop::
 
 ; ================================================================================================================
 ; Fx48_Reduce2xTile2x2_FlipV_GroupTop
+; The group loop of Fx48_Reduce2xTile2x2_FlipV: sets the column counter `hScratchD` = 4 and transforms the next
+; source bytes into the work buffer; reached by fall-through and by the loop's jumps back.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchC, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchC, hScratchD
@@ -7064,6 +7713,13 @@ jr_00a_6507:
 
 ; ================================================================================================================
 ; Fx49_Reduce2xQuadTL_FlipV
+; Effect slot $49 (docs §16.28): the photo reduced to half size (every second pixel and row) into the TL quadrant,
+; = slot 09 with its picture flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the
+; rest of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or
+; $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -7079,6 +7735,13 @@ Fx49_Reduce2xQuadTL_FlipV::
 
 ; ================================================================================================================
 ; Fx4A_Reduce2xQuadTR_FlipV
+; Effect slot $4A (docs §16.28): the photo reduced to half size (every second pixel and row) into the TR quadrant,
+; = slot 0A with its picture flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the
+; rest of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or
+; $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -7094,6 +7757,13 @@ Fx4A_Reduce2xQuadTR_FlipV::
 
 ; ================================================================================================================
 ; Fx4B_Reduce2xQuadBL_FlipV
+; Effect slot $4B (docs §16.28): the photo reduced to half size (every second pixel and row) into the BL quadrant,
+; = slot 0B with its picture flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the
+; rest of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or
+; $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -7109,6 +7779,13 @@ Fx4B_Reduce2xQuadBL_FlipV::
 
 ; ================================================================================================================
 ; Fx4C_Reduce2xQuadBR_FlipV
+; Effect slot $4C (docs §16.28): the photo reduced to half size (every second pixel and row) into the BR quadrant,
+; = slot 0C with its picture flipped upside down inside the part of the buffer it writes (56 of 224 tiles; the
+; rest of the buffer is left alone). Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or
+; $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wPhotoImage
 ; Listed in: Cam_EffectJumpTbl
@@ -7124,6 +7801,12 @@ Fx4C_Reduce2xQuadBR_FlipV::
 
 ; ================================================================================================================
 ; Fx4D_CopyLeftHalf_OnFlipV
+; Effect slot $4D (docs §16.28): copy of part of the photo (LeftHalf), = slot 0D applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7186,6 +7869,12 @@ jr_00a_655c:
 
 ; ================================================================================================================
 ; Fx4E_CopyRightHalf_OnFlipV
+; Effect slot $4E (docs §16.28): copy of part of the photo (RightHalf), = slot 0E applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7247,6 +7936,12 @@ jr_00a_6598:
 
 ; ================================================================================================================
 ; Fx4F_CopyTopHalf_OnFlipV
+; Effect slot $4F (docs §16.28): copy of part of the photo (TopHalf), = slot 0F applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7307,6 +8002,12 @@ jr_00a_65d3:
 
 ; ================================================================================================================
 ; Fx50_CopyBottomHalf_OnFlipV
+; Effect slot $50 (docs §16.28): copy of part of the photo (BottomHalf), = slot 10 applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7367,6 +8068,12 @@ jr_00a_660c:
 
 ; ================================================================================================================
 ; Fx51_CopyQuads_TR_BL_OnFlipV
+; Effect slot $51 (docs §16.28): copy of part of the photo (Quads TR BL), = slot 11 applied to the photo flipped
+; upside down (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7478,6 +8185,12 @@ jr_00a_6682:
 
 ; ================================================================================================================
 ; Fx52_CopyQuads_TR_BL_BR_OnFlipV
+; Effect slot $52 (docs §16.28): copy of part of the photo (Quads TR BL BR), = slot 12 applied to the photo
+; flipped upside down (168 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the
+; option cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7587,6 +8300,12 @@ jr_00a_66f7:
 
 ; ================================================================================================================
 ; Fx53_CopyTop10Rows_OnFlipV
+; Effect slot $53 (docs §16.28): copy of part of the photo (Top10Rows), = slot 13 applied to the photo flipped
+; upside down (160 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7647,6 +8366,12 @@ jr_00a_6732:
 
 ; ================================================================================================================
 ; Fx54_CopyBottom4Rows_OnFlipV
+; Effect slot $54 (docs §16.28): copy of part of the photo (Bottom4Rows), = slot 14 applied to the photo flipped
+; upside down (64 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7707,6 +8432,12 @@ jr_00a_676b:
 
 ; ================================================================================================================
 ; Fx55_CopyTop4Rows_OnFlipV
+; Effect slot $55 (docs §16.28): copy of part of the photo (Top4Rows), = slot 15 applied to the photo flipped
+; upside down (64 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7767,6 +8498,12 @@ jr_00a_67a4:
 
 ; ================================================================================================================
 ; Fx56_CopyBottom10Rows_OnFlipV
+; Effect slot $56 (docs §16.28): copy of part of the photo (Bottom10Rows), = slot 16 applied to the photo flipped
+; upside down (160 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option
+; cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7827,6 +8564,12 @@ jr_00a_67dd:
 
 ; ================================================================================================================
 ; Fx57_CopyWindow_OnFlipV
+; Effect slot $57 (docs §16.28): copy of part of the photo (Window), = slot 17 applied to the photo flipped upside
+; down (80 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7889,6 +8632,12 @@ jr_00a_6816:
 
 ; ================================================================================================================
 ; Fx58_CopyQuadBR_OnFlipV
+; Effect slot $58 (docs §16.28): copy of part of the photo (QuadBR), = slot 18 applied to the photo flipped upside
+; down (56 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross
+; (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot.
+; In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by
+; `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the
+; buffer untouched (the earlier photos of a MONTAGE layout).
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchD
@@ -7950,6 +8699,7 @@ jr_00a_6852:
 
 ; ================================================================================================================
 ; Fx59_Nop
+; Effect slot $59: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -7961,6 +8711,7 @@ Fx59_Nop::
 
 ; ================================================================================================================
 ; Fx5A_Nop
+; Effect slot $5A: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -7972,6 +8723,7 @@ Fx5A_Nop::
 
 ; ================================================================================================================
 ; Fx5B_Nop
+; Effect slot $5B: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -7983,6 +8735,7 @@ Fx5B_Nop::
 
 ; ================================================================================================================
 ; Fx5C_Nop
+; Effect slot $5C: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -7994,6 +8747,7 @@ Fx5C_Nop::
 
 ; ================================================================================================================
 ; Fx5D_Nop
+; Effect slot $5D: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -8005,6 +8759,7 @@ Fx5D_Nop::
 
 ; ================================================================================================================
 ; Fx5E_Nop
+; Effect slot $5E: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -8016,6 +8771,7 @@ Fx5E_Nop::
 
 ; ================================================================================================================
 ; Fx5F_Nop
+; Effect slot $5F: a lone `ret`, never selected by the game (docs §16.28).
 ; -- cross-references, generated from the code --
 ; Listed in: Cam_EffectJumpTbl
 ; ================================================================================================================
@@ -8027,6 +8783,9 @@ Fx5F_Nop::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G0
+; The body the four stubs of slots $09-$0C share (docs §16.28): the photo at half size (every second pixel and
+; row) into one quadrant of the work buffer (56 of 224 tiles), the rest untouched. In: DE = the quadrant's first
+; tile in `wPhotoImage`, set by the stub; the photo at SRAM bank 0 $A100.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx09_Reduce2xQuadTL, Fx0A_Reduce2xQuadTR, Fx0B_Reduce2xQuadBL, Fx0C_Reduce2xQuadBR
 ; Writes: hScratchA
@@ -8043,6 +8802,8 @@ FxShared_ReduceBody_G0::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G0_PassTop
+; Pass top of the shared reduction body, group 0 loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
+; re-entered after a source / destination pointer step.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G0_GroupTop
 ; Writes: hScratchB
@@ -8056,6 +8817,8 @@ FxShared_ReduceBody_G0_PassTop::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G0_GroupTop
+; Group top of the shared reduction body, group 0 loop: sets the column counter $FF8D = 4, then reads the next
+; tile rows through the lookup table.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchC, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchC, hScratchD
@@ -8184,6 +8947,9 @@ jr_00a_68f5:
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G1
+; The body the four stubs of slots $29-$2C share (docs §16.28): the photo flipped left-right at half size (every
+; second pixel and row) into one quadrant of the work buffer (56 of 224 tiles), the rest untouched. In: DE = the
+; quadrant's first tile in `wPhotoImage`, set by the stub; the photo at SRAM bank 0 $A100.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx29_Reduce2xQuadTL_FlipH, Fx2A_Reduce2xQuadTR_FlipH, Fx2B_Reduce2xQuadBL_FlipH,
 ;     Fx2C_Reduce2xQuadBR_FlipH
@@ -8201,6 +8967,8 @@ FxShared_ReduceBody_G1::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G1_PassTop
+; Pass top of the shared reduction body, group 1 loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
+; re-entered after a source / destination pointer step.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G1_GroupTop
 ; Writes: hScratchB
@@ -8214,6 +8982,8 @@ FxShared_ReduceBody_G1_PassTop::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G1_GroupTop
+; Group top of the shared reduction body, group 1 loop: sets the column counter $FF8D = 4, then reads the next
+; tile rows through the lookup table.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchA, hScratchB, hScratchC, hScratchD
 ; Writes: hScratchA, hScratchB, hScratchC, hScratchD
@@ -8345,6 +9115,9 @@ jr_00a_6999:
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G2
+; The body the four stubs of slots $49-$4C share (docs §16.28): the photo flipped upside down at half size (every
+; second pixel and row) into one quadrant of the work buffer (56 of 224 tiles), the rest untouched. In: DE = the
+; quadrant's first tile in `wPhotoImage`, set by the stub; the photo at SRAM bank 0 $A100.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Fx49_Reduce2xQuadTL_FlipV, Fx4A_Reduce2xQuadTR_FlipV, Fx4B_Reduce2xQuadBL_FlipV,
 ;     Fx4C_Reduce2xQuadBR_FlipV
@@ -8362,6 +9135,8 @@ FxShared_ReduceBody_G2::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G2_PassTop
+; Pass top of the shared reduction body, group 2 loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
+; re-entered after a source / destination pointer step.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G2_OuterLoopTail
 ; Writes: hScratchB
@@ -8375,6 +9150,8 @@ FxShared_ReduceBody_G2_PassTop::
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G2_GroupTop
+; Group top of the shared reduction body, group 2 loop: sets the column counter $FF8D = 4, then reads the next
+; tile rows through the lookup table.
 ; -- cross-references, generated from the code --
 ; Reads: hScratchB, hScratchC, hScratchD
 ; Writes: hScratchB, hScratchC, hScratchD
@@ -8495,6 +9272,10 @@ jr_00a_69f9:
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G2_OuterLoopTail
+; Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh
+; a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e
+; += $A0, inc h, l := 0 and jp 0A:69B3. The old name Cam_BootHiddenCombo_Check was wrong: the boot key-combination
+; test is Cam_BootSelfTest_Entry (0A:6A52). Code read 2026-10-18.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G2_GroupTop
 ; Reads: hScratchA
@@ -8521,6 +9302,13 @@ FxShared_ReduceBody_G2_OuterLoopTail::
 
 ; ================================================================================================================
 ; Cam_BootSelfTest_Entry
+; The camera part of the boot (docs §8, §18.4), far-called from `Main_Entry`. Keys held at power-on choose a
+; hidden screen: all but B -> the fast calibration sanity check (`Cam_CalibSanityCheck`), all eight -> the factory
+; calibration (`Cam_FactoryCalibration`); both end in an endless loop. Otherwise the calibration vector is loaded
+; and checked (`Cam_FarStub_ValidityCheck`, which also runs the boot measurement); A = $FF there (both SRAM copies
+; twelve $AA, never calibrated) also leads to the factory calibration. Then the live-view registers
+; (`Cam_FarStub_LiveInit`).
+; Reached by a far call; returns through `Far_Call_Return`.
 ; -- cross-references, generated from the code --
 ; Called by: Main_Entry
 ; Calls: Cam_FarStub_LiveInit, Cam_FarStub_ValidityCheck
@@ -8531,10 +9319,10 @@ FxShared_ReduceBody_G2_OuterLoopTail::
 ; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_BootSelfTest_Entry::
     ldh a, [hKeysHeld]                            ; $6A52
-    cp PADF_A | PADF_SELECT | PADF_START | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $6A54
+    cp PADF_A | PADF_SELECT | PADF_START | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $6A54  all keys but B
     jp z, Cam_CalibSanityCheck                    ; $6A56
 
-    cp PADF_A | PADF_B | PADF_SELECT | PADF_START | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $6A59
+    cp PADF_A | PADF_B | PADF_SELECT | PADF_START | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $6A59  all eight keys (BGB's demo input $FF reads as 0 here, so only the core reaches it from the keys)
     jp z, Cam_FactoryCalibration                  ; $6A5B
 
     di                                            ; $6A5E
@@ -8542,7 +9330,7 @@ Cam_BootSelfTest_Entry::
     farcall Cam_FarStub_ValidityCheck             ; $6A61
     ei                                            ; $6A69
     and a                                         ; $6A6A
-    jp nz, Cam_FactoryCalibration                 ; $6A6B
+    jp nz, Cam_FactoryCalibration                 ; $6A6B  A = $FF: never calibrated
 
     ldh [hFarcallAArg], a                         ; $6A6E
     farcall Cam_FarStub_LiveInit                  ; $6A70
@@ -8552,6 +9340,13 @@ Cam_BootSelfTest_Entry::
 
 ; ================================================================================================================
 ; Cam_CalibSanityCheck
+; The hidden fast calibration sanity check screen (power-on with all keys but B; docs §8, §18.5), used to check
+; cameras in production, in the dark with the lens covered. Shows the tolerances $AFF0 / $AFF1 and the stored
+; slots 10 / 11 ($AFFC / $AFFD) in hex, runs `Cam_CalibSanityCheck_Measure` (both calibration parts, no SRAM
+; write), then shows the re-measured slots, the signs and the differences, and the OK row with its jingle or the
+; NG row with another; then loops forever until the power is cut.
+; Tiles: `Gfx_24_57E0_Cam_CalibScreenTiles` (hex digits at tile ids 0-15, so a nibble is its own tile id); map
+; `Map_25_5840_Cam_CalibSanityCheck`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_BootSelfTest_Entry
 ; Calls: Cam_CalibSanityCheck_ByteToTiles, Cam_CalibSanityCheck_HexDigitWrite,
@@ -8575,6 +9370,8 @@ Cam_CalibSanityCheck::
     ldh [hScyShadow], a                           ; $6A93
     farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $9000, $0300 ; $6A95
     farcopy Mem_CopyFromBank, Map_25_5840_Cam_CalibSanityCheck, $9800, $0240 ; $6AA3
+
+    ; The stored values, from the primary record (RAM bank 2), the LCD still off.
     ld a, $02                                     ; $6AB1
     ld [rRAMB], a                                 ; $6AB3
     ld hl, $982f                                  ; $6AB6
@@ -8592,6 +9389,8 @@ Cam_CalibSanityCheck::
     screen_on                                     ; $6ADA
     play_music MUSIC_JINGLE                       ; $6AE3
     call Pal_FadeIn                               ; $6AEA
+
+    ; Measure (about 537 captures in BGB), then the results with the LCD on.
     ldh [hFarcallAArg], a                         ; $6AED
     farcall Cam_FarStub_CalibSanityCheck          ; $6AEF
     ld hl, $990c                                  ; $6AF7
@@ -8610,6 +9409,8 @@ Cam_CalibSanityCheck::
     call Cam_CalibSanityCheck_NibbleToTileSafe    ; $6B1B
     ldh a, [hDiff2]                               ; $6B1E
     call Cam_CalibSanityCheck_ByteToTiles         ; $6B20
+
+    ; OK or NG row, jingle, endless loop.
     ldh a, [hCalibSanityPassFlag]                 ; $6B23
     and a                                         ; $6B25
     jr nz, jr_00a_6b3f                            ; $6B26
@@ -8628,6 +9429,8 @@ jr_00a_6b54:
 
 ; ================================================================================================================
 ; Cam_CalibSanityCheck_HexDigitWrite
+; Writes A as two hex digits at HL (high nibble first) with plain writes: for the screen while the LCD is off. The
+; nibble is the tile id. Out: HL + 2.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_CalibSanityCheck
 ; Calls: Cam_CalibSanityCheck_NibbleToTileLcdOff
@@ -8645,6 +9448,8 @@ Cam_CalibSanityCheck_HexDigitWrite::
 
 ; ================================================================================================================
 ; Cam_CalibSanityCheck_NibbleToTileLcdOff
+; Writes the nibble in A at HL as a tile id, plain write (LCD off). Out: HL + 1. The tail of
+; `Cam_CalibSanityCheck_HexDigitWrite`.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_CalibSanityCheck_HexDigitWrite
 ; ================================================================================================================
@@ -8658,6 +9463,7 @@ Cam_CalibSanityCheck_NibbleToTileLcdOff::
 
 ; ================================================================================================================
 ; Cam_CalibSanityCheck_ByteToTiles
+; Writes A as two hex digits at HL with `Vram_WriteByteSafe` (LCD on). Out: HL + 2.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_CalibSanityCheck
 ; Calls: Cam_CalibSanityCheck_NibbleToTileSafe
@@ -8675,6 +9481,7 @@ Cam_CalibSanityCheck_ByteToTiles::
 
 ; ================================================================================================================
 ; Cam_CalibSanityCheck_NibbleToTileSafe
+; Writes the nibble (or a sign tile) in A at HL with `Vram_WriteByteSafe`. Out: HL + 1.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_CalibSanityCheck, Cam_CalibSanityCheck_ByteToTiles
 ; Calls: Vram_WriteByteSafe
@@ -8690,6 +9497,12 @@ Cam_CalibSanityCheck_NibbleToTileSafe::
 
 ; ================================================================================================================
 ; Cam_FactoryCalibration
+; The factory calibration screen (STORE PLEASE WAIT; docs §6, §8): shown when both SRAM copies of the vector are
+; twelve $AA, or at power-on with all keys held. Runs `Cam_FullCalibration` (172 register loads, the vector
+; written to both SRAM copies), shows the end row and its jingle, then loops forever
+; (`Cam_FactoryCalibration_EndLoop`) until the power is cut.
+; Tiles: `Gfx_24_57E0_Cam_CalibScreenTiles`; maps `Map_25_5AC0_Cam_FactoryCalibration`, end row
+; `Map_25_5D00_Cam_FactoryCalibration`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_BootSelfTest_Entry
 ; Calls: Cam_FarStub_FullCalibration, Mem_CopyFromBank, Pal_FadeIn, Vram_CopyFromBank_4
@@ -8721,6 +9534,7 @@ Cam_FactoryCalibration::
 
 ; ================================================================================================================
 ; Cam_FactoryCalibration_EndLoop
+; The end of the factory calibration: an endless loop; the camera has to be switched off.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -9082,6 +9896,8 @@ Cam_DitherRamp_ParamsUnused::
 
 ; ================================================================================================================
 ; Cam_FarStub_CalibSanityCheck
+; Far-call entry: calls `Cam_CalibSanityCheck_Measure`, then returns to the caller's bank through
+; `Far_Call_Return`. Far-called from `Cam_CalibSanityCheck`.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_CalibSanityCheck
 ; Calls: Cam_CalibSanityCheck_Measure
@@ -9096,6 +9912,8 @@ Cam_FarStub_CalibSanityCheck::
 
 ; ================================================================================================================
 ; Unused_Cam_FarStub_GainProbe
+; Far-call entry for `Cam_ExposureBandSelect`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged
+; unused; docs §13.6).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_ExposureBandSelect
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -9111,6 +9929,8 @@ Unused_Cam_FarStub_GainProbe::
 
 ; ================================================================================================================
 ; Unused_Cam_FarStub_FactoryMeasure1
+; Far-call entry for `Cam_FactoryMeasure1`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged
+; unused; docs §13.6).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_FactoryMeasure1
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -9126,6 +9946,8 @@ Unused_Cam_FarStub_FactoryMeasure1::
 
 ; ================================================================================================================
 ; Cam_FarStub_BuildDitherMatrix
+; Far-call entry: calls `Cam_BuildDitherMatrix`, then returns to the caller's bank through `Far_Call_Return`. Far-
+; called from bank 6: `Cam_SetGainContrast`, `Shoot_ContrastKeys`, `Shoot_Options_RedrawArrowA`.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_SetGainContrast, Shoot_ContrastKeys, Shoot_Options_RedrawArrowA
 ; Calls: Cam_BuildDitherMatrix
@@ -9139,6 +9961,8 @@ Cam_FarStub_BuildDitherMatrix::
 
 ; ================================================================================================================
 ; Cam_FarStub_MainDispatch
+; Far-call entry: calls `Cam_MainDispatch`, then returns to the caller's bank through `Far_Call_Return`. Far-
+; called from `Mode14_State01_LiveView`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Cam_MainDispatch
@@ -9153,6 +9977,8 @@ Cam_FarStub_MainDispatch::
 
 ; ================================================================================================================
 ; Cam_FarStub_DispatchEffect
+; Far-call entry: calls `Cam_DispatchEffect`, then returns to the caller's bank through `Far_Call_Return`. Far-
+; called from `Shoot_SetupCapture`.
 ; -- cross-references, generated from the code --
 ; Called by: Shoot_SetupCapture
 ; Calls: Cam_DispatchEffect
@@ -9166,6 +9992,8 @@ Cam_FarStub_DispatchEffect::
 
 ; ================================================================================================================
 ; Cam_FarStub_ValidityCheck
+; Far-call entry: calls `Cam_Calib_ValidityCheck`, then returns to the caller's bank through `Far_Call_Return`.
+; Far-called from `Cam_BootSelfTest_Entry`.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_BootSelfTest_Entry
 ; Calls: Cam_Calib_ValidityCheck
@@ -9180,6 +10008,8 @@ Cam_FarStub_ValidityCheck::
 
 ; ================================================================================================================
 ; Cam_FarStub_FullCalibration
+; Far-call entry: calls `Cam_FullCalibration`, then returns to the caller's bank through `Far_Call_Return`. Far-
+; called from `Cam_FactoryCalibration`.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FactoryCalibration
 ; Calls: Cam_FullCalibration
@@ -9194,6 +10024,8 @@ Cam_FarStub_FullCalibration::
 
 ; ================================================================================================================
 ; Cam_FarStub_LiveInit
+; Far-call entry: calls `Cam_LiveInit`, then returns to the caller's bank through `Far_Call_Return`. Far-called
+; from `Cam_BootSelfTest_Entry`.
 ; -- cross-references, generated from the code --
 ; Called by: Cam_BootSelfTest_Entry
 ; Calls: Cam_LiveInit

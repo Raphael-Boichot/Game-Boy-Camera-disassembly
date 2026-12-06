@@ -19,6 +19,7 @@ Sram_MagicString::
 
 ; ================================================================================================================
 ; Sram_ComputeImageChecksums
+; SRAM (docs §3): Sum and xor of the 3584-byte image at $C000 -> tag_image_check $DA8F / $DA90.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far
 ; Writes: wTagImageCheck
@@ -114,6 +115,7 @@ jr_002_4037:
 
 ; ================================================================================================================
 ; Sram_CheckTagMagic
+; SRAM (docs §3): Z if one of the two copies (AF55 / AFB1) of the tag block carries Magic.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateTagSlot
 ; Calls: Sram_CompareMagicAt
@@ -130,6 +132,7 @@ Sram_CheckTagMagic::
 
 ; ================================================================================================================
 ; Sram_CompareMagicAt
+; SRAM (docs §3): Compares 5 bytes at HL+DE with the Magic string.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckTagMagic
 ; ================================================================================================================
@@ -159,6 +162,7 @@ jr_002_4078:
 
 ; ================================================================================================================
 ; Sram_CheckSettingsMagic
+; SRAM (docs §3): Z if one of the two copies (B0D2 / B1AB) carries Magic.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateSettings
 ; Calls: Sram_CompareMagic
@@ -175,6 +179,7 @@ Sram_CheckSettingsMagic::
 
 ; ================================================================================================================
 ; Sram_CompareMagic
+; SRAM (docs §3): Compares 5 bytes at HL with the Magic string.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckSettingsMagic
 ; ================================================================================================================
@@ -201,6 +206,7 @@ jr_002_4092:
 
 ; ================================================================================================================
 ; Sram_CheckVectorMagic
+; SRAM (docs §3): Z if one of the two copies (B1D0 / B1F5) carries Magic.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateVector
 ; Calls: Sram_CompareMagic_B
@@ -217,6 +223,7 @@ Sram_CheckVectorMagic::
 
 ; ================================================================================================================
 ; Sram_CompareMagic_B
+; SRAM (docs §3): Same compare (second copy).
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckVectorMagic
 ; ================================================================================================================
@@ -243,6 +250,7 @@ jr_002_40ab:
 
 ; ================================================================================================================
 ; Sram_CheckOwnerMagic
+; SRAM (docs §3): Z if one of the two copies (AFCA / AFE3) carries Magic.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateOwner
 ; Calls: Sram_CompareMagic_C
@@ -259,6 +267,7 @@ Sram_CheckOwnerMagic::
 
 ; ================================================================================================================
 ; Sram_CompareMagic_C
+; SRAM (docs §3): Same compare (third copy).
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckOwnerMagic
 ; ================================================================================================================
@@ -285,6 +294,7 @@ jr_002_40c4:
 
 ; ================================================================================================================
 ; Sram_VerifyTagChecksum
+; SRAM (docs §3): Checksum of a $5A-byte tag block at HL+DE; Z if valid.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateTagSlot
 ; Calls: Sram_Checksum
@@ -315,6 +325,7 @@ jr_002_40d9:
 
 ; ================================================================================================================
 ; Sram_VerifySettingsChecksum
+; SRAM (docs §3): Checksum of the $D7-byte settings block; Z if valid.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateSettings
 ; Calls: Sram_Checksum
@@ -344,6 +355,7 @@ jr_002_40ef:
 
 ; ================================================================================================================
 ; Sram_VerifyVectorChecksum
+; SRAM (docs §3): Checksum of the $23-byte photo vector; Z if valid.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateVector
 ; Calls: Sram_Checksum
@@ -373,6 +385,7 @@ jr_002_4105:
 
 ; ================================================================================================================
 ; Sram_VerifyOwnerChecksum
+; SRAM (docs §3): Checksum of the $17-byte owner block; Z if valid.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateOwner
 ; Calls: Sram_Checksum
@@ -402,6 +415,7 @@ jr_002_411b:
 
 ; ================================================================================================================
 ; Sram_FormatPhotoBank
+; SRAM (docs §3): Clears $FB8 bytes of the SRAM bank and rewrites the headers of the two tag blocks.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_FormatAll_Far, Sram_ValidateTagSlot
 ; Calls: Sram_WriteChecksum, Sram_WriteMagicAt
@@ -445,6 +459,7 @@ jr_002_412f:
 
 ; ================================================================================================================
 ; Sram_WriteMagicAt
+; SRAM (docs §3): Copies Magic to HL+DE.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_FormatPhotoBank
 ; ================================================================================================================
@@ -469,6 +484,7 @@ jr_002_4151:
 
 ; ================================================================================================================
 ; Sram_FreeSlotInVector
+; SRAM (docs §3): Marks slot B as free ($FF) in both copies of the photo vector.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_FormatAll_Far
 ; Jumped to from: Sram_ValidateTagSlot
@@ -493,6 +509,7 @@ Sram_FreeSlotInVector::
 
 ; ================================================================================================================
 ; Sram_FreeSlotInVectorCopy
+; Frees a slot in one copy of the photo vector and writes its checksum (docs §3).
 ; -- cross-references, generated from the code --
 ; Called by: Sram_FreeSlotInVector
 ; Calls: Sram_WriteChecksum
@@ -515,6 +532,7 @@ Sram_FreeSlotInVectorCopy::
 
 ; ================================================================================================================
 ; Sram_FormatSettingsBlocks
+; SRAM (docs §3): Writes the default settings block (list of $FE...) and its two copies.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_FormatAll_Far
 ; Jumped to from: Sram_ValidateSettings
@@ -632,6 +650,7 @@ Sram_FormatSettingsBlocks_Tbl41F3::
 
 ; ================================================================================================================
 ; Sram_FormatVectorBlocks
+; SRAM (docs §3): Writes an empty photo vector ($FF x $1E) with Magic and checksum (two copies).
 ; -- cross-references, generated from the code --
 ; Called by: Sram_FormatAll_Far
 ; Jumped to from: Sram_ValidateVector
@@ -685,6 +704,7 @@ jr_002_4269:
 
 ; ================================================================================================================
 ; Sram_FormatOwnerBlocks
+; SRAM (docs §3): Writes a blank owner block with Magic and checksum (two copies).
 ; -- cross-references, generated from the code --
 ; Called by: Sram_FormatAll_Far
 ; Jumped to from: Sram_ValidateOwner
@@ -738,6 +758,8 @@ jr_002_429e:
 
 ; ================================================================================================================
 ; Sram_RepairTag_EchoToMain
+; SRAM (docs §3): Copies the echo tag block ($AF5C + DE) over the main one ($AF00 + DE), $5C bytes; taken when the
+; echo checksum is good.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateTagSlot
 ; ================================================================================================================
@@ -756,6 +778,8 @@ Sram_RepairTag_EchoToMain::
 
 ; ================================================================================================================
 ; Sram_RepairTag_MainToEcho
+; SRAM (docs §3): Copies the main tag block ($AF00 + DE) over the echo ($AF5C + DE), $5C bytes; taken when the
+; echo checksum fails.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateTagSlot
 ; ================================================================================================================
@@ -787,6 +811,7 @@ jr_002_42d2:
 
 ; ================================================================================================================
 ; Sram_RepairSettings_EchoToMain
+; SRAM (docs §3): Copies the settings echo $B0D9 over $B000 ($D9 bytes).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateSettings
 ; ================================================================================================================
@@ -799,6 +824,7 @@ Sram_RepairSettings_EchoToMain::
 
 ; ================================================================================================================
 ; Sram_RepairSettings_MainToEcho
+; SRAM (docs §3): Copies the settings block $B000 over its echo $B0D9 ($D9 bytes).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateSettings
 ; ================================================================================================================
@@ -823,6 +849,7 @@ jr_002_42ea:
 
 ; ================================================================================================================
 ; Sram_RepairVector_EchoToMain
+; SRAM (docs §3): Copies the vector echo $B1D7 over $B1B2 ($25 bytes).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateVector
 ; ================================================================================================================
@@ -835,6 +862,7 @@ Sram_RepairVector_EchoToMain::
 
 ; ================================================================================================================
 ; Sram_RepairVector_MainToEcho
+; SRAM (docs §3): Copies the photo vector $B1B2 over its echo $B1D7 ($25 bytes).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateVector
 ; ================================================================================================================
@@ -859,6 +887,7 @@ jr_002_4301:
 
 ; ================================================================================================================
 ; Sram_RepairOwner_EchoToMain
+; SRAM (docs §3): Copies the owner echo $AFD1 over $AFB8 ($19 bytes).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateOwner
 ; ================================================================================================================
@@ -871,6 +900,7 @@ Sram_RepairOwner_EchoToMain::
 
 ; ================================================================================================================
 ; Sram_RepairOwner_MainToEcho
+; SRAM (docs §3): Copies the owner block $AFB8 over its echo $AFD1 ($19 bytes).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateOwner
 ; ================================================================================================================
@@ -895,6 +925,7 @@ jr_002_4318:
 
 ; ================================================================================================================
 ; Sram_Checksum
+; The checksum of an SRAM block (HL = data): the sum and xor used by the SRAM blocks (docs §3).
 ; -- cross-references, generated from the code --
 ; Called by: Sram_StorePhotoVectorCopy, Sram_VerifyOwnerChecksum, Sram_VerifySettingsChecksum,
 ;     Sram_VerifyTagChecksum, Sram_VerifyVectorChecksum, Sram_WriteChecksum
@@ -922,6 +953,7 @@ jr_002_4322:
 
 ; ================================================================================================================
 ; Sram_WriteChecksum
+; SRAM (docs §3): Computes the checksum of BC bytes at HL and stores (sum+$4E.
 ; -- cross-references, generated from the code --
 ; Called by: Counters_Store_Far, Dj_StoreTune_Far_TuneLoop, GameFace_Store_Far, Owner_Store_Far,
 ;     Photo_SaveCopy_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far, Photo_StoreBorder_Far (+ 10 more)
@@ -942,6 +974,7 @@ Sram_WriteChecksum::
 
 ; ================================================================================================================
 ; Sram_ValidateTagSlot
+; SRAM (docs §3): Validates the pair of tag blocks of one photo slot; repairs from the good copy or formats.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateAll_Far
 ; Calls: Sram_CheckTagMagic, Sram_FormatPhotoBank, Sram_VerifyTagChecksum
@@ -992,6 +1025,7 @@ jr_002_4376:
 
 ; ================================================================================================================
 ; Sram_ValidateSettings
+; SRAM (docs §3): Validates both copies of the settings block.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateAll_Far
 ; Calls: Sram_CheckSettingsMagic, Sram_VerifySettingsChecksum
@@ -1025,6 +1059,7 @@ jr_002_439e:
 
 ; ================================================================================================================
 ; Sram_ValidateVector
+; SRAM (docs §3): Validates both copies of the photo vector.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateAll_Far
 ; Calls: Sram_CheckVectorMagic, Sram_VerifyVectorChecksum
@@ -1058,6 +1093,7 @@ jr_002_43c6:
 
 ; ================================================================================================================
 ; Sram_ValidateOwner
+; SRAM (docs §3): Validates both copies of the owner block.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_ValidateAll_Far
 ; Calls: Sram_CheckOwnerMagic, Sram_VerifyOwnerChecksum
@@ -1091,6 +1127,7 @@ jr_002_43ef:
 
 ; ================================================================================================================
 ; Sram_StorePhotoVector
+; SRAM (docs §3): Writes photo_vector_ram to both vector copies.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_Erase_Far, Photo_SaveCopy_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far,
 ;     Photo_StoreBorder_Far, Photo_StoreHotspots_Far, Photo_StoreHotspotsTranslated_Far, Photo_StoreImage_Far (+ 1
@@ -1108,6 +1145,7 @@ Sram_StorePhotoVector::
 
 ; ================================================================================================================
 ; Sram_StorePhotoVectorCopy
+; SRAM (docs §3): One copy with checksum.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_StorePhotoVector
 ; Calls: Sram_Checksum
@@ -1147,6 +1185,7 @@ jr_002_4410:
 
 ; ================================================================================================================
 ; Sram_ValidateAll_Far
+; SRAM (docs §3): Boot check: owner.
 ; -- cross-references, generated from the code --
 ; Called by: Boot_EraseAllPrompt_Far, Boot_EraseAllPrompt_Far_Validate
 ; Calls: Sram_ValidateOwner, Sram_ValidateSettings, Sram_ValidateTagSlot, Sram_ValidateVector
@@ -1177,6 +1216,7 @@ jr_002_443b:
 
 ; ================================================================================================================
 ; Photo_FindSlot_Far
+; Photos in SRAM (docs §3): A = photo slot id; returns its rank in the vector or carry.
 ; -- cross-references, generated from the code --
 ; Called by: Album_LoadThumbPage_Far, Photo_Erase_Far, Photo_Erase_UnlinkAll_Far, Photo_GetSramAddress_Far,
 ;     Photo_LoadBorder_Far, Photo_LoadHotspots_Far, Photo_LoadHotspotsTranslated_Far, Photo_LoadImage_Far (+ 10
@@ -1212,6 +1252,7 @@ jr_002_445e:
 
 ; ================================================================================================================
 ; Photo_RenumberVector
+; Photos in SRAM (docs §3): Renumbers the slots 0..n-1 in photo_vector_ram and stores photo_count.
 ; -- cross-references, generated from the code --
 ; Called by: Boot_EraseAllPrompt_Far, Boot_EraseAllPrompt_Far_Validate
 ; Jumped to from: Photo_Erase_Far, Photo_SaveCopy_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far
@@ -1313,6 +1354,7 @@ jr_002_44bc:
 
 ; ================================================================================================================
 ; Sram_FormatAll_Far
+; SRAM (docs §3): Formats every block of the save (far call from bank 09).
 ; -- cross-references, generated from the code --
 ; Called by: Boot_EraseAllPrompt_Far
 ; Calls: Sram_FormatOwnerBlocks, Sram_FormatPhotoBank, Sram_FormatSettingsBlocks, Sram_FormatVectorBlocks,
@@ -1362,6 +1404,7 @@ jr_002_44e4:
 
 ; ================================================================================================================
 ; Photo_Erase_Far
+; Photos in SRAM (docs §3): A = photo number: marks the slot free.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB, Mode0F_State07_ConfirmApply,
 ;     Mode0F_State09_EraseOne, Mode0F_State0A_EraseAll
@@ -1399,6 +1442,8 @@ Photo_Erase_Far::
 
 ; ================================================================================================================
 ; Photo_Erase_UnlinkAll_Far
+; Photos in SRAM (docs §3): Erases a photo then removes every reference to it from the hot spots and the animation
+; list.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB, Mode0F_State07_ConfirmApply,
 ;     Mode0F_State09_EraseOne
@@ -1484,6 +1529,8 @@ jr_002_45a7:
 
 ; ================================================================================================================
 ; Photo_SaveCopy_Far
+; Photos in SRAM (docs §3): Saves the working image into a free slot with the copy flag set (copy badge); needs
+; photo_count < 30.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0E_CopyDo
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum, Thumb_DrawCopyBadge
@@ -1588,6 +1635,8 @@ jr_002_4639:
 
 ; ================================================================================================================
 ; Photo_SaveReceived_Far
+; Photos in SRAM (docs §3): Link receive: stores the received photo and bumps the gender counters F12 / F13 of its
+; tag.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Owner_Load_Far, Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum, Sram_ZeroTagBytes
@@ -1734,6 +1783,8 @@ Unused_Photo_SaveReceived_Far_Stray46FD::
 
 ; ================================================================================================================
 ; Sram_ZeroTagBytes
+; SRAM (docs §3): Zeroes C bytes at HL.; C from the code: zeroes C bytes at HL (called from Photo_SaveShot_Far on
+; its jr_002_4684 path).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveReceived_Far
 ; ================================================================================================================
@@ -1754,6 +1805,7 @@ jr_002_4701:
 
 ; ================================================================================================================
 ; Photo_SaveShot_Far
+; Photos in SRAM (docs §3): Stores a new shot: checksums.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State03_Shot, Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result,
 ;     Shoot_ShutterVariant0, Shoot_ShutterVariant1, Shoot_ShutterVariant2
@@ -1886,6 +1938,7 @@ Photo_SaveShot_Far_Tbl47CA::
 
 ; ================================================================================================================
 ; Mem_CopyShort
+; Copies C bytes from DE to HL.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far
 ; ================================================================================================================
@@ -1904,6 +1957,7 @@ Mem_CopyShort::
 
 ; ================================================================================================================
 ; Mem_ZeroShort
+; Writes C zero bytes at HL.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far
 ; ================================================================================================================
@@ -1924,6 +1978,7 @@ jr_002_47d5:
 
 ; ================================================================================================================
 ; Photo_StoreImage_Far
+; Photos in SRAM (docs §3): Rewrites the image + thumbnail of an existing slot.
 ; -- cross-references, generated from the code --
 ; Called by: SaveDialog_StoreEditedPhoto
 ; Calls: Img_ReduceToThumbnail, Mem_Zero, Photo_FindSlot_Far, Sram_StorePhotoVector, Thumb_DrawCopyBadge,
@@ -2008,6 +2063,7 @@ Photo_StoreImage_Far_Tbl4846::
 
 ; ================================================================================================================
 ; Photo_StoreHotspots_Far
+; Photos in SRAM (docs §3): Writes the 30-byte hot-spot block D643 into both tag copies.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_Erase_UnlinkAll_Far
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum
@@ -2080,6 +2136,7 @@ jr_002_4897:
 
 ; ================================================================================================================
 ; Photo_StoreHotspotsTranslated_Far
+; Photos in SRAM (docs §3): As above but translates the five target photo numbers through the vector.
 ; -- cross-references, generated from the code --
 ; Called by: SaveDialog_StoreEditedPhoto
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum, Vec_GetPhotoVectorByteFar
@@ -2162,6 +2219,7 @@ jr_002_48ff:
 
 ; ================================================================================================================
 ; Photo_StoreBorder_Far
+; Photos in SRAM (docs §3): Writes the border number D7C1 into both tag copies.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0A_FrameSave, Mode0A_State0C_FrameSave, Mode1C_State0B_AfterBorder
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum
@@ -2224,6 +2282,7 @@ jr_002_4953:
 
 ; ================================================================================================================
 ; Photo_StoreTagFields_Far
+; Photos in SRAM (docs §3): Copies the $36 owner / tag fields from DA5B into both tag copies.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0D_CommentSave, Mode0A_State0F_CommentSave
 ; Calls: Photo_FindSlot_Far, Sram_StorePhotoVector, Sram_WriteChecksum
@@ -2296,6 +2355,7 @@ jr_002_49b0:
 
 ; ================================================================================================================
 ; Settings_Store_Far
+; Writes the animation list and the settings block to SRAM with its checksum (docs §3).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_Erase_UnlinkAll_Far
 ; Calls: Sram_WriteChecksum
@@ -2377,6 +2437,7 @@ jr_002_4a12:
 
 ; ================================================================================================================
 ; Settings_StoreAnimTranslated_Far
+; As `Settings_Store_Far`, the 47 animation entries translated from photo numbers to slot indices.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_ForgetAllAnimations, Mode12_State16_SaveDialogClose
 ; Calls: Sram_WriteChecksum, Vec_GetPhotoVectorByteFar
@@ -2461,6 +2522,7 @@ jr_002_4a76:
 
 ; ================================================================================================================
 ; Dj_StoreTune_Far
+; D.J. editor (mode $1F): Packs the D.J. tune from $D93D.. into the settings block (B061..) of both copies.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State06_SavePanel
 ; ================================================================================================================
@@ -2478,6 +2540,8 @@ Dj_StoreTune_Far::
 
 ; ================================================================================================================
 ; Dj_StoreTune_Far_TuneLoop
+; D.J. editor (mode $1F): Per-tune loop top: packs duty / length, envelope, modulation, notes and stereo codes of
+; one tune from the editor shadows into the SRAM image.
 ; -- cross-references, generated from the code --
 ; Calls: Dj_CopyNotes, Dj_PackDutyLength, Dj_PackEnvelope, Dj_PackModulation, Dj_PackNoiseBits,
 ;     Dj_PackStereoCodes, Dj_PackWave, Sram_WriteChecksum
@@ -2576,6 +2640,8 @@ jr_002_4b28:
 
 ; ================================================================================================================
 ; Dj_PackDutyLength
+; D.J. editor (mode $1F): Packs duty (2 bits) and length (4 bits) into one byte.; C from the code: packs (duty &
+; 3) << 4 | (length & $0F) into one byte, called by Dj_StoreTune_Far_TuneLoop (storing a D.J. tune to SRAM).
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2598,6 +2664,8 @@ Dj_PackDutyLength::
 
 ; ================================================================================================================
 ; Dj_PackEnvelope
+; D.J. editor (mode $1F): Packs direction / period / initial volume.; C from the code: packs envelope direction
+; (bit 7), step (bits 6-4) and volume (bits 3-0) into one byte, called by Dj_StoreTune_Far_TuneLoop.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2626,6 +2694,8 @@ Dj_PackEnvelope::
 
 ; ================================================================================================================
 ; Dj_PackModulation
+; D.J. editor (mode $1F): Packs modulation depth and flags.; C from the code: packs the modulation fields into one
+; byte, called by Dj_StoreTune_Far_TuneLoop.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2657,6 +2727,8 @@ Dj_PackModulation::
 
 ; ================================================================================================================
 ; Dj_CopyNotes
+; D.J. editor (mode $1F): Copies 16 note bytes.; C from the code: copies the 16 note bytes, called by
+; Dj_StoreTune_Far_TuneLoop.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2678,6 +2750,8 @@ jr_002_4b74:
 
 ; ================================================================================================================
 ; Dj_PackStereoCodes
+; D.J. editor (mode $1F): Packs four 2-bit stereo codes per byte.; C from the code: packs the stereo codes, called
+; by Dj_StoreTune_Far_TuneLoop.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2720,6 +2794,8 @@ jr_002_4b7d:
 
 ; ================================================================================================================
 ; Dj_PackWave
+; D.J. editor (mode $1F): Packs 32 wave nibbles into 16 bytes.; C from the code: packs 32 wave nibbles into 16
+; bytes, called by Dj_StoreTune_Far_TuneLoop.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2748,6 +2824,8 @@ jr_002_4ba4:
 
 ; ================================================================================================================
 ; Dj_PackNoiseBits
+; D.J. editor (mode $1F): Packs the noise pattern bits.; C from the code: packs 2 x 8 noise flags into 2 bytes,
+; called by Dj_StoreTune_Far_TuneLoop.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2778,6 +2856,8 @@ jr_002_4bb9:
 
 ; ================================================================================================================
 ; Counters_Store_Far
+; The owner statistics counters (SRAM, docs §3): Stores the counters block DA96.. ($16 bytes) into both settings
+; copies with checksum.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_StoreBest, Counters_IncErased, Counters_IncReceivedBySender, Counters_IncTaken,
 ;     Counters_IncTransferred, Mode07_State05_GotoDj, Mode07_State06_GotoBall, Mode07_State07_GotoRun (+ 4 more)
@@ -2839,6 +2919,8 @@ jr_002_4bff:
 
 ; ================================================================================================================
 ; Owner_Store_Far
+; Stores the owner block ($12 bytes: id, name, sex, birth date, blood type) in both SRAM copies with checksums
+; (docs §3).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State0B_SaveOwner, Owner_GenerateId_Far
 ; Calls: Sram_WriteChecksum
@@ -2899,6 +2981,7 @@ jr_002_4c42:
 
 ; ================================================================================================================
 ; GameFace_Store_Far
+; Stores the $E00-byte Game Face picture at SRAM $B1FC and sets its flag ($B0D1).
 ; -- cross-references, generated from the code --
 ; Called by: SaveDialog_StoreEditedPhoto, Shoot_ShutterVariant3
 ; Calls: Sram_WriteChecksum
@@ -2962,6 +3045,8 @@ jr_002_4c8b:
 
 ; ================================================================================================================
 ; Photo_LoadImage_Far
+; Photos in SRAM (docs §3): A = photo number: copies its image to $C000; numbers >= $1E are built-in images from
+; bank $36 / table 02:5218.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_LoadTargetPhoto, HotSpotFx_02_FadeThroughBlack, Mode0C_State02_Setup,
 ;     Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode0F_State0E_CopyDo, Photo_LoadToVram_Far
@@ -3045,6 +3130,7 @@ jr_002_4cfa:
 
 ; ================================================================================================================
 ; AlbumB_CheckGate
+; Album B: whether photo A is unlocked, from the counter and score thresholds of a table (docs §16.12).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_GetSramAddress_Far, Photo_LoadImage_Far
 ; Calls: Counters_Load_Far
@@ -3241,6 +3327,7 @@ AlbumB_CheckGate_Tbl4DCE::
 
 ; ================================================================================================================
 ; Photo_LoadHotspots_Far
+; Photos in SRAM (docs §3): Hot-spot block of a photo (30 bytes) -> $D643.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_Erase_UnlinkAll_Far
 ; Calls: Mem_CopyFromBank, Photo_FindSlot_Far
@@ -3300,6 +3387,7 @@ jr_002_4e1b:
 
 ; ================================================================================================================
 ; Photo_LoadHotspotsTranslated_Far
+; Loads the hot spots of a photo, their JUMP targets translated from slots to photo numbers.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0C_State02_Setup, Mode0C_State04_Activate, Mode0F_State05_ConfirmInit, Mode1A_State02_Setup
 ; Calls: Mem_CopyFromBank, Photo_FindSlot_Far, Vec_GetPhotoVectorByte
@@ -3369,6 +3457,7 @@ jr_002_4e75:
 
 ; ================================================================================================================
 ; Photo_LoadBorder_Far
+; Photos in SRAM (docs §3): Border number of a photo -> $D7C1 ($12 for built-in images).
 ; -- cross-references, generated from the code --
 ; Called by: Album_LoadSliderScreen, Mode09_State08_FrameInit, Mode0A_State02_Setup, Mode0A_State03_SliderBrowse,
 ;     Mode0F_State05_ConfirmInit, Mode1C_DrawPrintScreen, Mode1C_State02_ShowPrintScreen, Mode1E_State05_PrintJob
@@ -3404,6 +3493,7 @@ jr_002_4ebd:
 
 ; ================================================================================================================
 ; Photo_LoadTagFields_Far
+; Photos in SRAM (docs §3): $36 tag fields of a photo -> tag_owner_id $DA5B.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State0B_CommentInit, Mode0A_State0D_CommentInit, Mode0D_State06_PlayInit,
 ;     Mode1C_State08_PrintJob_CommentCard, SlidePlay_ShowNext
@@ -3464,6 +3554,7 @@ jr_002_4ef2:
 
 ; ================================================================================================================
 ; Settings_LoadAnim_Far
+; Loads the animation list, timing, speed and border from the settings block to WRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_Erase_UnlinkAll_Far
 ; Writes: wAnimBorder, wAnimListGuard, wAnimSpeed, wAnimTimingGuardHi, wAnimTimingGuardLo
@@ -3511,6 +3602,7 @@ jr_002_4f32:
 
 ; ================================================================================================================
 ; Settings_LoadAnimTranslated_Far
+; As `Settings_LoadAnim_Far`, the entries translated from slots to photo numbers.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_ForgetAllAnimations, Mode12_State00_Init, Mode13_State03_PlayPrepare
 ; Calls: Vec_GetPhotoVectorByte
@@ -3562,6 +3654,7 @@ jr_002_4f71:
 
 ; ================================================================================================================
 ; Dj_LoadTune_FromDE_Far
+; D.J. editor (mode $1F): HL = DE then loads the D.J. tune.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: DjEd_SetFieldCursor
 ; ================================================================================================================
@@ -3575,6 +3668,7 @@ Dj_LoadTune_FromDE_Far::
 
 ; ================================================================================================================
 ; Dj_LoadTune_Far
+; D.J. editor (mode $1F): Unpacks the D.J. tune from the settings block B061.. into $D93D.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State00_TitleInit, Mode1F_State03_MenuPerformer
 ; Calls: Dj_CopyNotesOut, Dj_UnpackDutyLength, Dj_UnpackEnvelope, Dj_UnpackModulation, Dj_UnpackNoiseBits,
@@ -3649,6 +3743,7 @@ jr_002_4f98:
 
 ; ================================================================================================================
 ; Dj_UnpackDutyLength
+; D.J. editor (mode $1F): Inverse of 4B1E.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3669,6 +3764,7 @@ Dj_UnpackDutyLength::
 
 ; ================================================================================================================
 ; Dj_UnpackEnvelope
+; D.J. editor (mode $1F): Inverse of 4B2B.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3694,6 +3790,7 @@ Dj_UnpackEnvelope::
 
 ; ================================================================================================================
 ; Dj_UnpackModulation
+; D.J. editor (mode $1F): Inverse of 4B40.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3724,6 +3821,7 @@ Dj_UnpackModulation::
 
 ; ================================================================================================================
 ; Dj_CopyNotesOut
+; D.J. editor (mode $1F): Copies 16 note bytes.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3745,6 +3843,7 @@ jr_002_5051:
 
 ; ================================================================================================================
 ; Dj_UnpackStereoCodes
+; D.J. editor (mode $1F): Inverse of 4B64.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3784,6 +3883,7 @@ jr_002_505a:
 
 ; ================================================================================================================
 ; Dj_UnpackWave
+; D.J. editor (mode $1F): Inverse of 4B8B.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3811,6 +3911,7 @@ jr_002_507e:
 
 ; ================================================================================================================
 ; Dj_UnpackNoiseBits
+; D.J. editor (mode $1F): Inverse of 4B9E.; executed in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3847,6 +3948,7 @@ jr_002_509b:
 
 ; ================================================================================================================
 ; Counters_Load_Far
+; The owner statistics counters (SRAM, docs §3): Counters block B0BB.. -> DA96.
 ; -- cross-references, generated from the code --
 ; Called by: AlbumB_CheckGate, Counters_IncErased, Counters_IncReceivedBySender, Counters_IncTransferred,
 ;     Mode07_State00_Init, Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit, Mode08_State12_CreditsEntry (+ 7
@@ -3874,6 +3976,7 @@ jr_002_50b1:
 
 ; ================================================================================================================
 ; Owner_Load_Far
+; Loads the owner block (SRAM $AFB8) into WRAM.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode08_State02_PlanetOpen, Mode08_State03_CardInit, Mode0E_State04_PickDone,
 ;     Mode0E_State0D_PickSecond, Owner_GenerateId_Far, Photo_SaveReceived_Far, Photo_SaveShot_Far
@@ -3900,6 +4003,7 @@ jr_002_50c7:
 
 ; ================================================================================================================
 ; GameFace_Load_Far
+; Reads the Game Face flag ($B0D1) and loads the Game Face picture.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State02_Setup, Mode11_State02_Setup, Mode16_State06_GameFaceMenu, Mode16_State08_StartShoot
 ; Writes: wGamefacePresent
@@ -3933,6 +4037,7 @@ jr_002_50e7:
 
 ; ================================================================================================================
 ; GameFace_LoadTiles_Far
+; Loads the Game Face picture into VRAM in four chunks of 7 rows of 128 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State00_Init, Mode1F_State00_TitleInit, Mode1F_State04_PerformanceSetup,
 ;     Mode20_State00_MenuInit, Mode20_State02_GameSetup, Mode21_State00_Init, Mode21_State02_RaceSceneInit
@@ -3964,6 +4069,7 @@ GameFace_LoadTiles_Far::
 
 ; ================================================================================================================
 ; GameFace_CopyChunk
+; Copies 7 rows of 128 bytes, skipping 128 bytes between rows.
 ; -- cross-references, generated from the code --
 ; Called by: GameFace_LoadTiles_Far
 ; ================================================================================================================
@@ -3999,6 +4105,7 @@ jr_002_512f:
 
 ; ================================================================================================================
 ; Album_LoadThumbPage_Far
+; The album (modes $09, $0A): Loads the eight thumbnails of a page (AE00 area of the slots).
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_RequestRemotePage, Mode0E_State0B_ExchangeBarsB
 ; Calls: Photo_FindSlot_Far
@@ -4062,6 +4169,7 @@ jr_002_515f:
 
 ; ================================================================================================================
 ; Photo_LoadToVram_Far
+; Photos in SRAM (docs §3): Loads a photo image and copies its tiles to VRAM (safe copy when the LCD is on).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_LoadEntryPhoto, Mode09_State00_Init, Mode09_State01_SliderBrowse, Mode0A_State02_Setup,
 ;     Mode0A_State03_SliderBrowse, Mode0D_State06_PlayInit, Mode0F_State05_ConfirmInit, Mode10_State02_Setup (+ 4
@@ -4118,6 +4226,8 @@ jr_002_51b4:
 
 ; ================================================================================================================
 ; Photo_GetSramAddress_Far
+; Photos in SRAM (docs §3): A = photo number; returns the SRAM bank / address of its image (bank $36 for built-in
+; images).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_LoadEntryThumb, AnimEd_PreviewTick, Compose_FusionReduceLeft, Compose_LoadHalf0,
 ;     Compose_LoadHalf1, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1 (+ 15 more)
@@ -4185,6 +4295,7 @@ jr_002_521e:
 
 ; ================================================================================================================
 ; Owner_GenerateId_Far
+; When the owner id is all zero, fills it with random BCD digits and stores it.
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State00_Init
 ; Calls: Owner_Load_Far, Owner_Store_Far, Rng_Next
