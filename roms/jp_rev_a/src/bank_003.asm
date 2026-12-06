@@ -30,7 +30,7 @@ Mode12_AnimationEditor::
 Mode12_StateTable::
     dw Mode12_State00_Init
     dw Mode12_State01_Browse
-    dw Mode12_State02_EntryReleased
+    dw Mode12_State02_EditEntry
     dw Mode12_State03_EditSpeed
     dw Mode12_State04_ToggleLoop
     dw Mode12_State05_Exit
@@ -180,7 +180,7 @@ jr_003_4100:
 jr_003_412a:
     ld hl, wCurEntryIndex                         ; $412A
     set 7, [hl]                                   ; $412D
-    set_state STATE_12_ENTRY_RELEASED             ; $412F
+    set_state STATE_12_EDIT_ENTRY                 ; $412F
     ret                                           ; $4134
 
 
@@ -215,7 +215,7 @@ jr_003_4150:
 
 
 ; ================================================================================================================
-; Mode12_State02_EntryReleased
+; Mode12_State02_EditEntry
 ; Animation editor state 2, A held on an entry: Left / Right step its value, Up switches to the stock pictures and
 ; Down back to the photos (`AnimEd_ChangeEntryValue`). When A is released: the entry's grid cell gets the photo
 ; mark ($85) or the blank mark ($7E) at `$99C2` + 64 x row + column of its cell (index + 1; the rows are two tile
@@ -229,7 +229,7 @@ jr_003_4150:
 ; Listed in: Mode12_StateTable
 ; ================================================================================================================
 ; C: A released: commits the entry value to the grid
-Mode12_State02_EntryReleased::
+Mode12_State02_EditEntry::
     call AnimEd_PreviewTick                       ; $415C
     call AnimEd_ChangeEntryValue                  ; $415F
     call AnimEd_DrawEntryCursor                   ; $4162
@@ -3530,9 +3530,9 @@ AnimEd_PutGridTile::
 ; AnimEd_DrawEntryCursor
 ; Animation editor (mode $12): Animated cursor sprite on the current entry.
 ; -- cross-references, generated from the code --
-; Called by: AnimEd_RangeConfirmAnim, Mode12_State01_Browse, Mode12_State02_EntryReleased,
-;     Mode12_State03_EditSpeed, Mode12_State04_ToggleLoop, Mode12_State09_RangeBrowse, Mode12_State0A_RangeAnim,
-;     Mode12_State0B_RangeSelect (+ 1 more)
+; Called by: AnimEd_RangeConfirmAnim, Mode12_State01_Browse, Mode12_State02_EditEntry, Mode12_State03_EditSpeed,
+;     Mode12_State04_ToggleLoop, Mode12_State09_RangeBrowse, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
+;     (+ 1 more)
 ; Calls: Oam_AddMeta_B01_4000
 ; Reads: wCurEntryIndex, wCurEntryValue, wSpriteAnimFrame, wSpriteAnimTick
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
@@ -3622,7 +3622,7 @@ AnimEd_DrawEntryCursor_Tbl53EB::
 ; AnimEd_DrawHandSprite
 ; Animation editor (mode $12): Animated pointer sprite (position from the table at 5466).
 ; -- cross-references, generated from the code --
-; Called by: Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State09_RangeBrowse
+; Called by: Mode12_State01_Browse, Mode12_State02_EditEntry, Mode12_State09_RangeBrowse
 ; Calls: Oam_AddMeta_B01_4000
 ; Reads: wCurEntryIndex, wEditorRangeMode, wSpriteAnimFrame, wSpriteAnimTick
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
@@ -3763,7 +3763,7 @@ AnimEd_DrawHandSprite_Tbl54DC::
 ; `AnimEd_StepStockValue` (stock pictures: bit 7 set); when it changed, `wCurEntryValue`, the thumbnail, the value
 ; field and the entry in `wAnimList` are updated.
 ; -- cross-references, generated from the code --
-; Called by: Mode12_State02_EntryReleased
+; Called by: Mode12_State02_EditEntry
 ; Calls: AnimEd_LoadEntryThumb, AnimEd_ShowEntryValue, AnimEd_StepPhotoValue, AnimEd_StepStockValue
 ; Reads: hKeysNewRepeat, wCurEntryIndex, wCurEntryValue
 ; Writes: wCurEntryValue
@@ -5307,7 +5307,7 @@ jr_003_5c1e:
 ; AnimEd_PreviewTick
 ; Animation editor (mode $12): After 5 frames reduces the entry's photo to 64x56 and copies it to VRAM $9100.
 ; -- cross-references, generated from the code --
-; Called by: Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State09_RangeBrowse,
+; Called by: Mode12_State01_Browse, Mode12_State02_EditEntry, Mode12_State09_RangeBrowse,
 ;     Mode12_State0B_RangeSelect
 ; Calls: Img_ReduceTo64x56, Photo_GetSramAddress_Far, Vram_CopyFromBank
 ; Reads: hKeysHeldSticky, hKeysNewSticky, hKeysRepeatSticky, wCurEntryValue, wPreviewWait
@@ -5403,8 +5403,8 @@ AnimEd_ShowBorderDigits::
 ; Animation editor (mode $12): Digits of the current entry value or the empty marker.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ChangeEntryValue, AnimEd_MoveEntryCursor, AnimEd_MoveRangeEnd, Mode12_State00_Init,
-;     Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State04_ToggleLoop, Mode12_State0A_RangeAnim (+
-;     5 more)
+;     Mode12_State01_Browse, Mode12_State02_EditEntry, Mode12_State04_ToggleLoop, Mode12_State0A_RangeAnim (+ 5
+;     more)
 ; Calls: AnimEd_CopyDigitTile, AnimEd_SplitDecimal, Vram_CopyFromBank
 ; Reads: wCurEntryValue
 ; ================================================================================================================
@@ -5446,7 +5446,7 @@ jr_003_5cf1:
 ; AnimEd_ShowEntryIndex
 ; Animation editor (mode $12): Digits of the entry index.
 ; -- cross-references, generated from the code --
-; Called by: AnimEd_MoveEntryCursor, AnimEd_MoveRangeEnd, Mode12_State00_Init, Mode12_State02_EntryReleased,
+; Called by: AnimEd_MoveEntryCursor, AnimEd_MoveRangeEnd, Mode12_State00_Init, Mode12_State02_EditEntry,
 ;     Mode12_State04_ToggleLoop, Mode12_State0A_RangeAnim, Mode12_State0F_ClearAll, Mode12_State10_Pack (+ 3 more)
 ; Calls: AnimEd_CopyDigitTile, AnimEd_SplitDecimal
 ; Reads: wCurEntryIndex
@@ -5695,7 +5695,7 @@ jr_003_5e15:
 ; AnimEd_SpawnSpark
 ; Animation editor (mode $12): Starts a spark sprite at the cursor (sound $36).
 ; -- cross-references, generated from the code --
-; Called by: Mode12_State02_EntryReleased
+; Called by: Mode12_State02_EditEntry
 ; Reads: wCurEntryIndex, wCurEntryValue, wSparkRingIdx
 ; Writes: wSparkRingIdx
 ; Takes the address of: wSparkLife, wSparkVx, wSparkVy, wSparkX, wSparkY
@@ -5810,8 +5810,8 @@ jr_003_5e66:
 ; AnimEd_UpdateSparks
 ; Animation editor (mode $12): Moves the sparks.
 ; -- cross-references, generated from the code --
-; Called by: Mode12_State01_Browse, Mode12_State02_EntryReleased, Mode12_State03_EditSpeed,
-;     Mode12_State04_ToggleLoop, Mode12_State20_BorderRow
+; Called by: Mode12_State01_Browse, Mode12_State02_EditEntry, Mode12_State03_EditSpeed, Mode12_State04_ToggleLoop,
+;     Mode12_State20_BorderRow
 ; Calls: AnimEd_DrawSpark
 ; Takes the address of: wSparkVx, wSparkX
 ; ================================================================================================================
@@ -8373,7 +8373,7 @@ Mode1A_StateTable::
     dw Mode1A_State06_PickEffect
     dw Mode1A_State07_PickJump
     dw Mode1A_State08_PickConfirm
-    dw Mode1A_State09_ExitDialog
+    dw Mode1A_State09_ChangeOrDeleteDialog
     dw Mode1A_State0A_DeleteDialog
     dw Mode1A_State0B_Unused
     dw Mode1A_State0C_Exit
@@ -8586,7 +8586,7 @@ jr_003_6b79:
     xor a                                         ; $6BA2
     ld [wDialogChoice], a                         ; $6BA3
     call HotSpotEd_DialogSlideIn                  ; $6BA6
-    set_state STATE_1A_EXIT_DIALOG                ; $6BA9
+    set_state STATE_1A_CHANGE_OR_DELETE_DIALOG    ; $6BA9
     ret                                           ; $6BAE
 
 
@@ -9010,7 +9010,7 @@ jr_003_6def:
 
 
 ; ================================================================================================================
-; Mode1A_State09_ExitDialog
+; Mode1A_State09_ChangeOrDeleteDialog
 ; Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」
 ; (delete) under a signpost and a bin (BGB, 2026-12-06; the old name said exit, but leaving goes through the save
 ; dialog of state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the
@@ -9025,11 +9025,11 @@ jr_003_6def:
 ; ================================================================================================================
 ; C: keep / discard dialog; BGB watchpoint pass 2026-10-25: ran only in mode 1A and state 09 (1368 hits in 2 runs:
 ; 1A:09 x1368; roms/jp_rev_a/experiments/mode_state_wp/)
-Mode1A_State09_ExitDialog::
+Mode1A_State09_ChangeOrDeleteDialog::
     call HotSpotEd_DialogChoiceA                  ; $6E04
     ldh a, [hKeysNew]                             ; $6E07
     bit PADB_A, a                                 ; $6E09
-    jp z, Mode1A_State09_ExitDialog_Cancel        ; $6E0B
+    jp z, Mode1A_State09_ChangeOrDeleteDialog_Cancel; $6E0B
 
     ld a, [wDialogChoice]                         ; $6E0E
     and a                                         ; $6E11
@@ -9049,9 +9049,9 @@ Mode1A_State09_ExitDialog::
 
 jr_003_6e5d:
     call HotSpotEd_DialogSlideOut                 ; $6E5D
-    farcopy Vram_CopyFromBank, Gfx_23_60C0_Mode1A_State09_ExitDialog, $8b00, $0400 ; $6E60
-    farcopy Vram_CopyFromBank, Map_27_7630_Mode1A_State09_ExitDialog, $9c00, $0120 ; $6E6E
-    farcopy Vram_CopyFromBank, Map_27_7710_Mode1A_State09_ExitDialog, $9c80, $0040 ; $6E7C
+    farcopy Vram_CopyFromBank, Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog, $8b00, $0400 ; $6E60
+    farcopy Vram_CopyFromBank, Map_27_7630_Mode1A_State09_ChangeOrDeleteDialog, $9c00, $0120 ; $6E6E
+    farcopy Vram_CopyFromBank, Map_27_7710_Mode1A_State09_ChangeOrDeleteDialog, $9c80, $0040 ; $6E7C
     ld a, $01                                     ; $6E8A
     ld [wDialogChoice], a                         ; $6E8C
     call HotSpotEd_DialogSlideIn                  ; $6E8F
@@ -9061,14 +9061,14 @@ jr_003_6e5d:
 
 
 ; ================================================================================================================
-; Mode1A_State09_ExitDialog_Cancel
+; Mode1A_State09_ChangeOrDeleteDialog_Cancel
 ; B in the change / delete dialog: slides it out and returns to state 3.
 ; -- cross-references, generated from the code --
-; Jumped to from: Mode1A_State09_ExitDialog
+; Jumped to from: Mode1A_State09_ChangeOrDeleteDialog
 ; Calls: HotSpotEd_DialogSlideOut
 ; ================================================================================================================
 ; C: bit 1 of $FFA2 (B): slides the dialog out and returns to state 3 (branch target; code read 2026-10-19)
-Mode1A_State09_ExitDialog_Cancel::
+Mode1A_State09_ChangeOrDeleteDialog_Cancel::
     bit 1, a                                      ; $6E98
     ret z                                         ; $6E9A
 
@@ -9083,7 +9083,7 @@ Mode1A_State09_ExitDialog_Cancel::
 ; Left / Right in the change / delete dialog: choice 0 or 1 in `wDialogChoice`; on a change, a sound and the
 ; dialog's bottom row redrawn with the hand on the choice (`$9C80`, 64 bytes).
 ; -- cross-references, generated from the code --
-; Called by: Mode1A_State09_ExitDialog
+; Called by: Mode1A_State09_ChangeOrDeleteDialog
 ; Calls: Vram_CopyFromBank
 ; Reads: hKeysNew
 ; Takes the address of: wDialogChoice
@@ -9229,7 +9229,7 @@ jr_003_6f4d:
 
 
 jr_003_6f6c:
-    farcopy Vram_CopyFromBank, Map_27_7710_Mode1A_State09_ExitDialog, $9c80, $0040 ; $6F6C
+    farcopy Vram_CopyFromBank, Map_27_7710_Mode1A_State09_ChangeOrDeleteDialog, $9c80, $0040 ; $6F6C
     ret                                           ; $6F7A
 
 
@@ -10086,7 +10086,7 @@ jr_003_7305:
 ; HotSpotEd_PickerSlideIn
 ; Hot-spot editor (mode $1A): Draws the three pickers and slides the window in.
 ; -- cross-references, generated from the code --
-; Called by: Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog
+; Called by: Mode1A_State04_PlaceOrDelete, Mode1A_State09_ChangeOrDeleteDialog
 ; Calls: HotSpotEd_DrawButtonIcon, HotSpotEd_DrawEffectIcon, HotSpotEd_DrawJumpIcon, HotSpotEd_DrawSoundIcon,
 ;     HotSpotEd_ShowEffect, HotSpotEd_ShowJump, HotSpotEd_ShowSound, Oam_HideUnused
 ; Reads: hWyShadow
@@ -10136,7 +10136,8 @@ jr_003_7346:
 ; HotSpotEd_DialogSlideOut
 ; Hot-spot editor (mode $1A): Slides a dialog out.
 ; -- cross-references, generated from the code --
-; Called by: Mode1A_State09_ExitDialog, Mode1A_State09_ExitDialog_Cancel, Mode1A_State0A_DeleteDialog
+; Called by: Mode1A_State09_ChangeOrDeleteDialog, Mode1A_State09_ChangeOrDeleteDialog_Cancel,
+;     Mode1A_State0A_DeleteDialog
 ; Reads: hWyShadow
 ; Writes: hWyShadow
 ; ================================================================================================================
@@ -10168,7 +10169,7 @@ jr_003_737c:
 ; HotSpotEd_DialogSlideIn
 ; Hot-spot editor (mode $1A): Slides a dialog in.
 ; -- cross-references, generated from the code --
-; Called by: Mode1A_State03_Browse, Mode1A_State09_ExitDialog
+; Called by: Mode1A_State03_Browse, Mode1A_State09_ChangeOrDeleteDialog
 ; Reads: hWyShadow
 ; Writes: hWyShadow
 ; ================================================================================================================

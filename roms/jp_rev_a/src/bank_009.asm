@@ -4158,7 +4158,8 @@ jr_009_5480:
 
 ; ================================================================================================================
 ; OwnerCard_DrawOwnerId
-; The owner card (mode $08): Owner_id at $99CA.
+; Draws the 8-digit owner ID (`wOwnerId`, 4 bytes, one digit + 1 per nibble) as tall two-tile digits from `$99CA`
+; (`OwnerCard_DrawDigits`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: OwnerCard_DrawDigits
@@ -4176,7 +4177,8 @@ OwnerCard_DrawOwnerId::
 
 ; ================================================================================================================
 ; OwnerCard_DrawDigits
-; Owner card: the digits of the owner id.
+; Draws the B bytes at HL as 2 B tall digits on the map at DE (`OwnerCard_DrawNumber_NonZero`); when all the bytes
+; are 0 (never set), 2 B placeholder cells ($AA over $AB) instead.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawOwnerId
 ; Calls: Vram_WriteByteSafe
@@ -4221,7 +4223,7 @@ jr_009_54a5:
 
 ; ================================================================================================================
 ; OwnerCard_LoadNameGlyphs
-; The owner card (mode $08): Owner_name to tiles at $8800.
+; The 9 characters of `wOwnerName` as glyph tiles at `$8800` (`Glyph_LoadFromCharCode`, glyphs of bank `$2A`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: Glyph_LoadFromCharCode
@@ -4251,7 +4253,8 @@ jr_009_54c4:
 
 ; ================================================================================================================
 ; OwnerCard_LoadNameGlyphsB
-; The owner card (mode $08): Tiles at $9580.
+; The 9 characters of `wOwnerName` as glyph tiles at `$9580`, from the sheet
+; `Sheet_MiscellaneousStampsJpn_2A_4000`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State06_EditorInit
 ; Calls: Glyph_LoadFromCharCode
@@ -4281,7 +4284,8 @@ jr_009_54dd:
 
 ; ================================================================================================================
 ; OwnerCard_DrawGender
-; The owner card (mode $08): Table 09:5509.
+; The sex field of the card: cell pair `$9911` / `$9931` gets tile n and n + 1, n from
+; `OwnerCard_DrawGender_Map5509` [bits 0-1 of `wOwnerGenderBlood`] ($AA the unset placeholder, $A6, $A8).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: Vram_WriteByteSafe
@@ -4320,7 +4324,8 @@ OwnerCard_DrawGender_Map5509::
 
 ; ================================================================================================================
 ; OwnerCard_LoadGenderTiles
-; Owner card: the tiles of the sex.
+; The 2 tiles of the sex (bits 0-1 of `wOwnerGenderBlood`) from `Gfx_20_64C0_OwnerCard_LoadGenderTiles` to
+; `$96A0`.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page1_PressSex, Mode08_State06_EditorInit
 ; Calls: Vram_CopyFromBank
@@ -4346,7 +4351,8 @@ OwnerCard_LoadGenderTiles::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBirthDate
-; Owner card: the birth date.
+; The birth date on the card: year (2 bytes, 4 digits) at `$9967`, month at `$996C`, day at `$996F`, each as tall
+; digits or the placeholder (`OwnerCard_DrawBirthNumber`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: OwnerCard_DrawBirthNumber
@@ -4372,7 +4378,7 @@ OwnerCard_DrawBirthDate::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBirthNumber
-; Owner card: one number of the birth date.
+; The same code as `OwnerCard_DrawDigits`: B bytes at HL as tall digits at DE, or the placeholder when all are 0.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawBirthDate
 ; Calls: Vram_WriteByteSafe
@@ -4417,7 +4423,8 @@ jr_009_555a:
 
 ; ================================================================================================================
 ; OwnerCard_LoadBirthTiles
-; Owner card: the tiles of the birth date.
+; The digit tiles of the birth date (year, month, day) loaded one after the other from `$96C0`
+; (`OwnerCard_LoadBirthNumberTiles`).
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page2_PressBirthDate, Mode08_State06_EditorInit
 ; Calls: OwnerCard_LoadBirthNumberTiles
@@ -4441,7 +4448,8 @@ OwnerCard_LoadBirthTiles::
 
 ; ================================================================================================================
 ; OwnerCard_LoadBirthNumberTiles
-; Owner card: the number tiles of the birth date.
+; Loads the tiles of B bytes at HL (two digits a byte, 32 bytes a digit) to DE; all 0: 2 B copies of the
+; placeholder `Src_20_6660_OwnerCard_LoadBirthNumberTiles`.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_LoadBirthTiles
 ; Calls: Vram_CopyFromBank
@@ -4481,7 +4489,8 @@ jr_009_559d:
 
 ; ================================================================================================================
 ; OwnerCard_DrawBloodType
-; The owner card (mode $08): Table 09:55CD.
+; The blood-type field: cells `$9972` / `$9992` get the pair of `OwnerCard_DrawBloodType_Map55CD` [bits 2-4 of
+; `wOwnerGenderBlood`] (one letter tile under a blank, or two letters for the last type).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: Vram_WriteByteSafe
@@ -4523,7 +4532,8 @@ OwnerCard_DrawBloodType_Map55CD::
 
 ; ================================================================================================================
 ; OwnerCard_LoadBloodTiles
-; Owner card: the tiles of the blood type.
+; The 4 tiles (64 bytes) of the blood type (bits 2-4 of `wOwnerGenderBlood`) from
+; `Gfx_20_6680_OwnerCard_LoadBloodTiles` to `$97C0`.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page3_PressBloodType, Mode08_State06_EditorInit
 ; Calls: Vram_CopyFromBank
@@ -4554,8 +4564,7 @@ OwnerCard_LoadBloodTiles::
 
 ; ================================================================================================================
 ; OwnerCard_LoadBirthNumberTiles_NonZero
-; The owner card (mode $08): Non-zero number: loops B bytes at HL through OwnerCard_DrawBloodHigh (the all-zero
-; case draws the placeholder).
+; Loads the digit tiles of the B bytes at HL to DE, two digits a byte (`OwnerCard_DrawBloodHigh`).
 ; -- cross-references, generated from the code --
 ; Jumped to from: OwnerCard_LoadBirthNumberTiles
 ; Calls: OwnerCard_DrawBloodHigh
@@ -4574,7 +4583,8 @@ OwnerCard_LoadBirthNumberTiles_NonZero::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBloodHigh
-; Owner card: the high digit.
+; Despite the name, nothing of the blood type: loads the tiles of the two digit nibbles of A (high, then low) to
+; DE through `OwnerCard_DrawBloodLow`. Called for the birth date's digit tiles.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_LoadBirthNumberTiles_NonZero
 ; Calls: OwnerCard_DrawBloodLow
@@ -4599,7 +4609,8 @@ OwnerCard_DrawBloodHigh::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBloodLow
-; Owner card: the low digit.
+; Despite the name, a digit: copies the 32 bytes (two tiles) of digit nibble A (stored as digit + 1; 0 and 1 both
+; give the first glyph) from `Src_20_6520_OwnerCard_DrawBloodLow` to DE.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawBloodHigh
 ; Calls: Vram_CopyFromBank
@@ -4629,8 +4640,8 @@ jr_009_561c:
 
 ; ================================================================================================================
 ; OwnerCard_DrawNumber_NonZero
-; The owner card (mode $08): Non-zero number, shared by OwnerCard_DrawDigits (54A0) and OwnerCard_DrawBirthNumber
-; (5555): loops B bytes at HL through OwnerCard_DrawBloodHighB.
+; Draws the B bytes at HL as tall digits at DE, two a byte (`OwnerCard_DrawBloodHighB`); shared by
+; `OwnerCard_DrawDigits` and `OwnerCard_DrawBirthNumber`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: OwnerCard_DrawBirthNumber, OwnerCard_DrawDigits
 ; Calls: OwnerCard_DrawBloodHighB
@@ -4649,7 +4660,8 @@ OwnerCard_DrawNumber_NonZero::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBloodHighB
-; Owner card: the high digit (second form).
+; Despite the name, nothing of the blood type: draws the two digit nibbles of A (high, then low) on the map at DE
+; through `OwnerCard_DrawBloodLowB`.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawNumber_NonZero
 ; Calls: OwnerCard_DrawBloodLowB
@@ -4674,7 +4686,8 @@ OwnerCard_DrawBloodHighB::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBloodLowB
-; Owner card: the low digit (second form).
+; Despite the name, a digit: writes the tall digit of nibble A (digit + 1; 0 and 1 give the first) at DE and DE +
+; 32, tile n and n + 1 with n from `OwnerCard_DrawBloodLowB_Tbl566A` ($92-$A4, then $AA the placeholder); DE + 1.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawBloodHighB
 ; Calls: Vram_WriteByteSafe

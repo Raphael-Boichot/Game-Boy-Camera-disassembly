@@ -547,7 +547,7 @@ bank,addr,place,label,tag,text
 03,40C4,header,Mode12_State01_Browse,C,"Animation editor state 1, the cursor on the grid of 47 entries (three rows of 16 cells, entry n in cell n + 1, so the first cell of the top row is not an entry): the D-pad moves it (`AnimEd_MoveEntryCursor`; Up from the top row goes to the speed field, state 3; Left of entry 0 or Right of entry 46 to the loop flag, state 4). A held: a never-set entry ($FE) becomes blank ($FF) and the value edit starts (bit 7 of `wCurEntryIndex`, state 2). B: the exit, through the save dialog when something changed; Select: the tools menu (state 6)."
 03,4100,step,Mode12_State01_Browse,C,"Inside the grid: the cursor, the hand, the sparks, then the keys."
 03,4135,step,Mode12_State01_Browse,C,B: leave (the save dialog if changed); Select: the tools.
-03,415C,header,Mode12_State02_EntryReleased,C,"Animation editor state 2, A held on an entry: Left / Right step its value, Up switches to the stock pictures and Down back to the photos (`AnimEd_ChangeEntryValue`). When A is released: the entry's grid cell gets the photo mark ($85) or the blank mark ($7E) at `$99C2` + 64 x row + column of its cell (index + 1; the rows are two tile rows apart), a spark, the value and index shown again; back to state 1, the animation marked changed. (The name tells only the end of the state.)"
+03,415C,header,Mode12_State02_EditEntry,C,"Animation editor state 2, A held on an entry: Left / Right step its value, Up switches to the stock pictures and Down back to the photos (`AnimEd_ChangeEntryValue`). When A is released: the entry's grid cell gets the photo mark ($85) or the blank mark ($7E) at `$99C2` + 64 x row + column of its cell (index + 1; the rows are two tile rows apart), a spark, the value and index shown again; back to state 1, the animation marked changed. (The name tells only the end of the state.)"
 03,41B5,header,Mode12_State03_EditSpeed,C,"Animation editor state 3, the cursor on the speed field: A held with Up / Down (with repeat) lowers or raises `wAnimSpeed`, 0-99 wrapping (frames per photo = speed + 1, `Mode13_State04_PlayRun`); Down (A up) back to the grid (state 1, or 9 in the range mode); Up to the border field (state $20); Select: the tools; B: the exit."
 03,41F5,step,Mode12_State03_EditSpeed,C,A not held: the moves out of the field.
 03,4266,header,AnimEd_DrawSpeedHand,C,Animation editor (mode $12): Animated hand sprite beside the speed digits.
@@ -723,8 +723,8 @@ bank,addr,place,label,tag,text
 03,6D0E,header,Mode1A_State06_PickEffect,C,"Hot-spot editor state 6, the picker on EFFECT: Up / Down scroll OFF and 0-6 (limit 7: effect 7, the wave, and 8-15 cannot be picked, docs §16.8), with the effect's number and icon; A or Right: on to JUMP; B or Left: back to SOUND."
 03,6D5A,header,Mode1A_State07_PickJump,C,"Hot-spot editor state 7, the picker on JUMP: Up / Down scroll OFF and the album photos (limit `wPhotoCount`), with the photo's number and a small thumbnail; A or Right: on to the OK button (state 8); B or Left: back to EFFECT."
 03,6DAD,header,Mode1A_State08_PickConfirm,C,"Hot-spot editor state 8, the OK button: A: the button blinks 12 frames, the picker slides out, back to state 3 (the values are already in the spot: the pickers scroll the bytes of `wHotspotBlock` directly). B or Left: back to JUMP."
-03,6E04,header,Mode1A_State09_ExitDialog,C,"Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」 (delete) under a signpost and a bin (BGB, 2026-12-06; the old name said exit, but leaving goes through the save dialog of state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no) and slides up (state $0A); B: back to state 3."
-03,6E98,header,Mode1A_State09_ExitDialog_Cancel,C,B in the change / delete dialog: slides it out and returns to state 3.
+03,6E04,header,Mode1A_State09_ChangeOrDeleteDialog,C,"Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」 (delete) under a signpost and a bin (BGB, 2026-12-06; the old name said exit, but leaving goes through the save dialog of state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no) and slides up (state $0A); B: back to state 3."
+03,6E98,header,Mode1A_State09_ChangeOrDeleteDialog_Cancel,C,B in the change / delete dialog: slides it out and returns to state 3.
 03,6EA4,header,HotSpotEd_DialogChoiceA,C,"Left / Right in the change / delete dialog: choice 0 or 1 in `wDialogChoice`; on a change, a sound and the dialog's bottom row redrawn with the hand on the choice (`$9C80`, 64 bytes)."
 03,6EE1,header,Mode1A_State0A_DeleteDialog,C,"Hot-spot editor state $0A, 「さくじょしますか？」 (delete?): Left / Right choose; A on はい (yes, choice 0) deletes the spot (slot free, changed flag set), on いいえ (no) keeps it, each with its sound and 10 frames; B cancels. All three go back to state 3."
 03,6F3E,header,HotSpotEd_DialogChoiceB,C,"Left / Right in the delete-confirm dialog, as `HotSpotEd_DialogChoiceA` with its own highlight rows."
@@ -1764,7 +1764,7 @@ bank,addr,place,label,tag,text
 07,69E8,header,SaveDialog_Substate1_WaitKey,C,The save dialog: waits for A or B.
 07,69F9,header,SaveDialog_Substate2_Answer,C,Save dialog substate 2: the SAVE window slides out; A stores (`SaveDialog_StoreEditedPhoto`); either way on to the EXIT window (substate 3).
 07,6A12,header,SaveDialog_StoreEditedPhoto,C,"Stores what `wSaveDialogWhat` asks: bit 0, the picture read back from VRAM (`$9000`, `$8800`, `$8000`: 3,584 bytes into `wPhotoImage`) into the target photo (`Photo_StoreImage_Far`) or, when the doodle came from SHUTTERBUG, into the Game Face (`GameFace_Store_Far`); bit 1, the hot spots (`Photo_StoreHotspotsTranslated_Far`)."
-07,6A76,header,SaveDialog_Substate3_FullInit,C,"Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_FullInit`, `Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB, 2026-12-06). The old name said album full: the window is the quit question, shown after every SAVE window too."
+07,6A76,header,SaveDialog_Substate3_ExitInit,C,"Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_ExitInit`, `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB, 2026-12-06). The old name said album full: the window is the quit question, shown after every SAVE window too."
 07,6AA3,header,SaveDialog_Substate4_WaitKey,C,Save dialog substate 4: waits for A or B on the EXIT window.
 07,6AB4,header,SaveDialog_Substate5_Finish,C,"Save dialog substate 5: the EXIT window slides out; `wSaveDialogResult` = 0 for A (quit), $FF for B (go on editing); the caller's next state."
 07,6ACD,header,SaveDialog_SlideOut,C,The save dialog (bank 7): Window moves down with the WY delta table; sound $12.
@@ -2059,24 +2059,24 @@ bank,addr,place,label,tag,text
 09,5424,header,Kb_LoadGlyphList,C,"On-screen keyboard of the owner card editor (mode $08): List in HL: entry n,g = n glyphs from slot g; entry $80+n,g = n copies of slot g; 0 ends; each glyph = 32 B from 2A:$4000 + 32 x slot copied to DE; lists A / B / C at 09:53D3 / 53F5 / 5417."
 09,5450,header,Kb_GlyphOffset,C,On-screen keyboard of the owner card editor (mode $08): BC = A x 32 (byte offset of glyph slot A).
 09,545F,header,Kb_FindCharInList,C,"On-screen keyboard of the owner card editor (mode $08): A = key index ($DA3C), HL = one of the three glyph lists Kb_GlyphListA/B/C (pairs {n, slot}, $80+n = n copies of the slot, 0 ends): returns the character code of the key = slot + 1 (0 for the blank run, slot $FF); the only caller is Kb_Page0_Press (09:5BE9), which stores it in the name at $DA4D + $DA3B (C)."
-09,5489,header,OwnerCard_DrawOwnerId,C,The owner card (mode $08): Owner_id at $99CA.
-09,5495,header,OwnerCard_DrawDigits,C,Owner card: the digits of the owner id.
-09,54BC,header,OwnerCard_LoadNameGlyphs,C,The owner card (mode $08): Owner_name to tiles at $8800.
-09,54D5,header,OwnerCard_LoadNameGlyphsB,C,The owner card (mode $08): Tiles at $9580.
-09,54EE,header,OwnerCard_DrawGender,C,The owner card (mode $08): Table 09:5509.
-09,550C,header,OwnerCard_LoadGenderTiles,C,Owner card: the tiles of the sex.
-09,5528,header,OwnerCard_DrawBirthDate,C,Owner card: the birth date.
-09,554A,header,OwnerCard_DrawBirthNumber,C,Owner card: one number of the birth date.
-09,5571,header,OwnerCard_LoadBirthTiles,C,Owner card: the tiles of the birth date.
-09,558D,header,OwnerCard_LoadBirthNumberTiles,C,Owner card: the number tiles of the birth date.
-09,55AE,header,OwnerCard_DrawBloodType,C,The owner card (mode $08): Table 09:55CD.
-09,55D7,header,OwnerCard_LoadBloodTiles,C,Owner card: the tiles of the blood type.
-09,55FD,header,OwnerCard_LoadBirthNumberTiles_NonZero,C,The owner card (mode $08): Non-zero number: loops B bytes at HL through OwnerCard_DrawBloodHigh (the all-zero case draws the placeholder).
-09,5605,header,OwnerCard_DrawBloodHigh,C,Owner card: the high digit.
-09,5618,header,OwnerCard_DrawBloodLow,C,Owner card: the low digit.
-09,5632,header,OwnerCard_DrawNumber_NonZero,C,"The owner card (mode $08): Non-zero number, shared by OwnerCard_DrawDigits (54A0) and OwnerCard_DrawBirthNumber (5555): loops B bytes at HL through OwnerCard_DrawBloodHighB."
-09,563A,header,OwnerCard_DrawBloodHighB,C,Owner card: the high digit (second form).
-09,564D,header,OwnerCard_DrawBloodLowB,C,Owner card: the low digit (second form).
+09,5489,header,OwnerCard_DrawOwnerId,C,"Draws the 8-digit owner ID (`wOwnerId`, 4 bytes, one digit + 1 per nibble) as tall two-tile digits from `$99CA` (`OwnerCard_DrawDigits`)."
+09,5495,header,OwnerCard_DrawDigits,C,"Draws the B bytes at HL as 2 B tall digits on the map at DE (`OwnerCard_DrawNumber_NonZero`); when all the bytes are 0 (never set), 2 B placeholder cells ($AA over $AB) instead."
+09,54BC,header,OwnerCard_LoadNameGlyphs,C,"The 9 characters of `wOwnerName` as glyph tiles at `$8800` (`Glyph_LoadFromCharCode`, glyphs of bank `$2A`)."
+09,54D5,header,OwnerCard_LoadNameGlyphsB,C,"The 9 characters of `wOwnerName` as glyph tiles at `$9580`, from the sheet `Sheet_MiscellaneousStampsJpn_2A_4000`."
+09,54EE,header,OwnerCard_DrawGender,C,"The sex field of the card: cell pair `$9911` / `$9931` gets tile n and n + 1, n from `OwnerCard_DrawGender_Map5509` [bits 0-1 of `wOwnerGenderBlood`] ($AA the unset placeholder, $A6, $A8)."
+09,550C,header,OwnerCard_LoadGenderTiles,C,The 2 tiles of the sex (bits 0-1 of `wOwnerGenderBlood`) from `Gfx_20_64C0_OwnerCard_LoadGenderTiles` to `$96A0`.
+09,5528,header,OwnerCard_DrawBirthDate,C,"The birth date on the card: year (2 bytes, 4 digits) at `$9967`, month at `$996C`, day at `$996F`, each as tall digits or the placeholder (`OwnerCard_DrawBirthNumber`)."
+09,554A,header,OwnerCard_DrawBirthNumber,C,"The same code as `OwnerCard_DrawDigits`: B bytes at HL as tall digits at DE, or the placeholder when all are 0."
+09,5571,header,OwnerCard_LoadBirthTiles,C,"The digit tiles of the birth date (year, month, day) loaded one after the other from `$96C0` (`OwnerCard_LoadBirthNumberTiles`)."
+09,558D,header,OwnerCard_LoadBirthNumberTiles,C,"Loads the tiles of B bytes at HL (two digits a byte, 32 bytes a digit) to DE; all 0: 2 B copies of the placeholder `Src_20_6660_OwnerCard_LoadBirthNumberTiles`."
+09,55AE,header,OwnerCard_DrawBloodType,C,"The blood-type field: cells `$9972` / `$9992` get the pair of `OwnerCard_DrawBloodType_Map55CD` [bits 2-4 of `wOwnerGenderBlood`] (one letter tile under a blank, or two letters for the last type)."
+09,55D7,header,OwnerCard_LoadBloodTiles,C,The 4 tiles (64 bytes) of the blood type (bits 2-4 of `wOwnerGenderBlood`) from `Gfx_20_6680_OwnerCard_LoadBloodTiles` to `$97C0`.
+09,55FD,header,OwnerCard_LoadBirthNumberTiles_NonZero,C,"Loads the digit tiles of the B bytes at HL to DE, two digits a byte (`OwnerCard_DrawBloodHigh`)."
+09,5605,header,OwnerCard_DrawBloodHigh,C,"Despite the name, nothing of the blood type: loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_DrawBloodLow`. Called for the birth date's digit tiles."
+09,5618,header,OwnerCard_DrawBloodLow,C,"Despite the name, a digit: copies the 32 bytes (two tiles) of digit nibble A (stored as digit + 1; 0 and 1 both give the first glyph) from `Src_20_6520_OwnerCard_DrawBloodLow` to DE."
+09,5632,header,OwnerCard_DrawNumber_NonZero,C,"Draws the B bytes at HL as tall digits at DE, two a byte (`OwnerCard_DrawBloodHighB`); shared by `OwnerCard_DrawDigits` and `OwnerCard_DrawBirthNumber`."
+09,563A,header,OwnerCard_DrawBloodHighB,C,"Despite the name, nothing of the blood type: draws the two digit nibbles of A (high, then low) on the map at DE through `OwnerCard_DrawBloodLowB`."
+09,564D,header,OwnerCard_DrawBloodLowB,C,"Despite the name, a digit: writes the tall digit of nibble A (digit + 1; 0 and 1 give the first) at DE and DE + 32, tile n and n + 1 with n from `OwnerCard_DrawBloodLowB_Tbl566A` ($92-$A4, then $AA the placeholder); DE + 1."
 09,5675,header,Kb_Page0_Draw,C,On-screen keyboard of the owner card editor (mode $08): Name keyboard; tab page 0.
 09,5725,header,Kb_Page1_Draw,C,"Owner card keyboard, page 1 (sex): draws it."
 09,5746,header,Kb_Page2_Draw,C,"Owner card keyboard, page 2 (birth date): draws it."
@@ -2562,7 +2562,7 @@ bank,addr,place,label,tag,text
 1D,7F40,header,Src_1D_7F40_Tbl539D_20,C,"Target 20 of the {lo,hi,bank} table 04:539D.; C from the code: target 20 of the stamp-category icon table 04:539D (Stamp_CatIconSrcTbl2)."
 1E,6590,header,Gfx_1E_6590_Mode17_State00_Init_LowerHalves,C,"4 tiles (6590, 65A0, 65B0, 65C0) of which Mode17_State00_Init (06:4D3A-4D62) reads only the second 8 bytes (rows 4-7): 6598, 65A8, 65B8 and 65C8, because Mem_CopyFromBank (copy site 06:4D45) advances HL and DE by 8 and the loop then adds 8 again; the four 8-byte pieces go to $93C8, $93D8, $93E8 and $93F8 (the second halves of 4 consecutive VRAM tiles) and the whole loop runs 4 times, +$100 each time; the first halves are not read (C); was Gfx_1E_6590_Mode16_DrawCaptionBlink_Aux."
 1E,6620,header,Unused_TCRF_CannotCombineSamePicture_Gfx,C,"Never run (no caller in the code; kept as code, tagged unused): TCRF unused graphic ""cannot combine the same picture"" (prohibition sign + the two lines of Japanese text): exact match of the TCRF image, 56 of 56 tiles (the first two are blank, 1E:6600 / 6610), laid out 8 tiles wide; never on screen in any replay and never read in an organic run (README 16.24)."
-1E,7800,header,Gfx_1E_7800_SaveDialog_Substate3_FullInit,C,"Far pointer loaded by SaveDialog_Substate3_FullInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264 from the nearby ld bc."
+1E,7800,header,Gfx_1E_7800_SaveDialog_Substate3_ExitInit,C,"Far pointer loaded by SaveDialog_Substate3_ExitInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264 from the nearby ld bc."
 1E,7D00,header,Gfx_1E_7D00_Unref,C,"Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive. Owner (review page, 2026-10-13): graphic, by eye."
 1F,4368,header,Sfx1_Init_04_KeyB,C,Channel-1 sound effect init handler of $04 (the init table at 1F:41FA): starts the effect: its registers and counters. Id $04: B in Snd_KeyBlips.
 1F,4370,header,Sfx1_IsRunning26,C,"Sound driver (bank $1F, called through the bank-0 entries): Z when the running channel-1 effect is $26; callers refuse to cut it."
@@ -2795,7 +2795,7 @@ bank,addr,place,label,tag,text
 22,6AB0,header,Gfx_22_6AB0_Mode11_State02_Setup,C,Copied to VRAM/WRAM by Mode11_State02_Setup.
 23,4B00,header,Map_23_4B00_Mode13_State02_Start,C,"Far pointer loaded by Mode13_State02_Start (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 96 from the nearby ld bc.; read in the organic runs of the core emulator."
 23,5350,header,Gfx_23_5350_Mode16_State08_StartShoot,C,Copied to VRAM/WRAM by Mode16_State08_StartShoot .; read in the organic runs of the core emulator.
-23,60C0,header,Gfx_23_60C0_Mode1A_State09_ExitDialog,C,"Far pointer loaded by Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the nearby ld bc."
+23,60C0,header,Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog,C,"Far pointer loaded by Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the nearby ld bc."
 26,7E00,header,Gfx_26_7E00_Album_LoadNumeralTileB,C,Numeral table: Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux.
 27,7990,header,Map_27_7990_Mode1F_State08_EditPagesSetup,C,Copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup .; read in the organic runs of the core emulator.
 28,6080,header,Gfx_28_6080_MsgStripB,C,"Entry 14 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch)."

@@ -140,10 +140,10 @@ caller_bank,call_addr,caller_label,helper,src_bank,src,dst,length,complete
 03,6C56,Mode1A_State04_PlaceOrDelete,Vram_CopyFromBank,1C,5E20,8DA0,0040,1
 03,6C64,Mode1A_State04_PlaceOrDelete,Vram_CopyFromBank,1C,51A0,8DE0,0200,1
 03,6C72,Mode1A_State04_PlaceOrDelete,Vram_CopyFromBank,0E,7F00,9C00,0120,1
-03,6E22,Mode1A_State09_ExitDialog,Vram_CopyFromBank,1C,5D60,8C30,00C0,1
-03,6E30,Mode1A_State09_ExitDialog,Vram_CopyFromBank,1C,5E20,8DA0,0040,1
-03,6E3E,Mode1A_State09_ExitDialog,Vram_CopyFromBank,1C,51A0,8DE0,0200,1
-03,6E4C,Mode1A_State09_ExitDialog,Vram_CopyFromBank,0E,7F00,9C00,0120,1
+03,6E22,Mode1A_State09_ChangeOrDeleteDialog,Vram_CopyFromBank,1C,5D60,8C30,00C0,1
+03,6E30,Mode1A_State09_ChangeOrDeleteDialog,Vram_CopyFromBank,1C,5E20,8DA0,0040,1
+03,6E3E,Mode1A_State09_ChangeOrDeleteDialog,Vram_CopyFromBank,1C,51A0,8DE0,0200,1
+03,6E4C,Mode1A_State09_ChangeOrDeleteDialog,Vram_CopyFromBank,0E,7F00,9C00,0120,1
 03,6E6B,jr_003_6e5d,Vram_CopyFromBank,23,60C0,8B00,0400,1
 03,6E79,jr_003_6e5d,Vram_CopyFromBank,27,7630,9C00,0120,1
 03,6E87,jr_003_6e5d,Vram_CopyFromBank,27,7710,9C80,0040,1
@@ -697,8 +697,8 @@ caller_bank,call_addr,caller_label,helper,src_bank,src,dst,length,complete
 07,6A24,SaveDialog_StoreEditedPhoto,Vram_CopyFromBank_4,00,9000,C000,0800,1
 07,6A32,SaveDialog_StoreEditedPhoto,Vram_CopyFromBank_4,00,8800,C800,0100,1
 07,6A40,SaveDialog_StoreEditedPhoto,Vram_CopyFromBank_4,00,8000,C900,0500,1
-07,6A81,SaveDialog_Substate3_FullInit,Vram_CopyFromBank,1E,7800,8B00,04F0,1
-07,6A8F,SaveDialog_Substate3_FullInit,Vram_CopyFromBank,24,7EE0,9C00,0120,1
+07,6A81,SaveDialog_Substate3_ExitInit,Vram_CopyFromBank,1E,7800,8B00,04F0,1
+07,6A8F,SaveDialog_Substate3_ExitInit,Vram_CopyFromBank,24,7EE0,9C00,0120,1
 07,6B56,jr_007_6b45,Mem_CopyFromBank,14,5800,9000,0800,1
 07,6B64,jr_007_6b45,Mem_CopyFromBank,14,6000,8800,0800,1
 07,6B72,jr_007_6b45,Mem_CopyFromBank,14,6800,8000,0800,1

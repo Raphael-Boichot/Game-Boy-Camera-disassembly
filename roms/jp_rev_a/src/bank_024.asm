@@ -780,12 +780,12 @@ Map_24_7C20_Mode12_State11_TestStart::
     INCBIN "data/bank_24/Map_24_7C20_Mode12_State11_TestStart.tilemap" ; $7C20, 704 bytes
 
 ; ================================================================================================================
-; Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0
+; Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0
 ; -- cross-references, generated from the code --
 ; Data: tile map, 9 rows of 32 (288 bytes, INCBIN)
-; Copied by: SaveDialog_Substate3_FullInit (to $9c00, $0120 bytes)
+; Copied by: SaveDialog_Substate3_ExitInit (to $9c00, $0120 bytes)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by SaveDialog_Substate3_FullInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
+; C: copied to VRAM/WRAM by SaveDialog_Substate3_ExitInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
 ; read in BGB in 2 replay(s) of the organic corpus, modes 10 12 (roms/jp_rev_a/experiments/l3_names/)
-Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0::
-    INCBIN "data/bank_24/Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0.tilemap" ; $7EE0, 288 bytes
+Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0::
+    INCBIN "data/bank_24/Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0.tilemap" ; $7EE0, 288 bytes

@@ -7620,7 +7620,7 @@ SaveDialog_SubstateTbl::
     dw SaveDialog_Substate0_Init
     dw SaveDialog_Substate1_WaitKey
     dw SaveDialog_Substate2_Answer
-    dw SaveDialog_Substate3_FullInit
+    dw SaveDialog_Substate3_ExitInit
     dw SaveDialog_Substate4_WaitKey
     dw SaveDialog_Substate5_Finish
 
@@ -7771,9 +7771,9 @@ jr_007_6a62:
 
 
 ; ================================================================================================================
-; SaveDialog_Substate3_FullInit
-; Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_FullInit`,
-; `Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB, 2026-12-06). The old
+; SaveDialog_Substate3_ExitInit
+; Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_ExitInit`,
+; `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB, 2026-12-06). The old
 ; name said album full: the window is the quit question, shown after every SAVE window too.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
@@ -7783,9 +7783,9 @@ jr_007_6a62:
 ; ================================================================================================================
 ; C: album-full message. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
-SaveDialog_Substate3_FullInit::
-    farcopy Vram_CopyFromBank, Gfx_1E_7800_SaveDialog_Substate3_FullInit, $8b00, $04f0 ; $6A76
-    farcopy Vram_CopyFromBank, Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0, $9c00, $0120 ; $6A84
+SaveDialog_Substate3_ExitInit::
+    farcopy Vram_CopyFromBank, Gfx_1E_7800_SaveDialog_Substate3_ExitInit, $8b00, $04f0 ; $6A76
+    farcopy Vram_CopyFromBank, Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0, $9c00, $0120 ; $6A84
     xor a                                         ; $6A92
     ld [wSaveDialogScratch], a                    ; $6A93
     call Oam_ClearShadow                          ; $6A96
@@ -7884,7 +7884,7 @@ jr_007_6ad9:
 ; SaveDialog_SlideIn
 ; The save dialog: slides it in (sound $13).
 ; -- cross-references, generated from the code --
-; Called by: SaveDialog_Substate0_Init, SaveDialog_Substate3_FullInit
+; Called by: SaveDialog_Substate0_Init, SaveDialog_Substate3_ExitInit
 ; Reads: hWyShadow
 ; Writes: hWyShadow
 ; ================================================================================================================

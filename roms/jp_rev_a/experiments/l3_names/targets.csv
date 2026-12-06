@@ -534,7 +534,7 @@ bank,addr,size,kind,name
 07,6792,5,r,SpaceFever_BossHit_Tbl6792
 07,68B2,22,r,SpaceFever_DigitTileTbl
 07,698F,1,x,SpaceFever_ClearVramBlock
-07,6A76,1,x,SaveDialog_Substate3_FullInit
+07,6A76,1,x,SaveDialog_Substate3_ExitInit
 07,6AA3,1,x,SaveDialog_Substate4_WaitKey
 07,6BB3,8,r,Mode0D_State00_Init_Gfx6BB3
 07,6C3C,1,x,SlideHub_ActorDurations
@@ -963,7 +963,7 @@ bank,addr,size,kind,name
 1E,6480,48,r,Gfx_1E_6480_Mode17_State00_Init
 1E,6570,16,r,Gfx_1E_6570_Mode17_State00_Init
 1E,6580,16,r,Gfx_1E_6580_Mode17_State00_Init
-1E,7800,1232,r,Gfx_1E_7800_SaveDialog_Substate3_FullInit
+1E,7800,1232,r,Gfx_1E_7800_SaveDialog_Substate3_ExitInit
 1E,7E00,512,r,Map_1E_7E00_PhotoPicker_PageTransitionPrev
 1F,40F1,1,r,Snd_Pad_40F1
 1F,4362,1,r,Sfx1_Data_4362
@@ -1039,7 +1039,7 @@ bank,addr,size,kind,name
 23,5350,320,r,Gfx_23_5350_Mode16_State08_StartShoot
 23,54C0,1024,r,Map_23_54C0_Mode0F_State05_ConfirmInit
 23,58C0,1024,r,Map_23_58C0_Mode0F_ConfirmFrameStrip_Unref
-23,60C0,946,r,Gfx_23_60C0_Mode1A_State09_ExitDialog
+23,60C0,946,r,Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog
 23,64C0,32,r,Map_23_64C0_Mode03_State00_Init
 23,64E0,544,r,Map_23_64E0_SpecialMenu_DrawCursor
 23,6700,224,r,Map_23_6700_SpecialMenu_DrawCursor
@@ -1114,7 +1114,7 @@ bank,addr,size,kind,name
 24,7860,256,r,Map_24_7860_PenMenu_Build
 24,7960,630,r,Map_24_7960_Shoot_RestoreViewScreen
 24,7C20,704,r,Map_24_7C20_Mode12_State11_TestStart
-24,7EE0,288,r,Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0
+24,7EE0,288,r,Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0
 25,4480,128,r,Gfx_25_4480_Mode08_State14_CreditsPageB
 25,47C0,448,r,Map_25_47C0_Mode14_State0C_Reinit
 25,4980,256,r,Map_25_47C0_Mode14_State00_Init_Part4980
@@ -1198,9 +1198,9 @@ bank,addr,size,kind,name
 27,72D0,288,r,Src_27_72D0_Tbl539D_34
 27,73F0,288,r,Src_27_73F0_Tbl539D_37
 27,7510,244,r,Map_27_7510_Mode12_State14_SaveDialogOpen
-27,7630,128,r,Map_27_7630_Mode1A_State09_ExitDialog
+27,7630,128,r,Map_27_7630_Mode1A_State09_ChangeOrDeleteDialog
 27,76B0,96,r,Map_27_76B0_HotSpotEd_DialogChoiceB
-27,7710,64,r,Map_27_7710_Mode1A_State09_ExitDialog
+27,7710,64,r,Map_27_7710_Mode1A_State09_ChangeOrDeleteDialog
 27,7750,128,r,Map_27_7750_Mode1A_State03_Browse
 27,77D0,96,r,Map_27_77D0_HotSpotEd_DialogChoiceA
 27,7830,64,r,Map_27_7830_HotSpotEd_DialogChoiceA

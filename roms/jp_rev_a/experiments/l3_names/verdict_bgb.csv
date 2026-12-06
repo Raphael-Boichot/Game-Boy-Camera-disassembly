@@ -534,7 +534,7 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 07,6792,SpaceFever_BossHit_Tbl6792,r,never,0,0,,,,
 07,68B2,SpaceFever_DigitTileTbl,r,seen,13,1216,07,07:02 07:01 07:00,689C 689D,
 07,698F,SpaceFever_ClearVramBlock,x,seen,7,112,07,07:04,,
-07,6A76,SaveDialog_Substate3_FullInit,x,seen,1,2,10,10:09,,
+07,6A76,SaveDialog_Substate3_ExitInit,x,seen,1,2,10,10:09,,
 07,6AA3,SaveDialog_Substate4_WaitKey,x,seen,1,577,10,10:09,,
 07,6BB3,Mode0D_State00_Init_Gfx6BB3,r,never,0,0,,,,0D
 07,6C3C,SlideHub_ActorDurations,x,never,0,0,,,,
@@ -963,7 +963,7 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 1E,6480,Gfx_1E_6480_Mode17_State00_Init,r,seen,19,1488,17,17:00,0468,17
 1E,6570,Gfx_1E_6570_Mode17_State00_Init,r,seen,19,496,17,17:00,0468,17
 1E,6580,Gfx_1E_6580_Mode17_State00_Init,r,seen,19,496,17,17:00,0468,17
-1E,7800,Gfx_1E_7800_SaveDialog_Substate3_FullInit,r,seen,1,1232,10,10:09,061D 0620 0630 0633 0636 0639,
+1E,7800,Gfx_1E_7800_SaveDialog_Substate3_ExitInit,r,seen,1,1232,10,10:09,061D 0620 0630 0633 0636 0639,
 1E,7E00,Map_1E_7E00_PhotoPicker_PageTransitionPrev,r,seen,31,32256,0F 11,11:01 0F:03,061D 0620 0630 0633 0636 0639,
 1F,40F1,Snd_Pad_40F1,r,seen,26,173,00 08,08:00 00:00,5657,
 1F,4362,Sfx1_Data_4362,r,never,0,0,,,,
@@ -1039,7 +1039,7 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 23,5350,Gfx_23_5350_Mode16_State08_StartShoot,r,never,0,0,,,,16
 23,54C0,Map_23_54C0_Mode0F_State05_ConfirmInit,r,seen,33,34816,0F,0F:05,0468,0F
 23,58C0,Map_23_58C0_Mode0F_ConfirmFrameStrip_Unref,r,never,0,0,,,,0F
-23,60C0,Gfx_23_60C0_Mode1A_State09_ExitDialog,r,seen,1,946,1A,1A:09,061D 0620 0630 0633 0636 0639,1A
+23,60C0,Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog,r,seen,1,946,1A,1A:09,061D 0620 0630 0633 0636 0639,1A
 23,64C0,Map_23_64C0_Mode03_State00_Init,r,seen,23,1824,03,03:00,0468,03
 23,64E0,Map_23_64E0_SpecialMenu_DrawCursor,r,seen,23,801344,03 1A,03:01 03:00 1A:00,061D 0620 0630 0633 0636 0639,
 23,6700,Map_23_6700_SpecialMenu_DrawCursor,r,seen,20,537824,03 17,03:01 17:00 03:00,061D 0620 0630 0633 0636 0639,
@@ -1114,7 +1114,7 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 24,7860,Map_24_7860_PenMenu_Build,r,seen,4,2304,10,10:03 10:04 10:05,061D 0620 0630 0633 0636 0639,
 24,7960,Map_24_7960_Shoot_RestoreViewScreen,r,seen,5,3780,14,14:01 14:04,061D 0620 0630 0633 0636 0639,
 24,7C20,Map_24_7C20_Mode12_State11_TestStart,r,seen,76,101376,09 0A 12,09:00 0A:02 09:02 09:0A 0A:0C 12:11,0468 061D 0620 0630 0633 0636,09 0A 12 13
-24,7EE0,Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0,r,seen,2,576,10 12,10:09 12:11,0468 061D 0620 0630 0633 0636,
+24,7EE0,Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0,r,seen,2,576,10 12,10:09 12:11,0468 061D 0620 0630 0633 0636,
 25,4480,Gfx_25_4480_Mode08_State14_CreditsPageB,r,seen,2,8832,08,08:15 08:14,061D 0620 0630 0633 0636 0639,08
 25,47C0,Map_25_47C0_Mode14_State0C_Reinit,r,seen,74,62272,08 14,14:00 08:15 14:0C 08:14 14:04,0468 0636 0639 061D 0620 0630,14
 25,4980,Map_25_47C0_Mode14_State00_Init_Part4980,r,seen,72,26624,14,14:00 14:0C 14:04,0468 0636 0639 061D 0620 0630,14
@@ -1198,9 +1198,9 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 27,72D0,Src_27_72D0_Tbl539D_34,r,seen,2,1152,11,11:04,061D 0620 0630 0633 0636 0639,
 27,73F0,Src_27_73F0_Tbl539D_37,r,never,0,0,,,,
 27,7510,Map_27_7510_Mode12_State14_SaveDialogOpen,r,seen,5,1220,12,12:14,061D 0620 0630 0633 0636 0639,12
-27,7630,Map_27_7630_Mode1A_State09_ExitDialog,r,seen,1,128,1A,1A:09,061D 0620 0630 0633 0636 0639,1A
+27,7630,Map_27_7630_Mode1A_State09_ChangeOrDeleteDialog,r,seen,1,128,1A,1A:09,061D 0620 0630 0633 0636 0639,1A
 27,76B0,Map_27_76B0_HotSpotEd_DialogChoiceB,r,seen,1,160,1A,1A:09 1A:0A,061D 0620 0630 0633 0636 0639,
-27,7710,Map_27_7710_Mode1A_State09_ExitDialog,r,seen,1,128,1A,1A:09,0630 0633 0636 0639 061D 0620,1A
+27,7710,Map_27_7710_Mode1A_State09_ChangeOrDeleteDialog,r,seen,1,128,1A,1A:09,0630 0633 0636 0639 061D 0620,1A
 27,7750,Map_27_7750_Mode1A_State03_Browse,r,seen,2,256,1A,1A:03,061D 0620 0630 0633 0636 0639,1A
 27,77D0,Map_27_77D0_HotSpotEd_DialogChoiceA,r,seen,2,192,1A,1A:03,061D 0620 0630 0633 0636 0639,
 27,7830,Map_27_7830_HotSpotEd_DialogChoiceA,r,seen,2,192,1A,1A:03 1A:09,0630 0633 0636 0639 061D 0620,

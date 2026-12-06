@@ -1219,7 +1219,7 @@
 03:4004 Mode12_StateTable
 03:404a Mode12_State00_Init
 03:40c4 Mode12_State01_Browse
-03:415c Mode12_State02_EntryReleased
+03:415c Mode12_State02_EditEntry
 03:41b5 Mode12_State03_EditSpeed
 03:4266 AnimEd_DrawSpeedHand
 03:429d AnimEd_DrawSpeedHand_Gfx429D
@@ -1415,8 +1415,8 @@
 03:6d0a Mode1A_State06_PickEffect
 03:6d56 Mode1A_State07_PickJump
 03:6da9 Mode1A_State08_PickConfirm
-03:6e00 Mode1A_State09_ExitDialog
-03:6e94 Mode1A_State09_ExitDialog_Cancel
+03:6e00 Mode1A_State09_ChangeOrDeleteDialog
+03:6e94 Mode1A_State09_ChangeOrDeleteDialog_Cancel
 03:6ea0 HotSpotEd_DialogChoiceA
 03:6edd Mode1A_State0A_DeleteDialog
 03:6f3a HotSpotEd_DialogChoiceB
@@ -2695,7 +2695,7 @@
 07:69aa SaveDialog_Substate1_WaitKey
 07:69cd SaveDialog_Substate2_Answer
 07:69e6 SaveDialog_StoreEditedPhoto
-07:6a4a SaveDialog_Substate3_FullInit
+07:6a4a SaveDialog_Substate3_ExitInit
 07:6a77 SaveDialog_Substate4_WaitKey
 07:6a9a SaveDialog_Substate5_Finish
 07:6ab3 SaveDialog_SlideOut
@@ -3936,7 +3936,7 @@
 1e:6590 Gfx_1E_6590_Mode17_State00_Init_LowerHalves
 1e:6620 Unused_TCRF_CannotCombineSamePicture_Gfx
 1e:6a00 Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka
-1e:7800 Gfx_1E_7800_SaveDialog_Substate3_FullInit
+1e:7800 Gfx_1E_7800_SaveDialog_Substate3_ExitInit
 1e:7cf0 Gfx_1E_7CF0_ResultScreen_Substate0_Init
 1e:7d00 Gfx_1E_7D00_Unref
 1e:7e00 Map_1E_7E00_PhotoPicker_PageTransitionPrev
@@ -4942,7 +4942,7 @@
 23:54c0 Map_23_54C0_Mode0F_State05_ConfirmInit
 23:58c0 Map_23_58C0_Mode0F_ConfirmFrameStrip_Unref
 23:5cc0 Map_23_5CC0_Mode0E_ExchangeAlt_Unref
-23:60c0 Gfx_23_60C0_Mode1A_State09_ExitDialog
+23:60c0 Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog
 23:64c0 Map_23_64C0_Mode03_State00_Init
 23:64e0 Map_23_64E0_SpecialMenu_DrawCursor
 23:6700 Map_23_6700_SpecialMenu_DrawCursor
@@ -5029,7 +5029,7 @@
 24:7860 Map_24_7860_PenMenu_Build
 24:7960 Map_24_7960_Shoot_RestoreViewScreen
 24:7c20 Map_24_7C20_Mode12_State11_TestStart
-24:7ee0 Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0
+24:7ee0 Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0
 25:4000 Gfx_25_4000_CreditsGirlFrame05
 25:4480 Gfx_25_4480_Mode08_State14_CreditsPageB
 25:4500 Gfx_25_4480_CreditsGirlFrame00_Part4500
@@ -5144,9 +5144,9 @@
 27:7810 Src_27_7810_Tbl539D_37
 27:7930 Map_27_7930_Mode12_State14_SaveDialogOpen
 27:7a24 Map_27_7A24_Mode12_State14_SaveDialogOpen
-27:7a50 Map_27_7A50_Mode1A_State09_ExitDialog
+27:7a50 Map_27_7A50_Mode1A_State09_ChangeOrDeleteDialog
 27:7ad0 Map_27_7AD0_HotSpotEd_DialogChoiceB
-27:7b30 Map_27_7B30_Mode1A_State09_ExitDialog
+27:7b30 Map_27_7B30_Mode1A_State09_ChangeOrDeleteDialog
 27:7b70 Map_27_7B70_Mode1A_State03_Browse
 27:7bf0 Map_27_7BF0_HotSpotEd_DialogChoiceA
 27:7c50 Map_27_7C50_HotSpotEd_DialogChoiceA

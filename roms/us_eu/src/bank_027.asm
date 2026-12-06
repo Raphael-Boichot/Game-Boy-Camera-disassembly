@@ -575,17 +575,17 @@ Map_27_7A24_Mode12_State14_SaveDialogOpen::
     INCBIN "data/bank_27/Map_27_7A24_Mode12_State14_SaveDialogOpen.tilemap" ; $7A24, 44 bytes
 
 ; ================================================================================================================
-; Map_27_7A50_Mode1A_State09_ExitDialog
+; Map_27_7A50_Mode1A_State09_ChangeOrDeleteDialog
 ; -- cross-references, generated from the code --
 ; Data: tile map, 4 rows of 32 (128 bytes, INCBIN)
-; Copied by: Mode1A_State09_ExitDialog (to $9c00, $0120 bytes)
+; Copied by: Mode1A_State09_ChangeOrDeleteDialog (to $9c00, $0120 bytes)
 ; Shown on: mode $1A state $09 (Select photo / edit the five hot spots - exit dialog)
 ; ================================================================================================================
-; C: far pointer loaded by Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 288
-; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1A
+; C: far pointer loaded by Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call);
+; length 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
-Map_27_7A50_Mode1A_State09_ExitDialog::
-    INCBIN "data/bank_27/Map_27_7A50_Mode1A_State09_ExitDialog.tilemap" ; $7A50, 128 bytes
+Map_27_7A50_Mode1A_State09_ChangeOrDeleteDialog::
+    INCBIN "data/bank_27/Map_27_7A50_Mode1A_State09_ChangeOrDeleteDialog.tilemap" ; $7A50, 128 bytes
 
 ; ================================================================================================================
 ; Map_27_7AD0_HotSpotEd_DialogChoiceB
@@ -601,18 +601,19 @@ Map_27_7AD0_HotSpotEd_DialogChoiceB::
     INCBIN "data/bank_27/Map_27_7AD0_HotSpotEd_DialogChoiceB.tilemap" ; $7AD0, 96 bytes
 
 ; ================================================================================================================
-; Map_27_7B30_Mode1A_State09_ExitDialog
+; Map_27_7B30_Mode1A_State09_ChangeOrDeleteDialog
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
-; Copied by: HotSpotEd_DialogChoiceB (to $9c80, $0040 bytes), Mode1A_State09_ExitDialog (to $9c80, $0040 bytes)
+; Copied by: HotSpotEd_DialogChoiceB (to $9c80, $0040 bytes), Mode1A_State09_ChangeOrDeleteDialog (to $9c80, $0040
+;     bytes)
 ; Shown on: mode $1A state $09 (Select photo / edit the five hot spots - exit dialog), mode $1A state $0A (Select
 ;     photo / edit the five hot spots - delete dialog)
 ; ================================================================================================================
-; C: far pointer loaded by HotSpotEd_DialogChoiceB, Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked
-; copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic
-; corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/); L3 loader: ...
-Map_27_7B30_Mode1A_State09_ExitDialog::
-    INCBIN "data/bank_27/Map_27_7B30_Mode1A_State09_ExitDialog.tilemap" ; $7B30, 64 bytes
+; C: far pointer loaded by HotSpotEd_DialogChoiceB, Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call
+; banked copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the
+; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/); L3 loader: ...
+Map_27_7B30_Mode1A_State09_ChangeOrDeleteDialog::
+    INCBIN "data/bank_27/Map_27_7B30_Mode1A_State09_ChangeOrDeleteDialog.tilemap" ; $7B30, 64 bytes
 
 ; ================================================================================================================
 ; Map_27_7B70_Mode1A_State03_Browse

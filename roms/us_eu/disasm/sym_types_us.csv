@@ -1989,7 +1989,7 @@ bank,start,end,type,width,note
 1c,5b20,5b60,data,16,"JP 1C:5b20 Gfx: Gfx_1C_5B20_Mode0C_State02_Setup_Cont, 64 bytes of $00: four white tiles (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 1e,6600,6620,data,16,"JP 1E:6600 Gfx: the end of Gfx_1E_6590_Mode17_State00_Init_LowerHalves, two tiles of $FF: black (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 1e,6970,6980,data,16,"JP 1E:6970 Gfx: the end of Unused_TCRF_CannotCombineSamePicture_Gfx, one tile of $FF: black (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
-1e,7cf0,7d00,data,16,"JP 1E:7cf0 Gfx: the end of Gfx_1E_7800_SaveDialog_Substate3_FullInit, one tile of $FF: black (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
+1e,7cf0,7d00,data,16,"JP 1E:7cf0 Gfx: the end of Gfx_1E_7800_SaveDialog_Substate3_ExitInit, one tile of $FF: black (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 21,4cc1,4d00,data,16,"JP 21:4cc1 Gfx: the end of Gfx_21_4C60_SpaceFever_DrawBestHud, 63 bytes of $FF: black tile rows (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 21,5940,5950,data,16,"JP 21:5940 Gfx: the end of Gfx_21_5870_CommentCard_DrawCopyBadge_Far, one tile of 16 bytes of $01: a black column at its right edge (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 21,70c0,71c0,data,16,"JP 21:70c0 Gfx: the end of Gfx_21_6BC0_Mode19_State00_CopyrightScreens, 16 tiles of $FF: black (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"

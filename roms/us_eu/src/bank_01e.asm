@@ -223,18 +223,18 @@ Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka::
     INCBIN "data/bank_1e/Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka.2bpp" ; $6A00, 3584 bytes
 
 ; ================================================================================================================
-; Gfx_1E_7800_SaveDialog_Substate3_FullInit
+; Gfx_1E_7800_SaveDialog_Substate3_ExitInit
 ; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
-; SaveDialog_Substate3_FullInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264 from the nearby ld
-; bc.; C: the bytes changed but SaveDialog_Substate3_FullInit reads them in this build (coverage call site or
+; SaveDialog_Substate3_ExitInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264 from the nearby ld
+; bc.; C: the bytes changed but SaveDialog_Substate3_ExitInit reads them in this build (coverage call site or
 ; loader layer): the name says who loads the block, which holds.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: far pointer loaded by SaveDialog_Substate3_FullInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
+; C: far pointer loaded by SaveDialog_Substate3_ExitInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 1264 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
-Gfx_1E_7800_SaveDialog_Substate3_FullInit::
+Gfx_1E_7800_SaveDialog_Substate3_ExitInit::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $ff, $ff, $ff, $ff, $ff, $e0, $e0, $e0, $e0, $e0, $ff, $ff, $ff, $ff, $ff, $ff
     db $80, $c0, $80, $c0, $c0, $00, $00, $00, $00, $00, $e0, $e0, $e0, $e1, $e1, $e1

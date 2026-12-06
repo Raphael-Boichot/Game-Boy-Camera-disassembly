@@ -645,7 +645,7 @@ W,wHotSpotShownPhoto,D5FB,00,2EB5,Main_Entry,init,227,227,19:00,00,00
 W,wHotSpotShownPhoto,D5FB,03,63D4,Mode0C_State02_Setup,S,1,1,0C:02,00,00
 W,wSaveDialogScratch,D66F,00,0440,Mem_Zero,init,228,228,00:00,F0,00
 W,wSaveDialogScratch,D66F,07,69D8,SaveDialog_Substate0_Init,S,4,4,10:09 11:07 1A:0E,00,00
-W,wSaveDialogScratch,D66F,07,6A93,SaveDialog_Substate3_FullInit,S,1,1,10:09,00,00
+W,wSaveDialogScratch,D66F,07,6A93,SaveDialog_Substate3_ExitInit,S,1,1,10:09,00,00
 R,wAnimListGuard,D680,03,56EB,AnimEd_Ctx0_Decor,dyn,25,23,12:00 12:1F 12:22,00,
 W,wAnimListGuard,D680,00,0440,Mem_Zero,init,228,228,00:00,0F,00
 W,wAnimListGuard,D680,02,4EC1,Settings_LoadAnim_Far,S,1,1,0E:09,00,00

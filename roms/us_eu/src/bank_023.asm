@@ -188,18 +188,18 @@ Map_23_5CC0_Mode0E_ExchangeAlt_Unref::
     INCBIN "data/bank_23/Map_23_5CC0_Mode0E_ExchangeAlt_Unref.tilemap" ; $5CC0, 1024 bytes
 
 ; ================================================================================================================
-; Gfx_23_60C0_Mode1A_State09_ExitDialog
+; Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog
 ; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
-; Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the nearby ld
-; bc.; L3 same: the readers here (Mode1A_State09_ExitDialog) are the readers of the same name in the Japanese
-; listing.
+; Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the
+; nearby ld bc.; L3 same: the readers here (Mode1A_State09_ChangeOrDeleteDialog) are the readers of the same name
+; in the Japanese listing.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: far pointer loaded by Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024
-; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1A
+; C: far pointer loaded by Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call);
+; length 1024 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here ...
-Gfx_23_60C0_Mode1A_State09_ExitDialog::
+Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog::
     db $ff, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
     db $ff, $ff, $00, $00, $00, $00, $00, $07, $01, $06, $00, $01, $00, $00, $00, $00
     db $ff, $ff, $00, $00, $00, $00, $0c, $9c, $0e, $72, $16, $8a, $1a, $66, $1b, $1d

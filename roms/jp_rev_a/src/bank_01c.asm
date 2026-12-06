@@ -286,14 +286,14 @@ TileGap_1C_5160::
 ; Gfx_1C_51A0_Mode1A_State04_PlaceOrDelete
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
-; Copied by: Mode1A_State04_PlaceOrDelete (to $8de0, $0200 bytes), Mode1A_State09_ExitDialog (to $8de0, $0200
-;     bytes)
+; Copied by: Mode1A_State04_PlaceOrDelete (to $8de0, $0200 bytes), Mode1A_State09_ChangeOrDeleteDialog (to $8de0,
+;     $0200 bytes)
 ; Shown on: mode $1A state $04 (Select photo / edit the five hot spots - place or delete), mode $1A state $09
 ;     (Select photo / edit the five hot spots - exit dialog)
 ; ================================================================================================================
-; C: far pointer loaded by Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked
-; copy/far call); length 512 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the organic
-; corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode1A_State04_PlaceOrDelete, Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR;
+; call banked copy/far call); length 512 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the
+; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1C_51A0_Mode1A_State04_PlaceOrDelete::
     INCBIN "data/bank_1c/Gfx_1C_51A0_Mode1A_State04_PlaceOrDelete.2bpp" ; $51A0, 512 bytes
 
@@ -576,14 +576,14 @@ TileGap_1C_5D20::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
 ; Copied by: HotSpotEd_ShowJumpThumb (to $8c30, $00c0 bytes), Mode1A_State04_PlaceOrDelete (to $8c30, $00c0
-;     bytes), Mode1A_State09_ExitDialog (to $8c30, $00c0 bytes)
+;     bytes), Mode1A_State09_ChangeOrDeleteDialog (to $8c30, $00c0 bytes)
 ; Shown on: mode $1A state $04 (Select photo / edit the five hot spots - place or delete), mode $1A state $07
 ;     (Select photo / edit the five hot spots - pick jump), mode $1A state $09 (Select photo / edit the five hot
 ;     spots - exit dialog)
 ; ================================================================================================================
-; C: far pointer loaded by HotSpotEd_ShowJumpThumb, Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog (ld
-; a,BANK; ld hl,ADDR; call banked copy/far call); length 192 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in
-; 6 replay(s) of the organic corpus, modes 1A ...
+; C: far pointer loaded by HotSpotEd_ShowJumpThumb, Mode1A_State04_PlaceOrDelete, Mode1A_State09_ChangeOrDeleteDialog
+; (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 192 from the nearby ld bc. L3 pass 2026-10-26: read in
+; BGB in 6 replay(s) of the organic corpus, modes 1A ...
 Gfx_1C_5D60_Mode1A_State04_PlaceOrDelete::
     INCBIN "data/bank_1c/Gfx_1C_5D60_Mode1A_State04_PlaceOrDelete.2bpp" ; $5D60, 192 bytes
 
@@ -592,14 +592,14 @@ Gfx_1C_5D60_Mode1A_State04_PlaceOrDelete::
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 4 tiles (64 bytes, INCBIN)
 ; Copied by: HotSpotEd_ShowJumpThumb (to $8da0, $0040 bytes), Mode1A_State04_PlaceOrDelete (to $8da0, $0040
-;     bytes), Mode1A_State09_ExitDialog (to $8da0, $0040 bytes)
+;     bytes), Mode1A_State09_ChangeOrDeleteDialog (to $8da0, $0040 bytes)
 ; Shown on: mode $1A state $04 (Select photo / edit the five hot spots - place or delete), mode $1A state $07
 ;     (Select photo / edit the five hot spots - pick jump), mode $1A state $09 (Select photo / edit the five hot
 ;     spots - exit dialog)
 ; ================================================================================================================
-; C: far pointer loaded by HotSpotEd_ShowJumpThumb, Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog (ld
-; a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in
-; 6 replay(s) of the organic corpus, modes 1A ...
+; C: far pointer loaded by HotSpotEd_ShowJumpThumb, Mode1A_State04_PlaceOrDelete, Mode1A_State09_ChangeOrDeleteDialog
+; (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB
+; in 6 replay(s) of the organic corpus, modes 1A ...
 Gfx_1C_5E20_Mode1A_State04_PlaceOrDelete::
     INCBIN "data/bank_1c/Gfx_1C_5E20_Mode1A_State04_PlaceOrDelete.2bpp" ; $5E20, 64 bytes
 

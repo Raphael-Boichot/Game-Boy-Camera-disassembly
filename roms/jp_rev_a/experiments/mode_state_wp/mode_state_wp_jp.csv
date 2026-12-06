@@ -10,7 +10,7 @@ bank,addr,name,kind,name_mode,name_state,screens,hits,runs,verdict
 00,34F7,Mode1D_TvAnimTbl,read,1D,,1D:01 x150 1D:02 x300 1D:03 x690 1D:04 x32040 1D:05 x180,33360,4,mode confirmed
 03,6C2D,Mode1A_State04_PlaceOrDelete,execute,1A,04,1A:04 x6412,6412,16,mode and state confirmed
 03,6DAD,Mode1A_State08_PickConfirm,execute,1A,08,1A:08 x1120,1120,5,mode and state confirmed
-03,6E04,Mode1A_State09_ExitDialog,execute,1A,09,1A:09 x1368,1368,2,mode and state confirmed
+03,6E04,Mode1A_State09_ChangeOrDeleteDialog,execute,1A,09,1A:09 x1368,1368,2,mode and state confirmed
 03,6EE1,Mode1A_State0A_DeleteDialog,execute,1A,0A,1A:0A x252,252,1,mode and state confirmed
 04,5044,Mode0F_EraseJingleTiles,execute,0F,,0F:07 x18,18,9,mode confirmed
 04,509F,Mode0F_EraseTileTbl,read,0F,,0F:07 x144,144,1,mode confirmed

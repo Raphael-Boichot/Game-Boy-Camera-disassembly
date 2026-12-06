@@ -758,7 +758,7 @@ name_differs,1e,5c00,,Gfx_1E_5C00_Mode17_State00_Init,content differs: 340 of 76
 name_differs,1e,5f00,,Gfx_1E_5F00_Mode17_State00_Init,content differs: 497 of 1408 bytes
 name_differs,1e,6620,,Unused_TCRF_CannotCombineSamePicture_Gfx,content differs: 60 of 992 bytes
 name_differs,1e,6a00,,Gfx_1E_6A00_ResultPic1_BaldMan_Tune29Totaka,content differs: 2665 of 3584 bytes
-name_differs,1e,7800,,Gfx_1E_7800_SaveDialog_Substate3_FullInit,content differs: 460 of 1280 bytes
+name_differs,1e,7800,,Gfx_1E_7800_SaveDialog_Substate3_ExitInit,content differs: 460 of 1280 bytes
 name_differs,1f,41fa,,Sfx1_InitTbl,content differs: 23 of 124 bytes
 name_differs,1f,4276,,Sfx1_StepTbl,content differs: 17 of 124 bytes
 name_differs,1f,42f2,,Sfx3_InitTbl,content differs: 10 of 20 bytes
@@ -1078,7 +1078,7 @@ name_differs,23,4b00,,Map_23_4B00_Mode13_State02_Start,content differs: 96 of 44
 name_differs,23,4cc0,,Map_23_4CC0_Mode20_State09_ResultInit,content differs: 350 of 1024 bytes
 name_differs,23,50c0,,Gfx_23_50C0_Mode16_State08_StartShoot,content differs: 403 of 656 bytes
 name_differs,23,5350,,Gfx_23_5350_Mode16_State08_StartShoot,content differs: 227 of 368 bytes
-name_differs,23,60c0,,Gfx_23_60C0_Mode1A_State09_ExitDialog,content differs: 330 of 1024 bytes
+name_differs,23,60c0,,Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog,content differs: 330 of 1024 bytes
 name_differs,23,64c0,,Map_23_64C0_Mode03_State00_Init,content differs: 32 of 32 bytes
 name_differs,23,64e0,,Map_23_64E0_SpecialMenu_DrawCursor,content differs: 544 of 544 bytes
 name_differs,23,6700,,Map_23_6700_SpecialMenu_DrawCursor,content differs: 223 of 224 bytes
@@ -1106,7 +1106,7 @@ name_differs,24,6a20,,Map_24_6A20_Compose_DrawLayoutPreview,content differs: 16 
 name_differs,24,6e60,,Map_24_6E60_Shoot_DrawOptionPanel,content differs: 204 of 704 bytes
 name_differs,24,7120,,Map_24_7120_Mode10_State02_Setup,content differs: 6 of 704 bytes
 name_differs,24,73e0,,Map_24_73E0_Album_ShowPageScreenB,content differs: 18 of 704 bytes
-name_differs,24,7ee0,,Map_24_7C20_SaveDialog_Substate3_FullInit_Part7EE0,content differs: 30 of 288 bytes
+name_differs,24,7ee0,,Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0,content differs: 30 of 288 bytes
 name_differs,25,47c0,,Map_25_47C0_Mode14_State0C_Reinit,content differs: 121 of 448 bytes
 name_differs,25,4980,,Map_25_47C0_Mode14_State00_Init_Part4980,content differs: 73 of 256 bytes
 name_differs,25,4a80,,Map_25_4A80_BlankRows,content differs: 128 of 128 bytes
@@ -1168,7 +1168,7 @@ name_differs,27,7270,,Map_27_7270_Mode12_State17_ExitDialogOpen,content differs:
 name_differs,27,74b0,,Map_27_74B0_SaveDialog_Substate0_Init,content differs: 52 of 288 bytes
 name_differs,27,7930,,Map_27_7930_Mode12_State14_SaveDialogOpen,content differs: 22 of 288 bytes
 name_differs,27,7ad0,,Map_27_7AD0_HotSpotEd_DialogChoiceB,content differs: 18 of 96 bytes
-name_differs,27,7b30,,Map_27_7B30_Mode1A_State09_ExitDialog,content differs: 26 of 64 bytes
+name_differs,27,7b30,,Map_27_7B30_Mode1A_State09_ChangeOrDeleteDialog,content differs: 26 of 64 bytes
 name_differs,27,7c90,,Map_27_7C90_Mode12_State1A_ClearDialogOpen,content differs: 26 of 288 bytes
 name_differs,27,7db0,,Map_27_7DB0_Mode1F_State08_EditPagesSetup,content differs: 1056 of 1648 bytes
 name_differs,28,4000,,Gfx_28_4000_MsgStripB,content differs: 319 of 640 bytes

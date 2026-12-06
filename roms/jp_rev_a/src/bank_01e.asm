@@ -226,16 +226,16 @@ Gfx_1E_6A00_ResultPic1_BaldMan_Tune29Totaka::
     INCBIN "data/bank_1e/Gfx_1E_6A00_ResultPic1_BaldMan_Tune29Totaka.2bpp" ; $6A00, 3584 bytes
 
 ; ================================================================================================================
-; Gfx_1E_7800_SaveDialog_Substate3_FullInit
-; Far pointer loaded by SaveDialog_Substate3_FullInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
+; Gfx_1E_7800_SaveDialog_Substate3_ExitInit
+; Far pointer loaded by SaveDialog_Substate3_ExitInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 1264 from the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: far pointer loaded by SaveDialog_Substate3_FullInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
+; C: far pointer loaded by SaveDialog_Substate3_ExitInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 1264 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
-Gfx_1E_7800_SaveDialog_Substate3_FullInit::
+Gfx_1E_7800_SaveDialog_Substate3_ExitInit::
     db $2c, $1f, $74, $28, $6c, $48, $98, $48, $c2, $79, $52, $21, $00, $00, $00, $00
     db $e3, $c3, $27, $63, $25, $27, $0d, $65, $a1, $c1, $80, $01, $00, $00, $00, $00
     db $81, $02, $81, $02, $83, $02, $82, $06, $ee, $3c, $b8, $00, $00, $00, $00, $00

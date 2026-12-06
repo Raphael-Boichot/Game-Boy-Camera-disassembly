@@ -294,12 +294,12 @@ Gfx_0E_7B80_StockFace3_Expr3::
 ; Map_0E_7F00_Mode1A_State04_PlaceOrDelete
 ; -- cross-references, generated from the code --
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
-; Copied by: Mode1A_State04_PlaceOrDelete (to $9c00, $0120 bytes), Mode1A_State09_ExitDialog (to $9c00, $0120
-;     bytes)
+; Copied by: Mode1A_State04_PlaceOrDelete (to $9c00, $0120 bytes), Mode1A_State09_ChangeOrDeleteDialog (to $9c00,
+;     $0120 bytes)
 ; Shown on: mode $1A state $04, mode $1A state $09
 ; ================================================================================================================
-; C: far pointer loaded by Mode1A_State04_PlaceOrDelete, Mode1A_State09_ExitDialog (ld a,BANK; ld hl,ADDR; call banked
-; copy/far call); length 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the organic
-; corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode1A_State04_PlaceOrDelete, Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR;
+; call banked copy/far call); length 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the
+; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 Map_0E_7F00_Mode1A_State04_PlaceOrDelete::
     INCBIN "data/bank_0e/Map_0E_7F00_Mode1A_State04_PlaceOrDelete.tilemap" ; $7F00, 256 bytes
