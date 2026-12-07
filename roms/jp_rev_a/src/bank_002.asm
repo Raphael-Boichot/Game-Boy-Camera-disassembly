@@ -4228,8 +4228,8 @@ jr_002_514e:
 ; or $B000. A from the count to 29: the empty placeholder in ROM. A >= 30: the Album B picture in ROM (the locked
 ; placeholder for pictures 16-23 still locked). Used by the print job and the thumbnail loaders.
 ; -- cross-references, generated from the code --
-; Called by: AnimEd_LoadEntryThumb, AnimEd_PreviewTick, Compose_FusionLoadRows, Compose_LoadHalf0,
-;     Compose_LoadHalf1, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1 (+ 15 more)
+; Called by: AnimEd_LoadEntryThumb, AnimEd_PreviewTick, Compose_FusionLoadRows, Compose_LoadFusionPreview1,
+;     Compose_LoadFusionPreview2, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1 (+ 15 more)
 ; Calls: AlbumB_CheckGate, Photo_FindSlot_Far
 ; Writes: hFarcallAArg
 ; Takes the address of: wPhotoCount

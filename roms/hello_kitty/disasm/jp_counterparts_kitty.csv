@@ -1056,7 +1056,7 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 05,564E,Stamp_BuildGraphicsLayer,C,hand 2026-11-08,same,Stamp_BuildGraphicsLayer,04:5AAD,"code near copy, ratio 0.91 (51 instructions); next 0.86"
 05,5695,Stamp_BuildMaskLayer,C,hand 2026-11-08,same,Stamp_BuildMaskLayer,04:5AFB,"code near copy, ratio 0.91 (55 instructions); next 0.86"
 05,56E0,Stamp_MirrorIfFlagged,C,hand 2026-11-08,none,,,
-05,56FF,Stamp_MirrorBuffer,C,hand 2026-11-08,same,Stamp_MirrorBuffer,04:5E85,"code near copy, ratio 0.94 (75 instructions); next 0.84"
+05,56FF,Stamp_MirrorSpriteTiles,C,hand 2026-11-08,same,Stamp_MirrorSpriteTiles,04:5E85,"code near copy, ratio 0.94 (75 instructions); next 0.84"
 05,5768,Stamp_MirrorGfxBuffer,C,hand 2026-11-08,same,Stamp_MirrorGfxBuffer,04:5EF8,"code near copy, ratio 0.94 (75 instructions); next 0.90"
 05,57D1,Stamp_MirrorMaskBuffer,C,hand 2026-11-08,same,Stamp_MirrorMaskBuffer,04:5F6B,"code near copy, ratio 0.94 (77 instructions); next 0.90"
 05,583E,Stamp_CursorCallback,C,hand 2026-11-08,none,,,

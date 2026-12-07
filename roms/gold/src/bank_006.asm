@@ -2477,8 +2477,8 @@ jr_006_4d50:
 ; COMPOSE: the layout preview with the photo thumbnails.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State00_Init, Mode17_State01_LayoutChoose
-; Calls: Compose_LoadHalf0, Compose_LoadHalf1, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1,
-;     Compose_LoadQuad2, Compose_LoadQuad3, Vram_CopyFromBank
+; Calls: Compose_LoadFusionPreview1, Compose_LoadFusionPreview2, Compose_LoadPhotoThumb, Compose_LoadQuad0,
+;     Compose_LoadQuad1, Compose_LoadQuad2, Compose_LoadQuad3, Vram_CopyFromBank
 ; Reads: wCompose2Photos, wCompose4Photos, wComposeLayout
 ; ================================================================================================================
 ; C
@@ -2514,8 +2514,8 @@ jr_006_4db3:
     ld a, [wCompose2Photos + $1]                  ; $4DBC
     ld de, $9500                                  ; $4DBF
     call Compose_LoadPhotoThumb                   ; $4DC2
-    call Compose_LoadHalf0                        ; $4DC5
-    call Compose_LoadHalf1                        ; $4DC8
+    call Compose_LoadFusionPreview1               ; $4DC5
+    call Compose_LoadFusionPreview2               ; $4DC8
     farcopy Vram_CopyFromBank, Map_24_6B20_Compose_DrawLayoutPreview, $9940, $0080 ; $4DCB
     ret                                           ; $4DD9
 
@@ -3405,7 +3405,7 @@ Compose_Fusion_DrawCursor_Tbl5216::
 ; Mode17_State0B_Fusion_Pick1
 ; Compose state $0B: FUSION, the first photo.
 ; -- cross-references, generated from the code --
-; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadHalf0,
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadFusionPreview1,
 ;     Compose_LoadPhotoThumb, Compose_StepPhoto
 ; Reads: hKeysHeld, wCompose2Photos
 ; Takes the address of: wCompose2Photos
@@ -3434,7 +3434,7 @@ jr_006_5233:
     ret nz                                        ; $5240
 
     play_sfx1 SFX1_KEY_B                          ; $5241
-    call Compose_LoadHalf0                        ; $5248
+    call Compose_LoadFusionPreview1               ; $5248
     set_state STATE_17_FUSION_CURSOR              ; $524B
     ret                                           ; $5250
 
@@ -3458,7 +3458,7 @@ Mode17_State0B_Fusion_Pick1_PtrTbl5251::
 ; Mode17_State0C_Fusion_Pick2
 ; Compose state $0C: FUSION, the second photo.
 ; -- cross-references, generated from the code --
-; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadHalf1,
+; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoCursor, Compose_DrawPhotoNumber, Compose_LoadFusionPreview2,
 ;     Compose_LoadPhotoThumb, Compose_StepPhoto
 ; Reads: hKeysHeld, wCompose2Photos
 ; Takes the address of: wCompose2Photos
@@ -3487,7 +3487,7 @@ jr_006_526e:
     ret nz                                        ; $527B
 
     play_sfx1 SFX1_KEY_B                          ; $527C
-    call Compose_LoadHalf1                        ; $5283
+    call Compose_LoadFusionPreview2               ; $5283
     set_state STATE_17_FUSION_CURSOR              ; $5286
     ret                                           ; $528B
 
@@ -3997,19 +3997,19 @@ Compose_LoadQuad3::
 
 
 ; ================================================================================================================
-; Compose_LoadHalf0
+; Compose_LoadFusionPreview1
 ; FUSION preview, picture 1 (`wCompose2Photos`): its source line pairs 0-1, 4-5, ... reduced
-; (`Img_ReduceHalfTo224Wide`) to `wReducedRows`. They are written on the even lines of the 64 x 56 preview's 56
-; tiles: $9700-$97FF, then $8800-$8A7F (`Compose_WriteTilePair` writes one line and skips one).
+; (`Img_ReduceAlternateLinePairs`) to `wReducedRows`. They are written on the even lines of the 64 x 56 preview's
+; 56 tiles: $9700-$97FF, then $8800-$8A7F (`Compose_WriteLineSkipLine` writes one line and skips one).
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State0B_Fusion_Pick1
-; Calls: Compose_WriteTilePair, Img_ReduceHalfTo224Wide, Photo_GetSramAddress_Far
+; Calls: Compose_WriteLineSkipLine, Img_ReduceAlternateLinePairs, Photo_GetSramAddress_Far
 ; Reads: wCompose2Photos
 ; Writes: hFarcallAArg
 ; Takes the address of: wReducedRows
 ; ================================================================================================================
 ; C: picture 1 on the even lines of the FUSION preview
-Compose_LoadHalf0::
+Compose_LoadFusionPreview1::
     ld a, [wCompose2Photos]                       ; $5603
     ldh [hFarcallAArg], a                         ; $5606
     farcall Photo_GetSramAddress_Far              ; $5608
@@ -4018,7 +4018,7 @@ Compose_LoadHalf0::
     push bc                                       ; $5612
     ld hl, sp+$00                                 ; $5613
     ld bc, wReducedRows                           ; $5615
-    call Img_ReduceHalfTo224Wide                  ; $5618
+    call Img_ReduceAlternateLinePairs             ; $5618
     pop bc                                        ; $561B
     pop hl                                        ; $561C
     ld de, wReducedRows                           ; $561D
@@ -4026,7 +4026,7 @@ Compose_LoadHalf0::
     ld b, $40                                     ; $5623
 
 jr_006_5625:
-    call Compose_WriteTilePair                    ; $5625
+    call Compose_WriteLineSkipLine                ; $5625
     dec b                                         ; $5628
     jr nz, jr_006_5625                            ; $5629
 
@@ -4034,7 +4034,7 @@ jr_006_5625:
     ld b, $a0                                     ; $562E
 
 jr_006_5630:
-    call Compose_WriteTilePair                    ; $5630
+    call Compose_WriteLineSkipLine                ; $5630
     dec b                                         ; $5633
     jr nz, jr_006_5630                            ; $5634
 
@@ -4043,15 +4043,15 @@ jr_006_5630:
 
 
 ; ================================================================================================================
-; Compose_WriteTilePair
+; Compose_WriteLineSkipLine
 ; One two-byte line from DE to VRAM at HL; HL then skips a line (+ 4 in all).
 ; -- cross-references, generated from the code --
-; Called by: Compose_LoadHalf0
+; Called by: Compose_LoadFusionPreview1
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
 ; (roms/jp_rev_a/experiments/l3_names/)
-Compose_WriteTilePair::
+Compose_WriteLineSkipLine::
     ld a, [de]                                    ; $5637
     call Vram_WriteByteSafe                       ; $5638
     inc de                                        ; $563B
@@ -4067,18 +4067,18 @@ Compose_WriteTilePair::
 
 
 ; ================================================================================================================
-; Compose_LoadHalf1
+; Compose_LoadFusionPreview2
 ; FUSION preview, picture 2 (`wCompose2Photos` + 1): the same with the source 4 bytes on (line pairs 2-3, 6-7,
 ; ...) and on the odd lines ($9702, $8802). The preview thus shows the two pictures on alternate lines.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State0C_Fusion_Pick2
-; Calls: Compose_WriteTilePairB, Img_ReduceHalfTo224Wide, Photo_GetSramAddress_Far
+; Calls: Compose_WriteLineSkipLineB, Img_ReduceAlternateLinePairs, Photo_GetSramAddress_Far
 ; Reads: wCompose2Photos
 ; Writes: hFarcallAArg
 ; Takes the address of: wReducedRows
 ; ================================================================================================================
 ; C
-Compose_LoadHalf1::
+Compose_LoadFusionPreview2::
     ld a, [wCompose2Photos + $1]                  ; $5646
     ldh [hFarcallAArg], a                         ; $5649
     farcall Photo_GetSramAddress_Far              ; $564B
@@ -4091,7 +4091,7 @@ Compose_LoadHalf1::
     push bc                                       ; $5659
     ld hl, sp+$00                                 ; $565A
     ld bc, wReducedRows                           ; $565C
-    call Img_ReduceHalfTo224Wide                  ; $565F
+    call Img_ReduceAlternateLinePairs             ; $565F
     pop bc                                        ; $5662
     pop hl                                        ; $5663
     ld de, wReducedRows                           ; $5664
@@ -4099,7 +4099,7 @@ Compose_LoadHalf1::
     ld b, $40                                     ; $566A
 
 jr_006_566c:
-    call Compose_WriteTilePairB                   ; $566C
+    call Compose_WriteLineSkipLineB               ; $566C
     dec b                                         ; $566F
     jr nz, jr_006_566c                            ; $5670
 
@@ -4107,7 +4107,7 @@ jr_006_566c:
     ld b, $a0                                     ; $5675
 
 jr_006_5677:
-    call Compose_WriteTilePairB                   ; $5677
+    call Compose_WriteLineSkipLineB               ; $5677
     dec b                                         ; $567A
     jr nz, jr_006_5677                            ; $567B
 
@@ -4116,15 +4116,15 @@ jr_006_5677:
 
 
 ; ================================================================================================================
-; Compose_WriteTilePairB
-; The same code as `Compose_WriteTilePair`, for picture 2.
+; Compose_WriteLineSkipLineB
+; The same code as `Compose_WriteLineSkipLine`, for picture 2.
 ; -- cross-references, generated from the code --
-; Called by: Compose_LoadHalf1
+; Called by: Compose_LoadFusionPreview2
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
 ; (roms/jp_rev_a/experiments/l3_names/)
-Compose_WriteTilePairB::
+Compose_WriteLineSkipLineB::
     ld a, [de]                                    ; $567E
     call Vram_WriteByteSafe                       ; $567F
     inc de                                        ; $5682

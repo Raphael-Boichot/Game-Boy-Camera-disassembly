@@ -117,7 +117,7 @@ bank,start,end,bytes,class,owner
 04,5D0B,5D19,15,JP_EQUIV,Mode11_State08_SaveResult
 04,5DF0,5DF1,2,JP_EQUIV,Stamp_HoldAMirror
 04,5DF6,5E2E,57,JP_EQUIV,Stamp_HoldAMirror
-04,5E2F,5EA1,115,JP_EQUIV,Stamp_MirrorBuffer
+04,5E2F,5EA1,115,JP_EQUIV,Stamp_MirrorSpriteTiles
 04,5EA2,5F14,115,JP_EQUIV,Stamp_MirrorGfxBuffer
 04,5F15,5F8B,119,JP_EQUIV,Stamp_MirrorMaskBuffer
 04,6328,6332,11,JP_EQUIV,Mode10_State07_Leave

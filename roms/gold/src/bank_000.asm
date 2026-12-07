@@ -9887,23 +9887,23 @@ jr_000_28f2:
 
 
 ; ================================================================================================================
-; Img_ReduceHalfTo224Wide
+; Img_ReduceAlternateLinePairs
 ; Half the lines of a photo, halved: the 2 x 2 blocks of source lines 0-1, 4-5, 8-9 and so on (every other pair of
 ; lines; a source 4 bytes on gives lines 2-3, 6-7, ...), rounded (`Img_QuantizeBlockRound`). The result is 64 x 28
 ; pixels, 224 two-byte lines in the $1C0 bytes at BC. They come as 8-byte cells of four lines (two from each of
 ; two source tile rows), 8 cells per row group, 7 row groups. In: HL = a 3-byte source descriptor (address, bank:
-; ROM below $A000, else SRAM). Its callers are COMPOSE's FUSION preview (`Compose_LoadHalf0`,
-; `Compose_LoadHalf1`), which puts the two pictures on alternate lines of a 64 x 56 image (checked in BGB:
-; `roms/jp_rev_a/experiments/easy_wins/compose/bgb_compose_end_picture2_changed.png`).
+; ROM below $A000, else SRAM). Its callers are COMPOSE's FUSION preview (`Compose_LoadFusionPreview1`,
+; `Compose_LoadFusionPreview2`), which puts the two pictures on alternate lines of a 64 x 56 image (checked in
+; BGB: `roms/jp_rev_a/experiments/easy_wins/compose/bgb_compose_end_picture2_changed.png`).
 ; -- cross-references, generated from the code --
-; Called by: Compose_LoadHalf0, Compose_LoadHalf1
+; Called by: Compose_LoadFusionPreview1, Compose_LoadFusionPreview2
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
 ; C: every other pair of lines, 2 x 2 blocks: 64 x 28 to $C000-$C1BF (6 callers in bank 06, the FUSION preview). L3
 ; pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
 ; (roms/jp_rev_a/experiments/l3_names/)
-Img_ReduceHalfTo224Wide::
+Img_ReduceAlternateLinePairs::
     push bc                                       ; $28F6
     push de                                       ; $28F7
     push hl                                       ; $28F8
@@ -9936,7 +9936,7 @@ jr_000_2915:
 
 
 ; ================================================================================================================
-; Img_ReduceHalfTo224Wide_RowLoop
+; Img_ReduceAlternateLinePairs_RowLoop
 ; Image processing: Row-group loop top of the half-size reducer (B = 2, C = 8).
 ; -- cross-references, generated from the code --
 ; Calls: Img_CombineNibbleMap, Img_QuantizeBlockRound
@@ -9946,7 +9946,7 @@ jr_000_2915:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: row-group loop top of the half-size reducer (B = 2, C = 8) (branch target; code read 2026-10-19)
-Img_ReduceHalfTo224Wide_RowLoop::
+Img_ReduceAlternateLinePairs_RowLoop::
     ; Two source tile rows, the upper (B = 2) then the lower; 8 cells across.
     push bc                                       ; $291A
     ld b, $02                                     ; $291B
@@ -10045,7 +10045,7 @@ jr_000_292e:
     add hl, bc                                    ; $298B
     pop bc                                        ; $298C
     dec c                                         ; $298D
-    jp nz, Img_ReduceHalfTo224Wide_RowLoop        ; $298E
+    jp nz, Img_ReduceAlternateLinePairs_RowLoop   ; $298E
 
     ; The bank restored.
     pop af                                        ; $2991
@@ -10069,7 +10069,7 @@ jr_000_299a:
 ; `Img_NibbleMapTbl` ($36F0: 2 bits of a nibble -> their count, one count per nibble half): `wReducerResult` =
 ; pairs 1-2 (high / low nibble), `wReducerResult` + 1 = pairs 3-4; plane 1 counts twice. Each sum is 0-6.
 ; -- cross-references, generated from the code --
-; Called by: Img_ReduceHalfTo224Wide_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop, Img_ReduceTo64x56_ColLoop
+; Called by: Img_ReduceAlternateLinePairs_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop, Img_ReduceTo64x56_ColLoop
 ; Writes: wReducerResult
 ; ================================================================================================================
 ; C: maps the nibbles of two bytes through the 16-entry table at 00:36F0 -> $D000 / $D001
@@ -10122,7 +10122,7 @@ Img_CombineNibbleMap::
 ; Packs 8 block sums (2 rows of 4, 16 bytes apart) into one tile row: each (sum + 2) / 4, bits 0-1 of the result
 ; into the planes C and B: 2 x 2 blocks (sums 0-12) to a shade 0-3, rounded.
 ; -- cross-references, generated from the code --
-; Called by: Img_ReduceHalfTo224Wide_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop
+; Called by: Img_ReduceAlternateLinePairs_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop
 ; ================================================================================================================
 ; C: adds 2 and keeps 2-bit level planes of an 8x2 block. L3 pass 2026-10-26: executed in BGB in 19 replay(s) of the
 ; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)

@@ -205,8 +205,8 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 00,2734,Img_ReduceQuadrantTo4x4Tiles,00:2836,Img_ReduceQuadrantTo4x4Tiles,code,
 00,2758,Img_ReduceQuadrantTo4x4Tiles_RowLoop,00:285a,Img_ReduceQuadrantTo4x4Tiles_RowLoop,code,
 00,275b,Img_ReduceQuadrantTo4x4Tiles_ColLoop,00:285d,Img_ReduceQuadrantTo4x4Tiles_ColLoop,code,
-00,27f4,Img_ReduceHalfTo224Wide,00:28f6,Img_ReduceHalfTo224Wide,code,
-00,2818,Img_ReduceHalfTo224Wide_RowLoop,00:291a,Img_ReduceHalfTo224Wide_RowLoop,code,
+00,27f4,Img_ReduceAlternateLinePairs,00:28f6,Img_ReduceAlternateLinePairs,code,
+00,2818,Img_ReduceAlternateLinePairs_RowLoop,00:291a,Img_ReduceAlternateLinePairs_RowLoop,code,
 00,289c,Img_CombineNibbleMap,00:299e,Img_CombineNibbleMap,code,
 00,28d8,Img_QuantizeBlockRound,00:29da,Img_QuantizeBlockRound,code,
 00,2925,Img_QuantizeBlockDither,00:2a27,Img_QuantizeBlockDither,code,
@@ -1566,8 +1566,8 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 04,50e5,Counters_IncErased,04:50e5,Counters_IncErased,code,
 04,5104,Mode0F_EraseOneAnimated,04:5104,Mode0F_EraseOneAnimated,code,
 04,5121,EraseAnim_Run,04:5121,EraseAnim_Run,code,
-04,519d,EraseAnim_StartAngleTbl,04:519d,EraseAnim_StartAngleTbl,data,
-04,51cd,EraseAnim_Run_Tbl51CD,04:51cd,EraseAnim_Run_Tbl51CD,data,
+04,519d,EraseAnim_CentreTbl,04:519d,EraseAnim_CentreTbl,data,
+04,51cd,EraseAnim_ParticleInitTbl,04:51cd,EraseAnim_ParticleInitTbl,data,
 04,522d,EraseAnim_Spin,04:522d,EraseAnim_Spin,code,
 04,525c,EraseAnim_Particle,04:525c,EraseAnim_Particle,code,
 04,52a1,Math_NegHL,04:52a1,Math_NegHL,code,
@@ -1591,7 +1591,7 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 04,5634,Stamp_PageTimes3,04:55ec,Stamp_PageTimes3,code,
 04,563d,Stamp_PageTimes5,04:55f5,Stamp_PageTimes5,code,
 04,5648,Stamp_PaletteCursorTbl,04:5600,Stamp_PaletteCursorTbl,data-differs,content differs: 8 of 68 bytes
-04,568c,Stamp_MirrorBuffer_Gfx568C,04:563c,Stamp_MirrorBuffer_Gfx563C,data-differs,placed by 3 paired reference(s) to it (the operand of the same instruction here)
+04,568c,Stamp_WidthTbl,04:563c,Stamp_WidthTbl,data-differs,placed by 3 paired reference(s) to it (the operand of the same instruction here)
 04,569d,Stamp_Commit_Tbl569D,04:564b,Stamp_Commit_Tbl564B,data-differs,placed by 1 paired reference(s) to it (the operand of the same instruction here)
 04,56f9,Mode11_Stamp,04:56a3,Mode11_Stamp,code,
 04,56fd,Mode11_StateTable,04:56a7,Mode11_StateTable,data-differs,content differs: 16 of 18 bytes
@@ -1617,7 +1617,7 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 04,5d80,Stamp_DrawCursor,04:5d28,Stamp_DrawCursor,code,
 04,5d92,Stamp_MoveCursor,04:5d3a,Stamp_MoveCursor,code-differs,routine differs: 4 of 101 JP instructions not paired as same code
 04,5e3b,Stamp_HoldAMirror,04:5de5,Stamp_HoldAMirror,code,
-04,5e85,Stamp_MirrorBuffer,04:5e2f,Stamp_MirrorBuffer,code,
+04,5e85,Stamp_MirrorSpriteTiles,04:5e2f,Stamp_MirrorSpriteTiles,code,
 04,5ef8,Stamp_MirrorGfxBuffer,04:5ea2,Stamp_MirrorGfxBuffer,code,
 04,5f6b,Stamp_MirrorMaskBuffer,04:5f15,Stamp_MirrorMaskBuffer,code,
 04,5fe2,Stamp_Commit,04:5f8c,Stamp_Commit,code,
@@ -2323,10 +2323,10 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 06,5491,Compose_LoadQuad1,06:5480,Compose_LoadQuad1,code,
 06,5512,Compose_LoadQuad2,06:5501,Compose_LoadQuad2,code,
 06,5593,Compose_LoadQuad3,06:5582,Compose_LoadQuad3,code,
-06,5614,Compose_LoadHalf0,06:5603,Compose_LoadHalf0,code,
-06,5648,Compose_WriteTilePair,06:5637,Compose_WriteTilePair,code,
-06,5657,Compose_LoadHalf1,06:5646,Compose_LoadHalf1,code,
-06,568f,Compose_WriteTilePairB,06:567e,Compose_WriteTilePairB,code,
+06,5614,Compose_LoadFusionPreview1,06:5603,Compose_LoadFusionPreview1,code,
+06,5648,Compose_WriteLineSkipLine,06:5637,Compose_WriteLineSkipLine,code,
+06,5657,Compose_LoadFusionPreview2,06:5646,Compose_LoadFusionPreview2,code,
+06,568f,Compose_WriteLineSkipLineB,06:567e,Compose_WriteLineSkipLineB,code,
 06,569e,Compose_DrawPhotoNumber,06:568d,Compose_DrawPhotoNumber,code,
 06,56f4,Compose_LoadPhotoThumb,06:56e3,Compose_LoadPhotoThumb,code,
 06,5750,Compose_StepPhoto,06:573f,Compose_StepPhoto,code,

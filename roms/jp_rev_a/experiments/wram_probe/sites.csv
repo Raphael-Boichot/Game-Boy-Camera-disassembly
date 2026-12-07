@@ -69,7 +69,7 @@ W,wRunPlayerStepSize,D008,09,68AC,Run_PlayerSpeedFromCounter,S,3,2,21:06,03 01,0
 R,wRunChickAnimCounter,D015,00,17E8,Prn_SendPacketByte,other,93,6,1D:04,00 FF 01 80 C0 03 0C 7F 3C 40 +8,
 R,wRunChickAnimCounter,D015,00,2697,Img_ReduceTo64x56,other,1120,3,1E:01 1E:02 12:01,00 01 03 02 06 05 04,
 R,wRunChickAnimCounter,D015,00,2775,Img_ReduceQuadrantTo4x4Tiles,other,18432,19,17:01 17:00 17:03 17:04 17:05 17:06,00 03 01 05 02 04 06,
-R,wRunChickAnimCounter,D015,00,2835,Img_ReduceHalfTo224Wide,other,1924,4,17:01 17:0B,00 03 01 05 04 02 06,
+R,wRunChickAnimCounter,D015,00,2835,Img_ReduceAlternateLinePairs,other,1924,4,17:01 17:0B,00 03 01 05 04 02 06,
 R,wRunChickAnimCounter,D015,00,290F,Img_QuantizeBlockRound,other,10177,19,17:01 17:00 17:03 17:04 17:0B 17:05 +1,00 07 06 03 05 0A 0C 08 0B 09 +3,
 R,wRunChickAnimCounter,D015,00,2955,Img_QuantizeBlockDither,other,560,3,1E:01 1E:02 12:01,00 03 04 09 02 08 0C 06 07 05 +3,
 R,wRunChickAnimCounter,D015,09,70C9,Run_DrawMeta,dyn,13186,3,21:06 21:0C 21:04 21:05 21:07 21:03 +1,01 02 03 04 05 06 07 08 09 0A +119,
@@ -78,8 +78,8 @@ W,wRunChickAnimCounter,D015,00,268D,Img_ReduceTo64x56,other,560,3,1E:01 1E:02 12
 W,wRunChickAnimCounter,D015,00,2698,Img_ReduceTo64x56,other,1120,3,1E:01 1E:02 12:01,00 01 03 02 06 05 04,00 03 01 02 04 06 05 09 08 0C +3
 W,wRunChickAnimCounter,D015,00,276B,Img_ReduceQuadrantTo4x4Tiles,other,9216,19,17:01 17:00 17:03 17:04 17:05 17:06,00 07 06 03 05 0A 08 0C 0B 09 +3,00
 W,wRunChickAnimCounter,D015,00,2776,Img_ReduceQuadrantTo4x4Tiles,other,18432,19,17:01 17:00 17:03 17:04 17:05 17:06,00 03 01 05 02 04 06,00 03 05 06 02 04 01 07 0A 08 +3
-W,wRunChickAnimCounter,D015,00,282B,Img_ReduceHalfTo224Wide,other,962,4,17:01 17:0B,00 07 06 03 05 0C 08 04 09 02 +3,00
-W,wRunChickAnimCounter,D015,00,2836,Img_ReduceHalfTo224Wide,other,1924,4,17:01 17:0B,00 03 01 05 04 02 06,03 00 01 06 05 04 02 07 0C 08 +3
+W,wRunChickAnimCounter,D015,00,282B,Img_ReduceAlternateLinePairs,other,962,4,17:01 17:0B,00 07 06 03 05 0C 08 04 09 02 +3,00
+W,wRunChickAnimCounter,D015,00,2836,Img_ReduceAlternateLinePairs,other,1924,4,17:01 17:0B,00 03 01 05 04 02 06,03 00 01 06 05 04 02 07 0C 08 +3
 W,wRunChickAnimCounter,D015,00,3235,Mode1D_CopyDescriptors,other,91,6,1D:03,00 01 FF 80 C0 03 0C 7F 0B 3C +8,00 FF 01 80 C0 03 0C 7F 3C 40 +8
 W,wRunChickAnimCounter,D015,00,32DE,Mode1D_FillBlank,other,2,2,1D:03,00,00
 W,wRunChickAnimCounter,D015,09,6282,Run_PlaceRunner1,S,6,3,21:04,01,00

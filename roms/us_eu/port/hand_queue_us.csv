@@ -337,7 +337,7 @@ name_differs,04,5546,,Stamp_PaletteInput_Tbl5546,placed by 1 paired reference(s)
 name_differs,04,55b8,,Stamp_PaletteInput_Tbl55B8,content differs: 16 of 17 bytes
 name_differs,04,55c7,,Stamp_PageStrideJmpTbl,placed by 1 paired reference(s) to it (the operand of the same instruction here)
 name_differs,04,5600,,Stamp_PaletteCursorTbl,content differs: 8 of 68 bytes
-name_differs,04,563c,,Stamp_MirrorBuffer_Gfx563C,placed by 3 paired reference(s) to it (the operand of the same instruction here)
+name_differs,04,563c,,Stamp_WidthTbl,placed by 3 paired reference(s) to it (the operand of the same instruction here)
 name_differs,04,564b,,Stamp_Commit_Tbl564B,placed by 1 paired reference(s) to it (the operand of the same instruction here)
 name_differs,04,56a7,,Mode11_StateTable,content differs: 16 of 18 bytes
 name_differs,04,5917,,Mode11_State03_Palette,routine differs: 1 of 87 JP instructions not paired as same code

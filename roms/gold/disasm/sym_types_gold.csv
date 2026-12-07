@@ -2001,7 +2001,7 @@ bank,start,end,type,width,note
 00,0134,0150,data,1,"JP 00:0134 cartridge header: title and fields (checked by the boot ROM, written by rgbfix) (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 00,0f9b,0fab,data,16,"JP 00:0f06 Gfx_WipeTile: one tile of 16 bytes of $FF, all colour 3 (black) (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 00,367b,36f0,data,1,"JP 00:356c Bank00_ZeroFill: 388 bytes of $00 under a label (data, not padding, because of the label) (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
-04,521d,522d,data,1,"JP 04:521d the end of EraseAnim_Run_Tbl51CD: 16 bytes of $02, entries of the table (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
+04,521d,522d,data,1,"JP 04:521d the end of EraseAnim_ParticleInitTbl: 16 bytes of $02, entries of the table (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 04,54a9,54c0,data,1,"JP 04:54eb the end of Stamp_BuildGraphicsLayer_Tbl54E0: 23 bytes of $02, entries of the table (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 0a,7b34,7ba0,data,16,"JP 0A:7b34 the end of Cam_ExposureShiftTable: 28 bytes of $04 then 80 bytes of $03, entries of the table (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 19,77cc,77e0,data,16,"JP 19:77cc Gfx: the end of Gfx_19_7560_Mode0F_State0A_EraseAll, 20 bytes of $FF: black tile rows (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
@@ -2268,7 +2268,7 @@ bank,start,end,type,width,note
 29,7d64,7dbd,data,1,D.J. preset tune 2 (89 bytes)
 29,7d0b,7d64,data,1,D.J. preset tune 3 (89 bytes)
 29,7cb2,7d0b,data,1,D.J. preset tune 4 (89 bytes)
-04,51cd,522d,data,1,EraseAnim_Run_Tbl51CD at its Japanese length (96 B)
+04,51cd,522d,data,1,EraseAnim_ParticleInitTbl at its Japanese length (96 B)
 04,54ae,54cc,data,1,"Stamp_BuildGraphicsLayer_Tbl54AE: 30 B here (2 bytes a category, 15 categories; the Japanese one has 34 B for 17), up to Stamp_DrawPaletteCursor_PtrTbl54CC (corrected 2026-11-29, relocation test)"
 0a,7b00,7ba0,data,1,Cam_ExposureShiftTable at its Japanese length (160 B)
 1a,7cb0,7d80,data,16,Gfx_1A_7600_Album_ShowPageScreenB_Cont at its Japanese length (208 B)

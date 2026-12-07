@@ -371,13 +371,13 @@ bank,addr,place,label,tag,text
 00,2898,step,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,Four destination lines: line r of the left and right tiles packed into one line (`Img_QuantizeBlockRound`); then the next destination tile (16 bytes on).
 00,28CE,step,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,"Source: past the other quadrant's half of the tile row ($80 bytes). Destination: the lower half of the same tiles (+ 8); after two source rows, the next row of destination tiles."
 00,28E9,step,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,The bank restored.
-00,28F6,header,Img_ReduceHalfTo224Wide,C,"Half the lines of a photo, halved: the 2 x 2 blocks of source lines 0-1, 4-5, 8-9 and so on (every other pair of lines; a source 4 bytes on gives lines 2-3, 6-7, ...), rounded (`Img_QuantizeBlockRound`). The result is 64 x 28 pixels, 224 two-byte lines in the $1C0 bytes at BC. They come as 8-byte cells of four lines (two from each of two source tile rows), 8 cells per row group, 7 row groups. In: HL = a 3-byte source descriptor (address, bank: ROM below $A000, else SRAM). Its callers are COMPOSE's FUSION preview (`Compose_LoadHalf0`, `Compose_LoadHalf1`), which puts the two pictures on alternate lines of a 64 x 56 image (checked in BGB: `roms/jp_rev_a/experiments/easy_wins/compose/bgb_compose_end_picture2_changed.png`)."
-00,291A,header,Img_ReduceHalfTo224Wide_RowLoop,C,"Image processing: Row-group loop top of the half-size reducer (B = 2, C = 8)."
-00,291A,step,Img_ReduceHalfTo224Wide_RowLoop,C,"Two source tile rows, the upper (B = 2) then the lower; 8 cells across."
-00,2920,step,Img_ReduceHalfTo224Wide_RowLoop,C,"Two source tiles (32 bytes at DE): 4 accumulator rows of 4 sums, each a 2 x 2 block of lines 0-1 or 4-5 of a tile; lines 2-3 and 6-7 skipped."
-00,2960,step,Img_ReduceHalfTo224Wide_RowLoop,C,Two lines of the cell: each the left and right tiles' blocks packed (`Img_QuantizeBlockRound`); then the next cell (8 bytes on).
-00,297E,step,Img_ReduceHalfTo224Wide_RowLoop,C,The lower source tile row fills bytes 4-7 of the same cells; then the next row group ($40 bytes on).
-00,2991,step,Img_ReduceHalfTo224Wide_RowLoop,C,The bank restored.
+00,28F6,header,Img_ReduceAlternateLinePairs,C,"Half the lines of a photo, halved: the 2 x 2 blocks of source lines 0-1, 4-5, 8-9 and so on (every other pair of lines; a source 4 bytes on gives lines 2-3, 6-7, ...), rounded (`Img_QuantizeBlockRound`). The result is 64 x 28 pixels, 224 two-byte lines in the $1C0 bytes at BC. They come as 8-byte cells of four lines (two from each of two source tile rows), 8 cells per row group, 7 row groups. In: HL = a 3-byte source descriptor (address, bank: ROM below $A000, else SRAM). Its callers are COMPOSE's FUSION preview (`Compose_LoadFusionPreview1`, `Compose_LoadFusionPreview2`), which puts the two pictures on alternate lines of a 64 x 56 image (checked in BGB: `roms/jp_rev_a/experiments/easy_wins/compose/bgb_compose_end_picture2_changed.png`)."
+00,291A,header,Img_ReduceAlternateLinePairs_RowLoop,C,"Image processing: Row-group loop top of the half-size reducer (B = 2, C = 8)."
+00,291A,step,Img_ReduceAlternateLinePairs_RowLoop,C,"Two source tile rows, the upper (B = 2) then the lower; 8 cells across."
+00,2920,step,Img_ReduceAlternateLinePairs_RowLoop,C,"Two source tiles (32 bytes at DE): 4 accumulator rows of 4 sums, each a 2 x 2 block of lines 0-1 or 4-5 of a tile; lines 2-3 and 6-7 skipped."
+00,2960,step,Img_ReduceAlternateLinePairs_RowLoop,C,Two lines of the cell: each the left and right tiles' blocks packed (`Img_QuantizeBlockRound`); then the next cell (8 bytes on).
+00,297E,step,Img_ReduceAlternateLinePairs_RowLoop,C,The lower source tile row fills bytes 4-7 of the same cells; then the next row group ($40 bytes on).
+00,2991,step,Img_ReduceAlternateLinePairs_RowLoop,C,The bank restored.
 00,299E,header,Img_CombineNibbleMap,C,"The shade sums of the 4 pixel pairs of one 8-pixel row (two bit-plane bytes at DE, DE += 2), through `Img_NibbleMapTbl` ($36F0: 2 bits of a nibble -> their count, one count per nibble half): `wReducerResult` = pairs 1-2 (high / low nibble), `wReducerResult` + 1 = pairs 3-4; plane 1 counts twice. Each sum is 0-6."
 00,29DA,header,Img_QuantizeBlockRound,C,"Packs 8 block sums (2 rows of 4, 16 bytes apart) into one tile row: each (sum + 2) / 4, bits 0-1 of the result into the planes C and B: 2 x 2 blocks (sums 0-12) to a shade 0-3, rounded."
 00,2A27,header,Img_QuantizeBlockDither,C,"As `Img_QuantizeBlockRound` with the offsets D and E in turn instead of 2 (callers: 0 / $20, which do not round, and 0 / 2): a fixed pattern of rounded and truncated pixels."
@@ -955,9 +955,9 @@ bank,addr,place,label,tag,text
 04,50AF,header,Mode0F_CopyPieceToVram,C,Copies one tile piece of the erase animation from a bank to VRAM (A bit 7 picks $9000 or $8800).
 04,50E5,header,Counters_IncErased,C,"The owner statistics: photos erased + 1 (BCD, 2 bytes, saturating), saved."
 04,5104,header,Mode0F_EraseOneAnimated,C,"Erase all: from position `wPhotoIndex` (0 when called) to 7, each photo of page 1 shatters in turn (positions without a photo skipped) (`EraseAnim_Run` with C = 1: no spiral, straight to the fall; the second sound)."
-04,5121,header,EraseAnim_Run,C,"The erase animation of photo position A (of the 8 on a page), as 16 sprites, tiles $70-$7F (the enlarged thumbnail's tiles at $8700). The centre comes from `EraseAnim_StartAngleTbl` [A AND 7] (y, x), the 16 particles' angles, radii, velocities and accelerations from the 96 bytes of `EraseAnim_Run_Tbl51CD`. Phase 1 (`EraseAnim_Spin`) turns the particles by 2 and pulls each radius in by 1 a frame, until all radii are 0. With C nonzero it stops after one frame: the erase-all (`Mode0F_EraseOneAnimated`, C = 1) skips the spiral, the erase-one (`Mode0F_State09_EraseOne`, C = 0) plays it. Phase 2 (`EraseAnim_Fall`) throws them out and lets them fall until all are off screen. `wDelVariant` picks the sound (0: SFX1, 1: SFX4) and the fall's pace (0: every second frame)."
+04,5121,header,EraseAnim_Run,C,"The erase animation of photo position A (of the 8 on a page), as 16 sprites, tiles $70-$7F (the enlarged thumbnail's tiles at $8700). The centre comes from `EraseAnim_CentreTbl` [A AND 7] (y, x), the 16 particles' angles, radii, velocities and accelerations from the 96 bytes of `EraseAnim_ParticleInitTbl`. Phase 1 (`EraseAnim_Spin`) turns the particles by 2 and pulls each radius in by 1 a frame, until all radii are 0. With C nonzero it stops after one frame: the erase-all (`Mode0F_EraseOneAnimated`, C = 1) skips the spiral, the erase-one (`Mode0F_State09_EraseOne`, C = 0) plays it. Phase 2 (`EraseAnim_Fall`) throws them out and lets them fall until all are off screen. `wDelVariant` picks the sound (0: SFX1, 1: SFX4) and the fall's pace (0: every second frame)."
 04,5121,step,EraseAnim_Run,C,"The centre (y, x) of the position, into the 16 particles' `wDelCy`, `wDelCx`."
-04,5145,step,EraseAnim_Run,C,"Angles, radii, velocities and accelerations: 96 bytes from `EraseAnim_Run_Tbl51CD`."
+04,5145,step,EraseAnim_Run,C,"Angles, radii, velocities and accelerations: 96 bytes from `EraseAnim_ParticleInitTbl`."
 04,5153,step,EraseAnim_Run,C,The sound of the variant.
 04,5172,step,EraseAnim_Run,C,"Phase 1: spin in, until the radii are 0 or at once with C nonzero."
 04,5184,step,EraseAnim_Run,C,"Phase 2: the fall, until every particle is off screen."
@@ -1004,10 +1004,10 @@ bank,addr,place,label,tag,text
 04,5D70,step,Stamp_MoveCursor,I,"Position (8.8) + or - (speed OR 3), X then Y."
 04,5D9F,step,Stamp_MoveCursor,C,"Clamp to the category's limits, recording the pushed edge."
 04,5DE5,header,Stamp_HoldAMirror,C,"A held: `wStampRotateTimer` counts down (180 frames after a stamp, then 100 between flips); at 0 the stamp is mirrored left-right (its two tile buffers, graphics and mask) and its sprite tiles reloaded."
-04,5E2F,header,Stamp_MirrorBuffer,C,"STAMP tool (mode $11): mirrors a stamp's sprite tiles at HL left-right (`Stamp_HoldAMirror`, for `wIconTiles1` and `wIconTiles2`). The buffer has 3 bands, $A0 bytes apart, each of up to 5 columns of 32 bytes (an 8 x 16 sprite). In each band, the stamp's width w (Stamp_MirrorBuffer_Gfx568C (Japanese ROM) [category], 1-5 columns) is mirrored: column i is swapped with column w - 1 - i and every byte is bit-reversed (an odd width's middle column is reversed in place)."
-04,5E2F,step,Stamp_MirrorBuffer,C,w from the category; DE = the last column (HL + (w - 1) x 32); (w + 1) / 2 swaps.
-04,5E51,step,Stamp_MirrorBuffer,C,"Each band: each byte pair swapped with both reversed, bit by bit (`rl [hl]` takes a bit of A and gives one back); DE moves back a column as HL moves on."
-04,5E8B,step,Stamp_MirrorBuffer,C,"The next band, $A0 bytes on."
+04,5E2F,header,Stamp_MirrorSpriteTiles,C,"STAMP tool (mode $11): mirrors a stamp's sprite tiles at HL left-right (`Stamp_HoldAMirror`, for `wIconTiles1` and `wIconTiles2`). The buffer has 3 bands, $A0 bytes apart, each of up to 5 columns of 32 bytes (an 8 x 16 sprite). In each band, the stamp's width w (`Stamp_WidthTbl` [category], 1-5 columns) is mirrored: column i is swapped with column w - 1 - i and every byte is bit-reversed (an odd width's middle column is reversed in place)."
+04,5E2F,step,Stamp_MirrorSpriteTiles,C,w from the category; DE = the last column (HL + (w - 1) x 32); (w + 1) / 2 swaps.
+04,5E51,step,Stamp_MirrorSpriteTiles,C,"Each band: each byte pair swapped with both reversed, bit by bit (`rl [hl]` takes a bit of A and gives one back); DE moves back a column as HL moves on."
+04,5E8B,step,Stamp_MirrorSpriteTiles,C,"The next band, $A0 bytes on."
 04,5EA2,header,Stamp_MirrorGfxBuffer,C,"The same mirror for the stamp's graphics (`wIconSrcGfx`, 2 bpp): 6 tile rows of w tiles of 16 bytes, packed (a row is w x 16 bytes)."
 04,5EA2,step,Stamp_MirrorGfxBuffer,C,w; DE = the row's last tile; the row length w x 16; (w + 1) / 2 swaps.
 04,5EC6,step,Stamp_MirrorGfxBuffer,C,"Each tile row: tile i swapped with tile w - 1 - i, bytes bit-reversed."
@@ -1640,10 +1640,10 @@ bank,addr,place,label,tag,text
 06,5480,header,Compose_LoadQuad1,C,COMPOSE: reduces the photo of quadrant 1 into VRAM.
 06,5501,header,Compose_LoadQuad2,C,COMPOSE: reduces the photo of quadrant 2 into VRAM.
 06,5582,header,Compose_LoadQuad3,C,COMPOSE: reduces the photo of quadrant 3 into VRAM.
-06,5603,header,Compose_LoadHalf0,C,"FUSION preview, picture 1 (`wCompose2Photos`): its source line pairs 0-1, 4-5, ... reduced (`Img_ReduceHalfTo224Wide`) to `wReducedRows`. They are written on the even lines of the 64 x 56 preview's 56 tiles: $9700-$97FF, then $8800-$8A7F (`Compose_WriteTilePair` writes one line and skips one)."
-06,5637,header,Compose_WriteTilePair,C,One two-byte line from DE to VRAM at HL; HL then skips a line (+ 4 in all).
-06,5646,header,Compose_LoadHalf1,C,"FUSION preview, picture 2 (`wCompose2Photos` + 1): the same with the source 4 bytes on (line pairs 2-3, 6-7, ...) and on the odd lines ($9702, $8802). The preview thus shows the two pictures on alternate lines."
-06,567E,header,Compose_WriteTilePairB,C,"The same code as `Compose_WriteTilePair`, for picture 2."
+06,5603,header,Compose_LoadFusionPreview1,C,"FUSION preview, picture 1 (`wCompose2Photos`): its source line pairs 0-1, 4-5, ... reduced (`Img_ReduceAlternateLinePairs`) to `wReducedRows`. They are written on the even lines of the 64 x 56 preview's 56 tiles: $9700-$97FF, then $8800-$8A7F (`Compose_WriteLineSkipLine` writes one line and skips one)."
+06,5637,header,Compose_WriteLineSkipLine,C,One two-byte line from DE to VRAM at HL; HL then skips a line (+ 4 in all).
+06,5646,header,Compose_LoadFusionPreview2,C,"FUSION preview, picture 2 (`wCompose2Photos` + 1): the same with the source 4 bytes on (line pairs 2-3, 6-7, ...) and on the odd lines ($9702, $8802). The preview thus shows the two pictures on alternate lines."
+06,567E,header,Compose_WriteLineSkipLineB,C,"The same code as `Compose_WriteLineSkipLine`, for picture 2."
 06,568D,header,Compose_DrawPhotoNumber,C,COMPOSE: the photo number.
 06,56E3,header,Compose_LoadPhotoThumb,C,COMPOSE (mode $17): Far 02:517B photo to buffer then tiles.
 06,573F,header,Compose_StepPhoto,C,"While the picker is open: Up (+1) / Down (-1) step the picture over $1E + `wStockPictureCount` positions (the 30 photo slots, then the stock pictures), wrapping both ways, with a sound."

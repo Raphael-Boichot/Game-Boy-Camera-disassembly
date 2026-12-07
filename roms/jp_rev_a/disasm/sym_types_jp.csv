@@ -1978,7 +1978,7 @@ bank,start,end,type,width,note
 00,0134,0150,data,1,"cartridge header: title and fields (checked by the boot ROM, written by rgbfix) (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 00,0f06,0f16,data,16,"Gfx_WipeTile: one tile of 16 bytes of $FF, all colour 3 (black) (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 00,356c,36f0,data,16,"Bank00_ZeroFill: 388 bytes of $00 under a label (data, not padding, because of the label) (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
-04,521d,522d,data,1,"the end of EraseAnim_Run_Tbl51CD: 16 bytes of $02, entries of the table (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
+04,521d,522d,data,1,"the end of EraseAnim_ParticleInitTbl: 16 bytes of $02, entries of the table (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 04,54eb,5502,data,1,"the end of Stamp_BuildGraphicsLayer_Tbl54E0: 23 bytes of $02, entries of the table (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 0a,7b34,7ba0,data,16,"the end of Cam_ExposureShiftTable: 28 bytes of $04 then 80 bytes of $03, entries of the table (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"
 19,77cc,77e0,data,16,"Gfx: the end of Gfx_19_7560_Mode0F_State0A_EraseAll, 20 bytes of $FF: black tile rows (L6 2026-11-22: the last bytes on the default typing; owner: $FF runs are tile or map data)"

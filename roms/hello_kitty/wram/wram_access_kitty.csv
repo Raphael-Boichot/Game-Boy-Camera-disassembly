@@ -3958,7 +3958,7 @@ c000,P,05,56e6,Stamp_MirrorIfFlagged,
 c1e0,P,05,56ec,Stamp_MirrorIfFlagged,
 c3c0,P,05,56f2,Stamp_MirrorIfFlagged,
 c5a0,P,05,56f8,Stamp_MirrorIfFlagged,
-d9da,R,05,5700,Stamp_MirrorBuffer,
+d9da,R,05,5700,Stamp_MirrorSpriteTiles,
 ffb3,W,05,5717,05:5717,03
 ffb3,R,05,5762,05:5762,
 d9da,R,05,5769,Stamp_MirrorGfxBuffer,

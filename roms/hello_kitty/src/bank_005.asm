@@ -3607,7 +3607,7 @@ jr_005_56dc:
 ; (05:5768) and $C5A0 (05:57D1).
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_LoadSelected
-; Calls: Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer
+; Calls: Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer, Stamp_MirrorSpriteTiles
 ; Reads: wStamp_MirrorIfFlagged_D9E1
 ; ================================================================================================================
 ; C: when $D9E1 bit 5 is set: mirrors the four stamp buffers $C000, $C1E0 (05:56FF), $C3C0 (05:5768) and $C5A0
@@ -3618,9 +3618,9 @@ Stamp_MirrorIfFlagged::
     ret z                                         ; $56E5
 
     ld hl, $c000                                  ; $56E6
-    call Stamp_MirrorBuffer                       ; $56E9
+    call Stamp_MirrorSpriteTiles                  ; $56E9
     ld hl, $c1e0                                  ; $56EC
-    call Stamp_MirrorBuffer                       ; $56EF
+    call Stamp_MirrorSpriteTiles                  ; $56EF
     ld hl, $c3c0                                  ; $56F2
     call Stamp_MirrorGfxBuffer                    ; $56F5
     ld hl, $c5a0                                  ; $56F8
@@ -3630,12 +3630,12 @@ Stamp_MirrorIfFlagged::
 
 
 ; ================================================================================================================
-; Stamp_MirrorBuffer
+; Stamp_MirrorSpriteTiles
 ; STAMP tool (mode $11): mirrors a stamp's sprite tiles at HL left-right (Stamp_HoldAMirror (Japanese ROM), for
 ; wIconTiles1 (Japanese ROM) and wIconTiles2 (Japanese ROM)). The buffer has 3 bands, $A0 bytes apart, each of up
-; to 5 columns of 32 bytes (an 8 x 16 sprite). In each band, the stamp's width w (Stamp_MirrorBuffer_Gfx568C
-; (Japanese ROM) [category], 1-5 columns) is mirrored: column i is swapped with column w - 1 - i and every byte is
-; bit-reversed (an odd width's middle column is reversed in place).
+; to 5 columns of 32 bytes (an 8 x 16 sprite). In each band, the stamp's width w (Stamp_WidthTbl (Japanese ROM)
+; [category], 1-5 columns) is mirrored: column i is swapped with column w - 1 - i and every byte is bit-reversed
+; (an odd width's middle column is reversed in place).
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_MirrorIfFlagged
 ; Reads: hScratchA, wStamp_SelectCategory_D9DA
@@ -3643,7 +3643,7 @@ Stamp_MirrorIfFlagged::
 ; ================================================================================================================
 ; C: horizontal mirror of a buffer [$D9DA] tiles wide: each byte bit-reversed and swapped with its mirror position;
 ; the Japanese name (04:5E85, the same code), owner 2026-11-23; was Stamp_MirrorGfx
-Stamp_MirrorBuffer::
+Stamp_MirrorSpriteTiles::
     push hl                                       ; $56FF
     ld a, [wStamp_SelectCategory_D9DA]            ; $5700
     ld b, a                                       ; $5703

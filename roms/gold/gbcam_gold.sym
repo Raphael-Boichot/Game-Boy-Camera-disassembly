@@ -210,8 +210,8 @@
 00:2836 Img_ReduceQuadrantTo4x4Tiles
 00:285a Img_ReduceQuadrantTo4x4Tiles_RowLoop
 00:285d Img_ReduceQuadrantTo4x4Tiles_ColLoop
-00:28f6 Img_ReduceHalfTo224Wide
-00:291a Img_ReduceHalfTo224Wide_RowLoop
+00:28f6 Img_ReduceAlternateLinePairs
+00:291a Img_ReduceAlternateLinePairs_RowLoop
 00:299e Img_CombineNibbleMap
 00:29da Img_QuantizeBlockRound
 00:2a27 Img_QuantizeBlockDither
@@ -1572,8 +1572,8 @@
 04:50e5 Counters_IncErased
 04:5104 Mode0F_EraseOneAnimated
 04:5121 EraseAnim_Run
-04:519d EraseAnim_StartAngleTbl
-04:51cd EraseAnim_Run_Tbl51CD
+04:519d EraseAnim_CentreTbl
+04:51cd EraseAnim_ParticleInitTbl
 04:522d EraseAnim_Spin
 04:525c EraseAnim_Particle
 04:52a1 Math_NegHL
@@ -1597,7 +1597,7 @@
 04:55ec Stamp_PageTimes3
 04:55f5 Stamp_PageTimes5
 04:5600 Stamp_PaletteCursorTbl
-04:563c Stamp_MirrorBuffer_Gfx563C
+04:563c Stamp_WidthTbl
 04:564b Stamp_Commit_Tbl564B
 04:56a3 Mode11_Stamp
 04:56a7 Mode11_StateTable
@@ -1623,7 +1623,7 @@
 04:5d28 Stamp_DrawCursor
 04:5d3a Stamp_MoveCursor
 04:5de5 Stamp_HoldAMirror
-04:5e2f Stamp_MirrorBuffer
+04:5e2f Stamp_MirrorSpriteTiles
 04:5ea2 Stamp_MirrorGfxBuffer
 04:5f15 Stamp_MirrorMaskBuffer
 04:5f8c Stamp_Commit
@@ -2331,10 +2331,10 @@
 06:5480 Compose_LoadQuad1
 06:5501 Compose_LoadQuad2
 06:5582 Compose_LoadQuad3
-06:5603 Compose_LoadHalf0
-06:5637 Compose_WriteTilePair
-06:5646 Compose_LoadHalf1
-06:567e Compose_WriteTilePairB
+06:5603 Compose_LoadFusionPreview1
+06:5637 Compose_WriteLineSkipLine
+06:5646 Compose_LoadFusionPreview2
+06:567e Compose_WriteLineSkipLineB
 06:568d Compose_DrawPhotoNumber
 06:56e3 Compose_LoadPhotoThumb
 06:573f Compose_StepPhoto

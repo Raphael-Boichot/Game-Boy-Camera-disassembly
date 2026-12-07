@@ -1055,7 +1055,7 @@
 05:564e Stamp_BuildGraphicsLayer
 05:5695 Stamp_BuildMaskLayer
 05:56e0 Stamp_MirrorIfFlagged
-05:56ff Stamp_MirrorBuffer
+05:56ff Stamp_MirrorSpriteTiles
 05:5768 Stamp_MirrorGfxBuffer
 05:57d1 Stamp_MirrorMaskBuffer
 05:583e Stamp_CursorCallback

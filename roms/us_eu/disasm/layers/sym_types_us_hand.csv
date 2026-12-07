@@ -110,7 +110,7 @@ bank,start,end,type,width,note
 29,7d64,7dbd,data,1,D.J. preset tune 2 (89 bytes)
 29,7d0b,7d64,data,1,D.J. preset tune 3 (89 bytes)
 29,7cb2,7d0b,data,1,D.J. preset tune 4 (89 bytes)
-04,51cd,522d,data,1,EraseAnim_Run_Tbl51CD at its Japanese length (96 B)
+04,51cd,522d,data,1,EraseAnim_ParticleInitTbl at its Japanese length (96 B)
 04,54ae,54cc,data,1,"Stamp_BuildGraphicsLayer_Tbl54AE: 30 B here (2 bytes a category, 15 categories; the Japanese one has 34 B for 17), up to Stamp_DrawPaletteCursor_PtrTbl54CC (corrected 2026-11-29, relocation test)"
 0a,7b00,7ba0,data,1,Cam_ExposureShiftTable at its Japanese length (160 B)
 1a,7cb0,7d80,data,16,Gfx_1A_7600_Album_ShowPageScreenB_Cont at its Japanese length (208 B)

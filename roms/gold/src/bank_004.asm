@@ -2854,8 +2854,8 @@ jr_004_5117:
 ; ================================================================================================================
 ; EraseAnim_Run
 ; The erase animation of photo position A (of the 8 on a page), as 16 sprites, tiles $70-$7F (the enlarged
-; thumbnail's tiles at $8700). The centre comes from `EraseAnim_StartAngleTbl` [A AND 7] (y, x), the 16 particles'
-; angles, radii, velocities and accelerations from the 96 bytes of `EraseAnim_Run_Tbl51CD`. Phase 1
+; thumbnail's tiles at $8700). The centre comes from `EraseAnim_CentreTbl` [A AND 7] (y, x), the 16 particles'
+; angles, radii, velocities and accelerations from the 96 bytes of `EraseAnim_ParticleInitTbl`. Phase 1
 ; (`EraseAnim_Spin`) turns the particles by 2 and pulls each radius in by 1 a frame, until all radii are 0. With C
 ; nonzero it stops after one frame: the erase-all (`Mode0F_EraseOneAnimated`, C = 1) skips the spiral, the erase-
 ; one (`Mode0F_State09_EraseOne`, C = 0) plays it. Phase 2 (`EraseAnim_Fall`) throws them out and lets them fall
@@ -2876,7 +2876,7 @@ EraseAnim_Run::
     sla a                                         ; $5124
     ld c, a                                       ; $5126
     ld b, $00                                     ; $5127
-    ld hl, EraseAnim_StartAngleTbl                ; $5129
+    ld hl, EraseAnim_CentreTbl                    ; $5129
     add hl, bc                                    ; $512C
     ld a, [hl+]                                   ; $512D
     ld h, [hl]                                    ; $512E
@@ -2897,8 +2897,8 @@ jr_004_5138:
     dec a                                         ; $5142
     jr nz, jr_004_5138                            ; $5143
 
-    ; Angles, radii, velocities and accelerations: 96 bytes from `EraseAnim_Run_Tbl51CD`.
-    ld hl, EraseAnim_Run_Tbl51CD                  ; $5145
+    ; Angles, radii, velocities and accelerations: 96 bytes from `EraseAnim_ParticleInitTbl`.
+    ld hl, EraseAnim_ParticleInitTbl              ; $5145
     ld de, wDelAngle                              ; $5148
     ld b, $60                                     ; $514B
 
@@ -2959,7 +2959,7 @@ jr_004_518c:
 
 
 ; ================================================================================================================
-; EraseAnim_StartAngleTbl
+; EraseAnim_CentreTbl
 ; -- cross-references, generated from the code --
 ; Data: 48 bytes
 ; Shown on: mode $0F state $09, mode $0F state $0A
@@ -2968,14 +2968,14 @@ jr_004_518c:
 ; C: the centres (y, x) of the 8 photo positions (8 words, then 32 bytes never read). L3 pass 2026-10-26: not reached
 ; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
 ; read in mode 01 0F 15)
-EraseAnim_StartAngleTbl::
+EraseAnim_CentreTbl::
     db $28, $58, $28, $80, $50, $30, $50, $58, $50, $80, $78, $30, $78, $58, $78, $80
     db $00, $00, $00, $08, $00, $10, $00, $18, $08, $00, $08, $08, $08, $10, $08, $18
     db $10, $00, $10, $08, $10, $10, $10, $18, $18, $00, $18, $08, $18, $10, $18, $18
 
 
 ; ================================================================================================================
-; EraseAnim_Run_Tbl51CD
+; EraseAnim_ParticleInitTbl
 ; -- cross-references, generated from the code --
 ; Data: 96 bytes
 ; Shown on: mode $0F state $09, mode $0F state $0A
@@ -2984,7 +2984,7 @@ EraseAnim_StartAngleTbl::
 ; C: 96 bytes: angles, radii, velocities and accelerations of the 16 shards; referenced by EraseAnim_Run. L3 pass
 ; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0F)
-EraseAnim_Run_Tbl51CD::
+EraseAnim_ParticleInitTbl::
     db $a0
     db $b3
     db $cd
@@ -3912,16 +3912,16 @@ Stamp_PaletteCursorTbl::
 
 
 ; ================================================================================================================
-; Stamp_MirrorBuffer_Gfx563C
+; Stamp_WidthTbl
 ; -- cross-references, generated from the code --
 ; Data: 15 bytes
 ; Shown on: mode $11 state $04
-; Address taken by: Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer
+; Address taken by: Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer, Stamp_MirrorSpriteTiles
 ; ================================================================================================================
-; C: auto: 17 bytes, tile data; referenced by Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer. L3
-; pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: table
-; read by Stamp_MirrorBuffer / Stamp_MirrorGfxBuffer / ...
-Stamp_MirrorBuffer_Gfx563C::
+; C: auto: 17 bytes, tile data; referenced by Stamp_MirrorSpriteTiles, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer.
+; L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
+; table read by Stamp_MirrorSpriteTiles / Stamp_MirrorGfxBuffer / ...
+Stamp_WidthTbl::
     db $04
     db $04
     db $05
@@ -5434,7 +5434,8 @@ jr_004_5dd7:
 ; mirrored left-right (its two tile buffers, graphics and mask) and its sprite tiles reloaded.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place
-; Calls: Oam_ClearShadow, Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer, Vram_CopyFromBank
+; Calls: Oam_ClearShadow, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer, Stamp_MirrorSpriteTiles,
+;     Vram_CopyFromBank
 ; Reads: hKeysHeld, wStampRotateTimer
 ; Writes: wStampRotateTimer
 ; Takes the address of: wIconSrcGfx, wIconSrcMask, wIconTiles1, wIconTiles2
@@ -5456,9 +5457,9 @@ jr_004_5df2:
     ret nz                                        ; $5DF5
 
     ld hl, wIconTiles1                            ; $5DF6
-    call Stamp_MirrorBuffer                       ; $5DF9
+    call Stamp_MirrorSpriteTiles                  ; $5DF9
     ld hl, wIconTiles2                            ; $5DFC
-    call Stamp_MirrorBuffer                       ; $5DFF
+    call Stamp_MirrorSpriteTiles                  ; $5DFF
     ld hl, wIconSrcGfx                            ; $5E02
     call Stamp_MirrorGfxBuffer                    ; $5E05
     ld hl, wIconSrcMask                           ; $5E08
@@ -5480,25 +5481,25 @@ jr_004_5df2:
 
 
 ; ================================================================================================================
-; Stamp_MirrorBuffer
+; Stamp_MirrorSpriteTiles
 ; STAMP tool (mode $11): mirrors a stamp's sprite tiles at HL left-right (`Stamp_HoldAMirror`, for `wIconTiles1`
 ; and `wIconTiles2`). The buffer has 3 bands, $A0 bytes apart, each of up to 5 columns of 32 bytes (an 8 x 16
-; sprite). In each band, the stamp's width w (Stamp_MirrorBuffer_Gfx568C (Japanese ROM) [category], 1-5 columns)
-; is mirrored: column i is swapped with column w - 1 - i and every byte is bit-reversed (an odd width's middle
-; column is reversed in place).
+; sprite). In each band, the stamp's width w (`Stamp_WidthTbl` [category], 1-5 columns) is mirrored: column i is
+; swapped with column w - 1 - i and every byte is bit-reversed (an odd width's middle column is reversed in
+; place).
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_HoldAMirror
 ; Reads: hScratchA, wCategoryIndex
 ; Writes: hScratchA
 ; ================================================================================================================
 ; C: mirrors the stamp's sprite tiles left-right
-Stamp_MirrorBuffer::
+Stamp_MirrorSpriteTiles::
     ; w from the category; DE = the last column (HL + (w - 1) x 32); (w + 1) / 2 swaps.
     push hl                                       ; $5E2F
     ld a, [wCategoryIndex]                        ; $5E30
     ld c, a                                       ; $5E33
     ld b, $00                                     ; $5E34
-    ld hl, Stamp_MirrorBuffer_Gfx563C             ; $5E36
+    ld hl, Stamp_WidthTbl                         ; $5E36
     add hl, bc                                    ; $5E39
     ld b, [hl]                                    ; $5E3A
     pop hl                                        ; $5E3B
@@ -5610,7 +5611,7 @@ Stamp_MirrorGfxBuffer::
     ld a, [wCategoryIndex]                        ; $5EA3
     ld c, a                                       ; $5EA6
     ld b, $00                                     ; $5EA7
-    ld hl, Stamp_MirrorBuffer_Gfx563C             ; $5EA9
+    ld hl, Stamp_WidthTbl                         ; $5EA9
     add hl, bc                                    ; $5EAC
     ld b, [hl]                                    ; $5EAD
     pop hl                                        ; $5EAE
@@ -5722,7 +5723,7 @@ Stamp_MirrorMaskBuffer::
     ld a, [wCategoryIndex]                        ; $5F16
     ld c, a                                       ; $5F19
     ld b, $00                                     ; $5F1A
-    ld hl, Stamp_MirrorBuffer_Gfx563C             ; $5F1C
+    ld hl, Stamp_WidthTbl                         ; $5F1C
     add hl, bc                                    ; $5F1F
     ld b, [hl]                                    ; $5F20
     pop hl                                        ; $5F21

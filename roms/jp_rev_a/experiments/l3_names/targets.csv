@@ -39,7 +39,7 @@ bank,addr,size,kind,name
 00,253C,1,x,Oam_AddMetaTile_B01_4000_Dead
 00,261B,1,x,Img_PairLookup
 00,2631,1,x,Img_PackQuadBits
-00,27F4,1,x,Img_ReduceHalfTo224Wide
+00,27F4,1,x,Img_ReduceAlternateLinePairs
 00,28D8,1,x,Img_QuantizeBlockRound
 00,2925,1,x,Img_QuantizeBlockDither
 00,296F,1,x,Thumb_DrawFrame
@@ -211,8 +211,8 @@ bank,addr,size,kind,name
 04,4561,1,x,PhotoPicker_PageTransitionNext
 04,45CF,1,x,PhotoPicker_PageTransitionPrev
 04,4D09,18,r,Unused_Mode0F_State09_EraseOne_Tbl4D09
-04,519D,48,r,EraseAnim_StartAngleTbl
-04,51CD,64,r,EraseAnim_Run_Tbl51CD
+04,519D,48,r,EraseAnim_CentreTbl
+04,51CD,64,r,EraseAnim_ParticleInitTbl
 04,54E0,11,r,Stamp_BuildGraphicsLayer_Tbl54E0
 04,5502,96,r,Stamp_DrawPaletteCursor_PtrTbl5502
 04,5562,17,r,Stamp_DrawPaletteCursor_Tbl5562
@@ -222,7 +222,7 @@ bank,addr,size,kind,name
 04,5648,34,r,Stamp_PaletteCursorTbl
 04,566A,17,r,Stamp_PageCountTbl
 04,567B,17,r,Stamp_PaletteCursorFnTbl
-04,568C,17,r,Stamp_MirrorBuffer_Gfx568C
+04,568C,17,r,Stamp_WidthTbl
 04,569D,92,r,Stamp_Commit_Tbl569D
 04,6354,17,r,PenMenu_CursorPosTbl
 04,6365,3,r,PenMenu_DrawCursor_Tbl6365
@@ -409,8 +409,8 @@ bank,addr,size,kind,name
 06,5262,4,r,Mode17_State0B_Fusion_Pick1_PtrTbl5262
 06,529D,4,r,Mode17_State0C_Fusion_Pick2_PtrTbl529D
 06,52E8,1,x,Compose_Fusion_DrawMakeBlink
-06,5648,1,x,Compose_WriteTilePair
-06,568F,1,x,Compose_WriteTilePairB
+06,5648,1,x,Compose_WriteLineSkipLine
+06,568F,1,x,Compose_WriteLineSkipLineB
 06,577C,1,x,Compose_DrawPhotoCursor
 06,57B5,14,r,Compose_BuildFusion_Tbl57B5
 06,57C3,1,x,Compose_FusionLoadRows
