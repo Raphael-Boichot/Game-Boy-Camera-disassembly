@@ -2279,6 +2279,7 @@ LinkPick_DrawCursor_Tbl4D6D::
 ; ================================================================================================================
 ; C: D-pad moves in the page; page turns
 LinkPick_Navigate::
+    ; The direction's entry for the current place in the neighbour table (4 per place); $FF: no move.
     call LinkPick_ReadDirection                   ; $4D7D
     ret z                                         ; $4D80
 
@@ -2298,6 +2299,8 @@ LinkPick_Navigate::
     ret z                                         ; $4D97
 
     ld [wPickerCursorTarget], a                   ; $4D98
+
+    ; Leaving a photo: the cursor's flash frame and its small thumbnail put back.
     call Oam_HideUnused                           ; $4D9B
     rst Rst08_WaitVBlank                          ; $4D9E
     call LinkPick_NoPhotoHere                     ; $4D9F
@@ -2315,6 +2318,7 @@ LinkPick_Navigate::
     call Oam_HideUnused                           ; $4DBA
     rst Rst08_WaitVBlank                          ; $4DBD
 
+    ; Bit 7 of the target: a page turn, forward with bit 6, else back.
 jr_007_4dbe:
     ld hl, wPickerCursorTarget                    ; $4DBE
     bit 7, [hl]                                   ; $4DC1
@@ -2331,6 +2335,8 @@ jr_007_4dd1:
     call Oam_ClearShadow                          ; $4DD1
     call LinkPick_PageTurnPrev                    ; $4DD4
 
+    ; The new place: on a photo its enlarged thumbnail for 4 frames, then the small one and the cursor; on an empty
+    ; place the empty cursor; the page tabs or the photo number redrawn.
 jr_007_4dd7:
     ld a, [wPickerCursorTarget]                   ; $4DD7
     and $3f                                       ; $4DDA
@@ -8408,6 +8414,7 @@ SlideHub_WalkActors_Tbl6D28::
 ; ================================================================================================================
 ; C: blinking arrows; Up/Down picks option row
 Mode0D_State02_OptionsMenu::
+    ; The two arrows, 16 frames of 32.
     ld a, [wBlinkCounter]                         ; $6D2A
     inc a                                         ; $6D2D
     ld [wBlinkCounter], a                         ; $6D2E
@@ -8421,6 +8428,7 @@ Mode0D_State02_OptionsMenu::
     ld bc, $5080                                  ; $6D3F
     call Oam_AddMeta_B02_6F16                     ; $6D42
 
+    ; B or Select: the hub's strips back (state 1).
 jr_007_6d45:
     ldh a, [hKeysNewSticky]                       ; $6D45
     and PADF_B | PADF_SELECT                      ; $6D47
@@ -8434,6 +8442,7 @@ jr_007_6d45:
     ret                                           ; $6D72
 
 
+    ; Up / Down: both options' values as the panel cursors, then the 16-frame slide to option A (Up) or B (Down).
 jr_007_6d73:
     ldh a, [hKeysRepeatSticky]                    ; $6D73
     and PADF_UP | PADF_DOWN                       ; $6D75

@@ -1147,6 +1147,7 @@ CommentEditor_DrawGridCursor_Tbl44DF::
 ; C: moves the grid cursor; scrolls the grid page; C: the routine is executed in this build's coverage run and at most
 ; a quarter of its Japanese instructions are unpaired
 CommentEditor_ReadDirections::
+    ; On the controls (`wCmtCtrl` 1-3): Left back to the grid, Up / Down between delete (1) and the right arrow (3).
     ldh a, [hKeysNewRepeat]                       ; $44F9
     ld b, a                                       ; $44FB
     ld a, [wCmtCtrl]                              ; $44FC
@@ -1186,6 +1187,8 @@ jr_009_452f:
     ret                                           ; $4532
 
 
+    ; On the grid: the column of the cell (cell mod 5); Right on column 4 goes to the delete control, Left on column 0
+    ; does nothing.
 jr_009_4533:
     ld c, $00                                     ; $4533
     ld a, [wCmtGridCell]                          ; $4535
@@ -1218,6 +1221,8 @@ jr_009_4556:
     bit 5, b                                      ; $4559
     ret nz                                        ; $455B
 
+    ; Left / Right one cell, Up / Down five (a row), scrolling the two shown rows; not above cell 0 nor below the last
+    ; row ($F0-$F4).
 jr_009_455c:
     ld a, [wCmtGridCell]                          ; $455C
     bit 5, b                                      ; $455F

@@ -365,6 +365,7 @@ PhotoPicker_CursorPosTbl::
 ; ================================================================================================================
 ; C: D-pad moves inside the page; leaving the page changes the page with a transition
 PhotoPicker_MoveCursor::
+    ; The direction's entry for the current place in the neighbour table (4 per place); $FF: no move.
     call PhotoPicker_ReadDirection                ; $41CD
     ret z                                         ; $41D0
 
@@ -388,6 +389,7 @@ PhotoPicker_MoveCursor::
     cp $1e                                        ; $41ED
     jr c, jr_004_4202                             ; $41EF
 
+    ; An Album B place: only when allowed (`wStockNavAllowed`) and below the stock picture count.
     ld a, [wStockNavAllowed]                      ; $41F1
     and a                                         ; $41F4
     ret z                                         ; $41F5
@@ -399,6 +401,7 @@ PhotoPicker_MoveCursor::
     cp [hl]                                       ; $4200
     ret nc                                        ; $4201
 
+    ; Leaving a photo: the cursor's flash frame and its small thumbnail put back.
 jr_004_4202:
     call Oam_HideUnused                           ; $4202
     rst Rst08_WaitVBlank                          ; $4205
@@ -417,6 +420,7 @@ jr_004_4202:
     call Oam_HideUnused                           ; $4221
     rst Rst08_WaitVBlank                          ; $4224
 
+    ; Bit 7 of the target: a page turn, forward with bit 6, else back.
 jr_004_4225:
     ld hl, wPickerCursorTarget                    ; $4225
     bit 7, [hl]                                   ; $4228
@@ -433,6 +437,8 @@ jr_004_4238:
     call Oam_ClearShadow                          ; $4238
     call PhotoPicker_PageTransitionPrev           ; $423B
 
+    ; The new place: on a photo its enlarged thumbnail for 4 frames, then the small one and the cursor; on an empty
+    ; place the empty cursor; the page tabs or the photo number redrawn.
 jr_004_423e:
     ld a, [wPickerCursorTarget]                   ; $423E
     and $3f                                       ; $4241

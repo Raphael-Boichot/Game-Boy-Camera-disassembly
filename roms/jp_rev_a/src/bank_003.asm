@@ -2180,7 +2180,8 @@ AnimEd_SetTiming::
 
 ; ================================================================================================================
 ; Mode12_State0E_LoopClear
-; Animation editor state $0E: removes the loop markers of the range.
+; Animation editor state $0E (A with the range's end back on its anchor): the loop that starts at the anchor is
+; removed (its timing bytes cleared up to and including its end); the animation marked changed; back to state 9.
 ; -- cross-references, generated from the code --
 ; Reads: wRangeAnchor
 ; Takes the address of: wAnimTiming, wDirtyFlag
@@ -2398,7 +2399,10 @@ jr_003_4ceb:
 
 ; ================================================================================================================
 ; Mode12_State11_TestStart
-; Animation editor state $11: TEST, prepares the play and fades to the player screen.
+; Animation editor state $11, TEST: the first entry below $FE (a photo) is the start, none: back to the grid; a
+; loop starting there is armed (`wPlayLoopStart`, count 1); the editor's exit transition, then the player's screen
+; (the animation's border, the photo tiles cleared, the STAT split at line $54), the first photo; state $12. The
+; same start as the player's `Mode13_State03_PlayPrepare`.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadEntryPhoto, AnimEd_StartExitTransition, Border_LoadMap_LcdOff, Mem_CopyFromBank, Mem_Zero,
 ;     Pal_FadeIn
@@ -2496,7 +2500,10 @@ jr_003_4d58:
 
 ; ================================================================================================================
 ; Mode12_State12_TestRun
-; Animation editor state $12: TEST, steps the entries at the animation speed.
+; Animation editor state $12, one frame of TEST, the same stepping as the player's `Mode13_State04_PlayRun`: every
+; speed + 1 frames the next entry, the loop ends sending the position back until their count, a wrap at entry 47
+; only with the loop flag (else the test stops on the last photo), blank entries skipped, loop starts armed. B
+; ends the test (state $13).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_LoadEntryPhoto
 ; Reads: hKeysNewSticky, wAnimLoopFlag, wAnimSpeed, wPlayDone, wPlayLoopStart, wSpriteAnimTick
@@ -2521,7 +2528,7 @@ Mode12_State12_TestRun::
 jr_003_4dec:
     ld a, [wSpriteAnimTick + $a]                  ; $4DEC
     ld c, a                                       ; $4DEF
-    ld b, $00                                     ; $4DF0
+    ld b, $00                                     ; $4DF0  B is reset on every pass (as in `Mode13_State04_PlayRun`): the count of 47 never bounds the search, which ends because state $11 found a photo.
     ld hl, wAnimTiming                            ; $4DF2
     add hl, bc                                    ; $4DF5
     bit 6, [hl]                                   ; $4DF6

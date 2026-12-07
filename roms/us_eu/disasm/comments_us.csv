@@ -601,7 +601,7 @@ bank,addr,place,label,tag,text
 03,4B84,step,Mode12_State0D_LoopApply,C,Clear an old loop that starts at the anchor.
 03,4B9A,step,Mode12_State0D_LoopApply,C,"Write the count: start | $80, the middle as it is, end | $40."
 03,4BC1,header,AnimEd_SetTiming,C,Animation editor: sets the timing of entry A.
-03,4BCC,header,Mode12_State0E_LoopClear,C,Animation editor state $0E: removes the loop markers of the range.
+03,4BCC,header,Mode12_State0E_LoopClear,C,Animation editor state $0E (A with the range's end back on its anchor): the loop that starts at the anchor is removed (its timing bytes cleared up to and including its end); the animation marked changed; back to state 9.
 03,4BEC,header,Mode12_State0F_ClearAll,C,Animation editor state $0F: clears the whole list (after the CLEAR dialog).
 03,4C4B,header,Mode12_State10_Pack,C,"Animation editor state $10, PACK: the screen reloaded; the blank entries ($FF, and the never-set ones $FE made blank first) are removed from the 47-entry list and the later entries move up, their timing bytes with them; a blank entry that carries a loop marker (timing bits 6-7) is kept, as a never-set entry ($FE), so the loop survives; the freed places at the end are never-set entries with timing 0. Then the current entry, the markers and the fields redrawn; back to the grid (state 1)."
 03,4C86,step,Mode12_State10_Pack,C,Never-set entries ($FE) become blank ($FF).
@@ -609,8 +609,9 @@ bank,addr,place,label,tag,text
 03,4CC2,step,Mode12_State10_Pack,C,"Compact the list: every entry except $FF moves up, the rest is filled with $FE."
 03,4CD8,step,Mode12_State10_Pack,C,"Compact the timing bytes the same way: 0 is dropped, $FF is kept as 0, the rest filled with 0."
 03,4CF5,step,Mode12_State10_Pack,C,Redraw the current entry and the fields.
-03,4D26,header,Mode12_State11_TestStart,C,"Animation editor state $11: TEST, prepares the play and fades to the player screen."
-03,4DE6,header,Mode12_State12_TestRun,C,"Animation editor state $12: TEST, steps the entries at the animation speed."
+03,4D26,header,Mode12_State11_TestStart,C,"Animation editor state $11, TEST: the first entry below $FE (a photo) is the start, none: back to the grid; a loop starting there is armed (`wPlayLoopStart`, count 1); the editor's exit transition, then the player's screen (the animation's border, the photo tiles cleared, the STAT split at line $54), the first photo; state $12. The same start as the player's `Mode13_State03_PlayPrepare`."
+03,4DE6,header,Mode12_State12_TestRun,C,"Animation editor state $12, one frame of TEST, the same stepping as the player's `Mode13_State04_PlayRun`: every speed + 1 frames the next entry, the loop ends sending the position back until their count, a wrap at entry 47 only with the loop flag (else the test stops on the last photo), blank entries skipped, loop starts armed. B ends the test (state $13)."
+03,4DFC,trailing,Mode12_State12_TestRun,C,"B is reset on every pass (as in `Mode13_State04_PlayRun`): the count of 47 never bounds the search, which ends because state $11 found a photo."
 03,4E74,header,Mode12_State13_TestEnd,C,"Animation editor state $13: TEST ends, back to the editor screen."
 03,4EEA,header,Mode12_State14_SaveDialogOpen,C,Animation editor state $14: the SAVE? dialog slides in.
 03,4F1B,header,Mode12_State15_SaveDialogWait,C,Animation editor state $15: waits for A or B.
@@ -843,6 +844,11 @@ bank,addr,place,label,tag,text
 04,415C,header,PhotoPicker_Wobble,C,"The grid's gentle shake: on 2 frames of every 4, the next of the 16 (SCX, SCY) pairs of `PhotoPicker_WobbleTbl`."
 04,419D,header,PhotoPicker_DrawCursor,C,The cursor: sprite list $0F + `wCursorSpriteVar` at the position of the photo in its page (`PhotoPicker_CursorPosTbl`; Album B positions shifted by 2).
 04,41CD,header,PhotoPicker_MoveCursor,C,"D-pad in the grid: the next position from `PhotoPicker_NeighborTbl` (row `wPhotoIndex`, column Left / Right / Up / Down); $FF no move; a target in Album B only if allowed and below `wStockPictureCount`. Bit 7: a page turn, bit 6 forward. The old thumbnail put back, the new one flashed enlarged for 4 frames, the page tabs."
+04,41CD,step,PhotoPicker_MoveCursor,C,The direction's entry for the current place in the neighbour table (4 per place); $FF: no move.
+04,41F1,step,PhotoPicker_MoveCursor,C,An Album B place: only when allowed (`wStockNavAllowed`) and below the stock picture count.
+04,4202,step,PhotoPicker_MoveCursor,C,Leaving a photo: the cursor's flash frame and its small thumbnail put back.
+04,4225,step,PhotoPicker_MoveCursor,C,"Bit 7 of the target: a page turn, forward with bit 6, else back."
+04,423E,step,PhotoPicker_MoveCursor,C,"The new place: on a photo its enlarged thumbnail for 4 frames, then the small one and the cursor; on an empty place the empty cursor; the page tabs or the photo number redrawn."
 04,4371,header,PhotoPicker_ReadDirection,C,"A = 1 Left, 2 Right, 3 Up, 4 Down from `hKeysNewRepeat` (with the key sound), 0 and Z for none."
 04,43AE,header,PhotoPicker_LoadThumbToVram,C,Puts back the thumbnail of `wPhotoIndex` (offset $E00 of its slot or of its ROM picture) into its tile slot $9000 + position x $100.
 04,43D8,header,PhotoPicker_LoadBigThumb,C,"The thumbnail of `wPhotoIndex` to $8700, the tiles of the enlarged thumbnail sprite."
@@ -1718,6 +1724,10 @@ bank,addr,place,label,tag,text
 07,4D1B,header,LinkPick_Substate2_Exit,C,"Picker exit: after A, the cursor sprite animated through 4 frames of 9 frames each; then screen off and the next state of mode $0E (4, `Mode0E_State04_PickDone`, which reads `wAbResult`)."
 07,4D53,header,LinkPick_DrawCursor,C,The cursor: sprite list $0F + `wCursorSpriteVar` of `OamPtrTbl_B01_4000` at the position of `wPhotoIndex` AND 7 in LinkPick_DrawCursor_Tbl4DB0 (Japanese ROM).
 07,4D7D,header,LinkPick_Navigate,C,"D-pad in the picker: the next position from LinkPick_Navigate_Tbl4E5D (Japanese ROM) (row `wPhotoIndex`, column Left / Right / Up / Down); $FF: no move. Bit 7 set: a page turn, bit 6 forward (`LinkPick_PageTurnNext`) or back (`LinkPick_PageTurnPrev`), the new page asked for first on a receiver. The thumbnail under the old position is put back, the one under the new position flashed enlarged (4 frames), unless there is no photo there."
+07,4D7D,step,LinkPick_Navigate,C,The direction's entry for the current place in the neighbour table (4 per place); $FF: no move.
+07,4D9B,step,LinkPick_Navigate,C,Leaving a photo: the cursor's flash frame and its small thumbnail put back.
+07,4DBE,step,LinkPick_Navigate,C,"Bit 7 of the target: a page turn, forward with bit 6, else back."
+07,4DD7,step,LinkPick_Navigate,C,"The new place: on a photo its enlarged thumbnail for 4 frames, then the small one and the cursor; on an empty place the empty cursor; the page tabs or the photo number redrawn."
 07,4E92,header,LinkPick_ReadDirection,C,"A = 1 Left, 2 Right, 3 Up, 4 Down from `hKeysNewRepeat` (with the key sound), 0 and Z for none."
 07,4ECF,header,LinkPick_LoadThumbOfCursor,C,Puts back the thumbnail of `wPhotoIndex` from the buffer (`LinkPick_ThumbBufferAddress`) into its tile slot $9000 + (index AND 7) x $100.
 07,4EE8,header,LinkPick_LoadBigThumb,C,"Copies the thumbnail of `wPhotoIndex` to $8700, the tiles of the enlarged thumbnail sprite."
@@ -1856,6 +1866,9 @@ bank,addr,place,label,tag,text
 07,6CB1,header,SlideHub_RandomizeSpeed,C,Slide-show hub: a random speed.
 07,6CDF,header,SlideHub_WalkActors,C,"Slide-show hub: the figures' random walk (-1, 0, 0, +1 per frame) inside limits."
 07,6D2A,header,Mode0D_State02_OptionsMenu,C,"Slide show state 2, the options: two blinking arrows; B or Select restore the hub strips (state 1); Up scrolls the screen 16 frames to option A (state 3), Down the other way to option B (state 4), each starting from the current value."
+07,6D2A,step,Mode0D_State02_OptionsMenu,C,"The two arrows, 16 frames of 32."
+07,6D45,step,Mode0D_State02_OptionsMenu,C,B or Select: the hub's strips back (state 1).
+07,6D73,step,Mode0D_State02_OptionsMenu,C,"Up / Down: both options' values as the panel cursors, then the 16-frame slide to option A (Up) or B (Down)."
 07,6DD3,header,Mode0D_State03_OptionA,C,"Slide show state 3, option A: Left / Right choose BGM (0, song `MUSIC_SLIDESHOW_PLAY`) or P.VOICE (1: no music, after each photo a jingle of the four nibbles of its image checksum, `Snd_PlayTagDigits`). A keeps the choice in `wPlayOptA` (the arrow's two-frame press) and returns to the hub; B drops it, Down keeps nothing either: both scroll back to the options (state 2)."
 07,6E20,step,Mode0D_State03_OptionA,C,"Scroll back: then A to the hub, B / Down to the options."
 07,6E63,header,SlideOptA_ReadKeys,C,Slide-show option A: Left / Right toggle it.
@@ -2047,6 +2060,9 @@ bank,addr,place,label,tag,text
 09,4478,header,CommentEditor_DrawCaret,C,"Draws the caret under character `wCmtCursor` of the comment (9 to a line: x = 8 column + $48, y from line), shown 12 frames of 16."
 09,449E,header,CommentEditor_DrawGridCursor,C,"Draws the grid cursor, blinking every 8 frames: on a control (`wCmtCtrl` 1-3) or on the grid cell (5 columns, two rows shown: the row on screen comes from `wCmtGridRow`), its position from CommentEditor_DrawGridCursor_Tbl44DB (Japanese ROM)."
 09,44F9,header,CommentEditor_ReadDirections,C,"The D-pad in the panel (with repeat). On the grid (`wCmtGridCell`, 5 cells a row, 245 cells): Left / Right by one (Left stops at column 0, Right on column 4 goes to the controls, delete), Up / Down by a row, scrolling the two shown rows at the edges (`CommentEditor_GridRowUp`, `CommentEditor_GridRowDown`). On the controls: Up / Down among delete, left, right; Left back to the grid."
+09,44F9,step,CommentEditor_ReadDirections,C,"On the controls (`wCmtCtrl` 1-3): Left back to the grid, Up / Down between delete (1) and the right arrow (3)."
+09,4533,step,CommentEditor_ReadDirections,C,"On the grid: the column of the cell (cell mod 5); Right on column 4 goes to the delete control, Left on column 0 does nothing."
+09,455C,step,CommentEditor_ReadDirections,C,"Left / Right one cell, Up / Down five (a row), scrolling the two shown rows; not above cell 0 nor below the last row ($F0-$F4)."
 09,4594,header,CommentEditor_GridRowUp,C,"Up on the top shown row: the shown rows scroll up one (`wCmtGridRow` - 1, the page reloaded). C = the cursor's row."
 09,45A4,header,CommentEditor_GridRowDown,C,"Down on the bottom shown row: the shown rows scroll down one (`wCmtGridRow` + 1, the page reloaded). C = the cursor's row."
 09,45B4,header,CommentCard_UploadThumbnail_Far,C,"The comment card (printed, bank 9): Far: $CE00 thumbnail to VRAM $9600."
