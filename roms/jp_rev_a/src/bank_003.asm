@@ -917,7 +917,11 @@ AnimEd_ToolsMenuCursor_Tbl44DB::
 
 ; ================================================================================================================
 ; Mode12_State09_RangeBrowse
-; Animation editor state 9: the range mode (loop markers): the cursor moves.
+; Animation editor state 9, LOOP (from the tools): the grid cursor as in state 1 (off the grid to the speed field
+; or the loop flag). A on an entry inside an existing loop (timing byte not 0) takes that loop: the anchor at its
+; start (bit 7), the end at its end (bit 6), its count; A elsewhere starts a new range there, the end on the next
+; entry, or the previous one when the next one already belongs to a loop (a loop on both sides: no range), count
+; 2. Either way: the range animation (state $0A). Select: the tools; B: back to the grid (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawHandSprite, AnimEd_MoveEntryCursor, AnimEd_PreviewTick,
 ;     Vram_CopyFromBank
@@ -958,6 +962,7 @@ jr_003_451d:
     bit PADB_A, a                                 ; $4525
     jr z, jr_003_459a                             ; $4527
 
+    ; A inside a loop: find its end (bit 6), then its start (bit 7), the count from the start's bits 0-5.
     ld a, [wCurEntryIndex]                        ; $4529
     ld c, a                                       ; $452C
     ld b, $00                                     ; $452D
@@ -1003,6 +1008,7 @@ jr_003_454f:
     ret                                           ; $4568
 
 
+    ; A outside: a new range of 2 entries beside it.
 jr_003_4569:
     ld a, c                                       ; $4569
     inc a                                         ; $456A
@@ -1427,7 +1433,10 @@ AnimEd_DrawRangeArrow_Tbl4790::
 
 ; ================================================================================================================
 ; Mode12_State0B_RangeSelect
-; Animation editor state $0B: Left / Right extend the range.
+; Animation editor state $0B: Left / Right move the range's end (`AnimEd_MoveRangeEnd`), with the arrow for the
+; direction and the end cursor. A with the end back on the anchor: the loop is removed (state $0E); A otherwise:
+; the confirm animation, the range marked ($A4 first, $A5 inside, $A6 last), on to the count (state $0C). B: the
+; markers redrawn, back to state 9.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawRangeArrow, AnimEd_DrawRangeEndCursor, AnimEd_DrawTimingMarkers,
 ;     AnimEd_MoveRangeEnd, AnimEd_PreviewTick, AnimEd_PutGridTile, AnimEd_RangeConfirmAnim (+ 1 more)
@@ -1828,7 +1837,9 @@ jr_003_4a27:
 
 ; ================================================================================================================
 ; Mode12_State0C_LoopCount
-; Animation editor state $0C: the number of loops of the range, 1-50.
+; Animation editor state $0C: Down / Up (with repeat) step the number of repeats 2-50, wrapping (Down from 2 gives
+; 50, Up from 50 gives 2); A: apply (state $0D); B: the marks back to the selection's ($A7-$A9, the end $A8) and
+; back to state $0B.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawLoopCountSprite, AnimEd_PutGridTile
 ; Reads: hKeysHeld, hKeysNew, hKeysNewRepeat, wRangeAnchor, wRangeDirection, wRangeMovingEnd, wSpriteAnimTick
@@ -2037,7 +2048,10 @@ jr_003_4b37:
 
 ; ================================================================================================================
 ; Mode12_State0D_LoopApply
-; Animation editor state $0D: writes the loop markers into the timing list.
+; Animation editor state $0D: the range's marks blink 5 times (4 frames each); a loop that started at the anchor
+; is cleared first (its timing bytes up to its end); then every timing byte of the range = the count (bits 0-5),
+; the first with bit 7 (loop start), the last with bit 6 (loop end); the animation marked changed; back to state
+; 9.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_PutGridTile, AnimEd_SetTiming, Wait_Frames
 ; Reads: wRangeAnchor, wRangeDirection, wRangeMovingEnd, wSpriteAnimTick
@@ -2062,6 +2076,7 @@ jr_003_4b4e:
     ld a, [wRangeMovingEnd]                       ; $4B52
     ld b, a                                       ; $4B55
 
+    ; The blink of the range's marks.
 jr_003_4b56:
     ld de, $05a4                                  ; $4B56
 
@@ -2094,6 +2109,7 @@ jr_003_4b6a:
     dec d                                         ; $4B7A
     jr nz, jr_003_4b59                            ; $4B7B
 
+    ; Clear an old loop that starts at the anchor.
     push bc                                       ; $4B7D
     ld a, [wRangeAnchor]                          ; $4B7E
     ld c, a                                       ; $4B81
@@ -2113,6 +2129,7 @@ jr_003_4b8d:
 
     ld [hl], a                                    ; $4B92
 
+    ; Write the count: start | $80, the middle as it is, end | $40.
 jr_003_4b93:
     pop bc                                        ; $4B93
     ld a, [wSpriteAnimTick + $9]                  ; $4B94

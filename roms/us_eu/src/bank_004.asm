@@ -1297,6 +1297,8 @@ jr_004_47db:
 ; ================================================================================================================
 ; C: cursor moves over the grid; A picks the photo
 Mode0F_State02_Browse::
+    ; The wobble and the cursor; with the Album B refusal strip ($0B) up, a direction puts the DELETE strip back
+    ; first.
     call PhotoPicker_Wobble                       ; $47EC
     call PhotoPicker_DrawCursor                   ; $47EF
     ld a, [wMsgStripSel]                          ; $47F2
@@ -1314,6 +1316,8 @@ Mode0F_State02_Browse::
     pop af                                        ; $4808
     ldh [hKeysNewRepeat], a                       ; $4809
 
+    ; A: an Album B picture (index $1E or more) is refused with strip $0B, an empty place with the beep; a photo:
+    ; state 4.
 jr_004_480b:
     ldh a, [hKeysNew]                             ; $480B
     ld [wAbResult], a                             ; $480D
@@ -1346,6 +1350,7 @@ jr_004_4839:
     ret                                           ; $4845
 
 
+    ; B: state 4 too (it leaves to the EDIT menu).
 jr_004_4846:
     ldh a, [hKeysNew]                             ; $4846
     bit PADB_B, a                                 ; $4848
@@ -1356,6 +1361,7 @@ jr_004_4846:
     ret                                           ; $4858
 
 
+    ; Select + Start + Up held, one of them new, with photos: erase all.
 jr_004_4859:
     ldh a, [hKeysHeld]                            ; $4859
     cp PADF_SELECT | PADF_START | PADF_UP         ; $485B
@@ -1374,6 +1380,8 @@ jr_004_4859:
     ret                                           ; $4876
 
 
+    ; Left on a page's first column or Up on its third place: the cursor goes up to the tab (state 3), the enlarged
+    ; thumbnail kept; else `PhotoPicker_MoveCursor`.
 jr_004_4877:
     ld a, [wPhotoIndex]                           ; $4877
     cp $1e                                        ; $487A
@@ -1433,6 +1441,7 @@ jr_004_48ad:
 ; ================================================================================================================
 ; C: photo picked: arrows go to the neighbour page; A asks DELETE??; B back (states 03 / 0D)
 Mode0F_State03_OnTab::
+    ; Left, Right, Down: the target place in the grid (carry: no move).
     call PhotoPicker_Wobble                       ; $48B1
     call Mode0F_DrawBigCursor                     ; $48B4
     ldh a, [hKeysNewRepeat]                       ; $48B7
@@ -1462,6 +1471,7 @@ jr_004_48cd:
 
     jr jr_004_4930                                ; $48D5
 
+    ; A: DELETE / COPY switched; B: the EDIT menu; in state 3 only, Select + Start + Up: erase all.
 jr_004_48d7:
     ldh a, [hKeysNew]                             ; $48D7
     bit PADB_A, a                                 ; $48D9
@@ -1507,6 +1517,8 @@ jr_004_490e:
     ret                                           ; $492F
 
 
+    ; Into the grid: the previous page if the target says so, the photo under the cursor (or the empty-place cursor),
+    ; its enlarged thumbnail, then the grid state (state - 1).
 jr_004_4930:
     call Oam_ClearShadow                          ; $4930
     rst Rst08_WaitVBlank                          ; $4933
@@ -4364,7 +4376,11 @@ Stamp_LoadCategoryIcons::
 
 ; ================================================================================================================
 ; Mode11_State03_Palette
-; STAMP state 3: the category column and the stamp grid; A takes a stamp and slides the palette away.
+; STAMP state 3, the palette: the cursor and the keys (`Stamp_PaletteInput`). On the category column, Up / Down
+; step the category 0-16, category 3 (the CoroCoro stamps, docs §16.12) skipped unless `wCoroFlag` is 1; each
+; category keeps its own page and stamp (`wCategoryPosB` / `wCategoryPosA`), and its tiles and icons are reloaded.
+; A on a stamp, or B anywhere, slides the palette away with the current stamp (its buffers prepared, 8 x 16
+; sprites on): placing (state 4).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Stamp_DrawPaletteCursor, Stamp_LoadCategoryIcons, Stamp_LoadPageGfx, Stamp_PaletteInput,
 ;     Stamp_PaletteSlideIn, Stamp_PrepareBuffers, Stamp_ReloadTilemapIfDifferent
@@ -4378,6 +4394,8 @@ Stamp_LoadCategoryIcons::
 Mode11_State03_Palette::
     call Stamp_DrawPaletteCursor                  ; $5917
     call Stamp_PaletteInput                       ; $591A
+
+    ; On the column: Up / Down change the category, keeping the old one's page and stamp.
     ld a, [wStampPaletteFocus]                    ; $591D
     and a                                         ; $5920
     jr z, jr_004_599b                             ; $5921
@@ -4459,6 +4477,7 @@ jr_004_597b:
     ret                                           ; $599A
 
 
+    ; A on the stamps, or B: the palette slides away, the stamp ready to place.
 jr_004_599b:
     ldh a, [hKeysNew]                             ; $599B
     bit PADB_A, a                                 ; $599D
@@ -4845,7 +4864,11 @@ jr_004_5b10:
 
 ; ================================================================================================================
 ; Stamp_PaletteInput
-; STAMP tool (mode $11): D-pad moves in the grid or changes page; A / B changes the focus.
+; The palette keys. On the category column (`wStampPaletteFocus` 1), B or Left go back to the stamps. On the
+; stamps, a direction (with repeat) reads the category's move table (Stamp_PaletteInput_Tbl5584 (Japanese ROM), 4
+; entries per place on the page): low bits 1 = the previous page (if any), 2 = the next page (up to the category's
+; last, Stamp_PaletteInput_Tbl55FA (Japanese ROM), or `wStampPageLimitC2` for category 2), 3 = over to the
+; category column; the high bits move the stamp by that many places (signed); a page change reloads its tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State03_Palette
 ; Calls: Joy_DpadBitToIndex, Stamp_LoadPageGfx, Stamp_PageStrideCall
@@ -4870,6 +4893,7 @@ Stamp_PaletteInput::
     ret                                           ; $5B61
 
 
+    ; The place on the page and the direction give the table entry.
 jr_004_5b62:
     ld a, [wCategoryIndex]                        ; $5B62
     sla a                                         ; $5B65
@@ -4944,6 +4968,7 @@ jr_004_5bc7:
     call Stamp_LoadPageGfx                        ; $5BC8
     pop bc                                        ; $5BCB
 
+    ; Move the stamp by the entry's step.
 jr_004_5bcc:
     ld a, c                                       ; $5BCC
     sra a                                         ; $5BCD

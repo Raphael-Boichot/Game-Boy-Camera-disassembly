@@ -578,11 +578,13 @@ bank,addr,place,label,tag,text
 03,440E,header,Mode12_State08_ToolsMenu,C,"Animation editor state 8, the tools menu: Left / Right pick one of five tools (`wEditorMenuOption`); A: its press frame, 25 frames, then the menu scrolls away and `AnimEd_ToolsStateTbl` gives the next state ($09 range / loop, $1D sort dialog, $10 pack, $11 test, $1A clear dialog); B or Down scroll it away back to the grid (state 1)."
 03,44A9,header,AnimEd_ToolsMenuMove,C,"Left / Right (with repeat) move the tools-menu choice, 0-4, with a sound."
 03,44CA,header,AnimEd_ToolsMenuCursor,C,Animation editor (mode $12): Draws the tool menu cursor sprite.
-03,44E7,header,Mode12_State09_RangeBrowse,C,Animation editor state 9: the range mode (loop markers): the cursor moves.
+03,44E7,header,Mode12_State09_RangeBrowse,C,"Animation editor state 9, LOOP (from the tools): the grid cursor as in state 1 (off the grid to the speed field or the loop flag). A on an entry inside an existing loop (timing byte not 0) takes that loop: the anchor at its start (bit 7), the end at its end (bit 6), its count; A elsewhere starts a new range there, the end on the next entry, or the previous one when the next one already belongs to a loop (a loop on both sides: no range), count 2. Either way: the range animation (state $0A). Select: the tools; B: back to the grid (state 1)."
+03,4530,step,Mode12_State09_RangeBrowse,C,"A inside a loop: find its end (bit 6), then its start (bit 7), the count from the start's bits 0-5."
+03,4570,step,Mode12_State09_RangeBrowse,C,A outside: a new range of 2 entries beside it.
 03,45BD,header,Mode12_State0A_RangeAnim,C,Animation editor state $0A: the animated start of a range.
 03,46FD,header,AnimEd_DrawRangeArrow,C,Animation editor (mode $12): Draws a range-edit arrow sprite.
 03,4727,header,AnimEd_StepRangeAnim,C,Animation editor (mode $12): Advances the range arrow animation.
-03,483B,header,Mode12_State0B_RangeSelect,C,Animation editor state $0B: Left / Right extend the range.
+03,483B,header,Mode12_State0B_RangeSelect,C,"Animation editor state $0B: Left / Right move the range's end (`AnimEd_MoveRangeEnd`), with the arrow for the direction and the end cursor. A with the end back on the anchor: the loop is removed (state $0E); A otherwise: the confirm animation, the range marked ($A4 first, $A5 inside, $A6 last), on to the count (state $0C). B: the markers redrawn, back to state 9."
 03,48C8,header,AnimEd_DrawRangeEndCursor,C,Animation editor: the cursor at the end of a range.
 03,48DF,header,AnimEd_MoveRangeEnd,C,"The LOOP range (state 9): Left / Right (with repeat) move its moving end, entries 0-46, on either side of the anchor; it cannot step onto an existing loop (moving left on the anchor's left side stops at a loop end, bit 6 of the timing byte; moving right on its right side stops at a loop start, bit 7). The grid marks follow (tile $A8 at the new end, $5C clearing the old one, $A7 / $A9 when the range turns round the anchor), the range direction (0 right of the anchor, 1 left, $FF on it) resets the cursor animation, the two cursor sprites move (16 + 8 x column, rows from the grid), and the entry under the end is shown."
 03,48DF,step,AnimEd_MoveRangeEnd,C,"Left: not past entry 0, nor onto a loop end when on the anchor's left."
@@ -592,9 +594,12 @@ bank,addr,place,label,tag,text
 03,497A,step,AnimEd_MoveRangeEnd,C,"A new direction: restart the cursor animation, the anchor's cursor position."
 03,49A4,step,AnimEd_MoveRangeEnd,C,"The end's cursor position, then the entry under it shown."
 03,49D9,header,AnimEd_RangeConfirmAnim,C,Animation editor (mode $12): Confirm animation of the range arrows.
-03,4A3C,header,Mode12_State0C_LoopCount,C,"Animation editor state $0C: the number of loops of the range, 1-50."
+03,4A3C,header,Mode12_State0C_LoopCount,C,"Animation editor state $0C: Down / Up (with repeat) step the number of repeats 2-50, wrapping (Down from 2 gives 50, Up from 50 gives 2); A: apply (state $0D); B: the marks back to the selection's ($A7-$A9, the end $A8) and back to state $0B."
 03,4AE8,header,AnimEd_DrawLoopCountSprite,C,Animation editor (mode $12): Blinking digits of the loop count.
-03,4B45,header,Mode12_State0D_LoopApply,C,Animation editor state $0D: writes the loop markers into the timing list.
+03,4B45,header,Mode12_State0D_LoopApply,C,"Animation editor state $0D: the range's marks blink 5 times (4 frames each); a loop that started at the anchor is cleared first (its timing bytes up to its end); then every timing byte of the range = the count (bits 0-5), the first with bit 7 (loop start), the last with bit 6 (loop end); the animation marked changed; back to state 9."
+03,4B5D,step,Mode12_State0D_LoopApply,C,The blink of the range's marks.
+03,4B84,step,Mode12_State0D_LoopApply,C,Clear an old loop that starts at the anchor.
+03,4B9A,step,Mode12_State0D_LoopApply,C,"Write the count: start | $80, the middle as it is, end | $40."
 03,4BC1,header,AnimEd_SetTiming,C,Animation editor: sets the timing of entry A.
 03,4BCC,header,Mode12_State0E_LoopClear,C,Animation editor state $0E: removes the loop markers of the range.
 03,4BEC,header,Mode12_State0F_ClearAll,C,Animation editor state $0F: clears the whole list (after the CLEAR dialog).
@@ -856,7 +861,15 @@ bank,addr,place,label,tag,text
 04,466B,header,Mode0F_State00_Init,C,"Delete state 0 (from the EDIT menu): DELETE strip and icon, caller 0, no Album B, the photo index brought back into the album; the grid screen and split (STAT handler 2); the cursor starts on the tab (state 3)."
 04,4730,header,Mode0F_State01_ReInit,C,"Delete states 1, 8 and $0B: the grid screen again after the YES / NO screen, the enlarged thumbnail if a photo is under the cursor; next state (2 from 1, 9 from 8, $0C from $0B)."
 04,47EC,header,Mode0F_State02_Browse,C,"Delete state 2, the grid in DELETE: A on a photo: state 4 (an Album B picture or an empty place: the refusal beep, and for Album B the strip $0B); B: state 4, back to the EDIT menu; Select + Start + Up held (with photos): erase all (state $0A); Left on the first position of a page or Up on the third: the cursor to the tab (state 3); else the D-pad."
+04,47EC,step,Mode0F_State02_Browse,C,"The wobble and the cursor; with the Album B refusal strip ($0B) up, a direction puts the DELETE strip back first."
+04,480B,step,Mode0F_State02_Browse,C,"A: an Album B picture (index $1E or more) is refused with strip $0B, an empty place with the beep; a photo: state 4."
+04,4846,step,Mode0F_State02_Browse,C,B: state 4 too (it leaves to the EDIT menu).
+04,4859,step,Mode0F_State02_Browse,C,"Select + Start + Up held, one of them new, with photos: erase all."
+04,4877,step,Mode0F_State02_Browse,C,"Left on a page's first column or Up on its third place: the cursor goes up to the tab (state 3), the enlarged thumbnail kept; else `PhotoPicker_MoveCursor`."
 04,48B1,header,Mode0F_State03_OnTab,C,"Delete states 3 and $0D, the cursor on the tab: Left goes to the previous page's position 1, Right to the page's first position, Down to its third, back into the grid (state 2 or $0C); A switches DELETE / COPY (`Mode0F_PressA`); B back to the EDIT menu; in state 3, Select + Start + Up held: erase all."
+04,48B1,step,Mode0F_State03_OnTab,C,"Left, Right, Down: the target place in the grid (carry: no move)."
+04,48D7,step,Mode0F_State03_OnTab,C,"A: DELETE / COPY switched; B: the EDIT menu; in state 3 only, Select + Start + Up: erase all."
+04,4930,step,Mode0F_State03_OnTab,C,"Into the grid: the previous page if the target says so, the photo under the cursor (or the empty-place cursor), its enlarged thumbnail, then the grid state (state - 1)."
 04,4972,header,Mode0F_TargetLeft,C,"Left from the tab: position 1 of the previous page, with a page turn (bit 7); carry on the first page (no move)."
 04,4999,header,Mode0F_TargetRight,C,Right from the tab: the first position of the current page.
 04,49B6,header,Mode0F_TargetDown,C,Down from the tab: the third position (the first of the second row) of the current page.
@@ -897,13 +910,17 @@ bank,addr,place,label,tag,text
 04,5814,header,Stamp_ReloadTilemapIfDifferent,C,STAMP tool (mode $11): Loads the fallback tilemap (bank 27) when the pointers of two categories differ.
 04,5848,header,Stamp_LoadPageGfx,C,STAMP tool (mode $11): Page graphics of the current category to $8A00 / $8510.
 04,58CC,header,Stamp_LoadCategoryIcons,C,STAMP tool (mode $11): Two 96-byte tile sets ($8F00.
-04,5917,header,Mode11_State03_Palette,C,STAMP state 3: the category column and the stamp grid; A takes a stamp and slides the palette away.
+04,5917,header,Mode11_State03_Palette,C,"STAMP state 3, the palette: the cursor and the keys (`Stamp_PaletteInput`). On the category column, Up / Down step the category 0-16, category 3 (the CoroCoro stamps, docs §16.12) skipped unless `wCoroFlag` is 1; each category keeps its own page and stamp (`wCategoryPosB` / `wCategoryPosA`), and its tiles and icons are reloaded. A on a stamp, or B anywhere, slides the palette away with the current stamp (its buffers prepared, 8 x 16 sprites on): placing (state 4)."
+04,591D,step,Mode11_State03_Palette,C,"On the column: Up / Down change the category, keeping the old one's page and stamp."
+04,599B,step,Mode11_State03_Palette,C,"A on the stamps, or B: the palette slides away, the stamp ready to place."
 04,59BF,header,Stamp_PrepareBuffers,C,STAMP tool (mode $11): Clears the four work buffers and rebuilds graphics and mask of the current stamp.
 04,5A1D,header,Stamp_CopyStampTiles,C,STAMP tool (mode $11): Copies the graphics of the current stamp into a buffer.
 04,5A57,header,Stamp_BuildGraphicsLayer,C,STAMP tool: builds the graphics layer of the stamp.
 04,5AA5,header,Stamp_BuildMaskLayer,C,STAMP tool: builds the mask layer of the stamp.
 04,5AF7,header,Stamp_DrawPaletteCursor,C,STAMP tool (mode $11): Blinking cursor on the category or on the stamp.
-04,5B4B,header,Stamp_PaletteInput,C,STAMP tool (mode $11): D-pad moves in the grid or changes page; A / B changes the focus.
+04,5B4B,header,Stamp_PaletteInput,C,"The palette keys. On the category column (`wStampPaletteFocus` 1), B or Left go back to the stamps. On the stamps, a direction (with repeat) reads the category's move table (Stamp_PaletteInput_Tbl5584 (Japanese ROM), 4 entries per place on the page): low bits 1 = the previous page (if any), 2 = the next page (up to the category's last, Stamp_PaletteInput_Tbl55FA (Japanese ROM), or `wStampPageLimitC2` for category 2), 3 = over to the category column; the high bits move the stamp by that many places (signed); a page change reloads its tiles."
+04,5B62,step,Stamp_PaletteInput,C,The place on the page and the direction give the table entry.
+04,5BCC,step,Stamp_PaletteInput,C,Move the stamp by the entry's step.
 04,5BD7,header,Stamp_PageStrideCall,C,STAMP tool (mode $11): Jumps through the 17-entry table at 560B.
 04,5BE8,header,Mode11_State04_Place,C,"STAMP state 4, the stamp on the picture: the D-pad moves it (`Stamp_MoveCursor`); A held mirrors it after a while (`Stamp_HoldAMirror`), releasing A stamps it (`Stamp_Commit`); Start, or pushing against an edge of the screen for 10 frames, brings the palette back (state 3); B leaves, through the save dialog when something was stamped (state 6, this state kept to come back to)."
 04,5C69,header,Mode11_State05_Leave,C,"STAMP state 5: keeps the page and stamp of the current category, then: back to DOODLE (mode $04) when opened from MAGIC's Game Face row; otherwise by `wCallerCode`: 0 the STAMP photo grid again (state 0), 1 the album's edit menu (mode $09), 2 the album viewer (mode $0A, `wAbResult` 1)."
