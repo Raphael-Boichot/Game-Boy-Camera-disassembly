@@ -1233,8 +1233,8 @@ bank,addr,name,conf,note,source
 03,45B6,Mode12_State0A_RangeAnim,C,"animated start of a range. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 03,46F6,AnimEd_DrawRangeArrow,C,"draws a range-edit arrow sprite. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 03,4720,AnimEd_StepRangeAnim,C,"advances the range arrow animation. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-03,478D,AnimEd_StepRangeAnim_Tbl478D,C,"auto: 3 bytes, bytes; referenced by AnimEd_StepRangeAnim. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",auto
-03,4790,AnimEd_DrawRangeArrow_Tbl4790,C,"auto: 164 bytes, bytes; referenced by AnimEd_DrawRangeArrow. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",auto
+03,478D,AnimEd_StepRangeAnim_Tbl478D,C,"the range arrows' scripts (with the next table, 167 bytes); referenced by AnimEd_StepRangeAnim. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",auto
+03,4790,AnimEd_DrawRangeArrow_Tbl4790,C,"the same scripts from byte 3 (the sprite lists); referenced by AnimEd_DrawRangeArrow. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",auto
 03,4834,Mode12_State0B_RangeSelect,C,Left / Right extends the range,hand+auto
 03,48C1,AnimEd_DrawRangeEndCursor,C,"L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 03,48D8,AnimEd_MoveRangeEnd,C,Left / Right moves the moving end of the range,hand+auto

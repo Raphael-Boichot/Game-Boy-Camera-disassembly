@@ -30,6 +30,7 @@ Sram_MagicString::
 ; ================================================================================================================
 ; C: sum and xor of the 3584-byte image at $C000 -> tag_image_check $DA8F / $DA90
 Sram_ComputeImageChecksums::
+    ; The sum, 16 bytes a pass.
     ld hl, wPhotoImage                            ; $4005
     xor a                                         ; $4008
     ld b, $e0                                     ; $4009
@@ -71,6 +72,8 @@ jr_002_400b:
     jr nz, jr_002_400b                            ; $402C
 
     ld [wTagImageCheck], a                        ; $402E
+
+    ; The XOR, the same way.
     ld hl, wPhotoImage                            ; $4031
     xor a                                         ; $4034
     ld b, $e0                                     ; $4035

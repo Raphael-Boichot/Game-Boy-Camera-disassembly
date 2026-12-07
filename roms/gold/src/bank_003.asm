@@ -1064,7 +1064,11 @@ jr_003_45ad:
 
 ; ================================================================================================================
 ; Mode12_State0A_RangeAnim
-; Animation editor state $0A: the animated start of a range.
+; Animation editor state $0A, the range's opening animation (after A in state 9). An arrow (slot 0) plays its
+; script over the anchor, which then gets its mark: $A7 when the range runs right (`wRangeDirection` 0), $A9 when
+; it runs left. Two arrows (slots 0 and 1) play their scripts. Then the end walks from the anchor to
+; `wRangeMovingEnd`, one entry a frame: each entry passed is marked $A8 and shows its thumbnail, value and number.
+; State $0B.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawEntryCursor, AnimEd_DrawRangeArrow, AnimEd_DrawRangeEndCursor, AnimEd_LoadEntryThumb,
 ;     AnimEd_PutGridTile, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_StepRangeAnim (+ 1 more)
@@ -1076,6 +1080,7 @@ jr_003_45ad:
 ; C: animated start of a range. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Mode12_State0A_RangeAnim::
+    ; Arrow 0's script restarted, the arrow over the anchor (x = column x 8 + $10, y = row x 16 + $5A).
     xor a                                         ; $45BD
     ld [wSpriteAnimFrame + $7], a                 ; $45BE
     ld [wSpriteAnimTick + $7], a                  ; $45C1
@@ -1093,6 +1098,7 @@ Mode12_State0A_RangeAnim::
     add $5a                                       ; $45D9
     ld [wRangeCursorXy + $2], a                   ; $45DB
 
+    ; Its script plays to the end.
 jr_003_45de:
     ld c, $00                                     ; $45DE
     ld de, $0000                                  ; $45E0
@@ -1105,6 +1111,7 @@ jr_003_45de:
     and a                                         ; $45F3
     jr z, jr_003_45de                             ; $45F4
 
+    ; The anchor's mark ($A7 right, $A9 left) and the scripts of the direction ($29 / $43 right, $36 / $4C left).
     ld a, [wRangeDirection]                       ; $45F6
     and a                                         ; $45F9
     jr nz, jr_003_4609                            ; $45FA
@@ -1121,6 +1128,7 @@ jr_003_4609:
     call AnimEd_PutGridTile                       ; $460E
     ld de, $0036                                  ; $4611
 
+    ; Arrow 1 over the anchor, 4 lines lower.
 jr_003_4614:
     xor a                                         ; $4614
     ld [wSpriteAnimFrame + $7], a                 ; $4615
@@ -1144,6 +1152,7 @@ jr_003_4614:
     add $5e                                       ; $463C
     ld [wRangeCursorXy + $3], a                   ; $463E
 
+    ; Both arrows' scripts, until arrow 1's ends.
 jr_003_4641:
     ld a, [wRangeDirection]                       ; $4641
     and a                                         ; $4644
@@ -1177,6 +1186,8 @@ jr_003_4657:
     and a                                         ; $4679
     jr z, jr_003_4641                             ; $467A
 
+    ; The end, one entry a frame (+ 1 right, - 1 left): its mark $A8, arrow 1 and the end cursor on it, its thumbnail,
+    ; value and number; until it reaches `wRangeMovingEnd`.
     ld a, [wRangeAnchor]                          ; $467C
     ld b, a                                       ; $467F
     ld a, [wRangeDirection]                       ; $4680
@@ -1240,6 +1251,7 @@ jr_003_4692:
     cp b                                          ; $46E7
     jr nz, jr_003_4692                            ; $46E8
 
+    ; The last frame; state $0B.
     ld c, $00                                     ; $46EA
     call AnimEd_DrawRangeArrow                    ; $46EC
     call AnimEd_StepRangeAnim                     ; $46EF
@@ -1252,7 +1264,9 @@ jr_003_4692:
 
 ; ================================================================================================================
 ; AnimEd_DrawRangeArrow
-; Animation editor (mode $12): Draws a range-edit arrow sprite.
+; Draws range arrow C: the sprite list of its current record (byte 3 of the 4-byte record,
+; AnimEd_DrawRangeArrow_Tbl4790 (Japanese ROM) is the same table 3 bytes on; $FF none) at `wRangeCursorXy` [C] (x)
+; and [C + 2] (y).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_RangeConfirmAnim, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
 ; Calls: Oam_AddMeta_B01_4000
@@ -1297,7 +1311,10 @@ jr_003_4724:
 
 ; ================================================================================================================
 ; AnimEd_StepRangeAnim
-; Animation editor (mode $12): Advances the range arrow animation.
+; One tick of range arrow C's script: records of 4 bytes from AnimEd_StepRangeAnim_Tbl478D (Japanese ROM) + DE
+; (ticks, dx, dy, sprite list). On its first tick a record moves the arrow (`wRangeCursorXy`) by dx, dy; after its
+; ticks, the next record. A record of 0 ticks ends the script: `wRangeAnimDone` [C] is set and the script starts
+; again.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_RangeConfirmAnim, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
 ; Takes the address of: wRangeAnimDone, wRangeCursorXy, wSpriteAnimFrame, wSpriteAnimTick
@@ -1305,6 +1322,7 @@ jr_003_4724:
 ; C: advances the range arrow animation. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_StepRangeAnim::
+    ; The current record's tick count (record = frame x 4 + DE).
     push bc                                       ; $4727
     push de                                       ; $4728
     ld b, $00                                     ; $4729
@@ -1331,6 +1349,7 @@ AnimEd_StepRangeAnim::
     ld a, [hl]                                    ; $474A
     jr nz, jr_003_4778                            ; $474B
 
+    ; Its ticks over: the next record; 0 ticks there: done, back to the first record.
     ld hl, wSpriteAnimFrame + $7                  ; $474D
     add hl, bc                                    ; $4750
     ld a, [hl]                                    ; $4751
@@ -1366,6 +1385,7 @@ jr_003_476a:
     xor a                                         ; $4776
     ld [hl], a                                    ; $4777
 
+    ; A record's first tick: the arrow moves by its dx, dy.
 jr_003_4778:
     pop de                                        ; $4778
     and a                                         ; $4779
@@ -1385,6 +1405,7 @@ jr_003_4778:
     add [hl]                                      ; $4789
     ld [hl], a                                    ; $478A
 
+    ; The tick counted.
 jr_003_478b:
     pop bc                                        ; $478B
     ld hl, wSpriteAnimTick + $7                   ; $478C
@@ -2417,6 +2438,7 @@ jr_003_4cf2:
 ; ================================================================================================================
 ; C: TEST: prepares the play variables and fades to the player screen
 Mode12_State11_TestStart::
+    ; Counters cleared; the first photo entry (below $FE); none: back to the grid.
     xor a                                         ; $4D26
     ld [wPlayTick], a                             ; $4D27
     ld [wPlayLoopCount], a                        ; $4D2A
@@ -2436,6 +2458,8 @@ jr_003_4d35:
     ret                                           ; $4D42
 
 
+    ; Its position; a loop starting there is armed (count 1, flag 0), else the flag is set so that the next loop start
+    ; arms itself.
 jr_003_4d43:
     ld [wPlayEntry], a                            ; $4D43
     ld a, $2f                                     ; $4D46
@@ -2459,6 +2483,9 @@ jr_003_4d62:
 
 jr_003_4d64:
     ld [wPlayFlags], a                            ; $4D64
+
+    ; The exit transition; the player's screen: palettes, scroll $10, the map, the photo tiles cleared, the
+    ; animation's border.
     call AnimEd_StartExitTransition               ; $4D67
     screen_off                                    ; $4D6A
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4D70
@@ -2484,6 +2511,8 @@ jr_003_4d64:
     ld [wBorderNumber], a                         ; $4DB1
     ldh [hFarcallAArg], a                         ; $4DB4
     farcall Border_LoadMap_LcdOff                 ; $4DB6
+
+    ; The STAT split at line $54 (handler 1), screen on, fade in, the first photo; state $12.
     ld a, $54                                     ; $4DBE
     ldh [hLycShadowSplit1], a                     ; $4DC0
     ldh [hSplit1Latch], a                         ; $4DC2
@@ -2516,10 +2545,12 @@ jr_003_4d64:
 ; ================================================================================================================
 ; C: TEST: steps the entries at the animation speed
 Mode12_State12_TestRun::
+    ; Stopped: only B is read.
     ld a, [wPlayDone]                             ; $4DE6
     and a                                         ; $4DE9
     jr nz, jr_003_4e6a                            ; $4DEA
 
+    ; Every speed + 1 frames, the next entry.
     ld hl, wPlayTick                              ; $4DEC
     ld a, [wAnimSpeed]                            ; $4DEF
     sub [hl]                                      ; $4DF2
@@ -2528,6 +2559,8 @@ Mode12_State12_TestRun::
     ld [hl], a                                    ; $4DF5
     ld b, $2f                                     ; $4DF6
 
+    ; A loop's end (timing bit 6): back to the loop's start until the count (timing AND $3F) is reached; then the flag
+    ; that re-arms loop starts, and on.
 jr_003_4df8:
     ld a, [wSpriteAnimTick + $a]                  ; $4DF8
     ld c, a                                       ; $4DFB
@@ -2555,6 +2588,7 @@ jr_003_4e15:
 jr_003_4e1d:
     inc a                                         ; $4E1D
 
+    ; Past entry 46: back to 0 with the loop flag, else the test stops.
 jr_003_4e1e:
     cp $2f                                        ; $4E1E
     jr nz, jr_003_4e2e                            ; $4E20
@@ -2571,6 +2605,7 @@ jr_003_4e1e:
 jr_003_4e2d:
     xor a                                         ; $4E2D
 
+    ; A loop start (bit 7) with the flag set: armed, count 1.
 jr_003_4e2e:
     ld [wSpriteAnimTick + $a], a                  ; $4E2E
     ld c, a                                       ; $4E31
@@ -2589,6 +2624,8 @@ jr_003_4e2e:
     ld a, $01                                     ; $4E48
     ld [wPlayLoopCount], a                        ; $4E4A
 
+    ; The entry's photo; blank entries ($FE, $FF) skipped. The bound of 47 set in B is lost (`ld b, $00` on every
+    ; pass), so the search ends only on a photo; TEST starts only when there is one.
 jr_003_4e4d:
     ld hl, wAnimList                              ; $4E4D
     add hl, bc                                    ; $4E50
@@ -2609,10 +2646,12 @@ jr_003_4e61:
     call AnimEd_LoadEntryPhoto                    ; $4E61
     jr jr_003_4e6a                                ; $4E64
 
+    ; Between entries: the tick counted.
 jr_003_4e66:
     ld hl, wPlayTick                              ; $4E66
     inc [hl]                                      ; $4E69
 
+    ; B: the end of the test (state $13).
 jr_003_4e6a:
     ldh a, [hKeysNewSticky]                       ; $4E6A
     bit PADB_B, a                                 ; $4E6C

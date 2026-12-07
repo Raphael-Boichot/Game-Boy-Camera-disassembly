@@ -469,6 +469,8 @@ bank,addr,place,label,tag,text
 00,3624,header,Mode1D_AdvanceProgress,C,"While a band's payload is being sent (header sent, payload not yet), adds the page's step to `wPrintProgressAcc`; cell min(high byte / 8, 15) of the bar is queued for VRAM (`Print_ProgressPackets`, 5-byte streams, through `Vq_Push`)."
 00,365C,header,Print_CountPrintedPhoto,C,"After a print: adds 1 to the printed-photos counter of the owner statistics (BCD, saturating), through the far counter helpers (docs §3)."
 02,4005,header,Sram_ComputeImageChecksums,C,"The photo checksum of the tag (F34-F35, docs §3): the 8-bit sum, then the 8-bit XOR, of the $E00 bytes of the image at `wPhotoImage`, into `wTagImageCheck` and `wTagImageCheck` + 1 (16 bytes per loop pass, 224 passes)."
+02,4005,step,Sram_ComputeImageChecksums,C,"The sum, 16 bytes a pass."
+02,4031,step,Sram_ComputeImageChecksums,C,"The XOR, the same way."
 02,405E,header,Sram_CheckTagMagic,C,SRAM (docs §3): Z if one of the two copies (AF55 / AFB1) of the tag block carries Magic.
 02,4068,header,Sram_CompareMagicAt,C,SRAM (docs §3): Compares 5 bytes at HL+DE with the Magic string.
 02,407A,header,Sram_CheckSettingsMagic,C,SRAM (docs §3): Z if one of the two copies (B0D2 / B1AB) carries Magic.
@@ -604,9 +606,20 @@ bank,addr,place,label,tag,text
 03,44E7,header,Mode12_State09_RangeBrowse,C,"Animation editor state 9, LOOP (from the tools): the grid cursor as in state 1 (off the grid to the speed field or the loop flag). A on an entry inside an existing loop (timing byte not 0) takes that loop: the anchor at its start (bit 7), the end at its end (bit 6), its count; A elsewhere starts a new range there, the end on the next entry, or the previous one when the next one already belongs to a loop (a loop on both sides: no range), count 2. Either way: the range animation (state $0A). Select: the tools; B: back to the grid (state 1)."
 03,4530,step,Mode12_State09_RangeBrowse,C,"A inside a loop: find its end (bit 6), then its start (bit 7), the count from the start's bits 0-5."
 03,4570,step,Mode12_State09_RangeBrowse,C,A outside: a new range of 2 entries beside it.
-03,45BD,header,Mode12_State0A_RangeAnim,C,Animation editor state $0A: the animated start of a range.
-03,46FD,header,AnimEd_DrawRangeArrow,C,Animation editor (mode $12): Draws a range-edit arrow sprite.
-03,4727,header,AnimEd_StepRangeAnim,C,Animation editor (mode $12): Advances the range arrow animation.
+03,45BD,header,Mode12_State0A_RangeAnim,C,"Animation editor state $0A, the range's opening animation (after A in state 9). An arrow (slot 0) plays its script over the anchor, which then gets its mark: $A7 when the range runs right (`wRangeDirection` 0), $A9 when it runs left. Two arrows (slots 0 and 1) play their scripts. Then the end walks from the anchor to `wRangeMovingEnd`, one entry a frame: each entry passed is marked $A8 and shows its thumbnail, value and number. State $0B."
+03,45BD,step,Mode12_State0A_RangeAnim,C,"Arrow 0's script restarted, the arrow over the anchor (x = column x 8 + $10, y = row x 16 + $5A)."
+03,45DE,step,Mode12_State0A_RangeAnim,C,Its script plays to the end.
+03,45F6,step,Mode12_State0A_RangeAnim,C,"The anchor's mark ($A7 right, $A9 left) and the scripts of the direction ($29 / $43 right, $36 / $4C left)."
+03,4614,step,Mode12_State0A_RangeAnim,C,"Arrow 1 over the anchor, 4 lines lower."
+03,4641,step,Mode12_State0A_RangeAnim,C,"Both arrows' scripts, until arrow 1's ends."
+03,467C,step,Mode12_State0A_RangeAnim,C,"The end, one entry a frame (+ 1 right, - 1 left): its mark $A8, arrow 1 and the end cursor on it, its thumbnail, value and number; until it reaches `wRangeMovingEnd`."
+03,46EA,step,Mode12_State0A_RangeAnim,C,The last frame; state $0B.
+03,46FD,header,AnimEd_DrawRangeArrow,C,"Draws range arrow C: the sprite list of its current record (byte 3 of the 4-byte record, AnimEd_DrawRangeArrow_Tbl4790 (Japanese ROM) is the same table 3 bytes on; $FF none) at `wRangeCursorXy` [C] (x) and [C + 2] (y)."
+03,4727,header,AnimEd_StepRangeAnim,C,"One tick of range arrow C's script: records of 4 bytes from AnimEd_StepRangeAnim_Tbl478D (Japanese ROM) + DE (ticks, dx, dy, sprite list). On its first tick a record moves the arrow (`wRangeCursorXy`) by dx, dy; after its ticks, the next record. A record of 0 ticks ends the script: `wRangeAnimDone` [C] is set and the script starts again."
+03,4727,step,AnimEd_StepRangeAnim,C,The current record's tick count (record = frame x 4 + DE).
+03,474D,step,AnimEd_StepRangeAnim,C,"Its ticks over: the next record; 0 ticks there: done, back to the first record."
+03,4778,step,AnimEd_StepRangeAnim,C,"A record's first tick: the arrow moves by its dx, dy."
+03,478B,step,AnimEd_StepRangeAnim,C,The tick counted.
 03,483B,header,Mode12_State0B_RangeSelect,C,"Animation editor state $0B: Left / Right move the range's end (`AnimEd_MoveRangeEnd`), with the arrow for the direction and the end cursor. A with the end back on the anchor: the loop is removed (state $0E); A otherwise: the confirm animation, the range marked ($A4 first, $A5 inside, $A6 last), on to the count (state $0C). B: the markers redrawn, back to state 9."
 03,48C8,header,AnimEd_DrawRangeEndCursor,C,Animation editor: the cursor at the end of a range.
 03,48DF,header,AnimEd_MoveRangeEnd,C,"The LOOP range (state 9): Left / Right (with repeat) move its moving end, entries 0-46, on either side of the anchor; it cannot step onto an existing loop (moving left on the anchor's left side stops at a loop end, bit 6 of the timing byte; moving right on its right side stops at a loop start, bit 7). The grid marks follow (tile $A8 at the new end, $5C clearing the old one, $A7 / $A9 when the range turns round the anchor), the range direction (0 right of the anchor, 1 left, $FF on it) resets the cursor animation, the two cursor sprites move (16 + 8 x column, rows from the grid), and the entry under the end is shown."
@@ -633,8 +646,20 @@ bank,addr,place,label,tag,text
 03,4CD8,step,Mode12_State10_Pack,C,"Compact the timing bytes the same way: 0 is dropped, $FF is kept as 0, the rest filled with 0."
 03,4CF5,step,Mode12_State10_Pack,C,Redraw the current entry and the fields.
 03,4D26,header,Mode12_State11_TestStart,C,"Animation editor state $11, TEST: the first entry below $FE (a photo) is the start, none: back to the grid; a loop starting there is armed (`wPlayLoopStart`, count 1); the editor's exit transition, then the player's screen (the animation's border, the photo tiles cleared, the STAT split at line $54), the first photo; state $12. The same start as the player's `Mode13_State03_PlayPrepare`."
+03,4D26,step,Mode12_State11_TestStart,C,Counters cleared; the first photo entry (below $FE); none: back to the grid.
+03,4D43,step,Mode12_State11_TestStart,C,"Its position; a loop starting there is armed (count 1, flag 0), else the flag is set so that the next loop start arms itself."
+03,4D67,step,Mode12_State11_TestStart,C,"The exit transition; the player's screen: palettes, scroll $10, the map, the photo tiles cleared, the animation's border."
+03,4DBE,step,Mode12_State11_TestStart,C,"The STAT split at line $54 (handler 1), screen on, fade in, the first photo; state $12."
 03,4DE6,header,Mode12_State12_TestRun,C,"Animation editor state $12, one frame of TEST, the same stepping as the player's `Mode13_State04_PlayRun`: every speed + 1 frames the next entry, the loop ends sending the position back until their count, a wrap at entry 47 only with the loop flag (else the test stops on the last photo), blank entries skipped, loop starts armed. B ends the test (state $13)."
+03,4DE6,step,Mode12_State12_TestRun,C,Stopped: only B is read.
+03,4DEC,step,Mode12_State12_TestRun,C,"Every speed + 1 frames, the next entry."
+03,4DF8,step,Mode12_State12_TestRun,C,"A loop's end (timing bit 6): back to the loop's start until the count (timing AND $3F) is reached; then the flag that re-arms loop starts, and on."
 03,4DFC,trailing,Mode12_State12_TestRun,C,"B is reset on every pass (as in `Mode13_State04_PlayRun`): the count of 47 never bounds the search, which ends because state $11 found a photo."
+03,4E1E,step,Mode12_State12_TestRun,C,"Past entry 46: back to 0 with the loop flag, else the test stops."
+03,4E2E,step,Mode12_State12_TestRun,C,"A loop start (bit 7) with the flag set: armed, count 1."
+03,4E4D,step,Mode12_State12_TestRun,C,"The entry's photo; blank entries ($FE, $FF) skipped. The bound of 47 set in B is lost (`ld b, $00` on every pass), so the search ends only on a photo; TEST starts only when there is one."
+03,4E66,step,Mode12_State12_TestRun,C,Between entries: the tick counted.
+03,4E6A,step,Mode12_State12_TestRun,C,B: the end of the test (state $13).
 03,4E74,header,Mode12_State13_TestEnd,C,"Animation editor state $13: TEST ends, back to the editor screen."
 03,4EEA,header,Mode12_State14_SaveDialogOpen,C,Animation editor state $14: the SAVE? dialog slides in.
 03,4F1B,header,Mode12_State15_SaveDialogWait,C,Animation editor state $15: waits for A or B.
