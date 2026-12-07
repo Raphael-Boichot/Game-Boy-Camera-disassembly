@@ -1152,7 +1152,7 @@ bank,addr,place,label,tag,text
 05,4E84,header,DjPerf_ScrollPerformer,C,Scrolls the performer's bands by pose: `hScxBand1` and `hScyBand2` from `DjPerf_ScrollPerformer_Tbl4E97` [pose].
 05,4E9D,header,DjPerf_StepBeatPhase,I,"The bounce of the performer: the bounce counter from the pose; script 8 forces frame group 2; else, while the NOISE channel plays, the noise note of the current step (modulo 6, 0 keeping the last) sets the beat phase, and the frame group comes from `DjPerf_StepBeatPhase_Tbl4EF8` [2 phase + pose parity]."
 05,4F04,header,DjPerf_BounceOffset,C,The performer's vertical bounce: `hScyBand1` = bounce counter + `DjPerf_BounceOffset_Tbl4F15` [frame group].
-05,4F18,header,DjPerf_PerformerScript,C,"D.J. editor (mode $1F), the performance screen: Runs the performer animation script ids 0..8."
+05,4F18,header,DjPerf_PerformerScript,C,"The performer's animation: a script running (`wPerformerScriptId` 1-8, set by the controls) goes to its case; with none, the performer follows the music: the note of SOUND II's step, or of SOUND I's when SOUND II rests or is off, taken modulo 12 (its place in the octave; a rest gives 12) and with the pose picks from `DjPerf_PerformerScript_Tbl4F9E` the two tile targets ($E9 + n, $EA + n) that `DjPerf_UpdatePerformerTiles` moves toward."
 05,4FEC,header,DjPerf_PerformerScript_Id1,C,"D.J. editor (mode $1F), the performance screen: Case 1 of the performer script dispatch (script id in $D897 = 1)."
 05,500B,header,DjPerf_PerformerScript_Id2,C,"D.J. editor (mode $1F), the performance screen: Case 2 of the performer script dispatch (script id in $D897 = 2)."
 05,502A,header,DjPerf_PerformerScript_Id3,C,"D.J. editor (mode $1F), the performance screen: Case 3 of the performer script dispatch (script id in $D897 = 3)."
@@ -1163,7 +1163,7 @@ bank,addr,place,label,tag,text
 05,5102,header,DjPerf_PerformerScript_Id8,C,"D.J. editor (mode $1F), the performance screen: Case 8 of the performer script dispatch (script id in $D897 = 8)."
 05,5125,header,DjPerf_UpdatePerformerTiles,C,"D.J. editor (mode $1F), the performance screen: Performer sprite tile change at most every 4 frames."
 05,5177,header,DjPerf_AnimateSpeakerBlink,C,"The speaker animation of the performance screen: while sound is on and channel 1's volume (NR12) is not 0, the animation of `DjPerf_AnimateSpeakerBlink_Tbl51B5`, else that of `DjPerf_AnimateSpeakerBlink_Tbl51BF`; switching mirrors the frame (frame = $35 - frame) to keep its phase."
-05,51C9,header,DjPerf_Equaliser,C,"D.J. editor (mode $1F), the performance screen: Equaliser animation phase built in D000..D013."
+05,51C9,header,DjPerf_Equaliser,C,"The equaliser row of the performance screen (20 tiles, built in `wBgRowBuffer`, copied to $9EC0): the blank row, then every 4 ticks the first 4-tile group; 4 tiles lit for each of SOUND I, SOUND II and NOISE that is on and playing a note at its step; 4 more while channel 1 sounds (NR52 bit 0 and NR12's volume)."
 05,5267,header,DjPerf_CopyEqualiserRow,C,Copies 4 bytes from HL to DE (only E is incremented: the destination stays in one page).
 05,5288,header,DjPerf_DrawPlayIcon,C,D.J. performance screen: the play icon.
 05,52A0,header,DjPerf_DrawTempoNeedle,C,D.J. performance screen: the tempo needle.
@@ -2294,7 +2294,7 @@ bank,addr,place,label,tag,text
 09,6CA1,header,Run_Celebration,C,RUN! RUN! RUN! (mode $21): Requests $30 then $16; pose table 09:6CE1.
 09,6CEE,header,Run_Add16,C,RUN! RUN! RUN! (mode $21): [DE] += [HL] with sign extension.
 09,6D00,header,Unused_Run_Sub16,C,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper."
-09,6D12,header,Run_DrawPlayer,C,RUN!: draws the player's runner.
+09,6D12,header,Run_DrawPlayer,I,"The player's runner: screen x from (position - camera) / 2 (off screen: the band scroll parked at $A0), y from the jump height / 2; its meta-sprite list by pose (`Run_DrawPlayer_Tbl6DA8`, `Run_DrawMeta`); at top speed (pose $8A, speed level 4 or more) the speed-lines sprite ($2C) for 5 frames; then the STAT split lines for its band from the pose's height (`Run_SplitScreenLine`)."
 09,6E06,header,Run_DrawChick,C,RUN!: draws the chick.
 09,6E96,header,Run_DrawMoleAndScene,C,RUN!: draws the mole and the scene.
 09,6F0A,header,Run_DrawRunner3,C,"RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen (Run_ScaledPosition returns NC) (C)."

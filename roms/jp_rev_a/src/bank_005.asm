@@ -2931,7 +2931,11 @@ DjPerf_BounceOffset_Tbl4F15::
 
 ; ================================================================================================================
 ; DjPerf_PerformerScript
-; D.J. editor (mode $1F), the performance screen: Runs the performer animation script ids 0..8.
+; The performer's animation: a script running (`wPerformerScriptId` 1-8, set by the controls) goes to its case;
+; with none, the performer follows the music: the note of SOUND II's step, or of SOUND I's when SOUND II rests or
+; is off, taken modulo 12 (its place in the octave; a rest gives 12) and with the pose picks from
+; `DjPerf_PerformerScript_Tbl4F9E` the two tile targets ($E9 + n, $EA + n) that `DjPerf_UpdatePerformerTiles`
+; moves toward.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerfChannelState, wPerformerScriptId, wSound1PlayStep, wSound2PlayStep
@@ -3621,7 +3625,9 @@ DjPerf_AnimateSpeakerBlink_Tbl51BF::
 
 ; ================================================================================================================
 ; DjPerf_Equaliser
-; D.J. editor (mode $1F), the performance screen: Equaliser animation phase built in D000..D013.
+; The equaliser row of the performance screen (20 tiles, built in `wBgRowBuffer`, copied to $9EC0): the blank row,
+; then every 4 ticks the first 4-tile group; 4 tiles lit for each of SOUND I, SOUND II and NOISE that is on and
+; playing a note at its step; 4 more while channel 1 sounds (NR52 bit 0 and NR12's volume).
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Calls: DjPerf_CopyEqualiserRow, Mem_CopyFromBank, Vram_CopyFromBank

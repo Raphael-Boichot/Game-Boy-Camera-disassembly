@@ -9165,7 +9165,10 @@ jr_009_6d90:
 
 ; ================================================================================================================
 ; Run_DrawPlayer
-; RUN!: draws the player's runner.
+; The player's runner: screen x from (position - camera) / 2 (off screen: the band scroll parked at $A0), y from
+; the jump height / 2; its meta-sprite list by pose (Run_DrawPlayer_Tbl6DA8 (Japanese ROM), `Run_DrawMeta`); at
+; top speed (pose $8A, speed level 4 or more) the speed-lines sprite ($2C) for 5 frames; then the STAT split lines
+; for its band from the pose's height (`Run_SplitScreenLine`). (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State03_RaceSetup, Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo,
 ;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
