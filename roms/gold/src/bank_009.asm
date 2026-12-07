@@ -1838,7 +1838,8 @@ CommentCard_DrawNumber_NonZero::
 
 ; ================================================================================================================
 ; CommentCard_DrawHalfByte
-; The comment card (printed, bank 9): Executed in the organic runs of the core emulator.
+; Loads the tiles of the two digit nibbles of A (high, then low) through `CommentCard_DrawNibble`; keeps BC and
+; HL.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawNumber_NonZero
 ; Calls: CommentCard_DrawNibble
@@ -1863,7 +1864,8 @@ CommentCard_DrawHalfByte::
 
 ; ================================================================================================================
 ; CommentCard_DrawNibble
-; The comment card (printed, bank 9): Executed in the organic runs of the core emulator.
+; Copies the 16-byte tile of digit nibble A (stored as digit + 1; 0 and 1 give the first glyph) from
+; `Src_21_5620_CommentCard_DrawNibble` to DE.
 ; -- cross-references, generated from the code --
 ; Called by: CommentCard_DrawHalfByte
 ; Calls: Vram_CopyFromBankAuto
@@ -6588,8 +6590,11 @@ Boot_EraseAllPrompt_Far_Validate::
 
 ; ================================================================================================================
 ; Mode21_RunRunRun
-; Mode $21, RUN! RUN! RUN!: three runners over 12 hurdles; pick the character, the countdown, the race, the
-; result. Dispatches on `wState`.
+; Mode $21, RUN! RUN! RUN! (PLAY menu): a hurdle race of the player's runner (one of three faces, the third the
+; Game Face) against a chick and a mole, over 12 hurdles to the finish at world x $1400. A presses run (each press
+; raises the run counter, which decays every frame), Up jumps (the height from the speed), B in the air stretches
+; the jump; hitting a hurdle makes the runner stumble. A fourth sprite (`Run_DrawRunner3`) takes no place. Then
+; the podium, the flag hoisted with A, the time against the record. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -6686,7 +6691,9 @@ jr_009_60c0:
 
 ; ================================================================================================================
 ; Mode21_State01_PickCharacter
-; RUN! state 1: Left / Right pick the character, A confirms, B back.
+; RUN! state 1, the face pick: Left / Right (with repeat) choose 0-2 (`wPickCharacter21`), the runner's pose shows
+; it; A or B start the runner's last pose; when it is over (pose $1A), A: the race (state 2), B: the main menu
+; (mode $00).
 ; -- cross-references, generated from the code --
 ; Calls: Mode21_PickCharacterKeys, PickCharacter_BlinkRows, Run_DrawPickedCharacter
 ; Reads: wAbResult
@@ -6814,7 +6821,8 @@ jr_009_61c2:
 
 ; ================================================================================================================
 ; Mode21_State02_RaceSceneInit
-; RUN! state 2: loads the race scene and the counters.
+; RUN! state 2: the race screen: three scroll bands (STAT splits at lines 8 and $5B, handler 7), the counters (the
+; record) loaded, the Game Face tiles, the runner's graphics; the race-scene music; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn, Run_LoadCharacterGraphicsA
 ; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxBand1, hScxBand2, hScxShadow, hScyBand1, hScyBand2 (+ 6
@@ -6872,7 +6880,7 @@ Mode21_State02_RaceSceneInit::
 
 ; ================================================================================================================
 ; Mode21_State03_RaceSetup
-; RUN! state 3: clears the race state ($D000-$D047).
+; RUN! state 3: the race state (`wRunState`, 72 bytes) set from `Run_InitialStateTbl`, the runners drawn once.
 ; -- cross-references, generated from the code --
 ; Calls: Run_ClearRaceState, Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer
 ; Writes: wRunTopSpeedFxTimer
@@ -6893,7 +6901,9 @@ Mode21_State03_RaceSetup::
 
 ; ================================================================================================================
 ; Mode21_State04_Countdown
-; RUN! state 4: the countdown, then the race counter + 1.
+; RUN! state 4, the line-up (not a countdown: that is state 5): the four runners walk in from the left to x 0;
+; each one there stops (`Run_PlaceRunner0`-`3`); when all are placed and the player's runner stands (pose $0D),
+; the countdown music, the start flags cleared, the race counter + 1; state 5.
 ; -- cross-references, generated from the code --
 ; Calls: Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawRunner3, Run_MoveChickX, Run_MoveMoleX,
 ;     Run_MovePlayerX, Run_MoveRunner3X (+ 4 more)
@@ -6938,13 +6948,8 @@ Mode21_State04_Countdown::
 
 ; ================================================================================================================
 ; Run_PlaceRunner0
-; RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the
-; race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF
-; = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this
-; routine (called with C = 4) returns while the 16-bit position $D000/$D001 is not 0; when it is 0 it decrements C
-; and, if the speed $D002 is non-zero, stops the runner (speed := 0, animation counter $D00A and $D00C := 0, pose
-; $D009 := 5, $D00B := $0D), so that C = 0 after the four calls means all four stand on the start line; the
-; initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C).
+; Line-up of the player's runner: at x 0 it counts as placed (C - 1); the first time, it stops (speed 0) and
+; stands (pose 5, state $0D).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown
 ; Reads: wRunPlayerPos, wRunPlayerSpeedLevel
@@ -6979,13 +6984,7 @@ Run_PlaceRunner0::
 
 ; ================================================================================================================
 ; Run_PlaceRunner1
-; RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the
-; race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF
-; = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this
-; routine (called with C = 4) returns while the 16-bit position $D00E/$D00F is not 0; when it is 0 it decrements C
-; and, if the speed $D010 is non-zero, stops the runner (speed := 0, $D015 and $D00C := 0, pose $D014 := 4, $D00B
-; := $0F), so that C = 0 after the four calls means all four stand on the start line; the initial values are the
-; table Run_InitialStateTbl (09:66E1) copied to $D000 (C).
+; Line-up of the chick: at x 0 it counts as placed (C - 1); the first time it stops (state 4).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown
 ; Reads: wRunChickPos, wRunChickSpeed
@@ -7020,13 +7019,7 @@ Run_PlaceRunner1::
 
 ; ================================================================================================================
 ; Run_PlaceRunner2
-; RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the
-; race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF
-; = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this
-; routine (called with C = 4) returns while the 16-bit position $D017/$D018 is not 0; when it is 0 it decrements C
-; and, if the speed $D019 is non-zero, stops the runner (speed := 0, $D01E := 0, pose $D01D := 5), so that C = 0
-; after the four calls means all four stand on the start line; the initial values are the table
-; Run_InitialStateTbl (09:66E1) copied to $D000 (C).
+; Line-up of the mole: at x 0 it counts as placed (C - 1); the first time it stops (state 5).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown
 ; Reads: wRunMolePos, wRunMoleSpeed
@@ -7058,13 +7051,7 @@ Run_PlaceRunner2::
 
 ; ================================================================================================================
 ; Run_PlaceRunner3
-; RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the
-; race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF
-; = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this
-; routine (called with C = 4) returns while the 16-bit position $D024/$D025 is not 0; when it is 0 it decrements C
-; and, if the speed $D026 is non-zero, stops the runner (speed := 0), so that C = 0 after the four calls means all
-; four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)
-; This is the fourth runner (drawn by Run_DrawRunner3, meta $34), not an unused slot.
+; Line-up of the fourth sprite: at x 0 it counts as placed (C - 1) and stops.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_Countdown
 ; Reads: wRunRunner3Pos, wRunRunner3Speed
@@ -7093,7 +7080,9 @@ Run_PlaceRunner3::
 
 ; ================================================================================================================
 ; Mode21_State05_ReadySteadyGo
-; RUN! state 5: READY, STEADY, GO.
+; RUN! state 5, the start signal (`Run_DrawPodiumBanner`, steps 0-$0C): a key before step 7 is a false start
+; (`wRunStartDash` $FF, no dash); the first key at steps 7-8 earns the dash (run counter $33, step 3 at the go);
+; at step $0C the runners set off, the start music; state 6.
 ; -- cross-references, generated from the code --
 ; Calls: Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawPodiumBanner, Run_DrawRunner3,
 ;     Run_MoveChickX, Run_MoveMoleX, Run_MovePlayerX (+ 1 more)
@@ -7180,7 +7169,9 @@ jr_009_6397:
 
 ; ================================================================================================================
 ; Mode21_State06_RaceLoop
-; RUN! state 6: the race; Start leaves.
+; RUN! state 6, one frame of the race: the timer (until the player has a place), the three runners' logic, the
+; hurdles, the moves, the camera, the drawing. Start leaves to the face pick (state $0E). When the player
+; finishes: the record compared, the finish music, state 7.
 ; -- cross-references, generated from the code --
 ; Calls: Run_CompareRecord, Run_DrawBackgroundScroll, Run_DrawChick, Run_DrawFinishLine, Run_DrawHurdles,
 ;     Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawRunner3 (+ 9 more)
@@ -7229,7 +7220,8 @@ jr_009_6412:
 
 ; ================================================================================================================
 ; Mode21_State07_RaceEnd
-; RUN! state 7: the end of the race; a runner without a place gets 3rd.
+; RUN! state 7, after the player's finish: the keys are replaced (A every 16 frames) so the runner jogs on; past x
+; $1580, once two runners are placed, any runner without a place gets third; screen off, the result (state $0B).
 ; -- cross-references, generated from the code --
 ; Calls: Run_DrawBackgroundScroll, Run_DrawChick, Run_DrawFinishLine, Run_DrawHurdles, Run_DrawMoleAndScene,
 ;     Run_DrawPlayer, Run_DrawRunner3, Run_HurdleCollision (+ 7 more)
@@ -7880,7 +7872,7 @@ Run_UpdatePlayer::
 
 ; ================================================================================================================
 ; Run_StumbleTick
-; RUN! RUN! RUN! (mode $21): D044 counts down.
+; After a hurdle hit: the stumble counter counts down, holding the run counter at its value and ignoring A.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: wRunStumbleCounter
@@ -7904,7 +7896,9 @@ Run_StumbleTick::
 
 ; ================================================================================================================
 ; Run_PlayerRun
-; RUN! RUN! RUN! (mode $21): A key = one step; counter D003.
+; On the ground: each A press raises the run counter by `Run_SpeedStepTbl` [counter] (smaller steps as it grows)
+; and sets the step size from the speed level (Run_PlayerRun_Tbl67BE (Japanese ROM)); without A (and without Up)
+; the counter falls by one a frame.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: hKeysNew, wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerSpeedLevel
@@ -7983,7 +7977,8 @@ Run_PlayerRun_Tbl6841::
 
 ; ================================================================================================================
 ; Run_PlayerJump
-; RUN! RUN! RUN! (mode $21): Up = jump; sound $35.
+; On the ground, Up jumps: sound, the height from Run_PlayerJump_Tbl67FC (Japanese ROM) [run counter], the air
+; index from half the counter, pose $0C.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: hKeysNew, wRunPlayerPose, wRunPlayerRunCounter
@@ -8038,7 +8033,8 @@ Run_PlayerJump_Tbl687F::
 
 ; ================================================================================================================
 ; Run_PlayerAirB
-; RUN! RUN! RUN! (mode $21): B in the air raises D007.
+; In the air: each B press raises the air index by Run_PlayerAirB_Tbl685A (Japanese ROM) [index] (a longer jump);
+; without B it falls by 2 a frame.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: hKeysNew, wRunPlayerAirIndex, wRunPlayerPose

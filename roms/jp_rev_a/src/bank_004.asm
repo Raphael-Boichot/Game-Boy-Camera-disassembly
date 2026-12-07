@@ -2951,8 +2951,7 @@ EraseAnim_StartAngleTbl::
 
 ; ================================================================================================================
 ; EraseAnim_Run_Tbl51CD
-; The erase animation: Auto: 64 bytes, bytes; referenced by EraseAnim_Run.; read in the organic runs of the core
-; emulator.
+; The erase animation: Auto: 64 bytes, bytes; referenced by EraseAnim_Run.
 ; -- cross-references, generated from the code --
 ; Address taken by: EraseAnim_Run
 ; ================================================================================================================

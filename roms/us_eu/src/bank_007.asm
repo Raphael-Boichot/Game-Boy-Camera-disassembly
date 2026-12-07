@@ -3617,8 +3617,10 @@ jr_007_54a0:
 
 ; ================================================================================================================
 ; Mode07_ArcadeSpaceFever
-; Mode $07, Space Fever II, the shooting game of the PLAY menu, and its game-over menu that leads to the other
-; games (D.J., BALL, RUN!). Dispatches on `wState`.
+; Mode $07, Space Fever II (PLAY): a vertical shoot-'em-up. Its first wave is the game menu: three targets, and
+; the one shot down opens its game (enemy slot 0 BALL, 1 D.J., 2 RUN! RUN! RUN!, the third shifted while the best
+; score is below 2,000, docs §16.4). Then waves 1-3 and a boss, in a loop. B in play blows up the ship; Start
+; pauses (continue / quit); after a game over the same choice. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -3651,7 +3653,8 @@ Mode07_StateTable::
 
 ; ================================================================================================================
 ; Mode07_State00_Init
-; Space Fever state 0: resets the score and the wave, loads the screen and the Game Face.
+; Space Fever state 0: score 0, wave state 0, the counters (best score) loaded, the Game Face tiles, the score
+; drawn; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn, SpaceFever_AddScore
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget, wShootScoreBcd, wShootWaveState
@@ -3691,7 +3694,8 @@ Mode07_State00_Init::
 
 ; ================================================================================================================
 ; Mode07_State01_Start
-; Space Fever state 1: music $31, the field and the sprites.
+; Space Fever state 1, a new game: the start music, the game reset, the HUD; 100 frames of stars (B leaves at
+; once, state 8), then the choice text cleared: state 2.
 ; -- cross-references, generated from the code --
 ; Calls: Anim_ClearSlots, Oam_HideUnused, SpaceFever_AddScore, SpaceFever_DrawChoiceText, SpaceFever_LoadHudTiles,
 ;     SpaceFever_ResetGame, SpaceFever_UpdateStars
@@ -3739,7 +3743,10 @@ jr_007_5576:
 
 ; ================================================================================================================
 ; Mode07_State02_Play
-; Space Fever state 2: one frame of play: the player, the shot, the wave, the stars; hit by an enemy, state 3.
+; Space Fever state 2, one frame: the ship (Left / Right), its shots, the hit flash, the wave
+; (`SpaceFever_WaveStep`), the collisions (boss or waves) and the stars. Start (not while the boss is dying) opens
+; the pause menu with the best score (state 4); B blows up the ship (the death jingle); when the ship's death
+; animation ends (frame $0B; with the boss, after its own end), the game-over menu (state 3).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_HideUnused, SpaceFever_Collide_Boss, SpaceFever_Collide_Waves, SpaceFever_DrawBestHud,
 ;     SpaceFever_DrawGameOverHud, SpaceFever_DrawHitFlash, SpaceFever_DrawPlayer, SpaceFever_DrawShots (+ 4 more)
@@ -3834,7 +3841,8 @@ jr_007_5602:
 
 ; ================================================================================================================
 ; Mode07_State03_TargetMenuA
-; Space Fever state 3: game over, the choice menu over the wave.
+; Space Fever state 3, the game-over menu over the frozen field: Up / Down choose continue (0) or quit (1); A on
+; continue or Start: a new game (state 1); A on quit or B: leave (state 8).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SpaceFever_DrawChoiceCursor, SpaceFever_DrawChoiceText, SpaceFever_DrawShots,
 ;     SpaceFever_ReadChoice, SpaceFever_UpdateStars, SpaceFever_WaveStep
@@ -3880,7 +3888,8 @@ jr_007_5645:
 
 ; ================================================================================================================
 ; Mode07_State04_TargetMenuB
-; Space Fever state 4: the choice menu: Up / Down, A goes, B leaves.
+; Space Fever state 4, the pause menu: Up / Down choose continue (0) or quit (1); A on continue or Start: back to
+; the game (state 2); A on quit: leave (state 8).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SpaceFever_DrawChoiceCursor, SpaceFever_DrawChoiceText, SpaceFever_LoadBossTilesC,
 ;     SpaceFever_ReadChoice, SpaceFever_UpdateStars
@@ -3923,7 +3932,7 @@ jr_007_567b:
 
 ; ================================================================================================================
 ; Mode07_State05_GotoDj
-; Space Fever state 5: to D.J. (mode $1F), keeping the counters.
+; Space Fever state 5, the D.J. target was shot: the counters stored, mode $1F (D.J.).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Store_Far, SpaceFever_UpdateStars
 ; Writes: hFarcallAArg, wMode
@@ -3944,7 +3953,7 @@ Mode07_State05_GotoDj::
 
 ; ================================================================================================================
 ; Mode07_State06_GotoBall
-; Space Fever state 6: to BALL (mode $20).
+; Space Fever state 6, the BALL target was shot: the counters stored, mode $20.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Store_Far, SpaceFever_UpdateStars
 ; Writes: hFarcallAArg, wMode
@@ -3965,7 +3974,7 @@ Mode07_State06_GotoBall::
 
 ; ================================================================================================================
 ; Mode07_State07_GotoRun
-; Space Fever state 7: to RUN! RUN! RUN! (mode $21).
+; Space Fever state 7, the third target was shot: the counters stored, mode $21 (RUN! RUN! RUN!).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Store_Far, SpaceFever_UpdateStars
 ; Writes: hFarcallAArg, wMode
@@ -4579,7 +4588,8 @@ SpaceFever_WaveJumpTbl::
 
 ; ================================================================================================================
 ; SpaceFever_Wave0_Init
-; Space Fever II (mode $07, the shooting game of PLAY): Opening wave: the three game targets.
+; Wave 0, the game menu: three targets on one path (bases x $EC, $14, 0), path speed $80; the third moves to x $40
+; while the best score is below 2,000 (`wBestShooter` < 2000); the path decoded, no bullet, the start sound.
 ; -- cross-references, generated from the code --
 ; Calls: SpaceFever_ClearBullets, SpaceFever_DecodePath, SpaceFever_ResetEnemies
 ; Reads: wBestShooter
@@ -4766,7 +4776,8 @@ SpaceFever_Wave0_Play::
 
 ; ================================================================================================================
 ; SpaceFever_Wave0_ReapKilled
-; Space Fever II (mode $07, the shooting game of PLAY): Starts the death animation of a hit target.
+; Wave 0: a target hit (bit 0 of its state) starts its death animation (frame 6) and scores 0 (the score drawn
+; again) with the target sound.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave0_Play
 ; Calls: SpaceFever_AddScore
@@ -4813,8 +4824,8 @@ jr_007_5ab6:
 
 ; ================================================================================================================
 ; SpaceFever_Wave0_CheckTargetHit
-; Space Fever II (mode $07, the shooting game of PLAY): $D502/$D503/$D504 = $0A selects mode $20/$1F/$21 (state
-; 6/5/7).
+; Wave 0: when a target's death animation reaches frame $0A, its game: slot 0 BALL (state 6), slot 1 D.J. (state
+; 5), slot 2 RUN! (state 7).
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave0_Play
 ; Reads: wSpriteAnimFrame
@@ -5583,7 +5594,8 @@ SpaceFever_Wave3_Play::
 
 ; ================================================================================================================
 ; SpaceFever_Wave3_ReapKilled
-; Space Fever II (mode $07, the shooting game of PLAY): Executed in the organic runs of the core emulator.
+; Wave 3: a hit enemy starts its death animation (frame 4); slot 0, the big enemy, scores 30 (60 with the double-
+; shot bonus), the others 5 (10), each with its sound.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave3_Play
 ; Calls: SpaceFever_AddScore
@@ -5873,8 +5885,7 @@ jr_007_6239:
 
 ; ================================================================================================================
 ; SpaceFever_Boss_StartFinalPass
-; Space Fever II (mode $07, the shooting game of PLAY): Path pos := $4500.; executed in the organic runs of the
-; core emulator.
+; The boss: its path position set to $4500 (the final pass) and bit 0 of `wShootFinishedMask` cleared. (I)
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Play
 ; Takes the address of: wShootFinishedMask, wShootPathPos
@@ -5895,7 +5906,8 @@ SpaceFever_Boss_StartFinalPass::
 
 ; ================================================================================================================
 ; SpaceFever_Boss_EnemyFire
-; Space Fever II (mode $07, the shooting game of PLAY): Executed in the organic runs of the core emulator.
+; The boss fires: while alive, with fewer than 3 bullets up, every 16 frames a chance of 80 / 256 of a bullet pair
+; (`SpaceFever_FireBulletPair`).
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Boss_Play
 ; Calls: Rng_Next, SpaceFever_CountBullets, SpaceFever_FireBulletPair
@@ -6449,8 +6461,7 @@ SpaceFever_FireBulletPair::
 ; ================================================================================================================
 ; SpaceFever_FireBulletAt
 ; Space Fever II (mode $07, the shooting game of PLAY): Spawns one bullet slot from enemy DE with the x offset in
-; scratch_a ($FF8A); called twice by SpaceFever_FireBulletPair (single bullet: falls through from the toggle).;
-; executed in the organic runs of the core emulator.
+; scratch_a ($FF8A); called twice by SpaceFever_FireBulletPair (single bullet: falls through from the toggle).
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_FireBulletPair
 ; Jumped to from: SpaceFever_FireBulletPair

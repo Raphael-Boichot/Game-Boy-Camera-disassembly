@@ -497,15 +497,15 @@ bank,addr,place,label,tag,text
 02,4EAE,header,Photo_LoadTagFields_Far,C,"The tag bytes F00-F35 ($36) of picture A into `wTagOwnerId`: from its SRAM slot, or from the Album B picture in ROM."
 02,4EFD,header,Settings_LoadAnim_Far,C,"The animation settings from the settings block ($B000, SRAM must be on): the list (48 bytes) into `wAnimList` with a 0 guard after it, the 47 timings with a $FFFF guard, the speed and the border."
 02,4F37,header,Settings_LoadAnimTranslated_Far,C,"As `Settings_LoadAnim_Far`, the 47 list entries passed through `Vec_GetPhotoVectorByte` (stored form to photo numbers), the 48th as it is."
-02,4F76,header,Dj_LoadTune_FromDE_Far,C,D.J. editor (mode $1F): HL = DE then loads the D.J. tune.; executed in the organic runs of the core emulator.
+02,4F76,header,Dj_LoadTune_FromDE_Far,C,D.J. editor (mode $1F): HL = DE then loads the D.J. tune.
 02,4F7A,header,Dj_LoadTune_Far,C,D.J. editor (mode $1F): Unpacks the D.J. tune from the settings block B061.. into $D93D.
-02,4FFF,header,Dj_UnpackDutyLength,C,D.J. editor (mode $1F): Inverse of 4B1E.; executed in the organic runs of the core emulator.
-02,500B,header,Dj_UnpackEnvelope,C,D.J. editor (mode $1F): Inverse of 4B2B.; executed in the organic runs of the core emulator.
-02,501E,header,Dj_UnpackModulation,C,D.J. editor (mode $1F): Inverse of 4B40.; executed in the organic runs of the core emulator.
-02,5038,header,Dj_CopyNotesOut,C,D.J. editor (mode $1F): Copies 16 note bytes.; executed in the organic runs of the core emulator.
-02,5041,header,Dj_UnpackStereoCodes,C,D.J. editor (mode $1F): Inverse of 4B64.; executed in the organic runs of the core emulator.
-02,5065,header,Dj_UnpackWave,C,D.J. editor (mode $1F): Inverse of 4B8B.; executed in the organic runs of the core emulator.
-02,5077,header,Dj_UnpackNoiseBits,C,D.J. editor (mode $1F): Inverse of 4B9E.; executed in the organic runs of the core emulator.
+02,4FFF,header,Dj_UnpackDutyLength,C,D.J. editor (mode $1F): Inverse of 4B1E.
+02,500B,header,Dj_UnpackEnvelope,C,D.J. editor (mode $1F): Inverse of 4B2B.
+02,501E,header,Dj_UnpackModulation,C,D.J. editor (mode $1F): Inverse of 4B40.
+02,5038,header,Dj_CopyNotesOut,C,D.J. editor (mode $1F): Copies 16 note bytes.
+02,5041,header,Dj_UnpackStereoCodes,C,D.J. editor (mode $1F): Inverse of 4B64.
+02,5065,header,Dj_UnpackWave,C,D.J. editor (mode $1F): Inverse of 4B8B.
+02,5077,header,Dj_UnpackNoiseBits,C,D.J. editor (mode $1F): Inverse of 4B9E.
 02,508E,header,Counters_Load_Far,C,"The 22 bytes of statistics and best scores ($B0BB-$B0D0 of the settings block, docs §3) into `wCntTaken` and the bytes after it."
 02,50A3,header,Owner_Load_Far,C,"The owner block ($AFB8, RAM bank 1, $12 bytes: ID, name, sex and blood type, birth date) into `wOwnerId`."
 02,50B9,header,GameFace_Load_Far,C,"The Game Face flag ($B0D1) into `wGamefacePresent`; if set, the $E00-byte picture from $B1FC into `wPhotoImage`."
@@ -973,28 +973,28 @@ bank,addr,place,label,tag,text
 05,4092,header,Mode1F_State01_MenuSource,C,"D.J. state 1: start menu 1, the source of the tune (a factory song, blank, the saved tune)."
 05,40E6,header,DjTitle_ReadSourceKeys,C,"D.J. editor (mode $1F), the start menus: Left / Right changes start_menu_1 (0..2; saved only if present)."
 05,4107,header,DjTitle_DrawMenu1,C,D.J. start menu 1: draws it with its arrows.
-05,4114,header,DjTitle_DrawSourceSprite,C,"D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator."
+05,4114,header,DjTitle_DrawSourceSprite,C,"D.J. start menu 1: the picture of the tune source at (x $6C, y $30): meta-sprite $58 + 2 x source, its second frame every 4 frames (a two-frame animation)."
 05,412A,header,DjTitle_DrawArrowLeft,C,"D.J. editor (mode $1F), the start menus: Left arrow of the tune-source selector ($D9D5 = 0 factory songs / 1 blank / 2 saved): drawn when $D9D5 >= 1 at x = $13 (value 1) or $2B (value 2), y = $59, meta $60 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,4145,header,DjTitle_DrawArrowRight,C,"D.J. editor (mode $1F), the start menus: Right arrow of the tune-source selector: drawn when $D9D5 < 2 at x = $2D (value 0) or $45 (value 1), y = $59, meta $5E + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
-05,4162,header,DjTitle_DrawPerformer,C,"D.J. editor (mode $1F), the start menus: Performer sprite from start_menu_performer_character.; executed in the organic runs of the core emulator."
+05,4162,header,DjTitle_DrawPerformer,C,"D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $8E, y $34): meta-sprite $63 + set."
 05,416E,header,Mode1F_State02_MenuSong,C,"D.J. state 2: start menu 2, the factory song (4 songs)."
 05,4195,header,DjTitle_ReadSongKeys,C,D.J. start menu 2: the keys of the factory song number.
 05,41B9,header,DjTitle_DrawMenu2,C,D.J. start menu 2: draws it.
-05,41C9,header,DjTitle_DrawFrame2,C,"D.J. editor (mode $1F), the start menus: Two sprites $6E / $6F.; executed in the organic runs of the core emulator."
+05,41C9,header,DjTitle_DrawFrame2,C,"D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6E, $6F at x $58, y $46 / $4E)."
 05,41DA,header,DjTitle_DrawArrowUp2,C,"D.J. editor (mode $1F), the start menus: Up arrow of the factory-song selector ($D9D6 = 0-3): drawn when $D9D6 >= 1 at x = $3E, y = $54, meta $6A + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,41F1,header,DjTitle_DrawArrowDown2,C,"D.J. editor (mode $1F), the start menus: Down arrow of the factory-song selector: drawn when $D9D6 < 3 at x = $4E, y = $54, meta $6C + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
-05,4208,header,DjTitle_DrawSourceSprite2,C,"D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator."
-05,4216,header,DjTitle_DrawPerformer2,C,"D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator."
+05,4208,header,DjTitle_DrawSourceSprite2,C,"D.J. start menu 2: the source picture, still (meta-sprite $58 + 2 x source)."
+05,4216,header,DjTitle_DrawPerformer2,C,"D.J. start menu 2: the performer of the current set (meta-sprite $63 + set), as on menu 1."
 05,4222,header,DjTitle_DrawSongNumber,C,"D.J. editor (mode $1F), the start menus: Song number as two numeral tiles at $8800."
 05,423A,header,DjTitle_LoadNumeralTile,C,"D.J. editor (mode $1F), the start menus: 32-byte numeral tile from 10:7400."
 05,4250,header,Mode1F_State03_MenuPerformer,C,"D.J. state 3: start menu 3, the performer; A loads the tune and starts."
 05,42CB,header,DjTitle_ReadPerformerKeys,C,D.J. start menu 3: the keys of the performer.
 05,42EC,header,DjTitle_DrawMenu3,C,D.J. start menu 3: draws it.
-05,42FC,header,DjTitle_DrawSourceSprite3,C,"D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator."
-05,430A,header,DjTitle_DrawPerformerBlink,C,"D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator."
+05,42FC,header,DjTitle_DrawSourceSprite3,C,"D.J. start menu 3: the source picture, still (meta-sprite $58 + 2 x source)."
+05,430A,header,DjTitle_DrawPerformerBlink,I,"D.J. start menu 3: the performer being chosen, blinking: meta-sprite $63 + set and $62 (the empty frame) every other 4 frames."
 05,4321,header,DjTitle_DrawArrowLeft3,C,"D.J. editor (mode $1F), the start menus: Left arrow of the performer-set selector ($D9D3 = 0-2): drawn when $D9D3 >= 1 at x = $1E, y = $8D, meta $66 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,4338,header,DjTitle_DrawArrowRight3,C,"D.J. editor (mode $1F), the start menus: Right arrow of the performer-set selector: drawn when $D9D3 < 2 at x = $42, y = $8D, meta $68 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
-05,434F,header,DjTitle_DrawFrame3,C,"D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator."
+05,434F,header,DjTitle_DrawFrame3,C,"D.J. start menu 3: the song-number frame (meta-sprites $6E, $6F), only when the source is the factory songs (source 0)."
 05,4365,header,Mode1F_State04_PerformanceSetup,C,"D.J. state 4: the performance screen, the three channel indicators, the tempo and level digits."
 05,4419,header,Mode1F_State05_Performance,C,D.J. state 5: plays the tune; Select goes to the edit pages.
 05,44A8,header,Mode1F_State06_SavePanel,C,D.J. state 6: the save panel; A stores the tune in SRAM (far call to bank 2).
@@ -1019,8 +1019,8 @@ bank,addr,place,label,tag,text
 05,4A35,header,DjEd_ResetCursors,C,D.J. editor (mode $1F): Field cursors to their first fields and steps to 0.
 05,4A67,header,DjEd_DrawPlayCursor,C,D.J. editor (mode $1F): Playback step cursor sprite.
 05,4A82,header,DjEd_DrawNoteStepCursor,C,D.J. editor: the cursor on a note step.
-05,4A9E,header,DjEd_ColumnVisible,C,D.J. editor (mode $1F): Tests whether a column is inside the scrolled window.; executed in the organic runs of the core emulator.
-05,4ACE,header,DjEd_DrawNoteMarker,C,D.J. editor (mode $1F): Executed in the organic runs of the core emulator.
+05,4A9E,header,DjEd_ColumnVisible,C,"Keeps the note column at [HL] on screen: when its x minus the scroll `hScxBand1` is below $18 or from $60, the scroll moves (within 0-$90) so that it sits at $18 or $60; returns its screen x in B."
+05,4ACE,header,DjEd_DrawNoteMarker,C,"The marker under note step A of the grid: x = 8 A + $1C, y $57, through the blink tail with the table offset $0F."
 05,4AE0,header,DjEd_DrawNoteCursorBlink,C,D.J. editor (mode $1F): Blinking cursor on the note grid (blink table at 4B84).
 05,4AF9,header,DjEd_DrawNoteCursor_BlinkTail,C,"D.J. editor (mode $1F): Shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B84 by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter $D892 / phase $D893."
 05,4B36,header,DjEd_DrawNoteColumn,C,D.J. editor: a column of the note grid.
@@ -1034,10 +1034,10 @@ bank,addr,place,label,tag,text
 05,4D42,header,DjPerf_Animate,C,"D.J. editor (mode $1F), the performance screen: Performer; equaliser; speaker and control sprites."
 05,4D6A,header,DjPerf_AnimateSprites,C,"D.J. editor (mode $1F), the performance screen: Sprites only."
 05,4D80,header,DjPerf_AnimateControlCursor,C,D.J. performance screen: the animated control cursor.
-05,4DF7,header,DjPerf_UpdatePose,C,"D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator."
-05,4E2E,header,DjPerf_ScrollPerformer,C,"D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator."
-05,4E47,header,DjPerf_StepBeatPhase,C,"D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator."
-05,4EAE,header,DjPerf_BounceOffset,C,"D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator."
+05,4DF7,header,DjPerf_UpdatePose,I,"The performer's pose: while the tiles shown (`wPerformerTilesShown`) are below $E9, pose 1, or pose 2 for $DF-$E2; from $E9 the beat accumulator (+ `wTickFlag`, modulo 8) picks the pose from DjPerf_UpdatePose_Tbl4E80 (Japanese ROM) [accumulator / 2]."
+05,4E2E,header,DjPerf_ScrollPerformer,C,Scrolls the performer's bands by pose: `hScxBand1` and `hScyBand2` from DjPerf_ScrollPerformer_Tbl4E97 (Japanese ROM) [pose].
+05,4E47,header,DjPerf_StepBeatPhase,I,"The bounce of the performer: the bounce counter from the pose; script 8 forces frame group 2; else, while the NOISE channel plays, the noise note of the current step (modulo 6, 0 keeping the last) sets the beat phase, and the frame group comes from DjPerf_StepBeatPhase_Tbl4EF8 (Japanese ROM) [2 phase + pose parity]."
+05,4EAE,header,DjPerf_BounceOffset,C,The performer's vertical bounce: `hScyBand1` = bounce counter + DjPerf_BounceOffset_Tbl4F15 (Japanese ROM) [frame group].
 05,4EC2,header,DjPerf_PerformerScript,C,"D.J. editor (mode $1F), the performance screen: Runs the performer animation script ids 0..8."
 05,4F96,header,DjPerf_PerformerScript_Id1,C,"D.J. editor (mode $1F), the performance screen: Case 1 of the performer script dispatch (script id in $D897 = 1)."
 05,4FB5,header,DjPerf_PerformerScript_Id2,C,"D.J. editor (mode $1F), the performance screen: Case 2 of the performer script dispatch (script id in $D897 = 2)."
@@ -1048,12 +1048,12 @@ bank,addr,place,label,tag,text
 05,5087,header,DjPerf_PerformerScript_Id7,C,"D.J. editor (mode $1F), the performance screen: Case 7 of the performer script dispatch (script id in $D897 = 7)."
 05,50AC,header,DjPerf_PerformerScript_Id8,C,"D.J. editor (mode $1F), the performance screen: Case 8 of the performer script dispatch (script id in $D897 = 8)."
 05,50CF,header,DjPerf_UpdatePerformerTiles,C,"D.J. editor (mode $1F), the performance screen: Performer sprite tile change at most every 4 frames."
-05,5121,header,DjPerf_AnimateSpeakerBlink,C,"D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator."
+05,5121,header,DjPerf_AnimateSpeakerBlink,C,"The speaker animation of the performance screen: while sound is on and channel 1's volume (NR12) is not 0, the animation of DjPerf_AnimateSpeakerBlink_Tbl51B5 (Japanese ROM), else that of DjPerf_AnimateSpeakerBlink_Tbl51BF (Japanese ROM); switching mirrors the frame (frame = $35 - frame) to keep its phase."
 05,5173,header,DjPerf_Equaliser,C,"D.J. editor (mode $1F), the performance screen: Equaliser animation phase built in D000..D013."
-05,5211,header,DjPerf_CopyEqualiserRow,C,"D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator."
+05,5211,header,DjPerf_CopyEqualiserRow,C,Copies 4 bytes from HL to DE (only E is incremented: the destination stays in one page).
 05,5232,header,DjPerf_DrawPlayIcon,C,D.J. performance screen: the play icon.
 05,524A,header,DjPerf_DrawTempoNeedle,C,D.J. performance screen: the tempo needle.
-05,527F,header,DjPerf_DrawSpeakingIcon,C,"D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator."
+05,527F,header,DjPerf_DrawSpeakingIcon,C,"Meta-sprite $D2 at y $71, x $48 or $54 by `wPerformerSpeakingIcon`."
 05,5297,header,DjPerf_DrawLevelSlider,C,D.J. performance screen: the level slider.
 05,52A5,header,DjPerf_Animator,C,"D.J. editor (mode $1F), the performance screen: Animation slot stepper."
 05,52D4,header,DjPerf_AnimatorDraw,C,"D.J. editor (mode $1F), the performance screen: Draws one animation slot."
@@ -1066,8 +1066,8 @@ bank,addr,place,label,tag,text
 05,5625,header,DjPerf_ChannelFade,C,"D.J. editor (mode $1F), the performance screen: Fades the three channels in and out on each tick."
 05,5658,header,DjPerf_ChannelStep,C,"D.J. editor (mode $1F), the performance screen: One channel state machine (0 off .. 3 fading in)."
 05,569E,header,DjPerf_DrawTempo,C,"D.J. editor (mode $1F), the performance screen: Tempo digits to VRAM."
-05,56F6,header,DjPerf_ToggleBlink,C,"D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator."
-05,5724,header,DjPerf_Write2Tiles,C,"D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator."
+05,56F6,header,DjPerf_ToggleBlink,C,"For an indicator value A: 0-1 as they are; 2 and more blink (the flag at HL flipped each call, showing A or 4); DE = DjPerf_ToggleBlink_Tbl576B (Japanese ROM) + 3 x the shown value."
+05,5724,header,DjPerf_Write2Tiles,C,"Writes the 3 bytes at DE to VRAM from HL (`Vram_WriteByteSafe`), despite the name."
 05,5735,header,DjPerf_DrawChannel1State,C,"D.J. editor (mode $1F), the performance screen: Indicator tiles of SOUND I."
 05,5761,header,DjPerf_DrawChannel2State,C,D.J. performance screen: the state of channel 2.
 05,578D,header,DjPerf_DrawChannel3State,C,D.J. performance screen: the state of channel 3.
@@ -1076,7 +1076,7 @@ bank,addr,place,label,tag,text
 05,57D8,header,DjPerf_NR51MaskFromChannels,C,D.J. performance screen: the NR51 panning mask from the channels switched on.
 05,57FD,header,DjPanel_SlideIn,C,"D.J. editor (mode $1F), the save / quit panels: Sound $12 and window slide."
 05,581B,header,DjPanel_SlideOut,C,"D.J. editor (mode $1F), the save / quit panels: Sound $13 and window slide back."
-05,5839,header,DjPanel_WaitLine,C,"D.J. editor (mode $1F), the save / quit panels: Waits for LY to pass the window line.; executed in the organic runs of the core emulator."
+05,5839,header,DjPanel_WaitLine,I,"With the window on screen (WY - 1 below $90): waits for that line and its HBlank, then turns the sprites off (LCDC bit 1), so no sprite shows over the panel; the frame's start turns them on again."
 05,5856,header,DjEd_DivMod10,C,D.J. editor (mode $1F): C = A / 10; A = A mod 10.
 05,5860,header,DjEd_DrawVolumeDigits,C,D.J. editor: the volume digits.
 05,587A,header,DjEd_DrawEnvPeriodDigit,C,D.J. editor: the envelope period digit.
@@ -1151,7 +1151,7 @@ bank,addr,place,label,tag,text
 05,61E1,header,Unused_DjEd_LoadPerformerTiles9100,C,"Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and `DjEd_LoadPerformerTiles9480`."
 05,61F8,header,DjEd_LoadPerformerTiles9480,C,D.J. editor: the performer's tiles to $9480.
 05,620F,header,DjTitle_PickGraphicsBank,C,"D.J. editor (mode $1F), the start menus: Bank for the performer set (hidden Game Face set when present)."
-05,622E,header,DjEd_SetFieldCursor,C,D.J. editor (mode $1F): Executed in the organic runs of the core emulator.
+05,622E,header,DjEd_SetFieldCursor,C,"Despite the name, loads a preset tune: entry A of DjEd_SetFieldCursor_Tbl62A3 (Japanese ROM) (far pointers; 0 the blank tune at 29:6000, 1-4 the four factory songs) copied, $59 bytes, to `wSettingsPreset` and unpacked (`Dj_LoadTune_FromDE_Far`). Called by start menu 3: source 0 with song + 1, source 1 with 0."
 05,627D,header,DjS1_DrawAllValues,C,"D.J. editor, SOUND I page: draws every value."
 05,62A2,header,DjS1_DrawModAndLoop,C,"D.J. editor, SOUND I page: the modulation and loop values."
 05,62B5,header,DjS1_Field00_Duty,C,"D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 0."
@@ -1205,7 +1205,7 @@ bank,addr,place,label,tag,text
 05,689C,header,DjS1_Field0B_SyncCursor,C,"D.J. editor (mode $1F), SOUND I page, field $0B: moves the page cursor onto the field (one of three handlers per field, from the field tables of the page)."
 05,68B6,header,DjS1_Field0B_Edit,C,"D.J. editor (mode $1F), SOUND I page, field $0B: edits the field value with the keys and redraws it (one of three handlers per field, from the field tables of the page)."
 05,68D1,header,DjS1_Field0B_DrawCursor,C,"D.J. editor (mode $1F), SOUND I page, field $0B: draws the cursor on the field (one of three handlers per field, from the field tables of the page)."
-05,690A,header,DjS2_DrawValueRow,C,"D.J. editor (mode $1F), SOUND II page: Executed in the organic runs of the core emulator."
+05,690A,header,DjS2_DrawValueRow,C,"Called by the SOUND I page (state 9), despite the S2 prefix: the play cursor at `wSound1PlayStep`, and the loop bar unless the SOUND I field cursor is on fields 9-$0B."
 05,6924,header,DjS2_RedrawWaveGraphStep,C,"D.J. editor, SOUND II page: one step of the wave graph redraw."
 05,6955,header,DjS2_DrawAllValues,C,"D.J. editor, SOUND II page: draws every value."
 05,695C,header,DjS2_Field00_WavePattern,C,"D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 0."
@@ -1255,7 +1255,7 @@ bank,addr,place,label,tag,text
 05,6F22,header,DjS2_WaveRedrawTick,C,"D.J. editor, SOUND II page: the frame tick of the wave redraw."
 05,6F3C,header,DjS2_WaveRedrawStart,C,"D.J. editor, SOUND II page: starts the wave redraw."
 05,6F42,header,DjS2_WaveRedrawColumns,C,"D.J. editor (mode $1F), SOUND II page: 8 columns per frame."
-05,6F65,header,DjS2_WaveGraphColumn,C,"D.J. editor (mode $1F), SOUND II page: Executed in the organic runs of the core emulator."
+05,6F65,header,DjS2_WaveGraphColumn,I,"One column of the wave graph: HL = `wLevelTileStaging` + 1 + the tile offset from bits 2-4 of C, then 15 rows drawn."
 05,6F7A,header,DjS2_WaveGraphColumn_RowLoop,C,"D.J. editor (mode $1F), SOUND II page: Per-row loop top of one wave-graph column (B counts down, bit 3 of B selects the compare direction)."
 05,6FCD,header,DjS2_WaveGraphToVram,C,"D.J. editor (mode $1F), SOUND II page: Copies the wave graph to VRAM $9200 / $9300."
 05,7015,header,DjNs_DrawAllValues,C,"D.J. editor, NOISE page: draws every value."
@@ -1293,44 +1293,45 @@ bank,addr,place,label,tag,text
 05,7418,header,DjNs_Field07_Edit,C,"D.J. editor (mode $1F), NOISE page, field $07: edits the field value with the keys and redraws it (one of three handlers per field, from the field tables of the page)."
 05,7439,header,DjNs_Field07_DrawCursor,C,"D.J. editor (mode $1F), NOISE page, field $07: draws the cursor on the field (one of three handlers per field, from the field tables of the page)."
 05,7486,header,DjNs_DrawPlayCursor,C,"D.J. editor, NOISE page: the play cursor."
-05,74A3,header,Mode20_Ball,C,"Mode $20, BALL (a juggling game of the PLAY menu): the menu, the game with its demo, pause and game over, the result. Dispatches on `wState`."
-05,74BF,header,Mode20_State00_MenuInit,C,BALL state 0: the character and music menu.
-05,7541,header,Mode20_State01_Menu,C,BALL state 1: the menu.
-05,7594,header,Ball_MenuInput,C,BALL menu: the keys.
-05,75DB,header,Ball_MenuDrawCursor,C,BALL menu: the cursor.
+05,74A3,header,Mode20_Ball,C,"Mode $20, BALL (PLAY menu; also MAGIC > GAME FACE): a juggling game in the manner of the Game & Watch Ball. Three balls on arcs of 8, 10 and 12 steps between the juggler's hands; the juggler stands in one of three places (Left or B, Right or A) and each catch sends the ball back for a point; a ball that reaches the end of its arc falls and ends the game. The menu picks the music (2) and the face (3, the third the Game Face). Dispatches on `wState`."
+05,74BF,header,Mode20_State00_MenuInit,C,"BALL state 0, the menu: loads the Game Face tiles; with a Game Face stored, the face choice starts on it (`wPickCharacter` 2); the menu music; fade in."
+05,7541,header,Mode20_State01_Menu,C,"BALL state 1, the menu: the rows and their choices (`Ball_MenuInput`), the cursor, the animations; A: the choice blinks, the caller is kept in `wMode20Caller`, on to the game (state 2); B: the main menu (mode $00)."
+05,7594,header,Ball_MenuInput,C,"Up / Down pick row 0 (music, `wPickMusic` 0-1) or row 1 (face, `wPickCharacter` 0-2: the limit is row + 1), the row redrawn; Left / Right step the row's value, no wrap."
+05,75DB,header,Ball_MenuDrawCursor,C,"The menu cursor (meta-sprite $8E) at the place of row r, choice v from Ball_MenuDrawCursor_Tbl762B (Japanese ROM) [3 r + v], shown 8 frames of 16."
 05,760E,header,Ball_MenuAnimate,C,BALL menu: the animations.
 05,7615,header,Ball_MenuAnimB,C,BALL menu: animation B.
 05,7662,header,Ball_MenuAnimC,C,BALL menu: animation C.
 05,76AF,header,Ball_MenuAnimA,C,BALL menu: animation A.
 05,76F6,header,Ball_DrawMenuBall,C,BALL menu: the ball sprite.
 05,76FF,header,Ball_MenuBlinkSelection,C,BALL menu: blinks the selection.
-05,7727,header,Ball_MenuLoadRow,C,BALL (mode $20): Executed in the organic runs of the core emulator.
-05,774B,header,Mode20_State02_GameSetup,C,"BALL state 2: loads the game screen, the character and the counters."
-05,77D3,header,Mode20_State03_GameStart,C,BALL state 3: resets the game and draws the score.
-05,77F6,header,Mode20_State04_Play,C,"BALL state 4: one frame of play: animation, collisions, drawing."
-05,7830,header,Mode20_State05_PlayDemo,C,"BALL state 5: the demo, with the input of the autopilot."
-05,786E,header,Mode20_State06_GameOver,C,"BALL state 6: game over, the blinking text and its time-out."
-05,78DA,header,Mode20_State07_Pause,C,BALL state 7: pause.
+05,7727,header,Ball_MenuLoadRow,C,"The BALL menu's lower panel for the row: row 0 (music) `Map_24_4480_Ball_MenuLoadRow_Part4500`, row 1 (face) `Map_24_46C0_Ball_MenuLoadRow`, 256 bytes to `$9880`."
+05,774B,header,Mode20_State02_GameSetup,C,"BALL state 2: the game screen: the counters (best score) loaded, the Game Face tiles, the chosen face's graphics, three scroll bands (a STAT split at line $27, handler 5) for the juggler's background and pose; the HUD."
+05,77D3,header,Mode20_State03_GameStart,C,"BALL state 3, a new game: the chosen music (Mode20_State03_GameStart_Tbl781B (Japanese ROM)), the game reset, score 0, the face's first pose; fade in; state 4."
+05,77F6,header,Mode20_State04_Play,C,"BALL state 4, one frame of the game: the balls step (`Ball_StepObjects`), the juggler moves (`Ball_PlayerInput`), animation, scroll bands, the balls drawn, the catches (`Ball_Collide`). Start: 10 frames, music off, the pause (state 7)."
+05,7830,header,Mode20_State05_PlayDemo,C,"BALL state 5, the demo after a game over: the same frame with the autopilot's keys (`Ball_DemoInput`); any key starts a new game (state 3)."
+05,786E,header,Mode20_State06_GameOver,C,"BALL state 6, game over: the palettes blink (6 flips), then the game-over music and the face's last pose; after a 120-frame time-out any key goes to the result screen (state 9); left alone, 8 x 256 frames later, the demo (state 5) with a fresh game."
+05,78DA,header,Mode20_State07_Pause,C,"BALL state 7, the pause: the pause text; A or Start resume (the music again, state 4); B leaves (state 8)."
 05,7919,header,Ball_DrawPauseText,C,BALL: the pause text.
-05,7922,header,Mode20_State08_Leave,C,BALL state 8: leaves.
-05,794B,header,Mode20_State09_ResultInit,C,BALL state 9: the result screen.
-05,798E,header,Mode20_State0A_ResultKeys,C,BALL state $0A: the result screen's keys.
-05,79B2,header,Mode20_State0B_ResultLeave,C,BALL state $0B: leaves the result screen.
-05,79DC,header,Ball_ResetGame,C,BALL (mode $20): Score; positions; directions; speed.
-05,7A10,header,Ball_PlayerInput,C,BALL: moves the player with the keys.
+05,7922,header,Mode20_State08_Leave,C,"BALL state 8: screen off; opened from MAGIC, back to mode $16 with state 1 (the value of `STATE_20_MENU`, MAGIC's redraw state); else the BALL menu (state 0)."
+05,794B,header,Mode20_State09_ResultInit,C,"BALL state 9: the result screen (score and best), fade in."
+05,798E,header,Mode20_State0A_ResultKeys,C,"BALL state $0A: A or B (kept in `wAbResult`, with its sound): state $0B."
+05,79B2,header,Mode20_State0B_ResultLeave,C,"BALL state $0B: A: another game (state 2); B: as state 8, MAGIC or the BALL menu."
+05,79DC,header,Ball_ResetGame,C,"A new game: score 0, ball 0 at step 0 going up (+1), ball 1 at step 9 going down (-1), ball 2 at 0 going up; the juggler in place 1 (middle); speed accumulator 0."
+05,7A10,header,Ball_PlayerInput,C,"Left or B moves the juggler one place left, Right or A one place right (places 0-2), with a sound."
 05,7A40,header,Ball_DrawPlayer,C,BALL: the player sprite.
 05,7A6D,header,Ball_ScrollBg,C,BALL: scrolls the background band.
 05,7A86,header,Ball_PoseScroll,C,BALL: scrolls the pose band.
-05,7AA7,header,Ball_StepObjects,C,BALL (mode $20): Speed table 05:7B6D; objects 0..2; bounce / miss; end of game.
+05,7AA7,header,Ball_StepObjects,C,"The balls' clock: a 16-bit speed from the score is added to `wBallSpeedAcc`; on a carry one ball moves (round robin `wBallNextIndex`, its tick sound $20 + ball). The speed: score 0-4 the first entry of Ball_StepObjects_Tbl7B6D (Japanese ROM), then Ball_StepObjects_Tbl7B6F (Japanese ROM) [10 x hundreds + tens] up to entry 39 (score 399), and from 400 on, entry 40 + tens digit, so the speed comes back each hundred. The ball steps by its direction; reaching -1 or the end of its arc (8, 10, 12, Ball_StepObjects_Tbl7BD3 (Japanese ROM)) is a fall: game over (best score stored, blink and time-outs set)."
 05,7BBE,header,Ball_DrawObjects,C,BALL: draws the balls.
-05,7BDA,header,Ball_DrawObject,C,"BALL: draws one ball, blinking when it is about to fall."
-05,7C53,header,Ball_Collide,C,BALL: the collisions of the balls with the player; a catch scores a point.
-05,7CEC,header,Ball_Animate,C,BALL: the player's animation and idle poses.
+05,7BDA,header,Ball_DrawObject,C,"One ball at the {y, x} of its step in the table at HL (step - 1 entry first, for the fall at -1): meta-sprite $B0 in flight; a fallen ball (y entry with bit 7) as $BC."
+05,7BEE,trailing,Ball_DrawObject,C,The blink phase read here is overwritten by the next load: the fallen ball does not blink; the phase still flips every 18 frames.
+05,7C53,header,Ball_Collide,C,"The catches: in place 0 the juggler's hands meet ball 0 at step 7 and ball 2 at step 0; in place 1 ball 1 at steps 9 and 0; in place 2 ball 2 at step 11 and ball 0 at step 0. A ball arriving there (not already turned) turns back, a point (`Ball_AddPoint`)."
+05,7CEC,header,Ball_Animate,I,"The juggler's pose: idle for 70 frames or more, it follows the ball clock; a key pressed within 10 frames of the last gives pose 2, within 60 frames the clock's pose 1-2."
 05,7D35,header,Ball_AddPoint,C,BALL (mode $20): Sound $23 and +1 on the BCD score (saturating at 9999).
 05,7D46,header,Ball_DrawScore,C,BALL: the score.
 05,7D99,header,Ball_DrawHud,C,BALL: the HUD sprites.
 05,7DA2,header,Ball_FlipPalettes,C,BALL (mode $20): Game-over blink.
-05,7DB4,header,Ball_DemoInput,C,BALL: the autopilot of the demo.
+05,7DB4,header,Ball_DemoInput,C,"The demo's autopilot (every other frame, keys replaced): for the ball that moves next, when it is one step from a hand (step 1 going down, or one before its far end going up), the key that brings the juggler to the right place; already there, it waits a frame (`Ball_DemoInput_SetHoldoff`)."
 05,7E6B,header,Ball_DemoInput_SetHoldoff,C,BALL (mode $20): Sets wDemoInputHoldoff ($D9EA) = 1 and returns: the autopilot waits one more frame; shared by the cases where $D9D7 (ball player position) fits no move.
 05,7E71,header,Ball_StoreBest,C,BALL (mode $20): Best score compare and far store.
 05,7E9D,header,Ball_LoadCharacterGfx,C,BALL: loads the character's graphics (a photo through the far helper).
@@ -1433,7 +1434,7 @@ bank,addr,place,label,tag,text
 06,5860,header,Compose_BuildSplit,C,"SPLIT: the four quarters (`Compose_SplitQuadrant`: picture 0 at offset $0000, picture 2 at $0080, picture 1 at $0700, picture 3 at $0780 of `wPhotoImage`), then the whole picture to VRAM (`$9000`, `$8800`, `$8000`)."
 06,58AF,header,Compose_SplitQuadrant,C,Copies one quarter (7 tile rows of 8 tiles) of picture A from its SRAM slot to the same place in `wPhotoImage`: HL is both the source and the destination offset.
 06,58E0,header,Compose_DrawFreeCount,C,The number of the new photo (`wPhotoCount` + 1) as two digits.
-06,5921,header,Compose_DrawJitter,C,COMPOSE (mode $17): Executed in the organic runs of the core emulator.
+06,5921,header,Compose_DrawJitter,C,"COMPOSE's save question: the jittering sprites $38 and $39 (x $79, y $7C / $8D, each moving one pixel at random every other frame), as `Shoot_DrawSaveQuestionJitter` of the shooting."
 06,597D,header,Mode18_PanoramaPrint,C,"Mode $18, PANORAMA print (A PRINT / B CANCEL, docs §16): the four photos of a panorama (`wBurstPhotos`, filled by the SHUTTERBUG panorama capture) shown as thumbnails in a row (horizontal panorama, `wOpt3ToggleB` = 0, state 1) or a column (vertical, 1, state 2); each slot's photo can be changed; A prints the four as four pages. Dispatches on `wState`."
 06,5989,header,Mode18_State00_Init,C,"Panorama print state 0: tiles of bank $11, map of bank $16 (its top rows replaced for the vertical panorama), the SHUTTERBUG music, the four thumbnails, the number of slot 0's photo, the arrows; state 1 (horizontal) or 2 (vertical)."
 06,5A16,header,Mode18_State01_Horizontal,C,"Panorama print state 1, the horizontal panorama: Left / Right choose a slot, Up / Down change its photo (`Mode18_Pick1_Input`); A or B to state 3."
@@ -1630,15 +1631,15 @@ bank,addr,place,label,tag,text
 07,540E,header,Mode03_State02_Leave,C,"SPECIAL menu state 2: B: the main menu. A: the chosen mode, the cursor blinking 20 frames, screen off."
 07,5459,header,SpecialMenu_ReadChoice,C,"Up: choice 0, Down: choice 1 (`wYesnoV7`, no wrap), with a sound."
 07,547A,header,SpecialMenu_DrawCursor,C,SPECIAL menu: the cursor tiles.
-07,54AF,header,Mode07_ArcadeSpaceFever,C,"Mode $07, Space Fever II, the shooting game of the PLAY menu, and its game-over menu that leads to the other games (D.J., BALL, RUN!). Dispatches on `wState`."
-07,54C5,header,Mode07_State00_Init,C,"Space Fever state 0: resets the score and the wave, loads the screen and the Game Face."
-07,553B,header,Mode07_State01_Start,C,"Space Fever state 1: music $31, the field and the sprites."
-07,557C,header,Mode07_State02_Play,C,"Space Fever state 2: one frame of play: the player, the shot, the wave, the stars; hit by an enemy, state 3."
-07,5612,header,Mode07_State03_TargetMenuA,C,"Space Fever state 3: game over, the choice menu over the wave."
-07,564B,header,Mode07_State04_TargetMenuB,C,"Space Fever state 4: the choice menu: Up / Down, A goes, B leaves."
-07,5688,header,Mode07_State05_GotoDj,C,"Space Fever state 5: to D.J. (mode $1F), keeping the counters."
-07,56A6,header,Mode07_State06_GotoBall,C,Space Fever state 6: to BALL (mode $20).
-07,56C4,header,Mode07_State07_GotoRun,C,Space Fever state 7: to RUN! RUN! RUN! (mode $21).
+07,54AF,header,Mode07_ArcadeSpaceFever,C,"Mode $07, Space Fever II (PLAY): a vertical shoot-'em-up. Its first wave is the game menu: three targets, and the one shot down opens its game (enemy slot 0 BALL, 1 D.J., 2 RUN! RUN! RUN!, the third shifted while the best score is below 2,000, docs §16.4). Then waves 1-3 and a boss, in a loop. B in play blows up the ship; Start pauses (continue / quit); after a game over the same choice. Dispatches on `wState`."
+07,54C5,header,Mode07_State00_Init,C,"Space Fever state 0: score 0, wave state 0, the counters (best score) loaded, the Game Face tiles, the score drawn; fade in."
+07,553B,header,Mode07_State01_Start,C,"Space Fever state 1, a new game: the start music, the game reset, the HUD; 100 frames of stars (B leaves at once, state 8), then the choice text cleared: state 2."
+07,557C,header,Mode07_State02_Play,C,"Space Fever state 2, one frame: the ship (Left / Right), its shots, the hit flash, the wave (`SpaceFever_WaveStep`), the collisions (boss or waves) and the stars. Start (not while the boss is dying) opens the pause menu with the best score (state 4); B blows up the ship (the death jingle); when the ship's death animation ends (frame $0B; with the boss, after its own end), the game-over menu (state 3)."
+07,5612,header,Mode07_State03_TargetMenuA,C,"Space Fever state 3, the game-over menu over the frozen field: Up / Down choose continue (0) or quit (1); A on continue or Start: a new game (state 1); A on quit or B: leave (state 8)."
+07,564B,header,Mode07_State04_TargetMenuB,C,"Space Fever state 4, the pause menu: Up / Down choose continue (0) or quit (1); A on continue or Start: back to the game (state 2); A on quit: leave (state 8)."
+07,5688,header,Mode07_State05_GotoDj,C,"Space Fever state 5, the D.J. target was shot: the counters stored, mode $1F (D.J.)."
+07,56A6,header,Mode07_State06_GotoBall,C,"Space Fever state 6, the BALL target was shot: the counters stored, mode $20."
+07,56C4,header,Mode07_State07_GotoRun,C,"Space Fever state 7, the third target was shot: the counters stored, mode $21 (RUN! RUN! RUN!)."
 07,56E2,header,SpaceFever_DrawChoiceCursor,C,"Space Fever II (mode $07, the shooting game of PLAY): Sprite $60 with bob (5747/5749)."
 07,5717,header,SpaceFever_ReadChoice,C,"Space Fever II (mode $07, the shooting game of PLAY): Up/Down changes shoot_choice."
 07,5733,header,SpaceFever_MovePlayer,C,"Space Fever II (mode $07, the shooting game of PLAY): Left/Right with limits."
@@ -1650,11 +1651,11 @@ bank,addr,place,label,tag,text
 07,58D2,header,Mode07_State08_Leave,C,Space Fever state 8: back to the main menu.
 07,58ED,header,SpaceFever_ResetGame,C,"Space Fever II (mode $07, the shooting game of PLAY): Shots; enemies; score; best score copy."
 07,5967,header,SpaceFever_WaveStep,C,"Space Fever II (mode $07, the shooting game of PLAY): Rst18 over shoot_wave_state."
-07,5983,header,SpaceFever_Wave0_Init,C,"Space Fever II (mode $07, the shooting game of PLAY): Opening wave: the three game targets."
+07,5983,header,SpaceFever_Wave0_Init,C,"Wave 0, the game menu: three targets on one path (bases x $EC, $14, 0), path speed $80; the third moves to x $40 while the best score is below 2,000 (`wBestShooter` < 2000); the path decoded, no bullet, the start sound."
 07,5A0D,header,SpaceFever_ResetEnemies,C,"Space Fever II (mode $07, the shooting game of PLAY): Enemies off screen; path pos 0."
 07,5A56,header,SpaceFever_Wave0_Play,C,"Space Fever II, wave 0: one frame."
-07,5A8B,header,SpaceFever_Wave0_ReapKilled,C,"Space Fever II (mode $07, the shooting game of PLAY): Starts the death animation of a hit target."
-07,5ABC,header,SpaceFever_Wave0_CheckTargetHit,C,"Space Fever II (mode $07, the shooting game of PLAY): $D502/$D503/$D504 = $0A selects mode $20/$1F/$21 (state 6/5/7)."
+07,5A8B,header,SpaceFever_Wave0_ReapKilled,C,Wave 0: a target hit (bit 0 of its state) starts its death animation (frame 6) and scores 0 (the score drawn again) with the target sound.
+07,5ABC,header,SpaceFever_Wave0_CheckTargetHit,C,"Wave 0: when a target's death animation reaches frame $0A, its game: slot 0 BALL (state 6), slot 1 D.J. (state 5), slot 2 RUN! (state 7)."
 07,5AFA,header,SpaceFever_Wave1_Init,C,"Space Fever II, wave 1: sets it up."
 07,5C2A,header,SpaceFever_Wave1_RandomBase,C,"Space Fever II (mode $07, the shooting game of PLAY): Random base offsets and enemy reset."
 07,5C7B,header,SpaceFever_Wave1_Play,C,"Space Fever II, wave 1: one frame."
@@ -1667,12 +1668,12 @@ bank,addr,place,label,tag,text
 07,5EC1,header,SpaceFever_Wave3_Init,C,"Space Fever II, wave 3: sets it up."
 07,5FB7,header,SpaceFever_Wave3_RandomBase,C,"Space Fever II, wave 3: random start delays."
 07,600D,header,SpaceFever_Wave3_Play,C,"Space Fever II, wave 3: one frame."
-07,603B,header,SpaceFever_Wave3_ReapKilled,C,"Space Fever II (mode $07, the shooting game of PLAY): Executed in the organic runs of the core emulator."
+07,603B,header,SpaceFever_Wave3_ReapKilled,C,"Wave 3: a hit enemy starts its death animation (frame 4); slot 0, the big enemy, scores 30 (60 with the double-shot bonus), the others 5 (10), each with its sound."
 07,6093,header,SpaceFever_Boss_Init,C,"Space Fever II (mode $07, the shooting game of PLAY): Boss graphics; speed table 07:6130; music."
 07,6195,header,SpaceFever_Boss_ResetPass,C,"Space Fever II, the boss: starts a new pass."
 07,61D1,header,SpaceFever_Boss_Play,C,"Space Fever II, the boss: one frame."
-07,623D,header,SpaceFever_Boss_StartFinalPass,C,"Space Fever II (mode $07, the shooting game of PLAY): Path pos := $4500.; executed in the organic runs of the core emulator."
-07,624B,header,SpaceFever_Boss_EnemyFire,C,"Space Fever II (mode $07, the shooting game of PLAY): Executed in the organic runs of the core emulator."
+07,623D,header,SpaceFever_Boss_StartFinalPass,I,The boss: its path position set to $4500 (the final pass) and bit 0 of `wShootFinishedMask` cleared.
+07,624B,header,SpaceFever_Boss_EnemyFire,C,"The boss fires: while alive, with fewer than 3 bullets up, every 16 frames a chance of 80 / 256 of a bullet pair (`SpaceFever_FireBulletPair`)."
 07,6297,header,SpaceFever_Boss_EndA,C,"Space Fever II (mode $07, the shooting game of PLAY): State 10: boss gone; back to wave state 2 (README 16.18)."
 07,62D8,header,SpaceFever_Boss_EndB,C,"Space Fever II, the boss: the end, second part (wave state 11)."
 07,6349,header,SpaceFever_MoveEnemies,C,"Space Fever II (mode $07, the shooting game of PLAY): Steps the path of each enemy."
@@ -1683,7 +1684,7 @@ bank,addr,place,label,tag,text
 07,6483,header,SpaceFever_ClearBullets,C,Space Fever II: clears the enemy bullets.
 07,648F,header,SpaceFever_CountBullets,C,"Space Fever II (mode $07, the shooting game of PLAY): A = bullets on screen."
 07,64A0,header,SpaceFever_FireBulletPair,C,"Space Fever II (mode $07, the shooting game of PLAY): Alternates single / pair at x-16; x+16."
-07,64B9,header,SpaceFever_FireBulletAt,C,"Space Fever II (mode $07, the shooting game of PLAY): Spawns one bullet slot from enemy DE with the x offset in scratch_a ($FF8A); called twice by SpaceFever_FireBulletPair (single bullet: falls through from the toggle).; executed in the organic runs of the core emulator."
+07,64B9,header,SpaceFever_FireBulletAt,C,"Space Fever II (mode $07, the shooting game of PLAY): Spawns one bullet slot from enemy DE with the x offset in scratch_a ($FF8A); called twice by SpaceFever_FireBulletPair (single bullet: falls through from the toggle)."
 07,64F4,header,SpaceFever_DrawBullets,C,"Space Fever II (mode $07, the shooting game of PLAY): 2 px down per frame; sprite $5D."
 07,6519,header,SpaceFever_DecodePath,C,"Space Fever II (mode $07, the shooting game of PLAY): Run-length delta list to $CE00 x;y pairs (README 2.4)."
 07,6548,header,SpaceFever_Collide_Waves,C,"Space Fever II (mode $07, the shooting game of PLAY): Shots vs enemies; enemies vs player; bullets vs player/shots."
@@ -1942,8 +1943,8 @@ bank,addr,place,label,tag,text
 09,47A3,header,CommentCard_DrawDigitC,C,Comment card: one digit of the photo number.
 09,47BA,header,CommentCard_DrawOwnerName_Far,C,"The comment card (printed, bank 9): Far: tag_owner_name."
 09,47D5,header,CommentCard_DrawNumber_NonZero,C,"The comment card (printed, bank 9): Taken when some byte of the number is non-zero: draws the B bytes at HL one after the other with CommentCard_DrawHalfByte."
-09,47DD,header,CommentCard_DrawHalfByte,C,"The comment card (printed, bank 9): Executed in the organic runs of the core emulator."
-09,47F0,header,CommentCard_DrawNibble,C,"The comment card (printed, bank 9): Executed in the organic runs of the core emulator."
+09,47DD,header,CommentCard_DrawHalfByte,C,"Loads the tiles of the two digit nibbles of A (high, then low) through `CommentCard_DrawNibble`; keeps BC and HL."
+09,47F0,header,CommentCard_DrawNibble,C,Copies the 16-byte tile of digit nibble A (stored as digit + 1; 0 and 1 give the first glyph) from `Src_21_5620_CommentCard_DrawNibble` to DE.
 09,4806,header,Glyph_LoadFromCharCode,C,"Character code to glyph (bank in C): copies 32 B from HL + (A - 1) x 32 to DE (HL = font base: $4000 = the 256-slot font, $6000 = the small-kana table); advances DE via Vram_CopyFromBankAuto."
 09,4820,header,CommentEditor_SlidePanelOut,C,The comment editor (bank 9): Sound $12; WY delta table.
 09,4845,header,CommentEditor_SlidePanelIn,C,Comment editor: slides the panel in (sound $13).
@@ -2055,20 +2056,20 @@ bank,addr,place,label,tag,text
 09,5FA8,header,Kb_WriteNameChar,C,On-screen keyboard of the owner card editor (mode $08): Owner_name[kb_cursor].
 09,5FD5,header,Boot_EraseAllPrompt_Far,C,Start+Select at power-on: A erases; B boots (README 16.18).
 09,6056,header,Boot_EraseAllPrompt_Far_Validate,C,"End of the erase prompt (and the path without prompt): far-calls 02:442C Sram_ValidateAll_Far and 02:4466 Photo_RenumberVector, then Far_Call_Return (the source shows `CommentEditor_DrawTextCursor` for 02:4466 only because bank 9 has that name at the same address)."
-09,606D,header,Mode21_RunRunRun,C,"Mode $21, RUN! RUN! RUN!: three runners over 12 hurdles; pick the character, the countdown, the race, the result. Dispatches on `wState`."
+09,606D,header,Mode21_RunRunRun,C,"Mode $21, RUN! RUN! RUN! (PLAY menu): a hurdle race of the player's runner (one of three faces, the third the Game Face) against a chick and a mole, over 12 hurdles to the finish at world x $1400. A presses run (each press raises the run counter, which decays every frame), Up jumps (the height from the speed), B in the air stretches the jump; hitting a hurdle makes the runner stumble. A fourth sprite (`Run_DrawRunner3`) takes no place. Then the podium, the flag hoisted with A, the time against the record. Dispatches on `wState`."
 09,608F,header,Mode21_State00_Init,C,RUN! state 0: loads the character pick screen.
-09,6124,header,Mode21_State01_PickCharacter,C,"RUN! state 1: Left / Right pick the character, A confirms, B back."
+09,6124,header,Mode21_State01_PickCharacter,C,"RUN! state 1, the face pick: Left / Right (with repeat) choose 0-2 (`wPickCharacter21`), the runner's pose shows it; A or B start the runner's last pose; when it is over (pose $1A), A: the race (state 2), B: the main menu (mode $00)."
 09,6190,header,Mode21_PickCharacterKeys,C,The keys of the character pick.
-09,61CD,header,Mode21_State02_RaceSceneInit,C,RUN! state 2: loads the race scene and the counters.
-09,6272,header,Mode21_State03_RaceSetup,C,RUN! state 3: clears the race state ($D000-$D047).
-09,6287,header,Mode21_State04_Countdown,C,"RUN! state 4: the countdown, then the race counter + 1."
-09,62D0,header,Run_PlaceRunner0,C,"RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D000/$D001 is not 0; when it is 0 it decrements C and, if the speed $D002 is non-zero, stops the runner (speed := 0, animation counter $D00A and $D00C := 0, pose $D009 := 5, $D00B := $0D), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)."
-09,62F3,header,Run_PlaceRunner1,C,"RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D00E/$D00F is not 0; when it is 0 it decrements C and, if the speed $D010 is non-zero, stops the runner (speed := 0, $D015 and $D00C := 0, pose $D014 := 4, $D00B := $0F), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)."
-09,6316,header,Run_PlaceRunner2,C,"RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D017/$D018 is not 0; when it is 0 it decrements C and, if the speed $D019 is non-zero, stops the runner (speed := 0, $D01E := 0, pose $D01D := 5), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)."
-09,6331,header,Run_PlaceRunner3,C,"RUN! RUN! RUN! (mode $21): Line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D024/$D025 is not 0; when it is 0 it decrements C and, if the speed $D026 is non-zero, stops the runner (speed := 0), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C) This is the fourth runner (drawn by Run_DrawRunner3, meta $34), not an unused slot."
-09,6344,header,Mode21_State05_ReadySteadyGo,C,"RUN! state 5: READY, STEADY, GO."
-09,63D2,header,Mode21_State06_RaceLoop,C,RUN! state 6: the race; Start leaves.
-09,6426,header,Mode21_State07_RaceEnd,C,RUN! state 7: the end of the race; a runner without a place gets 3rd.
+09,61CD,header,Mode21_State02_RaceSceneInit,C,"RUN! state 2: the race screen: three scroll bands (STAT splits at lines 8 and $5B, handler 7), the counters (the record) loaded, the Game Face tiles, the runner's graphics; the race-scene music; fade in."
+09,6272,header,Mode21_State03_RaceSetup,C,"RUN! state 3: the race state (`wRunState`, 72 bytes) set from `Run_InitialStateTbl`, the runners drawn once."
+09,6287,header,Mode21_State04_Countdown,C,"RUN! state 4, the line-up (not a countdown: that is state 5): the four runners walk in from the left to x 0; each one there stops (`Run_PlaceRunner0`-`3`); when all are placed and the player's runner stands (pose $0D), the countdown music, the start flags cleared, the race counter + 1; state 5."
+09,62D0,header,Run_PlaceRunner0,C,"Line-up of the player's runner: at x 0 it counts as placed (C - 1); the first time, it stops (speed 0) and stands (pose 5, state $0D)."
+09,62F3,header,Run_PlaceRunner1,C,Line-up of the chick: at x 0 it counts as placed (C - 1); the first time it stops (state 4).
+09,6316,header,Run_PlaceRunner2,C,Line-up of the mole: at x 0 it counts as placed (C - 1); the first time it stops (state 5).
+09,6331,header,Run_PlaceRunner3,C,Line-up of the fourth sprite: at x 0 it counts as placed (C - 1) and stops.
+09,6344,header,Mode21_State05_ReadySteadyGo,C,"RUN! state 5, the start signal (`Run_DrawPodiumBanner`, steps 0-$0C): a key before step 7 is a false start (`wRunStartDash` $FF, no dash); the first key at steps 7-8 earns the dash (run counter $33, step 3 at the go); at step $0C the runners set off, the start music; state 6."
+09,63D2,header,Mode21_State06_RaceLoop,C,"RUN! state 6, one frame of the race: the timer (until the player has a place), the three runners' logic, the hurdles, the moves, the camera, the drawing. Start leaves to the face pick (state $0E). When the player finishes: the record compared, the finish music, state 7."
+09,6426,header,Mode21_State07_RaceEnd,C,"RUN! state 7, after the player's finish: the keys are replaced (A every 16 frames) so the runner jogs on; past x $1580, once two runners are placed, any runner without a place gets third; screen off, the result (state $0B)."
 09,64B2,header,Mode21_State08_Unused,C,RUN! state 8: never selected (to state 3).
 09,64B8,header,Mode21_State09_Unused,C,RUN! state 9: never selected (to state 3).
 09,64BE,header,Mode21_State0A_Unused,C,RUN! state $0A: never selected (to state 6).
@@ -2084,10 +2085,10 @@ bank,addr,place,label,tag,text
 09,673F,header,Mode21_State0E_Leave,C,RUN! state $0E: back to state 0.
 09,6755,header,Run_ClearRaceState,C,RUN! RUN! RUN! (mode $21): Copies 72 B from 09:66E1 to $D000.
 09,67AC,header,Run_UpdatePlayer,C,"RUN!: the player's runner: speed, jumps, frames."
-09,67C2,header,Run_StumbleTick,C,RUN! RUN! RUN! (mode $21): D044 counts down.
-09,67D4,header,Run_PlayerRun,C,RUN! RUN! RUN! (mode $21): A key = one step; counter D003.
-09,6848,header,Run_PlayerJump,C,RUN! RUN! RUN! (mode $21): Up = jump; sound $35.
-09,68B3,header,Run_PlayerAirB,C,RUN! RUN! RUN! (mode $21): B in the air raises D007.
+09,67C2,header,Run_StumbleTick,C,"After a hurdle hit: the stumble counter counts down, holding the run counter at its value and ignoring A."
+09,67D4,header,Run_PlayerRun,C,On the ground: each A press raises the run counter by `Run_SpeedStepTbl` [counter] (smaller steps as it grows) and sets the step size from the speed level (Run_PlayerRun_Tbl67BE (Japanese ROM)); without A (and without Up) the counter falls by one a frame.
+09,6848,header,Run_PlayerJump,C,"On the ground, Up jumps: sound, the height from Run_PlayerJump_Tbl67FC (Japanese ROM) [run counter], the air index from half the counter, pose $0C."
+09,68B3,header,Run_PlayerAirB,C,In the air: each B press raises the air index by Run_PlayerAirB_Tbl685A (Japanese ROM) [index] (a longer jump); without B it falls by 2 a frame.
 09,68FD,header,Run_PlayerSpeedFromCounter,C,RUN!: the player's speed level from the key counter.
 09,697D,header,Run_PlayerFrameFromSpeed,C,"RUN! RUN! RUN! (mode $21): Swaps the run frame of $D00B with the counter $D003: below $2F a frame 9 becomes 6, from $2F a frame 4 becomes $0B (C)."
 09,6999,header,Run_PlayerLanding,C,"RUN! RUN! RUN! (mode $21): Landing logic of the jump, for the state $D009 (bit 7 ignored) >= $0C (it sets the tick step $D004 := 1): in state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl696E[$D007] from the height $D005 (floor 0) and when the height is below $10 clears $D00A and sets the state $10; in state $12 it clears the height and takes $20 off the run counter $D003 (floor 0) (C)."

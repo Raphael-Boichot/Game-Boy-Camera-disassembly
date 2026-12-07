@@ -25,8 +25,7 @@ Gfx_14_4000_Mode0E_ExchangeAlt_Tiles::
 ; bytes into a tile; the display tracker sees the bytes reach the screen only as that reducer's thumbnail. Re-
 ; checked 2026-10-18: the visible 20 x 18 cells of map 23:5CC0 use 160 distinct ids from 85 to 244 (270 cells),
 ; all inside this span (tile 85 starts at 14:4550), so the span is the tail of the 14:4000 tile set that the map
-; indexes (I, like 14:4000; the screen itself was identified by eye).; read in the organic runs of the core
-; emulator.
+; indexes (I, like 14:4000; the screen itself was identified by eye).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

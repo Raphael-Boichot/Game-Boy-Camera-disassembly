@@ -286,7 +286,7 @@ Gfx_17_4B90_Mode0E_State04_PickDone::
 ; ================================================================================================================
 ; Gfx_17_4BE0_Shoot_DrawTimerMinutes
 ; Far pointer loaded by Shoot_DrawTimerMinutes (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 16 from
-; the nearby ld bc.; read in the organic runs of the core emulator.
+; the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -468,7 +468,7 @@ Src_17_7900_Player_CopyDigitTile::
 
 ; ================================================================================================================
 ; Sheet_MenusAnimationTitle_17_6800_Part7940
-; Spriter's Resource sheet "Menus - Animation Title", 418 tiles.; read in the organic runs of the core emulator.
+; Spriter's Resource sheet "Menus - Animation Title", 418 tiles.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

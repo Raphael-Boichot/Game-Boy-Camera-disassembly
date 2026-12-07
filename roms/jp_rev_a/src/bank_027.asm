@@ -586,7 +586,7 @@ Map_27_7870_Mode12_State1A_ClearDialogOpen::
 
 ; ================================================================================================================
 ; Map_27_7990_Mode1F_State08_EditPagesSetup
-; Copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup .; read in the organic runs of the core emulator.
+; Copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup .
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

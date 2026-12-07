@@ -208,7 +208,8 @@ DjTitle_DrawMenu1::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite
-; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
+; D.J. start menu 1: the picture of the tune source at (x $6C, y $30): meta-sprite $58 + 2 x source, its second
+; frame every 4 frames (a two-frame animation).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
 ; Calls: Oam_AddMeta_B02_6F16
@@ -304,8 +305,8 @@ jr_005_4154:
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformer
-; D.J. editor (mode $1F), the start menus: Performer sprite from start_menu_performer_character.; executed in the
-; organic runs of the core emulator.
+; D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $8E, y $34): meta-sprite $63 +
+; set.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
 ; Calls: Oam_AddMeta_B02_6F16
@@ -417,8 +418,7 @@ DjTitle_DrawMenu2::
 
 ; ================================================================================================================
 ; DjTitle_DrawFrame2
-; D.J. editor (mode $1F), the start menus: Two sprites $6E / $6F.; executed in the organic runs of the core
-; emulator.
+; D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6E, $6F at x $58, y $46 / $4E).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F16
@@ -497,7 +497,7 @@ DjTitle_DrawArrowDown2::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite2
-; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
+; D.J. start menu 2: the source picture, still (meta-sprite $58 + 2 x source).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F16
@@ -518,7 +518,7 @@ DjTitle_DrawSourceSprite2::
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformer2
-; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
+; D.J. start menu 2: the performer of the current set (meta-sprite $63 + set), as on menu 1.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F16
@@ -729,7 +729,7 @@ DjTitle_DrawMenu3::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite3
-; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
+; D.J. start menu 3: the source picture, still (meta-sprite $58 + 2 x source).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F16
@@ -750,7 +750,8 @@ DjTitle_DrawSourceSprite3::
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformerBlink
-; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
+; D.J. start menu 3: the performer being chosen, blinking: meta-sprite $63 + set and $62 (the empty frame) every
+; other 4 frames. (I)
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F16
@@ -838,7 +839,8 @@ DjTitle_DrawArrowRight3::
 
 ; ================================================================================================================
 ; DjTitle_DrawFrame3
-; D.J. editor (mode $1F), the start menus: Executed in the organic runs of the core emulator.
+; D.J. start menu 3: the song-number frame (meta-sprites $6E, $6F), only when the source is the factory songs
+; (source 0).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F16
@@ -1972,8 +1974,8 @@ DjEd_DrawNoteStepCursor::
 
 ; ================================================================================================================
 ; DjEd_ColumnVisible
-; D.J. editor (mode $1F): Tests whether a column is inside the scrolled window.; executed in the organic runs of
-; the core emulator.
+; Keeps the note column at [HL] on screen: when its x minus the scroll `hScxBand1` is below $18 or from $60, the
+; scroll moves (within 0-$90) so that it sits at $18 or $60; returns its screen x in B.
 ; -- cross-references, generated from the code --
 ; Called by: DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor
 ; Takes the address of: hScxBand1
@@ -2035,7 +2037,8 @@ jr_005_4ac7:
 
 ; ================================================================================================================
 ; DjEd_DrawNoteMarker
-; D.J. editor (mode $1F): Executed in the organic runs of the core emulator.
+; The marker under note step A of the grid: x = 8 A + $1C, y $57, through the blink tail with the table offset
+; $0F.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_DrawCursor, DjS1_Field09_DrawCursor, DjS2_Field07_DrawCursor
 ; ================================================================================================================
@@ -2634,7 +2637,9 @@ DjPerf_AnimateControlCursor_Tbl4DCA::
 
 ; ================================================================================================================
 ; DjPerf_UpdatePose
-; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
+; The performer's pose: while the tiles shown (`wPerformerTilesShown`) are below $E9, pose 1, or pose 2 for
+; $DF-$E2; from $E9 the beat accumulator (+ `wTickFlag`, modulo 8) picks the pose from DjPerf_UpdatePose_Tbl4E80
+; (Japanese ROM) [accumulator / 2]. (I)
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerformerTilesShown, wTickFlag
@@ -2697,7 +2702,8 @@ DjPerf_UpdatePose_Tbl4E2A::
 
 ; ================================================================================================================
 ; DjPerf_ScrollPerformer
-; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
+; Scrolls the performer's bands by pose: `hScxBand1` and `hScyBand2` from DjPerf_ScrollPerformer_Tbl4E97 (Japanese
+; ROM) [pose].
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerformerPose
@@ -2736,7 +2742,9 @@ DjPerf_ScrollPerformer_Tbl4E41::
 
 ; ================================================================================================================
 ; DjPerf_StepBeatPhase
-; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
+; The bounce of the performer: the bounce counter from the pose; script 8 forces frame group 2; else, while the
+; NOISE channel plays, the noise note of the current step (modulo 6, 0 keeping the last) sets the beat phase, and
+; the frame group comes from DjPerf_StepBeatPhase_Tbl4EF8 (Japanese ROM) [2 phase + pose parity]. (I)
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wNoisePlayStep, wPerfChannelState, wPerformerBeatPhase, wPerformerBounceCounter, wPerformerPose,
@@ -2836,7 +2844,8 @@ DjPerf_StepBeatPhase_Tbl4EA2::
 
 ; ================================================================================================================
 ; DjPerf_BounceOffset
-; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
+; The performer's vertical bounce: `hScyBand1` = bounce counter + DjPerf_BounceOffset_Tbl4F15 (Japanese ROM)
+; [frame group].
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerformerBounceCounter, wPerformerFrameGroup
@@ -3475,7 +3484,9 @@ jr_005_510b:
 
 ; ================================================================================================================
 ; DjPerf_AnimateSpeakerBlink
-; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
+; The speaker animation of the performance screen: while sound is on and channel 1's volume (NR12) is not 0, the
+; animation of DjPerf_AnimateSpeakerBlink_Tbl51B5 (Japanese ROM), else that of DjPerf_AnimateSpeakerBlink_Tbl51BF
+; (Japanese ROM); switching mirrors the frame (frame = $35 - frame) to keep its phase.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites
 ; Calls: DjPerf_Animator
@@ -3661,7 +3672,7 @@ jr_005_5202:
 
 ; ================================================================================================================
 ; DjPerf_CopyEqualiserRow
-; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
+; Copies 4 bytes from HL to DE (only E is incremented: the destination stays in one page).
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Equaliser
 ; ================================================================================================================
@@ -3820,7 +3831,7 @@ DjPerf_DrawTempoNeedle::
 
 ; ================================================================================================================
 ; DjPerf_DrawSpeakingIcon
-; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
+; Meta-sprite $D2 at y $71, x $48 or $54 by `wPerformerSpeakingIcon`.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -4756,7 +4767,8 @@ jr_005_56b6:
 
 ; ================================================================================================================
 ; DjPerf_ToggleBlink
-; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
+; For an indicator value A: 0-1 as they are; 2 and more blink (the flag at HL flipped each call, showing A or 4);
+; DE = DjPerf_ToggleBlink_Tbl576B (Japanese ROM) + 3 x the shown value.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State
 ; Reads: hScratchA
@@ -4810,7 +4822,7 @@ DjPerf_ToggleBlink_Tbl5715::
 
 ; ================================================================================================================
 ; DjPerf_Write2Tiles
-; D.J. editor (mode $1F), the performance screen: Executed in the organic runs of the core emulator.
+; Writes the 3 bytes at DE to VRAM from HL (`Vram_WriteByteSafe`), despite the name.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State
 ; Calls: Vram_WriteByteSafe
@@ -5107,8 +5119,8 @@ jr_005_5827:
 
 ; ================================================================================================================
 ; DjPanel_WaitLine
-; D.J. editor (mode $1F), the save / quit panels: Waits for LY to pass the window line.; executed in the organic
-; runs of the core emulator.
+; With the window on screen (WY - 1 below $90): waits for that line and its HBlank, then turns the sprites off
+; (LCDC bit 1), so no sprite shows over the panel; the frame's start turns them on again. (I)
 ; -- cross-references, generated from the code --
 ; Called by: DjPanel_SlideIn, DjPanel_SlideOut, Mode1F_State05_Performance, Mode1F_State06_SavePanel
 ; ================================================================================================================
@@ -7755,7 +7767,9 @@ DjTitle_PickGraphicsBank_Tbl622B::
 
 ; ================================================================================================================
 ; DjEd_SetFieldCursor
-; D.J. editor (mode $1F): Executed in the organic runs of the core emulator.
+; Despite the name, loads a preset tune: entry A of DjEd_SetFieldCursor_Tbl62A3 (Japanese ROM) (far pointers; 0
+; the blank tune at 29:6000, 1-4 the four factory songs) copied, $59 bytes, to `wSettingsPreset` and unpacked
+; (`Dj_LoadTune_FromDE_Far`). Called by start menu 3: source 0 with song + 1, source 1 with 0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State03_MenuPerformer
 ; Calls: Dj_LoadTune_FromDE_Far, Mem_CopyFromBank
@@ -9431,7 +9445,8 @@ DjS1_Field0B_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_DrawValueRow
-; D.J. editor (mode $1F), SOUND II page: Executed in the organic runs of the core emulator.
+; Called by the SOUND I page (state 9), despite the S2 prefix: the play cursor at `wSound1PlayStep`, and the loop
+; bar unless the SOUND I field cursor is on fields 9-$0B.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State09_PageSound1
 ; Calls: DjEd_DrawLoopBar, DjEd_StepAndDrawPlayCursor
@@ -10968,7 +10983,8 @@ jr_005_6f5a:
 
 ; ================================================================================================================
 ; DjS2_WaveGraphColumn
-; D.J. editor (mode $1F), SOUND II page: Executed in the organic runs of the core emulator.
+; One column of the wave graph: HL = `wLevelTileStaging` + 1 + the tile offset from bits 2-4 of C, then 15 rows
+; drawn. (I)
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field01_Edit, DjS2_WaveRedrawColumns
 ; Takes the address of: wLevelTileStaging
@@ -12236,8 +12252,11 @@ DjNs_DrawPlayCursor::
 
 ; ================================================================================================================
 ; Mode20_Ball
-; Mode $20, BALL (a juggling game of the PLAY menu): the menu, the game with its demo, pause and game over, the
-; result. Dispatches on `wState`.
+; Mode $20, BALL (PLAY menu; also MAGIC > GAME FACE): a juggling game in the manner of the Game & Watch Ball.
+; Three balls on arcs of 8, 10 and 12 steps between the juggler's hands; the juggler stands in one of three places
+; (Left or B, Right or A) and each catch sends the ball back for a point; a ball that reaches the end of its arc
+; falls and ends the game. The menu picks the music (2) and the face (3, the third the Game Face). Dispatches on
+; `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -12273,7 +12292,8 @@ Mode20_StateTable::
 
 ; ================================================================================================================
 ; Mode20_State00_MenuInit
-; BALL state 0: the character and music menu.
+; BALL state 0, the menu: loads the Game Face tiles; with a Game Face stored, the face choice starts on it
+; (`wPickCharacter` 2); the menu music; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawMenuBall, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn
 ; Reads: wGamefacePresent
@@ -12319,7 +12339,8 @@ jr_005_74ed:
 
 ; ================================================================================================================
 ; Mode20_State01_Menu
-; BALL state 1: the menu.
+; BALL state 1, the menu: the rows and their choices (`Ball_MenuInput`), the cursor, the animations; A: the choice
+; blinks, the caller is kept in `wMode20Caller`, on to the game (state 2); B: the main menu (mode $00).
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawMenuBall, Ball_MenuAnimA, Ball_MenuAnimate, Ball_MenuBlinkSelection, Ball_MenuDrawCursor,
 ;     Ball_MenuInput
@@ -12366,7 +12387,8 @@ jr_005_7574:
 
 ; ================================================================================================================
 ; Ball_MenuInput
-; BALL menu: the keys.
+; Up / Down pick row 0 (music, `wPickMusic` 0-1) or row 1 (face, `wPickCharacter` 0-2: the limit is row + 1), the
+; row redrawn; Left / Right step the row's value, no wrap.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State01_Menu
 ; Calls: Ball_MenuLoadRow
@@ -12434,7 +12456,8 @@ jr_005_75d2:
 
 ; ================================================================================================================
 ; Ball_MenuDrawCursor
-; BALL menu: the cursor.
+; The menu cursor (meta-sprite $8E) at the place of row r, choice v from Ball_MenuDrawCursor_Tbl762B (Japanese
+; ROM) [3 r + v], shown 8 frames of 16.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State01_Menu
 ; Calls: Oam_AddMeta_B02_52BD
@@ -12821,7 +12844,8 @@ jr_005_770f:
 
 ; ================================================================================================================
 ; Ball_MenuLoadRow
-; BALL (mode $20): Executed in the organic runs of the core emulator.
+; The BALL menu's lower panel for the row: row 0 (music) `Map_24_4480_Ball_MenuLoadRow_Part4500`, row 1 (face)
+; `Map_24_46C0_Ball_MenuLoadRow`, 256 bytes to `$9880`.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_MenuInput
 ; Calls: Vram_CopyFromBank
@@ -12846,7 +12870,9 @@ jr_005_773c:
 
 ; ================================================================================================================
 ; Mode20_State02_GameSetup
-; BALL state 2: loads the game screen, the character and the counters.
+; BALL state 2: the game screen: the counters (best score) loaded, the Game Face tiles, the chosen face's
+; graphics, three scroll bands (a STAT split at line $27, handler 5) for the juggler's background and pose; the
+; HUD.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud, Ball_LoadCharacterGfx, Counters_Load_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank
 ; Writes: hFarcallAArg, hLcdcShadow, hLycShadowSplit1, hScxBand1, hScxBand2, hScxShadow, hScyBand1, hScyBand2 (+ 4
@@ -12898,7 +12924,8 @@ Mode20_State02_GameSetup::
 
 ; ================================================================================================================
 ; Mode20_State03_GameStart
-; BALL state 3: resets the game and draws the score.
+; BALL state 3, a new game: the chosen music (Mode20_State03_GameStart_Tbl781B (Japanese ROM)), the game reset,
+; score 0, the face's first pose; fade in; state 4.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud, Ball_DrawScore, Ball_LoadGfx8D80, Ball_ResetGame, Pal_FadeIn, Snd_PlayFromList
 ; Reads: wPickMusic
@@ -12936,7 +12963,9 @@ Mode20_State03_GameStart_Tbl77F2::
 
 ; ================================================================================================================
 ; Mode20_State04_Play
-; BALL state 4: one frame of play: animation, collisions, drawing.
+; BALL state 4, one frame of the game: the balls step (`Ball_StepObjects`), the juggler moves
+; (`Ball_PlayerInput`), animation, scroll bands, the balls drawn, the catches (`Ball_Collide`). Start: 10 frames,
+; music off, the pause (state 7).
 ; -- cross-references, generated from the code --
 ; Calls: Ball_Animate, Ball_Collide, Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer, Ball_PlayerInput,
 ;     Ball_PoseScroll, Ball_ScrollBg (+ 2 more)
@@ -12969,7 +12998,8 @@ Mode20_State04_Play::
 
 ; ================================================================================================================
 ; Mode20_State05_PlayDemo
-; BALL state 5: the demo, with the input of the autopilot.
+; BALL state 5, the demo after a game over: the same frame with the autopilot's keys (`Ball_DemoInput`); any key
+; starts a new game (state 3).
 ; -- cross-references, generated from the code --
 ; Calls: Ball_Animate, Ball_Collide, Ball_DemoInput, Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer,
 ;     Ball_PlayerInput, Ball_PoseScroll (+ 3 more)
@@ -13011,7 +13041,9 @@ jr_005_7863:
 
 ; ================================================================================================================
 ; Mode20_State06_GameOver
-; BALL state 6: game over, the blinking text and its time-out.
+; BALL state 6, game over: the palettes blink (6 flips), then the game-over music and the face's last pose; after
+; a 120-frame time-out any key goes to the result screen (state 9); left alone, 8 x 256 frames later, the demo
+; (state 5) with a fresh game.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer, Ball_DrawScore, Ball_FlipPalettes, Ball_LoadGfx8D80,
 ;     Ball_ResetGame
@@ -13083,7 +13115,7 @@ jr_005_78ba:
 
 ; ================================================================================================================
 ; Mode20_State07_Pause
-; BALL state 7: pause.
+; BALL state 7, the pause: the pause text; A or Start resume (the music again, state 4); B leaves (state 8).
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud, Ball_DrawPauseText, Ball_DrawPlayer, Snd_PlayFromList, Wait_Frames
 ; Reads: hKeysNew, wPickMusic
@@ -13142,7 +13174,8 @@ Ball_DrawPauseText::
 
 ; ================================================================================================================
 ; Mode20_State08_Leave
-; BALL state 8: leaves.
+; BALL state 8: screen off; opened from MAGIC, back to mode $16 with state 1 (the value of `STATE_20_MENU`,
+; MAGIC's redraw state); else the BALL menu (state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud
 ; Reads: wMode20Caller
@@ -13171,7 +13204,7 @@ jr_005_7945:
 
 ; ================================================================================================================
 ; Mode20_State09_ResultInit
-; BALL state 9: the result screen.
+; BALL state 9: the result screen (score and best), fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
@@ -13200,7 +13233,7 @@ Mode20_State09_ResultInit::
 
 ; ================================================================================================================
 ; Mode20_State0A_ResultKeys
-; BALL state $0A: the result screen's keys.
+; BALL state $0A: A or B (kept in `wAbResult`, with its sound): state $0B.
 ; -- cross-references, generated from the code --
 ; Reads: hKeysNew
 ; Writes: wAbResult
@@ -13230,7 +13263,7 @@ jr_005_79a6:
 
 ; ================================================================================================================
 ; Mode20_State0B_ResultLeave
-; BALL state $0B: leaves the result screen.
+; BALL state $0B: A: another game (state 2); B: as state 8, MAGIC or the BALL menu.
 ; -- cross-references, generated from the code --
 ; Reads: wAbResult, wMode20Caller
 ; Writes: wMode
@@ -13266,7 +13299,8 @@ jr_005_79db:
 
 ; ================================================================================================================
 ; Ball_ResetGame
-; BALL (mode $20): Score; positions; directions; speed.
+; A new game: score 0, ball 0 at step 0 going up (+1), ball 1 at step 9 going down (-1), ball 2 at 0 going up; the
+; juggler in place 1 (middle); speed accumulator 0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State03_GameStart, Mode20_State06_GameOver
 ; Writes: wBallBlinkCounter, wBallBlinkPhase, wBallDir, wBallNextIndex, wBallPlayerPos, wBallPos, wBallPose,
@@ -13299,7 +13333,7 @@ Ball_ResetGame::
 
 ; ================================================================================================================
 ; Ball_PlayerInput
-; BALL: moves the player with the keys.
+; Left or B moves the juggler one place left, Right or A one place right (places 0-2), with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Reads: wBallPlayerPos
@@ -13486,7 +13520,12 @@ Ball_PoseScroll_Tbl7AA4::
 
 ; ================================================================================================================
 ; Ball_StepObjects
-; BALL (mode $20): Speed table 05:7B6D; objects 0..2; bounce / miss; end of game.
+; The balls' clock: a 16-bit speed from the score is added to `wBallSpeedAcc`; on a carry one ball moves (round
+; robin `wBallNextIndex`, its tick sound $20 + ball). The speed: score 0-4 the first entry of
+; Ball_StepObjects_Tbl7B6D (Japanese ROM), then Ball_StepObjects_Tbl7B6F (Japanese ROM) [10 x hundreds + tens] up
+; to entry 39 (score 399), and from 400 on, entry 40 + tens digit, so the speed comes back each hundred. The ball
+; steps by its direction; reaching -1 or the end of its arc (8, 10, 12, Ball_StepObjects_Tbl7BD3 (Japanese ROM))
+; is a fall: game over (best score stored, blink and time-outs set).
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Calls: Ball_StoreBest, Snd_Sfx1
@@ -13677,7 +13716,8 @@ Ball_DrawObjects::
 
 ; ================================================================================================================
 ; Ball_DrawObject
-; BALL: draws one ball, blinking when it is about to fall.
+; One ball at the {y, x} of its step in the table at HL (step - 1 entry first, for the fall at -1): meta-sprite
+; $B0 in flight; a fallen ball (y entry with bit 7) as $BC.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_DrawObjects
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -13703,7 +13743,7 @@ Ball_DrawObject::
 
 
 jr_005_7bee:
-    ld a, [wBallBlinkPhase]                       ; $7BEE
+    ld a, [wBallBlinkPhase]                       ; $7BEE  The blink phase read here is overwritten by the next load: the fallen ball does not blink; the phase still flips every 18 frames.
     ld a, $bc                                     ; $7BF1
     call Oam_AddMeta_B01_5D2B                     ; $7BF3
     ld a, [wBallBlinkCounter]                     ; $7BF6
@@ -13769,7 +13809,9 @@ Ball_DrawObjects_Tbl7C37::
 
 ; ================================================================================================================
 ; Ball_Collide
-; BALL: the collisions of the balls with the player; a catch scores a point.
+; The catches: in place 0 the juggler's hands meet ball 0 at step 7 and ball 2 at step 0; in place 1 ball 1 at
+; steps 9 and 0; in place 2 ball 2 at step 11 and ball 0 at step 0. A ball arriving there (not already turned)
+; turns back, a point (`Ball_AddPoint`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Calls: Ball_AddPoint
@@ -13889,7 +13931,8 @@ jr_005_7cd6:
 
 ; ================================================================================================================
 ; Ball_Animate
-; BALL: the player's animation and idle poses.
+; The juggler's pose: idle for 70 frames or more, it follows the ball clock; a key pressed within 10 frames of the
+; last gives pose 2, within 60 frames the clock's pose 1-2. (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Reads: hKeysNew, wBallAnimTick, wBallIdleFrames
@@ -14086,7 +14129,9 @@ Ball_FlipPalettes::
 
 ; ================================================================================================================
 ; Ball_DemoInput
-; BALL: the autopilot of the demo.
+; The demo's autopilot (every other frame, keys replaced): for the ball that moves next, when it is one step from
+; a hand (step 1 going down, or one before its far end going up), the key that brings the juggler to the right
+; place; already there, it waits a frame (`Ball_DemoInput_SetHoldoff`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State05_PlayDemo
 ; Reads: hFrameCounter, wBallDir, wBallNextIndex, wBallPlayerPos, wBallPos, wDemoInputHoldoff

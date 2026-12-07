@@ -3672,7 +3672,7 @@ jr_002_4f5a:
 
 ; ================================================================================================================
 ; Dj_LoadTune_FromDE_Far
-; D.J. editor (mode $1F): HL = DE then loads the D.J. tune.; executed in the organic runs of the core emulator.
+; D.J. editor (mode $1F): HL = DE then loads the D.J. tune.
 ; -- cross-references, generated from the code --
 ; Called by: DjEd_SetFieldCursor
 ; ================================================================================================================
@@ -3761,7 +3761,7 @@ jr_002_4f81:
 
 ; ================================================================================================================
 ; Dj_UnpackDutyLength
-; D.J. editor (mode $1F): Inverse of 4B1E.; executed in the organic runs of the core emulator.
+; D.J. editor (mode $1F): Inverse of 4B1E.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3782,7 +3782,7 @@ Dj_UnpackDutyLength::
 
 ; ================================================================================================================
 ; Dj_UnpackEnvelope
-; D.J. editor (mode $1F): Inverse of 4B2B.; executed in the organic runs of the core emulator.
+; D.J. editor (mode $1F): Inverse of 4B2B.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3808,7 +3808,7 @@ Dj_UnpackEnvelope::
 
 ; ================================================================================================================
 ; Dj_UnpackModulation
-; D.J. editor (mode $1F): Inverse of 4B40.; executed in the organic runs of the core emulator.
+; D.J. editor (mode $1F): Inverse of 4B40.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3839,7 +3839,7 @@ Dj_UnpackModulation::
 
 ; ================================================================================================================
 ; Dj_CopyNotesOut
-; D.J. editor (mode $1F): Copies 16 note bytes.; executed in the organic runs of the core emulator.
+; D.J. editor (mode $1F): Copies 16 note bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3861,7 +3861,7 @@ jr_002_503a:
 
 ; ================================================================================================================
 ; Dj_UnpackStereoCodes
-; D.J. editor (mode $1F): Inverse of 4B64.; executed in the organic runs of the core emulator.
+; D.J. editor (mode $1F): Inverse of 4B64.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3901,7 +3901,7 @@ jr_002_5043:
 
 ; ================================================================================================================
 ; Dj_UnpackWave
-; D.J. editor (mode $1F): Inverse of 4B8B.; executed in the organic runs of the core emulator.
+; D.J. editor (mode $1F): Inverse of 4B8B.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3929,7 +3929,7 @@ jr_002_5067:
 
 ; ================================================================================================================
 ; Dj_UnpackNoiseBits
-; D.J. editor (mode $1F): Inverse of 4B9E.; executed in the organic runs of the core emulator.
+; D.J. editor (mode $1F): Inverse of 4B9E.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================

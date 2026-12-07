@@ -69,7 +69,7 @@ Map_23_49E0_Mode13_State02_Start::
 ; ================================================================================================================
 ; Map_23_4B00_Mode13_State02_Start
 ; Far pointer loaded by Mode13_State02_Start (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 96 from
-; the nearby ld bc.; read in the organic runs of the core emulator.
+; the nearby ld bc.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -112,7 +112,7 @@ Gfx_23_50C0_Mode16_State08_StartShoot::
 
 ; ================================================================================================================
 ; Gfx_23_5350_Mode16_State08_StartShoot
-; Copied to VRAM/WRAM by Mode16_State08_StartShoot .; read in the organic runs of the core emulator.
+; Copied to VRAM/WRAM by Mode16_State08_StartShoot .
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

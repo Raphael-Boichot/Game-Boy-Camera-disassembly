@@ -4691,7 +4691,8 @@ jr_006_58ef:
 
 ; ================================================================================================================
 ; Compose_DrawJitter
-; COMPOSE (mode $17): Executed in the organic runs of the core emulator.
+; COMPOSE's save question: the jittering sprites $38 and $39 (x $79, y $7C / $8D, each moving one pixel at random
+; every other frame), as `Shoot_DrawSaveQuestionJitter` of the shooting.
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result
 ; Calls: Oam_AddMeta_B01_5D2B, Rng_Next

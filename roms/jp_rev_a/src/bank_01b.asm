@@ -103,7 +103,7 @@ Gfx_1B_6E80_Run_DrawTimerDigitB::
 
 ; ================================================================================================================
 ; Gfx_1B_6FC0_Mode21_State05_ReadySteadyGo
-; Copied to VRAM/WRAM by Mode21_State05_ReadySteadyGo .; read in the organic runs of the core emulator.
+; Copied to VRAM/WRAM by Mode21_State05_ReadySteadyGo .
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
