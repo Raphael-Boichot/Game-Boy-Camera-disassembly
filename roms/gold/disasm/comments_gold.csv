@@ -310,6 +310,10 @@ bank,addr,place,label,tag,text
 00,1E3A,header,Sgb_Probe_Found,C,"SGB found: MLT_REQ back to one player, carry set."
 00,1E47,header,Sgb_SendVramTransfer,C,"Super Game Boy *_TRN command: copies the $1000 bytes that follow the 16-byte packet (bank A, HL) to VRAM $8800-$97FF, shows them as the 256 tiles ($80-$FF, then $00-$7F in the $8800 addressing) on 20 x 13 map cells with the normal palette, waits 5 frames, sends the packet (the SGB reads the screen), waits 6 frames, then restores BGP and LCDC from their shadows."
 00,1E9F,header,Sgb_SendInitSequence,C,"Super Game Boy set-up at power-on (only with an SGB): after 120 frames, freezes the SGB screen, sends the 8 DATA_SND packets of the standard OBJ patch (docs/16 §16.25), PAL_TRN, ATTR_TRN, PAL_SET (palette 16), and the border: CHR_TRN of tiles 0-127 and 128-255, then PCT_TRN; 4 frames between steps. The screen stays frozen until `Sgb_MaskCancel`."
+00,1E9F,step,Sgb_SendInitSequence,C,"Only with an SGB: 120 frames, then the screen frozen."
+00,1EAC,step,Sgb_SendInitSequence,C,"The 8 DATA_SND packets ($10 bytes apart), 4 frames after each."
+00,1F1C,step,Sgb_SendInitSequence,C,"The palettes (PAL_TRN), the attributes (ATTR_TRN), PAL_SET."
+00,1F46,step,Sgb_SendInitSequence,C,"The border: its tiles in two halves (CHR_TRN), its map and palettes (PCT_TRN)."
 00,1F6B,header,Sgb_MaskFreeze,C,"Super Game Boy: MASK_EN 1 (freeze the picture) once, if an SGB is present and the mask is not already on; sets `hSgbMaskActive`."
 00,1F86,header,Sgb_MaskCancel,C,"Super Game Boy: after 2 frames, MASK_EN 0 (show the Game Boy screen again) if the freeze is on; clears `hSgbMaskActive`. Called by the copyright screens and the start-up erase prompt."
 00,1FA6,header,Blit_SpriteToBg,C,"The software blitter of the PAINT pen and the STAMP tool: draws a picture at any pixel position into the background tiles. In: B = x, C = y (pixels of the 20 x 18 tile screen), HL = an 8-byte descriptor: width (bit 7: mask from the picture, bit 6: source 16 tiles wide), height, picture (2bpp tiles: address, bank), mask (1 byte per pixel row, 8 per tile: address, bank). // Builds `wBlitPatchList`, one 5-byte record per pixel row and destination tile (VRAM address, AND mask, two OR bytes), then writes it to VRAM in HBlanks. A mask bit 1 keeps the background pixel."
@@ -319,6 +323,12 @@ bank,addr,place,label,tag,text
 00,201C,header,Blit_BuildPatchList,C,"Fills `wBlitPatchList`: for each of the height's pixel rows, one record per destination tile ((x mod 8 + width - 1) / 8 + 1 tiles); ends with a 0 address."
 00,2053,header,Blit_PrepareMasks,C,"From x mod 8 and the width: the page of `Blit_ShiftTbl` (rotate right by x mod 8), the left mask (pixels of the first tile from x on) and the right mask (pixels of the last tile before x + width), each with its complement; the number of source tiles per row, and the source stride after 8 rows (width / 8 - 1 tiles, or 15 for a 16-tile-wide sheet)."
 00,20B4,header,Blit_MaskPass_SrcB,C,"The AND masks from the 1-bit mask (source B): each mask byte, rotated by x mod 8, goes left part into this tile's record and right part into the next one's; the first record of a row starts with the complement of the left mask (keep the pixels left of x), the last one gets the complement of the right mask (keep those right of the edge)."
+00,20B4,step,Blit_MaskPass_SrcB,C,Source B's address and bank; DE = the first record's AND mask.
+00,20CB,step,Blit_MaskPass_SrcB,C,Each pixel line: its first record starts with the complement of the left mask.
+00,20D5,step,Blit_MaskPass_SrcB,C,"Each destination tile: the mask byte (0 past the source's width; the next source tile 8 bytes on) rotated by x mod 8 (`hBlitShiftPage`); the part from x on OR'd into this record, the rest into the next one (5 bytes on)."
+00,2103,step,Blit_MaskPass_SrcB,C,The line's last record: OR the complement of the right mask.
+00,210F,step,Blit_MaskPass_SrcB,C,"The next mask line; after 8, the next tile row (stride / 2 on)."
+00,2121,step,Blit_MaskPass_SrcB,C,The bank restored.
 00,2128,header,Blit_MaskPass_SrcA,C,"Like `Blit_MaskPass_SrcB`, with the mask made from the picture (source A): NOT (plane 0 OR plane 1), so colour 0 pixels keep the background."
 00,2128,step,Blit_MaskPass_SrcA,C,Map the picture's bank; DE = the first record's AND mask.
 00,213F,step,Blit_MaskPass_SrcA,C,One pixel line: the row's first mask starts as the complement of the left mask (keep the pixels left of x).
@@ -356,8 +366,18 @@ bank,addr,place,label,tag,text
 00,2836,header,Img_ReduceQuadrantTo4x4Tiles,C,"A 64 x 64 quadrant of a photo -> 4 x 4 tiles (32 x 32 pixels) at BC, 2 x 2 pixels per pixel, rounded (`Img_QuantizeBlockRound`). In: HL = a 3-byte source descriptor, as `Img_ReduceTo64x56`."
 00,285A,header,Img_ReduceQuadrantTo4x4Tiles_RowLoop,C,"Image processing: Row-group loop top of the quadrant reducer (B = 2, C = 4 reloaded)."
 00,285D,header,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,"Image processing: Column loop top of the quadrant reducer (C = 4 reloaded, B counts down)."
-00,28F6,header,Img_ReduceHalfTo224Wide,C,"A photo halved, 2 x 2 pixels per pixel rounded (`Img_QuantizeBlockRound`), into the $1C0 bytes at BC. In: HL = a 3-byte source descriptor (address, bank: ROM below $A000, else SRAM). Its 6 callers are in bank 6 (COMPOSE, mode $17)."
+00,285D,step,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,"One source tile row of the quadrant: 4 destination tiles, each from 2 source tiles side by side."
+00,2860,step,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,"Two source tiles (32 bytes at DE) into 8 accumulator rows of 4 sums, each sum a 2 x 2 block (two pixel lines through `Img_CombineNibbleMap`): rows 0-3 the left tile, 4-7 the right one."
+00,2898,step,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,Four destination lines: line r of the left and right tiles packed into one line (`Img_QuantizeBlockRound`); then the next destination tile (16 bytes on).
+00,28CE,step,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,"Source: past the other quadrant's half of the tile row ($80 bytes). Destination: the lower half of the same tiles (+ 8); after two source rows, the next row of destination tiles."
+00,28E9,step,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,The bank restored.
+00,28F6,header,Img_ReduceHalfTo224Wide,C,"Half the lines of a photo, halved: the 2 x 2 blocks of source lines 0-1, 4-5, 8-9 and so on (every other pair of lines; a source 4 bytes on gives lines 2-3, 6-7, ...), rounded (`Img_QuantizeBlockRound`). The result is 64 x 28 pixels, 224 two-byte lines in the $1C0 bytes at BC. They come as 8-byte cells of four lines (two from each of two source tile rows), 8 cells per row group, 7 row groups. In: HL = a 3-byte source descriptor (address, bank: ROM below $A000, else SRAM). Its callers are COMPOSE's FUSION preview (`Compose_LoadHalf0`, `Compose_LoadHalf1`), which puts the two pictures on alternate lines of a 64 x 56 image (checked in BGB: `roms/jp_rev_a/experiments/easy_wins/compose/bgb_compose_end_picture2_changed.png`)."
 00,291A,header,Img_ReduceHalfTo224Wide_RowLoop,C,"Image processing: Row-group loop top of the half-size reducer (B = 2, C = 8)."
+00,291A,step,Img_ReduceHalfTo224Wide_RowLoop,C,"Two source tile rows, the upper (B = 2) then the lower; 8 cells across."
+00,2920,step,Img_ReduceHalfTo224Wide_RowLoop,C,"Two source tiles (32 bytes at DE): 4 accumulator rows of 4 sums, each a 2 x 2 block of lines 0-1 or 4-5 of a tile; lines 2-3 and 6-7 skipped."
+00,2960,step,Img_ReduceHalfTo224Wide_RowLoop,C,Two lines of the cell: each the left and right tiles' blocks packed (`Img_QuantizeBlockRound`); then the next cell (8 bytes on).
+00,297E,step,Img_ReduceHalfTo224Wide_RowLoop,C,The lower source tile row fills bytes 4-7 of the same cells; then the next row group ($40 bytes on).
+00,2991,step,Img_ReduceHalfTo224Wide_RowLoop,C,The bank restored.
 00,299E,header,Img_CombineNibbleMap,C,"The shade sums of the 4 pixel pairs of one 8-pixel row (two bit-plane bytes at DE, DE += 2), through `Img_NibbleMapTbl` ($36F0: 2 bits of a nibble -> their count, one count per nibble half): `wReducerResult` = pairs 1-2 (high / low nibble), `wReducerResult` + 1 = pairs 3-4; plane 1 counts twice. Each sum is 0-6."
 00,29DA,header,Img_QuantizeBlockRound,C,"Packs 8 block sums (2 rows of 4, 16 bytes apart) into one tile row: each (sum + 2) / 4, bits 0-1 of the result into the planes C and B: 2 x 2 blocks (sums 0-12) to a shade 0-3, rounded."
 00,2A27,header,Img_QuantizeBlockDither,C,"As `Img_QuantizeBlockRound` with the offsets D and E in turn instead of 2 (callers: 0 / $20, which do not round, and 0 / 2): a fixed pattern of rounded and truncated pixels."
@@ -1100,7 +1120,13 @@ bank,addr,place,label,tag,text
 05,4419,header,Mode1F_State05_Performance,C,"D.J. state 5, the performance: the tune's clock, the controls (`DjPerf_Input`), the performer's animation, the channel fades, the sound; Select: the edit pages (state 8). When the performer's B script has set state 6: an unchanged tune goes straight back to the title (state 0, music off); a changed one brings up the save panel."
 05,44A8,header,Mode1F_State06_SavePanel,C,"D.J. state 6, the save panel: A stores the tune (`Dj_StoreTune_Far`), B does not; either way the panel goes and the quit panel comes (state 7)."
 05,44FA,header,Mode1F_State07_QuitPanel,C,"D.J. state 7, the quit panel: A: back to the title (state 0, music off); B: the panel goes, the performer's tiles and the channel mask come back, the performance again (state 5)."
-05,4561,header,Mode1F_State08_EditPagesSetup,C,"D.J. state 8: builds the edit pages, the wave graph and the cursors."
+05,4561,header,Mode1F_State08_EditPagesSetup,C,"D.J. state 8, building the edit pages. The display: window at X $77, Y $64, SCY $FC (the background 4 lines lower). The performance's state and the wave staging are set up. The field cursors start at SOUND I 9, SOUND II 7, NOISE 5. The tiles and maps of the pages are loaded, with the page tabs in the window map ($9C00) and a black row at $9BE0. The wave graph's four tile sources are copied to `wLevelTileStaging`, and the STAT split at line $63 is switched on (handler 2). With the screen on, the SOUND I page's marks and its note row are drawn, then the fade in."
+05,4561,step,Mode1F_State08_EditPagesSetup,C,"Display, palettes (OBP1 $D2), scroll and window."
+05,4585,step,Mode1F_State08_EditPagesSetup,C,"The performance state, the wave staging, the three field cursors; the page marked to redraw."
+05,45B4,step,Mode1F_State08_EditPagesSetup,C,"Tiles, the page map at $9800, the tabs at $9C00, a black row at $9BE0."
+05,4621,step,Mode1F_State08_EditPagesSetup,C,"The wave graph's four tile sources, $80 bytes each, to `wLevelTileStaging`."
+05,4659,step,Mode1F_State08_EditPagesSetup,C,"The STAT split at line $63 (handler 2), the tabs, white palettes, screen on."
+05,467E,step,Mode1F_State08_EditPagesSetup,C,"The SOUND I page's marks: tile $C9 in column 1 of the row of `wSound1DutyLen` (row 3 + value), the envelope's tile ($DA + value) at $9884, tile $CA in column $11 of the row of `wSound1Modulation` byte 2; then the note row."
 05,46BD,header,DjEd_DrawPageTabs,C,D.J. editor (mode $1F): Page tab sprites $A5 / $A7.
 05,46CE,header,Mode1F_State09_PageSound1,C,"D.J. state 9, the SOUND I page: the field under the cursor (`DjS1_FieldDispatch`), the tune's clock, the values, the play cursor and loop bar, the sound. Select: the SOUND II page drawn (state $0A); B: back to the performance (state $0C); A with Start held: the score sheet is printed (`DjPrint_Job`)."
 05,476B,header,DjS1_FieldDispatch,C,"D.J. editor (mode $1F), SOUND I page: Rst $18 on the SOUND I field cursor."
@@ -1142,6 +1168,10 @@ bank,addr,place,label,tag,text
 05,4E47,header,DjPerf_StepBeatPhase,I,"The bounce of the performer: the bounce counter from the pose; script 8 forces frame group 2; else, while the NOISE channel plays, the noise note of the current step (modulo 6, 0 keeping the last) sets the beat phase, and the frame group comes from DjPerf_StepBeatPhase_Tbl4EF8 (Japanese ROM) [2 phase + pose parity]."
 05,4EAE,header,DjPerf_BounceOffset,C,The performer's vertical bounce: `hScyBand1` = bounce counter + DjPerf_BounceOffset_Tbl4F15 (Japanese ROM) [frame group].
 05,4EC2,header,DjPerf_PerformerScript,C,"The performer's animation: a script running (`wPerformerScriptId` 1-8, set by the controls) goes to its case; with none, the performer follows the music: the note of SOUND II's step, or of SOUND I's when SOUND II rests or is off, taken modulo 12 (its place in the octave; a rest gives 12) and with the pose picks from DjPerf_PerformerScript_Tbl4F9E (Japanese ROM) the two tile targets ($E9 + n, $EA + n) that `DjPerf_UpdatePerformerTiles` moves toward."
+05,4EC2,step,DjPerf_PerformerScript,C,The speaking icon cleared; a running script goes to its case.
+05,4EF5,step,DjPerf_PerformerScript,C,"No script: the note of SOUND II at its step; when SOUND II is off or rests, SOUND I's; when both rest, 12."
+05,4F21,step,DjPerf_PerformerScript,C,"Note - 1 (notes count from 1), modulo 12."
+05,4F2A,step,DjPerf_PerformerScript,C,"Entry (n x 3 + pose) x 2: the two tile targets, $E9 + the first byte and $EA + the second."
 05,4F96,header,DjPerf_PerformerScript_Id1,C,"D.J. editor (mode $1F), the performance screen: Case 1 of the performer script dispatch (script id in $D897 = 1)."
 05,4FB5,header,DjPerf_PerformerScript_Id2,C,"D.J. editor (mode $1F), the performance screen: Case 2 of the performer script dispatch (script id in $D897 = 2)."
 05,4FD4,header,DjPerf_PerformerScript_Id3,C,"D.J. editor (mode $1F), the performance screen: Case 3 of the performer script dispatch (script id in $D897 = 3)."
@@ -1153,6 +1183,12 @@ bank,addr,place,label,tag,text
 05,50CF,header,DjPerf_UpdatePerformerTiles,C,"D.J. editor (mode $1F), the performance screen: Performer sprite tile change at most every 4 frames."
 05,5121,header,DjPerf_AnimateSpeakerBlink,C,"The speaker animation of the performance screen: while sound is on and channel 1's volume (NR12) is not 0, the animation of DjPerf_AnimateSpeakerBlink_Tbl51B5 (Japanese ROM), else that of DjPerf_AnimateSpeakerBlink_Tbl51BF (Japanese ROM); switching mirrors the frame (frame = $35 - frame) to keep its phase."
 05,5173,header,DjPerf_Equaliser,C,"The equaliser row of the performance screen (20 tiles, built in `wBgRowBuffer`, copied to $9EC0): the blank row, then every 4 ticks the first 4-tile group; 4 tiles lit for each of SOUND I, SOUND II and NOISE that is on and playing a note at its step; 4 more while channel 1 sounds (NR52 bit 0 and NR12's volume)."
+05,5173,step,DjPerf_Equaliser,C,The blank row; the first group every 4 ticks (the phase counts `wTickFlag`).
+05,5196,step,DjPerf_Equaliser,C,SOUND I on with a note at its step: its 4 tiles.
+05,51B3,step,DjPerf_Equaliser,C,"SOUND II, the same."
+05,51D0,step,DjPerf_Equaliser,C,"NOISE, the same."
+05,51ED,step,DjPerf_Equaliser,C,"Channel 1 sounding (NR52 bit 0, NR12's volume not 0): the last 4 tiles."
+05,5202,step,DjPerf_Equaliser,C,The 20 tiles to $9EC0.
 05,5211,header,DjPerf_CopyEqualiserRow,C,Copies 4 bytes from HL to DE (only E is incremented: the destination stays in one page).
 05,5232,header,DjPerf_DrawPlayIcon,C,D.J. performance screen: the play icon.
 05,524A,header,DjPerf_DrawTempoNeedle,C,D.J. performance screen: the tempo needle.
@@ -1222,7 +1258,11 @@ bank,addr,place,label,tag,text
 05,5B9C,header,DjPrintRow_NsNotes1,C,Score-sheet row: NOISE notes 4-7.
 05,5BA7,header,DjPrintRow_NsNotes2,C,Score-sheet row: NOISE notes 8-11.
 05,5BB2,header,DjPrintRow_NsNotes3,C,Score-sheet row: NOISE notes 12-15; falls into the shared note-row builder.
-05,5BBD,header,DjPrintRow_NsNotes_Build,C,"Shared tail of the note rows: copies the 20-byte row template to $C480, then writes the notes of one group of four."
+05,5BBD,header,DjPrintRow_NsNotes_Build,C,"Shared tail of the score-sheet note rows. In: HL = four notes, DE = their four stereo bytes, C = 0 (SOUND I, SOUND II) or $10 (NOISE). The 20-glyph row template (DjPrintRow_NsNotes3_Tbl5C7E (Japanese ROM)) is copied to `wTextLineSrc` ($C480), then each note fills five glyphs: a rest is glyph $8A; note n gets its name (two glyphs of DjPrintRow_NsNotes3_Tbl5C92 (Japanese ROM) by (n - 1) mod 12) and its octave digit ($23 + (n - 1) / 12). Each note's stereo glyph is $F0 + the byte's bits 0-1 + its bits 4-5 (one more for NOISE) in bits 2-3. Then the row is rendered (`DjPrint_RenderTextRow`)."
+05,5BBD,step,DjPrintRow_NsNotes_Build,C,"The row template, 20 glyphs."
+05,5BCE,step,DjPrintRow_NsNotes_Build,C,"Four notes, 5 glyphs apart: a rest is glyph $8A; a note, its name and octave."
+05,5C08,step,DjPrintRow_NsNotes_Build,C,The stereo glyphs: $F0 OR (byte AND 3) OR ((C + byte) / 4 AND $0C).
+05,5C2C,step,DjPrintRow_NsNotes_Build,C,The row rendered.
 05,5C5E,header,DjPrintRow_S1Duty,C,Score-sheet row: SOUND I duty and length.
 05,5C9B,header,DjPrintRow_S1Envelope,C,Score-sheet row: SOUND I envelope.
 05,5CB2,header,DjPrintRow_NsEnvelope,C,Score-sheet row: NOISE envelope.
@@ -1254,8 +1294,14 @@ bank,addr,place,label,tag,text
 05,604C,header,DjPrint_PutDigitOrBlank,C,"Writes a digit, or a blank, into the row being built."
 05,6059,header,DjPrint_PutNumber2,C,Writes a two-digit number into the row being built.
 05,6073,header,DjPrint_PutTempo,C,Writes the tempo value into the row being built.
-05,60A2,header,DjPrint_RenderTextRow,C,"Expands a 20-character row of print glyph codes (HL) into the band at $C200, glyph by glyph (space, digit and special cases); the last step of every row builder."
+05,60A2,header,DjPrint_RenderTextRow,C,"Expands a 20-character row of print glyph codes (HL) into the band at $C200 (`wBandBuffer`). Each character is two tiles tall, copied from the font (`Gfx_Copy16FromBank10`, tile A): its top tile in the first band row, its bottom tile $140 bytes later in the second. Usually the top is the code and the bottom is code + $10. Exceptions: $20 (space) has bottom $9F; $30 and $5F have top $9F and the code at the bottom; $4F and $9F use the code in both; $F0-$FF take a pair from DjPrint_PutTempo_Tbl61A6 (Japanese ROM) [code AND $0F]. The last step of every row builder."
 05,60A7,header,DjPrint_RenderTextRow_CharLoop,C,The per-character loop of `DjPrint_RenderTextRow` (B counts the 20 characters).
+05,60A7,step,DjPrint_RenderTextRow_CharLoop,C,Which case for the character.
+05,60C0,step,DjPrint_RenderTextRow_CharLoop,C,"Usual: the code on top, code + $10 below; back to the next column."
+05,60DC,step,DjPrint_RenderTextRow_CharLoop,C,"Space: $20 on top, $9F below."
+05,60F6,step,DjPrint_RenderTextRow_CharLoop,C,"$30, $5F: $9F on top, the code below."
+05,6112,step,DjPrint_RenderTextRow_CharLoop,C,"$4F, $9F: the code in both."
+05,612C,step,DjPrint_RenderTextRow_CharLoop,C,$F0-$FF: the two tiles of DjPrint_PutTempo_Tbl61A6 (Japanese ROM) [code AND $0F].
 05,617A,header,DjTitle_LoadPerformerGfx,C,"D.J. editor (mode $1F), the start menus: Toggles the double buffer and loads the performer tiles."
 05,61CA,header,DjEd_LoadPerformerTiles8D80,C,D.J. editor: the performer's tiles to $8D80.
 05,61E1,header,Unused_DjEd_LoadPerformerTiles9100,C,"Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and `DjEd_LoadPerformerTiles9480`."
@@ -1545,10 +1591,10 @@ bank,addr,place,label,tag,text
 06,5480,header,Compose_LoadQuad1,C,COMPOSE: reduces the photo of quadrant 1 into VRAM.
 06,5501,header,Compose_LoadQuad2,C,COMPOSE: reduces the photo of quadrant 2 into VRAM.
 06,5582,header,Compose_LoadQuad3,C,COMPOSE: reduces the photo of quadrant 3 into VRAM.
-06,5603,header,Compose_LoadHalf0,C,COMPOSE (mode $17): Reduces picture 1 into the left half of the fusion.
-06,5637,header,Compose_WriteTilePair,C,COMPOSE: writes a tile pair of the map.
-06,5646,header,Compose_LoadHalf1,C,COMPOSE: reduces the photo of half 1 into VRAM.
-06,567E,header,Compose_WriteTilePairB,C,COMPOSE: writes a tile pair of the map (second half).
+06,5603,header,Compose_LoadHalf0,C,"FUSION preview, picture 1 (`wCompose2Photos`): its source line pairs 0-1, 4-5, ... reduced (`Img_ReduceHalfTo224Wide`) to `wReducedRows`. They are written on the even lines of the 64 x 56 preview's 56 tiles: $9700-$97FF, then $8800-$8A7F (`Compose_WriteTilePair` writes one line and skips one)."
+06,5637,header,Compose_WriteTilePair,C,One two-byte line from DE to VRAM at HL; HL then skips a line (+ 4 in all).
+06,5646,header,Compose_LoadHalf1,C,"FUSION preview, picture 2 (`wCompose2Photos` + 1): the same with the source 4 bytes on (line pairs 2-3, 6-7, ...) and on the odd lines ($9702, $8802). The preview thus shows the two pictures on alternate lines."
+06,567E,header,Compose_WriteTilePairB,C,"The same code as `Compose_WriteTilePair`, for picture 2."
 06,568D,header,Compose_DrawPhotoNumber,C,COMPOSE: the photo number.
 06,56E3,header,Compose_LoadPhotoThumb,C,COMPOSE (mode $17): Far 02:517B photo to buffer then tiles.
 06,573F,header,Compose_StepPhoto,C,"While the picker is open: Up (+1) / Down (-1) step the picture over $1E + `wStockPictureCount` positions (the 30 photo slots, then the stock pictures), wrapping both ways, with a sound."

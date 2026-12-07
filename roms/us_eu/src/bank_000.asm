@@ -8008,6 +8008,7 @@ jr_000_1e72:
 ; ================================================================================================================
 ; C: boot: after 120 frames sends the 0B:69E6.. packets then the border VRAM transfers; only when an SGB is present
 Sgb_SendInitSequence::
+    ; Only with an SGB: 120 frames, then the screen frozen.
     ldh a, [hSgbPresent]                          ; $1E9F
     and a                                         ; $1EA1
     ret z                                         ; $1EA2
@@ -8015,6 +8016,8 @@ Sgb_SendInitSequence::
     ld bc, $0078                                  ; $1EA3
     call Delay_Frames_Busy                        ; $1EA6
     call Sgb_MaskFreeze                           ; $1EA9
+
+    ; The 8 DATA_SND packets ($10 bytes apart), 4 frames after each.
     ld a, BANK(Sgb_DataSndPackets)                ; $1EAC
     ld hl, Sgb_DataSndPackets                     ; $1EAE
     call Sgb_SendPacket                           ; $1EB1
@@ -8055,6 +8058,8 @@ Sgb_SendInitSequence::
     call Sgb_SendPacket                           ; $1F13
     ld bc, $0004                                  ; $1F16
     call Delay_Frames_Busy                        ; $1F19
+
+    ; The palettes (PAL_TRN), the attributes (ATTR_TRN), PAL_SET.
     ld a, BANK(Sgb_PalTrnPacket)                  ; $1F1C
     ld hl, Sgb_PalTrnPacket                       ; $1F1E
     call Sgb_SendVramTransfer                     ; $1F21
@@ -8070,6 +8075,8 @@ Sgb_SendInitSequence::
     call Sgb_SendPacket                           ; $1F3D
     ld bc, $0004                                  ; $1F40
     call Delay_Frames_Busy                        ; $1F43
+
+    ; The border: its tiles in two halves (CHR_TRN), its map and palettes (PCT_TRN).
     ld a, BANK(Sgb_ChrTrnPacket0)                 ; $1F46
     ld hl, Sgb_ChrTrnPacket0                      ; $1F48
     call Sgb_SendVramTransfer                     ; $1F4B
@@ -8445,6 +8452,7 @@ Blit_RightMaskTbl::
 ; ================================================================================================================
 ; C: mask pass using source B as the explicit 1-bit mask
 Blit_MaskPass_SrcB::
+    ; Source B's address and bank; DE = the first record's AND mask.
     ldh a, [hBlitSrcB]                            ; $20B4
     ld l, a                                       ; $20B6
     ldh a, [hBlitSrcB + $1]                       ; $20B7
@@ -8458,6 +8466,7 @@ Blit_MaskPass_SrcB::
     ld b, $08                                     ; $20C7
     ldh a, [hBlitRows]                            ; $20C9
 
+    ; Each pixel line: its first record starts with the complement of the left mask.
 jr_000_20cb:
     push af                                       ; $20CB
     push hl                                       ; $20CC
@@ -8467,6 +8476,8 @@ jr_000_20cb:
     ld c, a                                       ; $20D2
     ldh a, [hBlitDstTiles]                        ; $20D3
 
+    ; Each destination tile: the mask byte (0 past the source's width; the next source tile 8 bytes on) rotated by x
+    ; mod 8 (`hBlitShiftPage`); the part from x on OR'd into this record, the rest into the next one (5 bytes on).
 jr_000_20d5:
     push af                                       ; $20D5
     push bc                                       ; $20D6
@@ -8507,6 +8518,7 @@ jr_000_20e0:
     dec a                                         ; $2100
     jr nz, jr_000_20d5                            ; $2101
 
+    ; The line's last record: OR the complement of the right mask.
     push de                                       ; $2103
     dec de                                        ; $2104
     dec de                                        ; $2105
@@ -8517,6 +8529,8 @@ jr_000_20e0:
     ld a, [de]                                    ; $210C
     or [hl]                                       ; $210D
     ld [de], a                                    ; $210E
+
+    ; The next mask line; after 8, the next tile row (stride / 2 on).
     pop de                                        ; $210F
     pop hl                                        ; $2110
     inc hl                                        ; $2111
@@ -8534,6 +8548,7 @@ jr_000_211d:
     dec a                                         ; $211E
     jr nz, jr_000_20cb                            ; $211F
 
+    ; The bank restored.
     pop af                                        ; $2121
     ldh [hRomBankShadow], a                       ; $2122
     ld [rROMB0], a                                ; $2124
@@ -9750,9 +9765,12 @@ Img_ReduceQuadrantTo4x4Tiles_RowLoop::
 ; ================================================================================================================
 ; C: column loop top of the quadrant reducer (C = 4 reloaded, B counts down) (branch target; code read 2026-10-19)
 Img_ReduceQuadrantTo4x4Tiles_ColLoop::
+    ; One source tile row of the quadrant: 4 destination tiles, each from 2 source tiles side by side.
     ld c, $04                                     ; $285D
     push hl                                       ; $285F
 
+    ; Two source tiles (32 bytes at DE) into 8 accumulator rows of 4 sums, each sum a 2 x 2 block (two pixel lines
+    ; through `Img_CombineNibbleMap`): rows 0-3 the left tile, 4-7 the right one.
 jr_000_2860:
     push bc                                       ; $2860
     push hl                                       ; $2861
@@ -9798,6 +9816,8 @@ jr_000_286e:
     dec b                                         ; $2895
     jr nz, jr_000_2867                            ; $2896
 
+    ; Four destination lines: line r of the left and right tiles packed into one line (`Img_QuantizeBlockRound`); then
+    ; the next destination tile (16 bytes on).
     ld hl, wReducerAccum                          ; $2898
     call Img_QuantizeBlockRound                   ; $289B
     pop hl                                        ; $289E
@@ -9834,6 +9854,8 @@ jr_000_286e:
     dec c                                         ; $28CB
     jr nz, jr_000_2860                            ; $28CC
 
+    ; Source: past the other quadrant's half of the tile row ($80 bytes). Destination: the lower half of the same
+    ; tiles (+ 8); after two source rows, the next row of destination tiles.
     ld a, e                                       ; $28CE
     add $80                                       ; $28CF
     ld e, a                                       ; $28D1
@@ -9856,6 +9878,7 @@ jr_000_28d5:
     dec c                                         ; $28E5
     jp nz, Img_ReduceQuadrantTo4x4Tiles_RowLoop   ; $28E6
 
+    ; The bank restored.
     pop af                                        ; $28E9
     jr nc, jr_000_28f2                            ; $28EA
 
@@ -9873,9 +9896,13 @@ jr_000_28f2:
 
 ; ================================================================================================================
 ; Img_ReduceHalfTo224Wide
-; A photo halved, 2 x 2 pixels per pixel rounded (`Img_QuantizeBlockRound`), into the $1C0 bytes at BC. In: HL = a
-; 3-byte source descriptor (address, bank: ROM below $A000, else SRAM). Its 6 callers are in bank 6 (COMPOSE, mode
-; $17).
+; Half the lines of a photo, halved: the 2 x 2 blocks of source lines 0-1, 4-5, 8-9 and so on (every other pair of
+; lines; a source 4 bytes on gives lines 2-3, 6-7, ...), rounded (`Img_QuantizeBlockRound`). The result is 64 x 28
+; pixels, 224 two-byte lines in the $1C0 bytes at BC. They come as 8-byte cells of four lines (two from each of
+; two source tile rows), 8 cells per row group, 7 row groups. In: HL = a 3-byte source descriptor (address, bank:
+; ROM below $A000, else SRAM). Its callers are COMPOSE's FUSION preview (`Compose_LoadHalf0`,
+; `Compose_LoadHalf1`), which puts the two pictures on alternate lines of a 64 x 56 image (checked in BGB:
+; `roms/jp_rev_a/experiments/easy_wins/compose/bgb_compose_end_picture2_changed.png`).
 ; -- cross-references, generated from the code --
 ; Called by: Compose_LoadHalf0, Compose_LoadHalf1
 ; Reads: hBankTmp, hRomBankShadow
@@ -9927,6 +9954,7 @@ jr_000_2915:
 ; ================================================================================================================
 ; C: row-group loop top of the half-size reducer (B = 2, C = 8) (branch target; code read 2026-10-19)
 Img_ReduceHalfTo224Wide_RowLoop::
+    ; Two source tile rows, the upper (B = 2) then the lower; 8 cells across.
     push bc                                       ; $291A
     ld b, $02                                     ; $291B
 
@@ -9934,6 +9962,8 @@ jr_000_291d:
     ld c, $08                                     ; $291D
     push hl                                       ; $291F
 
+    ; Two source tiles (32 bytes at DE): 4 accumulator rows of 4 sums, each a 2 x 2 block of lines 0-1 or 4-5 of a
+    ; tile; lines 2-3 and 6-7 skipped.
 jr_000_2920:
     push bc                                       ; $2920
     push hl                                       ; $2921
@@ -9987,6 +10017,8 @@ jr_000_292e:
     dec b                                         ; $295D
     jr nz, jr_000_2927                            ; $295E
 
+    ; Two lines of the cell: each the left and right tiles' blocks packed (`Img_QuantizeBlockRound`); then the next
+    ; cell (8 bytes on).
     ld hl, wReducerAccum                          ; $2960
     call Img_QuantizeBlockRound                   ; $2963
     pop hl                                        ; $2966
@@ -10007,6 +10039,7 @@ jr_000_292e:
     dec c                                         ; $297B
     jr nz, jr_000_2920                            ; $297C
 
+    ; The lower source tile row fills bytes 4-7 of the same cells; then the next row group ($40 bytes on).
     pop hl                                        ; $297E
     push bc                                       ; $297F
     ld bc, $0004                                  ; $2980
@@ -10021,6 +10054,7 @@ jr_000_292e:
     dec c                                         ; $298D
     jp nz, Img_ReduceHalfTo224Wide_RowLoop        ; $298E
 
+    ; The bank restored.
     pop af                                        ; $2991
     jr nc, jr_000_299a                            ; $2992
 

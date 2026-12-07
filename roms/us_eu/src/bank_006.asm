@@ -4002,7 +4002,9 @@ Compose_LoadQuad3::
 
 ; ================================================================================================================
 ; Compose_LoadHalf0
-; COMPOSE (mode $17): Reduces picture 1 into the left half of the fusion.
+; FUSION preview, picture 1 (`wCompose2Photos`): its source line pairs 0-1, 4-5, ... reduced
+; (`Img_ReduceHalfTo224Wide`) to `wReducedRows`. They are written on the even lines of the 64 x 56 preview's 56
+; tiles: $9700-$97FF, then $8800-$8A7F (`Compose_WriteTilePair` writes one line and skips one).
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State0B_Fusion_Pick1
 ; Calls: Compose_WriteTilePair, Img_ReduceHalfTo224Wide, Photo_GetSramAddress_Far
@@ -4046,7 +4048,7 @@ jr_006_5630:
 
 ; ================================================================================================================
 ; Compose_WriteTilePair
-; COMPOSE: writes a tile pair of the map.
+; One two-byte line from DE to VRAM at HL; HL then skips a line (+ 4 in all).
 ; -- cross-references, generated from the code --
 ; Called by: Compose_LoadHalf0
 ; Calls: Vram_WriteByteSafe
@@ -4070,7 +4072,8 @@ Compose_WriteTilePair::
 
 ; ================================================================================================================
 ; Compose_LoadHalf1
-; COMPOSE: reduces the photo of half 1 into VRAM.
+; FUSION preview, picture 2 (`wCompose2Photos` + 1): the same with the source 4 bytes on (line pairs 2-3, 6-7,
+; ...) and on the odd lines ($9702, $8802). The preview thus shows the two pictures on alternate lines.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State0C_Fusion_Pick2
 ; Calls: Compose_WriteTilePairB, Img_ReduceHalfTo224Wide, Photo_GetSramAddress_Far
@@ -4118,7 +4121,7 @@ jr_006_5677:
 
 ; ================================================================================================================
 ; Compose_WriteTilePairB
-; COMPOSE: writes a tile pair of the map (second half).
+; The same code as `Compose_WriteTilePair`, for picture 2.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_LoadHalf1
 ; Calls: Vram_WriteByteSafe

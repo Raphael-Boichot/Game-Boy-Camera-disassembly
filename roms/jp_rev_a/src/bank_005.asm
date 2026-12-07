@@ -1088,7 +1088,12 @@ jr_005_452b:
 
 ; ================================================================================================================
 ; Mode1F_State08_EditPagesSetup
-; D.J. state 8: builds the edit pages, the wave graph and the cursors.
+; D.J. state 8, building the edit pages. The display: window at X $77, Y $64, SCY $FC (the background 4 lines
+; lower). The performance's state and the wave staging are set up. The field cursors start at SOUND I 9, SOUND II
+; 7, NOISE 5. The tiles and maps of the pages are loaded, with the page tabs in the window map ($9C00) and a black
+; row at $9BE0. The wave graph's four tile sources are copied to `wLevelTileStaging`, and the STAT split at line
+; $63 is switched on (handler 2). With the screen on, the SOUND I page's marks and its note row are drawn, then
+; the fade in.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabs, DjPerf_Init, DjSnd_BuildWaveStaging, Lcd_On, Mem_CopyFromBank,
 ;     Mem_FillBc1, Oam_ClearShadow (+ 3 more)
@@ -1100,6 +1105,7 @@ jr_005_452b:
 ; ================================================================================================================
 ; C: builds the SOUND I / SOUND II / NOISE pages; wave graph and cursors
 Mode1F_State08_EditPagesSetup::
+    ; Display, palettes (OBP1 $D2), scroll and window.
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $4551
     ldh [hLcdcShadow], a                          ; $4553
     ld a, DMGPAL_0123_NORMAL                      ; $4555
@@ -1117,6 +1123,8 @@ Mode1F_State08_EditPagesSetup::
     ldh [hWxShadow], a                            ; $456F
     ld a, $64                                     ; $4571
     ldh [hWyShadow], a                            ; $4573
+
+    ; The performance state, the wave staging, the three field cursors; the page marked to redraw.
     call DjPerf_Init                              ; $4575
     call DjSnd_BuildWaveStaging                   ; $4578
     ld a, $ff                                     ; $457B
@@ -1135,6 +1143,8 @@ Mode1F_State08_EditPagesSetup::
     ld [wNoiseFieldCursor + $2], a                ; $459C
     ld hl, wDirtyFlag                             ; $459F
     set 0, [hl]                                   ; $45A2
+
+    ; Tiles, the page map at $9800, the tabs at $9C00, a black row at $9BE0.
     farcopy Mem_CopyFromBank, Data_1C_6D60_Mode1F_State07_QuitPanel, $9000, $0500 ; $45A4
     farcopy Mem_CopyFromBank, Gfx_1C_7260_Mode1F_State08_EditPagesSetup, $8a00, $0600 ; $45B2
     farcopy Mem_CopyFromBank, Gfx_1C_7860_Mode1F_State08_EditPagesSetup, $8400, $0400 ; $45C0
@@ -1146,10 +1156,14 @@ Mode1F_State08_EditPagesSetup::
     ld bc, $0020                                  ; $4609
     ld a, $ff                                     ; $460C
     call Mem_FillBc1                              ; $460E
+
+    ; The wave graph's four tile sources, $80 bytes each, to `wLevelTileStaging`.
     farcopy Mem_CopyFromBank, Data_1C_6D60_Mode1F_State07_QuitPanel, wLevelTileStaging, $0080 ; $4611
     farcopy Mem_CopyFromBank, Src_1C_6E60_Mode1F_State08_EditPagesSetup, wLevelTileStaging + $80, $0080 ; $461F
     farcopy Mem_CopyFromBank, Src_1C_6F60_Mode1F_State08_EditPagesSetup, wLevelTileStaging + $100, $0080 ; $462D
     farcopy Mem_CopyFromBank, Src_1C_7060_Mode1F_State08_EditPagesSetup, wLevelTileStaging + $180, $0080 ; $463B
+
+    ; The STAT split at line $63 (handler 2), the tabs, white palettes, screen on.
     ld a, $04                                     ; $4649
     ld [wWaveGraphPhase], a                       ; $464B
     ld a, $63                                     ; $464E
@@ -1165,6 +1179,9 @@ Mode1F_State08_EditPagesSetup::
     call DjEd_DrawPageTabs                        ; $4665
     call Pal_AllWhite                             ; $4668
     call Lcd_On                                   ; $466B
+
+    ; The SOUND I page's marks: tile $C9 in column 1 of the row of `wSound1DutyLen` (row 3 + value), the envelope's
+    ; tile ($DA + value) at $9884, tile $CA in column $11 of the row of `wSound1Modulation` byte 2; then the note row.
     ld a, [wSound1DutyLen]                        ; $466E
     swap a                                        ; $4671
     sla a                                         ; $4673
@@ -2944,6 +2961,7 @@ DjPerf_BounceOffset_Tbl4F15::
 ; ================================================================================================================
 ; C: runs the performer animation script ids 0..8
 DjPerf_PerformerScript::
+    ; The speaking icon cleared; a running script goes to its case.
     xor a                                         ; $4F18
     ld [wPerformerSpeakingIcon], a                ; $4F19
     ld a, [wPerformerScriptId]                    ; $4F1C
@@ -2977,6 +2995,7 @@ DjPerf_PerformerScript::
     ret                                           ; $4F4A
 
 
+    ; No script: the note of SOUND II at its step; when SOUND II is off or rests, SOUND I's; when both rest, 12.
 jr_005_4f4b:
     ld a, [wPerfChannelState + $1]                ; $4F4B
     and a                                         ; $4F4E
@@ -3009,6 +3028,7 @@ jr_005_4f73:
     ld a, $0c                                     ; $4F73
     jr jr_005_4f80                                ; $4F75
 
+    ; Note - 1 (notes count from 1), modulo 12.
 jr_005_4f77:
     dec a                                         ; $4F77
 
@@ -3019,6 +3039,7 @@ jr_005_4f78:
     sub $0c                                       ; $4F7C
     jr jr_005_4f78                                ; $4F7E
 
+    ; Entry (n x 3 + pose) x 2: the two tile targets, $E9 + the first byte and $EA + the second.
 jr_005_4f80:
     ld c, a                                       ; $4F80
     sla a                                         ; $4F81
@@ -3636,6 +3657,7 @@ DjPerf_AnimateSpeakerBlink_Tbl51BF::
 ; ================================================================================================================
 ; C: equaliser animation phase built in D000..D013
 DjPerf_Equaliser::
+    ; The blank row; the first group every 4 ticks (the phase counts `wTickFlag`).
     farcopy Mem_CopyFromBank, Src_27_5AB0_DjPerf_Equaliser, wBgRowBuffer, $0014 ; $51C9
     ld a, [wTickFlag]                             ; $51D7
     ld hl, wPerfEqualiserPhase                    ; $51DA
@@ -3648,6 +3670,7 @@ DjPerf_Equaliser::
     ld de, wBgRowBuffer                           ; $51E6
     call DjPerf_CopyEqualiserRow                  ; $51E9
 
+    ; SOUND I on with a note at its step: its 4 tiles.
 jr_005_51ec:
     ld a, [wPerfChannelState]                     ; $51EC
     and a                                         ; $51EF
@@ -3666,6 +3689,7 @@ jr_005_51ec:
     ld de, wBgRowBuffer + $4                      ; $5203
     call DjPerf_CopyEqualiserRow                  ; $5206
 
+    ; SOUND II, the same.
 jr_005_5209:
     ld a, [wPerfChannelState + $1]                ; $5209
     and a                                         ; $520C
@@ -3684,6 +3708,7 @@ jr_005_5209:
     ld de, wBgRowBuffer + $8                      ; $5220
     call DjPerf_CopyEqualiserRow                  ; $5223
 
+    ; NOISE, the same.
 jr_005_5226:
     ld a, [wPerfChannelState + $2]                ; $5226
     and a                                         ; $5229
@@ -3702,6 +3727,7 @@ jr_005_5226:
     ld de, wBgRowBuffer + $c                      ; $523D
     call DjPerf_CopyEqualiserRow                  ; $5240
 
+    ; Channel 1 sounding (NR52 bit 0, NR12's volume not 0): the last 4 tiles.
 jr_005_5243:
     ldh a, [rNR52]                                ; $5243
     bit 0, a                                      ; $5245
@@ -3715,6 +3741,7 @@ jr_005_5243:
     ld de, wBgRowBuffer + $10                     ; $5252
     call DjPerf_CopyEqualiserRow                  ; $5255
 
+    ; The 20 tiles to $9EC0.
 jr_005_5258:
     ld a, $00                                     ; $5258
     ld hl, wBgRowBuffer                           ; $525A
@@ -6181,8 +6208,12 @@ DjPrintRow_NsNotes3::
 
 ; ================================================================================================================
 ; DjPrintRow_NsNotes_Build
-; Shared tail of the note rows: copies the 20-byte row template to $C480, then writes the notes of one group of
-; four.
+; Shared tail of the score-sheet note rows. In: HL = four notes, DE = their four stereo bytes, C = 0 (SOUND I,
+; SOUND II) or $10 (NOISE). The 20-glyph row template (`DjPrintRow_NsNotes3_Tbl5C7E`) is copied to `wTextLineSrc`
+; ($C480), then each note fills five glyphs: a rest is glyph $8A; note n gets its name (two glyphs of
+; `DjPrintRow_NsNotes3_Tbl5C92` by (n - 1) mod 12) and its octave digit ($23 + (n - 1) / 12). Each note's stereo
+; glyph is $F0 + the byte's bits 0-1 + its bits 4-5 (one more for NOISE) in bits 2-3. Then the row is rendered
+; (`DjPrint_RenderTextRow`).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPrintRow_NsNotes0, DjPrintRow_NsNotes1, DjPrintRow_NsNotes2, DjPrintRow_NsNotes3,
 ;     DjPrintRow_S1Notes0, DjPrintRow_S1Notes1, DjPrintRow_S1Notes2, DjPrintRow_S1Notes3 (+ 4 more)
@@ -6193,6 +6224,7 @@ DjPrintRow_NsNotes3::
 ; C: shared tail of the five noise-step note rows (callers 5B8D-5BB9): copies the 20-byte template Tbl5C7E to $C480,
 ; then writes the notes of one 4-note group (branch target; code read 2026-10-19)
 DjPrintRow_NsNotes_Build::
+    ; The row template, 20 glyphs.
     push bc                                       ; $5C09
     push de                                       ; $5C0A
     push hl                                       ; $5C0B
@@ -6207,6 +6239,7 @@ jr_005_5c14:
     dec b                                         ; $5C17
     jr nz, jr_005_5c14                            ; $5C18
 
+    ; Four notes, 5 glyphs apart: a rest is glyph $8A; a note, its name and octave.
     pop hl                                        ; $5C1A
     ld de, wTextLineSrc + $1                      ; $5C1B
     ld b, $04                                     ; $5C1E
@@ -6261,6 +6294,7 @@ jr_005_5c4e:
     dec b                                         ; $5C51
     jr nz, jr_005_5c20                            ; $5C52
 
+    ; The stereo glyphs: $F0 OR (byte AND 3) OR ((C + byte) / 4 AND $0C).
     pop hl                                        ; $5C54
     pop bc                                        ; $5C55
     ld a, c                                       ; $5C56
@@ -6289,6 +6323,7 @@ jr_005_5c5e:
     dec b                                         ; $5C75
     jr nz, jr_005_5c5e                            ; $5C76
 
+    ; The row rendered.
     ld hl, wTextLineSrc                           ; $5C78
     jp DjPrint_RenderTextRow                      ; $5C7B
 
@@ -7499,8 +7534,12 @@ jr_005_60e8:
 
 ; ================================================================================================================
 ; DjPrint_RenderTextRow
-; Expands a 20-character row of print glyph codes (HL) into the band at $C200, glyph by glyph (space, digit and
-; special cases); the last step of every row builder.
+; Expands a 20-character row of print glyph codes (HL) into the band at $C200 (`wBandBuffer`). Each character is
+; two tiles tall, copied from the font (`Gfx_Copy16FromBank10`, tile A): its top tile in the first band row, its
+; bottom tile $140 bytes later in the second. Usually the top is the code and the bottom is code + $10.
+; Exceptions: $20 (space) has bottom $9F; $30 and $5F have top $9F and the code at the bottom; $4F and $9F use the
+; code in both; $F0-$FF take a pair from `DjPrint_PutTempo_Tbl61A6` [code AND $0F]. The last step of every row
+; builder.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPrintRow_NsEnvelope_Build, DjPrintRow_NsLoop_Build, DjPrintRow_NsNotes_Build,
 ;     DjPrintRow_S1Duty, DjPrintRow_S2Modulation_Build, DjPrintRow_S2WavePattern, DjPrintRow_S2WaveTitle,
@@ -7524,6 +7563,7 @@ DjPrint_RenderTextRow::
 ; C: per-character loop top of DjPrint_RenderTextRow (B counts the 20 characters) (branch target; code read
 ; 2026-10-19)
 DjPrint_RenderTextRow_CharLoop::
+    ; Which case for the character.
     ld a, [hl+]                                   ; $60F3
     cp $20                                        ; $60F4
     jr z, jr_005_6128                             ; $60F6
@@ -7543,6 +7583,7 @@ DjPrint_RenderTextRow_CharLoop::
     cp $f0                                        ; $6108
     jr nc, jr_005_6178                            ; $610A
 
+    ; Usual: the code on top, code + $10 below; back to the next column.
     push af                                       ; $610C
     call Gfx_Copy16FromBank10                     ; $610D
     ld a, e                                       ; $6110
@@ -7562,6 +7603,7 @@ DjPrint_RenderTextRow_CharLoop::
     ld d, a                                       ; $6125
     jr jr_005_61a1                                ; $6126
 
+    ; Space: $20 on top, $9F below.
 jr_005_6128:
     call Gfx_Copy16FromBank10                     ; $6128
     ld a, e                                       ; $612B
@@ -7580,6 +7622,7 @@ jr_005_6128:
     ld d, a                                       ; $613F
     jr jr_005_61a1                                ; $6140
 
+    ; $30, $5F: $9F on top, the code below.
 jr_005_6142:
     push af                                       ; $6142
     ld a, $9f                                     ; $6143
@@ -7600,6 +7643,7 @@ jr_005_6142:
     ld d, a                                       ; $615B
     jr jr_005_61a1                                ; $615C
 
+    ; $4F, $9F: the code in both.
 jr_005_615e:
     push af                                       ; $615E
     call Gfx_Copy16FromBank10                     ; $615F
@@ -7619,6 +7663,7 @@ jr_005_615e:
     ld d, a                                       ; $6175
     jr jr_005_61a1                                ; $6176
 
+    ; $F0-$FF: the two tiles of `DjPrint_PutTempo_Tbl61A6` [code AND $0F].
 jr_005_6178:
     push bc                                       ; $6178
     push hl                                       ; $6179
