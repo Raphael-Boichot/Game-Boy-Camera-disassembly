@@ -1454,6 +1454,7 @@ jr_000_04e7:
 ; ================================================================================================================
 ; C: same copy as Border_CopyFrameAddTile_LcdOff with STAT waits (LCD on); callers 08:50C1 and 08:50F2 (border picker)
 Border_CopyFrameAddTile_Safe::
+    ; The source: ROM bank A when HL is below $8000 (mapped, carry set to restore it), else SRAM bank A.
     bit 7, h                                      ; $04F3
     jr nz, jr_000_0506                            ; $04F5
 
@@ -1470,6 +1471,7 @@ jr_000_0506:
     ld [rRAMB], a                                 ; $0506
     and a                                         ; $0509
 
+    ; Rows 0-1, then rows 16-17 (14 rows skipped): 20 tiles each, every tile number + C.
 jr_000_050a:
     push af                                       ; $050A
     push de                                       ; $050B
@@ -1522,6 +1524,7 @@ jr_000_0530:
     dec b                                         ; $053C
     jr nz, jr_000_050e                            ; $053D
 
+    ; Rows 2-15: columns 0-1 and 18-19 (`set 4, e` jumps from column 2 to column 18).
     pop de                                        ; $053F
     ld a, e                                       ; $0540
     add $40                                       ; $0541
@@ -1573,6 +1576,7 @@ jr_000_0570:
     dec b                                         ; $0573
     jr nz, jr_000_0549                            ; $0574
 
+    ; The ROM bank back when one was mapped.
     pop af                                        ; $0576
     ret nc                                        ; $0577
 
@@ -4490,8 +4494,11 @@ jr_000_1011:
 
 ; ================================================================================================================
 ; DjSnd_Tick
-; D.J. editor (mode $1F), the tune player: D.J. editor sound engine: steps the three channels then writes NR2x
-; NR3x NR4x NR51 at LY=$80.
+; D.J.'s tune player, once a frame: on a tick (`wTickFlag`) the three channels take their next step; then, at LY
+; $80, the registers of each channel that is switched on (`wPerfChannelState`) and not resting are written from
+; their shadows (channel 2 for SOUND I, the wave channel with a fresh wave RAM for SOUND II, channel 4 for NOISE),
+; and NR51 = the stereo shadow, channel 1 kept ($11), masked by the fades (`wPerfNr51Mask`). Without a tick only
+; the modulation runs (`DjSnd_ModulationOnly`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
 ;     Mode1F_State0B_PageNoise
@@ -4510,11 +4517,13 @@ DjSnd_Tick::
     call DjSnd_StepSoundII                        ; $1021
     call DjSnd_StepNoise                          ; $1024
 
+    ; Wait for line $80, then write the registers.
 jr_000_1027:
     ldh a, [rLY]                                  ; $1027
     cp $80                                        ; $1029
     jr nz, jr_000_1027                            ; $102B
 
+    ; SOUND I on channel 2: NR21-NR24 (the frequency with the trigger).
     ld a, [wPerfChannelState]                     ; $102D
     and a                                         ; $1030
     jr z, jr_000_1051                             ; $1031
@@ -4534,6 +4543,7 @@ jr_000_1027:
     or [hl]                                       ; $104E
     ldh [rNR24], a                                ; $104F
 
+    ; SOUND II on channel 3: DAC off, the wave RAM reloaded (`DjSnd_LoadWaveRam`), then NR30-NR34.
 jr_000_1051:
     ld a, [wPerfChannelState + $1]                ; $1051
     and a                                         ; $1054
@@ -4559,6 +4569,7 @@ jr_000_1051:
     or [hl]                                       ; $107D
     ldh [rNR34], a                                ; $107E
 
+    ; NOISE on channel 4: NR41-NR44.
 jr_000_1080:
     ld a, [wPerfChannelState + $2]                ; $1080
     and a                                         ; $1083
@@ -4577,6 +4588,7 @@ jr_000_1080:
     ld a, [wNr44ControlShadow]                    ; $109B
     ldh [rNR44], a                                ; $109E
 
+    ; NR51: the stereo codes of the three channels, channel 1 always on both sides, cut by the fade mask.
 jr_000_10a0:
     ld a, [wNr51PanShadow]                        ; $10A0
     or $11                                        ; $10A3
@@ -4644,7 +4656,10 @@ Snd_UiEffect_Table::
 
 ; ================================================================================================================
 ; DjSnd_StepSoundI
-; D.J. editor (mode $1F), the tune player: SOUND I (NR21-NR24) next step.
+; D.J.'s tune player, one step of SOUND I, played on the hardware's channel 2 (NR21-NR24, NR51 bits 1 and 5): the
+; register shadows for the step's note (duty, length, envelope minus `wSound1VolAtten`), its frequency and
+; modulation base, and its stereo code. A note of 0, or one pushed past $25 by `wPerfPitchShift`, is a rest; a
+; rest lasting the whole loop pans the channel off. Runs with bank $1F mapped (the tables).
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_Tick
 ; Reads: hRomBankShadow, wNr51PanShadow, wRestCounters, wSound1DutyLen, wSound1Envelope, wSound1PlayStep,
@@ -4660,6 +4675,8 @@ DjSnd_StepSoundI::
     ld a, $1f                                     ; $1103
     ldh [hRomBankShadow], a                       ; $1105
     ld [rROMB0], a                                ; $1107
+
+    ; NR24 control: trigger and length enable; a length of 0 means no length limit (bit 6 cleared).
     ld hl, wNr24ControlShadow                     ; $110A
     ld [hl], $c0                                  ; $110D
     ld a, [wSound1DutyLen + $1]                   ; $110F
@@ -4673,6 +4690,8 @@ jr_000_1118:
     dec a                                         ; $1118
     ld c, a                                       ; $1119
     ld b, $00                                     ; $111A
+
+    ; NR21: the duty in bits 6-7, the length from `Snd_LengthTbl`.
     ld hl, Snd_LengthTbl                          ; $111C
     add hl, bc                                    ; $111F
     ld a, [wSound1DutyLen]                        ; $1120
@@ -4681,6 +4700,9 @@ jr_000_1118:
     sla a                                         ; $1127
     or [hl]                                       ; $1129
     ld [wNr21Nr22Shadow], a                       ; $112A
+
+    ; NR22: the volume lowered by the fade (`wSound1VolAtten`, not below 0), the direction (stored inverted), the
+    ; period.
     ld a, [wSound1VolAtten]                       ; $112D
     ld c, a                                       ; $1130
     ld a, [wSound1Envelope + $2]                  ; $1131
@@ -4704,6 +4726,8 @@ jr_000_1138:
     ld [wNr21Nr22Shadow + $1], a                  ; $114C
     xor a                                         ; $114F
     ld [wRestFlags], a                            ; $1150
+
+    ; The step's note, shifted by the performance pitch; 0 or past $25 is a rest.
     ld a, [wSound1PlayStep]                       ; $1153
     ld c, a                                       ; $1156
     ld b, $00                                     ; $1157
@@ -4718,6 +4742,7 @@ jr_000_1138:
     cp $26                                        ; $1165
     jr c, jr_000_118c                             ; $1167
 
+    ; A rest: counted; once the count reaches the loop length the channel is panned off.
 jr_000_1169:
     ld a, $01                                     ; $1169
     ld [wRestFlags], a                            ; $116B
@@ -4742,6 +4767,8 @@ jr_000_1185:
     ret                                           ; $118B
 
 
+    ; A note: its modulation base (`Snd_ModBaseTbl`) and frequency (`Snd_FreqTbl` + $18), the modulation restarted,
+    ; the stereo code's NR51 bits (`DjSnd_StereoMaskI`), the rest count cleared.
 jr_000_118c:
     dec a                                         ; $118C
     ld c, a                                       ; $118D
@@ -4799,7 +4826,9 @@ DjSnd_StereoMaskI::
 
 ; ================================================================================================================
 ; DjSnd_StepSoundII
-; D.J. editor (mode $1F), the tune player: SOUND II (wave channel NR30-NR34) next step.
+; One step of SOUND II, played on the wave channel 3 (NR30-NR34, NR51 bits 2 and 6): as `DjSnd_StepSoundI`, with
+; the wave length for NR31, the DAC on (NR30 $80) and full volume (NR32 $20); a rest lasting the whole loop pans
+; the channel off.
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_Tick
 ; Reads: hRomBankShadow, wNr51PanShadow, wRestCounters, wSound2PlayStep, wSound2WaveLen
@@ -4814,6 +4843,8 @@ DjSnd_StepSoundII::
     ld a, $1f                                     ; $11DE
     ldh [hRomBankShadow], a                       ; $11E0
     ld [rROMB0], a                                ; $11E2
+
+    ; NR34 control (a length of 0: no limit) and NR31 from `Snd_LengthTbl` (1F:4025, written here as a number).
     ld hl, wNr34ControlShadow                     ; $11E5
     ld [hl], $c0                                  ; $11E8
     ld a, [wSound2WaveLen + $1]                   ; $11EA
@@ -4838,6 +4869,9 @@ jr_000_11f3:
     ld [wNr30Nr32Shadow + $2], a                  ; $1208
     xor a                                         ; $120B
     ld [wRestFlags + $1], a                       ; $120C
+
+    ; The step's note, shifted by the performance pitch; 0 or past $25 is a rest (counted, then the channel panned
+    ; off).
     ld a, [wSound2PlayStep]                       ; $120F
     ld c, a                                       ; $1212
     ld b, $00                                     ; $1213
@@ -4876,6 +4910,9 @@ jr_000_1241:
     ret                                           ; $1247
 
 
+    ; A note: modulation base (`Snd_ModBaseTbl`, 1F:41BE) and frequency (`Snd_FreqTbl` + $18, 1F:4051; both written as
+    ; numbers here), the modulation restarted, the stereo code's NR51 bits (`DjSnd_StereoMaskII`), the rest count
+    ; cleared.
 jr_000_1248:
     dec a                                         ; $1248
     ld c, a                                       ; $1249
@@ -4933,7 +4970,10 @@ DjSnd_StereoMaskII::
 
 ; ================================================================================================================
 ; DjSnd_StepNoise
-; D.J. editor (mode $1F), the tune player: NOISE (NR41-NR44) next step.
+; One step of NOISE (channel 4, NR41-NR44, NR51 bits 3 and 7): the gate (length) and the envelope minus
+; `wNoiseVolAtten`; the note (0 a rest, counted and then panned off) gives NR43 from `Snd_NoiseNR43Tbl` (1F:4000),
+; with the step's width flag (bit 4 of its stereo / width byte) as NR43 bit 3, the 7-bit noise; the stereo code
+; from `DjSnd_StepNoise_Tbl1350`.
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_Tick
 ; Reads: hRomBankShadow, wNoiseEnvelope, wNoiseGateLoop, wNoisePlayStep, wNoiseVolAtten, wNr51PanShadow,
@@ -4948,6 +4988,8 @@ DjSnd_StepNoise::
     ld a, $1f                                     ; $129A
     ldh [hRomBankShadow], a                       ; $129C
     ld [rROMB0], a                                ; $129E
+
+    ; NR44 control (a gate of 0: no length limit) and NR41 from `Snd_LengthTbl` (written as a number).
     ld hl, wNr44ControlShadow                     ; $12A1
     ld a, $c0                                     ; $12A4
     ld [hl], a                                    ; $12A6
@@ -4966,6 +5008,8 @@ jr_000_12b0:
     add hl, bc                                    ; $12B7
     ld a, [hl]                                    ; $12B8
     ld [wNr41Nr42Shadow], a                       ; $12B9
+
+    ; NR42: the volume lowered by the fade, the direction (inverted), the period.
     ld a, [wNoiseVolAtten]                        ; $12BC
     ld c, a                                       ; $12BF
     ld a, [wNoiseEnvelope + $2]                   ; $12C0
@@ -5021,6 +5065,8 @@ jr_000_130c:
     ret                                           ; $1312
 
 
+    ; A note: NR43 from `Snd_NoiseNR43Tbl`, the stereo code's NR51 bits, then the width flag into NR43 bit 3; the rest
+    ; count cleared.
 jr_000_1313:
     dec a                                         ; $1313
     ld c, a                                       ; $1314
@@ -5076,7 +5122,8 @@ DjSnd_StepNoise_Tbl1350::
 
 ; ================================================================================================================
 ; DjSnd_LoadWaveRam
-; D.J. editor (mode $1F), the tune player: Writes the 32-nibble staging buffer to wave RAM $FF30-$FF3F.
+; Packs the 32 samples of `wWaveStaging` (one 4-bit sample a byte) two to a byte into the wave RAM $FF30-$FF3F,
+; unrolled; the caller turns the DAC off first.
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_Tick, Mode1F_State03_MenuPerformer
 ; Takes the address of: wWaveStaging
@@ -5334,7 +5381,11 @@ jr_000_143d:
 
 ; ================================================================================================================
 ; DjSnd_ModulateSoundI
-; D.J. editor (mode $1F), the tune player: Vibrato / LFO of SOUND I (sine.
+; The modulation of SOUND I, once a frame: amplitude = depth x the note's modulation base / 256; the 16-bit phase
+; advances by (99 - speed) x 128 + $0D80 (so a higher speed value is slower); the wave by mode: 0 a sine of the
+; phase's high byte (`Math_Sin`), 1 a square (full amplitude, up or down by bit 7 of the phase), 2 random (a new
+; `Rng_Next` value each time bit 6 of the phase changes). `wSound1FreqCur` = the base frequency plus or minus
+; amplitude x wave / 256.
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_ModulationOnly
 ; Calls: Math_MulAL, Math_Sin, Rng_Next
@@ -5350,6 +5401,8 @@ DjSnd_ModulateSoundI::
     call Math_MulAL                               ; $1478
     ld l, h                                       ; $147B
     push hl                                       ; $147C
+
+    ; The phase step from the speed.
     ld a, [wSound1Modulation + $1]                ; $147D
     cpl                                           ; $1480
     add $64                                       ; $1481
@@ -5366,6 +5419,8 @@ DjSnd_ModulateSoundI::
     ld a, [hl]                                    ; $1494
     adc b                                         ; $1495
     ld [hl], a                                    ; $1496
+
+    ; The wave by mode: 0 sine, 1 square, 2 random.
     ld a, [wSound1Modulation + $2]                ; $1497
     and a                                         ; $149A
     jr z, jr_000_14e0                             ; $149B
@@ -5382,6 +5437,7 @@ DjSnd_ModulateSoundI::
     ret                                           ; $14A9
 
 
+    ; Frequency = base + or - amplitude x wave / 256 (the sign from the wave's flags).
 jr_000_14aa:
     pop hl                                        ; $14AA
     push af                                       ; $14AB
@@ -5433,7 +5489,7 @@ jr_000_14e6:
 
 ; ================================================================================================================
 ; DjSnd_ModulateSoundII
-; D.J. editor (mode $1F), the tune player: Vibrato / LFO of SOUND II.
+; The modulation of SOUND II, the same code as `DjSnd_ModulateSoundI` on the SOUND II variables. (I)
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_ModulationOnly
 ; Calls: Math_MulAL, Math_Sin, Rng_Next
@@ -5532,8 +5588,11 @@ jr_000_1562:
 
 ; ================================================================================================================
 ; Img_AndMaskTiles_Bank27
-; Image processing: ANDs a 7x8-tile image (pointer from Img_AndMaskTiles_Ptrs indexed by $D7E4) with the mask at
-; 27:5BB0, 2 image bytes per mask byte; callers in bank 6.
+; The Game Face's oval: ANDs a block of 8 x 7 tiles (64 x 56 pixels; the image rows are 16 tiles wide, so $80
+; bytes are skipped after each row of 8) with the oval mask `Mask_27_5BB0_Img_AndMaskTiles_Oval`, one mask byte
+; for both planes of each pixel line, so everything outside the oval becomes white. The block is picked by
+; `wShootPhase` from `Img_AndMaskTiles_Ptrs`. Bank $27 mapped during the work; called by the shooting (variant
+; $15).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
 ;     Shoot_Options_ReadKeysD
@@ -5560,6 +5619,7 @@ Img_AndMaskTiles_Bank27::
     ld hl, Mask_27_5BB0_Img_AndMaskTiles_Oval     ; $1582
     ld b, $07                                     ; $1585
 
+    ; One tile row: 8 tiles of 8 lines, unrolled 8 lines a tile (each mask byte ANDs the low and the high plane).
 jr_000_1587:
     ld c, $08                                     ; $1587
 
@@ -5639,6 +5699,7 @@ jr_000_1589:
     dec c                                         ; $15D1
     jr nz, jr_000_1589                            ; $15D2
 
+    ; Skip the other 8 tiles of the image row.
     ld a, e                                       ; $15D4
     add $80                                       ; $15D5
     ld e, a                                       ; $15D7
@@ -8223,6 +8284,7 @@ jr_000_201b:
 ; ================================================================================================================
 ; C: mask pass deriving the mask from source A (OR of both planes)
 Blit_MaskPass_SrcA::
+    ; Map the picture's bank; DE = the first record's AND mask.
     ldh a, [hBlitSrcA]                            ; $2026
     ld l, a                                       ; $2028
     ldh a, [hBlitSrcA + $1]                       ; $2029
@@ -8236,6 +8298,7 @@ Blit_MaskPass_SrcA::
     ld b, $08                                     ; $2039
     ldh a, [hBlitRows]                            ; $203B
 
+    ; One pixel line: the row's first mask starts as the complement of the left mask (keep the pixels left of x).
 jr_000_203d:
     push af                                       ; $203D
     push hl                                       ; $203E
@@ -8245,6 +8308,8 @@ jr_000_203d:
     ld c, a                                       ; $2044
     ldh a, [hBlitDstTiles]                        ; $2045
 
+    ; Per tile: the mask is NOT (plane 0 OR plane 1), colour 0 transparent (0 past the source width), rotated, split
+    ; between this record (OR'd) and the next (written).
 jr_000_2047:
     push af                                       ; $2047
     push bc                                       ; $2048
@@ -8288,6 +8353,7 @@ jr_000_2055:
     dec a                                         ; $2075
     jr nz, jr_000_2047                            ; $2076
 
+    ; The last record keeps the pixels right of the picture (OR the right mask's complement).
     push de                                       ; $2078
     dec de                                        ; $2079
     dec de                                        ; $207A
@@ -8299,6 +8365,8 @@ jr_000_2055:
     or [hl]                                       ; $2082
     ld [de], a                                    ; $2083
     pop de                                        ; $2084
+
+    ; Next source line; the stride after 8 lines; then the bank back.
     pop hl                                        ; $2085
     inc hl                                        ; $2086
     inc hl                                        ; $2087
@@ -8350,7 +8418,10 @@ Blit_ImagePass::
 
 ; ================================================================================================================
 ; Blit_ImagePass_Loop
-; Blitter: Loop top of the image pass: saves AF/HL, clears two bytes at DE, runs the next 8 lines.
+; The image pass, one pixel line of the picture per turn (A = lines left): the two plane bytes of each source
+; tile, rotated by x mod 8, are split between this destination record (bits from x on, OR'd in) and the next (the
+; bits that spill over, written); then the row's last record is cut at the right edge; then the next source line
+; (the source stride after every 8 lines).
 ; -- cross-references, generated from the code --
 ; Reads: hBlitDstTiles, hBlitShiftPage, hBlitSrcTiles, hBlitStride, hBlitTmp
 ; Writes: hBlitTmp, hRomBankShadow
@@ -8360,6 +8431,7 @@ Blit_ImagePass::
 ; C: loop top of the image pass: saves AF/HL, clears two bytes at DE, runs the next 8 lines (branch target; code read
 ; 2026-10-19)
 Blit_ImagePass_Loop::
+    ; Clear the plane bytes of the row's first record.
     push af                                       ; $20B3
     push hl                                       ; $20B4
     xor a                                         ; $20B5
@@ -8371,6 +8443,8 @@ Blit_ImagePass_Loop::
     ld c, a                                       ; $20BC
     ldh a, [hBlitDstTiles]                        ; $20BD
 
+    ; Per destination tile: the source tile's two plane bytes through the rotation page (`hBlitShiftPage`), or 0 once
+    ; the source tiles of the row are used up.
 jr_000_20bf:
     push af                                       ; $20BF
     push bc                                       ; $20C0
@@ -8402,6 +8476,8 @@ jr_000_20de:
     ldh [hBlitTmp + $1], a                        ; $20E0
     push hl                                       ; $20E2
 
+    ; Left part (`hBlitLeftMask`) OR'd into this record, right part (its complement) written into the next record, 5
+    ; bytes on.
 jr_000_20e3:
     ldh a, [hBlitTmp]                             ; $20E3
     ld hl, hBlitLeftMask                          ; $20E5
@@ -8439,6 +8515,7 @@ jr_000_20e3:
     dec a                                         ; $2110
     jr nz, jr_000_20bf                            ; $2111
 
+    ; The row's last record ANDed with the right edge mask.
     push de                                       ; $2113
     dec de                                        ; $2114
     dec de                                        ; $2115
@@ -8455,6 +8532,8 @@ jr_000_20e3:
     ld [de], a                                    ; $2122
     dec de                                        ; $2123
     pop de                                        ; $2124
+
+    ; Next source line; after 8 lines, the stride to the next tile row of the picture.
     pop hl                                        ; $2125
     inc hl                                        ; $2126
     inc hl                                        ; $2127
@@ -9862,7 +9941,10 @@ jr_000_296a:
 
 ; ================================================================================================================
 ; Thumb_DrawFrame
-; Draws the thumbnail frame and its bottom line (pixel row 27).
+; Draws a one-pixel frame in shade A (bit 0 the low plane, bit 1 the high plane) around a 32 x 28 thumbnail in a
+; buffer of 4 x 4 tiles at HL (64 bytes a tile row): the top line (line 0 of the four top tiles), the bottom line
+; (line 3 of the bottom tiles, pixel row 27), the left edge (bit 7 of every line of the left column, 28 lines) and
+; the right edge (bit 0 of the right column).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far, Photo_StoreImage_Far
 ; ================================================================================================================
@@ -9872,6 +9954,8 @@ Thumb_DrawFrame::
     push bc                                       ; $296F
     push de                                       ; $2970
     push hl                                       ; $2971
+
+    ; E, D = the low and high plane bytes of the shade.
     ld de, $0000                                  ; $2972
     bit 0, a                                      ; $2975
     jr z, jr_000_297b                             ; $2977
@@ -9884,6 +9968,7 @@ jr_000_297b:
 
     ld d, $ff                                     ; $297F
 
+    ; The top line, then the bottom line (pixel row 27).
 jr_000_2981:
     push hl                                       ; $2981
     ld bc, $000f                                  ; $2982
@@ -9911,6 +9996,8 @@ jr_000_2997:
     jr nz, jr_000_2997                            ; $299C
 
     pop hl                                        ; $299E
+
+    ; The left edge: bit 7 of each line, 8 lines in tile rows 0-2 and 4 in row 3.
     push de                                       ; $299F
     push hl                                       ; $29A0
     ld a, e                                       ; $29A1
@@ -9949,6 +10036,8 @@ jr_000_29b3:
 
     pop hl                                        ; $29C8
     pop de                                        ; $29C9
+
+    ; The right edge: bit 0 of each line of the right column (tile 3 of each row).
     ld bc, $0030                                  ; $29CA
     add hl, bc                                    ; $29CD
     ld a, e                                       ; $29CE
@@ -11821,6 +11910,7 @@ jr_000_3231:
 ; flag byte has bit 4, which only Print_Layout3_FourPhotosRotated (08:656E) has (252 descriptors): the 4-photo
 ; panorama print of the row pick (wOpt3ToggleB = 0); BGB 2026-10-25 ...
 Mode1D_InterleaveTileRows::
+    ; Bank A = $FF: blank tiles instead. ROM or SRAM source as in `Border_CopyFrameAddTile_Safe`.
     cp $ff                                        ; $3249
     jp z, Mode1D_FillBlank                        ; $324B
 
@@ -11845,6 +11935,8 @@ jr_000_3265:
     srl c                                         ; $3266
     srl c                                         ; $3268
 
+    ; Per tile (C / 4 tiles): each of the 8 source rows (two plane bytes) is shifted out bit by bit, its bit 7-k
+    ; rotated into row k of the destination, low plane into the even bytes, high plane into the odd ones.
 jr_000_326a:
     push bc                                       ; $326A
     ld c, $08                                     ; $326B
@@ -11908,6 +12000,7 @@ jr_000_326d:
     dec c                                         ; $32C4
     jr nz, jr_000_326d                            ; $32C5
 
+    ; Next destination tile.
     pop bc                                        ; $32C7
     ld a, e                                       ; $32C8
     add $10                                       ; $32C9

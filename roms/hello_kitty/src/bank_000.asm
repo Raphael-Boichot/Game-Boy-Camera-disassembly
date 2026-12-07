@@ -8716,6 +8716,7 @@ jr_000_2397:
 ; ================================================================================================================
 ; C: same code as the Japanese Mode1D_InterleaveTileRows (00:3249, 146 bytes, masked match)
 Mode1D_InterleaveTileRows::
+    ; Bank A = $FF: blank tiles instead. ROM or SRAM source as in Border_CopyFrameAddTile_Safe (Japanese ROM).
     cp $ff                                        ; $23AF
     jp z, Mode1D_FillBlank                        ; $23B1
 
@@ -8740,6 +8741,8 @@ jr_000_23cb:
     srl c                                         ; $23CC
     srl c                                         ; $23CE
 
+    ; Per tile (C / 4 tiles): each of the 8 source rows (two plane bytes) is shifted out bit by bit, its bit 7-k
+    ; rotated into row k of the destination, low plane into the even bytes, high plane into the odd ones.
 jr_000_23d0:
     push bc                                       ; $23D0
     ld c, $08                                     ; $23D1
@@ -8803,6 +8806,7 @@ jr_000_23d3:
     dec c                                         ; $242A
     jr nz, jr_000_23d3                            ; $242B
 
+    ; Next destination tile.
     pop bc                                        ; $242D
     ld a, e                                       ; $242E
     add $10                                       ; $242F
@@ -9433,7 +9437,10 @@ jr_000_2667:
 
 ; ================================================================================================================
 ; Thumb_DrawFrame
-; Draws the thumbnail frame and its bottom line (pixel row 27).
+; Draws a one-pixel frame in shade A (bit 0 the low plane, bit 1 the high plane) around a 32 x 28 thumbnail in a
+; buffer of 4 x 4 tiles at HL (64 bytes a tile row): the top line (line 0 of the four top tiles), the bottom line
+; (line 3 of the bottom tiles, pixel row 27), the left edge (bit 7 of every line of the left column, 28 lines) and
+; the right edge (bit 0 of the right column).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_MakeThumbnail
 ; ================================================================================================================
@@ -9442,6 +9449,8 @@ Thumb_DrawFrame::
     push bc                                       ; $29DB
     push de                                       ; $29DC
     push hl                                       ; $29DD
+
+    ; E, D = the low and high plane bytes of the shade.
     ld de, $0000                                  ; $29DE
     bit 0, a                                      ; $29E1
     jr z, jr_000_29e7                             ; $29E3
@@ -9454,6 +9463,7 @@ jr_000_29e7:
 
     ld d, $ff                                     ; $29EB
 
+    ; The top line, then the bottom line (pixel row 27).
 jr_000_29ed:
     push hl                                       ; $29ED
     ld bc, $000f                                  ; $29EE
@@ -9481,6 +9491,8 @@ jr_000_2a03:
     jr nz, jr_000_2a03                            ; $2A08
 
     pop hl                                        ; $2A0A
+
+    ; The left edge: bit 7 of each line, 8 lines in tile rows 0-2 and 4 in row 3.
     push de                                       ; $2A0B
     push hl                                       ; $2A0C
     ld a, e                                       ; $2A0D
@@ -9519,6 +9531,8 @@ jr_000_2a1f:
 
     pop hl                                        ; $2A34
     pop de                                        ; $2A35
+
+    ; The right edge: bit 0 of each line of the right column (tile 3 of each row).
     ld bc, $0030                                  ; $2A36
     add hl, bc                                    ; $2A39
     ld a, e                                       ; $2A3A

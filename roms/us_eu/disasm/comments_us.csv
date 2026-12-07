@@ -81,6 +81,10 @@ bank,addr,place,label,tag,text
 00,04C2,step,Border_CopyFrameAddTile_LcdOff,C,"Two blocks of two rows of 20 tiles: rows 0-1, then (+14 rows) rows 16-17."
 00,04E8,step,Border_CopyFrameAddTile_LcdOff,C,"The sides: from row 2, 14 rows of two tiles at columns 0-1 and two at columns 18-19 (E bit 4 set jumps 16 columns)."
 00,0516,header,Border_CopyFrameAddTile_Safe,C,"As `Border_CopyFrameAddTile_LcdOff`, with the LCD on: every pair of tile writes waits for an HBlank (`Vram_WaitHBlankLine`)."
+00,0516,step,Border_CopyFrameAddTile_Safe,C,"The source: ROM bank A when HL is below $8000 (mapped, carry set to restore it), else SRAM bank A."
+00,052D,step,Border_CopyFrameAddTile_Safe,C,"Rows 0-1, then rows 16-17 (14 rows skipped): 20 tiles each, every tile number + C."
+00,0562,step,Border_CopyFrameAddTile_Safe,C,"Rows 2-15: columns 0-1 and 18-19 (`set 4, e` jumps from column 2 to column 18)."
+00,0599,step,Border_CopyFrameAddTile_Safe,C,The ROM bank back when one was mapped.
 00,05A2,header,Unused_Delay_Short,C,"A two-loop delay. No caller; kept as code, tagged unused."
 00,061B,header,Vram_CopyFromBank_4,C,"The bank-aware VRAM copy during display, 4 bytes per HBlank window."
 00,061B,step,Vram_CopyFromBank_4,C,Map the source bank as `Mem_CopyFromBank` does (ROM: restore at the end; SRAM when HL >= $8000).
@@ -205,17 +209,39 @@ bank,addr,place,label,tag,text
 00,1059,trailing,Math_Sin,C,Z flag back from the `bit 7` test
 00,105C,header,Math_Cos,C,The cosine: `Math_Sin`(A + $40).
 00,10A0,header,Anim_ClearSlots,C,Clears the 32 bytes of sprite-animation slots from `wSpriteAnimFrame` ($D500).
-00,10AC,header,DjSnd_Tick,C,"D.J. editor (mode $1F), the tune player: D.J. editor sound engine: steps the three channels then writes NR2x NR3x NR4x NR51 at LY=$80."
+00,10AC,header,DjSnd_Tick,C,"D.J.'s tune player, once a frame: on a tick (`wTickFlag`) the three channels take their next step; then, at LY $80, the registers of each channel that is switched on (`wPerfChannelState`) and not resting are written from their shadows (channel 2 for SOUND I, the wave channel with a fresh wave RAM for SOUND II, channel 4 for NOISE), and NR51 = the stereo shadow, channel 1 kept ($11), masked by the fades (`wPerfNr51Mask`). Without a tick only the modulation runs (`DjSnd_ModulationOnly`)."
+00,10BF,step,DjSnd_Tick,C,"Wait for line $80, then write the registers."
+00,10C5,step,DjSnd_Tick,C,SOUND I on channel 2: NR21-NR24 (the frequency with the trigger).
+00,10E9,step,DjSnd_Tick,C,"SOUND II on channel 3: DAC off, the wave RAM reloaded (`DjSnd_LoadWaveRam`), then NR30-NR34."
+00,1118,step,DjSnd_Tick,C,NOISE on channel 4: NR41-NR44.
+00,1138,step,DjSnd_Tick,C,"NR51: the stereo codes of the three channels, channel 1 always on both sides, cut by the fade mask."
 00,11AE,header,Snd_UiEffect_Dead,I,"Sound (bank 0, the requests to the driver of bank $1F): Unreferenced; loads NR10-NR14 from Snd_UiEffect_Table."
-00,1202,header,DjSnd_StepSoundI,C,"D.J. editor (mode $1F), the tune player: SOUND I (NR21-NR24) next step."
-00,12DD,header,DjSnd_StepSoundII,C,"D.J. editor (mode $1F), the tune player: SOUND II (wave channel NR30-NR34) next step."
-00,1399,header,DjSnd_StepNoise,C,"D.J. editor (mode $1F), the tune player: NOISE (NR41-NR44) next step."
-00,1455,header,DjSnd_LoadWaveRam,C,"D.J. editor (mode $1F), the tune player: Writes the 32-nibble staging buffer to wave RAM $FF30-$FF3F."
+00,1202,header,DjSnd_StepSoundI,C,"D.J.'s tune player, one step of SOUND I, played on the hardware's channel 2 (NR21-NR24, NR51 bits 1 and 5): the register shadows for the step's note (duty, length, envelope minus `wSound1VolAtten`), its frequency and modulation base, and its stereo code. A note of 0, or one pushed past $25 by `wPerfPitchShift`, is a rest; a rest lasting the whole loop pans the channel off. Runs with bank $1F mapped (the tables)."
+00,120C,step,DjSnd_StepSoundI,C,NR24 control: trigger and length enable; a length of 0 means no length limit (bit 6 cleared).
+00,121E,step,DjSnd_StepSoundI,C,"NR21: the duty in bits 6-7, the length from `Snd_LengthTbl`."
+00,122F,step,DjSnd_StepSoundI,C,"NR22: the volume lowered by the fade (`wSound1VolAtten`, not below 0), the direction (stored inverted), the period."
+00,1255,step,DjSnd_StepSoundI,C,"The step's note, shifted by the performance pitch; 0 or past $25 is a rest."
+00,126B,step,DjSnd_StepSoundI,C,A rest: counted; once the count reaches the loop length the channel is panned off.
+00,128E,step,DjSnd_StepSoundI,C,"A note: its modulation base (`Snd_ModBaseTbl`) and frequency (`Snd_FreqTbl` + $18), the modulation restarted, the stereo code's NR51 bits (`DjSnd_StereoMaskI`), the rest count cleared."
+00,12DD,header,DjSnd_StepSoundII,C,"One step of SOUND II, played on the wave channel 3 (NR30-NR34, NR51 bits 2 and 6): as `DjSnd_StepSoundI`, with the wave length for NR31, the DAC on (NR30 $80) and full volume (NR32 $20); a rest lasting the whole loop pans the channel off."
+00,12E7,step,DjSnd_StepSoundII,C,"NR34 control (a length of 0: no limit) and NR31 from `Snd_LengthTbl` (1F:4025, written here as a number)."
+00,1311,step,DjSnd_StepSoundII,C,"The step's note, shifted by the performance pitch; 0 or past $25 is a rest (counted, then the channel panned off)."
+00,134A,step,DjSnd_StepSoundII,C,"A note: modulation base (`Snd_ModBaseTbl`, 1F:41BE) and frequency (`Snd_FreqTbl` + $18, 1F:4051; both written as numbers here), the modulation restarted, the stereo code's NR51 bits (`DjSnd_StereoMaskII`), the rest count cleared."
+00,1399,header,DjSnd_StepNoise,C,"One step of NOISE (channel 4, NR41-NR44, NR51 bits 3 and 7): the gate (length) and the envelope minus `wNoiseVolAtten`; the note (0 a rest, counted and then panned off) gives NR43 from `Snd_NoiseNR43Tbl` (1F:4000), with the step's width flag (bit 4 of its stereo / width byte) as NR43 bit 3, the 7-bit noise; the stereo code from DjSnd_StepNoise_Tbl1350 (Japanese ROM)."
+00,13A3,step,DjSnd_StepNoise,C,NR44 control (a gate of 0: no length limit) and NR41 from `Snd_LengthTbl` (written as a number).
+00,13BE,step,DjSnd_StepNoise,C,"NR42: the volume lowered by the fade, the direction (inverted), the period."
+00,1415,step,DjSnd_StepNoise,C,"A note: NR43 from `Snd_NoiseNR43Tbl`, the stereo code's NR51 bits, then the width flag into NR43 bit 3; the rest count cleared."
+00,1455,header,DjSnd_LoadWaveRam,C,"Packs the 32 samples of `wWaveStaging` (one 4-bit sample a byte) two to a byte into the wave RAM $FF30-$FF3F, unrolled; the caller turns the DAC off first."
 00,14CB,header,DjSnd_BuildWaveStaging,C,"D.J. editor (mode $1F), the tune player: Copies the selected wave (D985) to the staging buffer minus the volume attenuation."
 00,1539,header,DjSnd_ModulationOnly,C,"D.J. editor (mode $1F), the tune player: Per-frame vibrato and frequency write when no new step."
-00,1573,header,DjSnd_ModulateSoundI,C,"D.J. editor (mode $1F), the tune player: Vibrato / LFO of SOUND I (sine."
-00,15EF,header,DjSnd_ModulateSoundII,C,"D.J. editor (mode $1F), the tune player: Vibrato / LFO of SOUND II."
-00,166B,header,Img_AndMaskTiles_Bank27,C,"Image processing: ANDs a 7x8-tile image (pointer from Img_AndMaskTiles_Ptrs indexed by $D7E4) with the mask at 27:5BB0, 2 image bytes per mask byte; callers in bank 6."
+00,1573,header,DjSnd_ModulateSoundI,C,"The modulation of SOUND I, once a frame: amplitude = depth x the note's modulation base / 256; the 16-bit phase advances by (99 - speed) x 128 + $0D80 (so a higher speed value is slower); the wave by mode: 0 a sine of the phase's high byte (`Math_Sin`), 1 a square (full amplitude, up or down by bit 7 of the phase), 2 random (a new `Rng_Next` value each time bit 6 of the phase changes). `wSound1FreqCur` = the base frequency plus or minus amplitude x wave / 256."
+00,157F,step,DjSnd_ModulateSoundI,C,The phase step from the speed.
+00,1599,step,DjSnd_ModulateSoundI,C,"The wave by mode: 0 sine, 1 square, 2 random."
+00,15AC,step,DjSnd_ModulateSoundI,C,Frequency = base + or - amplitude x wave / 256 (the sign from the wave's flags).
+00,15EF,header,DjSnd_ModulateSoundII,I,"The modulation of SOUND II, the same code as `DjSnd_ModulateSoundI` on the SOUND II variables."
+00,166B,header,Img_AndMaskTiles_Bank27,C,"The Game Face's oval: ANDs a block of 8 x 7 tiles (64 x 56 pixels; the image rows are 16 tiles wide, so $80 bytes are skipped after each row of 8) with the oval mask Mask_27_5BB0_Img_AndMaskTiles_Oval (Japanese ROM), one mask byte for both planes of each pixel line, so everything outside the oval becomes white. The block is picked by `wShootPhase` from `Img_AndMaskTiles_Ptrs`. Bank $27 mapped during the work; called by the shooting (variant $15)."
+00,1689,step,Img_AndMaskTiles_Bank27,C,"One tile row: 8 tiles of 8 lines, unrolled 8 lines a tile (each mask byte ANDs the low and the high plane)."
+00,16D6,step,Img_AndMaskTiles_Bank27,C,Skip the other 8 tiles of the image row.
 00,16EF,header,Vec_GetPhotoVectorByte,C,"A < $80: returns byte A of the photo vector in WRAM (the slot / photo number map, docs §3)."
 00,1702,header,Vec_GetPhotoVectorByteFar,C,A < $80: the same through a far call to bank 2.
 00,1717,header,Gfx_Copy16FromBank10,C,Copies glyph A of the font of bank $10 ($7600 + 16 x A) for the printed score sheet.
@@ -294,8 +320,18 @@ bank,addr,place,label,tag,text
 00,2053,header,Blit_PrepareMasks,C,"From x mod 8 and the width: the page of `Blit_ShiftTbl` (rotate right by x mod 8), the left mask (pixels of the first tile from x on) and the right mask (pixels of the last tile before x + width), each with its complement; the number of source tiles per row, and the source stride after 8 rows (width / 8 - 1 tiles, or 15 for a 16-tile-wide sheet)."
 00,20B4,header,Blit_MaskPass_SrcB,C,"The AND masks from the 1-bit mask (source B): each mask byte, rotated by x mod 8, goes left part into this tile's record and right part into the next one's; the first record of a row starts with the complement of the left mask (keep the pixels left of x), the last one gets the complement of the right mask (keep those right of the edge)."
 00,2128,header,Blit_MaskPass_SrcA,C,"Like `Blit_MaskPass_SrcB`, with the mask made from the picture (source A): NOT (plane 0 OR plane 1), so colour 0 pixels keep the background."
+00,2128,step,Blit_MaskPass_SrcA,C,Map the picture's bank; DE = the first record's AND mask.
+00,213F,step,Blit_MaskPass_SrcA,C,One pixel line: the row's first mask starts as the complement of the left mask (keep the pixels left of x).
+00,2149,step,Blit_MaskPass_SrcA,C,"Per tile: the mask is NOT (plane 0 OR plane 1), colour 0 transparent (0 past the source width), rotated, split between this record (OR'd) and the next (written)."
+00,217A,step,Blit_MaskPass_SrcA,C,The last record keeps the pixels right of the picture (OR the right mask's complement).
+00,2187,step,Blit_MaskPass_SrcA,C,Next source line; the stride after 8 lines; then the bank back.
 00,219E,header,Blit_ImagePass,C,"The OR bytes of the records: both bit planes of the picture (source A), rotated by x mod 8 and split between this tile and the next like the masks; the last record of each row is cut at the right edge."
-00,21B5,header,Blit_ImagePass_Loop,C,"Blitter: Loop top of the image pass: saves AF/HL, clears two bytes at DE, runs the next 8 lines."
+00,21B5,header,Blit_ImagePass_Loop,C,"The image pass, one pixel line of the picture per turn (A = lines left): the two plane bytes of each source tile, rotated by x mod 8, are split between this destination record (bits from x on, OR'd in) and the next (the bits that spill over, written); then the row's last record is cut at the right edge; then the next source line (the source stride after every 8 lines)."
+00,21B5,step,Blit_ImagePass_Loop,C,Clear the plane bytes of the row's first record.
+00,21C1,step,Blit_ImagePass_Loop,C,"Per destination tile: the source tile's two plane bytes through the rotation page (`hBlitShiftPage`), or 0 once the source tiles of the row are used up."
+00,21E5,step,Blit_ImagePass_Loop,C,"Left part (`hBlitLeftMask`) OR'd into this record, right part (its complement) written into the next record, 5 bytes on."
+00,2215,step,Blit_ImagePass_Loop,C,The row's last record ANDed with the right edge mask.
+00,2227,step,Blit_ImagePass_Loop,C,"Next source line; after 8 lines, the stride to the next tile row of the picture."
 00,223F,header,Blit_ApplyPatchList,C,"Writes `wBlitPatchList` to VRAM: for each record, the two bytes of the tile row become (byte AND mask) OR plane byte; each write waits for a line between 32 and 135 and for HBlank, so it can run with the screen on. A 0 address ends the list."
 00,2566,header,Oam_AddMeta_B02_6F16,C,"Adds sprite list A of the pointer table OamPtrTbl_B02_6E4B (Japanese ROM) (bank 2) to the OAM shadow at `hOamCursor`, C added to each Y and B to each X. Keeps BC, DE, HL."
 00,257F,header,Oam_AddMeta_B02_52BD,C,Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table OamPtrTbl_B02_5272 (Japanese ROM) (bank 2).
@@ -325,7 +361,11 @@ bank,addr,place,label,tag,text
 00,299E,header,Img_CombineNibbleMap,C,"The shade sums of the 4 pixel pairs of one 8-pixel row (two bit-plane bytes at DE, DE += 2), through `Img_NibbleMapTbl` ($36F0: 2 bits of a nibble -> their count, one count per nibble half): `wReducerResult` = pairs 1-2 (high / low nibble), `wReducerResult` + 1 = pairs 3-4; plane 1 counts twice. Each sum is 0-6."
 00,29DA,header,Img_QuantizeBlockRound,C,"Packs 8 block sums (2 rows of 4, 16 bytes apart) into one tile row: each (sum + 2) / 4, bits 0-1 of the result into the planes C and B: 2 x 2 blocks (sums 0-12) to a shade 0-3, rounded."
 00,2A27,header,Img_QuantizeBlockDither,C,"As `Img_QuantizeBlockRound` with the offsets D and E in turn instead of 2 (callers: 0 / $20, which do not round, and 0 / 2): a fixed pattern of rounded and truncated pixels."
-00,2A71,header,Thumb_DrawFrame,C,Draws the thumbnail frame and its bottom line (pixel row 27).
+00,2A71,header,Thumb_DrawFrame,C,"Draws a one-pixel frame in shade A (bit 0 the low plane, bit 1 the high plane) around a 32 x 28 thumbnail in a buffer of 4 x 4 tiles at HL (64 bytes a tile row): the top line (line 0 of the four top tiles), the bottom line (line 3 of the bottom tiles, pixel row 27), the left edge (bit 7 of every line of the left column, 28 lines) and the right edge (bit 0 of the right column)."
+00,2A74,step,Thumb_DrawFrame,C,"E, D = the low and high plane bytes of the shade."
+00,2A83,step,Thumb_DrawFrame,C,"The top line, then the bottom line (pixel row 27)."
+00,2AA1,step,Thumb_DrawFrame,C,"The left edge: bit 7 of each line, 8 lines in tile rows 0-2 and 4 in row 3."
+00,2ACC,step,Thumb_DrawFrame,C,The right edge: bit 0 of each line of the right column (tile 3 of each row).
 00,2AFB,header,Thumb_DrawCopyBadge,C,"Draws the copy badge on a thumbnail: six records of a row offset, an OR mask and an XOR mask."
 00,2B25,header,Snd_Init_Tramp,C,"Sound (bank 0, the requests to the driver of bank $1F): Calls 1F:7FF6 (sound init) from bank 0."
 00,2B39,header,Snd_Tick_Tramp,C,"Sound (bank 0, the requests to the driver of bank $1F): Calls the sound tick 1F:7FF0 from the timer-or-frame hook 00:0333."
@@ -389,6 +429,9 @@ bank,addr,place,label,tag,text
 00,32F4,header,Mode1D_ReadByteFromBank,C,"C = the byte at HL in bank A: a ROM bank below $8000, else a RAM bank (SRAM, the photos)."
 00,3316,header,Mode1D_CopyDescriptors,C,"Copies C records of 4 bytes from HL in bank A (ROM below $8000, else SRAM bank A) to DE; bank $FF writes zeros instead (`Mode1D_FillBlank`). Used for the layout script and for tile data."
 00,334B,header,Mode1D_InterleaveTileRows,C,"Like `Mode1D_CopyDescriptors` (C / 4 tiles from bank A at HL to DE), but each 8 x 8 tile turned a quarter turn: bit 7-k of source row i becomes bit i of row k, in both bit planes. Only the records with flag bit 4 use it, which only the rotated four-photo layout `Print_Layout3_FourPhotosRotated` has."
+00,334B,step,Mode1D_InterleaveTileRows,C,Bank A = $FF: blank tiles instead. ROM or SRAM source as in `Border_CopyFrameAddTile_Safe`.
+00,336C,step,Mode1D_InterleaveTileRows,C,"Per tile (C / 4 tiles): each of the 8 source rows (two plane bytes) is shifted out bit by bit, its bit 7-k rotated into row k of the destination, low plane into the even bytes, high plane into the odd ones."
+00,33C9,step,Mode1D_InterleaveTileRows,C,Next destination tile.
 00,33DD,header,Mode1D_FillBlank,C,Writes C x 4 zero bytes at DE (a blank tile for C = 4).
 00,33F4,header,Mode1D_State04_SendBand,C,"Print job state 4, once a frame: sends the band at $CF00 as one DATA packet (`Prn_SendData`, A = 1), with the empty DATA packet after it on the last band of the page. While sending ($F0) B cancels and the progress bar moves; when it has ended: the next band (back to state 3), or after the last band the page number + 1 (the last page when it reaches `wPrintPages`) and PRINT. No printer: `Mode1D_Abort`."
 00,343B,header,Mode1D_State05_SendPrint,C,"Print job state 5: PRINT with 1 sheet, palette $E4 and the margins: feed before only on the first page, feed after only on the last, from $10 / $03 (1 before, 3 after) or the job's own `wPrintMarginByte` if `wPrintCustomMargin` is set; pages between get 0. Sent each frame until it has ended; then the print music."
