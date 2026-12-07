@@ -3731,8 +3731,11 @@ Dj_LoadTune_FromDE_Far::
 ; Dj_LoadTune_Far
 ; Unpacks the D.J. tune record (layout in `Dj_StoreTune_Far`) from SRAM bank 0 at $B061 (or from HL, entry
 ; `Dj_LoadTune_FromDE_Far`) into the editor's variables; the loop lengths and the NOISE loop come back + 1, the
-; tempo to `wTempo`, the last byte to `wSavedTunePresent` (a preset tune, $59 bytes, leaves that byte as whatever
-; follows it). (I)
+; tempo to `wTempo`, the record's last byte to `wSavedTunePresent`. A preset tune is only $59 bytes (copied to
+; `wSettingsPreset`, $C000), so its load takes that flag from $C059, the byte after the copy: checked in BGB
+; (2026-12-07), with a tune saved the flag is 1 on the title, 0 after loading factory song 1 ($C059 = 0 then), and
+; 1 again on the title, which reloads the saved tune; nothing reads the flag in between, so the slip has no
+; effect.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State00_TitleInit, Mode1F_State03_MenuPerformer
 ; Calls: Dj_CopyNotesOut, Dj_UnpackDutyLength, Dj_UnpackEnvelope, Dj_UnpackModulation, Dj_UnpackNoiseBits,
