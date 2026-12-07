@@ -1818,8 +1818,8 @@ jr_002_46ea:
 ; and birth date (18 bytes), the rest cleared ($43 bytes), the image checksum, Magic and checksum; then the
 ; vector.
 ; -- cross-references, generated from the code --
-; Called by: Mode14_State03_Shot, Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result,
-;     Shoot_ShutterVariant0, Shoot_ShutterVariant1, Shoot_ShutterVariant2
+; Called by: Mode14_State03_IntervalShot, Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result,
+;     Shoot_SavePanoramaShotA, Shoot_SavePanoramaShotB, Shoot_SavePhoto
 ; Calls: Img_ReduceToThumbnail, Mem_CopyShort, Mem_Zero, Mem_ZeroShort, Owner_Load_Far, Photo_FindSlot_Far,
 ;     Sram_ComputeImageChecksums, Sram_StorePhotoVector (+ 2 more)
 ; Reads: wPhotoCount, wTagImageCheck
@@ -3007,7 +3007,7 @@ jr_002_4c2b:
 ; GameFace_Store_Far
 ; Stores the $E00-byte Game Face picture at SRAM $B1FC and sets its flag ($B0D1).
 ; -- cross-references, generated from the code --
-; Called by: SaveDialog_StoreEditedPhoto, Shoot_ShutterVariant3
+; Called by: SaveDialog_StoreEditedPhoto, Shoot_SaveGameFace
 ; Calls: Sram_WriteChecksum
 ; Takes the address of: wPhotoImage
 ; ================================================================================================================
@@ -4253,7 +4253,7 @@ jr_002_519d:
 ; or $B000. A from the count to 29: the empty placeholder in ROM. A >= 30: the Album B picture in ROM (the locked
 ; placeholder for pictures 16-23 still locked). Used by the print job and the thumbnail loaders.
 ; -- cross-references, generated from the code --
-; Called by: AnimEd_LoadEntryThumb, AnimEd_PreviewTick, Compose_FusionReduceLeft, Compose_LoadHalf0,
+; Called by: AnimEd_LoadEntryThumb, AnimEd_PreviewTick, Compose_FusionLoadRows, Compose_LoadHalf0,
 ;     Compose_LoadHalf1, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1 (+ 15 more)
 ; Calls: AlbumB_CheckGate, Photo_FindSlot_Far
 ; Writes: hFarcallAArg

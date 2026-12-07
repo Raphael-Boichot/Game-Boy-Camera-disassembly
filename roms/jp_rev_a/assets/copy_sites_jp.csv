@@ -492,8 +492,8 @@ caller_bank,call_addr,caller_label,helper,src_bank,src,dst,length,complete
 06,5738,jr_006_572d,Vram_CopyFromBank,,,,0008,0
 06,574C,jr_006_5744,Vram_CopyFromBank,,,,0008,0
 06,57AC,jr_006_5790,Vram_CopyFromBank,,C000,,0100,0
-06,57DA,Compose_FusionReduceLeft,Mem_CopyFromBank,02,517B,C000,0100,1
-06,57F2,Compose_FusionReduceLeft,Mem_CopyFromBank,02,517B,C100,0100,1
+06,57DA,Compose_FusionLoadRows,Mem_CopyFromBank,02,517B,C000,0100,1
+06,57F2,Compose_FusionLoadRows,Mem_CopyFromBank,02,517B,C100,0100,1
 06,58A0,Compose_BuildSplit,Vram_CopyFromBank,00,C000,9000,0800,1
 06,58AE,Compose_BuildSplit,Vram_CopyFromBank,00,C800,8800,0100,1
 06,58BC,Compose_BuildSplit,Vram_CopyFromBank,00,C900,8000,0500,1

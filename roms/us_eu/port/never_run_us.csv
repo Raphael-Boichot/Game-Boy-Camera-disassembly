@@ -161,8 +161,8 @@ bank,start,end,bytes,class,owner
 06,5CF7,5CF7,1,JP_EQUIV,Mode18_LoadThumb
 06,5D14,5D14,1,JP_EQUIV,Mode18_LoadThumb
 06,5D2A,5D2A,1,JP_DEAD,Mode18_LoadThumb
-06,63F8,63FD,6,JP_EQUIV,Shoot_ShutterVariant1
-06,64F1,64F1,1,JP_EQUIV,Mode14_State03_Shot
+06,63F8,63FD,6,JP_EQUIV,Shoot_SavePanoramaShotA
+06,64F1,64F1,1,JP_EQUIV,Mode14_State03_IntervalShot
 06,71D0,71E7,24,UNUSED,Unused_Shoot_TimerKeys
 06,741B,7422,8,JP_EQUIV,Shoot_FxRegion05
 06,745B,7462,8,JP_DEAD,Shoot_FxRegion0B

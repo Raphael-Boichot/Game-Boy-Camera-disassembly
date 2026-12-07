@@ -2342,7 +2342,7 @@ bank,addr,name,conf,note,source
 06,576b,Compose_DrawPhotoCursor,C,"L3 pass 2026-10-26: executed in BGB in 16 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:577C
 06,577c,Compose_BuildFusion,C,,port JP 06:578D
 06,57a4,Compose_BuildFusion_Tbl57A4,C,"auto: 14 bytes, bytes; referenced by Compose_BuildFusion. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 17)",port JP 06:57B5
-06,57b2,Compose_FusionReduceLeft,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:57C3
+06,57b2,Compose_FusionLoadRows,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:57C3
 06,57e5,Compose_FusionMerge,C,2:1 reduction of the rows (mask $55 / $80). L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:57F6
 06,5860,Compose_BuildSplit,C,four quadrants into the composite buffer,port JP 06:5871
 06,58af,Compose_SplitQuadrant,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:58C0
@@ -2394,14 +2394,14 @@ bank,addr,name,conf,note,source
 06,62c6,Shoot_DrawIconBits,C,"L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:62C2
 06,62d9,Shoot_DrawVariantIcon_Tbl62D9,C,"auto: 66 bytes, bytes; referenced by Shoot_DrawVariantIcon. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:62D5
 06,631b,Shoot_DrawBurstIcon,C,"L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:6317
-06,6339,Mode14_State02_Shutter,C,shutter button / self-timer countdown,port JP 06:6335
-06,638c,Mode14_State02_Shutter_JumpTbl638C,C,"auto: 8 bytes, word table; referenced by Mode14_State02_Shutter. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14); C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte map)",checked: port JP 06:6388; content differs: 4 of 8 bytes
-06,6394,Shoot_ShutterVariant0,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:6390
-06,63c0,Shoot_ShutterVariant1,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:63BC
-06,63fe,Shoot_ShutterVariant2,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:63FA
-06,643c,Shoot_ShutterVariant3,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:6438
-06,644c,Shoot_DrawTimerJitter,C,"L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:6448
-06,64b7,Mode14_State03_Shot,C,a shot was taken: saves and counts,port JP 06:64B3
+06,6339,Mode14_State02_SaveQuestion,C,shutter button / self-timer countdown,port JP 06:6335
+06,638c,Mode14_State02_SaveQuestion_JumpTbl638C,C,"auto: 8 bytes, word table; referenced by Mode14_State02_SaveQuestion. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14); C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte map)",checked: port JP 06:6388; content differs: 4 of 8 bytes
+06,6394,Shoot_SavePhoto,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:6390
+06,63c0,Shoot_SavePanoramaShotA,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:63BC
+06,63fe,Shoot_SavePanoramaShotB,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:63FA
+06,643c,Shoot_SaveGameFace,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 06:6438
+06,644c,Shoot_DrawSaveQuestionJitter,C,"L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:6448
+06,64b7,Mode14_State03_IntervalShot,C,a shot was taken: saves and counts,port JP 06:64B3
 06,6514,Shoot_DrawShotJitter,C,"L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:6510
 06,6546,Mode14_State04_OptionsPage,C,Start: the options page (flip / palette / dither / shutter),port JP 06:6542
 06,66fa,Mode14_State05_OptionDither,C,,port JP 06:66F6

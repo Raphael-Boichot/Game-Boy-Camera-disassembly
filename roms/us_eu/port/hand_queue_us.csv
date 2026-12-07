@@ -421,7 +421,7 @@ name_differs,06,52e5,,Mode17_State0E_Fusion_Build,routine differs: 1 of 45 JP in
 name_differs,06,5981,,Mode18_StateTable,content differs: 4 of 8 bytes
 name_differs,06,5dd9,,Mode14_StateTable,content differs: 14 of 26 bytes
 name_differs,06,6257,,Shoot_DrawBrightnessMark,routine differs: 14 of 33 JP instructions not paired as same code
-name_differs,06,638c,,Mode14_State02_Shutter_JumpTbl638C,content differs: 4 of 8 bytes
+name_differs,06,638c,,Mode14_State02_SaveQuestion_JumpTbl638C,content differs: 4 of 8 bytes
 name_differs,06,676d,,Shoot_Options_ReadKeysA,routine differs: 2 of 25 JP instructions not paired as same code
 name_differs,06,67da,,Shoot_Options_DrawCursorA_Tbl67DA,content differs: 3 of 6 bytes
 name_differs,06,6e36,,Shoot_LoadTimerScreen_Tbl6E36,content differs: 148 of 640 bytes

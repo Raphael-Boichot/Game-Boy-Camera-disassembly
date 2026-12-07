@@ -413,7 +413,7 @@ bank,addr,size,kind,name
 06,568F,1,x,Compose_WriteTilePairB
 06,577C,1,x,Compose_DrawPhotoCursor
 06,57B5,14,r,Compose_BuildFusion_Tbl57B5
-06,57C3,1,x,Compose_FusionReduceLeft
+06,57C3,1,x,Compose_FusionLoadRows
 06,57F6,1,x,Compose_FusionMerge
 06,58C0,1,x,Compose_SplitQuadrant
 06,58F1,1,x,Compose_DrawFreeCount
@@ -423,12 +423,12 @@ bank,addr,size,kind,name
 06,62C2,1,x,Shoot_DrawIconBits
 06,62D5,66,r,Shoot_DrawVariantIcon_Tbl62D5
 06,6317,1,x,Shoot_DrawBurstIcon
-06,6388,8,r,Mode14_State02_Shutter_JumpTbl6388
-06,6390,1,x,Shoot_ShutterVariant0
-06,63BC,1,x,Shoot_ShutterVariant1
-06,63FA,1,x,Shoot_ShutterVariant2
-06,6438,1,x,Shoot_ShutterVariant3
-06,6448,1,x,Shoot_DrawTimerJitter
+06,6388,8,r,Mode14_State02_SaveQuestion_JumpTbl6388
+06,6390,1,x,Shoot_SavePhoto
+06,63BC,1,x,Shoot_SavePanoramaShotA
+06,63FA,1,x,Shoot_SavePanoramaShotB
+06,6438,1,x,Shoot_SaveGameFace
+06,6448,1,x,Shoot_DrawSaveQuestionJitter
 06,6510,1,x,Shoot_DrawShotJitter
 06,6734,1,x,Shoot_Options_RedrawArrowA
 06,6769,1,x,Shoot_Options_ReadKeysA

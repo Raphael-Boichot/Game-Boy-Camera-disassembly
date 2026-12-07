@@ -1250,7 +1250,7 @@ The checklist rows B14, B18, C06, C12 and C16 were tagged `?` (§15.3). Each now
 | call site | routine | screen | BGB |
 |---|---|---|---|
 | `07:717B` | `SlidePlay_ShowNext` | slide show with the P.VOICE option, mode `$0D` state `$07` | 26 calls in the run, 26 requests of sfx1 `$10` (C) |
-| `06:639A`, `06:63C6`, `06:6404` | `Shoot_ShutterVariant0` / `1` / `2` | the save after the shutter, mode `$14` state `$02` | variant 0: 1 call, 1 request of `$10` (C); variants 1 and 2 were not run (same code shape, I) |
+| `06:639A`, `06:63C6`, `06:6404` | `Shoot_SavePhoto` / `1` / `2` | the save after the shutter, mode `$14` state `$02` | variant 0: 1 call, 1 request of `$10` (C); variants 1 and 2 were not run (same code shape, I) |
 | `06:53AE` | `Mode17_State0F_Fusion_Result` | COMPOSE, FUSION layout, result screen, mode `$17` state `$0F`: A = save the picture (far call `02:46F0` = store a new shot, then `00:16F4`) | 1 call, 1 request of `$10`; **forced**: the album-full test of state `$0D` (`06:52C1`, `cp $1E`) was switched off in a copy of the ROM, because every corpus entry that reaches COMPOSE is on a save with 30 photos and a save with fewer photos changes the album part of the replay (C for the call; the album-full test is the only thing forced; what the store does with a full album was not looked at) |
 | `06:514C` | `Mode17_State09_Split_Result` | COMPOSE, SPLIT layout, result screen, mode `$17` state `$09` | not run; its code (`06:510C-5155`) is the same as the Fusion result (`06:536E-53B7`) (C for the code) |
 

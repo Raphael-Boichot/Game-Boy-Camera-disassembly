@@ -1303,7 +1303,7 @@ Mem_Copy::
 ; Copies BC bytes from HL to DE with ROM bank A (HL < $8000) or SRAM bank A (HL >= $8000) mapped, then restores
 ; the bank. The LCD must be off for a VRAM destination.
 ; -- cross-references, generated from the code --
-; Called by: Ball_LoadCharacterGfx, Border_LoadMap_LcdOff, BorderPicker_AnimateIcon, Compose_FusionReduceLeft,
+; Called by: Ball_LoadCharacterGfx, Border_LoadMap_LcdOff, BorderPicker_AnimateIcon, Compose_FusionLoadRows,
 ;     Compose_SplitQuadrant, DjEd_SetFieldCursor, DjTitle_LoadPerformerGfx, Mode0C_State02_Setup (+ 18 more)
 ; Jumped to from: Vram_CopyFromBankAuto
 ; Reads: hBankTmp, hRomBankShadow
@@ -6184,7 +6184,7 @@ jr_000_17e3:
 ; (P.VOICE option) and for a photo just shot and saved (README 16.27).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State06_PlayInit, Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result,
-;     Shoot_ShutterVariant0, Shoot_ShutterVariant1, Shoot_ShutterVariant2, SlidePlay_ShowNext
+;     Shoot_SavePanoramaShotA, Shoot_SavePanoramaShotB, Shoot_SavePhoto, SlidePlay_ShowNext
 ; Reads: wTagImageCheck
 ; Writes: wSndDurTabHi, wSndSfx10Digits
 ; ================================================================================================================

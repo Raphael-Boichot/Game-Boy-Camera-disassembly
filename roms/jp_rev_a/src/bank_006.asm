@@ -4347,11 +4347,11 @@ Compose_DrawPhotoCursor::
 
 ; ================================================================================================================
 ; Compose_BuildFusion
-; FUSION: for each of the 14 tile rows, the row of both pictures (`Compose_FusionReduceLeft`) averaged pixel by
+; FUSION: for each of the 14 tile rows, the row of both pictures (`Compose_FusionLoadRows`) averaged pixel by
 ; pixel (`Compose_FusionMerge`) and copied to its VRAM row (`Compose_BuildFusion_Tbl57B5`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State0E_Fusion_Build
-; Calls: Compose_FusionMerge, Compose_FusionReduceLeft, Vram_CopyFromBank
+; Calls: Compose_FusionLoadRows, Compose_FusionMerge, Vram_CopyFromBank
 ; Takes the address of: wBlendRows
 ; ================================================================================================================
 ; C
@@ -4362,7 +4362,7 @@ jr_006_5790:
     push bc                                       ; $5790
     ld h, c                                       ; $5791
     ld l, $00                                     ; $5792
-    call Compose_FusionReduceLeft                 ; $5794
+    call Compose_FusionLoadRows                   ; $5794
     call Compose_FusionMerge                      ; $5797
     pop bc                                        ; $579A
     push bc                                       ; $579B
@@ -4398,9 +4398,9 @@ Compose_BuildFusion_Tbl57B5::
 
 
 ; ================================================================================================================
-; Compose_FusionReduceLeft
+; Compose_FusionLoadRows
 ; Copies tile row H (256 bytes) of picture 1 to `wBlendRows` and of picture 2 to `wBlendRows` + $100 (SRAM
-; addresses from `Photo_GetSramAddress_Far`). Nothing is reduced, despite the name.
+; addresses from `Photo_GetSramAddress_Far`).
 ; -- cross-references, generated from the code --
 ; Called by: Compose_BuildFusion
 ; Calls: Mem_CopyFromBank, Photo_GetSramAddress_Far
@@ -4410,7 +4410,7 @@ Compose_BuildFusion_Tbl57B5::
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
-Compose_FusionReduceLeft::
+Compose_FusionLoadRows::
     push hl                                       ; $57C3
     ld a, [wCompose2Photos]                       ; $57C4
     ldh [hFarcallAArg], a                         ; $57C7
@@ -5785,8 +5785,8 @@ Mode14_ShootLiveView::
 Mode14_StateTable::
     dw Mode14_State00_Init
     dw Mode14_State01_LiveView
-    dw Mode14_State02_Shutter
-    dw Mode14_State03_Shot
+    dw Mode14_State02_SaveQuestion
+    dw Mode14_State03_IntervalShot
     dw Mode14_State04_OptionsPage
     dw Mode14_State05_OptionDither
     dw Mode14_State06_OptionShutterSound
@@ -6057,7 +6057,7 @@ jr_006_6032:
     cp $02                                        ; $6050
     jr nz, jr_006_605a                            ; $6052
 
-    set_state STATE_14_SHOT                       ; $6054
+    set_state STATE_14_INTERVAL_SHOT              ; $6054
     ret                                           ; $6059
 
 
@@ -6123,7 +6123,7 @@ jr_006_609e:
     ld [wTimerLastVbl], a                         ; $60AE
     call Shoot_DrawShotsLeft                      ; $60B1
     call Shoot_PlayShutterSound                   ; $60B4
-    set_state STATE_14_SHOT                       ; $60B7
+    set_state STATE_14_INTERVAL_SHOT              ; $60B7
     ret                                           ; $60BC
 
 
@@ -6520,21 +6520,21 @@ jr_006_632c:
 
 
 ; ================================================================================================================
-; Mode14_State02_Shutter
-; Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawTimerJitter`): A saves
-; it through `Mode14_State02_Shutter_JumpTbl6388` by variant (up to $12 `Shoot_ShutterVariant0`, a photo; $13 /
-; $14 `Shoot_ShutterVariant1` / `2`, a panorama shot; $15 `Shoot_ShutterVariant3`, the Game Face); B drops it (the
-; self-timer is reset) and returns to the live view. The name says shutter: the shutter is in state 1, this is the
-; keep / drop question.
+; Mode14_State02_SaveQuestion
+; Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawSaveQuestionJitter`): A
+; saves it through `Mode14_State02_SaveQuestion_JumpTbl6388` by variant (up to $12 `Shoot_SavePhoto`, a photo; $13
+; / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B drops it
+; (the self-timer is reset) and returns to the live view. The shutter itself is in state 1 (renamed from
+; Mode14_State02_Shutter, owner 2026-12-07).
 ; -- cross-references, generated from the code --
-; Calls: Oam_ClearShadow, Shoot_DrawTimerJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
+; Calls: Oam_ClearShadow, Shoot_DrawSaveQuestionJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
 ; Reads: hKeysNew, hVblankCounter, wShootVariant
 ; Writes: wShootPhase, wTimerLastVbl, wTimerRunning
 ; Listed in: Mode14_StateTable
 ; ================================================================================================================
 ; C: shutter button / self-timer countdown
-Mode14_State02_Shutter::
-    call Shoot_DrawTimerJitter                    ; $6335
+Mode14_State02_SaveQuestion::
+    call Shoot_DrawSaveQuestionJitter             ; $6335
     ldh a, [hKeysNew]                             ; $6338
     bit PADB_A, a                                 ; $633A
     jr z, jr_006_6362                             ; $633C
@@ -6554,7 +6554,7 @@ jr_006_6355:
     sla a                                         ; $6355
     ld c, a                                       ; $6357
     ld b, $00                                     ; $6358
-    ld hl, Mode14_State02_Shutter_JumpTbl6388     ; $635A
+    ld hl, Mode14_State02_SaveQuestion_JumpTbl6388; $635A
     add hl, bc                                    ; $635D
     ld a, [hl+]                                   ; $635E
     ld h, [hl]                                    ; $635F
@@ -6585,36 +6585,35 @@ jr_006_637f:
 
 
 ; ================================================================================================================
-; Mode14_State02_Shutter_JumpTbl6388
+; Mode14_State02_SaveQuestion_JumpTbl6388
 ; -- cross-references, generated from the code --
 ; Data: 8 bytes
 ; Shown on: mode $14 state $02 (Live view and shutter - shutter)
-; Address taken by: Mode14_State02_Shutter
+; Address taken by: Mode14_State02_SaveQuestion
 ; ================================================================================================================
-; C: auto: 8 bytes, word table; referenced by Mode14_State02_Shutter. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 14)
-Mode14_State02_Shutter_JumpTbl6388::
-    dw Shoot_ShutterVariant0
-    dw Shoot_ShutterVariant1
-    dw Shoot_ShutterVariant2
-    dw Shoot_ShutterVariant3
+; C: auto: 8 bytes, word table; referenced by Mode14_State02_SaveQuestion. L3 pass 2026-10-26: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 14)
+Mode14_State02_SaveQuestion_JumpTbl6388::
+    dw Shoot_SavePhoto
+    dw Shoot_SavePanoramaShotA
+    dw Shoot_SavePanoramaShotB
+    dw Shoot_SaveGameFace
 
 
 ; ================================================================================================================
-; Shoot_ShutterVariant0
+; Shoot_SavePhoto
 ; A in the save question, variants 0-$12 (plain, self-timer, interval, lenses, montages): stores the photo
 ; (`Photo_SaveShot_Far`), plays its checksum jingle, Taken + 1; the self-timer is reset; back to the live view.
-; (The name says variant 0: it serves every variant up to $12.)
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadVariantScreen, Shoot_ResetTimer, Snd_PlayTagDigits
 ; Reads: hVblankCounter, wShootVariant
 ; Writes: hFarcallAArg, wTimerLastVbl, wTimerRunning
-; Listed in: Mode14_State02_Shutter_JumpTbl6388
+; Listed in: Mode14_State02_SaveQuestion_JumpTbl6388
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
-Shoot_ShutterVariant0::
+Shoot_SavePhoto::
     ldh [hFarcallAArg], a                         ; $6390
     farcall Photo_SaveShot_Far                    ; $6392
     call Snd_PlayTagDigits                        ; $639A
@@ -6637,21 +6636,20 @@ jr_006_63b3:
 
 
 ; ================================================================================================================
-; Shoot_ShutterVariant1
+; Shoot_SavePanoramaShotA
 ; A in the save question, panorama variant $13: stores the photo, its jingle, Taken + 1, its number into
 ; `wBurstPhotos` [`wBurstCount`]; after the fourth shot (the count wraps to 0) back to the MAGIC menu (state 9),
-; else the live view with the panorama icons. (Not the self-timer, despite the name: the table index is variant -
-; $12.)
+; else the live view with the panorama icons. (The table index is variant - $12.)
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadBurstIcons, Shoot_LoadVariantScreen, Snd_PlayTagDigits
 ; Reads: wBurstCount, wPhotoCount
 ; Writes: hFarcallAArg, wBurstCount
 ; Takes the address of: wBurstPhotos
-; Listed in: Mode14_State02_Shutter_JumpTbl6388
+; Listed in: Mode14_State02_SaveQuestion_JumpTbl6388
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
-Shoot_ShutterVariant1::
+Shoot_SavePanoramaShotA::
     ldh [hFarcallAArg], a                         ; $63BC
     farcall Photo_SaveShot_Far                    ; $63BE
     call Snd_PlayTagDigits                        ; $63C6
@@ -6685,19 +6683,18 @@ jr_006_63f4:
 
 
 ; ================================================================================================================
-; Shoot_ShutterVariant2
-; A in the save question, panorama variant $14: the same code as `Shoot_ShutterVariant1`. (Not the interval,
-; despite the name.)
+; Shoot_SavePanoramaShotB
+; A in the save question, panorama variant $14: the same code as `Shoot_SavePanoramaShotA`.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_IncTaken, Photo_SaveShot_Far, Shoot_LoadBurstIcons, Shoot_LoadVariantScreen, Snd_PlayTagDigits
 ; Reads: wBurstCount, wPhotoCount
 ; Writes: hFarcallAArg, wBurstCount
 ; Takes the address of: wBurstPhotos
-; Listed in: Mode14_State02_Shutter_JumpTbl6388
+; Listed in: Mode14_State02_SaveQuestion_JumpTbl6388
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
-Shoot_ShutterVariant2::
+Shoot_SavePanoramaShotB::
     ldh [hFarcallAArg], a                         ; $63FA
     farcall Photo_SaveShot_Far                    ; $63FC
     call Snd_PlayTagDigits                        ; $6404
@@ -6731,17 +6728,17 @@ jr_006_6432:
 
 
 ; ================================================================================================================
-; Shoot_ShutterVariant3
+; Shoot_SaveGameFace
 ; A in the save question, variant $15: stores the picture as the Game Face (`GameFace_Store_Far`, not a photo) and
 ; leaves to the MAGIC menu (state 9).
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_Store_Far
 ; Writes: hFarcallAArg
-; Listed in: Mode14_State02_Shutter_JumpTbl6388
+; Listed in: Mode14_State02_SaveQuestion_JumpTbl6388
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
-Shoot_ShutterVariant3::
+Shoot_SaveGameFace::
     ldh [hFarcallAArg], a                         ; $6438
     farcall GameFace_Store_Far                    ; $643A
     set_state STATE_14_LEAVE_BY_VARIANT           ; $6442
@@ -6750,19 +6747,19 @@ Shoot_ShutterVariant3::
 
 
 ; ================================================================================================================
-; Shoot_DrawTimerJitter
+; Shoot_DrawSaveQuestionJitter
 ; The jittering sprites of the save question (state 2, not a timer): meta-sprites $38 and $39 at x $79 (x $35 for
 ; lens 8, the four-quadrant one, the montages and the Game Face: variants $0B-$12 and $15), y $7D / $8D, and $37
 ; at ($34, $33) except for the Game Face; each moves by one pixel at random every other frame.
 ; -- cross-references, generated from the code --
-; Called by: Mode14_State02_Shutter
+; Called by: Mode14_State02_SaveQuestion
 ; Calls: Oam_AddMeta_B01_5D47, Rng_Next
 ; Reads: hFrameCounter, wJitterX, wJitterY, wShootVariant
 ; Writes: wJitterX, wJitterY
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
-Shoot_DrawTimerJitter::
+Shoot_DrawSaveQuestionJitter::
     ldh a, [hFrameCounter]                        ; $6448
     and $01                                       ; $644A
     jr nz, jr_006_645a                            ; $644C
@@ -6827,7 +6824,7 @@ jr_006_6479:
 
 
 ; ================================================================================================================
-; Mode14_State03_Shot
+; Mode14_State03_IntervalShot
 ; Shooting state 3, an interval shot (only the interval, variant 2, comes here): the shot sprite, 10 frames, the
 ; photo stored without a question (`Photo_SaveShot_Far`), Taken + 1; one shot fewer, and after the last the
 ; countdown stops and the count is set again (the smaller of the free slots and `wIntervalShots`); the timer
@@ -6841,7 +6838,7 @@ jr_006_6479:
 ; Listed in: Mode14_StateTable
 ; ================================================================================================================
 ; C: a shot was taken: saves and counts
-Mode14_State03_Shot::
+Mode14_State03_IntervalShot::
     call Shoot_DrawShotJitter                     ; $64B3
     call Oam_HideUnused                           ; $64B6
     ld bc, $000a                                  ; $64B9
@@ -6897,7 +6894,7 @@ jr_006_6507:
 ; Shoot_DrawShotJitter
 ; The sprite shown after a shot, shaking.
 ; -- cross-references, generated from the code --
-; Called by: Mode14_State03_Shot
+; Called by: Mode14_State03_IntervalShot
 ; Calls: Oam_AddMeta_B01_5D47, Rng_Next
 ; Reads: hFrameCounter, wJitterX, wJitterY, wShootVariant
 ; Writes: wJitterX, wJitterY
@@ -8118,7 +8115,7 @@ Mode14_State09_LeaveByVariant_Tbl6B4A::
 ; Shoot_LoadBurstIcons
 ; Loads the burst icon tiles.
 ; -- cross-references, generated from the code --
-; Called by: Mode14_State00_Init, Mode14_State0C_Reinit, Shoot_ShutterVariant1, Shoot_ShutterVariant2
+; Called by: Mode14_State00_Init, Mode14_State0C_Reinit, Shoot_SavePanoramaShotA, Shoot_SavePanoramaShotB
 ; Calls: Vram_CopyFromBankAuto
 ; Reads: wBurstCount
 ; ================================================================================================================
@@ -8259,8 +8256,8 @@ Shoot_ClearEffectTiles::
 ; Shoot_LoadVariantScreen
 ; Loads the screen of the shot variant (burst, timer, interval): tiles, photo, counters.
 ; -- cross-references, generated from the code --
-; Called by: Mode14_State01_LiveView, Mode14_State02_Shutter, Mode14_State03_Shot, Shoot_ShutterVariant0,
-;     Shoot_ShutterVariant1, Shoot_ShutterVariant2
+; Called by: Mode14_State01_LiveView, Mode14_State02_SaveQuestion, Mode14_State03_IntervalShot,
+;     Shoot_SavePanoramaShotA, Shoot_SavePanoramaShotB, Shoot_SavePhoto
 ; Calls: Shoot_ClearVram8900Small, Shoot_ClearVram8B00, Shoot_DrawPhotosLeft, Shoot_DrawShotsLeftTimer,
 ;     Shoot_DrawTimerMinutes, Shoot_LoadBurstPhoto, Shoot_LoadBurstPhotoB, Shoot_LoadTimerScreen
 ; Reads: wBurstCount, wShootVariant
@@ -8820,7 +8817,7 @@ jr_006_7154:
 ; Shoot_ResetTimer
 ; Clears the timer: frames, seconds, minutes and the beep accumulator.
 ; -- cross-references, generated from the code --
-; Called by: Mode14_State00_Init, Mode14_State02_Shutter, Mode14_State03_Shot, Shoot_ShutterVariant0
+; Called by: Mode14_State00_Init, Mode14_State02_SaveQuestion, Mode14_State03_IntervalShot, Shoot_SavePhoto
 ; Reads: wIntervalIndex, wSelftimerDelay, wShootVariant
 ; Writes: wTimerBeepAcc, wTimerFrames, wTimerMinutes, wTimerSeconds
 ; ================================================================================================================
@@ -10463,7 +10460,7 @@ jr_006_7804:
 ; Counters_IncTaken
 ; The owner statistics counters (SRAM, docs §3): Taken photos + 1 (BCD) and store (02).
 ; -- cross-references, generated from the code --
-; Called by: Mode14_State03_Shot, Shoot_ShutterVariant0, Shoot_ShutterVariant1, Shoot_ShutterVariant2
+; Called by: Mode14_State03_IntervalShot, Shoot_SavePanoramaShotA, Shoot_SavePanoramaShotB, Shoot_SavePhoto
 ; Calls: Bcd_AddSaturate, Counters_Store_Far
 ; Writes: hFarcallAArg
 ; Takes the address of: wCntTaken

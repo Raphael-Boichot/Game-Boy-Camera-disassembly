@@ -81,8 +81,8 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 05:7DB4,Ball_DemoInput,183,162,73,89,0
 05:7E6B,Ball_DemoInput_SetHoldoff,6,6,0,6,0
 06:5CA1,Mode18_LoadThumb,146,143,142,1,0
-06:63C0,Shoot_ShutterVariant1,62,56,62,0,6
-06:64B7,Mode14_State03_Shot,93,92,93,0,1
+06:63C0,Shoot_SavePanoramaShotA,62,56,62,0,6
+06:64B7,Mode14_State03_IntervalShot,93,92,93,0,1
 06:6B7A,Shoot_LoadBurstIcons,219,219,162,57,0
 07:4583,Mode0E_State07_ExchangeBarsA,54,24,54,0,30
 07:45B9,Mode0E_State08_ExchangeWaitA,40,35,40,0,5
