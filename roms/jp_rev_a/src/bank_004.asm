@@ -54,6 +54,7 @@ PhotoPicker_SubstateTbl::
 ; ================================================================================================================
 ; C: loads the grid graphics (banks 13 / 24) and the first page of thumbnails
 PhotoPicker_Init::
+    ; Display, palettes (OBP1 $D2), scrolls and the wobble at 0.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $400A
     ldh [hLcdcShadow], a                          ; $400C
     ld a, DMGPAL_0123_NORMAL                      ; $400E
@@ -67,6 +68,8 @@ PhotoPicker_Init::
     ldh [hScxBand1], a                            ; $4020
     ldh [hScyBand1], a                            ; $4022
     ld [wScrollWobblePhase], a                    ; $4024
+
+    ; The grid's tiles and map, the photo tiles cleared; a black tile at $8FF0 and a black window row at $9BE0.
     ld hl, $9000                                  ; $4027
     ld bc, $0800                                  ; $402A
     call Mem_Zero                                 ; $402D
@@ -96,6 +99,7 @@ jr_004_4061:
     dec b                                         ; $4065
     jr nz, jr_004_4061                            ; $4066
 
+    ; The split at line $0F (STAT handler 2), screen on, the picker's music.
     ld a, $0f                                     ; $4068
     ldh [hLycShadowSplit1], a                     ; $406A
     ldh [hSplit1Latch], a                         ; $406C
@@ -107,6 +111,8 @@ jr_004_4061:
     ldh [hStatHandlerIndex], a                    ; $407A
     screen_on                                     ; $407C
     play_music MUSIC_PHOTO_PICKER                 ; $4085
+
+    ; An index in Album B without permission: back to photo 0.
     ld a, [wPhotoIndex]                           ; $408C
     cp $1e                                        ; $408F
     jr c, jr_004_409c                             ; $4091
@@ -117,9 +123,12 @@ jr_004_4061:
 
     ld [wPhotoIndex], a                           ; $4099
 
+    ; The page's thumbnails, the cursor, tabs, strip and icon; fade in.
 jr_004_409c:
     ld a, [wPhotoIndex]                           ; $409C
     call PhotoPicker_LoadPageThumbs               ; $409F
+
+    ; A photo under the cursor: the enlarged thumbnail, its slot blanked, cursor 1; none: cursor $11.
     call PhotoPicker_NoPhotoHere                  ; $40A2
     jr c, jr_004_40b4                             ; $40A5
 
@@ -1113,6 +1122,7 @@ Mode0F_StateTable::
 ; ================================================================================================================
 ; C: first entry: sets strip / icon and the photo grid
 Mode0F_State00_Init::
+    ; DELETE strip and icon, caller 0, no Album B; an index in Album B back to photo 0.
     ld a, $02                                     ; $466B
     ld [wMsgStripSel], a                          ; $466D
     xor a                                         ; $4670
@@ -1126,6 +1136,7 @@ Mode0F_State00_Init::
     xor a                                         ; $4681
     ld [wPhotoIndex], a                           ; $4682
 
+    ; Display, palettes (OBP1 $D2), scrolls and the wobble at 0.
 jr_004_4685:
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4685
     ldh [hLcdcShadow], a                          ; $4687
@@ -1139,11 +1150,15 @@ jr_004_4685:
     ldh [hScyShadow], a                           ; $4699
     ldh [hScxBand1], a                            ; $469B
     ldh [hScyBand1], a                            ; $469D
+
+    ; The copy count and its marker cleared, the photo remembered.
     ld [wScrollWobblePhase], a                    ; $469F
     ld [wCopiesOfPhoto], a                        ; $46A2
     ld [wCopiedMarkerTimer], a                    ; $46A5
     ld a, [wPhotoIndex]                           ; $46A8
     ld [wLastPhotoSeen], a                        ; $46AB
+
+    ; The grid's tiles and map, the photo tiles cleared; a black tile at $8FF0 and a black window row at $9BE0.
     ld hl, $9000                                  ; $46AE
     ld bc, $0800                                  ; $46B1
     call Mem_Zero                                 ; $46B4
@@ -1173,6 +1188,7 @@ jr_004_46e8:
     dec b                                         ; $46EC
     jr nz, jr_004_46e8                            ; $46ED
 
+    ; The split at line $0F (STAT handler 2), screen on, the picker's music.
     ld a, $0f                                     ; $46EF
     ldh [hLycShadowSplit1], a                     ; $46F1
     ldh [hSplit1Latch], a                         ; $46F3
@@ -1184,6 +1200,8 @@ jr_004_46e8:
     ldh [hStatHandlerIndex], a                    ; $4701
     screen_on                                     ; $4703
     play_music MUSIC_PHOTO_PICKER                 ; $470C
+
+    ; The page's thumbnails, the cursor, tabs, strip and icon; fade in.
     ld a, [wPhotoIndex]                           ; $4713
     call PhotoPicker_LoadPageThumbs               ; $4716
     ld a, $0f                                     ; $4719
@@ -1212,6 +1230,7 @@ jr_004_46e8:
 ; ================================================================================================================
 ; C: redraws the grid after a fade (states 01 / 08 / 0B)
 Mode0F_State01_ReInit::
+    ; Display, palettes (OBP1 $D2), scrolls and the wobble at 0.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4730
     ldh [hLcdcShadow], a                          ; $4732
     ld a, DMGPAL_0123_NORMAL                      ; $4734
@@ -1229,6 +1248,8 @@ Mode0F_State01_ReInit::
     ld [wCopiedMarkerTimer], a                    ; $4750
     ld a, [wPhotoIndex]                           ; $4753
     ld [wLastPhotoSeen], a                        ; $4756
+
+    ; The grid's tiles and map, the photo tiles cleared; a black tile at $8FF0 and a black window row at $9BE0.
     ld hl, $9000                                  ; $4759
     ld bc, $0800                                  ; $475C
     call Mem_Zero                                 ; $475F
@@ -1258,6 +1279,7 @@ jr_004_4793:
     dec b                                         ; $4797
     jr nz, jr_004_4793                            ; $4798
 
+    ; The split at line $0F (STAT handler 2), screen on, the picker's music.
     ld a, $0f                                     ; $479A
     ldh [hLycShadowSplit1], a                     ; $479C
     ldh [hSplit1Latch], a                         ; $479E
@@ -1269,8 +1291,12 @@ jr_004_4793:
     ldh [hStatHandlerIndex], a                    ; $47AC
     screen_on                                     ; $47AE
     play_music MUSIC_PHOTO_PICKER                 ; $47B7
+
+    ; The page's thumbnails, the cursor, tabs, strip and icon; fade in.
     ld a, [wPhotoIndex]                           ; $47BE
     call PhotoPicker_LoadPageThumbs               ; $47C1
+
+    ; A photo under the cursor: the enlarged thumbnail, its slot blanked, cursor 1; none: cursor $11.
     call PhotoPicker_NoPhotoHere                  ; $47C4
     jr c, jr_004_47d6                             ; $47C7
 
@@ -2324,6 +2350,8 @@ Mode0F_State0C_CopyBrowse::
     call Mode0F_DrawCopiedMarker                  ; $4E4B
     call PhotoPicker_Wobble                       ; $4E4E
     call PhotoPicker_DrawCursor                   ; $4E51
+
+    ; Another photo under the cursor: its copy count and marker cleared.
     ld a, [wPhotoIndex]                           ; $4E54
     ld hl, wLastPhotoSeen                         ; $4E57
     cp [hl]                                       ; $4E5A
@@ -2334,6 +2362,7 @@ Mode0F_State0C_CopyBrowse::
     ld [wCopiesOfPhoto], a                        ; $4E5F
     ld [wCopiedMarkerTimer], a                    ; $4E62
 
+    ; The album-full strip ($0D) goes back to strip 4 at the next D-pad press.
 jr_004_4e65:
     ld a, [wMsgStripSel]                          ; $4E65
     cp $0d                                        ; $4E68
@@ -2350,6 +2379,8 @@ jr_004_4e65:
     pop af                                        ; $4E7B
     ldh [hKeysNewRepeat], a                       ; $4E7C
 
+    ; A: album full (30), the refusal beep and strip $0D; an empty slot of Album A, the beep only; else the copy
+    ; (state $0E).
 jr_004_4e7e:
     ldh a, [hKeysNew]                             ; $4E7E
     and PADF_A                                    ; $4E80
@@ -2385,6 +2416,7 @@ jr_004_4eb4:
     ret                                           ; $4EC0
 
 
+    ; B: state $0E, which then goes back to the EDIT menu.
 jr_004_4ec1:
     ldh a, [hKeysNew]                             ; $4EC1
     and PADF_B                                    ; $4EC3
@@ -2396,6 +2428,8 @@ jr_004_4ec1:
     ret                                           ; $4ED6
 
 
+    ; Left at a page's position 0 or Up at its position 2: the tab (state $0D), the slot's thumbnail put back; never
+    ; from Album B (from $1E), where the + 2 before is of no use.
 jr_004_4ed7:
     ld a, [wPhotoIndex]                           ; $4ED7
     cp $1e                                        ; $4EDA
@@ -2438,6 +2472,7 @@ jr_004_4ef6:
     ret                                           ; $4F13
 
 
+    ; Else the D-pad moves the cursor.
 jr_004_4f14:
     call PhotoPicker_MoveCursor                   ; $4F14
     ret                                           ; $4F17
@@ -3944,8 +3979,10 @@ Mode11_State01_PickPhoto::
 
 ; ================================================================================================================
 ; Mode11_State02_Setup
-; STAMP state 2: loads the stamp palette screen and its 17 categories (the CoroCoro category only with the flag,
-; docs §16.12) and the photo.
+; STAMP state 2 (after the photo picker; B there goes back to the DOODLE menu): the screen, the tool's tiles, the
+; photo or the Game Face. Each category's page and stamp are remembered. The Pokémon category's last page grows
+; with the best BALL score (`wStampPageLimitC2`, 4 to 9). Then the music, the fade in, the stamp buffers, 8 x 16
+; sprites, and the placing state.
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, GameFace_Load_Far, Mem_CopyFromBank, Pal_FadeIn, Photo_LoadToVram_Far,
 ;     Stamp_PrepareBuffers
@@ -3957,6 +3994,7 @@ Mode11_State01_PickPhoto::
 ; ================================================================================================================
 ; C: loads the stamp palette screen and the 17 categories
 Mode11_State02_Setup::
+    ; Cancelled in the picker: back to the DOODLE menu.
     ld a, [wAbResult]                             ; $5733
     bit 0, a                                      ; $5736
     jr nz, jr_004_5745                            ; $5738
@@ -3967,6 +4005,7 @@ Mode11_State02_Setup::
     ret                                           ; $5744
 
 
+    ; Display, palettes, scroll $10, the window at the bottom, the pen at (X $40, Y $38) and still.
 jr_004_5745:
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $5745
     ldh [hLcdcShadow], a                          ; $5747
@@ -3993,10 +4032,14 @@ jr_004_5745:
     ld [wCursorVy], a                             ; $5778
     xor a                                         ; $577B
     ld [wStampPaletteFocus], a                    ; $577C
+
+    ; The tool's tiles and the screen map.
     farcopy Mem_CopyFromBank, Gfx_22_6740_Mode11_State02_Setup, $8900, $00d0 ; $577F
     farcopy Mem_CopyFromBank, Gfx_22_6810_Mode11_State02_Setup, $8d60, $02a0 ; $578D
     farcopy Mem_CopyFromBank, Gfx_22_6AB0_Mode11_State02_Setup, $8500, $0010 ; $579B
     farcopy Mem_CopyFromBank, Map_25_4DC0_Mode11_State02_Setup, $9800, $02c0 ; $57A9
+
+    ; The category's remembered page and stamp.
     ld a, [wCategoryIndex]                        ; $57B7
     ld c, a                                       ; $57BA
     ld b, $00                                     ; $57BB
@@ -4008,6 +4051,8 @@ jr_004_5745:
     add hl, bc                                    ; $57C8
     ld a, [hl]                                    ; $57C9
     ld [wStampItem], a                            ; $57CA
+
+    ; The picture: the chosen photo (`Photo_LoadToVram_Far`) or, from SHUTTERBUG, the Game Face ($9000, $8800, $8000).
     ld a, [wDoodleFromShutterbug]                 ; $57CD
     and a                                         ; $57D0
     jr nz, jr_004_57e5                            ; $57D1
@@ -4037,6 +4082,10 @@ jr_004_57e5:
     ld bc, $0500                                  ; $5813
     call Mem_CopyFromBank                         ; $5816
 
+    ; The counters loaded: the last page of category 2 (the Pokémon stamps) is 4 + the upper BCD byte of the best BALL
+    ; score, counted up to 5: one more page per 100 points, up to page 9 from 500 (the hint B02:
+    ; BALLをがんばったひとはポケモンスタンプが・・・; settled in BGB, docs/16 check 4). In the Japanese ROM a page holds two stamps: 10 of
+    ; the 20 at first.
 jr_004_5819:
     xor a                                         ; $5819
     ld [wDirtyFlag], a                            ; $581A
@@ -4051,6 +4100,8 @@ jr_004_5819:
 jr_004_5830:
     add $04                                       ; $5830
     ld [wStampPageLimitC2], a                     ; $5832
+
+    ; Not changed yet; the split at line $54 (STAT handler 1), screen on, the music, fade in.
     ld a, $54                                     ; $5835
     ldh [hLycShadowSplit1], a                     ; $5837
     ldh [hSplit1Latch], a                         ; $5839
@@ -5901,7 +5952,9 @@ Mode10_State01_PickPhoto::
 
 ; ================================================================================================================
 ; Mode10_State02_Setup
-; PAINT state 2: loads the paint screen and the photo.
+; PAINT state 2 (after the photo picker; B there goes back to the DOODLE menu): the screen with the window at the
+; bottom, the pen at (X $40, Y $38), its ramp at $38, the tool's tiles, the photo or the Game Face; the split at
+; line $54, the music, the fade in.
 ; -- cross-references, generated from the code --
 ; Calls: GameFace_Load_Far, Mem_CopyFromBank, Pal_FadeIn, Photo_LoadToVram_Far
 ; Reads: wAbResult, wDoodleFromShutterbug, wPhotoIndex
@@ -5912,6 +5965,7 @@ Mode10_State01_PickPhoto::
 ; ================================================================================================================
 ; C: loads the paint screen
 Mode10_State02_Setup::
+    ; Cancelled in the picker: back to the DOODLE menu.
     ld a, [wAbResult]                             ; $6089
     bit 0, a                                      ; $608C
     jr nz, jr_004_609b                            ; $608E
@@ -5922,6 +5976,7 @@ Mode10_State02_Setup::
     ret                                           ; $609A
 
 
+    ; Display, palettes, scroll $10, the window at the bottom, the pen at (X $40, Y $38) and still.
 jr_004_609b:
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $609B
     ldh [hLcdcShadow], a                          ; $609D
@@ -5949,10 +6004,14 @@ jr_004_609b:
     ld [wPenMenuRow], a                           ; $60D1
     ld a, $38                                     ; $60D4
     ld [wPenRampIndex], a                         ; $60D6
+
+    ; The tool's tiles and the screen map.
     farcopy Mem_CopyFromBank, Gfx_14_7E30_Mode10_State02_Setup, $8900, $00d0 ; $60D9
     farcopy Mem_CopyFromBank, Gfx_14_7430_Mode10_State02_Setup, $8e30, $01d0 ; $60E7
     farcopy Mem_CopyFromBank, Gfx_14_7F00_Mode10_State02_Setup, $8500, $00a0 ; $60F5
     farcopy Mem_CopyFromBank, Map_24_7120_Mode10_State02_Setup, $9800, $02c0 ; $6103
+
+    ; The picture: the chosen photo (`Photo_LoadToVram_Far`) or, from SHUTTERBUG, the Game Face ($9000, $8800, $8000).
     ld a, [wDoodleFromShutterbug]                 ; $6111
     and a                                         ; $6114
     jr nz, jr_004_6129                            ; $6115
@@ -5982,6 +6041,7 @@ jr_004_6129:
     ld bc, $0500                                  ; $6157
     call Mem_CopyFromBank                         ; $615A
 
+    ; Not changed yet; the split at line $54 (STAT handler 1), screen on, the music, fade in.
 jr_004_615d:
     xor a                                         ; $615D
     ld [wDirtyFlag], a                            ; $615E
@@ -7764,6 +7824,8 @@ jr_004_6b67:
 Mode09_State04_PageRight::
     call AlbumPage_ReadChoiceB                    ; $6B72
     call AlbumPage_DrawChoiceB                    ; $6B75
+
+    ; A, B or the way back, each with its sound.
     ldh a, [hKeysNew]                             ; $6B78
     and PADF_A | PADF_B | PADF_LEFT               ; $6B7A
     ret z                                         ; $6B7C
@@ -7782,6 +7844,8 @@ Mode09_State04_PageRight::
     bit 5, a                                      ; $6B90
     ld a, SFX1_KEY_LEFT_RIGHT                     ; $6B92
     call nz, Snd_Sfx1                             ; $6B94
+
+    ; A: the arrow animation to frame 2 with the marker on FRAME ($9896) or COMMENT ($9996).
     pop af                                        ; $6B97
     push af                                       ; $6B98
     bit 0, a                                      ; $6B99
@@ -7809,6 +7873,7 @@ jr_004_6bb4:
     cp $02                                        ; $6BBE
     jr nz, jr_004_6bb4                            ; $6BC0
 
+    ; The slide back, 16 frames (SCX, `Mode09_State03_PageLeft_Tbl2FB5`).
 jr_004_6bc2:
     call Oam_ClearShadow                          ; $6BC2
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $6BC5
@@ -7827,6 +7892,7 @@ jr_004_6bca:
     dec b                                         ; $6BD5
     jr nz, jr_004_6bca                            ; $6BD6
 
+    ; B or the way back: the photo's arrows (state 2).
     pop af                                        ; $6BD8
     bit 0, a                                      ; $6BD9
     jr nz, jr_004_6be3                            ; $6BDB
@@ -7835,6 +7901,7 @@ jr_004_6bca:
     ret                                           ; $6BE2
 
 
+    ; A: the frame edit, or the comment edit when the cursor is on COMMENT.
 jr_004_6be3:
     ld a, [wChoiceCursorB]                        ; $6BE3
     and a                                         ; $6BE6
@@ -7865,6 +7932,8 @@ jr_004_6bef:
 ; C: up page: Print (mode 1C)
 Mode09_State05_PageUp::
     call AlbumPage_DrawUp                         ; $6BF5
+
+    ; A, B or the way back, each with its sound.
     ldh a, [hKeysNew]                             ; $6BF8
     and PADF_A | PADF_B | PADF_DOWN               ; $6BFA
     ret z                                         ; $6BFC
@@ -7885,6 +7954,8 @@ Mode09_State05_PageUp::
     call nz, Snd_Sfx1                             ; $6C14
     pop af                                        ; $6C17
     push af                                       ; $6C18
+
+    ; A: the arrow animation to frame 2 with the marker at $9808 on PRINT.
     bit 0, a                                      ; $6C19
     jr z, jr_004_6c39                             ; $6C1B
 
@@ -7903,6 +7974,7 @@ jr_004_6c2b:
     cp $02                                        ; $6C35
     jr nz, jr_004_6c2b                            ; $6C37
 
+    ; The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl2FB5`).
 jr_004_6c39:
     call Oam_ClearShadow                          ; $6C39
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $6C3C
@@ -7924,6 +7996,7 @@ jr_004_6c41:
     dec b                                         ; $6C51
     jr nz, jr_004_6c41                            ; $6C52
 
+    ; B or the way back: the photo's arrows (state 2).
     pop af                                        ; $6C54
     bit 0, a                                      ; $6C55
     jr nz, jr_004_6c5f                            ; $6C57
@@ -7932,6 +8005,7 @@ jr_004_6c41:
     ret                                           ; $6C5E
 
 
+    ; A: screen off, the selected photo, caller 1, no layout, frame or extra; the print screen of mode $1C.
 jr_004_6c5f:
     screen_off                                    ; $6C5F
     stat_irq_off                                  ; $6C65
@@ -7966,6 +8040,8 @@ jr_004_6c5f:
 ; C: down page: Delete (mode 0F with caller_code 1)
 Mode09_State06_PageDown::
     call AlbumPage_DrawDown                       ; $6C94
+
+    ; A, B or the way back, each with its sound.
     ldh a, [hKeysNew]                             ; $6C97
     and PADF_A | PADF_B | PADF_UP                 ; $6C99
     ret z                                         ; $6C9B
@@ -7984,6 +8060,8 @@ Mode09_State06_PageDown::
     bit 6, a                                      ; $6CAF
     ld a, SFX1_KEY_LEFT_RIGHT                     ; $6CB1
     call nz, Snd_Sfx1                             ; $6CB3
+
+    ; A: the arrow animation to frame 2 with the marker on DELETE.
     pop af                                        ; $6CB6
     push af                                       ; $6CB7
     bit 0, a                                      ; $6CB8
@@ -8004,6 +8082,7 @@ jr_004_6cca:
     cp $02                                        ; $6CD4
     jr nz, jr_004_6cca                            ; $6CD6
 
+    ; The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl2FB5`).
 jr_004_6cd8:
     call Oam_ClearShadow                          ; $6CD8
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $6CDB
@@ -8025,6 +8104,7 @@ jr_004_6ce0:
     dec b                                         ; $6CF0
     jr nz, jr_004_6ce0                            ; $6CF1
 
+    ; B or the way back: the photo's arrows (state 2).
     pop af                                        ; $6CF3
     bit 0, a                                      ; $6CF4
     jr nz, jr_004_6cfe                            ; $6CF6
@@ -8033,6 +8113,7 @@ jr_004_6ce0:
     ret                                           ; $6CFD
 
 
+    ; A: screen off, the selected photo, caller 1, the message strip 2 and icon 0; the YES / NO screen of mode $0F.
 jr_004_6cfe:
     screen_off                                    ; $6CFE
     stat_irq_off                                  ; $6D04
@@ -10242,7 +10323,8 @@ AlbumPage_ArrowAnimTbl::
 
 ; ================================================================================================================
 ; Mode0A_State06_PageRight
-; VIEW album state 6: the right page.
+; VIEW album state 6, the right page: the same as `Mode09_State04_PageRight` (Up / Down choose FRAME or COMMENT; A
+; marks it and goes to the frame edit or the comment edit; B or Left slide back).
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawChoiceB, AlbumPage_ReadChoiceB, Oam_ClearShadow, Oam_HideUnused,
 ;     Snd_Sfx1
@@ -10255,6 +10337,8 @@ AlbumPage_ArrowAnimTbl::
 Mode0A_State06_PageRight::
     call AlbumPage_ReadChoiceB                    ; $7879
     call AlbumPage_DrawChoiceB                    ; $787C
+
+    ; A, B or the way back, each with its sound.
     ldh a, [hKeysNew]                             ; $787F
     and PADF_A | PADF_B | PADF_LEFT               ; $7881
     ret z                                         ; $7883
@@ -10273,6 +10357,8 @@ Mode0A_State06_PageRight::
     bit 5, a                                      ; $7897
     ld a, SFX1_KEY_LEFT_RIGHT                     ; $7899
     call nz, Snd_Sfx1                             ; $789B
+
+    ; A: the arrow animation to frame 2 with the marker on FRAME ($9896) or COMMENT ($9996).
     pop af                                        ; $789E
     push af                                       ; $789F
     bit 0, a                                      ; $78A0
@@ -10300,6 +10386,7 @@ jr_004_78bb:
     cp $02                                        ; $78C5
     jr nz, jr_004_78bb                            ; $78C7
 
+    ; The slide back, 16 frames (SCX, `Mode09_State03_PageLeft_Tbl2FB5`).
 jr_004_78c9:
     call Oam_ClearShadow                          ; $78C9
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $78CC
@@ -10318,6 +10405,7 @@ jr_004_78d1:
     dec b                                         ; $78DC
     jr nz, jr_004_78d1                            ; $78DD
 
+    ; B or the way back: the photo's arrows (state 4).
     pop af                                        ; $78DF
     bit 0, a                                      ; $78E0
     jr nz, jr_004_78ea                            ; $78E2
@@ -10326,6 +10414,7 @@ jr_004_78d1:
     ret                                           ; $78E9
 
 
+    ; A: the frame edit, or the comment edit when the cursor is on COMMENT.
 jr_004_78ea:
     ld a, [wChoiceCursorB]                        ; $78EA
     and a                                         ; $78ED
@@ -10456,7 +10545,8 @@ AlbumPage_DrawChoiceB_Tbl7958::
 
 ; ================================================================================================================
 ; Mode0A_State07_PageUp
-; VIEW album state 7: the up page (Print).
+; VIEW album state 7, the up page: A marks PRINT and opens the print screen of mode $1C for this photo (caller 2,
+; no wild frame, no comment card); B or Down slide back. The same as `Mode09_State05_PageUp` but for the caller.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawUp, Oam_ClearShadow, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wCopyPhotoIdxA
@@ -10468,6 +10558,8 @@ AlbumPage_DrawChoiceB_Tbl7958::
 ; C
 Mode0A_State07_PageUp::
     call AlbumPage_DrawUp                         ; $795E
+
+    ; A, B or the way back, each with its sound.
     ldh a, [hKeysNew]                             ; $7961
     and PADF_A | PADF_B | PADF_DOWN               ; $7963
     ret z                                         ; $7965
@@ -10486,6 +10578,8 @@ Mode0A_State07_PageUp::
     bit 7, a                                      ; $7979
     ld a, SFX1_KEY_LEFT_RIGHT                     ; $797B
     call nz, Snd_Sfx1                             ; $797D
+
+    ; A: the arrow animation to frame 2 with the marker at $9808 on PRINT.
     pop af                                        ; $7980
     push af                                       ; $7981
     bit 0, a                                      ; $7982
@@ -10506,6 +10600,7 @@ jr_004_7994:
     cp $02                                        ; $799E
     jr nz, jr_004_7994                            ; $79A0
 
+    ; The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl2FB5`).
 jr_004_79a2:
     call Oam_ClearShadow                          ; $79A2
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $79A5
@@ -10527,6 +10622,7 @@ jr_004_79aa:
     dec b                                         ; $79BA
     jr nz, jr_004_79aa                            ; $79BB
 
+    ; B or the way back: the photo's arrows (state 4).
     pop af                                        ; $79BD
     bit 0, a                                      ; $79BE
     jr nz, jr_004_79c8                            ; $79C0
@@ -10535,6 +10631,7 @@ jr_004_79aa:
     ret                                           ; $79C7
 
 
+    ; A: screen off, the photo (`wCopyPhotoIdxA`), caller 2, no layout, frame or extra; the print screen of mode $1C.
 jr_004_79c8:
     screen_off                                    ; $79C8
     stat_irq_off                                  ; $79CE
@@ -10616,7 +10713,8 @@ AlbumPage_DrawUp_Tbl7A2E::
 
 ; ================================================================================================================
 ; Mode0A_State08_PageDown
-; VIEW album state 8: the down page (Delete).
+; VIEW album state 8, the down page: A marks DELETE and opens the YES / NO screen of mode $0F for this photo
+; (caller 2); B or Up slide back. The same as `Mode09_State06_PageDown` but for the caller.
 ; -- cross-references, generated from the code --
 ; Calls: Album_DrawChoiceMarker, AlbumPage_DrawDown, Oam_ClearShadow, Oam_HideUnused, Snd_Sfx1
 ; Reads: hKeysNew, hScyShadow, wArrowAnimFrame, wCopyPhotoIdxA
@@ -10627,6 +10725,8 @@ AlbumPage_DrawUp_Tbl7A2E::
 ; C
 Mode0A_State08_PageDown::
     call AlbumPage_DrawDown                       ; $7A34
+
+    ; A, B or the way back, each with its sound.
     ldh a, [hKeysNew]                             ; $7A37
     and PADF_A | PADF_B | PADF_UP                 ; $7A39
     ret z                                         ; $7A3B
@@ -10645,6 +10745,8 @@ Mode0A_State08_PageDown::
     bit 6, a                                      ; $7A4F
     ld a, SFX1_KEY_LEFT_RIGHT                     ; $7A51
     call nz, Snd_Sfx1                             ; $7A53
+
+    ; A: the arrow animation to frame 2 with the marker on DELETE.
     pop af                                        ; $7A56
     push af                                       ; $7A57
     bit 0, a                                      ; $7A58
@@ -10665,6 +10767,7 @@ jr_004_7a6a:
     cp $02                                        ; $7A74
     jr nz, jr_004_7a6a                            ; $7A76
 
+    ; The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl2FB5`).
 jr_004_7a78:
     call Oam_ClearShadow                          ; $7A78
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $7A7B
@@ -10686,6 +10789,7 @@ jr_004_7a80:
     dec b                                         ; $7A90
     jr nz, jr_004_7a80                            ; $7A91
 
+    ; B or the way back: the photo's arrows (state 4).
     pop af                                        ; $7A93
     bit 0, a                                      ; $7A94
     jr nz, jr_004_7a9e                            ; $7A96
@@ -10694,6 +10798,7 @@ jr_004_7a80:
     ret                                           ; $7A9D
 
 
+    ; A: screen off, the photo, caller 2, the message strip 2 and icon 0; the YES / NO screen of mode $0F.
 jr_004_7a9e:
     screen_off                                    ; $7A9E
     stat_irq_off                                  ; $7AA4

@@ -924,6 +924,12 @@ bank,addr,place,label,tag,text
 03,7DE0,header,EditMenu_ResetIconAnim,C,EDIT menu: resets the icon animation.
 04,4000,header,PhotoPicker_Far,C,"The album photo grid shared by the modes that pick a photo (print, PAINT, STAMP, delete, copy, hot spots...), three substates: init, choose, finish; the message strip `wMsgStripSel` and icon `wIconSel` are set by the caller. 8 photos a page, the 30 album photos in pages of 8, 8, 8, 6, then the Album B pages (positions 30 and up, shifted by 2 so each starts a page) when the caller allows them (`wStockNavAllowed`). The link picker `LinkPick_Far` is a near copy. Far-called: returns through `Far_Call_Return`."
 04,400A,header,PhotoPicker_Init,C,"Grid init: clears the thumbnail tiles, the grid tiles and map (banks $13, $24), a black tile at $8FF0 and a black window row, the split at line $0F with STAT handler 2, the music; `wPhotoIndex` set to 0 if it points into Album B without permission; the page's thumbnails, the enlarged thumbnail if a photo is under the cursor, the page tabs, the strip, the icon, the cursor; fade in."
+04,400A,step,PhotoPicker_Init,C,"Display, palettes (OBP1 $D2), scrolls and the wobble at 0."
+04,4027,step,PhotoPicker_Init,C,"The grid's tiles and map, the photo tiles cleared; a black tile at $8FF0 and a black window row at $9BE0."
+04,4068,step,PhotoPicker_Init,C,"The split at line $0F (STAT handler 2), screen on, the picker's music."
+04,408C,step,PhotoPicker_Init,C,An index in Album B without permission: back to photo 0.
+04,409C,step,PhotoPicker_Init,C,"The page's thumbnails, the cursor, tabs, strip and icon; fade in."
+04,40A2,step,PhotoPicker_Init,C,"A photo under the cursor: the enlarged thumbnail, its slot blanked, cursor 1; none: cursor $11."
 04,40CF,header,PhotoPicker_Choose,C,"Grid, each frame: the wobble; A on a photo (or Album B picture) or B ends the pick (`wAbResult`: 1 A, 2 B; A and B together count as A); else the D-pad (`PhotoPicker_MoveCursor`)."
 04,410D,header,PhotoPicker_Finish,C,"Grid end: after B, screen off, split off, the caller's next state; after A, the cursor animates through 4 frames (9 frames each) first."
 04,415C,header,PhotoPicker_Wobble,C,"The grid's gentle shake: on 2 frames of every 4, the next of the 16 (SCX, SCY) pairs of `PhotoPicker_WobbleTbl`."
@@ -955,7 +961,18 @@ bank,addr,place,label,tag,text
 04,463D,header,PhotoPicker_NoPhotoHere,C,Carry when the cursor is on an album position with no photo (`wPhotoIndex` < 30 and >= `wPhotoCount`); Album B positions never set it.
 04,4649,header,Mode0F_DeletePhoto,C,"Mode $0F, the album's DELETE / COPY screen (EDIT menu): the photo grid of `PhotoPicker_Far`'s routines plus a tab with two settings, DELETE (states 2-3, strip 2) and COPY (states $0C-$0D, strip 4). On the tab (states 3 / $0D), A switches DELETE / COPY and the arrows go back into the grid; in the grid, A deletes (YES / NO) or copies the photo. Select + Start + Up: erase all. Also entered from the album (`wCallerCode` 1 or 2) to delete one photo with YES / NO. Dispatches on `wState`."
 04,466B,header,Mode0F_State00_Init,C,"Delete state 0 (from the EDIT menu): DELETE strip and icon, caller 0, no Album B, the photo index brought back into the album; the grid screen and split (STAT handler 2); the cursor starts on the tab (state 3)."
+04,466B,step,Mode0F_State00_Init,C,"DELETE strip and icon, caller 0, no Album B; an index in Album B back to photo 0."
+04,4685,step,Mode0F_State00_Init,C,"Display, palettes (OBP1 $D2), scrolls and the wobble at 0."
+04,469F,step,Mode0F_State00_Init,C,"The copy count and its marker cleared, the photo remembered."
+04,46AE,step,Mode0F_State00_Init,C,"The grid's tiles and map, the photo tiles cleared; a black tile at $8FF0 and a black window row at $9BE0."
+04,46EF,step,Mode0F_State00_Init,C,"The split at line $0F (STAT handler 2), screen on, the picker's music."
+04,4713,step,Mode0F_State00_Init,C,"The page's thumbnails, the cursor, tabs, strip and icon; fade in."
 04,4730,header,Mode0F_State01_ReInit,C,"Delete states 1, 8 and $0B: the grid screen again after the YES / NO screen, the enlarged thumbnail if a photo is under the cursor; next state (2 from 1, 9 from 8, $0C from $0B)."
+04,4730,step,Mode0F_State01_ReInit,C,"Display, palettes (OBP1 $D2), scrolls and the wobble at 0."
+04,4759,step,Mode0F_State01_ReInit,C,"The grid's tiles and map, the photo tiles cleared; a black tile at $8FF0 and a black window row at $9BE0."
+04,479A,step,Mode0F_State01_ReInit,C,"The split at line $0F (STAT handler 2), screen on, the picker's music."
+04,47BE,step,Mode0F_State01_ReInit,C,"The page's thumbnails, the cursor, tabs, strip and icon; fade in."
+04,47C4,step,Mode0F_State01_ReInit,C,"A photo under the cursor: the enlarged thumbnail, its slot blanked, cursor 1; none: cursor $11."
 04,47EC,header,Mode0F_State02_Browse,C,"Delete state 2, the grid in DELETE: A on a photo: state 4 (an Album B picture or an empty place: the refusal beep, and for Album B the strip $0B); B: state 4, back to the EDIT menu; Select + Start + Up held (with photos): erase all (state $0A); Left on the first position of a page or Up on the third: the cursor to the tab (state 3); else the D-pad."
 04,47EC,step,Mode0F_State02_Browse,C,"The wobble and the cursor; with the Album B refusal strip ($0B) up, a direction puts the DELETE strip back first."
 04,480B,step,Mode0F_State02_Browse,C,"A: an Album B picture (index $1E or more) is refused with strip $0B, an empty place with the beep; a photo: state 4."
@@ -986,6 +1003,12 @@ bank,addr,place,label,tag,text
 04,4DF9,header,Mode0F_DrawEraseAllJitter,C,"The erase-all prompt's two sprite lists ($B4, $B5 at Y $40, X $30), moved by a random 0-1 pixel every second frame."
 04,4E26,header,Mode0F_ForgetAllAnimations,C,"Erase all: every animation list entry below $80 becomes $FE (blank), then saved."
 04,4E4B,header,Mode0F_State0C_CopyBrowse,C,"Delete state $0C, the grid in COPY: the copied marker; a new photo under the cursor resets the copy count; A on a photo (or an Album B picture): state $0E (album full: the refusal beep and strip $0D); B: state $0E (back to the EDIT menu); Left / Up at the page's edge: the tab (state $0D); else the D-pad."
+04,4E54,step,Mode0F_State0C_CopyBrowse,C,Another photo under the cursor: its copy count and marker cleared.
+04,4E65,step,Mode0F_State0C_CopyBrowse,C,The album-full strip ($0D) goes back to strip 4 at the next D-pad press.
+04,4E7E,step,Mode0F_State0C_CopyBrowse,C,"A: album full (30), the refusal beep and strip $0D; an empty slot of Album A, the beep only; else the copy (state $0E)."
+04,4EC1,step,Mode0F_State0C_CopyBrowse,C,"B: state $0E, which then goes back to the EDIT menu."
+04,4ED7,step,Mode0F_State0C_CopyBrowse,C,"Left at a page's position 0 or Up at its position 2: the tab (state $0D), the slot's thumbnail put back; never from Album B (from $1E), where the + 2 before is of no use."
+04,4F14,step,Mode0F_State0C_CopyBrowse,C,Else the D-pad moves the cursor.
 04,4F18,header,Mode0F_State0E_CopyDo,C,"Delete state $0E: after B, the EDIT menu. After A: strip 5, the count of copies of this photo + 1 and its digits, the picture loaded and saved as a copy right after it (`Photo_SaveCopy_Far`), the page's thumbnails again, the copied marker; back to state $0C."
 04,4FA3,header,Mode0F_DrawBigCursor,C,"The tab cursor: sprite list $0F + `wCursorSpriteVar` at Y $32, X $30."
 04,4FAF,header,Mode0F_DrawCopyCount,C,"The number of copies made of this photo as two digit tiles ($8130 tens, $8140 units), and the copied marker armed at the photo's position (38 frames)."
@@ -1014,7 +1037,14 @@ bank,addr,place,label,tag,text
 04,56F9,header,Mode11_Stamp,C,"Mode $11, the STAMP tool: pick a photo, then pick stamps from a palette of 17 categories and place them; save at the end. Dispatches on `wState`."
 04,570F,header,Mode11_State00_Init,C,"STAMP state 0: the caller, the message strip and icon of the photo picker."
 04,5728,header,Mode11_State01_PickPhoto,C,STAMP state 1: the photo grid (far call).
-04,5733,header,Mode11_State02_Setup,C,"STAMP state 2: loads the stamp palette screen and its 17 categories (the CoroCoro category only with the flag, docs §16.12) and the photo."
+04,5733,header,Mode11_State02_Setup,C,"STAMP state 2 (after the photo picker; B there goes back to the DOODLE menu): the screen, the tool's tiles, the photo or the Game Face. Each category's page and stamp are remembered. The Pokémon category's last page grows with the best BALL score (`wStampPageLimitC2`, 4 to 9). Then the music, the fade in, the stamp buffers, 8 x 16 sprites, and the placing state."
+04,5733,step,Mode11_State02_Setup,C,Cancelled in the picker: back to the DOODLE menu.
+04,5745,step,Mode11_State02_Setup,C,"Display, palettes, scroll $10, the window at the bottom, the pen at (X $40, Y $38) and still."
+04,577F,step,Mode11_State02_Setup,C,The tool's tiles and the screen map.
+04,57B7,step,Mode11_State02_Setup,C,The category's remembered page and stamp.
+04,57CD,step,Mode11_State02_Setup,C,"The picture: the chosen photo (`Photo_LoadToVram_Far`) or, from SHUTTERBUG, the Game Face ($9000, $8800, $8000)."
+04,5819,step,Mode11_State02_Setup,C,"The counters loaded: the last page of category 2 (the Pokémon stamps) is 4 + the upper BCD byte of the best BALL score, counted up to 5: one more page per 100 points, up to page 9 from 500 (the hint B02: BALLをがんばったひとはポケモンスタンプが・・・; settled in BGB, docs/16 check 4). In the Japanese ROM a page holds two stamps: 10 of the 20 at first."
+04,5835,step,Mode11_State02_Setup,C,"Not changed yet; the split at line $54 (STAT handler 1), screen on, the music, fade in."
 04,586A,header,Stamp_ReloadTilemapIfDifferent,C,STAMP tool (mode $11): Loads the fallback tilemap (bank 27) when the pointers of two categories differ.
 04,589E,header,Stamp_LoadPageGfx,C,"STAMP tool (mode $11): the page `wStampPage` of the category's sheet into VRAM, from the 6-byte record of `Stamp_PageGfxTbl` (pointer, bank, block size, block count). The source moves on page x the block size; then `count` consecutive blocks go to $8A00. Categories 2 and 3 have code of their own: their block ($320 or $3C0 bytes) is split, $190 + $190 or $360 + $60, the second part to $8510."
 04,589E,step,Stamp_LoadPageGfx,C,"The category's record: source, bank (`hScratchA`), block size (BC), count (`hScratchB`)."
@@ -1063,7 +1093,12 @@ bank,addr,place,label,tag,text
 04,604B,header,Mode10_Paint,C,"Mode $10, the PAINT tool: pick a photo, then draw with a pen whose size, pattern and speed are set in a menu; save at the end. Dispatches on `wState`."
 04,6065,header,Mode10_State00_Init,C,"PAINT state 0: the caller, the message strip and icon of the photo picker."
 04,607E,header,Mode10_State01_PickPhoto,C,PAINT state 1: the photo grid (far call).
-04,6089,header,Mode10_State02_Setup,C,PAINT state 2: loads the paint screen and the photo.
+04,6089,header,Mode10_State02_Setup,C,"PAINT state 2 (after the photo picker; B there goes back to the DOODLE menu): the screen with the window at the bottom, the pen at (X $40, Y $38), its ramp at $38, the tool's tiles, the photo or the Game Face; the split at line $54, the music, the fade in."
+04,6089,step,Mode10_State02_Setup,C,Cancelled in the picker: back to the DOODLE menu.
+04,609B,step,Mode10_State02_Setup,C,"Display, palettes, scroll $10, the window at the bottom, the pen at (X $40, Y $38) and still."
+04,60D9,step,Mode10_State02_Setup,C,The tool's tiles and the screen map.
+04,6111,step,Mode10_State02_Setup,C,"The picture: the chosen photo (`Photo_LoadToVram_Far`) or, from SHUTTERBUG, the Game Face ($9000, $8800, $8000)."
+04,615D,step,Mode10_State02_Setup,C,"Not changed yet; the split at line $54 (STAT handler 1), screen on, the music, fade in."
 04,618D,header,Mode10_State03_Draw,C,"PAINT state 3: the pen moves (`Pen_Update`) and draws while A is held (`Pen_Draw`); Start, or pushing against an edge of the screen for 10 frames, opens the pen menu; B leaves, through the save dialog when something was drawn (state 8)."
 04,61DE,header,Mode10_State04_MenuSize,C,"PAINT state 4, the pen menu on its SIZE row: `PenMenu_Input` moves; A on an item (not on the row tabs) sets `wPenSize`, redraws the page, 20 frames, and closes the menu; B closes it unchanged. States 5 (pattern, `wPenPattern`) and 6 (speed, `wPenSpeed`) are the same."
 04,6213,header,Mode10_State05_MenuPattern,C,"PAINT state 5: pen menu, the pattern."
@@ -1102,8 +1137,23 @@ bank,addr,place,label,tag,text
 04,6AC0,header,Mode09_State03_PageLeft,C,"Album edit state 3, the left page: Up / Down choose PAINT or STAMP; A marks the choice and opens it, B or Right slide back to the arrows."
 04,6B11,header,Mode09_State03_PageLeft_SlideOut,C,"The slide back of the left page (16 frames); after A: screen off, the photo as `wPhotoIndex`, caller 1, and PAINT (mode $10) or STAMP (mode $11) at its set-up state; else the arrows (state 2)."
 04,6B72,header,Mode09_State04_PageRight,C,"Album edit state 4, the right page: Up / Down choose FRAME or COMMENT; A marks it and goes to the frame edit (state 8) or the comment edit (state $0B); B or Left slide back."
+04,6B78,step,Mode09_State04_PageRight,C,"A, B or the way back, each with its sound."
+04,6B97,step,Mode09_State04_PageRight,C,A: the arrow animation to frame 2 with the marker on FRAME ($9896) or COMMENT ($9996).
+04,6BC2,step,Mode09_State04_PageRight,C,"The slide back, 16 frames (SCX, `Mode09_State03_PageLeft_Tbl2FB5`)."
+04,6BD8,step,Mode09_State04_PageRight,C,B or the way back: the photo's arrows (state 2).
+04,6BE3,step,Mode09_State04_PageRight,C,"A: the frame edit, or the comment edit when the cursor is on COMMENT."
 04,6BF5,header,Mode09_State05_PageUp,C,"Album edit state 5, the up page: A marks PRINT and opens the print screen of mode $1C for this photo (caller 1, no wild frame, no comment card); B or Down slide back."
+04,6BF8,step,Mode09_State05_PageUp,C,"A, B or the way back, each with its sound."
+04,6C19,step,Mode09_State05_PageUp,C,A: the arrow animation to frame 2 with the marker at $9808 on PRINT.
+04,6C39,step,Mode09_State05_PageUp,C,"The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl2FB5`)."
+04,6C54,step,Mode09_State05_PageUp,C,B or the way back: the photo's arrows (state 2).
+04,6C5F,step,Mode09_State05_PageUp,C,"A: screen off, the selected photo, caller 1, no layout, frame or extra; the print screen of mode $1C."
 04,6C94,header,Mode09_State06_PageDown,C,"Album edit state 6, the down page: A marks DELETE and opens the YES / NO screen of mode $0F for this photo (caller 1); B or Up slide back."
+04,6C97,step,Mode09_State06_PageDown,C,"A, B or the way back, each with its sound."
+04,6CB6,step,Mode09_State06_PageDown,C,A: the arrow animation to frame 2 with the marker on DELETE.
+04,6CD8,step,Mode09_State06_PageDown,C,"The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl2FB5`)."
+04,6CF3,step,Mode09_State06_PageDown,C,B or the way back: the photo's arrows (state 2).
+04,6CFE,step,Mode09_State06_PageDown,C,"A: screen off, the selected photo, caller 1, the message strip 2 and icon 0; the YES / NO screen of mode $0F."
 04,6D33,header,Mode09_State07_LeaveToShoot,C,"Album edit state 7: screen off, back to the SHOOT parlor (mode $01)."
 04,6D4E,header,Mode09_State08_FrameInit,C,Album edit state 8: loads the photo's frame (far call).
 04,6D74,header,Mode09_State09_FrameEdit,C,Album edit state 9: the border picker (far call to bank 8).
@@ -1157,12 +1207,27 @@ bank,addr,place,label,tag,text
 04,77B6,header,Mode0A_State05_PageLeft_SlideOut,C,"The tail of the left page of mode $0A (the table at 00:2FB5, as in mode $09)."
 04,7817,header,AlbumPage_ReadChoiceA,C,"The album's edit pages (modes $09, $0A): Up / Down toggles choice_cursor_a with a blip."
 04,7832,header,AlbumPage_DrawChoiceA,C,"The album's edit pages (modes $09, $0A): Arrow sprite at the choice A position."
-04,7879,header,Mode0A_State06_PageRight,C,VIEW album state 6: the right page.
+04,7879,header,Mode0A_State06_PageRight,C,"VIEW album state 6, the right page: the same as `Mode09_State04_PageRight` (Up / Down choose FRAME or COMMENT; A marks it and goes to the frame edit or the comment edit; B or Left slide back)."
+04,787F,step,Mode0A_State06_PageRight,C,"A, B or the way back, each with its sound."
+04,789E,step,Mode0A_State06_PageRight,C,A: the arrow animation to frame 2 with the marker on FRAME ($9896) or COMMENT ($9996).
+04,78C9,step,Mode0A_State06_PageRight,C,"The slide back, 16 frames (SCX, `Mode09_State03_PageLeft_Tbl2FB5`)."
+04,78DF,step,Mode0A_State06_PageRight,C,B or the way back: the photo's arrows (state 4).
+04,78EA,step,Mode0A_State06_PageRight,C,"A: the frame edit, or the comment edit when the cursor is on COMMENT."
 04,78FC,header,AlbumPage_ReadChoiceB,C,Album edit pages: the keys of the right page (Frame / Comment).
 04,7917,header,AlbumPage_DrawChoiceB,C,Album edit pages: the right page's choice sprites.
-04,795E,header,Mode0A_State07_PageUp,C,VIEW album state 7: the up page (Print).
+04,795E,header,Mode0A_State07_PageUp,C,"VIEW album state 7, the up page: A marks PRINT and opens the print screen of mode $1C for this photo (caller 2, no wild frame, no comment card); B or Down slide back. The same as `Mode09_State05_PageUp` but for the caller."
+04,7961,step,Mode0A_State07_PageUp,C,"A, B or the way back, each with its sound."
+04,7980,step,Mode0A_State07_PageUp,C,A: the arrow animation to frame 2 with the marker at $9808 on PRINT.
+04,79A2,step,Mode0A_State07_PageUp,C,"The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl2FB5`)."
+04,79BD,step,Mode0A_State07_PageUp,C,B or the way back: the photo's arrows (state 4).
+04,79C8,step,Mode0A_State07_PageUp,C,"A: screen off, the photo (`wCopyPhotoIdxA`), caller 2, no layout, frame or extra; the print screen of mode $1C."
 04,79FD,header,AlbumPage_DrawUp,C,"The album's edit pages (modes $09, $0A): Single item page (Print)."
-04,7A34,header,Mode0A_State08_PageDown,C,VIEW album state 8: the down page (Delete).
+04,7A34,header,Mode0A_State08_PageDown,C,"VIEW album state 8, the down page: A marks DELETE and opens the YES / NO screen of mode $0F for this photo (caller 2); B or Up slide back. The same as `Mode09_State06_PageDown` but for the caller."
+04,7A37,step,Mode0A_State08_PageDown,C,"A, B or the way back, each with its sound."
+04,7A56,step,Mode0A_State08_PageDown,C,A: the arrow animation to frame 2 with the marker on DELETE.
+04,7A78,step,Mode0A_State08_PageDown,C,"The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl2FB5`)."
+04,7A93,step,Mode0A_State08_PageDown,C,B or the way back: the photo's arrows (state 4).
+04,7A9E,step,Mode0A_State08_PageDown,C,"A: screen off, the photo, caller 2, the message strip 2 and icon 0; the YES / NO screen of mode $0F."
 04,7AD3,header,AlbumPage_DrawDown,C,"The album's edit pages (modes $09, $0A): Single item page (Delete)."
 04,7B0A,header,Mode0A_State09_Leave,C,"VIEW album state 9: screen off, back to the grid (state 0)."
 04,7B20,header,Mode0A_State0A_FrameInit,C,VIEW album state $0A: prepares the frame edit.
