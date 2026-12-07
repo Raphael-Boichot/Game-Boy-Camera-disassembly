@@ -1,0 +1,14 @@
+field,first_column,last_column,width,share_rows_one_value,role
+0,0,95,96,1.000,previous row field 10
+1,96,109,14,1.000,digit 1 of the row
+2,110,112,3,1.000,digit 2 of the row
+3,113,115,3,1.000,digit 3 of the row
+4,116,118,3,1.000,digit 4 of the row
+5,119,120,2,1.000,digit 5 of the row
+6,121,121,1,1.000,digit 6 of the row
+7,122,124,3,1.000,digit 7 of the row
+8,125,126,2,1.000,digit 8 of the row
+9,127,135,9,1.000,digit 9 of the row
+10,136,152,17,1.000,digit 10 of the row
+11,153,153,1,1.000,copy of field 9
+12,154,380,227,1.000,copy of field 10
