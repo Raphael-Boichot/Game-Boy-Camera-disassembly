@@ -1802,7 +1802,9 @@ bank,addr,place,label,tag,text
 07,5755,header,SpaceFever_ReadChoice,C,"Space Fever II (mode $07, the shooting game of PLAY): Up/Down changes shoot_choice."
 07,5771,header,SpaceFever_MovePlayer,C,"Space Fever II (mode $07, the shooting game of PLAY): Left/Right with limits."
 07,5794,header,SpaceFever_DrawPlayer,C,Space Fever II: the player's ship.
-07,57E4,header,SpaceFever_FireShots,C,"Space Fever II (mode $07, the shooting game of PLAY): Single / rapid fire; up to 8 shot slots."
+07,57E4,header,SpaceFever_FireShots,C,"The ship's fire. Normally: only when its three shots are all gone (Y $FC or more), an A press fires, alternately one shot from the ship's x (slot 0) and a pair 8 pixels apart (slots 1-2, the double-hit count cleared), from Y $88, with the fire sound. With rapid fire (`wShootRapidFlag`): A held fires every 4 frames into the eight slots in turn, when the next slot is free."
+07,57E4,step,SpaceFever_FireShots,C,"Single / pair: all three shots must be off screen, then a new A press."
+07,583A,step,SpaceFever_FireShots,C,"Rapid fire: the next of 8 slots, A held, every 4th frame."
 07,5868,header,SpaceFever_DrawShots,C,"Space Fever II (mode $07, the shooting game of PLAY): Sprite $5D; 4 px up per frame."
 07,588F,header,SpaceFever_DrawHitFlash,C,"Space Fever II (mode $07, the shooting game of PLAY): Sprite $61; sound $0E."
 07,58B3,header,SpaceFever_UpdateStars,C,"Space Fever II (mode $07, the shooting game of PLAY): Background stars; sprite $5E + type."
@@ -1835,7 +1837,7 @@ bank,addr,place,label,tag,text
 07,62D5,header,SpaceFever_Boss_EndA,C,"Space Fever II (mode $07, the shooting game of PLAY): State 10: boss gone; back to wave state 2 (README 16.18)."
 07,6316,header,SpaceFever_Boss_EndB,C,"Space Fever II, the boss: the end, second part (wave state 11)."
 07,6387,header,SpaceFever_MoveEnemies,C,"Space Fever II (mode $07, the shooting game of PLAY): Steps the path of each enemy."
-07,63B2,header,SpaceFever_MoveEnemy,C,"Space Fever II (mode $07, the shooting game of PLAY): Path point to screen x;y with offsets and mirror."
+07,63B2,header,SpaceFever_MoveEnemy,C,"Enemy DE on its path (points from BC, 2 bytes each): at or past its path end its bit (`SpaceFever_MoveEnemy_Tbl641C`) is set in `wShootFinishedMask`; while alive (state 0) its x, y = the path point at its position + its base x, y, x mirrored ($50 - x) when `wShootPathMirror` has bit 7."
 07,6424,header,SpaceFever_DrawEnemies,C,"Space Fever II (mode $07, the shooting game of PLAY): Sprite x = value + $48."
 07,6470,header,SpaceFever_DrawEnemySprite,C,"Space Fever II (mode $07, the shooting game of PLAY): Sprite ids from $62 up are boss pieces."
 07,648A,header,SpaceFever_FireBullet,C,"Space Fever II (mode $07, the shooting game of PLAY): Round-robin of 8 bullet slots."
@@ -2145,10 +2147,14 @@ bank,addr,place,label,tag,text
 09,4CF2,header,Mode08_State12_CreditsEntry,C,"Owner screens state $12, the credits planet: with the RUN! RUN! RUN! record `wBestRun` at $7799 or more (displayed 22:00 or better, docs §15.2), the staff credits (`Mode08_CreditsReal`); else only the dancing man with a jingle (state $17)."
 09,4D86,header,Mode08_CreditsReal,C,"The staff credits: their screen, the credits music; next state ($13)."
 09,4DE2,header,Mode08_State13_CreditsPageA,C,Owner screens state $13: the CLIP THIS page.
-09,4EA4,header,Mode08_State14_CreditsPageB,C,"Owner screens state $14: the second page, with its sprites."
+09,4EA4,header,Mode08_State14_CreditsPageB,C,"Owner screens state $14, the credits' second page: B aborts the credits; the jittering and animated sprites; every 8 frames one of the four sprites gets a new random offset (-1 to +1 each way); after $43 such steps (about 4.5 s) the staff roll's screen: blank map, the scroll engine reset, the dancing figure (meta-sprite $B8), its music; state $15."
+09,4EB1,step,Mode08_State14_CreditsPageB,C,Every 8 frames: a new jitter for one of the four sprites.
+09,4EDE,step,Mode08_State14_CreditsPageB,C,After $43 steps: the staff roll's screen.
 09,4F6A,header,Credits_DrawJitterSprites,C,8 sprites with random dx/dy pairs.
 09,4F9D,header,Credits_DrawAnimSprite,C,6 phases from table 09:4FC9.
-09,4FD5,header,Mode08_State15_CreditsScroll,C,"Owner screens state $15: the staff roll, scrolled by `ScrollEngine_Step`."
+09,4FD5,header,Mode08_State15_CreditsScroll,C,"Owner screens state $15, the staff roll: B aborts; one step of the scroll engine (`ScrollEngine_Step`); the dancing figure: 13 frames, each held for its count in `Credits_ScrollFrameTbl`, its tiles ($500 bytes) copied alternately to $8000 and $8500 (double buffered), the sprite drawn from the buffer of the latest frame; when the roll is done, the next screen (state $16)."
+09,4FDF,step,Mode08_State15_CreditsScroll,C,"The figure's frame timer; on a new frame, its tiles into the free buffer."
+09,5033,step,Mode08_State15_CreditsScroll,C,"The figure from the buffer just filled; at the roll's end, fade and the next state."
 09,50D0,header,Mode08_State16_CreditsWaitA,C,Owner screens state $16: A goes on.
 09,50E0,header,Mode08_State17_CreditsDancingMan,C,Owner screens state $17: the dancing man.
 09,5155,header,Credits_NextDancingFrame,C,Credits: the next frame of the dancing man.
@@ -2889,7 +2895,10 @@ bank,addr,place,label,tag,text
 1F,55CC,header,Snd_Trk_FetchOp,C,"Reads the track's next byte: $00 end of pattern (`Snd_Op00_EndPattern`), $9B / $9C repeat, $9D instrument, $9E duration table, $9F transposition; $A0-$AF sets the note length from the duration table [low nibble] and reads the note that follows; any other byte is a note (`Snd_Trk_NoteOn`)."
 1F,560D,header,Snd_Trk_NoteOn,C,Note byte in B: frequency lookup (table `Snd_FreqTbl`; transposed); track 4 uses the noise instrument table.
 1F,564F,header,Snd_Trk4_NoteOn,C,Noise track: copies the 5-byte instrument record at `Snd_Trk4_InstrTbl` + note to `wSndTrack4` + 6.
-1F,5668,header,Snd_Trk_WriteHw,C,Writes the frequency / envelope registers of the current track unless an SFX owns the channel.
+1F,5668,header,Snd_Trk_WriteHw,C,"Writes the current track's note to its channel (track 1: NR10-NR14, track 2: NR21-NR24, track 3: NR30-NR34, its DAC switched off and on first; track 4: noise), unless a sound effect owns the channel (bit 7 of the track's byte $0F): duty / length, envelope (8, silent, for a rest), frequency low, frequency high with the trigger. One song-specific case: for the title music (song $01, and its copy $1E) channel 1 gets the sweep NR10 = $1D and $33 OR'd into NR11, the only song with a sweep."
+1F,5676,step,Snd_Trk_WriteHw,C,"Track 3, the wave channel: unless an effect owns it, the DAC off and on (NR30), then from NR31."
+1F,5693,step,Snd_Trk_WriteHw,C,"Track 1: songs $01 and $1E get the sweep NR10 = $1D and $33 in NR11; other songs do not write NR10 (the `ld a, $00` is never stored)."
+1F,56B8,step,Snd_Trk_WriteHw,C,"A rest (byte 5 of the track non-zero): envelope 8; byte 7 cleared; unless an effect owns the channel, the four registers written."
 1F,56DF,header,Snd_Trk_Next,I,"The next track (`wSndCurTrack` + 1, track block + $10) and back to `Snd_Trk_Loop`; after track 4, the frame counters of tracks 1-3 (byte $0E) are incremented (they pace the vibrato)."
 1F,5704,header,Snd_Vib_Lookup,C,E = nibble table byte at DE + (B >> 1).
 1F,570D,header,Snd_Trk_Vibrato,C,Per-frame frequency modulation of the running note (depth in the low nibble of track byte +6; table `Snd_VibratoTbl`).

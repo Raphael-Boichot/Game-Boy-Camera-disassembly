@@ -6813,7 +6813,11 @@ jr_01f_5662:
 
 ; ================================================================================================================
 ; Snd_Trk_WriteHw
-; Writes the frequency / envelope registers of the current track unless an SFX owns the channel.
+; Writes the current track's note to its channel (track 1: NR10-NR14, track 2: NR21-NR24, track 3: NR30-NR34, its
+; DAC switched off and on first; track 4: noise), unless a sound effect owns the channel (bit 7 of the track's
+; byte $0F): duty / length, envelope (8, silent, for a rest), frequency low, frequency high with the trigger. One
+; song-specific case: for the title music (song $01, and its copy $1E) channel 1 gets the sweep NR10 = $1D and $33
+; OR'd into NR11, the only song with a sweep.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Trk_NoteOn
 ; Reads: wSndCurTrack, wSndSong, wSndTrack3
@@ -6829,6 +6833,7 @@ Snd_Trk_WriteHw::
     cp $02                                        ; $567D
     jr z, jr_01f_569a                             ; $567F
 
+    ; Track 3, the wave channel: unless an effect owns it, the DAC off and on (NR30), then from NR31.
     ld c, $1a                                     ; $5681
     ld a, [wSndTrack3 + $f]                       ; $5683
     bit 7, a                                      ; $5686
@@ -6854,6 +6859,8 @@ jr_01f_569a:
     ld c, $16                                     ; $569A
     jr jr_01f_56b7                                ; $569C
 
+    ; Track 1: songs $01 and $1E get the sweep NR10 = $1D and $33 in NR11; other songs do not write NR10 (the `ld a,
+    ; $00` is never stored).
 jr_01f_569e:
     ld c, $10                                     ; $569E
     ld a, [wSndSong]                              ; $56A0
@@ -6893,6 +6900,8 @@ jr_01f_56c0:
     ld a, [hl+]                                   ; $56C1
     ld d, a                                       ; $56C2
 
+    ; A rest (byte 5 of the track non-zero): envelope 8; byte 7 cleared; unless an effect owns the channel, the four
+    ; registers written.
 jr_01f_56c3:
     push hl                                       ; $56C3
     inc l                                         ; $56C4

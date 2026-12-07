@@ -4203,7 +4203,10 @@ SpaceFever_DrawPlayer_Tbl57CA::
 
 ; ================================================================================================================
 ; SpaceFever_FireShots
-; Space Fever II (mode $07, the shooting game of PLAY): Single / rapid fire; up to 8 shot slots.
+; The ship's fire. Normally: only when its three shots are all gone (Y $FC or more), an A press fires, alternately
+; one shot from the ship's x (slot 0) and a pair 8 pixels apart (slots 1-2, the double-hit count cleared), from Y
+; $88, with the fire sound. With rapid fire (`wShootRapidFlag`): A held fires every 4 frames into the eight slots
+; in turn, when the next slot is free.
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State02_Play
 ; Reads: hFrameCounter, hKeysHeld, hKeysNew, wShootPlayerX, wShootRapidFlag
@@ -4212,6 +4215,7 @@ SpaceFever_DrawPlayer_Tbl57CA::
 ; ================================================================================================================
 ; C: single / rapid fire; up to 8 shot slots
 SpaceFever_FireShots::
+    ; Single / pair: all three shots must be off screen, then a new A press.
     ld a, [wShootRapidFlag]                       ; $57E4
     and a                                         ; $57E7
     jr nz, jr_007_583a                            ; $57E8
@@ -4261,6 +4265,7 @@ jr_007_5819:
     ret                                           ; $5839
 
 
+    ; Rapid fire: the next of 8 slots, A held, every 4th frame.
 jr_007_583a:
     ld hl, wShootFireCount                        ; $583A
     ld a, [hl]                                    ; $583D
@@ -6123,7 +6128,9 @@ jr_007_6390:
 
 ; ================================================================================================================
 ; SpaceFever_MoveEnemy
-; Space Fever II (mode $07, the shooting game of PLAY): Path point to screen x;y with offsets and mirror.
+; Enemy DE on its path (points from BC, 2 bytes each): at or past its path end its bit
+; (`SpaceFever_MoveEnemy_Tbl641C`) is set in `wShootFinishedMask`; while alive (state 0) its x, y = the path point
+; at its position + its base x, y, x mirrored ($50 - x) when `wShootPathMirror` has bit 7.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_MoveEnemies
 ; Takes the address of: wShootEnemyBaseX, wShootEnemyBaseY, wShootEnemyState, wShootEnemyX, wShootEnemyY,

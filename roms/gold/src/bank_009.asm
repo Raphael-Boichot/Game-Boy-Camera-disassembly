@@ -3042,7 +3042,10 @@ Credits_PageB_FadeIn::
 
 ; ================================================================================================================
 ; Mode08_State15_CreditsSheriffBonus
-; Owner screens state $14: the second page, with its sprites.
+; Owner screens state $14, the credits' second page: B aborts the credits; the jittering and animated sprites;
+; every 8 frames one of the four sprites gets a new random offset (-1 to +1 each way); after $43 such steps (about
+; 4.5 s) the staff roll's screen: blank map, the scroll engine reset, the dancing figure (meta-sprite $B8), its
+; music; state $15.
 ; -- cross-references, generated from the code --
 ; Calls: Credits_PageB_RowValue, Lcd_On, Mem_CopyFromBank, Mem_FillBc1, Oam_AddMeta_B02_52D4, Oam_ClearShadow,
 ;     Pal_AllWhite, Pal_FadeIn (+ 1 more)
@@ -3103,6 +3106,8 @@ jr_009_4fe9:
 
 jr_009_5007:
     ld hl, wCredFrameTimer                        ; $5007
+
+    ; Every 8 frames: a new jitter for one of the four sprites.
     ld a, [wCredSubDivider]                       ; $500A
     inc a                                         ; $500D
     cp $3c                                        ; $500E
@@ -3198,7 +3203,10 @@ Credits_PageB_RowValue::
 
 ; ================================================================================================================
 ; Mode08_State16_CreditsScroll
-; Owner screens state $15: the staff roll, scrolled by `ScrollEngine_Step`.
+; Owner screens state $15, the staff roll: B aborts; one step of the scroll engine (`ScrollEngine_Step`); the
+; dancing figure: 13 frames, each held for its count in `Credits_ScrollFrameTbl`, its tiles ($500 bytes) copied
+; alternately to $8000 and $8500 (double buffered), the sprite drawn from the buffer of the latest frame; when the
+; roll is done, the next screen (state $16).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMetaTile_B02_52D4, Pal_AllWhite, Pal_FadeIn, Pal_FadeOut, ScrollEngine_Step, Vram_CopyFromBank
 ; Reads: hKeysNew, wCredAnimPhase, wCredFrameTimer, wCredStepCounter, wScrollScriptDone
@@ -3213,6 +3221,8 @@ Mode08_State16_CreditsScroll::
     jp nz, Mode08_CreditsAbort                    ; $50CC
 
     call ScrollEngine_Step                        ; $50CF
+
+    ; The figure's frame timer; on a new frame, its tiles into the free buffer.
     ld a, [wCredAnimPhase]                        ; $50D2
     sla a                                         ; $50D5
     sla a                                         ; $50D7
@@ -3268,6 +3278,7 @@ jr_009_510b:
     ld bc, $0500                                  ; $5120
     call Vram_CopyFromBank                        ; $5123
 
+    ; The figure from the buffer just filled; at the roll's end, fade and the next state.
 jr_009_5126:
     ld a, [wCredStepCounter]                      ; $5126
     ld c, a                                       ; $5129
