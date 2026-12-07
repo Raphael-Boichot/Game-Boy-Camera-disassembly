@@ -1026,8 +1026,8 @@ Snd_0F_453D_Mode01_MainMenu_State02::
 
 ; ================================================================================================================
 ; Sfx1_Init_17
-; Channel-1 sound effect init handler of $17 (the init table at 1F:41FA): starts the effect: its registers and
-; counters. Id $17: only the hot-spot sound list (#4).
+; Channel-1 sound effect init handler of $17 (the init table at `Sfx1_InitTbl`): starts the effect: its registers
+; and counters. Id $17: only the hot-spot sound list (#4).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -1045,8 +1045,8 @@ Sfx1_Init_17::
 
 ; ================================================================================================================
 ; Sfx1_Step_17
-; Channel-1 sound effect step handler of $17 (the step table at 1F:4276): runs one frame of the effect, until it
-; stops. Id $17: only the hot-spot sound list (#4).
+; Channel-1 sound effect step handler of $17 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
+; until it stops. Id $17: only the hot-spot sound list (#4).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Reads: wSndSfx1
@@ -1556,8 +1556,7 @@ Sfx1_Part4731::
 
 ; ================================================================================================================
 ; Sfx1_10_DigitPtr
-; Sound driver (bank $1F, called through the bank-0 entries): HL = $46E5 + $4735[digit at HL] : register block of
-; one jingle digit.
+; HL = $46E5 + $4735[digit at HL] : register block of one jingle digit.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx1_Step_10
 ; Address taken by: Sfx1_Init_1F
@@ -1581,8 +1580,8 @@ Sfx1_10_DigitPtr::
 
 ; ================================================================================================================
 ; Sfx1_Init_1F
-; Channel-1 sound effect init handler of $1F (the init table at 1F:41FA): starts the effect: its registers and
-; counters. Id $1F: only the hot-spot sound list (#12).
+; Channel-1 sound effect init handler of $1F (the init table at `Sfx1_InitTbl`): starts the effect: its registers
+; and counters. Id $1F: only the hot-spot sound list (#12).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Listed in: Sfx1_InitTbl
@@ -1618,8 +1617,7 @@ Sfx1_Step_Shared::
 
 ; ================================================================================================================
 ; Sfx1_Stop
-; Sound driver (bank $1F, called through the bank-0 entries): Channel-1 effect ends: running id 0; NR10=0;
-; NR12=$08; NR14=$80; busy flag off.
+; Channel-1 effect ends: running id 0; NR10=0; NR12=$08; NR14=$80; busy flag off.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Jump_00f_47da, Sfx1_Step_02, Sfx1_Step_03, Sfx1_Step_05, Sfx1_Step_06_0D, Sfx1_Step_08,
 ;     Sfx1_Step_0A, Sfx1_Step_0E (+ 16 more)
@@ -2005,8 +2003,8 @@ Snd_0F_487E_Mode10_ScratchCard_State02::
 
 ; ================================================================================================================
 ; Sfx1_Init_2C
-; Channel-1 sound effect init handler of $2C (the init table at 1F:41FA): starts the effect: its registers and
-; counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:554D).
+; Channel-1 sound effect init handler of $2C (the init table at `Sfx1_InitTbl`): starts the effect: its registers
+; and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:554D).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Listed in: Sfx1_InitTbl
@@ -2067,8 +2065,8 @@ Snd_0F_48B4_Mode10_ScratchCard_State02::
 
 ; ================================================================================================================
 ; Sfx1_Init_2D
-; Channel-1 sound effect init handler of $2D (the init table at 1F:41FA): starts the effect: its registers and
-; counters. Id $2D: D.J. performance screen, sound effect 2 of 9.
+; Channel-1 sound effect init handler of $2D (the init table at `Sfx1_InitTbl`): starts the effect: its registers
+; and counters. Id $2D: D.J. performance screen, sound effect 2 of 9.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Listed in: Sfx1_InitTbl
@@ -2102,8 +2100,8 @@ Snd_0F_48D9_Mode10_ScratchCard_State04::
 
 ; ================================================================================================================
 ; Sfx1_Init_2F
-; Channel-1 sound effect init handler of $2F (the init table at 1F:41FA): starts the effect: its registers and
-; counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear (2026-10-13):
+; Channel-1 sound effect init handler of $2F (the init table at `Sfx1_InitTbl`): starts the effect: its registers
+; and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear (2026-10-13):
 ; unsure.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
@@ -2122,9 +2120,9 @@ Sfx1_Init_2F::
 
 ; ================================================================================================================
 ; Sfx1_Step_2F
-; Channel-1 sound effect step handler of $2F (the step table at 1F:4276): runs one frame of the effect, until it
-; stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear (2026-10-13):
-; unsure.
+; Channel-1 sound effect step handler of $2F (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
+; until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear
+; (2026-10-13): unsure.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Reads: wSndSfx1
@@ -2222,8 +2220,8 @@ Sfx1_Init_32::
 
 ; ================================================================================================================
 ; Sfx1_Step_32
-; Channel-1 sound effect step handler of $32 (the step table at 1F:4276): runs one frame of the effect, until it
-; stops. Id $32: D.J. performance screen, sound effect 7 of 9.
+; Channel-1 sound effect step handler of $32 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
+; until it stops. Id $32: D.J. performance screen, sound effect 7 of 9.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -2256,8 +2254,8 @@ Sfx1_Step_32::
 
 ; ================================================================================================================
 ; Sfx1_Init_33
-; Channel-1 sound effect init handler of $33 (the init table at 1F:41FA): starts the effect: its registers and
-; counters. Id $33: D.J. performance screen, sound effect 8 of 9.
+; Channel-1 sound effect init handler of $33 (the init table at `Sfx1_InitTbl`): starts the effect: its registers
+; and counters. Id $33: D.J. performance screen, sound effect 8 of 9.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Writes: wSndSfx1
@@ -2276,8 +2274,8 @@ Sfx1_Init_33::
 
 ; ================================================================================================================
 ; Sfx1_Step_33
-; Channel-1 sound effect step handler of $33 (the step table at 1F:4276): runs one frame of the effect, until it
-; stops. Id $33: D.J. performance screen, sound effect 8 of 9.
+; Channel-1 sound effect step handler of $33 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
+; until it stops. Id $33: D.J. performance screen, sound effect 8 of 9.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Reads: wSndSfx1
@@ -2447,8 +2445,8 @@ Snd_0F_4A65_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; Sfx1_Init_31
-; Channel-1 sound effect init handler of $31 (the init table at 1F:41FA): starts the effect: its registers and
-; counters. Id $31: D.J. performance screen, sound effect 6 of 9.
+; Channel-1 sound effect init handler of $31 (the init table at `Sfx1_InitTbl`): starts the effect: its registers
+; and counters. Id $31: D.J. performance screen, sound effect 6 of 9.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Writes: wSndSfx1
@@ -2467,8 +2465,8 @@ Sfx1_Init_31::
 
 ; ================================================================================================================
 ; Sfx1_Step_31
-; Channel-1 sound effect step handler of $31 (the step table at 1F:4276): runs one frame of the effect, until it
-; stops. Id $31: D.J. performance screen, sound effect 6 of 9.
+; Channel-1 sound effect step handler of $31 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
+; until it stops. Id $31: D.J. performance screen, sound effect 6 of 9.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -2718,8 +2716,7 @@ Sfx1_Step_35::
 
 ; ================================================================================================================
 ; Sfx1_StepRegTable
-; Sound driver (bank $1F, called through the bank-0 entries): Shared step: reads one byte of the table in HL at
-; index $DD64 into NR12 until $00 (then Sfx1_Stop).
+; Shared step: reads one byte of the table in HL at index `wSndSfx1` + 4 into NR12 until $00 (then Sfx1_Stop).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sfx1_Step_36, Sfx1_Step_37, Sfx1_Step_38, Sfx1_Step_39
 ; Reads: wSndSfx1
@@ -3102,8 +3099,8 @@ Sfx4_Init_09::
 
 ; ================================================================================================================
 ; Sfx4_Step_09
-; Channel-4 sound effect step handler of $09 (the step table at 1F:433E): runs one frame of the effect, until it
-; stops. Id $09: only the hot-spot sound list (#25).
+; Channel-4 sound effect step handler of $09 (the step table at `Sfx4_StepTbl`): runs one frame of the effect,
+; until it stops. Id $09: only the hot-spot sound list (#25).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx4
@@ -3180,8 +3177,8 @@ Sfx4_Init_06::
 
 ; ================================================================================================================
 ; Sfx4_Step_06
-; Channel-4 sound effect step handler of $06 (the step table at 1F:433E): runs one frame of the effect, until it
-; stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends.
+; Channel-4 sound effect step handler of $06 (the step table at `Sfx4_StepTbl`): runs one frame of the effect,
+; until it stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx4
 ; Listed in: Sfx4_StepTbl
@@ -3214,8 +3211,8 @@ Sfx4_Step_06::
 
 ; ================================================================================================================
 ; Sfx4_Step_06_LoadNR4x
-; Channel-4 sound effect step handler of $06 (the step table at 1F:433E): runs one frame of the effect, until it
-; stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends.
+; Channel-4 sound effect step handler of $06 (the step table at `Sfx4_StepTbl`): runs one frame of the effect,
+; until it stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sfx4_Step_06
 ; Takes the address of: wSndSfx4
@@ -3366,8 +3363,8 @@ Sfx4_Init_0E::
 
 ; ================================================================================================================
 ; Sfx4_Step_0E
-; Channel-4 sound effect step handler of $0E (the step table at 1F:433E): runs one frame of the effect, until it
-; stops. Id $0E: only the hot-spot sound list (#30).
+; Channel-4 sound effect step handler of $0E (the step table at `Sfx4_StepTbl`): runs one frame of the effect,
+; until it stops. Id $0E: only the hot-spot sound list (#30).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx4
@@ -3729,8 +3726,8 @@ Sfx4_Init_0C::
 
 ; ================================================================================================================
 ; Sfx4_Init_03
-; Channel-4 sound effect init handler of $03 (the init table at 1F:431A): starts the effect: its registers and
-; counters. Id $03: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26
+; Channel-4 sound effect init handler of $03 (the init table at `Sfx4_InitTbl`): starts the effect: its registers
+; and counters. Id $03: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26
 ; ends.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
@@ -3775,8 +3772,8 @@ Sfx4_Init_10::
 
 ; ================================================================================================================
 ; Sfx4_Step_10
-; Channel-4 sound effect step handler of $10 (the step table at 1F:433E): runs one frame of the effect, until it
-; stops. Id $10: only the hot-spot sound list (#32).
+; Channel-4 sound effect step handler of $10 (the step table at `Sfx4_StepTbl`): runs one frame of the effect,
+; until it stops. Id $10: only the hot-spot sound list (#32).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx4
@@ -3820,8 +3817,7 @@ Sfx4_Step_Shared::
 
 ; ================================================================================================================
 ; Sfx4_Stop
-; Sound driver (bank $1F, called through the bank-0 entries): Channel-4 effect ends: running id 0; NR42=$08;
-; NR44=$80; busy flag off.
+; Channel-4 effect ends: running id 0; NR42=$08; NR44=$80; busy flag off.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sfx4_Step_01, Sfx4_Step_04, Sfx4_Step_06, Sfx4_Step_07, Sfx4_Step_09, Sfx4_Step_0A,
 ;     Sfx4_Step_10, Sfx4_Step_11 (+ 1 more)
@@ -3847,8 +3843,8 @@ Sfx4_Stop::
 
 ; ================================================================================================================
 ; Sfx3_Init_07
-; Channel-3 sound effect init handler of $07 (the init table at 1F:42F2): starts the effect: its registers and
-; counters. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
+; Channel-3 sound effect init handler of $07 (the init table at `Sfx3_InitTbl`): starts the effect: its registers
+; and counters. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
 ; review); no answer from the owner; final (2026-11-15): no request site, in none of the six sound lists and never
 ; run in an organic run of the v8 corpus.
 ; -- cross-references, generated from the code --
@@ -3871,8 +3867,7 @@ Sfx3_Init_07::
 
 ; ================================================================================================================
 ; Sfx3_StepAdvance
-; Sound driver (bank $1F, called through the bank-0 entries): Channel-3 effect step: counter +1 in $DD74; HL =
-; pointer in $DD75/$DD76.
+; Channel-3 effect step: counter +1 in `wSndSfx3` + 4; HL = pointer in `wSndSfx3` + 5/`wSndSfx3` + 6.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Step_07
 ; Reads: wSndSfx3
@@ -3895,10 +3890,10 @@ Sfx3_StepAdvance::
 
 ; ================================================================================================================
 ; Sfx3_Step_07
-; Channel-3 sound effect step handler of $07 (the step table at 1F:4306): runs one frame of the effect, until it
-; stops. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review);
-; no answer from the owner; final (2026-11-15): no request site, in none of the six sound lists and never run in
-; an organic run of the v8 corpus.
+; Channel-3 sound effect step handler of $07 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
+; until it stops. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
+; review); no answer from the owner; final (2026-11-15): no request site, in none of the six sound lists and never
+; run in an organic run of the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_StepAdvance
 ; Writes: wSndSfx3
@@ -4199,10 +4194,10 @@ Sfx3_Init_02::
 
 ; ================================================================================================================
 ; Sfx3_Step_04
-; Channel-3 sound effect step handler of $04 (the step table at 1F:4306): runs one frame of the effect, until it
-; stops. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review);
-; owner by ear (2026-10-13): unsure; no answer on 2026-10-18; final (2026-11-15): no request site, in none of the
-; six sound lists and never run in an organic run of the v8 corpus.
+; Channel-3 sound effect step handler of $04 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
+; until it stops. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
+; review); owner by ear (2026-10-13): unsure; no answer on 2026-10-18; final (2026-11-15): no request site, in
+; none of the six sound lists and never run in an organic run of the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4244,8 +4239,8 @@ jr_00f_5077:
 
 ; ================================================================================================================
 ; Sfx3_Init_04
-; Channel-3 sound effect init handler of $04 (the init table at 1F:42F2): starts the effect: its registers and
-; counters. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
+; Channel-3 sound effect init handler of $04 (the init table at `Sfx3_InitTbl`): starts the effect: its registers
+; and counters. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
 ; review); owner by ear (2026-10-13): unsure; no answer on 2026-10-18; final (2026-11-15): no request site, in
 ; none of the six sound lists and never run in an organic run of the v8 corpus.
 ; -- cross-references, generated from the code --
@@ -4333,9 +4328,9 @@ Sfx3_Init_01::
 
 ; ================================================================================================================
 ; Sfx3_Step_05_0A
-; Channel-3 sound effect step handler of $05, $0A (the step table at 1F:4306): runs one frame of the effect, until
-; it stops. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound list
-; (#23); id $0A: same data as 05, requested by nothing.
+; Channel-3 sound effect step handler of $05, $0A (the step table at `Sfx3_StepTbl`): runs one frame of the
+; effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-
+; spot sound list (#23); id $0A: same data as 05, requested by nothing.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4368,9 +4363,9 @@ jr_00f_50d1:
 
 ; ================================================================================================================
 ; Sfx3_Init_05_0A
-; Channel-3 sound effect init handler of $05, $0A (the init table at 1F:42F2): starts the effect: its registers
-; and counters. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound
-; list (#23); id $0A: same data as 05, requested by nothing.
+; Channel-3 sound effect init handler of $05, $0A (the init table at `Sfx3_InitTbl`): starts the effect: its
+; registers and counters. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-
+; spot sound list (#23); id $0A: same data as 05, requested by nothing.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51BA
 ; Writes: wSndSfx3
@@ -4392,8 +4387,8 @@ Sfx3_Init_05_0A::
 
 ; ================================================================================================================
 ; Sfx3_Init_06
-; Channel-3 sound effect init handler of $06 (the init table at 1F:42F2): starts the effect: its registers and
-; counters. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
+; Channel-3 sound effect init handler of $06 (the init table at `Sfx3_InitTbl`): starts the effect: its registers
+; and counters. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
 ; -- cross-references, generated from the code --
 ; Calls: Call_00f_5222, Sfx3_Begin_Wave518A
 ; Writes: wSndSfx3
@@ -4418,8 +4413,8 @@ jr_00f_50f4:
 
 ; ================================================================================================================
 ; Sfx3_Step_06
-; Channel-3 sound effect step handler of $06 (the step table at 1F:4306): runs one frame of the effect, until it
-; stops. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
+; Channel-3 sound effect step handler of $06 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
+; until it stops. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4466,8 +4461,7 @@ jr_00f_5119:
 
 ; ================================================================================================================
 ; Sfx3_Stop
-; Sound driver (bank $1F, called through the bank-0 entries): Channel-3 effect ends: running id 0; NR30=0; busy
-; flag off; reloads the track-3 wave.
+; Channel-3 effect ends: running id 0; NR30=0; busy flag off; reloads the track-3 wave.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sfx3_Step_01, Sfx3_Step_02, Sfx3_Step_03, Sfx3_Step_04, Sfx3_Step_05_0A, Sfx3_Step_06,
 ;     Sfx3_Step_07, Sfx3_Step_08
@@ -4584,8 +4578,8 @@ jr_00f_515e:
 
 ; ================================================================================================================
 ; Sfx3_Begin
-; Sound driver (bank $1F, called through the bank-0 entries): Channel-3 SFX start: running id; busy flag on track
-; 3; counters cleared; NR30=0 (DAC off); callers then load a wave and register block.
+; Channel-3 SFX start: running id; busy flag on track 3; counters cleared; NR30=0 (DAC off); callers then load a
+; wave and register block.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Begin_Wave517A, Sfx3_Begin_Wave518A, Sfx3_Begin_Wave519A, Sfx3_Begin_Wave51AA,
 ;     Sfx3_Begin_Wave51BA, Sfx3_Begin_Wave51CA
@@ -4630,8 +4624,8 @@ Sfx3_Wave_519A::
 
 ; ================================================================================================================
 ; Snd_Sfx_Start
-; Sound driver (bank $1F, called through the bank-0 entries): Starts an SFX: stores the running id ($DD51);
-; counters = 0; sets the busy flag of the channel; loads the register block at HL.
+; Starts an SFX: stores the running id (`wSndTmp`); counters = 0; sets the busy flag of the channel; loads the
+; register block at HL.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx1_Init_07, Sfx1_Init_0B, Sfx1_Init_1F, Sfx1_Init_2C, Sfx1_Init_2D, Sfx1_Init_30, Sfx1_Init_31,
 ;     Sfx1_Init_32 (+ 2 more)
@@ -4768,7 +4762,7 @@ Sfx3_Part5236::
 
 ; ================================================================================================================
 ; Snd_Sfx_Lookup
-; Sound driver (bank $1F, called through the bank-0 entries): HL = table + 2 * (A - 1) -> handler address in HL.
+; HL = table + 2 * (A - 1) -> handler address in HL.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_RequestSong, Snd_RunSfx1, Snd_RunSfx3, Snd_RunSfx4
 ; ================================================================================================================
@@ -4793,8 +4787,8 @@ Snd_Sfx_Lookup::
 
 ; ================================================================================================================
 ; Snd_Sfx_TickCounter
-; Sound driver (bank $1F, called through the bank-0 entries): Increments the frame counter at [DE]; Z (A=0) when
-; it reaches the limit at [DE+1] and is reset; called by 47 step handlers.
+; Increments the frame counter at [DE]; Z (A=0) when it reaches the limit at [DE+1] and is reset; called by 47
+; step handlers.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx1_Step_02, Sfx1_Step_03, Sfx1_Step_05, Sfx1_Step_06_0D, Sfx1_Step_08, Sfx1_Step_09, Sfx1_Step_0A,
 ;     Sfx1_Step_0F (+ 38 more)
@@ -4822,7 +4816,7 @@ jr_00f_5254:
 
 ; ================================================================================================================
 ; Snd_LoadWaveRam
-; Sound driver (bank $1F, called through the bank-0 entries): Copies 16 bytes from HL to the wave RAM $FF30-$FF3F.
+; Copies 16 bytes from HL to the wave RAM $FF30-$FF3F.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Op9D_LoadWaveTrk3
 ; Jumped to from: Sfx3_Begin_Wave517A
@@ -4848,8 +4842,7 @@ jr_00f_5259:
 
 ; ================================================================================================================
 ; Snd_StopSong
-; Sound driver (bank $1F, called through the bank-0 entries): NR51=$FF; song id and sequence variables cleared; no
-; song plays afterwards.
+; NR51=$FF; song id and sequence variables cleared; no song plays afterwards.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Op00_LoopList
 ; Jumped to from: Snd_Init
@@ -4871,8 +4864,7 @@ Snd_StopSong::
 
 ; ================================================================================================================
 ; Snd_SilenceChannels
-; Sound driver (bank $1F, called through the bank-0 entries): Clears the SFX running ids and the track busy flags;
-; NR12/22/42=$08; NR14/24/44=$80; NR10/NR30=0.
+; Clears the SFX running ids and the track busy flags; NR12/22/42=$08; NR14/24/44=$80; NR10/NR30=0.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_SongInit
 ; Writes: wSndSfx1, wSndSfx3, wSndSfx4, wSndTrack1, wSndTrack2, wSndTrack3, wSndTrack4
@@ -4904,8 +4896,8 @@ Snd_SilenceChannels::
 
 ; ================================================================================================================
 ; Snd_RunSfx3
-; Sound driver (bank $1F, called through the bank-0 entries): Channel-3 SFX: request $DD70 -> init (table $42F2;
-; ids 1..10); running id $DD71 -> step (table $4306).
+; Channel-3 SFX: request `wSndSfx3` -> init (table `Sfx3_InitTbl`; ids 1..10); running id `wSndSfx3` + 1 -> step
+; (table `Sfx3_StepTbl`).
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Tick
 ; Calls: Sfx3_Part5236, Snd_Sfx_Lookup
@@ -4943,8 +4935,8 @@ jr_00f_52ba:
 
 ; ================================================================================================================
 ; Snd_RunSfx1
-; Sound driver (bank $1F, called through the bank-0 entries): Channel-1 SFX: request $DD60 -> init handler (table
-; $41FA; ids 1..$3E); running id $DD61 -> step handler (table $4276).
+; Channel-1 SFX: request `wSndSfx1` -> init handler (table `Sfx1_InitTbl`; ids 1..$3E); running id `wSndSfx1` + 1
+; -> step handler (table `Sfx1_StepTbl`).
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Tick
 ; Calls: Sfx3_Part5236, Snd_Sfx_Lookup
@@ -4982,8 +4974,8 @@ jr_00f_52da:
 
 ; ================================================================================================================
 ; Snd_RunSfx4
-; Sound driver (bank $1F, called through the bank-0 entries): Channel-4 (noise) SFX: request $DD78 -> init (table
-; $431A; ids 1..18); running id $DD79 -> step (table $433E).
+; Channel-4 (noise) SFX: request `wSndSfx4` -> init (table `Sfx4_InitTbl`; ids 1..18); running id `wSndSfx4` + 1
+; -> step (table `Sfx4_StepTbl`).
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Tick
 ; Calls: Sfx3_Part5236, Snd_Sfx_Lookup
@@ -5021,8 +5013,7 @@ jr_00f_52fa:
 
 ; ================================================================================================================
 ; Snd_Init
-; Sound driver (bank $1F, called through the bank-0 entries): APU on (NR52=$80; NR50=$77; NR51=$FF) then clears
-; $DD00-$DEFF.
+; APU on (NR52=$80; NR50=$77; NR51=$FF) then clears $DD00-$DEFF (the sound variables).
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Init_Tramp
 ; Takes the address of: wSnd_Init_D000
@@ -5052,8 +5043,8 @@ jr_00f_531d:
 
 ; ================================================================================================================
 ; Snd_RequestSong
-; Sound driver (bank $1F, called through the bank-0 entries): $FF = stop; 1..$48 = start the song (header via the
-; table at $57C6); other values ignored.
+; Music request A: $FF stops the song; 1-$48 starts that song (stored in `wSndSong`; its header from Snd_SongTbl
+; (Japanese ROM) [A - 1], `Snd_SongInit`, the panning reset); any other value is ignored.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Tick_RunMusic
 ; Calls: Snd_Sfx_Lookup, Snd_SongInit
@@ -5079,8 +5070,7 @@ Snd_RequestSong::
 
 ; ================================================================================================================
 ; Snd_Tick
-; Sound driver (bank $1F, called through the bank-0 entries): Per-frame sound handler: music request ($DD68); the
-; three SFX channels; then the music tick.
+; Per-frame sound handler: music request (`wSndMusicReq`); the three SFX channels; then the music tick.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Tick_Tramp
 ; Calls: Snd_RunSfx1, Snd_RunSfx3, Snd_RunSfx4
@@ -5104,8 +5094,8 @@ Snd_Tick::
 
 ; ================================================================================================================
 ; Snd_Tick_RunMusic
-; Sound driver (bank $1F, called through the bank-0 entries): Runs the music tick; then clears the four request
-; mailboxes.
+; The music tick (`Snd_MusicTick`), then the four request mailboxes cleared (channel-1 effect, music, channel-3
+; effect, noise effect): a request lasts one frame.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_MusicTick, Snd_RequestSong
 ; Writes: wSndMusicReq, wSndSfx1, wSndSfx3, wSndSfx4
@@ -5148,8 +5138,7 @@ Jump_00f_5365:
 
 ; ================================================================================================================
 ; Snd_Trk_LoadFirstPattern
-; Sound driver (bank $1F, called through the bank-0 entries): DE = [[HL]] .. [[HL]+1]: copies the 2-byte pattern
-; pointer found at the list cursor.
+; DE = [[HL]] .. [[HL]+1]: copies the 2-byte pattern pointer found at the list cursor.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Op00_EndPattern, Snd_SongInit
 ; ================================================================================================================
@@ -5171,7 +5160,7 @@ Snd_Trk_LoadFirstPattern::
 
 ; ================================================================================================================
 ; Snd_Copy2
-; Sound driver (bank $1F, called through the bank-0 entries): Copies two bytes [HL+] -> [DE]; [DE+1].
+; Copies two bytes [HL+] -> [DE]; [DE+1].
 ; -- cross-references, generated from the code --
 ; Called by: Snd_SongInit
 ; ================================================================================================================
@@ -5188,8 +5177,8 @@ Snd_Copy2::
 
 ; ================================================================================================================
 ; Snd_SongInit
-; Sound driver (bank $1F, called through the bank-0 entries): Copies the 11-byte song header: transposition;
-; duration-table pointer; four track list pointers; first pattern pointers; counters = 1.
+; Copies the 11-byte song header: transposition; duration-table pointer; four track list pointers; first pattern
+; pointers; counters = 1.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_RequestSong
 ; Calls: Snd_Copy2, Snd_SilenceChannels, Snd_Trk_LoadFirstPattern
@@ -5246,8 +5235,7 @@ jr_00f_53d0:
 
 ; ================================================================================================================
 ; Snd_Op9D_LoadWaveTrk3
-; Sound driver (bank $1F, called through the bank-0 entries): Track 3: DAC off and wave RAM reload from the
-; instrument table.
+; Track 3: DAC off and wave RAM reload from the instrument table.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Op9D_SetInstrument
 ; Calls: Snd_LoadWaveRam
@@ -5267,8 +5255,7 @@ Snd_Op9D_LoadWaveTrk3::
 
 ; ================================================================================================================
 ; Snd_Op9D_SetInstrument
-; Sound driver (bank $1F, called through the bank-0 entries): $9D e d c: three operands stored in the track block
-; (duty/envelope/wave); wave RAM reload on track 3.
+; $9D e d c: three operands stored in the track block (duty/envelope/wave); wave RAM reload on track 3.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Trk_FetchOp
 ; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
@@ -5318,7 +5305,7 @@ jr_00f_541f:
 
 ; ================================================================================================================
 ; Snd_Trk_PtrInc
-; Sound driver (bank $1F, called through the bank-0 entries): Pattern cursor (HL) += 1.
+; Pattern cursor (HL) += 1.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Op00_LoopList, Snd_Op9B_RepeatBegin, Snd_Op9D_SetInstrument, Snd_Op9E_SetDurTable,
 ;     Snd_Op9F_SetTranspose, Snd_Trk_FetchOp, Snd_Trk_NoteOn
@@ -5345,7 +5332,7 @@ jr_00f_542b:
 
 ; ================================================================================================================
 ; Snd_Trk_PtrInc2
-; Sound driver (bank $1F, called through the bank-0 entries): List cursor (HL) += 2.
+; List cursor (HL) += 2.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Op00_EndPattern, Snd_Op00_LoopList
 ; ================================================================================================================
@@ -5363,7 +5350,7 @@ Snd_Trk_PtrInc2::
 
 ; ================================================================================================================
 ; Snd_Trk_FetchByte
-; Sound driver (bank $1F, called through the bank-0 entries): A = B = [[HL]] (byte at the cursor).
+; A = B = [[HL]] (byte at the cursor).
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Op00_LoopList, Snd_Op9B_RepeatBegin, Snd_Op9D_SetInstrument, Snd_Op9E_SetDurTable,
 ;     Snd_Op9F_SetTranspose, Snd_Trk_FetchOp
@@ -5387,8 +5374,7 @@ jr_00f_5441:
 
 ; ================================================================================================================
 ; Snd_Trk_Sustain
-; Sound driver (bank $1F, called through the bank-0 entries): Note still running: track 3 volume fix; vibrato
-; call; SFX-busy check.
+; Note still running: track 3 volume fix; vibrato call; SFX-busy check.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Jump_00f_5520
 ; Calls: Snd_Trk_UpdateChannel
@@ -5445,8 +5431,7 @@ jr_00f_5470:
 
 ; ================================================================================================================
 ; Snd_Op00_EndPattern
-; Sound driver (bank $1F, called through the bank-0 entries): List cursor += 2; loads the next pattern; word hi
-; $00 ends the whole song; hi $FF loops to the next word.
+; List cursor += 2; loads the next pattern; word hi $00 ends the whole song; hi $FF loops to the next word.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Trk_FetchOp
 ; Calls: Snd_Trk_LoadFirstPattern, Snd_Trk_PtrInc2
@@ -5478,8 +5463,7 @@ jr_00f_547c:
 
 ; ================================================================================================================
 ; Snd_Op00_LoopList
-; Sound driver (bank $1F, called through the bank-0 entries): Loop marker: jump back to the address stored after
-; $FFxx.
+; Loop marker: jump back to the address stored after $FFxx.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Op00_EndPattern
 ; Calls: Snd_StopSong, Snd_Trk_FetchByte, Snd_Trk_PtrInc, Snd_Trk_PtrInc2
@@ -5512,7 +5496,7 @@ jr_00f_54a7:
 
 ; ================================================================================================================
 ; Snd_Op9E_SetDurTable
-; Sound driver (bank $1F, called through the bank-0 entries): $9E lo hi: duration table pointer -> $DD02/$DD03.
+; $9E lo hi: duration table pointer -> `wSndDurTabLo`/`wSndDurTabHi`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Trk_FetchOp
 ; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
@@ -5531,7 +5515,7 @@ Snd_Op9E_SetDurTable::
 
 ; ================================================================================================================
 ; Snd_Op9F_SetTranspose
-; Sound driver (bank $1F, called through the bank-0 entries): $9F n: transposition -> $DD01.
+; $9F n: transposition -> `wSndTranspose`.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Trk_FetchOp
 ; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
@@ -5551,8 +5535,7 @@ jr_00f_54cd:
 
 ; ================================================================================================================
 ; Snd_Op9B_RepeatBegin
-; Sound driver (bank $1F, called through the bank-0 entries): $9B n: repeat count n; saves the pattern cursor for
-; the matching $9C.
+; $9B n: repeat count n; saves the pattern cursor for the matching $9C.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Trk_FetchOp
 ; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
@@ -5593,8 +5576,7 @@ Snd_Op9B_RepeatBegin::
 
 ; ================================================================================================================
 ; Snd_Op9C_RepeatEnd
-; Sound driver (bank $1F, called through the bank-0 entries): $9C: count -1; jumps back to the saved cursor until
-; the count is 0.
+; $9C: count -1; jumps back to the saved cursor until the count is 0.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Trk_FetchOp
 ; ================================================================================================================
@@ -5630,8 +5612,7 @@ jr_00f_550f:
 
 ; ================================================================================================================
 ; Snd_MusicTick
-; Sound driver (bank $1F, called through the bank-0 entries): Per-frame music tick: for track 1..4 count down the
-; note; fetch ops until a note.
+; Per-frame music tick: for track 1..4 count down the note; fetch ops until a note.
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Tick_RunMusic
 ; Writes: wSndCurTrack
@@ -5677,8 +5658,9 @@ Jump_00f_552a:
 
 ; ================================================================================================================
 ; Snd_Trk_FetchOp
-; Sound driver (bank $1F, called through the bank-0 entries): Op dispatch: $00 end of pattern; $9B/$9C repeat; $9D
-; instrument; $9E duration table; $9F transpose; $A0-$AF duration + note; else note.
+; Reads the track's next byte: $00 end of pattern (`Snd_Op00_EndPattern`), $9B / $9C repeat, $9D instrument, $9E
+; duration table, $9F transposition; $A0-$AF sets the note length from the duration table [low nibble] and reads
+; the note that follows; any other byte is a note (`Snd_Trk_NoteOn`).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Op9B_RepeatBegin, Snd_Op9C_RepeatEnd, Snd_Op9D_SetInstrument, Snd_Op9F_SetTranspose
 ; Calls: Snd_Trk_FetchByte, Snd_Trk_PtrInc
@@ -5731,8 +5713,7 @@ Snd_Trk_FetchOp::
 
 ; ================================================================================================================
 ; Snd_Trk_NoteOn
-; Sound driver (bank $1F, called through the bank-0 entries): Note byte in B: frequency lookup (table $4039;
-; transposed); track 4 uses the noise instrument table.
+; Note byte in B: frequency lookup (table `Snd_FreqTbl`; transposed); track 4 uses the noise instrument table.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Snd_Trk_FetchOp
 ; Calls: Snd_Trk_PtrInc
@@ -5933,8 +5914,8 @@ jr_00f_563c:
 
 ; ================================================================================================================
 ; Snd_Trk_Next
-; Sound driver (bank $1F, called through the bank-0 entries): Next track (stride $10); after track 4: counters of
-; tracks 1-3 incremented and return.
+; The next track (`wSndCurTrack` + 1, track block + $10) and back to Snd_Trk_Loop (Japanese ROM); after track 4,
+; the frame counters of tracks 1-3 (byte $0E) are incremented (they pace the vibrato). (I)
 ; -- cross-references, generated from the code --
 ; Jumped to from: Jump_00f_5470
 ; Takes the address of: wSndCurTrack, wSndTrack1, wSndTrack2, wSndTrack3
@@ -5974,7 +5955,7 @@ jr_00f_565f:
 
 ; ================================================================================================================
 ; Snd_Vib_Lookup
-; Sound driver (bank $1F, called through the bank-0 entries): E = nibble table byte at DE + (B >> 1).
+; E = nibble table byte at DE + (B >> 1).
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Trk_UpdateChannel
 ; ================================================================================================================

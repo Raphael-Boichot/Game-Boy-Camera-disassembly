@@ -236,72 +236,72 @@ bank,addr,place,label,tag,text
 06,605B,header,Link_SumSlotBuffer,I,"Never called: an 8-bit sum and an 8-bit XOR of the $1000 bytes of `wPhotoImage`, into `wUnusedLinkBufSum` and `wUnusedLinkBufXor` (shown by Unused_Link_LoadTiles (Japanese ROM)): a check of a transferred photo, left from development."
 08,6A86,header,Sgb_Delay,C,"Super Game Boy: a busy wait between two packets, 7,000 passes of 40 clock cycles: 280,000 cycles, about 4 frames."
 08,6A9B,header,Sgb_SendPacket,C,"Super Game Boy: sends the command at HL in ROM bank A through the joypad port. The low 3 bits of its first byte give the number of 16-byte packets (0: nothing sent); each packet is a reset pulse (P14 and P15 low), 128 bits lowest first (P14 low for a 0, P15 low for a 1, both high between), a stop bit 0, and `Sgb_Delay` between packets (Pan Docs ""SGB Command Packet"")."
-0F,454B,header,Sfx1_Init_17,C,Channel-1 sound effect init handler of $17 (the init table at 1F:41FA): starts the effect: its registers and counters. Id $17: only the hot-spot sound list (#4).
-0F,4558,header,Sfx1_Step_17,C,"Channel-1 sound effect step handler of $17 (the step table at 1F:4276): runs one frame of the effect, until it stops. Id $17: only the hot-spot sound list (#4)."
-0F,4734,header,Sfx1_10_DigitPtr,C,"Sound driver (bank $1F, called through the bank-0 entries): HL = $46E5 + $4735[digit at HL] : register block of one jingle digit."
-0F,4748,header,Sfx1_Init_1F,C,Channel-1 sound effect init handler of $1F (the init table at 1F:41FA): starts the effect: its registers and counters. Id $1F: only the hot-spot sound list (#12).
-0F,475E,header,Sfx1_Stop,C,"Sound driver (bank $1F, called through the bank-0 entries): Channel-1 effect ends: running id 0; NR10=0; NR12=$08; NR14=$80; busy flag off."
-0F,4883,header,Sfx1_Init_2C,C,"Channel-1 sound effect init handler of $2C (the init table at 1F:41FA): starts the effect: its registers and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:554D)."
-0F,48C1,header,Sfx1_Init_2D,C,"Channel-1 sound effect init handler of $2D (the init table at 1F:41FA): starts the effect: its registers and counters. Id $2D: D.J. performance screen, sound effect 2 of 9."
-0F,48E3,header,Sfx1_Init_2F,C,"Channel-1 sound effect init handler of $2F (the init table at 1F:41FA): starts the effect: its registers and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear (2026-10-13): unsure."
-0F,48F0,header,Sfx1_Step_2F,C,"Channel-1 sound effect step handler of $2F (the step table at 1F:4276): runs one frame of the effect, until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear (2026-10-13): unsure."
-0F,494B,header,Sfx1_Step_32,C,"Channel-1 sound effect step handler of $32 (the step table at 1F:4276): runs one frame of the effect, until it stops. Id $32: D.J. performance screen, sound effect 7 of 9."
-0F,498B,header,Sfx1_Init_33,C,"Channel-1 sound effect init handler of $33 (the init table at 1F:41FA): starts the effect: its registers and counters. Id $33: D.J. performance screen, sound effect 8 of 9."
-0F,499B,header,Sfx1_Step_33,C,"Channel-1 sound effect step handler of $33 (the step table at 1F:4276): runs one frame of the effect, until it stops. Id $33: D.J. performance screen, sound effect 8 of 9."
-0F,4A6A,header,Sfx1_Init_31,C,"Channel-1 sound effect init handler of $31 (the init table at 1F:41FA): starts the effect: its registers and counters. Id $31: D.J. performance screen, sound effect 6 of 9."
-0F,4A7A,header,Sfx1_Step_31,C,"Channel-1 sound effect step handler of $31 (the step table at 1F:4276): runs one frame of the effect, until it stops. Id $31: D.J. performance screen, sound effect 6 of 9."
-0F,4B4E,header,Sfx1_StepRegTable,C,"Sound driver (bank $1F, called through the bank-0 entries): Shared step: reads one byte of the table in HL at index $DD64 into NR12 until $00 (then Sfx1_Stop)."
-0F,4CBC,header,Sfx4_Step_09,C,"Channel-4 sound effect step handler of $09 (the step table at 1F:433E): runs one frame of the effect, until it stops. Id $09: only the hot-spot sound list (#25)."
-0F,4D1C,header,Sfx4_Step_06,C,"Channel-4 sound effect step handler of $06 (the step table at 1F:433E): runs one frame of the effect, until it stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends."
-0F,4D3B,header,Sfx4_Step_06_LoadNR4x,C,"Channel-4 sound effect step handler of $06 (the step table at 1F:433E): runs one frame of the effect, until it stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends."
-0F,4DCE,header,Sfx4_Step_0E,C,"Channel-4 sound effect step handler of $0E (the step table at 1F:433E): runs one frame of the effect, until it stops. Id $0E: only the hot-spot sound list (#30)."
-0F,4EDF,header,Sfx4_Init_03,C,Channel-4 sound effect init handler of $03 (the init table at 1F:431A): starts the effect: its registers and counters. Id $03: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26 ends.
-0F,4F06,header,Sfx4_Step_10,C,"Channel-4 sound effect step handler of $10 (the step table at 1F:433E): runs one frame of the effect, until it stops. Id $10: only the hot-spot sound list (#32)."
-0F,4F2D,header,Sfx4_Stop,C,"Sound driver (bank $1F, called through the bank-0 entries): Channel-4 effect ends: running id 0; NR42=$08; NR44=$80; busy flag off."
-0F,4F44,header,Sfx3_Init_07,C,"Channel-3 sound effect init handler of $07 (the init table at 1F:42F2): starts the effect: its registers and counters. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review); no answer from the owner; final (2026-11-15): no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
-0F,4F5B,header,Sfx3_StepAdvance,C,"Sound driver (bank $1F, called through the bank-0 entries): Channel-3 effect step: counter +1 in $DD74; HL = pointer in $DD75/$DD76."
-0F,4F6A,header,Sfx3_Step_07,C,"Channel-3 sound effect step handler of $07 (the step table at 1F:4306): runs one frame of the effect, until it stops. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review); no answer from the owner; final (2026-11-15): no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
-0F,5060,header,Sfx3_Step_04,C,"Channel-3 sound effect step handler of $04 (the step table at 1F:4306): runs one frame of the effect, until it stops. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review); owner by ear (2026-10-13): unsure; no answer on 2026-10-18; final (2026-11-15): no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
-0F,507B,header,Sfx3_Init_04,C,"Channel-3 sound effect init handler of $04 (the init table at 1F:42F2): starts the effect: its registers and counters. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review); owner by ear (2026-10-13): unsure; no answer on 2026-10-18; final (2026-11-15): no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
-0F,50BA,header,Sfx3_Step_05_0A,C,"Channel-3 sound effect step handler of $05, $0A (the step table at 1F:4306): runs one frame of the effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
-0F,50D2,header,Sfx3_Init_05_0A,C,"Channel-3 sound effect init handler of $05, $0A (the init table at 1F:42F2): starts the effect: its registers and counters. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
-0F,50E5,header,Sfx3_Init_06,C,Channel-3 sound effect init handler of $06 (the init table at 1F:42F2): starts the effect: its registers and counters. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
-0F,50F7,header,Sfx3_Step_06,C,"Channel-3 sound effect step handler of $06 (the step table at 1F:4306): runs one frame of the effect, until it stops. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24)."
-0F,511B,header,Sfx3_Stop,C,"Sound driver (bank $1F, called through the bank-0 entries): Channel-3 effect ends: running id 0; NR30=0; busy flag off; reloads the track-3 wave."
-0F,5161,header,Sfx3_Begin,C,"Sound driver (bank $1F, called through the bank-0 entries): Channel-3 SFX start: running id; busy flag on track 3; counters cleared; NR30=0 (DAC off); callers then load a wave and register block."
-0F,51DA,header,Snd_Sfx_Start,C,"Sound driver (bank $1F, called through the bank-0 entries): Starts an SFX: stores the running id ($DD51); counters = 0; sets the busy flag of the channel; loads the register block at HL."
-0F,523A,header,Snd_Sfx_Lookup,C,"Sound driver (bank $1F, called through the bank-0 entries): HL = table + 2 * (A - 1) -> handler address in HL."
-0F,5249,header,Snd_Sfx_TickCounter,C,"Sound driver (bank $1F, called through the bank-0 entries): Increments the frame counter at [DE]; Z (A=0) when it reaches the limit at [DE+1] and is reset; called by 47 step handlers."
-0F,5256,header,Snd_LoadWaveRam,C,"Sound driver (bank $1F, called through the bank-0 entries): Copies 16 bytes from HL to the wave RAM $FF30-$FF3F."
-0F,5263,header,Snd_StopSong,C,"Sound driver (bank $1F, called through the bank-0 entries): NR51=$FF; song id and sequence variables cleared; no song plays afterwards."
-0F,527C,header,Snd_SilenceChannels,C,"Sound driver (bank $1F, called through the bank-0 entries): Clears the SFX running ids and the track busy flags; NR12/22/42=$08; NR14/24/44=$80; NR10/NR30=0."
-0F,52A8,header,Snd_RunSfx3,C,"Sound driver (bank $1F, called through the bank-0 entries): Channel-3 SFX: request $DD70 -> init (table $42F2; ids 1..10); running id $DD71 -> step (table $4306)."
-0F,52C8,header,Snd_RunSfx1,C,"Sound driver (bank $1F, called through the bank-0 entries): Channel-1 SFX: request $DD60 -> init handler (table $41FA; ids 1..$3E); running id $DD61 -> step handler (table $4276)."
-0F,52E8,header,Snd_RunSfx4,C,"Sound driver (bank $1F, called through the bank-0 entries): Channel-4 (noise) SFX: request $DD78 -> init (table $431A; ids 1..18); running id $DD79 -> step (table $433E)."
-0F,5308,header,Snd_Init,C,"Sound driver (bank $1F, called through the bank-0 entries): APU on (NR52=$80; NR50=$77; NR51=$FF) then clears $DD00-$DEFF."
-0F,5320,header,Snd_RequestSong,C,"Sound driver (bank $1F, called through the bank-0 entries): $FF = stop; 1..$48 = start the song (header via the table at $57C6); other values ignored."
-0F,5337,header,Snd_Tick,C,"Sound driver (bank $1F, called through the bank-0 entries): Per-frame sound handler: music request ($DD68); the three SFX channels; then the music tick."
-0F,534B,header,Snd_Tick_RunMusic,C,"Sound driver (bank $1F, called through the bank-0 entries): Runs the music tick; then clears the four request mailboxes."
-0F,536F,header,Snd_Trk_LoadFirstPattern,C,"Sound driver (bank $1F, called through the bank-0 entries): DE = [[HL]] .. [[HL]+1]: copies the 2-byte pattern pointer found at the list cursor."
-0F,537A,header,Snd_Copy2,C,"Sound driver (bank $1F, called through the bank-0 entries): Copies two bytes [HL+] -> [DE]; [DE+1]."
-0F,5380,header,Snd_SongInit,C,"Sound driver (bank $1F, called through the bank-0 entries): Copies the 11-byte song header: transposition; duration-table pointer; four track list pointers; first pattern pointers; counters = 1."
-0F,53E3,header,Snd_Op9D_LoadWaveTrk3,C,"Sound driver (bank $1F, called through the bank-0 entries): Track 3: DAC off and wave RAM reload from the instrument table."
-0F,53EF,header,Snd_Op9D_SetInstrument,C,"Sound driver (bank $1F, called through the bank-0 entries): $9D e d c: three operands stored in the track block (duty/envelope/wave); wave RAM reload on track 3."
-0F,5425,header,Snd_Trk_PtrInc,C,"Sound driver (bank $1F, called through the bank-0 entries): Pattern cursor (HL) += 1."
-0F,5431,header,Snd_Trk_PtrInc2,C,"Sound driver (bank $1F, called through the bank-0 entries): List cursor (HL) += 2."
-0F,543A,header,Snd_Trk_FetchByte,C,"Sound driver (bank $1F, called through the bank-0 entries): A = B = [[HL]] (byte at the cursor)."
-0F,5444,header,Snd_Trk_Sustain,C,"Sound driver (bank $1F, called through the bank-0 entries): Note still running: track 3 volume fix; vibrato call; SFX-busy check."
-0F,5475,header,Snd_Op00_EndPattern,C,"Sound driver (bank $1F, called through the bank-0 entries): List cursor += 2; loads the next pattern; word hi $00 ends the whole song; hi $FF loops to the next word."
-0F,5490,header,Snd_Op00_LoopList,C,"Sound driver (bank $1F, called through the bank-0 entries): Loop marker: jump back to the address stored after $FFxx."
-0F,54B0,header,Snd_Op9E_SetDurTable,C,"Sound driver (bank $1F, called through the bank-0 entries): $9E lo hi: duration table pointer -> $DD02/$DD03."
-0F,54C4,header,Snd_Op9F_SetTranspose,C,"Sound driver (bank $1F, called through the bank-0 entries): $9F n: transposition -> $DD01."
-0F,54D2,header,Snd_Op9B_RepeatBegin,C,"Sound driver (bank $1F, called through the bank-0 entries): $9B n: repeat count n; saves the pattern cursor for the matching $9C."
-0F,54F6,header,Snd_Op9C_RepeatEnd,C,"Sound driver (bank $1F, called through the bank-0 entries): $9C: count -1; jumps back to the saved cursor until the count is 0."
-0F,5512,header,Snd_MusicTick,C,"Sound driver (bank $1F, called through the bank-0 entries): Per-frame music tick: for track 1..4 count down the note; fetch ops until a note."
-0F,552C,header,Snd_Trk_FetchOp,C,"Sound driver (bank $1F, called through the bank-0 entries): Op dispatch: $00 end of pattern; $9B/$9C repeat; $9D instrument; $9E duration table; $9F transpose; $A0-$AF duration + note; else note."
-0F,556D,header,Snd_Trk_NoteOn,C,"Sound driver (bank $1F, called through the bank-0 entries): Note byte in B: frequency lookup (table $4039; transposed); track 4 uses the noise instrument table."
-0F,5641,header,Snd_Trk_Next,C,"Sound driver (bank $1F, called through the bank-0 entries): Next track (stride $10); after track 4: counters of tracks 1-3 incremented and return."
-0F,5666,header,Snd_Vib_Lookup,C,"Sound driver (bank $1F, called through the bank-0 entries): E = nibble table byte at DE + (B >> 1)."
+0F,454B,header,Sfx1_Init_17,C,Channel-1 sound effect init handler of $17 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $17: only the hot-spot sound list (#4).
+0F,4558,header,Sfx1_Step_17,C,"Channel-1 sound effect step handler of $17 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $17: only the hot-spot sound list (#4)."
+0F,4734,header,Sfx1_10_DigitPtr,C,HL = $46E5 + $4735[digit at HL] : register block of one jingle digit.
+0F,4748,header,Sfx1_Init_1F,C,Channel-1 sound effect init handler of $1F (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $1F: only the hot-spot sound list (#12).
+0F,475E,header,Sfx1_Stop,C,Channel-1 effect ends: running id 0; NR10=0; NR12=$08; NR14=$80; busy flag off.
+0F,4883,header,Sfx1_Init_2C,C,"Channel-1 sound effect init handler of $2C (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:554D)."
+0F,48C1,header,Sfx1_Init_2D,C,"Channel-1 sound effect init handler of $2D (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2D: D.J. performance screen, sound effect 2 of 9."
+0F,48E3,header,Sfx1_Init_2F,C,"Channel-1 sound effect init handler of $2F (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear (2026-10-13): unsure."
+0F,48F0,header,Sfx1_Step_2F,C,"Channel-1 sound effect step handler of $2F (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear (2026-10-13): unsure."
+0F,494B,header,Sfx1_Step_32,C,"Channel-1 sound effect step handler of $32 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $32: D.J. performance screen, sound effect 7 of 9."
+0F,498B,header,Sfx1_Init_33,C,"Channel-1 sound effect init handler of $33 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $33: D.J. performance screen, sound effect 8 of 9."
+0F,499B,header,Sfx1_Step_33,C,"Channel-1 sound effect step handler of $33 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $33: D.J. performance screen, sound effect 8 of 9."
+0F,4A6A,header,Sfx1_Init_31,C,"Channel-1 sound effect init handler of $31 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $31: D.J. performance screen, sound effect 6 of 9."
+0F,4A7A,header,Sfx1_Step_31,C,"Channel-1 sound effect step handler of $31 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $31: D.J. performance screen, sound effect 6 of 9."
+0F,4B4E,header,Sfx1_StepRegTable,C,Shared step: reads one byte of the table in HL at index `wSndSfx1` + 4 into NR12 until $00 (then Sfx1_Stop).
+0F,4CBC,header,Sfx4_Step_09,C,"Channel-4 sound effect step handler of $09 (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $09: only the hot-spot sound list (#25)."
+0F,4D1C,header,Sfx4_Step_06,C,"Channel-4 sound effect step handler of $06 (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends."
+0F,4D3B,header,Sfx4_Step_06_LoadNR4x,C,"Channel-4 sound effect step handler of $06 (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends."
+0F,4DCE,header,Sfx4_Step_0E,C,"Channel-4 sound effect step handler of $0E (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $0E: only the hot-spot sound list (#30)."
+0F,4EDF,header,Sfx4_Init_03,C,Channel-4 sound effect init handler of $03 (the init table at `Sfx4_InitTbl`): starts the effect: its registers and counters. Id $03: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26 ends.
+0F,4F06,header,Sfx4_Step_10,C,"Channel-4 sound effect step handler of $10 (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $10: only the hot-spot sound list (#32)."
+0F,4F2D,header,Sfx4_Stop,C,Channel-4 effect ends: running id 0; NR42=$08; NR44=$80; busy flag off.
+0F,4F44,header,Sfx3_Init_07,C,"Channel-3 sound effect init handler of $07 (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review); no answer from the owner; final (2026-11-15): no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
+0F,4F5B,header,Sfx3_StepAdvance,C,Channel-3 effect step: counter +1 in `wSndSfx3` + 4; HL = pointer in `wSndSfx3` + 5/`wSndSfx3` + 6.
+0F,4F6A,header,Sfx3_Step_07,C,"Channel-3 sound effect step handler of $07 (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review); no answer from the owner; final (2026-11-15): no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
+0F,5060,header,Sfx3_Step_04,C,"Channel-3 sound effect step handler of $04 (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review); owner by ear (2026-10-13): unsure; no answer on 2026-10-18; final (2026-11-15): no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
+0F,507B,header,Sfx3_Init_04,C,"Channel-3 sound effect init handler of $04 (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear review); owner by ear (2026-10-13): unsure; no answer on 2026-10-18; final (2026-11-15): no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
+0F,50BA,header,Sfx3_Step_05_0A,C,"Channel-3 sound effect step handler of $05, $0A (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
+0F,50D2,header,Sfx3_Init_05_0A,C,"Channel-3 sound effect init handler of $05, $0A (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
+0F,50E5,header,Sfx3_Init_06,C,Channel-3 sound effect init handler of $06 (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
+0F,50F7,header,Sfx3_Step_06,C,"Channel-3 sound effect step handler of $06 (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24)."
+0F,511B,header,Sfx3_Stop,C,Channel-3 effect ends: running id 0; NR30=0; busy flag off; reloads the track-3 wave.
+0F,5161,header,Sfx3_Begin,C,Channel-3 SFX start: running id; busy flag on track 3; counters cleared; NR30=0 (DAC off); callers then load a wave and register block.
+0F,51DA,header,Snd_Sfx_Start,C,Starts an SFX: stores the running id (`wSndTmp`); counters = 0; sets the busy flag of the channel; loads the register block at HL.
+0F,523A,header,Snd_Sfx_Lookup,C,HL = table + 2 * (A - 1) -> handler address in HL.
+0F,5249,header,Snd_Sfx_TickCounter,C,Increments the frame counter at [DE]; Z (A=0) when it reaches the limit at [DE+1] and is reset; called by 47 step handlers.
+0F,5256,header,Snd_LoadWaveRam,C,Copies 16 bytes from HL to the wave RAM $FF30-$FF3F.
+0F,5263,header,Snd_StopSong,C,NR51=$FF; song id and sequence variables cleared; no song plays afterwards.
+0F,527C,header,Snd_SilenceChannels,C,Clears the SFX running ids and the track busy flags; NR12/22/42=$08; NR14/24/44=$80; NR10/NR30=0.
+0F,52A8,header,Snd_RunSfx3,C,Channel-3 SFX: request `wSndSfx3` -> init (table `Sfx3_InitTbl`; ids 1..10); running id `wSndSfx3` + 1 -> step (table `Sfx3_StepTbl`).
+0F,52C8,header,Snd_RunSfx1,C,Channel-1 SFX: request `wSndSfx1` -> init handler (table `Sfx1_InitTbl`; ids 1..$3E); running id `wSndSfx1` + 1 -> step handler (table `Sfx1_StepTbl`).
+0F,52E8,header,Snd_RunSfx4,C,Channel-4 (noise) SFX: request `wSndSfx4` -> init (table `Sfx4_InitTbl`; ids 1..18); running id `wSndSfx4` + 1 -> step (table `Sfx4_StepTbl`).
+0F,5308,header,Snd_Init,C,APU on (NR52=$80; NR50=$77; NR51=$FF) then clears $DD00-$DEFF (the sound variables).
+0F,5320,header,Snd_RequestSong,C,"Music request A: $FF stops the song; 1-$48 starts that song (stored in `wSndSong`; its header from Snd_SongTbl (Japanese ROM) [A - 1], `Snd_SongInit`, the panning reset); any other value is ignored."
+0F,5337,header,Snd_Tick,C,Per-frame sound handler: music request (`wSndMusicReq`); the three SFX channels; then the music tick.
+0F,534B,header,Snd_Tick_RunMusic,C,"The music tick (`Snd_MusicTick`), then the four request mailboxes cleared (channel-1 effect, music, channel-3 effect, noise effect): a request lasts one frame."
+0F,536F,header,Snd_Trk_LoadFirstPattern,C,DE = [[HL]] .. [[HL]+1]: copies the 2-byte pattern pointer found at the list cursor.
+0F,537A,header,Snd_Copy2,C,Copies two bytes [HL+] -> [DE]; [DE+1].
+0F,5380,header,Snd_SongInit,C,Copies the 11-byte song header: transposition; duration-table pointer; four track list pointers; first pattern pointers; counters = 1.
+0F,53E3,header,Snd_Op9D_LoadWaveTrk3,C,Track 3: DAC off and wave RAM reload from the instrument table.
+0F,53EF,header,Snd_Op9D_SetInstrument,C,$9D e d c: three operands stored in the track block (duty/envelope/wave); wave RAM reload on track 3.
+0F,5425,header,Snd_Trk_PtrInc,C,Pattern cursor (HL) += 1.
+0F,5431,header,Snd_Trk_PtrInc2,C,List cursor (HL) += 2.
+0F,543A,header,Snd_Trk_FetchByte,C,A = B = [[HL]] (byte at the cursor).
+0F,5444,header,Snd_Trk_Sustain,C,Note still running: track 3 volume fix; vibrato call; SFX-busy check.
+0F,5475,header,Snd_Op00_EndPattern,C,List cursor += 2; loads the next pattern; word hi $00 ends the whole song; hi $FF loops to the next word.
+0F,5490,header,Snd_Op00_LoopList,C,Loop marker: jump back to the address stored after $FFxx.
+0F,54B0,header,Snd_Op9E_SetDurTable,C,$9E lo hi: duration table pointer -> `wSndDurTabLo`/`wSndDurTabHi`.
+0F,54C4,header,Snd_Op9F_SetTranspose,C,$9F n: transposition -> `wSndTranspose`.
+0F,54D2,header,Snd_Op9B_RepeatBegin,C,$9B n: repeat count n; saves the pattern cursor for the matching $9C.
+0F,54F6,header,Snd_Op9C_RepeatEnd,C,$9C: count -1; jumps back to the saved cursor until the count is 0.
+0F,5512,header,Snd_MusicTick,C,Per-frame music tick: for track 1..4 count down the note; fetch ops until a note.
+0F,552C,header,Snd_Trk_FetchOp,C,"Reads the track's next byte: $00 end of pattern (`Snd_Op00_EndPattern`), $9B / $9C repeat, $9D instrument, $9E duration table, $9F transposition; $A0-$AF sets the note length from the duration table [low nibble] and reads the note that follows; any other byte is a note (`Snd_Trk_NoteOn`)."
+0F,556D,header,Snd_Trk_NoteOn,C,Note byte in B: frequency lookup (table `Snd_FreqTbl`; transposed); track 4 uses the noise instrument table.
+0F,5641,header,Snd_Trk_Next,I,"The next track (`wSndCurTrack` + 1, track block + $10) and back to Snd_Trk_Loop (Japanese ROM); after track 4, the frame counters of tracks 1-3 (byte $0E) are incremented (they pace the vibrato)."
+0F,5666,header,Snd_Vib_Lookup,C,E = nibble table byte at DE + (B >> 1).
 00,0008,header,Rst08_WaitVBlank,C,"Hello Kitty Pocket Camera: Rst $08: with the screen on, halts until the VBlank flag hFF9C is set (same code as the Japanese Rst08_WaitVBlank)."
 00,0010,header,Rst10_WaitFlagSet,C,Hello Kitty Pocket Camera: Rst $10: clears [HL] and halts until it is set again.
 00,0018,header,Rst18_JumpTable,C,Hello Kitty Pocket Camera: Rst $18: jumps to word A of the inline table after the call.

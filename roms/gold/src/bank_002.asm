@@ -2568,7 +2568,12 @@ jr_002_4a76:
 
 ; ================================================================================================================
 ; Dj_StoreTune_Far
-; D.J. editor (mode $1F): Packs the D.J. tune from $D93D.. into the settings block (B061..) of both copies.
+; Stores the D.J. tune in SRAM bank 0, in both copies of the settings block (the record at $B061, then at $B061 +
+; $D9), each copy's checksum rewritten over its $D7 bytes from $B000 (`Sram_WriteChecksum`). The record, 90 bytes:
+; SOUND I (duty and length, envelope, modulation 2, notes 16, stereo codes 4), SOUND II (wave 16, wave length,
+; modulation 2, notes 16, stereo codes 4), the two loop lengths - 1 in one byte, NOISE (envelope, gate and loop
+; length - 1, notes 16, stereo codes 4, width flags 2), the tempo, and 1 (a tune is saved). The preset tunes are
+; the same record without the last byte ($59 bytes, `Dj_LoadPresetTune`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State06_SavePanel
 ; ================================================================================================================
@@ -2586,8 +2591,8 @@ Dj_StoreTune_Far::
 
 ; ================================================================================================================
 ; Dj_StoreTune_Far_TuneLoop
-; D.J. editor (mode $1F): Per-tune loop top: packs duty / length, envelope, modulation, notes and stereo codes of
-; one tune from the editor shadows into the SRAM image.
+; One copy: the fields packed in record order from the editor's variables to HL (see `Dj_StoreTune_Far`), the
+; checksum, then DE + $D9 for the second copy.
 ; -- cross-references, generated from the code --
 ; Calls: Dj_CopyNotes, Dj_PackDutyLength, Dj_PackEnvelope, Dj_PackModulation, Dj_PackNoiseBits,
 ;     Dj_PackStereoCodes, Dj_PackWave, Sram_WriteChecksum
@@ -2686,8 +2691,8 @@ jr_002_4b28:
 
 ; ================================================================================================================
 ; Dj_PackDutyLength
-; D.J. editor (mode $1F): Packs duty (2 bits) and length (4 bits) into one byte.; C from the code: packs (duty &
-; 3) << 4 | (length & $0F) into one byte, called by Dj_StoreTune_Far_TuneLoop (storing a D.J. tune to SRAM).
+; [DE] (2 bits, duty or wave length) in bits 4-5 and [DE + 1] (4 bits, the length) in bits 0-3 of one byte at
+; [HL+].
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2710,8 +2715,8 @@ Dj_PackDutyLength::
 
 ; ================================================================================================================
 ; Dj_PackEnvelope
-; D.J. editor (mode $1F): Packs direction / period / initial volume.; C from the code: packs envelope direction
-; (bit 7), step (bits 6-4) and volume (bits 3-0) into one byte, called by Dj_StoreTune_Far_TuneLoop.
+; The envelope in one byte at [HL+]: direction [DE] in bit 7, period [DE + 1] in bits 4-6, volume [DE + 2] in bits
+; 0-3.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2740,8 +2745,8 @@ Dj_PackEnvelope::
 
 ; ================================================================================================================
 ; Dj_PackModulation
-; D.J. editor (mode $1F): Packs modulation depth and flags.; C from the code: packs the modulation fields into one
-; byte, called by Dj_StoreTune_Far_TuneLoop.
+; The modulation in two bytes: depth [DE] (7 bits) in the first, speed [DE + 1] (7 bits) in the second; the mode
+; [DE + 2] (0-2) in their bit 7 (mode bit 0 in the first byte, bit 1 in the second).
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2773,8 +2778,7 @@ Dj_PackModulation::
 
 ; ================================================================================================================
 ; Dj_CopyNotes
-; D.J. editor (mode $1F): Copies 16 note bytes.; C from the code: copies the 16 note bytes, called by
-; Dj_StoreTune_Far_TuneLoop.
+; Copies the 16 note bytes from DE to HL.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2796,8 +2800,7 @@ jr_002_4b74:
 
 ; ================================================================================================================
 ; Dj_PackStereoCodes
-; D.J. editor (mode $1F): Packs four 2-bit stereo codes per byte.; C from the code: packs the stereo codes, called
-; by Dj_StoreTune_Far_TuneLoop.
+; The 16 stereo codes (2 bits each) packed four to a byte, the first in bits 6-7: 4 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2840,8 +2843,7 @@ jr_002_4b7d:
 
 ; ================================================================================================================
 ; Dj_PackWave
-; D.J. editor (mode $1F): Packs 32 wave nibbles into 16 bytes.; C from the code: packs 32 wave nibbles into 16
-; bytes, called by Dj_StoreTune_Far_TuneLoop.
+; The 32 wave samples (4 bits each) packed two to a byte, the first in the high nibble: 16 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -2870,8 +2872,8 @@ jr_002_4ba4:
 
 ; ================================================================================================================
 ; Dj_PackNoiseBits
-; D.J. editor (mode $1F): Packs the noise pattern bits.; C from the code: packs 2 x 8 noise flags into 2 bytes,
-; called by Dj_StoreTune_Far_TuneLoop.
+; The NOISE width flags: bit 4 of each of the 16 bytes at DE (the same bytes as the stereo codes, which use bits
+; 0-1) shifted into two bytes, the first step in bit 7.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
@@ -3713,7 +3715,7 @@ jr_002_4f71:
 
 ; ================================================================================================================
 ; Dj_LoadTune_FromDE_Far
-; D.J. editor (mode $1F): HL = DE then loads the D.J. tune.
+; `Dj_LoadTune_Far` from the record at DE (a preset tune copied to WRAM) instead of SRAM.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadPresetTune
 ; ================================================================================================================
@@ -3727,7 +3729,10 @@ Dj_LoadTune_FromDE_Far::
 
 ; ================================================================================================================
 ; Dj_LoadTune_Far
-; D.J. editor (mode $1F): Unpacks the D.J. tune from the settings block B061.. into $D93D.
+; Unpacks the D.J. tune record (layout in `Dj_StoreTune_Far`) from SRAM bank 0 at $B061 (or from HL, entry
+; `Dj_LoadTune_FromDE_Far`) into the editor's variables; the loop lengths and the NOISE loop come back + 1, the
+; tempo to `wTempo`, the last byte to `wSavedTunePresent` (a preset tune, $59 bytes, leaves that byte as whatever
+; follows it). (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State00_TitleInit, Mode1F_State03_MenuPerformer
 ; Calls: Dj_CopyNotesOut, Dj_UnpackDutyLength, Dj_UnpackEnvelope, Dj_UnpackModulation, Dj_UnpackNoiseBits,
@@ -3802,7 +3807,7 @@ jr_002_4f98:
 
 ; ================================================================================================================
 ; Dj_UnpackDutyLength
-; D.J. editor (mode $1F): Inverse of 4B1E.
+; The inverse of `Dj_PackDutyLength`: bits 4-5 to [DE], bits 0-3 to [DE + 1].
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3823,7 +3828,7 @@ Dj_UnpackDutyLength::
 
 ; ================================================================================================================
 ; Dj_UnpackEnvelope
-; D.J. editor (mode $1F): Inverse of 4B2B.
+; The inverse of `Dj_PackEnvelope`: direction, period and volume to [DE], [DE + 1], [DE + 2].
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3849,7 +3854,7 @@ Dj_UnpackEnvelope::
 
 ; ================================================================================================================
 ; Dj_UnpackModulation
-; D.J. editor (mode $1F): Inverse of 4B40.
+; The inverse of `Dj_PackModulation`: depth, speed (7 bits each) and the mode from their two bit 7s.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3880,7 +3885,7 @@ Dj_UnpackModulation::
 
 ; ================================================================================================================
 ; Dj_CopyNotesOut
-; D.J. editor (mode $1F): Copies 16 note bytes.
+; Copies the 16 note bytes from HL to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3902,7 +3907,7 @@ jr_002_5051:
 
 ; ================================================================================================================
 ; Dj_UnpackStereoCodes
-; D.J. editor (mode $1F): Inverse of 4B64.
+; The inverse of `Dj_PackStereoCodes`: 4 bytes to 16 stereo codes.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3942,7 +3947,7 @@ jr_002_505a:
 
 ; ================================================================================================================
 ; Dj_UnpackWave
-; D.J. editor (mode $1F): Inverse of 4B8B.
+; The inverse of `Dj_PackWave`: 16 bytes to 32 wave samples.
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
@@ -3970,7 +3975,7 @@ jr_002_507e:
 
 ; ================================================================================================================
 ; Dj_UnpackNoiseBits
-; D.J. editor (mode $1F): Inverse of 4B9E.
+; The inverse of `Dj_PackNoiseBits`: two bytes to bit 4 of the 16 NOISE stereo / width bytes. (I)
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
