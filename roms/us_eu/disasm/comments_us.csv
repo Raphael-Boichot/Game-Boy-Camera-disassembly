@@ -581,7 +581,13 @@ bank,addr,place,label,tag,text
 03,4727,header,AnimEd_StepRangeAnim,C,Animation editor (mode $12): Advances the range arrow animation.
 03,483B,header,Mode12_State0B_RangeSelect,C,Animation editor state $0B: Left / Right extend the range.
 03,48C8,header,AnimEd_DrawRangeEndCursor,C,Animation editor: the cursor at the end of a range.
-03,48DF,header,AnimEd_MoveRangeEnd,C,Animation editor (mode $12): Left / Right moves the moving end of the range.
+03,48DF,header,AnimEd_MoveRangeEnd,C,"The LOOP range (state 9): Left / Right (with repeat) move its moving end, entries 0-46, on either side of the anchor; it cannot step onto an existing loop (moving left on the anchor's left side stops at a loop end, bit 6 of the timing byte; moving right on its right side stops at a loop start, bit 7). The grid marks follow (tile $A8 at the new end, $5C clearing the old one, $A7 / $A9 when the range turns round the anchor), the range direction (0 right of the anchor, 1 left, $FF on it) resets the cursor animation, the two cursor sprites move (16 + 8 x column, rows from the grid), and the entry under the end is shown."
+03,48DF,step,AnimEd_MoveRangeEnd,C,"Left: not past entry 0, nor onto a loop end when on the anchor's left."
+03,4907,step,AnimEd_MoveRangeEnd,C,"Right: not past entry 46, nor onto a loop start when on the anchor's right."
+03,4925,step,AnimEd_MoveRangeEnd,C,Clear or turn the grid mark of the old end.
+03,4956,step,AnimEd_MoveRangeEnd,C,The new end: its mark and the range's direction.
+03,497A,step,AnimEd_MoveRangeEnd,C,"A new direction: restart the cursor animation, the anchor's cursor position."
+03,49A4,step,AnimEd_MoveRangeEnd,C,"The end's cursor position, then the entry under it shown."
 03,49D9,header,AnimEd_RangeConfirmAnim,C,Animation editor (mode $12): Confirm animation of the range arrows.
 03,4A3C,header,Mode12_State0C_LoopCount,C,"Animation editor state $0C: the number of loops of the range, 1-50."
 03,4AE8,header,AnimEd_DrawLoopCountSprite,C,Animation editor (mode $12): Blinking digits of the loop count.
@@ -589,7 +595,12 @@ bank,addr,place,label,tag,text
 03,4BC1,header,AnimEd_SetTiming,C,Animation editor: sets the timing of entry A.
 03,4BCC,header,Mode12_State0E_LoopClear,C,Animation editor state $0E: removes the loop markers of the range.
 03,4BEC,header,Mode12_State0F_ClearAll,C,Animation editor state $0F: clears the whole list (after the CLEAR dialog).
-03,4C4B,header,Mode12_State10_Pack,C,"Animation editor state $10: PACK, removes the blank entries and reloads the screen."
+03,4C4B,header,Mode12_State10_Pack,C,"Animation editor state $10, PACK: the screen reloaded; the blank entries ($FF, and the never-set ones $FE made blank first) are removed from the 47-entry list and the later entries move up, their timing bytes with them; a blank entry that carries a loop marker (timing bits 6-7) is kept, as a never-set entry ($FE), so the loop survives; the freed places at the end are never-set entries with timing 0. Then the current entry, the markers and the fields redrawn; back to the grid (state 1)."
+03,4C86,step,Mode12_State10_Pack,C,Never-set entries ($FE) become blank ($FF).
+03,4C96,step,Mode12_State10_Pack,C,"Mark the timing bytes: a blank entry with a loop marker becomes $FE (kept); a blank one without gets timing 0 (dropped); a kept entry with timing 0 gets $FF (a placeholder, kept as 0)."
+03,4CC2,step,Mode12_State10_Pack,C,"Compact the list: every entry except $FF moves up, the rest is filled with $FE."
+03,4CD8,step,Mode12_State10_Pack,C,"Compact the timing bytes the same way: 0 is dropped, $FF is kept as 0, the rest filled with 0."
+03,4CF5,step,Mode12_State10_Pack,C,Redraw the current entry and the fields.
 03,4D26,header,Mode12_State11_TestStart,C,"Animation editor state $11: TEST, prepares the play and fades to the player screen."
 03,4DE6,header,Mode12_State12_TestRun,C,"Animation editor state $12: TEST, steps the entries at the animation speed."
 03,4E74,header,Mode12_State13_TestEnd,C,"Animation editor state $13: TEST ends, back to the editor screen."
@@ -897,7 +908,9 @@ bank,addr,place,label,tag,text
 04,5CDF,header,Mode11_State07_SaveDialog,C,STAMP state 7: the save dialog (far call to bank 7).
 04,5CEA,header,Mode11_State08_SaveResult,C,"STAMP state 8: YES, saved, back to the palette or the placement; NO, leave."
 04,5D28,header,Stamp_DrawCursor,C,STAMP tool (mode $11): Cursor metasprite $41 at (x + 16.
-04,5D3A,header,Stamp_MoveCursor,C,STAMP tool (mode $11): D-pad movement with edge detection and velocity.
+04,5D3A,header,Stamp_MoveCursor,I,"The STAMP cursor's motion: per axis a speed byte (bits 2-7 the size, bits 0-1 the direction, Right / Down or Left / Up). A held direction sets it at once to $FC + direction (the `add $FF` carries for any non-zero value), a released one clears it, so the stamp moves at a steady $FF / 256 of a pixel a frame (the 8.8 position + (speed OR 3)) with no ramp, unlike the PAINT pen. Then both coordinates are clamped to the category's limits (`Stamp_PaletteCursorTbl` [category]), a clamp recording the pushed direction in `wEdgeDir`."
+04,5D70,step,Stamp_MoveCursor,I,"Position (8.8) + or - (speed OR 3), X then Y."
+04,5D9F,step,Stamp_MoveCursor,C,"Clamp to the category's limits, recording the pushed edge."
 04,5DE5,header,Stamp_HoldAMirror,C,"A held: `wStampRotateTimer` counts down (180 frames after a stamp, then 100 between flips); at 0 the stamp is mirrored left-right (its two tile buffers, graphics and mask) and its sprite tiles reloaded."
 04,5E2F,header,Stamp_MirrorBuffer,C,STAMP tool (mode $11): Bit-reverses the rows of a 2 bpp buffer.
 04,5EA2,header,Stamp_MirrorGfxBuffer,C,STAMP tool (mode $11): Same for the graphics layer.
@@ -922,7 +935,14 @@ bank,addr,place,label,tag,text
 04,63AD,header,Unused_LoadTilemap24_7120,I,"Never run (no caller in the code; kept as code, tagged unused): Dead code: copies the tilemap 24:7120 to $9800 (UNREFERENCED, README 16.15)."
 04,63BC,header,Unused_LoadTilemap25_4B00,I,"Never run (no caller in the code; kept as code, tagged unused): Dead code: copies the tilemap 25:4B00 to $9800 (UNREFERENCED, README 16.15)."
 04,63CB,header,Pen_DrawCursor,C,"PAINT tool: the pen cursor sprite by pen size, blinking every 16 frames."
-04,63FE,header,Pen_Update,C,"PAINT tool: moves the cursor with an acceleration ramp, counting the edges, at the pen speed."
+04,63FE,header,Pen_Update,C,"The PAINT pen's motion: runs every frame, every 2nd or every 4th frame for pen speed 0, 1 or 2 (so 0 is the fastest). Each axis has a signed 8.8 velocity: a held direction adds or subtracts the acceleration of Pen_Update_Tbl658C (Japanese ROM) [`wPenRampIndex`] (capped at just under +1 and at -1 pixel a step); with no key on that axis it shrinks toward 0 by the table's deceleration. When the D-pad is let go, 3 more steps glide, then both velocities are zeroed. The 8.8 position moves by the velocity, then is held inside the limits of the pen size (Pen_Update_Tbl657C (Japanese ROM)); a stop at a limit leaves the pushed direction in `wEdgeDir` (10 pushes open the pen menu, `Mode10_State03_Draw`)."
+04,63FE,step,Pen_Update,C,Speed 2: every 4th frame; speed 1: every 2nd; speed 0: every frame.
+04,6415,step,Pen_Update,C,"B = acceleration, C = deceleration from the ramp table; the held keys."
+04,6439,step,Pen_Update,C,"One axis (X with Left / Right, then Y with Up / Down): Left or Up subtracts (floor -1.0), Right or Down adds (ceiling $00FF), no key decays the speed toward 0 by C, keeping its sign."
+04,648D,step,Pen_Update,C,The Y velocity and the Up / Down bits moved into place for the second turn.
+04,64A0,step,Pen_Update,C,"A direction held: the glide counter is set to 3; none: it counts down, then both velocities are cleared."
+04,64C1,step,Pen_Update,C,"Position (8.8) += velocity, X then Y."
+04,64E2,step,Pen_Update,C,"Clamp X and Y between the size's limits (a value from $C0 up is below the minimum, wrapped); a clamp records Left / Up or Right / Down in `wEdgeDir`."
 04,65AA,header,Pen_Draw,C,"While A is held: blits the pen at the cursor (+ the size's offset from Pen_Draw_Tbl6648 (Japanese ROM), + 16) with the pattern and size picked from Pen_Draw_Tbl6650 (Japanese ROM) (16 small pens from TileSet_27_4AB0 (Japanese ROM), 4 large masks); `wDirtyFlag` set; the A sound every 32 frames."
 04,6668,header,PenMenu_SlideOpen,C,PAINT pen menu (mode $10): Sound $12 and window slide.
 04,6687,header,PenMenu_SlideClose,C,PAINT pen menu (mode $10): Build the panel then sound $13 and slide back.
@@ -934,6 +954,9 @@ bank,addr,place,label,tag,text
 04,680B,header,Mode09_State00_Init,C,"Album edit state 0 (also after a frame or comment save): the viewer's tiles and map, the photo `wPhotoNumberSel`, the tile-data split at line $54, the album music, the photo number; state 1."
 04,68BD,header,Mode09_State01_SliderBrowse,C,"Album edit state 1: the slider (`Slider_Input`, `Slider_Update`); when the knob arrives, the new photo and its number. A or Select on a photo: the four-arrow page (state 2); B: back to the parlor (state 7)."
 04,691E,header,Mode09_State02_PhotoArrows,C,"Album edit state 2: the photo with four arrows blinking every 16 frames; B or Select back to the slider. A direction slides the screen 16 frames (`Slide_ScyDeltaTbl`, the split line following a vertical slide) to its page: Left state 3, Right 4, Up 5, Down 6."
+04,691E,step,Mode09_State02_PhotoArrows,C,"The four arrows (meta-sprites $A2-$A5 at right, left, top, bottom) shown 16 frames of 32."
+04,6949,step,Mode09_State02_PhotoArrows,C,"B or Select: back, the screen rebuilt (`Album_ShowPageScreen`)."
+04,695E,step,Mode09_State02_PhotoArrows,C,"A direction (with repeat): its sound, the arrow tiles of that axis loaded, then 16 frames of slide by `Slide_ScyDeltaTbl` and the page state: Left / Right move SCX, Up / Down move SCY with the STAT split line kept at $64 - SCY."
 04,6A6C,header,Mode09_State03_PageLeft,C,"Album edit state 3, the left page: Up / Down choose PAINT or STAMP; A marks the choice and opens it, B or Right slide back to the arrows."
 04,6ABD,header,Mode09_State03_PageLeft_SlideOut,C,"The slide back of the left page (16 frames); after A: screen off, the photo as `wPhotoIndex`, caller 1, and PAINT (mode $10) or STAMP (mode $11) at its set-up state; else the arrows (state 2)."
 04,6B1E,header,Mode09_State04_PageRight,C,"Album edit state 4, the right page: Up / Down choose FRAME or COMMENT; A marks it and goes to the frame edit (state 8) or the comment edit (state $0B); B or Left slide back."
@@ -984,7 +1007,10 @@ bank,addr,place,label,tag,text
 04,7470,header,Mode0A_State01_PickPhoto,C,VIEW album state 1: the photo grid (far call).
 04,747B,header,Mode0A_State02_Setup,C,"VIEW album state 2 (also after a frame or comment save): B in the grid goes back to the VIEW menu; else the photo `wPhotoIndex` (kept in `wCopyPhotoIdxA`) in its border, the split at line $54, the album music, its number; state 3."
 04,753F,header,Mode0A_State03_SliderBrowse,C,VIEW album state 3: the photo alone (no key changes it here: the stepping routine `Unused_Mode0A_PhotoStepWrap` has no caller); A or Select on an album photo: the four-arrow page (state 4); B: back to the grid (state 9).
-04,75C3,header,Mode0A_State04_PhotoArrows,C,VIEW album state 4: the photo with four blinking arrows.
+04,75C3,header,Mode0A_State04_PhotoArrows,C,"VIEW album state 4: the same code as `Mode09_State02_PhotoArrows` (the photo with four blinking arrows, a direction slides to its page: states 5-8), except that B or Select go back through `Album_LoadSliderScreen`."
+04,75C3,step,Mode0A_State04_PhotoArrows,C,"The four arrows (meta-sprites $A2-$A5 at right, left, top, bottom) shown 16 frames of 32."
+04,75EE,step,Mode0A_State04_PhotoArrows,C,"B or Select: back, the screen rebuilt (`Album_LoadSliderScreen`)."
+04,7603,step,Mode0A_State04_PhotoArrows,C,"A direction (with repeat): its sound, the arrow tiles of that axis loaded, then 16 frames of slide by `Slide_ScyDeltaTbl` and the page state: Left / Right move SCX, Up / Down move SCY with the STAT split line kept at $64 - SCY."
 04,7711,header,Mode0A_State05_PageLeft,C,VIEW album state 5: the left page.
 04,7762,header,Mode0A_State05_PageLeft_SlideOut,C,"The tail of the left page of mode $0A (the table at 00:2FB5, as in mode $09)."
 04,77C3,header,AlbumPage_ReadChoiceA,C,"The album's edit pages (modes $09, $0A): Up / Down toggles choice_cursor_a with a blip."

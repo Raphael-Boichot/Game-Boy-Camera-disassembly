@@ -1566,7 +1566,12 @@ jr_003_48d4:
 
 ; ================================================================================================================
 ; AnimEd_MoveRangeEnd
-; Animation editor (mode $12): Left / Right moves the moving end of the range.
+; The LOOP range (state 9): Left / Right (with repeat) move its moving end, entries 0-46, on either side of the
+; anchor; it cannot step onto an existing loop (moving left on the anchor's left side stops at a loop end, bit 6
+; of the timing byte; moving right on its right side stops at a loop start, bit 7). The grid marks follow (tile
+; $A8 at the new end, $5C clearing the old one, $A7 / $A9 when the range turns round the anchor), the range
+; direction (0 right of the anchor, 1 left, $FF on it) resets the cursor animation, the two cursor sprites move
+; (16 + 8 x column, rows from the grid), and the entry under the end is shown.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State0B_RangeSelect
 ; Calls: AnimEd_LoadEntryThumb, AnimEd_PutGridTile, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue
@@ -1577,6 +1582,7 @@ jr_003_48d4:
 ; ================================================================================================================
 ; C: Left / Right moves the moving end of the range
 AnimEd_MoveRangeEnd::
+    ; Left: not past entry 0, nor onto a loop end when on the anchor's left.
     ldh a, [hKeysNewRepeat]                       ; $48DF
     ld b, a                                       ; $48E1
     ld a, [wRangeMovingEnd]                       ; $48E2
@@ -1605,6 +1611,7 @@ jr_003_4904:
     dec a                                         ; $4904
     jr jr_003_4925                                ; $4905
 
+    ; Right: not past entry 46, nor onto a loop start when on the anchor's right.
 jr_003_4907:
     bit 4, b                                      ; $4907
     ret z                                         ; $4909
@@ -1627,6 +1634,7 @@ jr_003_4907:
 jr_003_4924:
     inc a                                         ; $4924
 
+    ; Clear or turn the grid mark of the old end.
 jr_003_4925:
     ld c, a                                       ; $4925
     ld hl, wRangeMovingEnd                        ; $4926
@@ -1673,6 +1681,7 @@ jr_003_4950:
     ld e, $5c                                     ; $4951
     call AnimEd_PutGridTile                       ; $4953
 
+    ; The new end: its mark and the range's direction.
 jr_003_4956:
     ld a, c                                       ; $4956
     ld [wRangeMovingEnd], a                       ; $4957
@@ -1698,6 +1707,7 @@ jr_003_4973:
     call AnimEd_PutGridTile                       ; $4975
     ld a, $ff                                     ; $4978
 
+    ; A new direction: restart the cursor animation, the anchor's cursor position.
 jr_003_497a:
     ld hl, wRangeDirection                        ; $497A
     cp [hl]                                       ; $497D
@@ -1721,6 +1731,7 @@ jr_003_497a:
     add $5f                                       ; $499F
     ld [wRangeCursorXy + $2], a                   ; $49A1
 
+    ; The end's cursor position, then the entry under it shown.
 jr_003_49a4:
     ld a, [wRangeMovingEnd]                       ; $49A4
     inc a                                         ; $49A7
@@ -2219,7 +2230,11 @@ Mode12_State0F_ClearAll::
 
 ; ================================================================================================================
 ; Mode12_State10_Pack
-; Animation editor state $10: PACK, removes the blank entries and reloads the screen.
+; Animation editor state $10, PACK: the screen reloaded; the blank entries ($FF, and the never-set ones $FE made
+; blank first) are removed from the 47-entry list and the later entries move up, their timing bytes with them; a
+; blank entry that carries a loop marker (timing bits 6-7) is kept, as a never-set entry ($FE), so the loop
+; survives; the freed places at the end are never-set entries with timing 0. Then the current entry, the markers
+; and the fields redrawn; back to the grid (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_DrawFrameSprites, AnimEd_DrawTimingMarkers, AnimEd_LoadEntryThumb, AnimEd_ShowBorderDigits,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowLoopFlag, AnimEd_ShowSpeed (+ 2 more)
@@ -2235,6 +2250,8 @@ Mode12_State10_Pack::
     farcopy Vram_CopyFromBank, Gfx_0C_5500_Mode12_State0F_ClearAll, $9500, $0060 ; $4C5C
     farcopy Vram_CopyFromBank, Gfx_0C_5100_Mode12_State0F_ClearAll, $9100, $0380 ; $4C6A
     farcopy Vram_CopyFromBank, Gfx_0C_48C0_Mode12_State0F_ClearAll, $88c0, $00c0 ; $4C78
+
+    ; Never-set entries ($FE) become blank ($FF).
     ld hl, wAnimList                              ; $4C86
     ld b, $2f                                     ; $4C89
 
@@ -2251,6 +2268,8 @@ jr_003_4c92:
     dec b                                         ; $4C93
     jr nz, jr_003_4c8b                            ; $4C94
 
+    ; Mark the timing bytes: a blank entry with a loop marker becomes $FE (kept); a blank one without gets timing 0
+    ; (dropped); a kept entry with timing 0 gets $FF (a placeholder, kept as 0).
     ld hl, wAnimTiming                            ; $4C96
     ld de, wAnimList                              ; $4C99
     ld b, $2f                                     ; $4C9C
@@ -2291,6 +2310,7 @@ jr_003_4cbd:
     dec b                                         ; $4CBF
     jr nz, jr_003_4c9e                            ; $4CC0
 
+    ; Compact the list: every entry except $FF moves up, the rest is filled with $FE.
     ld hl, wAnimList                              ; $4CC2
     ld de, wAnimList                              ; $4CC5
     ld b, $2f                                     ; $4CC8
@@ -2310,6 +2330,7 @@ jr_003_4cd5:
     dec b                                         ; $4CD5
     jr nz, jr_003_4cca                            ; $4CD6
 
+    ; Compact the timing bytes the same way: 0 is dropped, $FF is kept as 0, the rest filled with 0.
     ld hl, wAnimTiming                            ; $4CD8
     ld de, wAnimTiming                            ; $4CDB
     ld b, $2f                                     ; $4CDE
@@ -2338,6 +2359,7 @@ jr_003_4cf2:
     dec b                                         ; $4CF2
     jr nz, jr_003_4ce0                            ; $4CF3
 
+    ; Redraw the current entry and the fields.
     ld a, [wCurEntryIndex]                        ; $4CF5
     ld c, a                                       ; $4CF8
     ld b, $00                                     ; $4CF9

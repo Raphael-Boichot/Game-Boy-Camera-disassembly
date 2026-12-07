@@ -5110,7 +5110,11 @@ Stamp_DrawCursor::
 
 ; ================================================================================================================
 ; Stamp_MoveCursor
-; STAMP tool (mode $11): D-pad movement with edge detection and velocity.
+; The STAMP cursor's motion: per axis a speed byte (bits 2-7 the size, bits 0-1 the direction, Right / Down or
+; Left / Up). A held direction sets it at once to $FC + direction (the `add $FF` carries for any non-zero value),
+; a released one clears it, so the stamp moves at a steady $FF / 256 of a pixel a frame (the 8.8 position + (speed
+; OR 3)) with no ramp, unlike the PAINT pen. Then both coordinates are clamped to the category's limits
+; (`Stamp_PaletteCursorTbl` [category]), a clamp recording the pushed direction in `wEdgeDir`. (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place
 ; Reads: hKeysHeld, hScratchA, wCategoryIndex, wCursorVx, wCursorVy
@@ -5162,6 +5166,7 @@ jr_004_5db7:
     dec e                                         ; $5DC5
     jr nz, jr_004_5da3                            ; $5DC6
 
+    ; Position (8.8) + or - (speed OR 3), X then Y. (I)
     ld hl, wCursorXFrac                           ; $5DC8
     ld a, [wCursorVx]                             ; $5DCB
     ld e, $02                                     ; $5DCE
@@ -5199,6 +5204,7 @@ jr_004_5dee:
     dec e                                         ; $5DF4
     jr nz, jr_004_5dd0                            ; $5DF5
 
+    ; Clamp to the category's limits, recording the pushed edge.
     ld a, [wCategoryIndex]                        ; $5DF7
     sla a                                         ; $5DFA
     sla a                                         ; $5DFC
@@ -6504,7 +6510,13 @@ Pen_CursorSpriteTbl::
 
 ; ================================================================================================================
 ; Pen_Update
-; PAINT tool: moves the cursor with an acceleration ramp, counting the edges, at the pen speed.
+; The PAINT pen's motion: runs every frame, every 2nd or every 4th frame for pen speed 0, 1 or 2 (so 0 is the
+; fastest). Each axis has a signed 8.8 velocity: a held direction adds or subtracts the acceleration of
+; `Pen_Update_Tbl658C` [`wPenRampIndex`] (capped at just under +1 and at -1 pixel a step); with no key on that
+; axis it shrinks toward 0 by the table's deceleration. When the D-pad is let go, 3 more steps glide, then both
+; velocities are zeroed. The 8.8 position moves by the velocity, then is held inside the limits of the pen size
+; (`Pen_Update_Tbl657C`); a stop at a limit leaves the pushed direction in `wEdgeDir` (10 pushes open the pen
+; menu, `Mode10_State03_Draw`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State03_Draw
 ; Reads: hFrameCounter, hKeysHeld, hScratchA, wCursorVx, wCursorVy, wPenIdleTimer, wPenKeys, wPenRampIndex (+ 2
@@ -6514,6 +6526,7 @@ Pen_CursorSpriteTbl::
 ; ================================================================================================================
 ; C: cursor movement with acceleration ramp, edge counting and the pen speed
 Pen_Update::
+    ; Speed 2: every 4th frame; speed 1: every 2nd; speed 0: every frame.
     ld a, [wPenSpeed]                             ; $6454
     cp $02                                        ; $6457
     jr nz, jr_004_6462                            ; $6459
@@ -6532,6 +6545,7 @@ jr_004_6462:
     and $01                                       ; $6468
     ret nz                                        ; $646A
 
+    ; B = acceleration, C = deceleration from the ramp table; the held keys.
 jr_004_646b:
     xor a                                         ; $646B
     ld [wEdgeDir], a                              ; $646C
@@ -6552,6 +6566,8 @@ jr_004_646b:
     swap a                                        ; $648B
     ld e, $02                                     ; $648D
 
+    ; One axis (X with Left / Right, then Y with Up / Down): Left or Up subtracts (floor -1.0), Right or Down adds
+    ; (ceiling $00FF), no key decays the speed toward 0 by C, keeping its sign.
 jr_004_648f:
     bit 1, a                                      ; $648F
     jr z, jr_004_64a4                             ; $6491
@@ -6637,6 +6653,7 @@ jr_004_64df:
     ld [hl], e                                    ; $64E1
     pop de                                        ; $64E2
 
+    ; The Y velocity and the Up / Down bits moved into place for the second turn.
 jr_004_64e3:
     ld hl, wCursorVy                              ; $64E3
     ld a, [wPenKeys]                              ; $64E6
@@ -6649,6 +6666,7 @@ jr_004_64e3:
     dec e                                         ; $64F3
     jr nz, jr_004_648f                            ; $64F4
 
+    ; A direction held: the glide counter is set to 3; none: it counts down, then both velocities are cleared.
     ldh a, [hKeysHeld]                            ; $64F6
     and PADF_DPAD                                 ; $64F8
     jr z, jr_004_6503                             ; $64FA
@@ -6674,6 +6692,7 @@ jr_004_650f:
     ld [hl+], a                                   ; $6515
     ld [hl], a                                    ; $6516
 
+    ; Position (8.8) += velocity, X then Y.
 jr_004_6517:
     ld hl, wCursorXFrac                           ; $6517
     ld a, [wCursorVx + $1]                        ; $651A
@@ -6697,6 +6716,8 @@ jr_004_6524:
     dec c                                         ; $6535
     jr nz, jr_004_6524                            ; $6536
 
+    ; Clamp X and Y between the size's limits (a value from $C0 up is below the minimum, wrapped); a clamp records
+    ; Left / Up or Right / Down in `wEdgeDir`.
     ld a, [wPenSize]                              ; $6538
     sla a                                         ; $653B
     sla a                                         ; $653D
@@ -7353,6 +7374,7 @@ jr_004_6960:
 ; ================================================================================================================
 ; C: photo with four blinking arrows: each direction opens an edit page
 Mode09_State02_PhotoArrows::
+    ; The four arrows (meta-sprites $A2-$A5 at right, left, top, bottom) shown 16 frames of 32.
     ld a, [wBlinkCounter]                         ; $6972
     inc a                                         ; $6975
     ld [wBlinkCounter], a                         ; $6976
@@ -7372,6 +7394,7 @@ Mode09_State02_PhotoArrows::
     ld bc, $8848                                  ; $6997
     call Oam_AddMeta_B01_4000                     ; $699A
 
+    ; B or Select: back, the screen rebuilt (`Album_ShowPageScreen`).
 jr_004_699d:
     ldh a, [hKeysNew]                             ; $699D
     and PADF_B | PADF_SELECT                      ; $699F
@@ -7384,6 +7407,9 @@ jr_004_699d:
     ret                                           ; $69B1
 
 
+    ; A direction (with repeat): its sound, the arrow tiles of that axis loaded, then 16 frames of slide by
+    ; `Slide_ScyDeltaTbl` and the page state: Left / Right move SCX, Up / Down move SCY with the STAT split line kept
+    ; at $64 - SCY.
 jr_004_69b2:
     ldh a, [hKeysNewRepeat]                       ; $69B2
     and PADF_DPAD                                 ; $69B4
@@ -9718,7 +9744,8 @@ jr_004_7605:
 
 ; ================================================================================================================
 ; Mode0A_State04_PhotoArrows
-; VIEW album state 4: the photo with four blinking arrows.
+; VIEW album state 4: the same code as `Mode09_State02_PhotoArrows` (the photo with four blinking arrows, a
+; direction slides to its page: states 5-8), except that B or Select go back through `Album_LoadSliderScreen`.
 ; -- cross-references, generated from the code --
 ; Calls: Album_LoadSliderScreen, Oam_AddMeta_B01_4000, Oam_ClearShadow, Vram_CopyFromBank
 ; Reads: hKeysNew, hKeysNewRepeat, hScxShadow, hScyShadow, wBlinkCounter
@@ -9728,6 +9755,7 @@ jr_004_7605:
 ; ================================================================================================================
 ; C
 Mode0A_State04_PhotoArrows::
+    ; The four arrows (meta-sprites $A2-$A5 at right, left, top, bottom) shown 16 frames of 32.
     ld a, [wBlinkCounter]                         ; $7617
     inc a                                         ; $761A
     ld [wBlinkCounter], a                         ; $761B
@@ -9747,6 +9775,7 @@ Mode0A_State04_PhotoArrows::
     ld bc, $8848                                  ; $763C
     call Oam_AddMeta_B01_4000                     ; $763F
 
+    ; B or Select: back, the screen rebuilt (`Album_LoadSliderScreen`).
 jr_004_7642:
     ldh a, [hKeysNew]                             ; $7642
     and PADF_B | PADF_SELECT                      ; $7644
@@ -9759,6 +9788,9 @@ jr_004_7642:
     ret                                           ; $7656
 
 
+    ; A direction (with repeat): its sound, the arrow tiles of that axis loaded, then 16 frames of slide by
+    ; `Slide_ScyDeltaTbl` and the page state: Left / Right move SCX, Up / Down move SCY with the STAT split line kept
+    ; at $64 - SCY.
 jr_004_7657:
     ldh a, [hKeysNewRepeat]                       ; $7657
     and PADF_DPAD                                 ; $7659
