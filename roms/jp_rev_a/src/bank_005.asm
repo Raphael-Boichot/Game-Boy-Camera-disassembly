@@ -1555,17 +1555,16 @@ Mode1F_State0C_Restart::
 
 
 ; ================================================================================================================
-; DjEd_StepValue_Right
+; DjEd_StepValueA_UpRaises
 ; While A is held: Down (new, with repeat) lowers A down to B, Up raises it up to C, each with its blip; Up and
-; Down are then cleared from the held, new and repeat keys so they do not move the field cursor. (Not Left /
-; Right, despite the name.)
+; Down are then cleared from the held, new and repeat keys so they do not move the field cursor.
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field01_Edit, DjNs_Field02_Edit, DjNs_Field03_Edit, DjNs_Field04_Edit, DjS1_Field02_Edit,
 ;     DjS1_Field03_Edit, DjS1_Field04_Edit, DjS1_Field05_Edit (+ 7 more)
 ; Takes the address of: hKeysHeld, hKeysNewRepeat
 ; ================================================================================================================
 ; C: A held: Left / Right steps A within [B;C] with auto repeat and a blip (variant 1)
-DjEd_StepValue_Right::
+DjEd_StepValueA_UpRaises::
     ld hl, hKeysHeld                              ; $48EA
     bit 0, [hl]                                   ; $48ED
     ret z                                         ; $48EF
@@ -1606,7 +1605,7 @@ jr_005_4913:
 
 
 ; ================================================================================================================
-; DjEd_StepValue_Up
+; DjEd_StepValueA_DownRaises
 ; While A is held: Up lowers A down to B, Down raises it up to C (a list read downwards), with blips; Up and Down
 ; are then cleared from the key bytes.
 ; -- cross-references, generated from the code --
@@ -1615,7 +1614,7 @@ jr_005_4913:
 ; Takes the address of: hKeysHeld, hKeysNewRepeat
 ; ================================================================================================================
 ; C: same for Up / Down (bits 6 / 7)
-DjEd_StepValue_Up::
+DjEd_StepValueA_DownRaises::
     ld hl, hKeysHeld                              ; $4925
     bit 0, [hl]                                   ; $4928
     ret z                                         ; $492A
@@ -1656,7 +1655,7 @@ jr_005_494e:
 
 
 ; ================================================================================================================
-; DjEd_StepValue_LeftRight
+; DjEd_StepValueA_LeftRight
 ; While A is held: Left lowers A down to B, Right raises it up to C, with blips; Left and Right are then cleared
 ; from the key bytes.
 ; -- cross-references, generated from the code --
@@ -1664,7 +1663,7 @@ jr_005_494e:
 ; Takes the address of: hKeysHeld, hKeysNewRepeat
 ; ================================================================================================================
 ; C: same for Left / Right (bits 5 / 4)
-DjEd_StepValue_LeftRight::
+DjEd_StepValueA_LeftRight::
     ld hl, hKeysHeld                              ; $4960
     bit 0, [hl]                                   ; $4963
     ret z                                         ; $4965
@@ -7907,9 +7906,9 @@ DjS1_DrawModAndLoop::
 
 ; ================================================================================================================
 ; DjS1_Field00_Duty
-; SOUND I field 0 (duty): A held, Down moves it on and Up back, 0-2 (`DjEd_StepValue_Up`); without A, Right: field
-; 1; Down: field 8 (the loop length; this field is kept for the way back). Each frame it also syncs the page
-; cursor (`DjS1_Field00_SyncCursor`), edits (`DjS1_Field00_Edit`) and draws its cursor
+; SOUND I field 0 (duty): A held, Down moves it on and Up back, 0-2 (`DjEd_StepValueA_DownRaises`); without A,
+; Right: field 1; Down: field 8 (the loop length; this field is kept for the way back). Each frame it also syncs
+; the page cursor (`DjS1_Field00_SyncCursor`), edits (`DjS1_Field00_Edit`) and draws its cursor
 ; (`DjS1_Field00_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field00_DrawCursor, DjS1_Field00_DrawMarker, DjS1_Field00_Edit, DjS1_Field00_SyncCursor
@@ -7988,7 +7987,7 @@ DjS1_Field00_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field00_Duty
-; Calls: DjEd_StepValue_Up
+; Calls: DjEd_StepValueA_DownRaises
 ; Reads: wSound1DutyLen
 ; Takes the address of: wSound1DutyLen
 ; ================================================================================================================
@@ -7996,7 +7995,7 @@ DjS1_Field00_SyncCursor::
 DjS1_Field00_Edit::
     ld a, [wSound1DutyLen]                        ; $634C
     ld bc, $0002                                  ; $634F
-    call DjEd_StepValue_Up                        ; $6352
+    call DjEd_StepValueA_DownRaises               ; $6352
     ld hl, wSound1DutyLen                         ; $6355
     cp [hl]                                       ; $6358
     ret z                                         ; $6359
@@ -8063,9 +8062,9 @@ DjS1_Field00_DrawMarker::
 
 ; ================================================================================================================
 ; DjS1_Field01_EnvDir
-; SOUND I field 1 (env dir): A held, Down moves it on and Up back, 0-1 (`DjEd_StepValue_Up`); without A, Left:
-; field 0; Right: field 2; Down: field 8 (the loop length; this field is kept for the way back). Each frame it
-; also syncs the page cursor (`DjS1_Field01_SyncCursor`), edits (`DjS1_Field01_Edit`) and draws its cursor
+; SOUND I field 1 (env dir): A held, Down moves it on and Up back, 0-1 (`DjEd_StepValueA_DownRaises`); without A,
+; Left: field 0; Right: field 2; Down: field 8 (the loop length; this field is kept for the way back). Each frame
+; it also syncs the page cursor (`DjS1_Field01_SyncCursor`), edits (`DjS1_Field01_Edit`) and draws its cursor
 ; (`DjS1_Field01_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field01_DrawCursor, DjS1_Field01_Edit, DjS1_Field01_SyncCursor
@@ -8142,7 +8141,7 @@ DjS1_Field01_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field01_EnvDir
-; Calls: DjEd_StepValue_Up, Vram_WriteByteSafe
+; Calls: DjEd_StepValueA_DownRaises, Vram_WriteByteSafe
 ; Reads: wSound1Envelope
 ; Takes the address of: wSound1Envelope
 ; ================================================================================================================
@@ -8150,7 +8149,7 @@ DjS1_Field01_SyncCursor::
 DjS1_Field01_Edit::
     ld a, [wSound1Envelope]                       ; $63E4
     ld bc, $0001                                  ; $63E7
-    call DjEd_StepValue_Up                        ; $63EA
+    call DjEd_StepValueA_DownRaises               ; $63EA
     ld hl, wSound1Envelope                        ; $63ED
     cp [hl]                                       ; $63F0
     ret z                                         ; $63F1
@@ -8195,7 +8194,7 @@ DjS1_Field01_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field02_Volume
-; SOUND I field 2 (volume): A held, Up raises it and Down lowers it, 0-15 (`DjEd_StepValue_Right`); without A,
+; SOUND I field 2 (volume): A held, Up raises it and Down lowers it, 0-15 (`DjEd_StepValueA_UpRaises`); without A,
 ; Left: field 1; Right: field 3; Down: field 8 (the loop length; this field is kept for the way back). Each frame
 ; it also syncs the page cursor (`DjS1_Field02_SyncCursor`), edits (`DjS1_Field02_Edit`) and draws its cursor
 ; (`DjS1_Field02_DrawCursor`).
@@ -8272,7 +8271,7 @@ DjS1_Field02_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field02_Volume
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wSound1Envelope
 ; Takes the address of: wSound1Envelope
 ; ================================================================================================================
@@ -8280,7 +8279,7 @@ DjS1_Field02_SyncCursor::
 DjS1_Field02_Edit::
     ld a, [wSound1Envelope + $2]                  ; $646C
     ld bc, $000f                                  ; $646F
-    call DjEd_StepValue_Right                     ; $6472
+    call DjEd_StepValueA_UpRaises                 ; $6472
     ld hl, wSound1Envelope + $2                   ; $6475
     cp [hl]                                       ; $6478
     ret z                                         ; $6479
@@ -8317,10 +8316,10 @@ DjS1_Field02_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field03_EnvPeriod
-; SOUND I field 3 (env period): A held, Up raises it and Down lowers it, 0-7 (`DjEd_StepValue_Right`); without A,
-; Left: field 2; Right: field 4; Down: field 8 (the loop length; this field is kept for the way back). Each frame
-; it also syncs the page cursor (`DjS1_Field03_SyncCursor`), edits (`DjS1_Field03_Edit`) and draws its cursor
-; (`DjS1_Field03_DrawCursor`).
+; SOUND I field 3 (env period): A held, Up raises it and Down lowers it, 0-7 (`DjEd_StepValueA_UpRaises`); without
+; A, Left: field 2; Right: field 4; Down: field 8 (the loop length; this field is kept for the way back). Each
+; frame it also syncs the page cursor (`DjS1_Field03_SyncCursor`), edits (`DjS1_Field03_Edit`) and draws its
+; cursor (`DjS1_Field03_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field03_DrawCursor, DjS1_Field03_Edit, DjS1_Field03_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -8394,7 +8393,7 @@ DjS1_Field03_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field03_EnvPeriod
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wSound1Envelope
 ; Takes the address of: wSound1Envelope
 ; ================================================================================================================
@@ -8402,7 +8401,7 @@ DjS1_Field03_SyncCursor::
 DjS1_Field03_Edit::
     ld a, [wSound1Envelope + $1]                  ; $64E3
     ld bc, $0007                                  ; $64E6
-    call DjEd_StepValue_Right                     ; $64E9
+    call DjEd_StepValueA_UpRaises                 ; $64E9
     ld hl, wSound1Envelope + $1                   ; $64EC
     cp [hl]                                       ; $64EF
     ret z                                         ; $64F0
@@ -8439,7 +8438,7 @@ DjS1_Field03_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field04_Length
-; SOUND I field 4 (length): A held, Up raises it and Down lowers it, 0-9 (`DjEd_StepValue_Right`); without A,
+; SOUND I field 4 (length): A held, Up raises it and Down lowers it, 0-9 (`DjEd_StepValueA_UpRaises`); without A,
 ; Left: field 3; Right: field 5; Down: field 8 (the loop length; this field is kept for the way back). Each frame
 ; it also syncs the page cursor (`DjS1_Field04_SyncCursor`), edits (`DjS1_Field04_Edit`) and draws its cursor
 ; (`DjS1_Field04_DrawCursor`).
@@ -8518,7 +8517,7 @@ DjS1_Field04_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field04_Length
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wSound1DutyLen
 ; Takes the address of: wSound1DutyLen
 ; ================================================================================================================
@@ -8526,7 +8525,7 @@ DjS1_Field04_SyncCursor::
 DjS1_Field04_Edit::
     ld a, [wSound1DutyLen + $1]                   ; $655E
     ld bc, $0009                                  ; $6561
-    call DjEd_StepValue_Right                     ; $6564
+    call DjEd_StepValueA_UpRaises                 ; $6564
     ld hl, wSound1DutyLen + $1                    ; $6567
     cp [hl]                                       ; $656A
     ret z                                         ; $656B
@@ -8563,10 +8562,10 @@ DjS1_Field04_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field05_ModDepth
-; SOUND I field 5 (mod depth): A held, Up raises it and Down lowers it, 0-99 (`DjEd_StepValue_Right`); without A,
-; Left: field 4; Right: field 6; Down: field 8 (the loop length; this field is kept for the way back). Each frame
-; it also syncs the page cursor (`DjS1_Field05_SyncCursor`), edits (`DjS1_Field05_Edit`) and draws its cursor
-; (`DjS1_Field05_DrawCursor`).
+; SOUND I field 5 (mod depth): A held, Up raises it and Down lowers it, 0-99 (`DjEd_StepValueA_UpRaises`); without
+; A, Left: field 4; Right: field 6; Down: field 8 (the loop length; this field is kept for the way back). Each
+; frame it also syncs the page cursor (`DjS1_Field05_SyncCursor`), edits (`DjS1_Field05_Edit`) and draws its
+; cursor (`DjS1_Field05_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field05_DrawCursor, DjS1_Field05_Edit, DjS1_Field05_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -8642,7 +8641,7 @@ DjS1_Field05_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field05_ModDepth
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wSound1Modulation
 ; Writes: wSound1Modulation
 ; ================================================================================================================
@@ -8650,7 +8649,7 @@ DjS1_Field05_SyncCursor::
 DjS1_Field05_Edit::
     ld a, [wSound1Modulation]                     ; $65D9
     ld bc, $0063                                  ; $65DC
-    call DjEd_StepValue_Right                     ; $65DF
+    call DjEd_StepValueA_UpRaises                 ; $65DF
     ld [wSound1Modulation], a                     ; $65E2
     ret                                           ; $65E5
 
@@ -8683,10 +8682,10 @@ DjS1_Field05_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field06_ModSpeed
-; SOUND I field 6 (mod speed): A held, Up raises it and Down lowers it, 0-99 (`DjEd_StepValue_Right`); without A,
-; Left: field 5; Right: field 7; Down: field 8 (the loop length; this field is kept for the way back). Each frame
-; it also syncs the page cursor (`DjS1_Field06_SyncCursor`), edits (`DjS1_Field06_Edit`) and draws its cursor
-; (`DjS1_Field06_DrawCursor`).
+; SOUND I field 6 (mod speed): A held, Up raises it and Down lowers it, 0-99 (`DjEd_StepValueA_UpRaises`); without
+; A, Left: field 5; Right: field 7; Down: field 8 (the loop length; this field is kept for the way back). Each
+; frame it also syncs the page cursor (`DjS1_Field06_SyncCursor`), edits (`DjS1_Field06_Edit`) and draws its
+; cursor (`DjS1_Field06_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field06_DrawCursor, DjS1_Field06_Edit, DjS1_Field06_SyncCursor
 ; Reads: hKeysNew, wSound1FieldCursor
@@ -8760,7 +8759,7 @@ DjS1_Field06_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field06_ModSpeed
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wSound1Modulation
 ; Writes: wSound1Modulation
 ; ================================================================================================================
@@ -8768,7 +8767,7 @@ DjS1_Field06_SyncCursor::
 DjS1_Field06_Edit::
     ld a, [wSound1Modulation + $1]                ; $664D
     ld bc, $0063                                  ; $6650
-    call DjEd_StepValue_Right                     ; $6653
+    call DjEd_StepValueA_UpRaises                 ; $6653
     ld [wSound1Modulation + $1], a                ; $6656
     ret                                           ; $6659
 
@@ -8801,9 +8800,9 @@ DjS1_Field06_DrawCursor::
 
 ; ================================================================================================================
 ; DjS1_Field07_ModMode
-; SOUND I field 7 (mod mode): A held, Down moves it on and Up back, 0-2 (`DjEd_StepValue_Up`); without A, Left:
-; field 6; Down: field 8 (the loop length; this field is kept for the way back). Each frame it also syncs the page
-; cursor (`DjS1_Field07_SyncCursor`), edits (`DjS1_Field07_Edit`) and draws its cursor
+; SOUND I field 7 (mod mode): A held, Down moves it on and Up back, 0-2 (`DjEd_StepValueA_DownRaises`); without A,
+; Left: field 6; Down: field 8 (the loop length; this field is kept for the way back). Each frame it also syncs
+; the page cursor (`DjS1_Field07_SyncCursor`), edits (`DjS1_Field07_Edit`) and draws its cursor
 ; (`DjS1_Field07_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjS1_Field07_DrawCursor, DjS1_Field07_DrawMarker, DjS1_Field07_Edit, DjS1_Field07_SyncCursor
@@ -8880,7 +8879,7 @@ DjS1_Field07_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field07_ModMode
-; Calls: DjEd_StepValue_Up
+; Calls: DjEd_StepValueA_DownRaises
 ; Reads: wSound1Modulation
 ; Writes: wSound1Modulation
 ; ================================================================================================================
@@ -8888,7 +8887,7 @@ DjS1_Field07_SyncCursor::
 DjS1_Field07_Edit::
     ld a, [wSound1Modulation + $2]                ; $66CE
     ld bc, $0002                                  ; $66D1
-    call DjEd_StepValue_Up                        ; $66D4
+    call DjEd_StepValueA_DownRaises               ; $66D4
     ld [wSound1Modulation + $2], a                ; $66D7
     ret                                           ; $66DA
 
@@ -8950,8 +8949,8 @@ DjS1_Field07_DrawMarker::
 
 ; ================================================================================================================
 ; DjS1_Field08_LoopLength
-; SOUND I field 8 (loop length): A held, Up raises it and Down lowers it, 2-16 (`DjEd_StepValue_Right`); without
-; A, Up: back to the field it came from; Down: field 9. Each frame it also syncs the page cursor
+; SOUND I field 8 (loop length): A held, Up raises it and Down lowers it, 2-16 (`DjEd_StepValueA_UpRaises`);
+; without A, Up: back to the field it came from; Down: field 9. Each frame it also syncs the page cursor
 ; (`DjS1_Field08_SyncCursor`), edits (`DjS1_Field08_Edit`) and draws its cursor (`DjS1_Field08_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawLoopBar, DjS1_Field08_DrawCursor, DjS1_Field08_Edit, DjS1_Field08_SyncCursor
@@ -9017,7 +9016,7 @@ DjS1_Field08_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS1_Field08_LoopLength
-; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_LeftRight, DjEd_StepValueA_UpRaises
 ; Reads: wLoopLengths
 ; Writes: wLoopLengths
 ; ================================================================================================================
@@ -9025,11 +9024,11 @@ DjS1_Field08_SyncCursor::
 DjS1_Field08_Edit::
     ld a, [wLoopLengths]                          ; $6750
     ld bc, $0210                                  ; $6753
-    call DjEd_StepValue_Right                     ; $6756
+    call DjEd_StepValueA_UpRaises                 ; $6756
     ld [wLoopLengths], a                          ; $6759
     ld a, [wLoopLengths]                          ; $675C
     ld bc, $0210                                  ; $675F
-    call DjEd_StepValue_LeftRight                 ; $6762
+    call DjEd_StepValueA_LeftRight                ; $6762
     ld [wLoopLengths], a                          ; $6765
     ret                                           ; $6768
 
@@ -9652,7 +9651,7 @@ DjS2_Field00_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field00_WavePattern
-; Calls: DjEd_StepValue_Up, DjS2_WaveRedrawStart, DjSnd_BuildWaveStaging
+; Calls: DjEd_StepValueA_DownRaises, DjS2_WaveRedrawStart, DjSnd_BuildWaveStaging
 ; Reads: wSound2WaveLen
 ; Takes the address of: wSound2WaveLen
 ; ================================================================================================================
@@ -9660,7 +9659,7 @@ DjS2_Field00_SyncCursor::
 DjS2_Field00_Edit::
     ld a, [wSound2WaveLen]                        ; $6A1A
     ld bc, $0002                                  ; $6A1D
-    call DjEd_StepValue_Up                        ; $6A20
+    call DjEd_StepValueA_DownRaises               ; $6A20
     ld hl, wSound2WaveLen                         ; $6A23
     cp [hl]                                       ; $6A26
     ret z                                         ; $6A27
@@ -9811,7 +9810,7 @@ DjS2_Field01_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field01_WaveGrid
-; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right, DjS2_WaveGraphColumn
+; Calls: DjEd_StepValueA_LeftRight, DjEd_StepValueA_UpRaises, DjS2_WaveGraphColumn
 ; Reads: wSound2WaveCursor
 ; Takes the address of: wSound2UserWave, wSound2WaveCursor, wWaveStaging
 ; ================================================================================================================
@@ -9819,7 +9818,7 @@ DjS2_Field01_SyncCursor::
 DjS2_Field01_Edit::
     ld a, [wSound2WaveCursor]                     ; $6ABD
     ld bc, $ff1f                                  ; $6ac0: $01 $1f $ff (a number, not a RAM address: ram_exclude)
-    call DjEd_StepValue_LeftRight                 ; $6AC3
+    call DjEd_StepValueA_LeftRight                ; $6AC3
     ld hl, wSound2WaveCursor                      ; $6AC6
     cp [hl]                                       ; $6AC9
     jr z, jr_005_6acd                             ; $6ACA
@@ -9835,7 +9834,7 @@ jr_005_6acd:
     ld a, [hl]                                    ; $6AD5
     push hl                                       ; $6AD6
     ld bc, $000f                                  ; $6AD7
-    call DjEd_StepValue_Right                     ; $6ADA
+    call DjEd_StepValueA_UpRaises                 ; $6ADA
     pop hl                                        ; $6ADD
     pop bc                                        ; $6ADE
     cp [hl]                                       ; $6ADF
@@ -9899,7 +9898,7 @@ DjS2_Field01_DrawMarker::
 
 ; ================================================================================================================
 ; DjS2_Field02_Length
-; SOUND II field 2 (length): A held, Up raises it and Down lowers it, 0-9 (`DjEd_StepValue_Right`); without A,
+; SOUND II field 2 (length): A held, Up raises it and Down lowers it, 0-9 (`DjEd_StepValueA_UpRaises`); without A,
 ; Left: field 0; Right: field 3; Down: field 6 (the loop length; this field is kept for the way back). Each frame
 ; it also syncs the page cursor (`DjS2_Field02_SyncCursor`), edits (`DjS2_Field02_Edit`) and draws its cursor
 ; (`DjS2_Field02_DrawCursor`).
@@ -9978,7 +9977,7 @@ DjS2_Field02_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field02_Length
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wSound2WaveLen
 ; Takes the address of: wSound2WaveLen
 ; ================================================================================================================
@@ -9986,7 +9985,7 @@ DjS2_Field02_SyncCursor::
 DjS2_Field02_Edit::
     ld a, [wSound2WaveLen + $1]                   ; $6B69
     ld bc, $0009                                  ; $6B6C
-    call DjEd_StepValue_Right                     ; $6B6F
+    call DjEd_StepValueA_UpRaises                 ; $6B6F
     ld hl, wSound2WaveLen + $1                    ; $6B72
     cp [hl]                                       ; $6B75
     ret z                                         ; $6B76
@@ -10023,10 +10022,10 @@ DjS2_Field02_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field03_ModDepth
-; SOUND II field 3 (mod depth): A held, Up raises it and Down lowers it, 0-99 (`DjEd_StepValue_Right`); without A,
-; Left: field 2; Right: field 4; Down: field 6 (the loop length; this field is kept for the way back). Each frame
-; it also syncs the page cursor (`DjS2_Field03_SyncCursor`), edits (`DjS2_Field03_Edit`) and draws its cursor
-; (`DjS2_Field03_DrawCursor`).
+; SOUND II field 3 (mod depth): A held, Up raises it and Down lowers it, 0-99 (`DjEd_StepValueA_UpRaises`);
+; without A, Left: field 2; Right: field 4; Down: field 6 (the loop length; this field is kept for the way back).
+; Each frame it also syncs the page cursor (`DjS2_Field03_SyncCursor`), edits (`DjS2_Field03_Edit`) and draws its
+; cursor (`DjS2_Field03_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field03_DrawCursor, DjS2_Field03_Edit, DjS2_Field03_SyncCursor
 ; Reads: hKeysNew, wSound2FieldCursor
@@ -10104,7 +10103,7 @@ DjS2_Field03_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field03_ModDepth
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wSound2Modulation
 ; Writes: wSound2Modulation
 ; ================================================================================================================
@@ -10112,7 +10111,7 @@ DjS2_Field03_SyncCursor::
 DjS2_Field03_Edit::
     ld a, [wSound2Modulation]                     ; $6BE7
     ld bc, $0063                                  ; $6BEA
-    call DjEd_StepValue_Right                     ; $6BED
+    call DjEd_StepValueA_UpRaises                 ; $6BED
     ld [wSound2Modulation], a                     ; $6BF0
     ret                                           ; $6BF3
 
@@ -10145,10 +10144,10 @@ DjS2_Field03_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field04_ModSpeed
-; SOUND II field 4 (mod speed): A held, Up raises it and Down lowers it, 0-99 (`DjEd_StepValue_Right`); without A,
-; Left: field 3; Right: field 5; Down: field 6 (the loop length; this field is kept for the way back). Each frame
-; it also syncs the page cursor (`DjS2_Field04_SyncCursor`), edits (`DjS2_Field04_Edit`) and draws its cursor
-; (`DjS2_Field04_DrawCursor`).
+; SOUND II field 4 (mod speed): A held, Up raises it and Down lowers it, 0-99 (`DjEd_StepValueA_UpRaises`);
+; without A, Left: field 3; Right: field 5; Down: field 6 (the loop length; this field is kept for the way back).
+; Each frame it also syncs the page cursor (`DjS2_Field04_SyncCursor`), edits (`DjS2_Field04_Edit`) and draws its
+; cursor (`DjS2_Field04_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field04_DrawCursor, DjS2_Field04_Edit, DjS2_Field04_SyncCursor
 ; Reads: hKeysNew, wSound2FieldCursor
@@ -10224,7 +10223,7 @@ DjS2_Field04_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field04_ModSpeed
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wSound2Modulation
 ; Writes: wSound2Modulation
 ; ================================================================================================================
@@ -10232,7 +10231,7 @@ DjS2_Field04_SyncCursor::
 DjS2_Field04_Edit::
     ld a, [wSound2Modulation + $1]                ; $6C5E
     ld bc, $0063                                  ; $6C61
-    call DjEd_StepValue_Right                     ; $6C64
+    call DjEd_StepValueA_UpRaises                 ; $6C64
     ld [wSound2Modulation + $1], a                ; $6C67
     ret                                           ; $6C6A
 
@@ -10265,9 +10264,9 @@ DjS2_Field04_DrawCursor::
 
 ; ================================================================================================================
 ; DjS2_Field05_ModMode
-; SOUND II field 5 (mod mode): A held, Down moves it on and Up back, 0-2 (`DjEd_StepValue_Up`); without A, Left:
-; field 4; Down: field 6 (the loop length; this field is kept for the way back). Each frame it also syncs the page
-; cursor (`DjS2_Field05_SyncCursor`), edits (`DjS2_Field05_Edit`) and draws its cursor
+; SOUND II field 5 (mod mode): A held, Down moves it on and Up back, 0-2 (`DjEd_StepValueA_DownRaises`); without
+; A, Left: field 4; Down: field 6 (the loop length; this field is kept for the way back). Each frame it also syncs
+; the page cursor (`DjS2_Field05_SyncCursor`), edits (`DjS2_Field05_Edit`) and draws its cursor
 ; (`DjS2_Field05_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjS2_Field05_DrawCursor, DjS2_Field05_DrawMarker, DjS2_Field05_Edit, DjS2_Field05_SyncCursor
@@ -10346,7 +10345,7 @@ DjS2_Field05_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field05_ModMode
-; Calls: DjEd_StepValue_Up
+; Calls: DjEd_StepValueA_DownRaises
 ; Reads: wSound2Modulation
 ; Writes: wSound2Modulation
 ; ================================================================================================================
@@ -10354,7 +10353,7 @@ DjS2_Field05_SyncCursor::
 DjS2_Field05_Edit::
     ld a, [wSound2Modulation + $2]                ; $6CE2
     ld bc, $0002                                  ; $6CE5
-    call DjEd_StepValue_Up                        ; $6CE8
+    call DjEd_StepValueA_DownRaises               ; $6CE8
     ld [wSound2Modulation + $2], a                ; $6CEB
     ret                                           ; $6CEE
 
@@ -10416,8 +10415,8 @@ DjS2_Field05_DrawMarker::
 
 ; ================================================================================================================
 ; DjS2_Field06_LoopLength
-; SOUND II field 6 (loop length): A held, Up raises it and Down lowers it, 2-16 (`DjEd_StepValue_Right`); without
-; A, Up: back to the field it came from; Down: field 7. Each frame it also syncs the page cursor
+; SOUND II field 6 (loop length): A held, Up raises it and Down lowers it, 2-16 (`DjEd_StepValueA_UpRaises`);
+; without A, Up: back to the field it came from; Down: field 7. Each frame it also syncs the page cursor
 ; (`DjS2_Field06_SyncCursor`), edits (`DjS2_Field06_Edit`) and draws its cursor (`DjS2_Field06_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawLoopBar, DjS2_Field06_DrawCursor, DjS2_Field06_Edit, DjS2_Field06_SyncCursor
@@ -10483,7 +10482,7 @@ DjS2_Field06_SyncCursor::
 ; three handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjS2_Field06_LoopLength
-; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_LeftRight, DjEd_StepValueA_UpRaises
 ; Reads: wLoopLengths
 ; Writes: wLoopLengths
 ; ================================================================================================================
@@ -10491,11 +10490,11 @@ DjS2_Field06_SyncCursor::
 DjS2_Field06_Edit::
     ld a, [wLoopLengths + $1]                     ; $6D64
     ld bc, $0210                                  ; $6D67
-    call DjEd_StepValue_Right                     ; $6D6A
+    call DjEd_StepValueA_UpRaises                 ; $6D6A
     ld [wLoopLengths + $1], a                     ; $6D6D
     ld a, [wLoopLengths + $1]                     ; $6D70
     ld bc, $0210                                  ; $6D73
-    call DjEd_StepValue_LeftRight                 ; $6D76
+    call DjEd_StepValueA_LeftRight                ; $6D76
     ld [wLoopLengths + $1], a                     ; $6D79
     ret                                           ; $6D7C
 
@@ -11222,9 +11221,9 @@ DjNs_DrawAllValues::
 
 ; ================================================================================================================
 ; DjNs_Field00_EnvDir
-; NOISE field 0 (env dir): A held, Down moves it on and Up back, 0-1 (`DjEd_StepValue_Up`); without A, Right:
-; field 1; Down: field 4 (the loop length; this field is kept for the way back). Each frame it also syncs the page
-; cursor (`DjNs_Field00_SyncCursor`), edits (`DjNs_Field00_Edit`) and draws its cursor
+; NOISE field 0 (env dir): A held, Down moves it on and Up back, 0-1 (`DjEd_StepValueA_DownRaises`); without A,
+; Right: field 1; Down: field 4 (the loop length; this field is kept for the way back). Each frame it also syncs
+; the page cursor (`DjNs_Field00_SyncCursor`), edits (`DjNs_Field00_Edit`) and draws its cursor
 ; (`DjNs_Field00_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field00_DrawCursor, DjNs_Field00_Edit, DjNs_Field00_SyncCursor
@@ -11289,7 +11288,7 @@ DjNs_Field00_SyncCursor::
 ; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field00_EnvDir
-; Calls: DjEd_StepValue_Up, Vram_WriteByteSafe
+; Calls: DjEd_StepValueA_DownRaises, Vram_WriteByteSafe
 ; Reads: wNoiseEnvelope
 ; Takes the address of: wNoiseEnvelope
 ; ================================================================================================================
@@ -11297,7 +11296,7 @@ DjNs_Field00_SyncCursor::
 DjNs_Field00_Edit::
     ld a, [wNoiseEnvelope]                        ; $709B
     ld bc, $0001                                  ; $709E
-    call DjEd_StepValue_Up                        ; $70A1
+    call DjEd_StepValueA_DownRaises               ; $70A1
     ld hl, wNoiseEnvelope                         ; $70A4
     cp [hl]                                       ; $70A7
     ret z                                         ; $70A8
@@ -11342,9 +11341,9 @@ DjNs_Field00_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field01_Volume
-; NOISE field 1 (volume): A held, Up raises it and Down lowers it, 0-15 (`DjEd_StepValue_Right`); without A, Left:
-; field 0; Right: field 2; Down: field 4 (the loop length; this field is kept for the way back). Each frame it
-; also syncs the page cursor (`DjNs_Field01_SyncCursor`), edits (`DjNs_Field01_Edit`) and draws its cursor
+; NOISE field 1 (volume): A held, Up raises it and Down lowers it, 0-15 (`DjEd_StepValueA_UpRaises`); without A,
+; Left: field 0; Right: field 2; Down: field 4 (the loop length; this field is kept for the way back). Each frame
+; it also syncs the page cursor (`DjNs_Field01_SyncCursor`), edits (`DjNs_Field01_Edit`) and draws its cursor
 ; (`DjNs_Field01_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field01_DrawCursor, DjNs_Field01_Edit, DjNs_Field01_SyncCursor
@@ -11419,7 +11418,7 @@ DjNs_Field01_SyncCursor::
 ; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field01_Volume
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wNoiseEnvelope
 ; Takes the address of: wNoiseEnvelope
 ; ================================================================================================================
@@ -11427,7 +11426,7 @@ DjNs_Field01_SyncCursor::
 DjNs_Field01_Edit::
     ld a, [wNoiseEnvelope + $2]                   ; $7123
     ld bc, $000f                                  ; $7126
-    call DjEd_StepValue_Right                     ; $7129
+    call DjEd_StepValueA_UpRaises                 ; $7129
     ld hl, wNoiseEnvelope + $2                    ; $712C
     cp [hl]                                       ; $712F
     ret z                                         ; $7130
@@ -11464,10 +11463,10 @@ DjNs_Field01_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field02_EnvPeriod
-; NOISE field 2 (env period): A held, Up raises it and Down lowers it, 0-7 (`DjEd_StepValue_Right`); without A,
-; Left: field 1; Right: field 3; Down: field 4 (the loop length; this field is kept for the way back). Each frame
-; it also syncs the page cursor (`DjNs_Field02_SyncCursor`), edits (`DjNs_Field02_Edit`) and draws its cursor
-; (`DjNs_Field02_DrawCursor`).
+; NOISE field 2 (env period): A held, Up raises it and Down lowers it, 0-7 (`DjEd_StepValueA_UpRaises`); without
+; A, Left: field 1; Right: field 3; Down: field 4 (the loop length; this field is kept for the way back). Each
+; frame it also syncs the page cursor (`DjNs_Field02_SyncCursor`), edits (`DjNs_Field02_Edit`) and draws its
+; cursor (`DjNs_Field02_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field02_DrawCursor, DjNs_Field02_Edit, DjNs_Field02_SyncCursor
 ; Reads: hKeysNew, wNoiseFieldCursor
@@ -11543,7 +11542,7 @@ DjNs_Field02_SyncCursor::
 ; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field02_EnvPeriod
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wNoiseEnvelope
 ; Takes the address of: wNoiseEnvelope
 ; ================================================================================================================
@@ -11551,7 +11550,7 @@ DjNs_Field02_SyncCursor::
 DjNs_Field02_Edit::
     ld a, [wNoiseEnvelope + $1]                   ; $719D
     ld bc, $0007                                  ; $71A0
-    call DjEd_StepValue_Right                     ; $71A3
+    call DjEd_StepValueA_UpRaises                 ; $71A3
     ld hl, wNoiseEnvelope + $1                    ; $71A6
     cp [hl]                                       ; $71A9
     ret z                                         ; $71AA
@@ -11588,9 +11587,9 @@ DjNs_Field02_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field03_Gate
-; NOISE field 3 (gate): A held, Up raises it and Down lowers it, 0-9 (`DjEd_StepValue_Right`); without A, Left:
-; field 2; Down: field 4 (the loop length; this field is kept for the way back). Each frame it also syncs the page
-; cursor (`DjNs_Field03_SyncCursor`), edits (`DjNs_Field03_Edit`) and draws its cursor
+; NOISE field 3 (gate): A held, Up raises it and Down lowers it, 0-9 (`DjEd_StepValueA_UpRaises`); without A,
+; Left: field 2; Down: field 4 (the loop length; this field is kept for the way back). Each frame it also syncs
+; the page cursor (`DjNs_Field03_SyncCursor`), edits (`DjNs_Field03_Edit`) and draws its cursor
 ; (`DjNs_Field03_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjNs_Field03_DrawCursor, DjNs_Field03_Edit, DjNs_Field03_SyncCursor
@@ -11657,7 +11656,7 @@ DjNs_Field03_SyncCursor::
 ; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field03_Gate
-; Calls: DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_UpRaises
 ; Reads: wNoiseGateLoop
 ; Takes the address of: wNoiseGateLoop
 ; ================================================================================================================
@@ -11665,7 +11664,7 @@ DjNs_Field03_SyncCursor::
 DjNs_Field03_Edit::
     ld a, [wNoiseGateLoop]                        ; $7206
     ld bc, $0009                                  ; $7209
-    call DjEd_StepValue_Right                     ; $720C
+    call DjEd_StepValueA_UpRaises                 ; $720C
     ld hl, wNoiseGateLoop                         ; $720F
     cp [hl]                                       ; $7212
     ret z                                         ; $7213
@@ -11702,8 +11701,8 @@ DjNs_Field03_DrawCursor::
 
 ; ================================================================================================================
 ; DjNs_Field04_LoopLength
-; NOISE field 4 (loop length): A held, Up raises it and Down lowers it, 2-16 (`DjEd_StepValue_Right`); without A,
-; Up: back to the field it came from; Down: field 5. Each frame it also syncs the page cursor
+; NOISE field 4 (loop length): A held, Up raises it and Down lowers it, 2-16 (`DjEd_StepValueA_UpRaises`); without
+; A, Up: back to the field it came from; Down: field 5. Each frame it also syncs the page cursor
 ; (`DjNs_Field04_SyncCursor`), edits (`DjNs_Field04_Edit`) and draws its cursor (`DjNs_Field04_DrawCursor`).
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawLoopBar, DjEd_DrawLoopBarNoise, DjNs_Field04_DrawCursor, DjNs_Field04_Edit,
@@ -11771,7 +11770,7 @@ DjNs_Field04_SyncCursor::
 ; handlers per field, from the field tables of the page).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field04_LoopLength
-; Calls: DjEd_StepValue_LeftRight, DjEd_StepValue_Right
+; Calls: DjEd_StepValueA_LeftRight, DjEd_StepValueA_UpRaises
 ; Reads: wNoiseGateLoop
 ; Writes: wNoiseGateLoop
 ; ================================================================================================================
@@ -11779,11 +11778,11 @@ DjNs_Field04_SyncCursor::
 DjNs_Field04_Edit::
     ld a, [wNoiseGateLoop + $1]                   ; $7271
     ld bc, $0210                                  ; $7274
-    call DjEd_StepValue_Right                     ; $7277
+    call DjEd_StepValueA_UpRaises                 ; $7277
     ld [wNoiseGateLoop + $1], a                   ; $727A
     ld a, [wNoiseGateLoop + $1]                   ; $727D
     ld bc, $0210                                  ; $7280
-    call DjEd_StepValue_LeftRight                 ; $7283
+    call DjEd_StepValueA_LeftRight                ; $7283
     ld [wNoiseGateLoop + $1], a                   ; $7286
     ret                                           ; $7289
 

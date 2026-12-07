@@ -1806,9 +1806,9 @@ bank,addr,name,conf,note,source
 05,48C0,DjNs_FieldDispatch,C,rst $18 on the NOISE field cursor,hand+auto
 05,48C4,DjNs_FieldTbl,C,8 NOISE field handlers,hand+auto
 05,48D4,Mode1F_State0C_Restart,C,back to state 04 with a fade,hand+auto
-05,48EA,DjEd_StepValue_Right,C,A held: Left / Right steps A within [B;C] with auto repeat and a blip (variant 1),hand+auto
-05,4925,DjEd_StepValue_Up,C,same for Up / Down (bits 6 / 7),hand+auto
-05,4960,DjEd_StepValue_LeftRight,C,same for Left / Right (bits 5 / 4),hand+auto
+05,48EA,DjEd_StepValueA_UpRaises,C,A held: Left / Right steps A within [B;C] with auto repeat and a blip (variant 1),hand+auto
+05,4925,DjEd_StepValueA_DownRaises,C,same for Up / Down (bits 6 / 7),hand+auto
+05,4960,DjEd_StepValueA_LeftRight,C,same for Left / Right (bits 5 / 4),hand+auto
 05,499B,DjEd_StepLeftRight,C,Left / Right step A between B and C (no A held needed),hand+auto
 05,49BB,DjEd_StepUpDown,C,Up / Down step A between B and C,hand+auto
 05,49DB,DjEd_StepDownUp,C,Down / Up step with auto repeat,hand+auto

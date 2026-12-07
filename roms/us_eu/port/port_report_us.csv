@@ -1806,9 +1806,9 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 05,48c0,DjNs_FieldDispatch,05:48d0,DjNs_FieldDispatch,code,
 05,48c4,DjNs_FieldTbl,05:48d4,DjNs_FieldTbl,data-differs,content differs: 10 of 16 bytes
 05,48d4,Mode1F_State0C_Restart,05:48e4,Mode1F_State0C_Restart,code,
-05,48ea,DjEd_StepValue_Right,05:48fa,DjEd_StepValue_Right,code,
-05,4925,DjEd_StepValue_Up,05:4935,DjEd_StepValue_Up,code,
-05,4960,DjEd_StepValue_LeftRight,05:4970,DjEd_StepValue_LeftRight,code,
+05,48ea,DjEd_StepValueA_UpRaises,05:48fa,DjEd_StepValueA_UpRaises,code,
+05,4925,DjEd_StepValueA_DownRaises,05:4935,DjEd_StepValueA_DownRaises,code,
+05,4960,DjEd_StepValueA_LeftRight,05:4970,DjEd_StepValueA_LeftRight,code,
 05,499b,DjEd_StepLeftRight,05:49ab,DjEd_StepLeftRight,code,
 05,49bb,DjEd_StepUpDown,05:49cb,DjEd_StepUpDown,code,
 05,49db,DjEd_StepDownUp,05:49eb,DjEd_StepDownUp,code,

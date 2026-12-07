@@ -111,8 +111,8 @@ bank,start,end,bytes,class,owner
 04,7C49,7C7F,55,UNUSED,Unused_Mode0A_PhotoStepWrap
 04,7C80,7CA2,35,JP_DEAD,Photo_StepWrap
 05,422C,4230,5,JP_EQUIV,DjTitle_DrawSongNumber
-05,497D,4989,13,JP_EQUIV,DjEd_StepValue_LeftRight
-05,498E,4998,11,JP_EQUIV,DjEd_StepValue_LeftRight
+05,497D,4989,13,JP_EQUIV,DjEd_StepValueA_LeftRight
+05,498E,4998,11,JP_EQUIV,DjEd_StepValueA_LeftRight
 05,49D2,49DC,11,JP_EQUIV,DjEd_StepUpDown
 05,4AC7,4ACD,7,JP_EQUIV,DjEd_ColumnVisible
 05,4B17,4B18,2,JP_EQUIV,DjEd_DrawNoteCursor_BlinkTail

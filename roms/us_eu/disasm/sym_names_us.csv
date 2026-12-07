@@ -1815,9 +1815,9 @@ bank,addr,name,conf,note,source
 05,48d0,DjNs_FieldDispatch,C,rst $18 on the NOISE field cursor,port JP 05:48C0
 05,48d4,DjNs_FieldTbl,C,8 NOISE field handlers; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte map),checked: port JP 05:48C4; content differs: 10 of 16 bytes
 05,48e4,Mode1F_State0C_Restart,C,back to state 04 with a fade,port JP 05:48D4
-05,48fa,DjEd_StepValue_Right,C,A held: Left / Right steps A within [B;C] with auto repeat and a blip (variant 1),port JP 05:48EA
-05,4935,DjEd_StepValue_Up,C,same for Up / Down (bits 6 / 7),port JP 05:4925
-05,4970,DjEd_StepValue_LeftRight,C,same for Left / Right (bits 5 / 4),port JP 05:4960
+05,48fa,DjEd_StepValueA_UpRaises,C,A held: Left / Right steps A within [B;C] with auto repeat and a blip (variant 1),port JP 05:48EA
+05,4935,DjEd_StepValueA_DownRaises,C,same for Up / Down (bits 6 / 7),port JP 05:4925
+05,4970,DjEd_StepValueA_LeftRight,C,same for Left / Right (bits 5 / 4),port JP 05:4960
 05,49ab,DjEd_StepLeftRight,C,Left / Right step A between B and C (no A held needed),port JP 05:499B
 05,49cb,DjEd_StepUpDown,C,Up / Down step A between B and C,port JP 05:49BB
 05,49eb,DjEd_StepDownUp,C,Down / Up step with auto repeat,port JP 05:49DB

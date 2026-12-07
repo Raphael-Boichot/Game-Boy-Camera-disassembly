@@ -4,7 +4,7 @@ bank,pc,value,reason
 00,0F81,ffe0,"`ld de,$ffe0` is the offset -$20 added to HL (`add hl,de`): one BG-map row up; not an address"
 03,6637,c0c0,"`ld de,$c0c0` loads two byte constants (D = E = $C0, tile-number bases), not an address"
 04,504B,c0c0,"`ld de,$c0c0` loads two byte constants (D = E = $C0, tile-number bases), not an address"
-05,6A8F,ff1f,"`ld bc,$ff1f` is a pair (B = $FF max, C = $1F min) for the value spinner DjEd_StepValue_LeftRight, not an address"
+05,6A8F,ff1f,"`ld bc,$ff1f` is a pair (B = $FF max, C = $1F min) for the value spinner DjEd_StepValueA_LeftRight, not an address"
 07,692E,ff80,"`ld bc,$ff80` is the offset -$80 added to HL (`add hl,bc`), not the address of hOamDmaRoutine"
 0A,40A2,ffd0,"`ld de,$ffd0` is -$30 added to HL for a range test (`add hl,de` then `jp c`), not an address"
 0A,40AB,fff0,"`ld de,$fff0` is -$10 added to HL for a range test, not an address"

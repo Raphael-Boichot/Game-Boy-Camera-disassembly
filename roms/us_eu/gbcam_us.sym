@@ -1814,9 +1814,9 @@
 05:48d0 DjNs_FieldDispatch
 05:48d4 DjNs_FieldTbl
 05:48e4 Mode1F_State0C_Restart
-05:48fa DjEd_StepValue_Right
-05:4935 DjEd_StepValue_Up
-05:4970 DjEd_StepValue_LeftRight
+05:48fa DjEd_StepValueA_UpRaises
+05:4935 DjEd_StepValueA_DownRaises
+05:4970 DjEd_StepValueA_LeftRight
 05:49ab DjEd_StepLeftRight
 05:49cb DjEd_StepUpDown
 05:49eb DjEd_StepDownUp

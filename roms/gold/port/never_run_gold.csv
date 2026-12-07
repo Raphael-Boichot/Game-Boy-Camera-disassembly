@@ -125,8 +125,8 @@ bank,start,end,bytes,class,owner
 04,63BC,63CA,15,UNUSED,Unused_LoadTilemap25_4B00
 04,7C49,7C7F,55,UNUSED,Unused_Mode0A_PhotoStepWrap
 04,7C80,7CA2,35,JP_DEAD,Photo_StepWrap
-05,497D,4989,13,JP_EQUIV,DjEd_StepValue_LeftRight
-05,498E,4998,11,JP_EQUIV,DjEd_StepValue_LeftRight
+05,497D,4989,13,JP_EQUIV,DjEd_StepValueA_LeftRight
+05,498E,4998,11,JP_EQUIV,DjEd_StepValueA_LeftRight
 05,49D2,49DC,11,JP_EQUIV,DjEd_StepUpDown
 05,49E2,49EA,9,JP_EQUIV,DjEd_StepUpDown
 05,5127,5145,31,JP_EQUIV,DjPerf_AnimateSpeakerBlink

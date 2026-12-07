@@ -2046,3 +2046,6 @@ bank,addr,old_name,new_name,old_conf,new_conf,reason
 09,6204,Mode21_State04_Countdown,Mode21_State04_LineUp,C,C,"owner 2026-12-07 (commenting pass): the runners walk to the start line; the countdown is state 5 (constant STATE_21_COUNTDOWN -> STATE_21_LINE_UP)"
 07,5650,Mode07_State03_TargetMenuA,Mode07_State03_GameOverMenu,C,C,"owner 2026-12-07 (commenting pass): the continue / quit menu after a game over (constant STATE_07_TARGET_MENU_A -> STATE_07_GAME_OVER_MENU)"
 07,5689,Mode07_State04_TargetMenuB,Mode07_State04_PauseMenu,C,C,"owner 2026-12-07 (commenting pass): the continue / quit menu of Start (constant STATE_07_TARGET_MENU_B -> STATE_07_PAUSE_MENU)"
+05,48EA,DjEd_StepValue_Right,DjEd_StepValueA_UpRaises,C,C,"owner 2026-12-07 (commenting pass): A held, Up raises the value and Down lowers it; no Left / Right"
+05,4925,DjEd_StepValue_Up,DjEd_StepValueA_DownRaises,C,C,"owner 2026-12-07 (commenting pass): A held, Down raises the value (a list read downwards)"
+05,4960,DjEd_StepValue_LeftRight,DjEd_StepValueA_LeftRight,C,C,"owner 2026-12-07 (commenting pass): named like the other two A-held steppers"
