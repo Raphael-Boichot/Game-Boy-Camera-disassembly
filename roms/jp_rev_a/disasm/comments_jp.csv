@@ -1523,6 +1523,9 @@ bank,addr,place,label,tag,text
 06,43BC,header,Mode15_DrawTwoDigits,C,A (0-99) as two big digits: the tens' and the units' 32-byte tiles from `Gfx_20_7180_Mode15_DrawTwoDigits` to DE.
 06,43F3,header,Mode15_DrawTwoDigitsInterval,C,A (0-99) as two small digits: the 16-byte tiles from `Gfx_20_70E0_Mode15_DrawTwoDigitsInterval` to DE (the number of shots).
 06,4422,header,Mode15_DrawIntervalText,C,"The caption of interval index A on the map (`$986C` and on): index 0 its own four tiles ($76-$79) and no unit; 1-24 the seconds unit ($72, $73); 25-29 the minutes unit ($74, $75)."
+06,4425,step,Mode15_DrawIntervalText,C,"Index 0: tiles $76-$79 in the 2 x 2 area, the unit cleared ($FF)."
+06,445A,step,Mode15_DrawIntervalText,C,"1-24: the number's tiles $68-$6B and the seconds unit ($72, $73)."
+06,448B,step,Mode15_DrawIntervalText,C,"25-29: the number's tiles and the minutes unit ($74, $75)."
 06,44BC,header,Mode15_StepValue,C,"Left (bit 5 of the keys at HL) lowers A down to B, Right raises it up to C, each step with a sound."
 06,44D9,header,Mode16_ShutterbugMagic,C,"Mode $16, the MAGIC menu of the SHOOT parlor (SHUTTERBUG in the international ROMs): TRICK LENSES (9 lenses), MONTAGE (7 layouts), PANORAMA (shoot, with its direction, or print the panoramas), GAME FACE (shoot it, try it in BALL, or, Select held, edit it in DOODLE); A on the shoot row goes to the shooting (mode $14) with `wShootVariant`: 3-$0B a lens, $0C-$12 a montage, $13 / $14 a panorama, $15 the Game Face. B leaves to the parlor. Dispatches on `wState`."
 06,44F1,header,Mode16_State00_Init,C,"Shutterbug menu state 0: loads the menu, its pages and icons."
@@ -1597,7 +1600,10 @@ bank,addr,place,label,tag,text
 06,577C,header,Compose_DrawPhotoCursor,C,COMPOSE: the photo cursor.
 06,578D,header,Compose_BuildFusion,C,"FUSION: for each of the 14 tile rows, the row of both pictures (`Compose_FusionLoadRows`) averaged pixel by pixel (`Compose_FusionMerge`) and copied to its VRAM row (`Compose_BuildFusion_Tbl57B5`)."
 06,57C3,header,Compose_FusionLoadRows,C,Copies tile row H (256 bytes) of picture 1 to `wBlendRows` and of picture 2 to `wBlendRows` + $100 (SRAM addresses from `Photo_GetSramAddress_Far`).
-06,57F6,header,Compose_FusionMerge,I,"Averages the 128 eight-pixel lines (two bytes each: 16 tiles of 8 lines) of `wBlendRows` with those of `wBlendRows` + $100, pixel by pixel: (a + b + r) / 2 for each 2-bit shade, the rounding bit r from the pattern $55 rotated every line (an ordered dither); the result stays in `wBlendRows`."
+06,57F6,header,Compose_FusionMerge,C,"Averages the 128 eight-pixel lines (two bytes each: 16 tiles of 8 lines) of `wBlendRows` with those of `wBlendRows` + $100, pixel by pixel: (a + b + r) / 2 for each 2-bit shade, done on the bit planes four pixels at a time. The rounding bit r comes from the pattern $55, rotated every line, so it alternates from pixel to pixel and from line to line (a checkerboard dither). The result stays in `wBlendRows`."
+06,5802,step,Compose_FusionMerge,C,The even pixels (mask $55): the low planes summed with the rounding bit; the carry of that sum added to the sum of the high planes; that halved sum written back as the new high and low bits.
+06,5832,step,Compose_FusionMerge,C,"The odd pixels (mask $AA): the same, shifted the other way (`rr` keeps the carry out of bit 7)."
+06,5866,step,Compose_FusionMerge,C,"The next line, with the rounding pattern rotated."
 06,5871,header,Compose_BuildSplit,C,"SPLIT: the four quarters (`Compose_SplitQuadrant`: picture 0 at offset $0000, picture 2 at $0080, picture 1 at $0700, picture 3 at $0780 of `wPhotoImage`), then the whole picture to VRAM (`$9000`, `$8800`, `$8000`)."
 06,58C0,header,Compose_SplitQuadrant,C,Copies one quarter (7 tile rows of 8 tiles) of picture A from its SRAM slot to the same place in `wPhotoImage`: HL is both the source and the destination offset.
 06,58F1,header,Compose_DrawFreeCount,C,The number of the new photo (`wPhotoCount` + 1) as two digits.
@@ -1620,7 +1626,11 @@ bank,addr,place,label,tag,text
 06,5C45,header,Mode18_Pick2_DrawCursor,C,"The vertical slot cursor at `Mode18_Pick2_SlotPosTbl` [slot], animated by `Mode18_Pick2_CursorAnimTbl`."
 06,5C8B,header,Mode18_DrawArrows,C,"The two arrow sprites: list $5A at Y $34, X $70 and $5B at Y $6C, X $70."
 06,5C9C,header,Mode18_LoadAllThumbs,C,"The thumbnails of the four slots (`Mode18_LoadThumb`), skipping those with bit 7 set."
-06,5CB2,header,Mode18_LoadThumb,C,"The thumbnail of slot C, photo [HL], to its tile area for the orientation (`Mode18_LoadThumb_Tbl5D44`): from the photo's SRAM slot (offset $E00) or, for an empty slot ($FF), the placeholder of `Mode18_LoadThumb_Tbl5D54` ($C8 bytes, then three 8-byte copies)."
+06,5CB2,header,Mode18_LoadThumb,C,"The thumbnail of slot C (0-3), photo [HL], into its tile area. The destination comes from `Mode18_LoadThumb_Tbl5D44` (orientation `wOpt3ToggleB` x 4 + slot). The source is the photo's thumbnail in SRAM (offset $E00 of its slot, `Photo_GetSramAddress_Far`) or, for an empty slot ($FF), a placeholder from `Mode18_LoadThumb_Tbl5D54` (address and bank, 3 bytes per orientation and slot). The thumbnail is 32 x 28 pixels, so the copy is $C8 bytes (12 tiles and the top half of the 13th), then the top halves of the last three tiles: the bottom four lines of the last tile row are never copied."
+06,5CB2,step,Mode18_LoadThumb,C,The destination: entry orientation x 4 + slot of `Mode18_LoadThumb_Tbl5D44`.
+06,5CCC,step,Mode18_LoadThumb,C,"A photo: its SRAM bank and address, + $E00 (the thumbnail)."
+06,5CE1,step,Mode18_LoadThumb,C,"An empty slot: the placeholder's address and bank, entry orientation x 4 + slot of `Mode18_LoadThumb_Tbl5D54`."
+06,5CFB,step,Mode18_LoadThumb,C,"$C8 bytes, then three times: skip 8 bytes on both sides (the bottom half of a tile), copy 8 (the top half of the next)."
 06,5D6C,header,Mode18_DrawSlotNumber,C,"The photo number of the slot (A): a stock picture mark (photos 30 and up, counted from 1 again) at $8C20, tens at $8C50, units at $8C60; for an empty slot ($FF) the three tiles blank."
 06,5DD7,header,Mode18_LoadTileIndexed,C,Copies tile A of the table at HL (bank $11) to DE.
 06,5DE6,header,Mode14_ShootLiveView,C,"Mode $14, the shooting: the live view with BRIGHTNESS and CONTRAST, the shutter and its variants (self-timer, interval, lenses, montage, panorama, Game Face), the options page (dither, shutter sound, flip, palette), the save of the shot (docs §18.6, §18.7). Dispatches on `wState`."
@@ -1773,6 +1783,13 @@ bank,addr,place,label,tag,text
 07,4BEA,header,Unused_Link_SumSlotBuffer,I,"Never called: an 8-bit sum and an 8-bit XOR of the $1000 bytes of `wPhotoImage`, into `wUnusedLinkBufSum` and `wUnusedLinkBufXor` (shown by `Unused_Link_LoadTiles`): a check of a transferred photo, left from development."
 07,4C08,header,LinkPick_Far,C,"The photo picker of the exchange (`Mode0E_State03_PickPhoto`), three substates: init, browse, exit. A sender picks from its own album; a receiver browses the peer's album, each page of 8 thumbnails asked for over the cable (docs §14.10). 30 positions in 4 pages (8, 8, 8, 6); a far-called routine, it returns through `Far_Call_Return`."
 07,4C12,header,LinkPick_Substate0_Init,C,"Picker init: clears the thumbnail tiles ($9000), loads the picker tiles and map (shared with the album picker of mode $0F), a black tile at $8FF0 and a black map row at $9BE0, the number of choosable photos, music, fade in; then the page of `wPhotoIndex` (reset to 0 if past 29): asked for or loaded, its thumbnails, the cursor (the enlarged thumbnail flashed if a photo is there), the message strip and icon."
+07,4C12,step,LinkPick_Substate0_Init,C,"Display, palettes (BGP and OBP0 normal, OBP1 $D2), scroll 0, the cancel latch cleared."
+07,4C2F,step,LinkPick_Substate0_Init,C,The thumbnail tiles cleared; the picker's tiles and map.
+07,4C54,step,LinkPick_Substate0_Init,C,A black tile at $8FF0 and a black map row at $9BE0.
+07,4C70,step,LinkPick_Substate0_Init,C,"The number of choosable photos, screen on, music, fade in."
+07,4C86,step,LinkPick_Substate0_Init,C,"The page of `wPhotoIndex` (0 if past 29): asked for or loaded, its thumbnails."
+07,4C9D,step,LinkPick_Substate0_Init,C,"A photo at the cursor: the enlarged thumbnail, the cursor flashed for four frames, its tile slot blanked; no photo: cursor $11."
+07,4CD0,step,LinkPick_Substate0_Init,C,"The cursor, the page tabs, the message strip and the icon; the next substate."
 07,4CE6,header,LinkPick_SetBrowseLimit,C,"`wLinkPickCount`: the own photo count on a sender (`wLnkOwnCount` without bit 7), the peer's count on a receiver."
 07,4CFC,header,LinkPick_Substate1_Browse,C,"Picker browse, each frame: after a B, waits for the cancel to cross (the peer's command byte $EF), then exits with `wAbResult` 2. B: sends the cancel ($EF as the command). A on a photo: exits with `wAbResult` 1. Else the D-pad (`LinkPick_Navigate`)."
 07,4D5E,header,LinkPick_Substate2_Exit,C,"Picker exit: after A, the cursor sprite animated through 4 frames of 9 frames each; then screen off and the next state of mode $0E (4, `Mode0E_State04_PickDone`, which reads `wAbResult`)."
@@ -1871,6 +1888,10 @@ bank,addr,place,label,tag,text
 07,6316,header,SpaceFever_Boss_EndB,C,"Space Fever II, the boss: the end, second part (wave state 11)."
 07,6387,header,SpaceFever_MoveEnemies,C,"Space Fever II (mode $07, the shooting game of PLAY): Steps the path of each enemy."
 07,63B2,header,SpaceFever_MoveEnemy,C,"Enemy DE on its path (points from BC, 2 bytes each): at or past its path end its bit (`SpaceFever_MoveEnemy_Tbl641C`) is set in `wShootFinishedMask`; while alive (state 0) its x, y = the path point at its position + its base x, y, x mirrored ($50 - x) when `wShootPathMirror` has bit 7."
+07,63B2,step,SpaceFever_MoveEnemy,C,At or past the path's end: the enemy's bit into `wShootFinishedMask`.
+07,63CA,step,SpaceFever_MoveEnemy,C,Alive only: the path point at its position (2 bytes from BC).
+07,63E7,step,SpaceFever_MoveEnemy,C,"x, y = point + base."
+07,6400,step,SpaceFever_MoveEnemy,C,Mirrored: x = $50 - (point + base).
 07,6424,header,SpaceFever_DrawEnemies,C,"Space Fever II (mode $07, the shooting game of PLAY): Sprite x = value + $48."
 07,6470,header,SpaceFever_DrawEnemySprite,C,"Space Fever II (mode $07, the shooting game of PLAY): Sprite ids from $62 up are boss pieces."
 07,648A,header,SpaceFever_FireBullet,C,"Space Fever II (mode $07, the shooting game of PLAY): Round-robin of 8 bullet slots."
@@ -2005,10 +2026,19 @@ bank,addr,place,label,tag,text
 08,4291,header,Mode1C_State03_PrintMain,C,"Print-one state 3: the dialog sprite; Select (no D-pad held) opens the options (EXPOSURE / FRAMES, state 4); Start switches the comment card on or off (`wPrintExtraFlag`, docs §17.4, shown by the speech-bubble sprite $CA); A prints, B goes back (state 7)."
 08,42E3,header,Mode1C_DrawJitterSprite,C,"The print dialog's two sprite lists ($5F, $60, random 0-1 pixel jitter every second frame, as `Link_DrawAbortJitter`) and the comment-card marker $CA when it is on."
 08,4329,header,Mode1C_State04_OptionsMenu,C,"Print-one state 4, the options: two blinking arrows (every 16 frames); B or Select closes them (state 3). Up: the screen slides 16 frames (`Slide_ScyDeltaTbl`, the split line following it) to the density slider (state 5); Down: the other way to the frame choice NORMAL / WILD (state 6)."
+08,4329,step,Mode1C_State04_OptionsMenu,C,"The two arrows, shown 16 frames out of 32."
+08,4344,step,Mode1C_State04_OptionsMenu,C,B or Select: the print screen again (state 3).
+08,4359,step,Mode1C_State04_OptionsMenu,C,"A D-pad press: a sound, the arrow animation reset."
+08,4372,step,Mode1C_State04_OptionsMenu,C,"Up: the slider's tiles, the screen slides up 16 frames (the split line following it), the density (state 5)."
+08,43A1,step,Mode1C_State04_OptionsMenu,C,"Down: the buttons' tiles, the slide the other way, the frame choice (state 6)."
 08,43E1,header,Mode1C_State05_OptionDensity,C,"Print-one state 5, the density (EXPOSURE: `wPrintIntensity`, the exposure byte of PRINT): Left / Right held move it; A, B or Down slide back and save it with the counters (`Counters_Store_Far`); A returns to the print screen (state 3), B / Down to the options (state 4)."
 08,4441,header,Mode1C_ReadDensityKeys,C,"Left held: density - 1 (down to 0), Right held: + 1 (up to $7F), one step a frame; a sound on each new or repeated press."
 08,4467,header,Mode1C_DrawDensityMarker,C,"The slider marker at X = $23 + density x $B7 / 256 (rounded), Y $0B; list $C7 while Left or Right is held, else $C6."
 08,4489,header,Mode1C_State06_OptionToggle,C,"Print-one state 6, FRAMES: Left NORMAL (the border), Right WILD (`wChoiceCursorA`). A: the arrow animation, then the slide back and the border picker (state 9) or the wild-frame picker (state $0C); B or Up: the slide back to the options (state 4)."
+08,4489,step,Mode1C_State06_OptionToggle,C,"Left / Right, the arrow; then A, B or Up, each with its sound."
+08,44AF,step,Mode1C_State06_OptionToggle,C,"A: the arrow animation to frame 2, the pressed button's tiles."
+08,44CD,step,Mode1C_State06_OptionToggle,C,"The slide back, 16 frames."
+08,44EB,step,Mode1C_State06_OptionToggle,C,B or Up: the options (state 4); A: the border picker (NORMAL) or the wild-frame picker (WILD).
 08,4508,header,Mode1C_LoadToggleTiles,C,The pressed tiles of the chosen button: NORMAL at $8DF0 or WILD at $8EF0 ($C0 bytes each).
 08,452C,header,Mode1C_ReadToggleKeys,C,"Left: 0 (NORMAL), Right: 1 (WILD) into `wChoiceCursorA`, with a sound."
 08,4545,header,Mode1C_DrawToggleArrow,C,"The arrow over the chosen button (`Mode1C_ToggleArrowPosTbl`), animated by `Mode1C_ToggleArrowAnimTbl`: frame 0 at rest; after A the frames advance on their tick counts; frame 5 draws nothing."
@@ -2337,11 +2367,21 @@ bank,addr,place,label,tag,text
 09,6BB1,header,Run_FlagHeight,C,RUN! RUN! RUN! (mode $21): D048 = min($74; D048 + 5 or 6) - D049.
 09,6BE1,header,Run_ConfettiUpdate,C,"RUN! RUN! RUN! (mode $21): Updates the 10 confetti records: Run_ConfettiParticle for each record, step 6 (C)."
 09,6BEF,header,Run_ConfettiParticle,C,"RUN! RUN! RUN! (mode $21): One confetti record (offset C): by its frame number the sideways speed dx is applied in full (frames 2, 6, $0B, $0F), halved (1, 3, 5, 7, $0A, $0C, $0E, $10) or replaced by a new random +-2 when bit 7 is set; x stays within 4..$FB; then y += dy and a carry out of y calls Run_ConfettiRespawn (C)."
+09,6BEF,step,Run_ConfettiParticle,C,Which move for the record's frame number.
+09,6C29,step,Run_ConfettiParticle,C,"Frames 1, 3, 5, 7, $0A, $0C, $0E, $10: x += dx / 2, kept only inside 4..$FB."
+09,6C40,step,Run_ConfettiParticle,C,"Frames 2, 6, $0B, $0F: x += dx, the same bounds."
+09,6C55,step,Run_ConfettiParticle,C,"Other frames with bit 7 set: a new random dx, +2 or -2."
+09,6C6B,step,Run_ConfettiParticle,C,y += dy; a carry respawns the particle.
 09,6C7B,header,Run_ConfettiRespawn,C,"RUN! RUN! RUN! (mode $21): Respawn of a confetti record: when $D048 = 2 it sets y and dy to 0 (the piece stays), else a new random x ((random & $F8) + 4) and y (random & $0F) (C)."
 09,6CA1,header,Run_Celebration,C,RUN! RUN! RUN! (mode $21): Requests $30 then $16; pose table 09:6CE1.
 09,6CEE,header,Run_Add16,C,RUN! RUN! RUN! (mode $21): [DE] += [HL] with sign extension.
 09,6D00,header,Unused_Run_Sub16,C,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper."
 09,6D12,header,Run_DrawPlayer,I,"The player's runner: screen x from (position - camera) / 2 (off screen: the band scroll parked at $A0), y from the jump height / 2; its meta-sprite list by pose (`Run_DrawPlayer_Tbl6DA8`, `Run_DrawMeta`); at top speed (pose $8A, speed level 4 or more) the speed-lines sprite ($2C) for 5 frames; then the STAT split lines for its band from the pose's height (`Run_SplitScreenLine`)."
+09,6D12,step,Run_DrawPlayer,C,"The offset from the camera, halved; off screen, $A0."
+09,6D2D,step,Run_DrawPlayer,C,"The sprite at X $78 - offset, Y $70 - jump height / 2; the offset is the band's scroll."
+09,6D40,step,Run_DrawPlayer,C,The pose's meta-sprite list.
+09,6D4E,step,Run_DrawPlayer,C,Pose $8A at speed level 4 or more: the speed lines for 5 frames.
+09,6D70,step,Run_DrawPlayer,C,The band's split line: jump height / 2 + an entry of `Run_DrawPlayer_Tbl6DA4` (A from $53) or `Run_DrawPlayer_Tbl6D9C` (A from $13).
 09,6E06,header,Run_DrawChick,C,RUN!: draws the chick.
 09,6E96,header,Run_DrawMoleAndScene,C,RUN!: draws the mole and the scene.
 09,6F0A,header,Run_DrawRunner3,C,"RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen (Run_ScaledPosition returns NC) (C)."

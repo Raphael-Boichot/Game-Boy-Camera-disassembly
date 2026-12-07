@@ -759,6 +759,7 @@ Mode15_DrawIntervalText::
     and a                                         ; $4422
     jr nz, jr_006_4456                            ; $4423
 
+    ; Index 0: tiles $76-$79 in the 2 x 2 area, the unit cleared ($FF).
     ld a, $76                                     ; $4425
     ld hl, $986c                                  ; $4427
     call Vram_WriteByteSafe                       ; $442A
@@ -784,6 +785,7 @@ jr_006_4456:
     cp $19                                        ; $4456
     jr nc, jr_006_448b                            ; $4458
 
+    ; 1-24: the number's tiles $68-$6B and the seconds unit ($72, $73).
     ld a, $68                                     ; $445A
     ld hl, $986c                                  ; $445C
     call Vram_WriteByteSafe                       ; $445F
@@ -805,6 +807,7 @@ jr_006_4456:
     ret                                           ; $448A
 
 
+    ; 25-29: the number's tiles and the minutes unit ($74, $75).
 jr_006_448b:
     ld a, $68                                     ; $448B
     ld hl, $986c                                  ; $448D
@@ -4436,8 +4439,9 @@ Compose_FusionLoadRows::
 ; ================================================================================================================
 ; Compose_FusionMerge
 ; Averages the 128 eight-pixel lines (two bytes each: 16 tiles of 8 lines) of `wBlendRows` with those of
-; `wBlendRows` + $100, pixel by pixel: (a + b + r) / 2 for each 2-bit shade, the rounding bit r from the pattern
-; $55 rotated every line (an ordered dither); the result stays in `wBlendRows`. (I)
+; `wBlendRows` + $100, pixel by pixel: (a + b + r) / 2 for each 2-bit shade, done on the bit planes four pixels at
+; a time. The rounding bit r comes from the pattern $55, rotated every line, so it alternates from pixel to pixel
+; and from line to line (a checkerboard dither). The result stays in `wBlendRows`.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_BuildFusion
 ; Reads: hScratchA, hScratchB
@@ -4453,6 +4457,8 @@ Compose_FusionMerge::
     ldh [hScratchB], a                            ; $57FE
     ld a, $80                                     ; $5800
 
+    ; The even pixels (mask $55): the low planes summed with the rounding bit; the carry of that sum added to the sum
+    ; of the high planes; that halved sum written back as the new high and low bits.
 jr_006_5802:
     ldh [hScratchA], a                            ; $5802
     ld a, [hl]                                    ; $5804
@@ -4490,6 +4496,8 @@ jr_006_5802:
     or [hl]                                       ; $582F
     ld [hl], a                                    ; $5830
     dec e                                         ; $5831
+
+    ; The odd pixels (mask $AA): the same, shifted the other way (`rr` keeps the carry out of bit 7).
     ld a, [hl]                                    ; $5832
     and $aa                                       ; $5833
     ld c, a                                       ; $5835
@@ -4528,6 +4536,8 @@ jr_006_5802:
     or [hl]                                       ; $5863
     ld [hl+], a                                   ; $5864
     inc e                                         ; $5865
+
+    ; The next line, with the rounding pattern rotated.
     ldh a, [hScratchB]                            ; $5866
     rlca                                          ; $5868
     ldh [hScratchB], a                            ; $5869
@@ -5506,9 +5516,12 @@ jr_006_5ca1:
 
 ; ================================================================================================================
 ; Mode18_LoadThumb
-; The thumbnail of slot C, photo [HL], to its tile area for the orientation (`Mode18_LoadThumb_Tbl5D44`): from the
-; photo's SRAM slot (offset $E00) or, for an empty slot ($FF), the placeholder of `Mode18_LoadThumb_Tbl5D54` ($C8
-; bytes, then three 8-byte copies).
+; The thumbnail of slot C (0-3), photo [HL], into its tile area. The destination comes from
+; `Mode18_LoadThumb_Tbl5D44` (orientation `wOpt3ToggleB` x 4 + slot). The source is the photo's thumbnail in SRAM
+; (offset $E00 of its slot, `Photo_GetSramAddress_Far`) or, for an empty slot ($FF), a placeholder from
+; `Mode18_LoadThumb_Tbl5D54` (address and bank, 3 bytes per orientation and slot). The thumbnail is 32 x 28
+; pixels, so the copy is $C8 bytes (12 tiles and the top half of the 13th), then the top halves of the last three
+; tiles: the bottom four lines of the last tile row are never copied.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_LoadAllThumbs, Mode18_Pick1_Input, Mode18_Pick2_Input
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -5517,6 +5530,7 @@ jr_006_5ca1:
 ; ================================================================================================================
 ; C
 Mode18_LoadThumb::
+    ; The destination: entry orientation x 4 + slot of `Mode18_LoadThumb_Tbl5D44`.
     push bc                                       ; $5CB2
     push hl                                       ; $5CB3
     ld a, [wOpt3ToggleB]                          ; $5CB4
@@ -5534,6 +5548,8 @@ Mode18_LoadThumb::
     ld d, [hl]                                    ; $5CC9
     pop hl                                        ; $5CCA
     pop bc                                        ; $5CCB
+
+    ; A photo: its SRAM bank and address, + $E00 (the thumbnail).
     ld a, [hl]                                    ; $5CCC
     cp $ff                                        ; $5CCD
     jr z, jr_006_5ce1                             ; $5CCF
@@ -5544,6 +5560,7 @@ Mode18_LoadThumb::
     add hl, bc                                    ; $5CDE
     jr jr_006_5cfb                                ; $5CDF
 
+    ; An empty slot: the placeholder's address and bank, entry orientation x 4 + slot of `Mode18_LoadThumb_Tbl5D54`.
 jr_006_5ce1:
     ld a, [wOpt3ToggleB]                          ; $5CE1
     sla a                                         ; $5CE4
@@ -5564,6 +5581,8 @@ jr_006_5ce1:
     ld h, b                                       ; $5CF9
     ld l, c                                       ; $5CFA
 
+    ; $C8 bytes, then three times: skip 8 bytes on both sides (the bottom half of a tile), copy 8 (the top half of the
+    ; next).
 jr_006_5cfb:
     ld bc, $00c8                                  ; $5CFB
     push af                                       ; $5CFE

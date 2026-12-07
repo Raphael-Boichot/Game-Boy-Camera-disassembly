@@ -8803,6 +8803,7 @@ jr_009_6be4:
 ; $0F), halved (1, 3, 5, 7, $0A, $0C, $0E, $10) or replaced by a new random +-2 when bit 7 is set; x stays within
 ; 4..$FB; then y += dy and a carry out of y calls Run_ConfettiRespawn (C)
 Run_ConfettiParticle::
+    ; Which move for the record's frame number.
     push bc                                       ; $6BEF
     ld b, $00                                     ; $6BF0
     ld hl, wRunConfetti + $4                      ; $6BF2
@@ -8846,6 +8847,7 @@ Run_ConfettiParticle::
 
     jr jr_009_6c55                                ; $6C27
 
+    ; Frames 1, 3, 5, 7, $0A, $0C, $0E, $10: x += dx / 2, kept only inside 4..$FB.
 jr_009_6c29:
     ld hl, wRunConfetti + $1                      ; $6C29
     add hl, bc                                    ; $6C2C
@@ -8863,6 +8865,7 @@ jr_009_6c29:
     ld [hl], a                                    ; $6C3D
     jr jr_009_6c6b                                ; $6C3E
 
+    ; Frames 2, 6, $0B, $0F: x += dx, the same bounds.
 jr_009_6c40:
     ld hl, wRunConfetti + $1                      ; $6C40
     add hl, bc                                    ; $6C43
@@ -8879,6 +8882,7 @@ jr_009_6c40:
     ld [hl], a                                    ; $6C52
     jr jr_009_6c6b                                ; $6C53
 
+    ; Other frames with bit 7 set: a new random dx, +2 or -2.
 jr_009_6c55:
     bit 7, a                                      ; $6C55
     jr z, jr_009_6c6b                             ; $6C57
@@ -8898,6 +8902,7 @@ jr_009_6c66:
     add hl, bc                                    ; $6C69
     ld [hl], a                                    ; $6C6A
 
+    ; y += dy; a carry respawns the particle.
 jr_009_6c6b:
     ld hl, wRunConfetti + $3                      ; $6C6B
     add hl, bc                                    ; $6C6E
@@ -9094,6 +9099,7 @@ jr_009_6d0d:
 ; ================================================================================================================
 ; C
 Run_DrawPlayer::
+    ; The offset from the camera, halved; off screen, $A0.
     ld hl, wRunCameraPos                          ; $6D12
     ld a, [wRunPlayerPos]                         ; $6D15
     sub [hl]                                      ; $6D18
@@ -9110,6 +9116,7 @@ Run_DrawPlayer::
     ldh [hScxBand1], a                            ; $6D2A
     ld c, a                                       ; $6D2C
 
+    ; The sprite at X $78 - offset, Y $70 - jump height / 2; the offset is the band's scroll.
 jr_009_6d2d:
     ld a, c                                       ; $6D2D
     push af                                       ; $6D2E
@@ -9124,12 +9131,16 @@ jr_009_6d2d:
     pop af                                        ; $6D3C
     ldh [hScxBand1], a                            ; $6D3D
     push bc                                       ; $6D3F
+
+    ; The pose's meta-sprite list.
     ld hl, Run_DrawPlayer_Tbl6DA8                 ; $6D40
     ld de, wRunPlayerPose                         ; $6D43
     ld a, [wRunPlayerTickStep]                    ; $6D46
     call Run_DrawMeta                             ; $6D49
     pop bc                                        ; $6D4C
     push af                                       ; $6D4D
+
+    ; Pose $8A at speed level 4 or more: the speed lines for 5 frames.
     ld a, [wRunPlayerPose]                        ; $6D4E
     cp $8a                                        ; $6D51
     jr nz, jr_009_6d61                            ; $6D53
@@ -9151,6 +9162,8 @@ jr_009_6d61:
     ld a, $2c                                     ; $6D6B
     call Oam_AddMeta_B02_6E4B                     ; $6D6D
 
+    ; The band's split line: jump height / 2 + an entry of `Run_DrawPlayer_Tbl6DA4` (A from $53) or
+    ; `Run_DrawPlayer_Tbl6D9C` (A from $13).
 jr_009_6d70:
     pop af                                        ; $6D70
     cp $53                                        ; $6D71

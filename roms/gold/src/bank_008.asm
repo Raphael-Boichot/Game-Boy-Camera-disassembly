@@ -562,6 +562,7 @@ jr_008_42f5:
 ; C: Up -> density; Down -> second option; B/Select back; BGB watchpoint pass 2026-10-25: ran only in mode 1C and
 ; state 04 (5627 hits in 13 runs: 1C:04 x5627; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_State04_OptionsMenu::
+    ; The two arrows, shown 16 frames out of 32.
     ld a, [wBlinkCounter]                         ; $4329
     inc a                                         ; $432C
     ld [wBlinkCounter], a                         ; $432D
@@ -575,6 +576,7 @@ Mode1C_State04_OptionsMenu::
     ld bc, $5018                                  ; $433E
     call Oam_AddMeta_B01_4000                     ; $4341
 
+    ; B or Select: the print screen again (state 3).
 jr_008_4344:
     ldh a, [hKeysNew]                             ; $4344
     and PADF_B | PADF_SELECT                      ; $4346
@@ -587,6 +589,7 @@ jr_008_4344:
     ret                                           ; $4358
 
 
+    ; A D-pad press: a sound, the arrow animation reset.
 jr_008_4359:
     ldh a, [hKeysNewRepeat]                       ; $4359
     and PADF_DPAD                                 ; $435B
@@ -600,6 +603,7 @@ jr_008_4359:
     bit PADB_UP, a                                ; $436E
     jr z, jr_008_43a1                             ; $4370
 
+    ; Up: the slider's tiles, the screen slides up 16 frames (the split line following it), the density (state 5).
     call Oam_ClearShadow                          ; $4372
     farcopy Vram_CopyFromBank, Gfx_18_7A80_Mode1C_State02_ShowPrintScreen, $86a0, $0080 ; $4375
     ld hl, Slide_ScyDeltaTbl                      ; $4383
@@ -625,6 +629,7 @@ jr_008_4388:
     ret                                           ; $43A0
 
 
+    ; Down: the buttons' tiles, the slide the other way, the frame choice (state 6).
 jr_008_43a1:
     bit 7, a                                      ; $43A1
     ret z                                         ; $43A3
@@ -824,6 +829,7 @@ jr_008_4485:
 ; C: Left/Right toggles D674; two tile variants; BGB watchpoint pass 2026-10-25: ran only in mode 1C and state 06
 ; (3256 hits in 10 runs: 1C:06 x3256; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_State06_OptionToggle::
+    ; Left / Right, the arrow; then A, B or Up, each with its sound.
     call Mode1C_ReadToggleKeys                    ; $4489
     call Mode1C_DrawToggleArrow                   ; $448C
     ldh a, [hKeysNew]                             ; $448F
@@ -845,6 +851,8 @@ Mode1C_State06_OptionToggle::
     ld a, SFX1_KEY_LEFT_RIGHT                     ; $44A9
     call nz, Snd_Sfx1                             ; $44AB
     pop af                                        ; $44AE
+
+    ; A: the arrow animation to frame 2, the pressed button's tiles.
     push af                                       ; $44AF
     bit 0, a                                      ; $44B0
     jr z, jr_008_44cd                             ; $44B2
@@ -863,6 +871,7 @@ jr_008_44bf:
     cp $02                                        ; $44C9
     jr nz, jr_008_44bf                            ; $44CB
 
+    ; The slide back, 16 frames.
 jr_008_44cd:
     call Oam_ClearShadow                          ; $44CD
     ld hl, Slide_ScyDeltaTbl                      ; $44D0
@@ -885,6 +894,7 @@ jr_008_44d5:
     dec b                                         ; $44E8
     jr nz, jr_008_44d5                            ; $44E9
 
+    ; B or Up: the options (state 4); A: the border picker (NORMAL) or the wild-frame picker (WILD).
     pop af                                        ; $44EB
     bit 0, a                                      ; $44EC
     jr nz, jr_008_44f6                            ; $44EE

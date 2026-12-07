@@ -1986,6 +1986,7 @@ LinkPick_SubstateTbl::
 ; ================================================================================================================
 ; C
 LinkPick_Substate0_Init::
+    ; Display, palettes (BGP and OBP0 normal, OBP1 $D2), scroll 0, the cancel latch cleared.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4BCF
     ldh [hLcdcShadow], a                          ; $4BD1
     ld a, DMGPAL_0123_NORMAL                      ; $4BD3
@@ -1999,11 +2000,15 @@ LinkPick_Substate0_Init::
     ldh [hScxBand1], a                            ; $4BE5
     ldh [hScyBand1], a                            ; $4BE7
     ld [wLinkCancelLatch], a                      ; $4BE9
+
+    ; The thumbnail tiles cleared; the picker's tiles and map.
     ld hl, $9000                                  ; $4BEC
     ld bc, $0800                                  ; $4BEF
     call Mem_Zero                                 ; $4BF2
     farcopy Mem_CopyFromBank, Gfx_13_5800_Mode0F_State00_Init, $8000, $1000 ; $4BF5
     farcopy Mem_CopyFromBank, Map_24_54C0_Mode0F_State00_Init, $9800, $0240 ; $4C03
+
+    ; A black tile at $8FF0 and a black map row at $9BE0.
     ld hl, $8ff0                                  ; $4C11
     ld a, $ff                                     ; $4C14
     ld b, $04                                     ; $4C16
@@ -2028,10 +2033,13 @@ jr_007_4c26:
     dec b                                         ; $4C2A
     jr nz, jr_007_4c26                            ; $4C2B
 
+    ; The number of choosable photos, screen on, music, fade in.
     call LinkPick_SetBrowseLimit                  ; $4C2D
     screen_on                                     ; $4C30
     play_music MUSIC_PHOTO_PICKER                 ; $4C39
     call Pal_FadeIn                               ; $4C40
+
+    ; The page of `wPhotoIndex` (0 if past 29): asked for or loaded, its thumbnails.
     ld a, [wPhotoIndex]                           ; $4C43
     cp $1e                                        ; $4C46
     jr c, jr_007_4c4e                             ; $4C48
@@ -2044,6 +2052,9 @@ jr_007_4c4e:
     call LinkPick_RequestRemotePage               ; $4C51
     ld a, [wPhotoIndex]                           ; $4C54
     call LinkPick_LoadPageThumbs                  ; $4C57
+
+    ; A photo at the cursor: the enlarged thumbnail, the cursor flashed for four frames, its tile slot blanked; no
+    ; photo: cursor $11.
     call LinkPick_NoPhotoHere                     ; $4C5A
     jr c, jr_007_4c88                             ; $4C5D
 
@@ -2068,6 +2079,7 @@ jr_007_4c88:
     ld a, $11                                     ; $4C88
     ld [wCursorSpriteVar], a                      ; $4C8A
 
+    ; The cursor, the page tabs, the message strip and the icon; the next substate.
 jr_007_4c8d:
     call LinkPick_DrawCursor                      ; $4C8D
     call LinkPick_LoadPhotoIndex                  ; $4C90
@@ -6147,6 +6159,7 @@ jr_007_6352:
 ; ================================================================================================================
 ; C: path point to screen x;y with offsets and mirror
 SpaceFever_MoveEnemy::
+    ; At or past the path's end: the enemy's bit into `wShootFinishedMask`.
     ld hl, wShootPathPos + $1                     ; $6374
     add hl, de                                    ; $6377
     add hl, de                                    ; $6378
@@ -6165,6 +6178,7 @@ SpaceFever_MoveEnemy::
     ret                                           ; $638B
 
 
+    ; Alive only: the path point at its position (2 bytes from BC).
 jr_007_638c:
     ld hl, wShootEnemyState                       ; $638C
     add hl, de                                    ; $638F
@@ -6186,6 +6200,7 @@ jr_007_638c:
     bit 7, a                                      ; $63A5
     jr nz, jr_007_63c2                            ; $63A7
 
+    ; x, y = point + base.
     ld a, [hl+]                                   ; $63A9
     push hl                                       ; $63AA
     ld hl, wShootEnemyBaseX                       ; $63AB
@@ -6205,6 +6220,7 @@ jr_007_638c:
     ret                                           ; $63C1
 
 
+    ; Mirrored: x = $50 - (point + base).
 jr_007_63c2:
     ld a, [hl+]                                   ; $63C2
     push hl                                       ; $63C3
