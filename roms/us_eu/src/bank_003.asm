@@ -468,7 +468,7 @@ AnimEd_DrawSpeedHand_Gfx429D::
 ; Mode12_State04_ToggleLoop
 ; Animation editor state 4, the cursor on the loop-at-end flag: A toggles `wAnimLoopFlag` when released (the
 ; animation marked changed); Left goes to entry 46, Right to entry 0 (state 1, or 9 in the range mode); Select:
-; the tools; B: the exit.
+; the tools; B: the exit, or the save dialog when the animation was changed.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_ClearSparks, AnimEd_DrawEntryCursor, AnimEd_DrawLoopHand, AnimEd_LoadEntryThumb,
 ;     AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowLoopFlag, AnimEd_UpdateSparks (+ 2 more)
@@ -482,6 +482,9 @@ AnimEd_DrawSpeedHand_Gfx429D::
 Mode12_State04_ToggleLoop::
     call AnimEd_DrawEntryCursor                   ; $42A5
     call AnimEd_UpdateSparks                      ; $42A8
+
+    ; A: the pressed flag's tiles until A is released; then the flag toggled and shown, its animation, the animation
+    ; marked changed.
     ldh a, [hKeysNew]                             ; $42AB
     bit PADB_A, a                                 ; $42AD
     jr z, jr_003_4303                             ; $42AF
@@ -518,6 +521,8 @@ jr_003_42df:
     ret                                           ; $4302
 
 
+    ; The hand on the flag; Left: entry 46, Right: entry 0, with its thumbnail, value and number; state 1, or 9 in the
+    ; range mode.
 jr_003_4303:
     call AnimEd_DrawLoopHand                      ; $4303
     ldh a, [hKeysNewRepeat]                       ; $4306
@@ -558,6 +563,7 @@ jr_003_4339:
     ret                                           ; $433E
 
 
+    ; Select: the tools.
 jr_003_433f:
     bit 2, a                                      ; $433F
     jr z, jr_003_434c                             ; $4341
@@ -567,6 +573,7 @@ jr_003_433f:
     ret                                           ; $434B
 
 
+    ; B: the exit, or the save dialog when the animation was changed.
 jr_003_434c:
     bit 1, a                                      ; $434C
     ret z                                         ; $434E
@@ -752,6 +759,8 @@ jr_003_43fb:
 Mode12_State08_ToolsMenu::
     call AnimEd_ToolsMenuMove                     ; $440E
     call AnimEd_ToolsMenuCursor                   ; $4411
+
+    ; A, B or Down, each with its sound.
     ldh a, [hKeysNew]                             ; $4414
     and PADF_A | PADF_B | PADF_DOWN               ; $4416
     ret z                                         ; $4418
@@ -771,6 +780,8 @@ Mode12_State08_ToolsMenu::
     ld a, SFX1_KEY_LEFT_RIGHT                     ; $442E
     call nz, Snd_Sfx1                             ; $4430
     pop af                                        ; $4433
+
+    ; A: the tool's pressed frame, the menu tiles, 25 frames.
     push af                                       ; $4434
     bit 0, a                                      ; $4435
     jr z, jr_003_4451                             ; $4437
@@ -785,6 +796,7 @@ Mode12_State08_ToolsMenu::
     ld bc, $0019                                  ; $444B
     call Wait_Frames                              ; $444E
 
+    ; The menu slides away, 16 frames; the top rows' map back.
 jr_003_4451:
     call Oam_ClearShadow                          ; $4451
     ld hl, Slide_ScyDeltaTbl                      ; $4454
@@ -807,6 +819,9 @@ jr_003_4459:
     ld [wSpriteAnimFrame + $3], a                 ; $4468
     ld [wSpriteAnimTick + $3], a                  ; $446B
     farcopy Vram_CopyFromBank, Map_1D_7FC0_Mode12_State08_ToolsMenu, $9840, $0040 ; $446E
+
+    ; B or Down: the map a second time (the same copy), the grid (state 1); A: the tool's state
+    ; (`AnimEd_ToolsStateTbl`).
     pop af                                        ; $447C
     bit 0, a                                      ; $447D
     jr nz, jr_003_4495                            ; $447F
@@ -1872,6 +1887,7 @@ jr_003_4a2e:
 ; ================================================================================================================
 ; C: number of loops 1..50 for the range
 Mode12_State0C_LoopCount::
+    ; Down / Up (with repeat) step the count, 2-50 wrapping; while either is held the count does not blink.
     call AnimEd_DrawLoopCountSprite               ; $4A3C
     ldh a, [hKeysNewRepeat]                       ; $4A3F
     ld b, a                                       ; $4A41
@@ -1910,6 +1926,7 @@ jr_003_4a69:
     xor a                                         ; $4A72
     ld [wBlinkCounter], a                         ; $4A73
 
+    ; A: apply (state $0D).
 jr_003_4a76:
     ldh a, [hKeysNew]                             ; $4A76
     bit PADB_A, a                                 ; $4A78
@@ -1920,6 +1937,8 @@ jr_003_4a76:
     ret                                           ; $4A88
 
 
+    ; B: the range's marks redrawn ($A7 on the lower end, $A8 inside, $A9 on the higher), the end arrow and the $A8
+    ; mark at the moving end; back to state $0B.
 jr_003_4a89:
     bit 1, a                                      ; $4A89
     ret z                                         ; $4A8B
@@ -4290,7 +4309,9 @@ AnimEd_Decor_CtxEntryTbl::
 
 ; ================================================================================================================
 ; AnimEd_Ctx0_Decor
-; Animation editor (mode $12): Context 0: draws the tool bar tiles.
+; Animation editor (mode $12), context 0 of its opening (three contexts take turns, `AnimEd_CoroYield`): the grid
+; built cell by cell, from the bottom row and right to left, a sprite sweeping along; then the top-left corner's
+; tiles. With the loop flag set, its tiles first ($97C0, $9770).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_StartDecorations
 ; Calls: Vram_CopyFromBank
@@ -4299,9 +4320,10 @@ AnimEd_Decor_CtxEntryTbl::
 ; Address taken by: AnimEd_StartDecorations
 ; Listed in: AnimEd_Decor_CtxEntryTbl
 ; ================================================================================================================
-; C: context 0: draws the tool bar tiles. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus,
-; modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: context 0 of the opening: builds the grid cell by cell. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of
+; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx0_Decor::
+    ; With the loop flag: its tiles.
     ld a, [wAnimLoopFlag]                         ; $56C1
     and a                                         ; $56C4
     jr z, jr_003_56e3                             ; $56C5
@@ -4318,17 +4340,17 @@ jr_003_56e3:
 
 ; ================================================================================================================
 ; AnimEd_Ctx0_Decor_RowLoop
-; Animation editor (mode $12): Row loop top (3 rows) of the decor strip drawn by context 0: two map cells per row
-; from the table at DE, then 16 columns with a sprite sweep.
+; One grid row of the opening (3 rows, bottom first; two tile rows each).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield, Oam_AddMeta_B01_4000, Vram_CopyFromBank, Vram_WriteByteSafe
 ; Reads: wSprXTmp, wSprYTmp
 ; Writes: wSprXTmp, wSprYTmp
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: row loop top (3 rows) of the decor strip drawn by context 0: two map cells per row from the table at DE, then 16
-; columns with a sprite sweep (branch target; code read 2026-10-19)
+; C: row loop top (3 rows) of the grid built by context 0: two map cells per row from the table at DE, then 16 columns
+; with a sprite sweep (branch target; code read 2026-10-19)
 AnimEd_Ctx0_Decor_RowLoop::
+    ; The sprite's y; the right edge's two cells (AnimEd_Ctx0_Decor_Map57A6 (Japanese ROM)).
     push af                                       ; $56EE
     swap a                                        ; $56EF
     add $48                                       ; $56F1
@@ -4350,6 +4372,8 @@ jr_003_56f8:
     dec a                                         ; $5709
     jr nz, jr_003_56f8                            ; $570A
 
+    ; 16 cells, right to left, one a frame: $85 for an entry holding a photo, $7E for a blank one ($FE, $FF), over
+    ; $5C; the sweeping sprite (list $77 or $78, changing every two cells) on it. The entries are read from 46 down.
     push de                                       ; $570C
     ld a, $10                                     ; $570D
 
@@ -4396,6 +4420,7 @@ jr_003_5726:
     dec a                                         ; $5750
     jr nz, jr_003_570f                            ; $5751
 
+    ; The left edge's two cells; up to the next grid row.
     pop de                                        ; $5753
     ld a, $02                                     ; $5754
 
@@ -4427,6 +4452,7 @@ jr_003_5772:
     dec a                                         ; $5773
     jp nz, AnimEd_Ctx0_Decor_RowLoop              ; $5774
 
+    ; The top-left corner's tiles (rows 12-15, columns 0-2) and the tiles at $9500.
     ld a, $67                                     ; $5777
     ld hl, $9980                                  ; $5779
     call Vram_WriteByteSafe                       ; $577C
@@ -4763,7 +4789,8 @@ AnimEd_Ctx2_BorderSprite_PtrTbl5928::
 
 ; ================================================================================================================
 ; AnimEd_StartExitTransition
-; Animation editor (mode $12): Sets the three exit contexts and draws the transition tiles.
+; Starts the editor's closing: the three contexts set to the exit routines (`AnimEd_ExitCtx0`, 1, 2), the first
+; frame's three sprites, the top-left corner blanked, the tiles at $9500; then context 0 runs.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State05_Exit, Mode12_State11_TestStart
 ; Calls: AnimEd_ExitCtx0, Oam_AddMeta_B01_4000, Oam_HideUnused, Vram_CopyFromBank, Vram_WriteByteSafe
@@ -4773,6 +4800,7 @@ AnimEd_Ctx2_BorderSprite_PtrTbl5928::
 ; of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/); C: the routine is executed in this build's
 ; coverage run and at most a quarter of its Japanese instructions are ...
 AnimEd_StartExitTransition::
+    ; Two sprite animations reset; the contexts' return addresses.
     ld a, $80                                     ; $5930
     ld [wSpriteAnimTick], a                       ; $5932
     ld [wSpriteAnimTick + $1], a                  ; $5935
@@ -4791,6 +4819,8 @@ AnimEd_StartExitTransition::
     ld [wCtx2Ret], a                              ; $5955
     ld a, HIGH(AnimEd_ExitCtx2)                   ; $5958
     ld [wCtx2Ret + $1], a                         ; $595A
+
+    ; The first frame: three sprites.
     xor a                                         ; $595D
     ld [wCoroIndex], a                            ; $595E
     ld a, $77                                     ; $5961
@@ -4804,6 +4834,8 @@ AnimEd_StartExitTransition::
     call Oam_AddMeta_B01_4000                     ; $5976
     call Oam_HideUnused                           ; $5979
     rst Rst08_WaitVBlank                          ; $597C
+
+    ; The top-left corner's tiles: $60, $61, the rest blank ($FE).
     ld a, $60                                     ; $597D
     ld hl, $9980                                  ; $597F
     call Vram_WriteByteSafe                       ; $5982
@@ -4834,6 +4866,8 @@ AnimEd_StartExitTransition::
     ld a, $fe                                     ; $59C5
     ld hl, $99e2                                  ; $59C7
     call Vram_WriteByteSafe                       ; $59CA
+
+    ; The tiles at $9500; context 0 started.
     farcopy Vram_CopyFromBank, Gfx_0C_5500_Mode12_State0F_ClearAll, $9500, $0060 ; $59CD
     call AnimEd_ExitCtx0                          ; $59DB
     ret                                           ; $59DE
@@ -4926,7 +4960,8 @@ AnimEd_Exit_CtxEntryTbl::
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx0
-; Animation editor (mode $12): Exit context 0.
+; Exit context 0: the grid erased row by row, from the top and left to right, a sprite sweeping along (the opening
+; of `AnimEd_Ctx0_Decor` in reverse).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_StartExitTransition
 ; Address taken by: AnimEd_StartExitTransition
@@ -4941,8 +4976,7 @@ AnimEd_ExitCtx0::
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx0_RowLoop
-; Animation editor (mode $12): Row loop top (3 rows) of the exit sweep of context 0: blanks two cells per row
-; ($FE) and sweeps 16 columns with a sprite.
+; One grid row of the closing (3 rows, top first).
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield_B, Oam_AddMeta_B01_4000, Vram_WriteByteSafe
 ; Reads: wSprXTmp, wSprYTmp
@@ -4952,6 +4986,7 @@ AnimEd_ExitCtx0::
 ; C: row loop top (3 rows) of the exit sweep of context 0: blanks two cells per row ($FE) and sweeps 16 columns with a
 ; sprite (branch target; code read 2026-10-19)
 AnimEd_ExitCtx0_RowLoop::
+    ; The sprite's y; the left edge's two cells blanked ($FE).
     push af                                       ; $5A2C
     cpl                                           ; $5A2D
     add $05                                       ; $5A2E
@@ -4972,6 +5007,7 @@ jr_003_5a39:
     dec a                                         ; $5A48
     jr nz, jr_003_5a39                            ; $5A49
 
+    ; 16 cells, left to right, one a frame: the sweeping sprite, then the cell blanked.
     ld a, $10                                     ; $5A4B
 
 jr_003_5a4d:
@@ -5008,6 +5044,7 @@ jr_003_5a4d:
     dec a                                         ; $5A86
     jr nz, jr_003_5a4d                            ; $5A87
 
+    ; The right edge's two cells blanked; down to the next grid row.
     ld a, $02                                     ; $5A89
 
 jr_003_5a8b:
@@ -5040,7 +5077,9 @@ jr_003_5aa4:
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx1
-; Animation editor (mode $12): Exit context 1.
+; Exit context 1: 15 frames of its sprite only; then a 2 x 2 tile block ($A0-$A3) moves left along map rows 2-3
+; from column $11, one column every two frames (tiles $4C / $4D for the frame between), the column it leaves
+; blanked; then its sprite until the closing ends.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield_B, AnimEd_ExitCtx1_Sprite, Vram_WriteByteSafe
 ; Address taken by: AnimEd_StartExitTransition
@@ -5049,6 +5088,7 @@ jr_003_5aa4:
 ; C: exit context 1. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx1::
+    ; 15 frames of the sprite.
     ld bc, $1e0f                                  ; $5AAA
 
 jr_003_5aad:
@@ -5057,6 +5097,7 @@ jr_003_5aad:
     dec c                                         ; $5AB3
     jr nz, jr_003_5aad                            ; $5AB4
 
+    ; 30 frames: the block one column further left every two frames.
     ld hl, $9851                                  ; $5AB6
     ld b, $1e                                     ; $5AB9
 
@@ -5098,6 +5139,7 @@ jr_003_5abb:
     and a                                         ; $5B05
     jr nz, jr_003_5abb                            ; $5B06
 
+    ; Done: the sprite only.
 jr_003_5b08:
     call AnimEd_ExitCtx1_Sprite                   ; $5B08
     call AnimEd_CoroYield_B                       ; $5B0B
@@ -5151,7 +5193,9 @@ AnimEd_ExitCtx1_Sprite_PtrTbl5B28::
 
 ; ================================================================================================================
 ; AnimEd_ExitCtx2
-; Animation editor (mode $12): Exit context 2.
+; Exit context 2: the same on map rows 4-5 with tiles $9C-$9F; between columns 3 and $10
+; (`AnimEd_ExitCtx2_InRange`) the lower row keeps the frame line ($9F, $4E, $4F); the block leaves $58 above and
+; $49 or $4E below.
 ; -- cross-references, generated from the code --
 ; Calls: AnimEd_CoroYield_B, AnimEd_ExitCtx2_InRange, AnimEd_ExitCtx2_Sprite, Vram_WriteByteSafe
 ; Address taken by: AnimEd_StartExitTransition
@@ -5160,6 +5204,7 @@ AnimEd_ExitCtx1_Sprite_PtrTbl5B28::
 ; C: exit context 2. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx2::
+    ; 15 frames of the sprite.
     ld bc, $1e0f                                  ; $5B30
 
 jr_003_5b33:
@@ -5168,6 +5213,7 @@ jr_003_5b33:
     dec c                                         ; $5B39
     jr nz, jr_003_5b33                            ; $5B3A
 
+    ; 30 frames: the block one column further left every two frames.
     ld hl, $9891                                  ; $5B3C
     ld b, $1e                                     ; $5B3F
 
@@ -5237,6 +5283,7 @@ jr_003_5b9e:
     and a                                         ; $5BAB
     jr nz, jr_003_5b41                            ; $5BAC
 
+    ; Done: the sprite only.
 jr_003_5bae:
     call AnimEd_ExitCtx2_Sprite                   ; $5BAE
     call AnimEd_CoroYield_B                       ; $5BB1
@@ -7715,9 +7762,10 @@ jr_003_66b4:
 
 ; ================================================================================================================
 ; HotSpotFx_02_FadeThroughBlack
-; Effect 2: reads the shown photo back from VRAM into `wPhotoImage` and darkens its planes in four steps (shown
-; after each), then loads the new photo and shows it at the darkest step, one step lighter, then plain: a fade
-; through black.
+; Effect 2, a fade through black. The shown photo is read back from VRAM into `wPhotoImage`, then darkened four
+; times by one shade, each step shown. The new photo is shown two shades darker, one shade darker, then as it is.
+; The darkening works on the bit planes: high = high OR low, low = NOT old high XOR new high, which gives shade +
+; 1, at most 3 (black).
 ; -- cross-references, generated from the code --
 ; Calls: Photo_LoadImage_Far, Vram_CopyFromBank4_Padded
 ; Reads: wHotSpotShownPhoto
@@ -7727,6 +7775,7 @@ jr_003_66b4:
 ; ================================================================================================================
 ; C: fade through black
 HotSpotFx_02_FadeThroughBlack::
+    ; The shown photo read back from VRAM ($9000, $8800).
     ld a, $00                                     ; $66D1
     ld hl, $9000                                  ; $66D3
     ld de, wPhotoImage                            ; $66D6
@@ -7737,6 +7786,8 @@ HotSpotFx_02_FadeThroughBlack::
     ld de, wPhotoImage + $800                     ; $66E4
     ld bc, $0600                                  ; $66E7
     call Vram_CopyFromBank4_Padded                ; $66EA
+
+    ; Four times: every pixel one shade darker, shown.
     ld b, $04                                     ; $66ED
 
 jr_003_66ef:
@@ -7775,6 +7826,7 @@ jr_003_66f6:
     dec b                                         ; $6723
     jr nz, jr_003_66ef                            ; $6724
 
+    ; The new photo two shades darker (high = $FF, low = high OR low), shown.
     ld a, [wHotSpotShownPhoto]                    ; $6726
     ldh [hFarcallAArg], a                         ; $6729
     farcall Photo_LoadImage_Far                   ; $672B
@@ -7803,6 +7855,8 @@ jr_003_6739:
     ld de, $8800                                  ; $6758
     ld bc, $0600                                  ; $675B
     call Vram_CopyFromBank4_Padded                ; $675E
+
+    ; Again, one shade darker, shown.
     ld a, [wHotSpotShownPhoto]                    ; $6761
     ldh [hFarcallAArg], a                         ; $6764
     farcall Photo_LoadImage_Far                   ; $6766
@@ -7836,6 +7890,8 @@ jr_003_6774:
     ld de, $8800                                  ; $6797
     ld bc, $0600                                  ; $679A
     call Vram_CopyFromBank4_Padded                ; $679D
+
+    ; Again, as it is.
     ld a, [wHotSpotShownPhoto]                    ; $67A0
     ldh [hFarcallAArg], a                         ; $67A3
     farcall Photo_LoadImage_Far                   ; $67A5
@@ -9479,17 +9535,17 @@ jr_003_6fc7:
 
 ; ================================================================================================================
 ; HotSpotEd_DrawSlots_SlotLoop
-; Hot-spot editor (mode $1A): Per-slot loop top (B counts the slots, C the slot number): draws the slot icon when
-; it is the cursor slot or its flag is set.
+; One of the five slots, C (B counts them).
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_SlotIconFlags, HotSpotEd_SlotXY, Oam_AddMeta_B01_4000
 ; Reads: hFrameCounter, wHsSelected
 ; Takes the address of: wHotspotBlock, wSpriteAnimFrame, wSpriteAnimTick
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: per-slot loop top (B counts the slots, C the slot number): draws the slot icon when it is the cursor slot or its
-; flag is set (branch target; code read 2026-10-19)
+; C: per-slot loop top (B counts the slots, C the slot number): draws the slot when it is the selected one, the others
+; on alternate frames (branch target; code read 2026-10-19)
 HotSpotEd_DrawSlots_SlotLoop::
+    ; Not the selected slot: drawn only on alternate frames (frame counter XOR slot number).
     push bc                                       ; $6FCA
     ld b, $00                                     ; $6FCB
     ld de, $0000                                  ; $6FCD
@@ -9502,6 +9558,8 @@ HotSpotEd_DrawSlots_SlotLoop::
     and $01                                       ; $6FD9
     jr z, jr_003_702e                             ; $6FDB
 
+    ; A used slot: its animation from which of sound / effect / jump it has (`HotSpotEd_SlotIconFlags`), else
+    ; animation 0; the current frame's meta-sprite at the slot's place (`HotSpotEd_SlotXY`).
 jr_003_6fdd:
     ld hl, wHotspotBlock                          ; $6FDD
     add hl, bc                                    ; $6FE0
@@ -9526,6 +9584,8 @@ jr_003_6fdd:
     pop af                                        ; $6FFD
     call Oam_AddMeta_B01_4000                     ; $6FFE
     pop bc                                        ; $7001
+
+    ; After the frame's ticks: the next frame, or frame 0 at the end ($FF).
     ld hl, wSpriteAnimTick + $1                   ; $7002
     add hl, bc                                    ; $7005
     ld a, [hl]                                    ; $7006
@@ -9561,6 +9621,7 @@ jr_003_7029:
     add hl, bc                                    ; $702C
     inc [hl]                                      ; $702D
 
+    ; The next slot, wrapping at 5.
 jr_003_702e:
     pop bc                                        ; $702E
     ld a, c                                       ; $702F

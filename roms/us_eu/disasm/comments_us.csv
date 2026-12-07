@@ -595,12 +595,20 @@ bank,addr,place,label,tag,text
 03,41B5,header,Mode12_State03_EditSpeed,C,"Animation editor state 3, the cursor on the speed field: A held with Up / Down (with repeat) lowers or raises `wAnimSpeed`, 0-99 wrapping (frames per photo = speed + 1, `Mode13_State04_PlayRun`); Down (A up) back to the grid (state 1, or 9 in the range mode); Up to the border field (state $20); Select: the tools; B: the exit."
 03,41F5,step,Mode12_State03_EditSpeed,C,A not held: the moves out of the field.
 03,4266,header,AnimEd_DrawSpeedHand,C,Animation editor (mode $12): Animated hand sprite beside the speed digits.
-03,42A5,header,Mode12_State04_ToggleLoop,C,"Animation editor state 4, the cursor on the loop-at-end flag: A toggles `wAnimLoopFlag` when released (the animation marked changed); Left goes to entry 46, Right to entry 0 (state 1, or 9 in the range mode); Select: the tools; B: the exit."
+03,42A5,header,Mode12_State04_ToggleLoop,C,"Animation editor state 4, the cursor on the loop-at-end flag: A toggles `wAnimLoopFlag` when released (the animation marked changed); Left goes to entry 46, Right to entry 0 (state 1, or 9 in the range mode); Select: the tools; B: the exit, or the save dialog when the animation was changed."
+03,42AB,step,Mode12_State04_ToggleLoop,C,"A: the pressed flag's tiles until A is released; then the flag toggled and shown, its animation, the animation marked changed."
+03,4303,step,Mode12_State04_ToggleLoop,C,"The hand on the flag; Left: entry 46, Right: entry 0, with its thumbnail, value and number; state 1, or 9 in the range mode."
+03,433F,step,Mode12_State04_ToggleLoop,C,Select: the tools.
+03,434C,step,Mode12_State04_ToggleLoop,C,"B: the exit, or the save dialog when the animation was changed."
 03,4364,header,AnimEd_DrawLoopHand,C,Animation editor (mode $12): Animated hand sprite beside the loop indicator.
 03,43A3,header,Mode12_State05_Exit,C,"Animation editor state 5: the exit transition, LCD off, back to the EDIT menu (mode $05): both branches of the test of A lead there, so it has no effect."
 03,43C6,header,Mode12_State06_ToolsOpen,C,Animation editor state 6: loads the tools window.
 03,43E0,header,Mode12_State07_ToolsSlideIn,C,Animation editor state 7: slides the tools window in.
 03,440E,header,Mode12_State08_ToolsMenu,C,"Animation editor state 8, the tools menu: Left / Right pick one of five tools (`wEditorMenuOption`); A: its press frame, 25 frames, then the menu scrolls away and `AnimEd_ToolsStateTbl` gives the next state ($09 range / loop, $1D sort dialog, $10 pack, $11 test, $1A clear dialog); B or Down scroll it away back to the grid (state 1)."
+03,4414,step,Mode12_State08_ToolsMenu,C,"A, B or Down, each with its sound."
+03,4434,step,Mode12_State08_ToolsMenu,C,"A: the tool's pressed frame, the menu tiles, 25 frames."
+03,4451,step,Mode12_State08_ToolsMenu,C,"The menu slides away, 16 frames; the top rows' map back."
+03,447C,step,Mode12_State08_ToolsMenu,C,"B or Down: the map a second time (the same copy), the grid (state 1); A: the tool's state (`AnimEd_ToolsStateTbl`)."
 03,44A9,header,AnimEd_ToolsMenuMove,C,"Left / Right (with repeat) move the tools-menu choice, 0-4, with a sound."
 03,44CA,header,AnimEd_ToolsMenuCursor,C,Animation editor (mode $12): Draws the tool menu cursor sprite.
 03,44E7,header,Mode12_State09_RangeBrowse,C,"Animation editor state 9, LOOP (from the tools): the grid cursor as in state 1 (off the grid to the speed field or the loop flag). A on an entry inside an existing loop (timing byte not 0) takes that loop: the anchor at its start (bit 7), the end at its end (bit 6), its count; A elsewhere starts a new range there, the end on the next entry, or the previous one when the next one already belongs to a loop (a loop on both sides: no range), count 2. Either way: the range animation (state $0A). Select: the tools; B: back to the grid (state 1)."
@@ -631,6 +639,9 @@ bank,addr,place,label,tag,text
 03,49A4,step,AnimEd_MoveRangeEnd,C,"The end's cursor position, then the entry under it shown."
 03,49D9,header,AnimEd_RangeConfirmAnim,C,Animation editor (mode $12): Confirm animation of the range arrows.
 03,4A3C,header,Mode12_State0C_LoopCount,C,"Animation editor state $0C: Down / Up (with repeat) step the number of repeats 2-50, wrapping (Down from 2 gives 50, Up from 50 gives 2); A: apply (state $0D); B: the marks back to the selection's ($A7-$A9, the end $A8) and back to state $0B."
+03,4A3C,step,Mode12_State0C_LoopCount,C,"Down / Up (with repeat) step the count, 2-50 wrapping; while either is held the count does not blink."
+03,4A76,step,Mode12_State0C_LoopCount,C,A: apply (state $0D).
+03,4A89,step,Mode12_State0C_LoopCount,C,"B: the range's marks redrawn ($A7 on the lower end, $A8 inside, $A9 on the higher), the end arrow and the $A8 mark at the moving end; back to state $0B."
 03,4AE8,header,AnimEd_DrawLoopCountSprite,C,Animation editor (mode $12): Blinking digits of the loop count.
 03,4B45,header,Mode12_State0D_LoopApply,C,"Animation editor state $0D: the range's marks blink 5 times (4 frames each); a loop that started at the anchor is cleared first (its timing bytes up to its end); then every timing byte of the range = the count (bits 0-5), the first with bit 7 (loop start), the last with bit 6 (loop end); the animation marked changed; back to state 9."
 03,4B5D,step,Mode12_State0D_LoopApply,C,The blink of the range's marks.
@@ -694,20 +705,38 @@ bank,addr,place,label,tag,text
 03,5623,header,AnimEd_CursorUpDown,C,Animation editor (mode $12): Moves by 16 entries (one row).
 03,5644,header,AnimEd_StartDecorations,C,Animation editor (mode $12): Sets the three decoration contexts (5691 / 57BE / 5847).
 03,5679,header,AnimEd_CoroYield,C,Animation editor (mode $12): Saves the registers of the running context and resumes the next of three (rst 08 after the third).
-03,56C1,header,AnimEd_Ctx0_Decor,C,Animation editor (mode $12): Context 0: draws the tool bar tiles.
-03,56EE,header,AnimEd_Ctx0_Decor_RowLoop,C,"Animation editor (mode $12): Row loop top (3 rows) of the decor strip drawn by context 0: two map cells per row from the table at DE, then 16 columns with a sprite sweep."
+03,56C1,header,AnimEd_Ctx0_Decor,C,"Animation editor (mode $12), context 0 of its opening (three contexts take turns, `AnimEd_CoroYield`): the grid built cell by cell, from the bottom row and right to left, a sprite sweeping along; then the top-left corner's tiles. With the loop flag set, its tiles first ($97C0, $9770)."
+03,56C1,step,AnimEd_Ctx0_Decor,C,With the loop flag: its tiles.
+03,56EE,header,AnimEd_Ctx0_Decor_RowLoop,C,"One grid row of the opening (3 rows, bottom first; two tile rows each)."
+03,56EE,step,AnimEd_Ctx0_Decor_RowLoop,C,The sprite's y; the right edge's two cells (AnimEd_Ctx0_Decor_Map57A6 (Japanese ROM)).
+03,570C,step,AnimEd_Ctx0_Decor_RowLoop,C,"16 cells, right to left, one a frame: $85 for an entry holding a photo, $7E for a blank one ($FE, $FF), over $5C; the sweeping sprite (list $77 or $78, changing every two cells) on it. The entries are read from 46 down."
+03,5753,step,AnimEd_Ctx0_Decor_RowLoop,C,The left edge's two cells; up to the next grid row.
+03,5777,step,AnimEd_Ctx0_Decor_RowLoop,C,"The top-left corner's tiles (rows 12-15, columns 0-2) and the tiles at $9500."
 03,57EE,header,AnimEd_Ctx1_Decor,C,Animation editor (mode $12): Context 1: border animation (sprites and tiles).
 03,5857,header,AnimEd_Ctx1_BorderSprite,C,Animation editor: the border sprite of context 1.
 03,5877,header,AnimEd_Ctx2_Decor,C,Animation editor (mode $12): Context 2: second border animation.
 03,58FE,header,AnimEd_Ctx2_InRange,C,Animation editor (mode $12): Carry if the tile column is within the inner range.
 03,5910,header,AnimEd_Ctx2_BorderSprite,C,Animation editor: the border sprite of context 2.
-03,5930,header,AnimEd_StartExitTransition,C,Animation editor (mode $12): Sets the three exit contexts and draws the transition tiles.
+03,5930,header,AnimEd_StartExitTransition,C,"Starts the editor's closing: the three contexts set to the exit routines (`AnimEd_ExitCtx0`, 1, 2), the first frame's three sprites, the top-left corner blanked, the tiles at $9500; then context 0 runs."
+03,5930,step,AnimEd_StartExitTransition,C,Two sprite animations reset; the contexts' return addresses.
+03,595D,step,AnimEd_StartExitTransition,C,The first frame: three sprites.
+03,597D,step,AnimEd_StartExitTransition,C,"The top-left corner's tiles: $60, $61, the rest blank ($FE)."
+03,59CD,step,AnimEd_StartExitTransition,C,The tiles at $9500; context 0 started.
 03,59DF,header,AnimEd_CoroYield_B,C,Animation editor (mode $12): Same switch as 5649 for the exit contexts.
-03,5A27,header,AnimEd_ExitCtx0,C,Animation editor (mode $12): Exit context 0.
-03,5A2C,header,AnimEd_ExitCtx0_RowLoop,C,Animation editor (mode $12): Row loop top (3 rows) of the exit sweep of context 0: blanks two cells per row ($FE) and sweeps 16 columns with a sprite.
-03,5AAA,header,AnimEd_ExitCtx1,C,Animation editor (mode $12): Exit context 1.
+03,5A27,header,AnimEd_ExitCtx0,C,"Exit context 0: the grid erased row by row, from the top and left to right, a sprite sweeping along (the opening of `AnimEd_Ctx0_Decor` in reverse)."
+03,5A2C,header,AnimEd_ExitCtx0_RowLoop,C,"One grid row of the closing (3 rows, top first)."
+03,5A2C,step,AnimEd_ExitCtx0_RowLoop,C,The sprite's y; the left edge's two cells blanked ($FE).
+03,5A4B,step,AnimEd_ExitCtx0_RowLoop,C,"16 cells, left to right, one a frame: the sweeping sprite, then the cell blanked."
+03,5A89,step,AnimEd_ExitCtx0_RowLoop,C,The right edge's two cells blanked; down to the next grid row.
+03,5AAA,header,AnimEd_ExitCtx1,C,"Exit context 1: 15 frames of its sprite only; then a 2 x 2 tile block ($A0-$A3) moves left along map rows 2-3 from column $11, one column every two frames (tiles $4C / $4D for the frame between), the column it leaves blanked; then its sprite until the closing ends."
+03,5AAA,step,AnimEd_ExitCtx1,C,15 frames of the sprite.
+03,5AB6,step,AnimEd_ExitCtx1,C,30 frames: the block one column further left every two frames.
+03,5B08,step,AnimEd_ExitCtx1,C,Done: the sprite only.
 03,5B10,header,AnimEd_ExitCtx1_Sprite,C,Animation editor: the exit sprite of context 1.
-03,5B30,header,AnimEd_ExitCtx2,C,Animation editor (mode $12): Exit context 2.
+03,5B30,header,AnimEd_ExitCtx2,C,"Exit context 2: the same on map rows 4-5 with tiles $9C-$9F; between columns 3 and $10 (`AnimEd_ExitCtx2_InRange`) the lower row keeps the frame line ($9F, $4E, $4F); the block leaves $58 above and $49 or $4E below."
+03,5B30,step,AnimEd_ExitCtx2,C,15 frames of the sprite.
+03,5B3C,step,AnimEd_ExitCtx2,C,30 frames: the block one column further left every two frames.
+03,5BAE,step,AnimEd_ExitCtx2,C,Done: the sprite only.
 03,5BB6,header,AnimEd_ExitCtx2_InRange,C,"Animation editor: the range test of the exit, context 2."
 03,5BC8,header,AnimEd_ExitCtx2_Sprite,C,Animation editor: the exit sprite of context 2.
 03,5BE8,header,AnimEd_DrawFrameSprites,C,Animation editor (mode $12): Two fixed sprites of the editor frame.
@@ -775,7 +804,12 @@ bank,addr,place,label,tag,text
 03,661A,header,HotSpotFx_FF_PlainSwap,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): No effect: copies the new photo to VRAM."
 03,6637,header,HotSpotFx_00_Checkerboard,C,"Effect 0: the new photo comes in by a checkerboard of tiles in nine frames: the 16 cells of `HotSpotFx_00_Checkerboard_CellTbl` (every other tile of two rows) at E, moving up two rows a frame from row $C, then their neighbours (offset ^1) at D two frames later."
 03,66A4,header,HotSpotFx_01_StripeWipe,I,"Effect 1: 16 passes, each copying a growing run of diagonal stripes of the new photo (D and E step through the tiles 16 apart, 14 rows), so the photo arrives in slanted stripes from the right."
-03,66D1,header,HotSpotFx_02_FadeThroughBlack,C,"Effect 2: reads the shown photo back from VRAM into `wPhotoImage` and darkens its planes in four steps (shown after each), then loads the new photo and shows it at the darkest step, one step lighter, then plain: a fade through black."
+03,66D1,header,HotSpotFx_02_FadeThroughBlack,C,"Effect 2, a fade through black. The shown photo is read back from VRAM into `wPhotoImage`, then darkened four times by one shade, each step shown. The new photo is shown two shades darker, one shade darker, then as it is. The darkening works on the bit planes: high = high OR low, low = NOT old high XOR new high, which gives shade + 1, at most 3 (black)."
+03,66D1,step,HotSpotFx_02_FadeThroughBlack,C,"The shown photo read back from VRAM ($9000, $8800)."
+03,66ED,step,HotSpotFx_02_FadeThroughBlack,C,"Four times: every pixel one shade darker, shown."
+03,6726,step,HotSpotFx_02_FadeThroughBlack,C,"The new photo two shades darker (high = $FF, low = high OR low), shown."
+03,6761,step,HotSpotFx_02_FadeThroughBlack,C,"Again, one shade darker, shown."
+03,67A0,step,HotSpotFx_02_FadeThroughBlack,C,"Again, as it is."
 03,67CA,header,HotSpotFx_03_Negative,C,"Effect 3: inverts the palette (`hBgpShadow` complemented) for 60 frames, swaps in the new photo while it is inverted, then restores the palette."
 03,67F6,header,HotSpotFx_04_WhiteFlash,C,"Effect 4: the palette steps to white in two frames, stays white 10 frames while the new photo is copied, then comes back."
 03,682D,header,HotSpotFx_05_ColumnShear,I,"Effect 5: eight passes; in each the columns already moved slide one more column inward from both edges (`HotSpotFx_MoveColumn14` on a column and its mirror), and the next column pair of the new photo is copied behind them, so the new photo closes in from both sides."
@@ -820,7 +854,11 @@ bank,addr,place,label,tag,text
 03,6FA2,header,Mode1A_State0E_FarSaveRoutine,C,Hot-spot editor state $0E: the save dialog (far call to bank 7).
 03,6FAD,header,Mode1A_State0F_SaveResult,C,"Hot-spot editor state $0F: the save dialog's answer: `wSaveDialogResult` 0 leaves (state $0C), else back to the editor (state 3)."
 03,6FBF,header,HotSpotEd_DrawSlots,I,"Draws the five hot spots, starting with the selected one: a used spot at its cell, a free one as an icon on the slot row (x = 24 slot + $20, y $88); the meta-sprite comes from `HotSpotEd_SlotAnimTbl` by which of sound / effect / jump are set (`HotSpotEd_SlotIconFlags`) and the slot's own animation. The unselected spots are drawn on alternate frames (a flicker that keeps under the 10-sprites-a-line limit)."
-03,6FCA,header,HotSpotEd_DrawSlots_SlotLoop,C,"Hot-spot editor (mode $1A): Per-slot loop top (B counts the slots, C the slot number): draws the slot icon when it is the cursor slot or its flag is set."
+03,6FCA,header,HotSpotEd_DrawSlots_SlotLoop,C,"One of the five slots, C (B counts them)."
+03,6FCA,step,HotSpotEd_DrawSlots_SlotLoop,C,Not the selected slot: drawn only on alternate frames (frame counter XOR slot number).
+03,6FDD,step,HotSpotEd_DrawSlots_SlotLoop,C,"A used slot: its animation from which of sound / effect / jump it has (`HotSpotEd_SlotIconFlags`), else animation 0; the current frame's meta-sprite at the slot's place (`HotSpotEd_SlotXY`)."
+03,7002,step,HotSpotEd_DrawSlots_SlotLoop,C,"After the frame's ticks: the next frame, or frame 0 at the end ($FF)."
+03,702E,step,HotSpotEd_DrawSlots_SlotLoop,C,"The next slot, wrapping at 5."
 03,703C,header,HotSpotEd_SlotIconFlags,C,"E = bit 0 sound set, bit 1 effect set, bit 2 jump set (each field not $FF) for hot spot C."
 03,705E,header,HotSpotEd_SlotXY,C,"B, C = sprite x, y of hot spot C: its cell (8 x + $18, 8 y + $18) when in use, else its place on the slot row (24 C + $20, $88)."
 03,7113,header,HotSpotEd_DrawPointer,C,"The editor's pointer hand on the photo, as `HotSpot_DrawPointer` with the table HotSpotEd_DrawPointer_Tbl715A (Japanese ROM)."

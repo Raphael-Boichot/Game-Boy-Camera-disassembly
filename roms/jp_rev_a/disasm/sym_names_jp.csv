@@ -1290,8 +1290,8 @@ bank,addr,name,conf,note,source
 03,5614,AnimEd_StartDecorations,C,sets the three decoration contexts (5691 / 57BE / 5847),hand+auto
 03,5649,AnimEd_CoroYield,C,saves the registers of the running context and resumes the next of three (rst 08 after the third),hand+auto
 03,568B,AnimEd_Decor_CtxEntryTbl,I,"3 words 5691 / 57BE / 5847 = entry points of AnimEd_Ctx0/1/2_Decor, the same values AnimEd_StartDecorations stores through split immediates; no reader of the table (read in forced runs only)",hand
-03,5691,AnimEd_Ctx0_Decor,C,"context 0: draws the tool bar tiles. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-03,56BE,AnimEd_Ctx0_Decor_RowLoop,C,"row loop top (3 rows) of the decor strip drawn by context 0: two map cells per row from the table at DE, then 16 columns with a sprite sweep (branch target; code read 2026-10-19)",hand
+03,5691,AnimEd_Ctx0_Decor,C,"context 0 of the opening: builds the grid cell by cell. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
+03,56BE,AnimEd_Ctx0_Decor_RowLoop,C,"row loop top (3 rows) of the grid built by context 0: two map cells per row from the table at DE, then 16 columns with a sprite sweep (branch target; code read 2026-10-19)",hand
 03,57A6,AnimEd_Ctx0_Decor_Map57A6,C,"auto: 24 bytes, tile map; referenced by AnimEd_Ctx0_Decor. L3 pass 2026-10-26: read in BGB in 22 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",auto
 03,57BE,AnimEd_Ctx1_Decor,C,"context 1: border animation (sprites and tiles). L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 03,5827,AnimEd_Ctx1_BorderSprite,C,"L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
@@ -1421,7 +1421,7 @@ bank,addr,name,conf,note,source
 03,6FA6,Mode1A_State0E_FarSaveRoutine,C,far call 07:699C (save routine),hand+auto
 03,6FB1,Mode1A_State0F_SaveResult,C,back to browsing or exit,hand+auto
 03,6FC3,HotSpotEd_DrawSlots,C,draws the five hot-spot slot sprites (blinking when not selected),hand+auto
-03,6FCE,HotSpotEd_DrawSlots_SlotLoop,C,"per-slot loop top (B counts the slots, C the slot number): draws the slot icon when it is the cursor slot or its flag is set (branch target; code read 2026-10-19)",hand
+03,6FCE,HotSpotEd_DrawSlots_SlotLoop,C,"per-slot loop top (B counts the slots, C the slot number): draws the slot when it is the selected one, the others on alternate frames (branch target; code read 2026-10-19)",hand
 03,7040,HotSpotEd_SlotIconFlags,C,"E = bit mask of the fields (sound / effect / jump) that are set. L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 03,7062,HotSpotEd_SlotXY,C,"B / C = screen position of slot C. L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 03,7097,HotSpotEd_SlotAnimTbl,C,"sprite animation lists per slot state. L3 pass 2026-10-26: read in BGB in 10 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)",hand+auto
