@@ -546,6 +546,9 @@ bank,addr,place,label,tag,text
 02,4A07,header,Settings_StoreAnimTranslated_Far,C,"As `Settings_Store_Far`, the 47 list entries passed through `Vec_GetPhotoVectorByteFar` (photo numbers to the stored form), the 48th as it is."
 02,4A6B,header,Dj_StoreTune_Far,C,"Stores the D.J. tune in SRAM bank 0, in both copies of the settings block (the record at $B061, then at $B061 + $D9), each copy's checksum rewritten over its $D7 bytes from $B000 (`Sram_WriteChecksum`). The record, 90 bytes: SOUND I (duty and length, envelope, modulation 2, notes 16, stereo codes 4), SOUND II (wave 16, wave length, modulation 2, notes 16, stereo codes 4), the two loop lengths - 1 in one byte, NOISE (envelope, gate and loop length - 1, notes 16, stereo codes 4, width flags 2), the tempo, and 1 (a tune is saved). The preset tunes are the same record without the last byte ($59 bytes, `Dj_LoadPresetTune`)."
 02,4A7B,header,Dj_StoreTune_Far_TuneLoop,C,"One copy: the fields packed in record order from the editor's variables to HL (see `Dj_StoreTune_Far`), the checksum, then DE + $D9 for the second copy."
+02,4A7B,step,Dj_StoreTune_Far_TuneLoop,C,"SOUND I fields, then SOUND II."
+02,4ABD,step,Dj_StoreTune_Far_TuneLoop,C,"The loop lengths - 1 in one byte; NOISE: envelope, gate and loop - 1, notes, stereo codes, width flags; the tempo; 1 (saved)."
+02,4AFC,step,Dj_StoreTune_Far_TuneLoop,C,"The copy's checksum; then the second copy, $D9 bytes on."
 02,4B1E,header,Dj_PackDutyLength,C,"[DE] (2 bits, duty or wave length) in bits 4-5 and [DE + 1] (4 bits, the length) in bits 0-3 of one byte at [HL+]."
 02,4B2B,header,Dj_PackEnvelope,C,"The envelope in one byte at [HL+]: direction [DE] in bit 7, period [DE + 1] in bits 4-6, volume [DE + 2] in bits 0-3."
 02,4B40,header,Dj_PackModulation,C,"The modulation in two bytes: depth [DE] (7 bits) in the first, speed [DE + 1] (7 bits) in the second; the mode [DE + 2] (0-2) in their bit 7 (mode bit 0 in the first byte, bit 1 in the second)."
@@ -1123,6 +1126,10 @@ bank,addr,place,label,tag,text
 05,49BB,header,DjEd_StepUpDown,C,D.J. editor (mode $1F): Up / Down step A between B and C.
 05,49DB,header,DjEd_StepDownUp,C,D.J. editor (mode $1F): Down / Up step with auto repeat.
 05,49FB,header,DjEd_Tick,C,"The tune's clock (nothing while paused): `wTempo` is added to the 16-bit `wTempoAcc` every frame; each time it reaches 900 ($384, subtracted) the three channels' play steps move by `wPerfStepIncrement` (+1, or -1 backwards) and `wTickFlag` is set; each step wraps within its channel's loop length (both ways)."
+05,49FB,step,DjEd_Tick,C,No tick while paused; tempo added to the 16-bit accumulator.
+05,4A0F,step,DjEd_Tick,C,Below 900: no step. Else 900 subtracted and the three play steps moved by the increment (+1 or -1).
+05,4A3C,step,DjEd_Tick,C,Going backwards below 0: the last step of the loop.
+05,4A66,step,DjEd_Tick,C,At or past the loop length: step 0.
 05,4A8E,header,DjEd_ResetCursors,C,D.J. editor (mode $1F): Field cursors to their first fields and steps to 0.
 05,4ABD,header,DjEd_DrawPlayCursor,C,D.J. editor (mode $1F): Playback step cursor sprite.
 05,4AD8,header,DjEd_DrawNoteStepCursor,C,D.J. editor: the cursor on a note step.
@@ -1165,6 +1172,13 @@ bank,addr,place,label,tag,text
 05,52FB,header,DjPerf_Animator,C,"D.J. editor (mode $1F), the performance screen: Animation slot stepper."
 05,532A,header,DjPerf_AnimatorDraw,C,"D.J. editor (mode $1F), the performance screen: Draws one animation slot."
 05,53EF,header,DjPerf_Input,I,"The performance controls. The control cursor (`wPerfControlCursor` 0-4) moves with Left / Right. With the cursor on 0, Left held plays the tune backwards (step -1). On 4, with Right held, Up / Down shift the pitch (`wPerfPitchShift`, -12 to +12), and a new Right press rewinds the three channels; when Right is let go the shift drifts back to 0 one step a frame. A: a voice from `DjPerf_Input_Tbl554D` [level], the speaking icon and the performer's script 6. Start: pauses (all channels muted); released after a tap (under 30 frames) while playing, it rewinds and stays stopped; after a hold, or when it was already stopped, it plays again. B: the performer's script 8 (it leads to state 6, the leave). Then the keys of the current control (`DjPerf_Input_Channel1Keys`-`3`, `DjPerf_Input_LevelKeys`)."
+05,53EF,step,DjPerf_Input,C,"Step +1, unless control 0 with Left held (backwards); Right let go: the pitch drifts back to 0."
+05,5423,step,DjPerf_Input,C,"Control 4 with Right held: Up / Down shift the pitch (-12 to +12), a new Right rewinds; else Left / Right move the control cursor."
+05,5477,step,DjPerf_Input,C,"A: the voice of the level, the speaking icon, the performer's script 6."
+05,549F,step,DjPerf_Input,C,"Start pressed: muted, the pause state kept to decide at the release."
+05,54DB,step,DjPerf_Input,C,"Start held: counted; released: a tap while playing rewinds (and stays stopped), else play again."
+05,5520,step,DjPerf_Input,C,B: the performer's script 8 (the leave).
+05,5535,step,DjPerf_Input,C,Up / Down for the current control.
 05,554D,header,DjPerf_Input_Tbl554D,C,"D.J. editor (mode $1F), the performance screen: Auto: 18 bytes, bytes; referenced by DjPerf_Input."
 05,559E,header,DjPerf_Input_Channel1Keys,C,"Control 1, SOUND I: Up / Down (with repeat) change its state (`DjPerf_ChannelToggleKeys`); on a change, its indicator is redrawn and the performer plays script 2."
 05,55C6,header,DjPerf_Input_Channel2Keys,I,"Control 2, SOUND II: as `DjPerf_Input_Channel1Keys`, on `wPerfChannelState` + 1."
@@ -1430,16 +1444,28 @@ bank,addr,place,label,tag,text
 05,7A85,header,Ball_ScrollBg,C,BALL: scrolls the background band.
 05,7A9E,header,Ball_PoseScroll,C,BALL: scrolls the pose band.
 05,7ABF,header,Ball_StepObjects,C,"The balls' clock: a 16-bit speed from the score is added to `wBallSpeedAcc`; on a carry one ball moves (round robin `wBallNextIndex`, its tick sound $20 + ball). The speed: score 0-4 the first entry of `Ball_StepObjects_Tbl7B6D`, then `Ball_StepObjects_Tbl7B6F` [10 x hundreds + tens] up to entry 39 (score 399), and from 400 on, entry 40 + tens digit, so the speed comes back each hundred. The ball steps by its direction; reaching -1 or the end of its arc (8, 10, 12, `Ball_StepObjects_Tbl7BD3`) is a fall: game over (best score stored, blink and time-outs set)."
+05,7ABF,step,Ball_StepObjects,C,"The speed word: from the score (BCD), see the header."
+05,7AF7,step,Ball_StepObjects,C,"Add it to the accumulator; no carry, no step this frame."
+05,7B07,step,Ball_StepObjects,C,A step: the tick sound of the ball that moves; a fallen ball (step -1 or the end of its arc) does not move.
+05,7B28,step,Ball_StepObjects,C,Move it by its direction; still in the air: the next ball moves next time.
+05,7B4A,step,Ball_StepObjects,C,"It fell: game over, the best score stored, the blink and time-outs set."
 05,7BD6,header,Ball_DrawObjects,C,BALL: draws the balls.
 05,7BF2,header,Ball_DrawObject,C,"One ball at the {y, x} of its step in the table at HL (step - 1 entry first, for the fall at -1): meta-sprite $B0 in flight; a fallen ball (y entry with bit 7) as $BC."
 05,7C06,trailing,Ball_DrawObject,C,The blink phase read here is overwritten by the next load: the fallen ball does not blink; the phase still flips every 18 frames.
 05,7C6B,header,Ball_Collide,C,"The catches: in place 0 the juggler's hands meet ball 0 at step 7 and ball 2 at step 0; in place 1 ball 1 at steps 9 and 0; in place 2 ball 2 at step 11 and ball 0 at step 0. A ball arriving there (not already turned) turns back, a point (`Ball_AddPoint`)."
+05,7C6B,step,Ball_Collide,C,Place 0: ball 0 at step 7 and ball 2 at step 0.
+05,7CA3,step,Ball_Collide,C,Place 1: ball 1 at steps 9 and 0.
+05,7CD4,step,Ball_Collide,C,Place 2: ball 2 at step 11 and ball 0 at step 0.
 05,7D04,header,Ball_Animate,I,"The juggler's pose: idle for 70 frames or more, it follows the ball clock; a key pressed within 10 frames of the last gives pose 2, within 60 frames the clock's pose 1-2."
 05,7D4D,header,Ball_AddPoint,C,BALL (mode $20): Sound $23 and +1 on the BCD score (saturating at 9999).
 05,7D5E,header,Ball_DrawScore,C,BALL: the score.
 05,7DB1,header,Ball_DrawHud,C,BALL: the HUD sprites.
 05,7DBA,header,Ball_FlipPalettes,C,BALL (mode $20): Game-over blink.
 05,7DCC,header,Ball_DemoInput,C,"The demo's autopilot (every other frame, keys replaced): for the ball that moves next, when it is one step from a hand (step 1 going down, or one before its far end going up), the key that brings the juggler to the right place; already there, it waits a frame (`Ball_DemoInput_SetHoldoff`)."
+05,7DCC,step,Ball_DemoInput,C,No real key; one frame of wait after a refused move; then only every other frame.
+05,7DEA,step,Ball_DemoInput,C,"Ball 0 next: one step from a hand (step 1 going down, step 6 going up), move to the hand's place."
+05,7E18,step,Ball_DemoInput,C,Ball 1 next: steps 1 and 8.
+05,7E56,step,Ball_DemoInput,C,Ball 2 next: steps 1 and 10.
 05,7E83,header,Ball_DemoInput_SetHoldoff,C,BALL (mode $20): Sets wDemoInputHoldoff ($D9EA) = 1 and returns: the autopilot waits one more frame; shared by the cases where $D9D7 (ball player position) fits no move.
 05,7E89,header,Ball_StoreBest,C,BALL (mode $20): Best score compare and far store.
 05,7EB5,header,Ball_LoadCharacterGfx,C,BALL: loads the character's graphics (a photo through the far helper).
@@ -1569,7 +1595,11 @@ bank,addr,place,label,tag,text
 06,5D6C,header,Mode18_DrawSlotNumber,C,"The photo number of the slot (A): a stock picture mark (photos 30 and up, counted from 1 again) at $8C20, tens at $8C50, units at $8C60; for an empty slot ($FF) the three tiles blank."
 06,5DD7,header,Mode18_LoadTileIndexed,C,Copies tile A of the table at HL (bank $11) to DE.
 06,5DE6,header,Mode14_ShootLiveView,C,"Mode $14, the shooting: the live view with BRIGHTNESS and CONTRAST, the shutter and its variants (self-timer, interval, lenses, montage, panorama, Game Face), the options page (dither, shutter sound, flip, palette), the save of the shot (docs §18.6, §18.7). Dispatches on `wState`."
-06,5E04,header,Mode14_State00_Init,C,"Shooting state 0: sets up the live view, the sensor (`Cam_SetGainContrast`), the counters and the options."
+06,5E04,header,Mode14_State00_Init,C,"Shooting state 0: the counters loaded; FLIP and PALETTE options off, no panorama shot; the DITHER option 2 for variants $0A, $0B (lenses 7 and 8) and $15 (the Game Face), 1 for all others; the timer stopped, the shots left from `wIntervalShots`; the work buffer, the photo tiles and SRAM bank 0 $A000-$AFFF cleared; the live-view screen, icons and the STAT split at line $54; music off, fade in; then the sensor: BRIGHTNESS setpoint $54 and CONTRAST row 8 every time (the shooting does not keep them), the first capture started and waited for."
+06,5E25,step,Mode14_State00_Init,C,"Options: FLIP, PALETTE off; DITHER 2 for $0A, $0B and $15, else 1."
+06,5E4A,step,Mode14_State00_Init,C,"Timer and phase reset, the interval's shots."
+06,5E5A,step,Mode14_State00_Init,C,"Clear the work buffer, the photo tiles and the camera's SRAM bank 0 ($A000-$AFFF)."
+06,5F60,step,Mode14_State00_Init,C,"Sensor defaults: setpoint $54, contrast row 8, the dither matrix; one capture."
 06,5F8B,header,Cam_SetGainContrast,C,"Builds the dither matrix for the current band and CONTRAST row through the far stub of bank $0A (`Cam_FarStub_BuildDitherMatrix`). In: A, the band id and the row. Called by `Mode14_State00_Init`."
 06,5F9E,header,Mode14_State01_LiveView,C,"Shooting state 1, one frame of the live view: start a capture, run the variant's per-frame code on the last picture (`Shoot_CallVariantHandler`; the Game Face mask for $15), the picture to VRAM, wait for the sensor; BRIGHTNESS (Up / Down) and CONTRAST (Left / Right) keys, the marks and icons; the auto-exposure step (`Cam_FarStub_MainDispatch`), skipped during a panorama ($13 / $14) once its first shot is taken. B: leave (state 9). With the timer running, the countdown and, at zero, the shot. A: with a full album (30 photos; the Game Face excepted) the result message (state $0A); plain or effect variants: the shutter sound and the save question (state 2); self-timer: A starts or stops the countdown; interval: with shots left, the first shot at once and the countdown (state 3). Select: the options page (state 4)."
 06,6032,step,Mode14_State01_LiveView,C,"The timer: at zero, the shutter; the interval goes to its automatic shot (state 3), the self-timer to the save question (state 2)."
@@ -1593,7 +1623,10 @@ bank,addr,place,label,tag,text
 06,64B3,header,Mode14_State03_IntervalShot,C,"Shooting state 3, an interval shot (only the interval, variant 2, comes here): the shot sprite, 10 frames, the photo stored without a question (`Photo_SaveShot_Far`), Taken + 1; one shot fewer, and after the last the countdown stops and the count is set again (the smaller of the free slots and `wIntervalShots`); the timer restarts; back to the live view."
 06,64FB,trailing,Mode14_State03_IntervalShot,C,"Only for a variant other than 2, which never comes here: never taken."
 06,6510,header,Shoot_DrawShotJitter,C,"The sprite shown after a shot, shaking."
-06,6542,header,Mode14_State04_OptionsPage,C,"Shooting state 4: the options page (flip, palette, dither, shutter sound)."
+06,6542,header,Mode14_State04_OptionsPage,C,"Shooting state 4, the options cross (Select in the live view; the same arrows and slides as the album's `Mode09_State02_PhotoArrows`): four arrows blink; B or Select go back to the live view; a direction slides 16 frames to its panel, its current value as the cursor: Left DITHER (`wShootRampSel`, state 5), Right SHUTTER sound (`wShutterSound`, state 6), Up FLIP (`wShootCaptureSel`, state 7), Down PALETTE (`wShootEffectSel`, state 8)."
+06,6542,step,Mode14_State04_OptionsPage,C,"The four arrows, 16 frames of 32."
+06,656D,step,Mode14_State04_OptionsPage,C,B or Select: the live-view screen back.
+06,6583,step,Mode14_State04_OptionsPage,C,"A direction: its panel loaded, the cursor on the current value, a 16-frame slide (SCX for Left / Right, SCY and the split line for Up / Down), the panel's state."
 06,66F6,header,Mode14_State05_OptionDither,C,Shooting state 5: the dither option (ベタぬり).
 06,6734,header,Shoot_Options_RedrawArrowA,C,"Options, the dither panel: redraws it and rebuilds the matrix with the new variant (`wCamDitherMode`)."
 06,6769,header,Shoot_Options_ReadKeysA,C,"Options, the dither panel: the keys."
@@ -1756,6 +1789,10 @@ bank,addr,place,label,tag,text
 07,5503,header,Mode07_State00_Init,C,"Space Fever state 0: score 0, wave state 0, the counters (best score) loaded, the Game Face tiles, the score drawn; fade in."
 07,5579,header,Mode07_State01_Start,C,"Space Fever state 1, a new game: the start music, the game reset, the HUD; 100 frames of stars (B leaves at once, state 8), then the choice text cleared: state 2."
 07,55BA,header,Mode07_State02_Play,C,"Space Fever state 2, one frame: the ship (Left / Right), its shots, the hit flash, the wave (`SpaceFever_WaveStep`), the collisions (boss or waves) and the stars. Start (not while the boss is dying) opens the pause menu with the best score (state 4); B blows up the ship (the death jingle); when the ship's death animation ends (frame $0B; with the boss, after its own end), the game-over menu (state 3)."
+07,55BA,step,Mode07_State02_Play,C,"The ship, its shots, the flash, the wave, the collisions, the stars."
+07,55E3,step,Mode07_State02_Play,C,Start: the pause menu (not during the boss's death).
+07,560D,step,Mode07_State02_Play,C,B: the ship blows up.
+07,562D,step,Mode07_State02_Play,C,The death animation over: the game-over menu.
 07,5650,header,Mode07_State03_GameOverMenu,C,"Space Fever state 3, the game-over menu over the frozen field: Up / Down choose continue (0) or quit (1); A on continue or Start: a new game (state 1); A on quit or B: leave (state 8)."
 07,5689,header,Mode07_State04_PauseMenu,C,"Space Fever state 4, the pause menu: Up / Down choose continue (0) or quit (1); A on continue or Start: back to the game (state 2); A on quit: leave (state 8)."
 07,56C6,header,Mode07_State05_GotoDj,C,"Space Fever state 5, the D.J. target was shot: the counters stored, mode $1F (D.J.)."

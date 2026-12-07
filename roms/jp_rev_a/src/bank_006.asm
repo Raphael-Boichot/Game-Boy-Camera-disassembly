@@ -5801,7 +5801,11 @@ Mode14_StateTable::
 
 ; ================================================================================================================
 ; Mode14_State00_Init
-; Shooting state 0: sets up the live view, the sensor (`Cam_SetGainContrast`), the counters and the options.
+; Shooting state 0: the counters loaded; FLIP and PALETTE options off, no panorama shot; the DITHER option 2 for
+; variants $0A, $0B (lenses 7 and 8) and $15 (the Game Face), 1 for all others; the timer stopped, the shots left
+; from `wIntervalShots`; the work buffer, the photo tiles and SRAM bank 0 $A000-$AFFF cleared; the live-view
+; screen, icons and the STAT split at line $54; music off, fade in; then the sensor: BRIGHTNESS setpoint $54 and
+; CONTRAST row 8 every time (the shooting does not keep them), the first capture started and waited for.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_SetGainContrast, Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Mem_Zero,
 ;     Pal_FadeIn, Shoot_ClearEffectTiles (+ 3 more)
@@ -5825,6 +5829,8 @@ Mode14_State00_Init::
     ldh [hScyShadow], a                           ; $5E19
     ldh [hFarcallAArg], a                         ; $5E1B
     farcall Counters_Load_Far                     ; $5E1D
+
+    ; Options: FLIP, PALETTE off; DITHER 2 for $0A, $0B and $15, else 1.
     xor a                                         ; $5E25
     ld [wShootCaptureSel], a                      ; $5E26
     ld [wShootEffectSel], a                       ; $5E29
@@ -5848,12 +5854,16 @@ jr_006_5e42:
 jr_006_5e44:
     ld [wShootRampSel], a                         ; $5E44
     ld [wCamDitherMode], a                        ; $5E47
+
+    ; Timer and phase reset, the interval's shots.
     xor a                                         ; $5E4A
     ld [wTimerRunning], a                         ; $5E4B
     ld [wShootPhase], a                           ; $5E4E
     ld a, [wIntervalShots]                        ; $5E51
     ld [wShotsLeft], a                            ; $5E54
     call Shoot_ResetTimer                         ; $5E57
+
+    ; Clear the work buffer, the photo tiles and the camera's SRAM bank 0 ($A000-$AFFF).
     ld hl, wPhotoImage                            ; $5E5A
     ld bc, $1000                                  ; $5E5D
     call Mem_Zero                                 ; $5E60
@@ -5905,6 +5915,8 @@ jr_006_5e44:
     play_music MUSIC_STOP                         ; $5F55
     rst Rst08_WaitVBlank                          ; $5F5C
     call Pal_FadeIn                               ; $5F5D
+
+    ; Sensor defaults: setpoint $54, contrast row 8, the dither matrix; one capture.
     ld a, $01                                     ; $5F60
     ld [wShootInitFlag], a                        ; $5F62
     ld a, $54                                     ; $5F65
@@ -6935,7 +6947,11 @@ jr_006_6522:
 
 ; ================================================================================================================
 ; Mode14_State04_OptionsPage
-; Shooting state 4: the options page (flip, palette, dither, shutter sound).
+; Shooting state 4, the options cross (Select in the live view; the same arrows and slides as the album's
+; `Mode09_State02_PhotoArrows`): four arrows blink; B or Select go back to the live view; a direction slides 16
+; frames to its panel, its current value as the cursor: Left DITHER (`wShootRampSel`, state 5), Right SHUTTER
+; sound (`wShutterSound`, state 6), Up FLIP (`wShootCaptureSel`, state 7), Down PALETTE (`wShootEffectSel`, state
+; 8).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B01_4000, Oam_ClearShadow, Shoot_RestoreViewScreen, Vram_CopyFromBank
 ; Reads: hKeysNew, hKeysNewRepeat, hScxShadow, hScyShadow, wBlinkCounter, wShootCaptureSel, wShootEffectSel,
@@ -6945,6 +6961,7 @@ jr_006_6522:
 ; ================================================================================================================
 ; C: Start: the options page (flip / palette / dither / shutter)
 Mode14_State04_OptionsPage::
+    ; The four arrows, 16 frames of 32.
     ld a, [wBlinkCounter]                         ; $6542
     inc a                                         ; $6545
     ld [wBlinkCounter], a                         ; $6546
@@ -6964,6 +6981,7 @@ Mode14_State04_OptionsPage::
     ld bc, $8848                                  ; $6567
     call Oam_AddMeta_B01_4000                     ; $656A
 
+    ; B or Select: the live-view screen back.
 jr_006_656d:
     ldh a, [hKeysNew]                             ; $656D
     and PADF_B | PADF_SELECT                      ; $656F
@@ -6975,6 +6993,8 @@ jr_006_656d:
     ret                                           ; $6582
 
 
+    ; A direction: its panel loaded, the cursor on the current value, a 16-frame slide (SCX for Left / Right, SCY and
+    ; the split line for Up / Down), the panel's state.
 jr_006_6583:
     ldh a, [hKeysNewRepeat]                       ; $6583
     and PADF_DPAD                                 ; $6585

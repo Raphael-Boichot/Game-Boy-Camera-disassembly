@@ -2582,6 +2582,7 @@ Dj_StoreTune_Far::
 ; C: per-tune loop top: packs duty / length, envelope, modulation, notes and stereo codes of one tune from the editor
 ; shadows into the SRAM image (branch target; code read 2026-10-19)
 Dj_StoreTune_Far_TuneLoop::
+    ; SOUND I fields, then SOUND II.
     push bc                                       ; $4A7B
     push de                                       ; $4A7C
     ld hl, $b061                                  ; $4A7D
@@ -2606,6 +2607,9 @@ Dj_StoreTune_Far_TuneLoop::
     call Dj_CopyNotes                             ; $4AB4
     ld de, wSound2Stereo                          ; $4AB7
     call Dj_PackStereoCodes                       ; $4ABA
+
+    ; The loop lengths - 1 in one byte; NOISE: envelope, gate and loop - 1, notes, stereo codes, width flags; the
+    ; tempo; 1 (saved).
     ld de, wLoopLengths                           ; $4ABD
     ld a, [de]                                    ; $4AC0
     dec a                                         ; $4AC1
@@ -2640,6 +2644,8 @@ Dj_StoreTune_Far_TuneLoop::
     ld a, [wTempo]                                ; $4AF6
     ld [hl+], a                                   ; $4AF9
     ld [hl], $01                                  ; $4AFA
+
+    ; The copy's checksum; then the second copy, $D9 bytes on.
     pop de                                        ; $4AFC
     push de                                       ; $4AFD
     ld hl, $b000                                  ; $4AFE

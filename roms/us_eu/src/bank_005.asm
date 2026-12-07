@@ -1847,6 +1847,7 @@ jr_005_49fd:
 ; C: tempo accumulator: +tempo each frame; tick at 900; advances the three playback steps; C: called from an
 ; instruction that the port pairs with a Japanese call to the Japanese routine (same callee, same context)
 DjEd_Tick::
+    ; No tick while paused; tempo added to the 16-bit accumulator.
     xor a                                         ; $4A0B
     ld [wTickFlag], a                             ; $4A0C
     ld a, [wPerfPaused]                           ; $4A0F
@@ -1861,6 +1862,7 @@ DjEd_Tick::
 
     inc [hl]                                      ; $4A1E
 
+    ; Below 900: no step. Else 900 subtracted and the three play steps moved by the increment (+1 or -1).
 jr_005_4a1f:
     ld a, [hl-]                                   ; $4A1F
     cp $03                                        ; $4A20
@@ -4084,6 +4086,7 @@ DjPerf_AnimatorDraw_Tbl532B::
 ; ================================================================================================================
 ; C: performance screen control: tempo / channels / level; Start; A; B; Left / Right pitch
 DjPerf_Input::
+    ; Step +1, unless control 0 with Left held (backwards); Right let go: the pitch drifts back to 0.
     ld a, $01                                     ; $5399
     ld [wPerfStepIncrement], a                    ; $539B
     ldh a, [hKeysHeld]                            ; $539E
@@ -4124,6 +4127,8 @@ jr_005_53b5:
     ret                                           ; $53CC
 
 
+    ; Control 4 with Right held: Up / Down shift the pitch (-12 to +12), a new Right rewinds; else Left / Right move
+    ; the control cursor.
 jr_005_53cd:
     ld a, [wPerfControlCursor]                    ; $53CD
     cp $04                                        ; $53D0
@@ -4187,6 +4192,7 @@ jr_005_5411:
     ret                                           ; $5420
 
 
+    ; A: the voice of the level, the speaking icon, the performer's script 6.
 jr_005_5421:
     ldh a, [hKeysNew]                             ; $5421
     bit PADB_A, a                                 ; $5423
@@ -4210,6 +4216,7 @@ jr_005_5421:
     ret                                           ; $5448
 
 
+    ; Start pressed: muted, the pause state kept to decide at the release.
 jr_005_5449:
     ldh a, [hKeysNew]                             ; $5449
     bit PADB_START, a                             ; $544B
@@ -4239,6 +4246,7 @@ jr_005_5449:
     ret                                           ; $5484
 
 
+    ; Start held: counted; released: a tap while playing rewinds (and stays stopped), else play again.
 jr_005_5485:
     ldh a, [hKeysHeld]                            ; $5485
     bit PADB_START, a                             ; $5487
@@ -4285,6 +4293,7 @@ jr_005_54af:
     ret                                           ; $54C9
 
 
+    ; B: the performer's script 8 (the leave).
 jr_005_54ca:
     ldh a, [hKeysNew]                             ; $54CA
     bit PADB_B, a                                 ; $54CC
@@ -4299,6 +4308,7 @@ jr_005_54ca:
     ret                                           ; $54DE
 
 
+    ; Up / Down for the current control.
 jr_005_54df:
     ld a, [wPerfControlCursor]                    ; $54DF
     and a                                         ; $54E2
@@ -13621,6 +13631,7 @@ Ball_PoseScroll_Tbl7AA4::
 ; ================================================================================================================
 ; C: speed table 05:7B6D; objects 0..2; bounce / miss; end of game
 Ball_StepObjects::
+    ; The speed word: from the score (BCD), see the header.
     xor a                                         ; $7AA7
     ld [wBallStepFlag], a                         ; $7AA8
     ld c, $28                                     ; $7AAB
@@ -13658,6 +13669,7 @@ jr_005_7ad5:
     ld hl, Ball_StepObjects_Tbl7B57               ; $7ADB
     add hl, bc                                    ; $7ADE
 
+    ; Add it to the accumulator; no carry, no step this frame.
 jr_005_7adf:
     ld a, [wBallSpeedAcc]                         ; $7ADF
     add [hl]                                      ; $7AE2
@@ -13668,6 +13680,7 @@ jr_005_7adf:
     ld [wBallSpeedAcc + $1], a                    ; $7AEB
     ret nc                                        ; $7AEE
 
+    ; A step: the tick sound of the ball that moves; a fallen ball (step -1 or the end of its arc) does not move.
     ld a, $01                                     ; $7AEF
     ld [wBallStepFlag], a                         ; $7AF1
     ld a, [wBallNextIndex]                        ; $7AF4
@@ -13687,6 +13700,7 @@ jr_005_7adf:
     cp [hl]                                       ; $7B0E
     ret z                                         ; $7B0F
 
+    ; Move it by its direction; still in the air: the next ball moves next time.
     ld hl, wBallDir                               ; $7B10
     add hl, bc                                    ; $7B13
     add [hl]                                      ; $7B14
@@ -13713,6 +13727,7 @@ jr_005_7b2e:
     ret                                           ; $7B31
 
 
+    ; It fell: game over, the best score stored, the blink and time-outs set.
 jr_005_7b32:
     set_state STATE_20_GAME_OVER                  ; $7B32
     call Ball_StoreBest                           ; $7B37
@@ -13906,6 +13921,7 @@ Ball_DrawObjects_Tbl7C37::
 ; ================================================================================================================
 ; C
 Ball_Collide::
+    ; Place 0: ball 0 at step 7 and ball 2 at step 0.
     xor a                                         ; $7C53
     ld [wBallBounceFlag], a                       ; $7C54
     ld a, [wBallPlayerPos]                        ; $7C57
@@ -13943,6 +13959,7 @@ jr_005_7c75:
     ret                                           ; $7C8A
 
 
+    ; Place 1: ball 1 at steps 9 and 0.
 jr_005_7c8b:
     dec a                                         ; $7C8B
     jr nz, jr_005_7cbc                            ; $7C8C
@@ -13978,6 +13995,7 @@ jr_005_7ca6:
     ret                                           ; $7CBB
 
 
+    ; Place 2: ball 2 at step 11 and ball 0 at step 0.
 jr_005_7cbc:
     dec a                                         ; $7CBC
     ret nz                                        ; $7CBD
@@ -14224,6 +14242,7 @@ Ball_FlipPalettes::
 ; ================================================================================================================
 ; C: autopilot
 Ball_DemoInput::
+    ; No real key; one frame of wait after a refused move; then only every other frame.
     xor a                                         ; $7DB4
     ldh [hKeysNew], a                             ; $7DB5
     ld a, [wDemoInputHoldoff]                     ; $7DB7
@@ -14249,6 +14268,7 @@ jr_005_7dc2:
 
     jr jr_005_7e3e                                ; $7DD0
 
+    ; Ball 0 next: one step from a hand (step 1 going down, step 6 going up), move to the hand's place.
 jr_005_7dd2:
     ld a, [wBallPos]                              ; $7DD2
     cp $01                                        ; $7DD5
@@ -14284,6 +14304,7 @@ jr_005_7dec:
     ret                                           ; $7DFF
 
 
+    ; Ball 1 next: steps 1 and 8.
 jr_005_7e00:
     ld a, [wBallPos + $1]                         ; $7E00
     cp $01                                        ; $7E03
@@ -14337,6 +14358,7 @@ jr_005_7e35:
     ret                                           ; $7E3D
 
 
+    ; Ball 2 next: steps 1 and 10.
 jr_005_7e3e:
     ld a, [wBallPos + $2]                         ; $7E3E
     cp $01                                        ; $7E41

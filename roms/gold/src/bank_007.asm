@@ -3755,6 +3755,7 @@ jr_007_5576:
 ; ================================================================================================================
 ; C: player; shot; wave; stars; hit by enemy -> state 3
 Mode07_State02_Play::
+    ; The ship, its shots, the flash, the wave, the collisions, the stars.
     call SpaceFever_MovePlayer                    ; $557C
     call SpaceFever_DrawPlayer                    ; $557F
     ld a, [wSpriteAnimFrame]                      ; $5582
@@ -3774,6 +3775,7 @@ jr_007_559f:
     call SpaceFever_Collide_Waves                 ; $559F
     call SpaceFever_UpdateStars                   ; $55A2
 
+    ; Start: the pause menu (not during the boss's death).
 jr_007_55a5:
     ldh a, [hKeysNew]                             ; $55A5
     bit PADB_START, a                             ; $55A7
@@ -3797,6 +3799,7 @@ jr_007_55a5:
     ret                                           ; $55CE
 
 
+    ; B: the ship blows up.
 jr_007_55cf:
     bit 1, a                                      ; $55CF
     jr z, jr_007_55ef                             ; $55D1
@@ -3815,6 +3818,7 @@ jr_007_55cf:
     ret                                           ; $55EE
 
 
+    ; The death animation over: the game-over menu.
 jr_007_55ef:
     ld a, [wSpriteAnimFrame]                      ; $55EF
     cp $0b                                        ; $55F2
