@@ -535,7 +535,12 @@ Sram_FreeSlotInVectorCopy::
 
 ; ================================================================================================================
 ; Sram_FormatSettingsBlocks
-; SRAM (docs §3): Writes the default settings block (list of $FE...) and its two copies.
+; Formats the settings block of SRAM bank 0 in both its copies ($B000 and $B0D9, docs §3): the animation list, 47
+; never-set entries ($FE) and a 0; its 47 timing bytes 0; $B05F = 9 and $B060 = 0 (the animation's speed and
+; border, as `Settings_Store_Far` writes them); at $B061 the 90-byte default D.J. tune
+; (`Sram_FormatSettingsBlocks_Tbl41F3`); 21 zero bytes; $B0D0 = $40; $B0D1 = 0 (no Game Face, the byte
+; `GameFace_LoadTiles_Far` reads); the 5-byte `Sram_MagicString` at $B0D2; and each copy's checksum over its $D7
+; bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Sram_FormatAll_Far
 ; Jumped to from: Sram_ValidateSettings
@@ -546,6 +551,7 @@ Sram_FormatSettingsBlocks::
     ld de, $0000                                  ; $4183
     ld b, $02                                     ; $4186
 
+    ; One copy: the animation list and timing, speed and border.
 jr_002_4188:
     push bc                                       ; $4188
     ld hl, $b000                                  ; $4189
@@ -577,6 +583,8 @@ jr_002_419d:
     add hl, de                                    ; $41AB
     xor a                                         ; $41AC
     ld [hl], a                                    ; $41AD
+
+    ; The default D.J. tune, 90 bytes.
     push de                                       ; $41AE
     ld hl, $b061                                  ; $41AF
     add hl, de                                    ; $41B2
@@ -591,6 +599,8 @@ jr_002_41b8:
     jr nz, jr_002_41b8                            ; $41BC
 
     pop de                                        ; $41BE
+
+    ; Zeros, $40, the Game Face flag 0, the magic string, the checksum; then the second copy ($D9 on).
     ld hl, $b0bb                                  ; $41BF
     add hl, de                                    ; $41C2
     xor a                                         ; $41C3

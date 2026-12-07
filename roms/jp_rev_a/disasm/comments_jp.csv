@@ -490,7 +490,10 @@ bank,addr,place,label,tag,text
 02,414A,header,Sram_WriteMagicAt,C,SRAM (docs §3): Copies Magic to HL+DE.
 02,4159,header,Sram_FreeSlotInVector,C,SRAM (docs §3): Marks slot B as free ($FF) in both copies of the photo vector.
 02,416F,header,Sram_FreeSlotInVectorCopy,C,Frees a slot in one copy of the photo vector and writes its checksum (docs §3).
-02,4183,header,Sram_FormatSettingsBlocks,C,SRAM (docs §3): Writes the default settings block (list of $FE...) and its two copies.
+02,4183,header,Sram_FormatSettingsBlocks,C,"Formats the settings block of SRAM bank 0 in both its copies ($B000 and $B0D9, docs §3): the animation list, 47 never-set entries ($FE) and a 0; its 47 timing bytes 0; $B05F = 9 and $B060 = 0 (the animation's speed and border, as `Settings_Store_Far` writes them); at $B061 the 90-byte default D.J. tune (`Sram_FormatSettingsBlocks_Tbl41F3`); 21 zero bytes; $B0D0 = $40; $B0D1 = 0 (no Game Face, the byte `GameFace_LoadTiles_Far` reads); the 5-byte `Sram_MagicString` at $B0D2; and each copy's checksum over its $D7 bytes."
+02,4188,step,Sram_FormatSettingsBlocks,C,"One copy: the animation list and timing, speed and border."
+02,41AE,step,Sram_FormatSettingsBlocks,C,"The default D.J. tune, 90 bytes."
+02,41BF,step,Sram_FormatSettingsBlocks,C,"Zeros, $40, the Game Face flag 0, the magic string, the checksum; then the second copy ($D9 on)."
 02,424D,header,Sram_FormatVectorBlocks,C,SRAM (docs §3): Writes an empty photo vector ($FF x $1E) with Magic and checksum (two copies).
 02,4283,header,Sram_FormatOwnerBlocks,C,SRAM (docs §3): Writes a blank owner block with Magic and checksum (two copies).
 02,42B8,header,Sram_RepairTag_EchoToMain,C,"SRAM (docs §3): Copies the echo tag block ($AF5C + DE) over the main one ($AF00 + DE), $5C bytes; taken when the echo checksum is good."
@@ -701,7 +704,10 @@ bank,addr,place,label,tag,text
 03,5D94,header,AnimEd_InitEditor,C,Animation editor (mode $12): Resets the editor variables and loads the first entry.
 03,5DCE,header,AnimEd_LoadMenuTiles,C,Animation editor (mode $12): Tiles for the highlighted tool menu entry.
 03,5E0F,header,AnimEd_ClearSparks,C,Animation editor (mode $12): Zeroes the 16 spark lifetimes.
-03,5E1A,header,AnimEd_SpawnSpark,C,Animation editor (mode $12): Starts a spark sprite at the cursor (sound $36).
+03,5E1A,header,AnimEd_SpawnSpark,C,"When an entry gets a value: a spark (one of a ring of 16, life 32 frames) flies from the picture's place in the top strips to the entry's grid cell, with its sound. Start: x = 4 x the number + $10 (a blank: x $94), y $11 for a photo or $04 for a stock picture (bit 7); target: the cell of entry index + 1 (x 8 x column + $10, y 16 x row + $60); the 8.8 velocity = (target - start) / 32 on each axis, so it lands in 32 frames."
+03,5E21,step,AnimEd_SpawnSpark,C,"The next spark of the ring: life 32, position and speed cleared."
+03,5E4D,step,AnimEd_SpawnSpark,C,"Start point from the value (photo, stock picture or blank)."
+03,5E70,step,AnimEd_SpawnSpark,C,"Velocity = (cell - start) / 32, x then y (the difference shifted right 5 times into an 8.8 word)."
 03,5EC7,header,AnimEd_UpdateSparks,C,Animation editor (mode $12): Moves the sparks.
 03,5EEA,header,AnimEd_DrawSpark,C,Animation editor: one spark sprite.
 03,5F2B,header,AnimEd_CopyDigitTile,C,Animation editor (mode $12): Copies a digit glyph from bank 0C to VRAM.
@@ -2009,6 +2015,10 @@ bank,addr,place,label,tag,text
 08,4583,header,Mode1C_ToggleArrowPosTbl,C,"Arrow positions (Y, X): NORMAL ($80, $28), WILD ($80, $78)."
 08,458D,header,Mode1C_State07_Leave,C,"Print-one state 7: A: job counters reset, first photo, state 8 (the job). B: back by `wCallerCode`: 0 the album picker (state 0), 1 the album editor (mode 9), else the album viewer (mode $0A)."
 08,45E0,header,Mode1C_State08_PrintJob,C,"Print-one state 8, run again after each job: the first time, the print sources (the photo's SRAM address, then the border's or the wild frame's tiles) and the job: layout 0 (border) or 1 (wild frame), return index 0 or 1, margins: with the comment card $10 (no feed after), else the default; then mode $1D. The second time, the comment card job if it is on (`Mode1C_State08_PrintJob_CommentCard`); otherwise, or after an abort, back to the print screen (state 2)."
+08,45E0,step,Mode1C_State08_PrintJob,C,"After an abort, or after the second job: the print screen. After the first job: the comment card when it is on."
+08,45FE,step,Mode1C_State08_PrintJob,C,"The first job: the border print (layout 0) or, with WILD chosen, the wild-frame print (layout 1)."
+08,460A,step,Mode1C_State08_PrintJob,C,"Border: the photo's SRAM address and the border's tiles as the sources; with the comment card, margin $10 (no feed after the photo)."
+08,4656,step,Mode1C_State08_PrintJob,C,"Wild frame: the same with the wild frame's tiles, layout 1, return index 1."
 08,46A3,header,Mode1C_State08_PrintJob_CommentCard,C,"The comment card (docs §17.4): the photo's tag fields, the card's tiles from bank $1B, its thumbnail and the nine fields drawn into VRAM by the routines of bank 9 (comment, owner, sex, blood type, birth date, counters, total, copy badge, photo number), then the VRAM tiles copied to `wPrintReadback` ($C000, the print source), layout 4, margins $13; mode $1D."
 08,477F,header,Mode1C_State09_FadeToBorderPicker,C,"Print-one state 9: screen off, STAT split off, substate 0; the border picker next."
 08,4798,header,Mode1C_State0A_BorderPicker,C,Print-one state $0A: the border picker (`BorderPicker_Far`).
@@ -2028,6 +2038,10 @@ bank,addr,place,label,tag,text
 08,4A38,header,Mode1E_State03_Page3Confirm,C,"Multi-print page 3, the confirmation: A or B goes to state 4 (A prints, B leaves); Up back to page 2."
 08,4A7E,header,Mode1E_State04_Leave,C,"Multi-print state 4: screen off; after A, job index 0, no abort, first photo, state 5; after B, the PRINT menu (mode $1B)."
 08,4AA7,header,Mode1E_State05_PrintJob,C,"Multi-print state 5, run again after each job: scans the selection bits from `wPrintJobIndex` (up to 60, although only bits 0-29 can be set); for a selected photo: its SRAM address and its stored border as the print source, layout 0, return index 4, one page, margins: feed 1 before only for the first photo, the chosen margin after, 3 after the last selected one (`Print_TestSelectBit`); then mode $1D. At the end (or after an abort) back to state 0."
+08,4AA7,step,Mode1E_State05_PrintJob,C,"An abort, or the index past 59: back to state 0."
+08,4ABA,step,Mode1E_State05_PrintJob,C,"The selection bit of photo `wPrintJobIndex` (byte index / 8, bit index mod 8); not selected: the next index."
+08,4AD9,step,Mode1E_State05_PrintJob,C,"Selected: its SRAM address, its stored border as the source; layout 0, return index 4, one page."
+08,4B19,step,Mode1E_State05_PrintJob,C,"The margin byte: feed 1 before only for the first photo ($10), the chosen margin after, 3 after the last selected one."
 08,4B48,header,Print_BitMaskTbl,C,"Bit of a photo in its byte of the selection bitmap: $80 for photo 8n, down to $01 for 8n + 7."
 08,4B50,header,Print_DrawPageArrow,C,"The page arrow: sprite list $AC + E at Y $40, X $1C (E = 1 on page 1)."
 08,4B5A,header,Print_DrawPageIcon,C,"The page icon: sprite list $AF at Y $46, X $50."

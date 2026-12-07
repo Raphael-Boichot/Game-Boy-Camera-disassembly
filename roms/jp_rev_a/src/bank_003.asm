@@ -5739,7 +5739,10 @@ jr_003_5e15:
 
 ; ================================================================================================================
 ; AnimEd_SpawnSpark
-; Animation editor (mode $12): Starts a spark sprite at the cursor (sound $36).
+; When an entry gets a value: a spark (one of a ring of 16, life 32 frames) flies from the picture's place in the
+; top strips to the entry's grid cell, with its sound. Start: x = 4 x the number + $10 (a blank: x $94), y $11 for
+; a photo or $04 for a stock picture (bit 7); target: the cell of entry index + 1 (x 8 x column + $10, y 16 x row
+; + $60); the 8.8 velocity = (target - start) / 32 on each axis, so it lands in 32 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State02_EditEntry
 ; Reads: wCurEntryIndex, wCurEntryValue, wSparkRingIdx
@@ -5749,6 +5752,8 @@ jr_003_5e15:
 ; C: starts a spark sprite at the cursor (sound $36)
 AnimEd_SpawnSpark::
     play_sfx1 SFX1_PAGE_STEP                      ; $5E1A
+
+    ; The next spark of the ring: life 32, position and speed cleared.
     ld a, [wSparkRingIdx]                         ; $5E21
     inc a                                         ; $5E24
     and $0f                                       ; $5E25
@@ -5775,6 +5780,8 @@ AnimEd_SpawnSpark::
     add hl, de                                    ; $5E4A
     ld [hl+], a                                   ; $5E4B
     ld [hl], a                                    ; $5E4C
+
+    ; Start point from the value (photo, stock picture or blank).
     ld bc, $9404                                  ; $5E4D
     ld a, [wCurEntryValue]                        ; $5E50
     bit 7, a                                      ; $5E53
@@ -5799,6 +5806,8 @@ jr_003_5e66:
     ld hl, wSparkY + $1                           ; $5E6B
     add hl, de                                    ; $5E6E
     ld [hl], c                                    ; $5E6F
+
+    ; Velocity = (cell - start) / 32, x then y (the difference shifted right 5 times into an 8.8 word).
     ld a, [wCurEntryIndex]                        ; $5E70
     and $7f                                       ; $5E73
     inc a                                         ; $5E75

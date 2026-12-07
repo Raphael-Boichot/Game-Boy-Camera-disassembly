@@ -1123,6 +1123,7 @@ jr_008_45d0:
 ; ================================================================================================================
 ; C: builds the print job and sends it
 Mode1C_State08_PrintJob::
+    ; After an abort, or after the second job: the print screen. After the first job: the comment card when it is on.
     ld a, [wPrintAbortFlag]                       ; $45E0
     and a                                         ; $45E3
     jr nz, jr_008_45f8                            ; $45E4
@@ -1143,6 +1144,7 @@ jr_008_45f8:
     ret                                           ; $45FD
 
 
+    ; The first job: the border print (layout 0) or, with WILD chosen, the wild-frame print (layout 1).
 jr_008_45fe:
     ld hl, wPrintJobIndex                         ; $45FE
     inc [hl]                                      ; $4601
@@ -1152,6 +1154,8 @@ jr_008_45fe:
 
     jr jr_008_4656                                ; $4608
 
+    ; Border: the photo's SRAM address and the border's tiles as the sources; with the comment card, margin $10 (no
+    ; feed after the photo).
 jr_008_460a:
     ld a, [wCopyPhotoIdxB]                        ; $460A
     ldh [hFarcallAArg], a                         ; $460D
@@ -1185,6 +1189,7 @@ jr_008_464b:
     ret                                           ; $4655
 
 
+    ; Wild frame: the same with the wild frame's tiles, layout 1, return index 1.
 jr_008_4656:
     ld a, [wCopyPhotoIdxB]                        ; $4656
     ldh [hFarcallAArg], a                         ; $4659
@@ -1894,6 +1899,7 @@ jr_008_4a9c:
 ; ================================================================================================================
 ; C
 Mode1E_State05_PrintJob::
+    ; An abort, or the index past 59: back to state 0.
     ld a, [wPrintAbortFlag]                       ; $4AA7
     and a                                         ; $4AAA
     jr nz, jr_008_4ab4                            ; $4AAB
@@ -1907,6 +1913,7 @@ jr_008_4ab4:
     ret                                           ; $4AB9
 
 
+    ; The selection bit of photo `wPrintJobIndex` (byte index / 8, bit index mod 8); not selected: the next index.
 jr_008_4aba:
     srl a                                         ; $4ABA
     srl a                                         ; $4ABC
@@ -1927,6 +1934,7 @@ jr_008_4aba:
     and [hl]                                      ; $4AD6
     jr z, jr_008_4b43                             ; $4AD7
 
+    ; Selected: its SRAM address, its stored border as the source; layout 0, return index 4, one page.
     ld a, [wPrintJobIndex]                        ; $4AD9
     ldh [hFarcallAArg], a                         ; $4ADC
     farcall Photo_GetSramAddress_Far              ; $4ADE
@@ -1947,6 +1955,9 @@ jr_008_4aba:
     ld a, $01                                     ; $4B11
     ld [wPrintCustomMargin], a                    ; $4B13
     ld [wPrintPages], a                           ; $4B16
+
+    ; The margin byte: feed 1 before only for the first photo ($10), the chosen margin after, 3 after the last
+    ; selected one.
     ld b, $00                                     ; $4B19
     ld a, [wPrintMarginLines]                     ; $4B1B
     ld c, a                                       ; $4B1E
