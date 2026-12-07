@@ -59,7 +59,7 @@ music,39,Song,ViewMenu,classified,1F:6303,1,Mode02_State00_Init,,,
 music,3A,Song,AlbumViewer,classified,1F:6518,4,Mode09_State00_Init; Mode0A_State02_Setup; Mode0F_State05_ConfirmInit; Mode1C_State02_ShowPrintScreen,"Slide-show player music #26 (list 03:61FD, Mode13_State01_MusicSelect)",,
 music,3B,Song,OwnerCard,classified,1F:67AB,2,Mode08_State03_CardInit; Mode08_State06_EditorInit,"Slide-show player music #27 (list 03:61FD, Mode13_State01_MusicSelect)",,
 music,3C,Song,RunPickChar,classified,1F:60D5,1,Mode21_PickCharacterTbl,"Slide-show player music #28 (list 03:61FD, Mode13_State01_MusicSelect)",,
-music,3D,Song,RunCountdown,classified,1F:6620,1,Mode21_State04_Countdown,,,
+music,3D,Song,RunCountdown,classified,1F:6620,1,Mode21_State04_LineUp,,,
 music,3E,Song,RunReadySteadyGo,classified,1F:6694,1,Mode21_State05_ReadySteadyGo,,,
 music,3F,Song,RunRace,classified,1F:6753,2,Cam_FactoryCalibration; Mode21_State06_RaceLoop,,,
 music,40,Song,RunResultSetup,classified,1F:657B,2,Mode21_State0B_ResultSetup; Mode21_State0C_ResultScreen,"Slide-show player music #29 (list 03:61FD, Mode13_State01_MusicSelect)",,
@@ -97,7 +97,7 @@ sfx1,17,Effect ch1 (pulse),,listed,1F:4583,0,,"Hot-spot editor sound list #4 (03
 sfx1,18,Effect ch1 (pulse),,listed,1F:4869,0,,"Hot-spot editor sound list #5 (03:7615, HotSpotEd_SoundList)",,
 sfx1,19,Effect ch1 (pulse),LayoutKey,classified,1F:4C3B,1,Compose_ReadLayoutKeys,"Hot-spot editor sound list #6 (03:7615, HotSpotEd_SoundList)",,3A
 sfx1,1A,Effect ch1 (pulse),,listed,1F:4499,0,,"Hot-spot editor sound list #7 (03:7615, HotSpotEd_SoundList)",,
-sfx1,1B,Effect ch1 (pulse),TargetMenu,classified,1F:4511,1,Mode07_State04_TargetMenuB,"Hot-spot editor sound list #8 (03:7615, HotSpotEd_SoundList)",,
+sfx1,1B,Effect ch1 (pulse),TargetMenu,classified,1F:4511,1,Mode07_State04_PauseMenu,"Hot-spot editor sound list #8 (03:7615, HotSpotEd_SoundList)",,
 sfx1,1C,Effect ch1 (pulse),,listed,1F:4501,0,,"Hot-spot editor sound list #9 (03:7615, HotSpotEd_SoundList)",,
 sfx1,1D,Effect ch1 (pulse),WindowSlideIn,listed,1F:4871,0,,"Hot-spot editor sound list #10 (03:7615, HotSpotEd_SoundList)",,12
 sfx1,1E,Effect ch1 (pulse),Choose,classified,1F:4401,6,Mode03_State01_Choose; Mode0E_State01_Handshake; Mode12_State09_RangeBrowse; Mode17_State07_Split_Confirm; Mode17_State0D_Fusion_Confirm,"Hot-spot editor sound list #11 (03:7615, HotSpotEd_SoundList)",,26

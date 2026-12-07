@@ -1304,7 +1304,7 @@ Mem_Copy::
 ; the bank. The LCD must be off for a VRAM destination.
 ; -- cross-references, generated from the code --
 ; Called by: Ball_LoadCharacterGfx, Border_LoadMap_LcdOff, BorderPicker_AnimateIcon, Compose_FusionLoadRows,
-;     Compose_SplitQuadrant, DjEd_SetFieldCursor, DjTitle_LoadPerformerGfx, Mode0C_State02_Setup (+ 18 more)
+;     Compose_SplitQuadrant, Dj_LoadPresetTune, DjTitle_LoadPerformerGfx, Mode0C_State02_Setup (+ 18 more)
 ; Jumped to from: Vram_CopyFromBankAuto
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow

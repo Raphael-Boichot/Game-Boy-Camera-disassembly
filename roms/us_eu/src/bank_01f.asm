@@ -1207,7 +1207,7 @@ Sfx1_Data_4509::
 ; ================================================================================================================
 ; Sfx1_Init_1B_SpaceFeverMenuPickGame
 ; Channel-1 sound effect init handler of $1B (the init table at 1F:41FA): starts the effect: its registers and
-; counters. Id $1B: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_TargetMenuB, then state 8).
+; counters. Id $1B: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_PauseMenu, then state 8).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -1227,7 +1227,7 @@ Sfx1_Init_1B_SpaceFeverMenuPickGame::
 ; ================================================================================================================
 ; Sfx1_Step_1B_SpaceFeverMenuPickGame
 ; Channel-1 sound effect step handler of $1B (the step table at 1F:4276): runs one frame of the effect, until it
-; stops. Id $1B: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_TargetMenuB, then state 8).
+; stops. Id $1B: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_PauseMenu, then state 8).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl

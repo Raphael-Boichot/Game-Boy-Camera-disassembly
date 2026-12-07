@@ -163,7 +163,7 @@ def data_kind(name):
         if k != 'TBL': return k
         return 'T_UI' if re.search(r'_Gfx(_|$)', name) else ('MAP' if re.search(r'(Tilemap|_Map(_|$))', name) else 'TBL')
     p = prefix(name)
-    if p in ('Song', 'Sfx', 'Snd', 'DjSnd'): return 'SOUND'
+    if p in ('Song', 'Sfx', 'Snd', 'DjSnd', 'DjTune'): return 'SOUND'                 # DjTune: the packed D.J. preset tunes (owner, 2026-12-07)
     if p in ('OamList', 'OamPtrTbl', 'ObjScript'): return 'OAM'                          # ObjScript: the Hello Kitty object engine's records
     if p == 'Frame': return 'T_FRM'                                                     # Frame_BB_AAAA_<context>: Hello Kitty print / camera frame tiles
     if p == 'AlbumB': return 'T_PHO' if re.search(r'_(Tiles|Thumb)$', name) else 'TBL'

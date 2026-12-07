@@ -7,8 +7,11 @@ SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
 
 ; ================================================================================================================
 ; Mode1F_DjEditor
-; Mode $1F, D.J. (TRIPY-H), the music editor: the start menus (source, song, performer), the performance screen,
-; the three edit pages SOUND I, SOUND II and NOISE, the save and quit panels. Dispatches on `wState`.
+; Mode $1F, D.J. (TRIPY-H), the music editor (PLAY, through Space Fever II's D.J. target): three start menus
+; (source: factory songs, blank or the saved tune; the factory song; the performer, the third the Game Face), the
+; performance screen (live controls of the tune), the three edit pages SOUND I, SOUND II and NOISE (Select cycles
+; them, B goes back to the performance; Start held + A prints the score sheet), and on leaving the save and quit
+; panels. Dispatches on `wState`.
 ; -- cross-references, generated from the code --
 ; Reads: wState
 ; Listed in: Mode_Table
@@ -44,7 +47,8 @@ Mode1F_StateTable::
 
 ; ================================================================================================================
 ; Mode1F_State00_TitleInit
-; D.J. state 0: the title screen, its music and the defaults.
+; D.J. state 0, the title: the Game Face tiles (with a Game Face the performer starts on set 2, the Game Face),
+; the saved tune loaded (with one the source starts on 2, the saved tune), the title music; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Dj_LoadTune_Far, GameFace_LoadTiles_Far, Mem_CopyFromBank, Pal_FadeIn
 ; Reads: wGamefacePresent, wSavedTunePresent
@@ -95,7 +99,9 @@ jr_005_405e:
 
 ; ================================================================================================================
 ; Mode1F_State01_MenuSource
-; D.J. state 1: start menu 1, the source of the tune (a factory song, blank, the saved tune).
+; D.J. state 1, start menu 1, the source (Left / Right, `DjTitle_ReadSourceKeys`): A on 0 (the factory songs) goes
+; to the song number (state 2); on 1 (blank) or 2 (the saved tune, refused with a beep when none is saved) to the
+; performer (state 3). B: the main menu.
 ; -- cross-references, generated from the code --
 ; Calls: DjTitle_DrawMenu1, DjTitle_DrawSongNumber, DjTitle_ReadSourceKeys
 ; Reads: hKeysNew, wSavedTunePresent, wStartTuneSource
@@ -152,7 +158,7 @@ jr_005_40cb:
 
 ; ================================================================================================================
 ; DjTitle_ReadSourceKeys
-; D.J. editor (mode $1F), the start menus: Left / Right changes start_menu_1 (0..2; saved only if present).
+; Left / Right (with repeat) step `wStartTuneSource` 0-2 (factory songs, blank, saved tune), with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State01_MenuSource
 ; Reads: hKeysNewRepeat, wStartTuneSource
@@ -323,7 +329,8 @@ DjTitle_DrawPerformer::
 
 ; ================================================================================================================
 ; Mode1F_State02_MenuSong
-; D.J. state 2: start menu 2, the factory song (4 songs).
+; D.J. state 2, start menu 2, the factory song (Left / Right, 1-4 shown): A: the performer (state 3); B: back to
+; the source (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: DjTitle_DrawMenu2, DjTitle_ReadSongKeys
 ; Reads: hKeysNew
@@ -356,7 +363,7 @@ jr_005_4186:
 
 ; ================================================================================================================
 ; DjTitle_ReadSongKeys
-; D.J. start menu 2: the keys of the factory song number.
+; Left / Right (with repeat) step `wStartFactorySong` 0-3, with a sound, and redraw the song number (1-4).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State02_MenuSong
 ; Calls: DjTitle_DrawSongNumber
@@ -583,9 +590,12 @@ DjTitle_LoadNumeralTile::
 
 ; ================================================================================================================
 ; Mode1F_State03_MenuPerformer
-; D.J. state 3: start menu 3, the performer; A loads the tune and starts.
+; D.J. state 3, start menu 3, the performer set (Left / Right 0-2, the third the Game Face): A loads the tune
+; (source 0: preset song + 1, source 1: the blank preset 0, both by `Dj_LoadPresetTune`; source 2: the saved
+; tune), clears the changed flag and the cursors, the wave RAM, sound on: the performance (state 4). B: back to
+; the song (state 2) or the source (state 1).
 ; -- cross-references, generated from the code --
-; Calls: Dj_LoadTune_Far, DjEd_ResetCursors, DjEd_SetFieldCursor, DjSnd_BuildWaveStaging, DjSnd_LoadWaveRam,
+; Calls: Dj_LoadPresetTune, Dj_LoadTune_Far, DjEd_ResetCursors, DjSnd_BuildWaveStaging, DjSnd_LoadWaveRam,
 ;     DjTitle_DrawMenu3, DjTitle_DrawSongNumber, DjTitle_ReadPerformerKeys
 ; Reads: hKeysNew, wStartFactorySong, wStartTuneSource
 ; Writes: hFarcallAArg, wDirtyFlag
@@ -608,7 +618,7 @@ Mode1F_State03_MenuPerformer::
 
     ld a, [wStartFactorySong]                     ; $426F
     inc a                                         ; $4272
-    call DjEd_SetFieldCursor                      ; $4273
+    call Dj_LoadPresetTune                        ; $4273
     jr jr_005_428c                                ; $4276
 
 jr_005_4278:
@@ -616,7 +626,7 @@ jr_005_4278:
     jr nz, jr_005_4282                            ; $427A
 
     xor a                                         ; $427C
-    call DjEd_SetFieldCursor                      ; $427D
+    call Dj_LoadPresetTune                        ; $427D
     jr jr_005_428c                                ; $4280
 
 jr_005_4282:
@@ -664,7 +674,7 @@ jr_005_42c5:
 
 ; ================================================================================================================
 ; DjTitle_ReadPerformerKeys
-; D.J. start menu 3: the keys of the performer.
+; Left / Right (with repeat) step `wStartPerformerSet` 0-2, with a sound.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State03_MenuPerformer
 ; Reads: hKeysNewRepeat, wStartPerformerSet
@@ -924,9 +934,11 @@ Mode1F_State04_PerformanceSetup::
 
 ; ================================================================================================================
 ; Mode1F_State05_Performance
-; D.J. state 5: plays the tune; Select goes to the edit pages.
+; D.J. state 5, the performance: the tune's clock, the controls (`DjPerf_Input`), the performer's animation, the
+; channel fades, the sound; Select: the edit pages (state 8). When the performer's B script has set state 6: an
+; unchanged tune goes straight back to the title (state 0, music off); a changed one brings up the save panel.
 ; -- cross-references, generated from the code --
-; Calls: DjEd_LoadPerformerTiles9480, DjEd_Tick, DjPanel_SlideOut, DjPanel_WaitLine, DjPerf_Animate,
+; Calls: DjEd_LoadPerformerTiles9480, DjEd_Tick, DjPanel_HideSpritesUnderWindow, DjPanel_SlideOut, DjPerf_Animate,
 ;     DjPerf_ChannelFade, DjPerf_Input, DjPerf_NR51MaskAll (+ 5 more)
 ; Reads: hKeysNew, wDirtyFlag, wState
 ; Listed in: Mode1F_StateTable
@@ -977,17 +989,18 @@ jr_005_446d:
     call DjPanel_SlideOut                         ; $449B
     call Oam_ClearShadow                          ; $449E
     call DjPerf_UpdatePerformerTiles              ; $44A1
-    call DjPanel_WaitLine                         ; $44A4
+    call DjPanel_HideSpritesUnderWindow           ; $44A4
     ret                                           ; $44A7
 
 
 
 ; ================================================================================================================
 ; Mode1F_State06_SavePanel
-; D.J. state 6: the save panel; A stores the tune in SRAM (far call to bank 2).
+; D.J. state 6, the save panel: A stores the tune (`Dj_StoreTune_Far`), B does not; either way the panel goes and
+; the quit panel comes (state 7).
 ; -- cross-references, generated from the code --
-; Calls: Dj_StoreTune_Far, DjPanel_SlideIn, DjPanel_SlideOut, DjPanel_WaitLine, DjPerf_AnimateSprites,
-;     DjPerf_UpdatePerformerTiles, Oam_ClearShadow, Oam_HideUnused (+ 1 more)
+; Calls: Dj_StoreTune_Far, DjPanel_HideSpritesUnderWindow, DjPanel_SlideIn, DjPanel_SlideOut,
+;     DjPerf_AnimateSprites, DjPerf_UpdatePerformerTiles, Oam_ClearShadow, Oam_HideUnused (+ 1 more)
 ; Reads: hKeysNew
 ; Writes: hFarcallAArg
 ; Listed in: Mode1F_StateTable
@@ -1017,7 +1030,7 @@ jr_005_44be:
     call DjPanel_SlideOut                         ; $44E7
     call Oam_ClearShadow                          ; $44EA
     call DjPerf_UpdatePerformerTiles              ; $44ED
-    call DjPanel_WaitLine                         ; $44F0
+    call DjPanel_HideSpritesUnderWindow           ; $44F0
     next_state                                    ; $44F3
     ret                                           ; $44F7
 
@@ -1025,7 +1038,8 @@ jr_005_44be:
 
 ; ================================================================================================================
 ; Mode1F_State07_QuitPanel
-; D.J. state 7: the quit panel; A back to the title, B to the performance.
+; D.J. state 7, the quit panel: A: back to the title (state 0, music off); B: the panel goes, the performer's
+; tiles and the channel mask come back, the performance again (state 5).
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_LoadPerformerTiles8D80, DjEd_LoadPerformerTiles9480, DjPanel_SlideIn, DjPerf_AnimateSprites,
 ;     DjPerf_NR51MaskFromChannels, DjPerf_UpdatePerformerTiles, Oam_HideUnused
@@ -1203,10 +1217,12 @@ DjEd_DrawPageTabs::
 
 ; ================================================================================================================
 ; Mode1F_State09_PageSound1
-; D.J. state 9: the SOUND I page: field editor, redraw, page keys.
+; D.J. state 9, the SOUND I page: the field under the cursor (`DjS1_FieldDispatch`), the tune's clock, the values,
+; the play cursor and loop bar, the sound. Select: the SOUND II page drawn (state $0A); B: back to the performance
+; (state $0C); A with Start held: the score sheet is printed (`DjPrint_Job`).
 ; -- cross-references, generated from the code --
-; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabs, DjEd_Tick, DjS1_DrawAllValues, DjS1_DrawModAndLoop,
-;     DjS1_FieldDispatch, DjS2_DrawValueRow, DjSnd_Tick (+ 3 more)
+; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabs, DjEd_Tick, DjS1_DrawAllValues, DjS1_DrawCursorAndLoopBar,
+;     DjS1_DrawModAndLoop, DjS1_FieldDispatch, DjSnd_Tick (+ 3 more)
 ; Reads: hKeysHeld, hKeysNew, wSound2Modulation, wSound2WaveLen
 ; Writes: wSound2FieldCursor
 ; Takes the address of: wSound2Notes
@@ -1218,7 +1234,7 @@ Mode1F_State09_PageSound1::
     call DjS1_FieldDispatch                       ; $46C1
     call DjEd_Tick                                ; $46C4
     call DjS1_DrawAllValues                       ; $46C7
-    call DjS2_DrawValueRow                        ; $46CA
+    call DjS1_DrawCursorAndLoopBar                ; $46CA
     call DjSnd_Tick                               ; $46CD
     ldh a, [hKeysNew]                             ; $46D0
     bit PADB_SELECT, a                            ; $46D2
@@ -1228,7 +1244,7 @@ Mode1F_State09_PageSound1::
     rst Rst08_WaitVBlank                          ; $46D9
     call DjEd_DrawPageTabs                        ; $46DA
     call DjS1_DrawModAndLoop                      ; $46DD
-    call DjS2_DrawValueRow                        ; $46E0
+    call DjS1_DrawCursorAndLoopBar                ; $46E0
     farcopy Vram_CopyFromBank, Gfx_1D_4500_Mode1F_State09_PageSound1, $9500, $0300 ; $46E3
     farcopy Vram_CopyFromBank, Map_23_6B00_Mode1F_State09_PageSound1, $9840, $0080 ; $46F1
     farcopy Vram_CopyFromBank, Gfx_1D_4800_Mode1F_State09_PageSound1, $8800, $0200 ; $46FF
@@ -1316,7 +1332,7 @@ DjS1_FieldTbl::
 
 ; ================================================================================================================
 ; Mode1F_State0A_PageSound2
-; D.J. state $0A: the SOUND II page.
+; D.J. state $0A, the SOUND II page, as state 9: Select goes on to NOISE (state $0B), B back to the performance.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabNoise, DjEd_DrawPageTabs, DjEd_Tick, DjS2_DrawAllValues,
 ;     DjS2_FieldDispatch, DjS2_RedrawWaveGraphStep, DjS2_WaveGraphToVram (+ 6 more)
@@ -1405,7 +1421,7 @@ DjS2_FieldTbl::
 
 ; ================================================================================================================
 ; Mode1F_State0B_PageNoise
-; D.J. state $0B: the NOISE page.
+; D.J. state $0B, the NOISE page, as state 9: Select goes back to SOUND I (state 9), B back to the performance.
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_DrawNoteRow, DjEd_DrawPageTabNoise, DjEd_DrawPageTabs, DjEd_Tick, DjNs_DrawAllValues,
 ;     DjNs_DrawPlayCursor, DjNs_FieldDispatch, DjSnd_Tick (+ 3 more)
@@ -1525,7 +1541,7 @@ DjNs_FieldTbl::
 
 ; ================================================================================================================
 ; Mode1F_State0C_Restart
-; D.J. state $0C: back to the performance (state 4) with a fade.
+; D.J. state $0C: screen off, the performance screen built again (state 4).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode1F_StateTable
 ; ================================================================================================================
@@ -1789,7 +1805,9 @@ jr_005_49ed:
 
 ; ================================================================================================================
 ; DjEd_Tick
-; D.J. editor (mode $1F): Tempo accumulator: +tempo each frame; tick at 900; advances the three playback steps.
+; The tune's clock (nothing while paused): `wTempo` is added to the 16-bit `wTempoAcc` every frame; each time it
+; reaches 900 ($384, subtracted) the three channels' play steps move by `wPerfStepIncrement` (+1, or -1 backwards)
+; and `wTickFlag` is set; each step wraps within its channel's loop length (both ways).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
 ;     Mode1F_State0B_PageNoise
@@ -1936,7 +1954,7 @@ DjEd_ResetCursors::
 ; DjEd_DrawPlayCursor
 ; D.J. editor (mode $1F): Playback step cursor sprite.
 ; -- cross-references, generated from the code --
-; Called by: DjNs_DrawPlayCursor, DjS2_DrawValueRow, DjS2_WaveRedrawTick
+; Called by: DjNs_DrawPlayCursor, DjS1_DrawCursorAndLoopBar, DjS2_WaveRedrawTick
 ; Calls: Oam_AddMeta_B01_5D47
 ; ================================================================================================================
 ; C: playback step cursor sprite
@@ -2279,7 +2297,7 @@ DjEd_DrawWidthFlag::
 ; DjEd_DrawLoopBar
 ; D.J. editor (mode $1F): Loop-length bar sprites $74 / $6E.
 ; -- cross-references, generated from the code --
-; Called by: DjNs_DrawPlayCursor, DjNs_Field04_LoopLength, DjS1_Field08_LoopLength, DjS2_DrawValueRow,
+; Called by: DjNs_DrawPlayCursor, DjNs_Field04_LoopLength, DjS1_DrawCursorAndLoopBar, DjS1_Field08_LoopLength,
 ;     DjS2_Field06_LoopLength, DjS2_WaveRedrawTick
 ; Calls: Oam_AddMeta_B01_5D47
 ; ================================================================================================================
@@ -4064,8 +4082,14 @@ DjPerf_AnimatorDraw_Tbl5381::
 
 ; ================================================================================================================
 ; DjPerf_Input
-; D.J. editor (mode $1F), the performance screen: Performance screen control: tempo / channels / level; Start; A;
-; B; Left / Right pitch.
+; The performance controls. The control cursor (`wPerfControlCursor` 0-4) moves with Left / Right. With the cursor
+; on 0, Left held plays the tune backwards (step -1). On 4, with Right held, Up / Down shift the pitch
+; (`wPerfPitchShift`, -12 to +12), and a new Right press rewinds the three channels; when Right is let go the
+; shift drifts back to 0 one step a frame. A: a voice from `DjPerf_Input_Tbl554D` [level], the speaking icon and
+; the performer's script 6. Start: pauses (all channels muted); released after a tap (under 30 frames) while
+; playing, it rewinds and stays stopped; after a hold, or when it was already stopped, it plays again. B: the
+; performer's script 8 (it leads to state 6, the leave). Then the keys of the current control
+; (`DjPerf_Input_Channel1Keys`-`3`, `DjPerf_Input_LevelKeys`). (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance
 ; Calls: DjEd_StepLeftRight, DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State,
@@ -4840,15 +4864,15 @@ DjPerf_ToggleBlink_Tbl576B::
 
 
 ; ================================================================================================================
-; DjPerf_Write2Tiles
-; Writes the 3 bytes at DE to VRAM from HL (`Vram_WriteByteSafe`), despite the name.
+; DjPerf_Write3Bytes
+; Writes the 3 bytes at DE to VRAM from HL (`Vram_WriteByteSafe`).
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
-DjPerf_Write2Tiles::
+DjPerf_Write3Bytes::
     ld a, [de]                                    ; $577A
     call Vram_WriteByteSafe                       ; $577B
     inc de                                        ; $577E
@@ -4868,7 +4892,7 @@ DjPerf_Write2Tiles::
 ; D.J. editor (mode $1F), the performance screen: Indicator tiles of SOUND I.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_ChannelFade, DjPerf_Input, DjPerf_Input_Channel1Keys, Mode1F_State04_PerformanceSetup
-; Calls: DjPerf_ToggleBlink, DjPerf_Write2Tiles, Vram_WriteByteSafe
+; Calls: DjPerf_ToggleBlink, DjPerf_Write3Bytes, Vram_WriteByteSafe
 ; Reads: wPerfChannelState, wPerfPaused
 ; Writes: wPerfChannelBlink
 ; Takes the address of: wPerfChannelBlink
@@ -4900,7 +4924,7 @@ jr_005_57a7:
     ld hl, wPerfChannelBlink                      ; $57AA
     call DjPerf_ToggleBlink                       ; $57AD
     ld hl, $9ee5                                  ; $57B0
-    call DjPerf_Write2Tiles                       ; $57B3
+    call DjPerf_Write3Bytes                       ; $57B3
     ret                                           ; $57B6
 
 
@@ -4910,7 +4934,7 @@ jr_005_57a7:
 ; D.J. performance screen: the state of channel 2.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_ChannelFade, DjPerf_Input, DjPerf_Input_Channel2Keys, Mode1F_State04_PerformanceSetup
-; Calls: DjPerf_ToggleBlink, DjPerf_Write2Tiles, Vram_WriteByteSafe
+; Calls: DjPerf_ToggleBlink, DjPerf_Write3Bytes, Vram_WriteByteSafe
 ; Reads: wPerfChannelState, wPerfPaused
 ; Writes: wPerfChannelBlink
 ; Takes the address of: wPerfChannelBlink
@@ -4942,7 +4966,7 @@ jr_005_57d3:
     ld hl, wPerfChannelBlink + $1                 ; $57D6
     call DjPerf_ToggleBlink                       ; $57D9
     ld hl, $9ee9                                  ; $57DC
-    call DjPerf_Write2Tiles                       ; $57DF
+    call DjPerf_Write3Bytes                       ; $57DF
     ret                                           ; $57E2
 
 
@@ -4952,7 +4976,7 @@ jr_005_57d3:
 ; D.J. performance screen: the state of channel 3.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_ChannelFade, DjPerf_Input, DjPerf_Input_Channel3Keys, Mode1F_State04_PerformanceSetup
-; Calls: DjPerf_ToggleBlink, DjPerf_Write2Tiles, Vram_WriteByteSafe
+; Calls: DjPerf_ToggleBlink, DjPerf_Write3Bytes, Vram_WriteByteSafe
 ; Reads: wPerfChannelState, wPerfPaused
 ; Writes: wPerfChannelBlink
 ; Takes the address of: wPerfChannelBlink
@@ -4984,7 +5008,7 @@ jr_005_57ff:
     ld hl, wPerfChannelBlink + $2                 ; $5802
     call DjPerf_ToggleBlink                       ; $5805
     ld hl, $9eed                                  ; $5808
-    call DjPerf_Write2Tiles                       ; $580B
+    call DjPerf_Write3Bytes                       ; $580B
     ret                                           ; $580E
 
 
@@ -5076,7 +5100,7 @@ jr_005_584e:
 ; D.J. editor (mode $1F), the save / quit panels: Sound $12 and window slide.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State06_SavePanel, Mode1F_State07_QuitPanel
-; Calls: DjPanel_WaitLine
+; Calls: DjPanel_HideSpritesUnderWindow
 ; Reads: hWyShadow
 ; Writes: hWyShadow
 ; ================================================================================================================
@@ -5092,7 +5116,7 @@ jr_005_585f:
     ldh a, [hWyShadow]                            ; $5861
     add [hl]                                      ; $5863
     ldh [hWyShadow], a                            ; $5864
-    call DjPanel_WaitLine                         ; $5866
+    call DjPanel_HideSpritesUnderWindow           ; $5866
     rst Rst08_WaitVBlank                          ; $5869
     pop hl                                        ; $586A
     pop bc                                        ; $586B
@@ -5109,7 +5133,7 @@ jr_005_585f:
 ; D.J. editor (mode $1F), the save / quit panels: Sound $13 and window slide back.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance, Mode1F_State06_SavePanel
-; Calls: DjPanel_WaitLine
+; Calls: DjPanel_HideSpritesUnderWindow
 ; Reads: hWyShadow
 ; Writes: hWyShadow
 ; ================================================================================================================
@@ -5125,7 +5149,7 @@ jr_005_587d:
     ldh a, [hWyShadow]                            ; $587F
     sub [hl]                                      ; $5881
     ldh [hWyShadow], a                            ; $5882
-    call DjPanel_WaitLine                         ; $5884
+    call DjPanel_HideSpritesUnderWindow           ; $5884
     rst Rst08_WaitVBlank                          ; $5887
     pop hl                                        ; $5888
     pop bc                                        ; $5889
@@ -5138,7 +5162,7 @@ jr_005_587d:
 
 
 ; ================================================================================================================
-; DjPanel_WaitLine
+; DjPanel_HideSpritesUnderWindow
 ; With the window on screen (WY - 1 below $90): waits for that line and its HBlank, then turns the sprites off
 ; (LCDC bit 1), so no sprite shows over the panel; the frame's start turns them on again. (I)
 ; -- cross-references, generated from the code --
@@ -5146,7 +5170,7 @@ jr_005_587d:
 ; ================================================================================================================
 ; C: waits for LY to pass the window line. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the
 ; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
-DjPanel_WaitLine::
+DjPanel_HideSpritesUnderWindow::
     ldh a, [rWY]                                  ; $588F
     dec a                                         ; $5891
     cp $90                                        ; $5892
@@ -7772,10 +7796,10 @@ DjTitle_PickGraphicsBank_Tbl6277::
 
 
 ; ================================================================================================================
-; DjEd_SetFieldCursor
-; Despite the name, loads a preset tune: entry A of `DjEd_SetFieldCursor_Tbl62A3` (far pointers; 0 the blank tune
-; at 29:6000, 1-4 the four factory songs) copied, $59 bytes, to `wSettingsPreset` and unpacked
-; (`Dj_LoadTune_FromDE_Far`). Called by start menu 3: source 0 with song + 1, source 1 with 0.
+; Dj_LoadPresetTune
+; Loads a preset tune: entry A of `Dj_PresetTuneTbl` (far pointers; 0 the blank tune at 29:6000, 1-4 the four
+; factory songs) copied, $59 bytes, to `wSettingsPreset` and unpacked (`Dj_LoadTune_FromDE_Far`). Called by start
+; menu 3: source 0 with song + 1, source 1 with 0.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State03_MenuPerformer
 ; Calls: Dj_LoadTune_FromDE_Far, Mem_CopyFromBank
@@ -7784,13 +7808,13 @@ DjTitle_PickGraphicsBank_Tbl6277::
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
-DjEd_SetFieldCursor::
+Dj_LoadPresetTune::
     ld c, a                                       ; $627A
     sla a                                         ; $627B
     add c                                         ; $627D
     ld c, a                                       ; $627E
     ld b, $00                                     ; $627F
-    ld hl, DjEd_SetFieldCursor_Tbl62A3            ; $6281
+    ld hl, Dj_PresetTuneTbl                       ; $6281
     add hl, bc                                    ; $6284
     ld c, [hl]                                    ; $6285
     inc hl                                        ; $6286
@@ -7810,20 +7834,20 @@ DjEd_SetFieldCursor::
 
 
 ; ================================================================================================================
-; DjEd_SetFieldCursor_Tbl62A3
+; Dj_PresetTuneTbl
 ; -- cross-references, generated from the code --
 ; Data: 15 bytes
 ; Shown on: mode $1F state $03 (D.J. - menu performer)
-; Address taken by: DjEd_SetFieldCursor
+; Address taken by: Dj_LoadPresetTune
 ; ================================================================================================================
-; C: auto: 15 bytes, bytes; referenced by DjEd_SetFieldCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
+; C: auto: 15 bytes, bytes; referenced by Dj_LoadPresetTune. L3 pass 2026-10-26: not reached by the 206 BGB replays;
 ; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
-DjEd_SetFieldCursor_Tbl62A3::
-    dwb Map_29_6000_Map05_62A3
-    dwb Map_29_6059_Map05_62A3
-    dwb Map_29_6164_Map05_62A3
-    dwb Map_29_610B_Map05_62A3
-    dwb Map_29_60B2_Map05_62A3
+Dj_PresetTuneTbl::
+    dwb DjTune_29_6000_Blank
+    dwb DjTune_29_6059_Song1
+    dwb DjTune_29_6164_Song2
+    dwb DjTune_29_610B_Song3
+    dwb DjTune_29_60B2_Song4
 
 
 ; ================================================================================================================
@@ -9411,9 +9435,9 @@ DjS1_Field0B_DrawCursor::
 
 
 ; ================================================================================================================
-; DjS2_DrawValueRow
-; Called by the SOUND I page (state 9), despite the S2 prefix: the play cursor at `wSound1PlayStep`, and the loop
-; bar unless the SOUND I field cursor is on fields 9-$0B.
+; DjS1_DrawCursorAndLoopBar
+; Called by the SOUND I page (state 9): the play cursor at `wSound1PlayStep`, and the loop bar unless the SOUND I
+; field cursor is on fields 9-$0B.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State09_PageSound1
 ; Calls: DjEd_DrawLoopBar, DjEd_DrawPlayCursor
@@ -9421,7 +9445,7 @@ DjS1_Field0B_DrawCursor::
 ; ================================================================================================================
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
-DjS2_DrawValueRow::
+DjS1_DrawCursorAndLoopBar::
     ld a, [wSound1PlayStep]                       ; $693F
     call DjEd_DrawPlayCursor                      ; $6942
     ld a, [wSound1FieldCursor]                    ; $6945

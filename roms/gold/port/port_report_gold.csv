@@ -1895,7 +1895,7 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 05,56f4,DjPerf_DrawTempo,05:569e,DjPerf_DrawTempo,code,
 05,574c,DjPerf_ToggleBlink,05:56f6,DjPerf_ToggleBlink,code,
 05,576b,DjPerf_ToggleBlink_Tbl576B,05:5715,DjPerf_ToggleBlink_Tbl5715,data,
-05,577a,DjPerf_Write2Tiles,05:5724,DjPerf_Write2Tiles,code,
+05,577a,DjPerf_Write3Bytes,05:5724,DjPerf_Write3Bytes,code,
 05,578b,DjPerf_DrawChannel1State,05:5735,DjPerf_DrawChannel1State,code,
 05,57b7,DjPerf_DrawChannel2State,05:5761,DjPerf_DrawChannel2State,code,
 05,57e3,DjPerf_DrawChannel3State,05:578d,DjPerf_DrawChannel3State,code,
@@ -1904,7 +1904,7 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 05,582e,DjPerf_NR51MaskFromChannels,05:57d8,DjPerf_NR51MaskFromChannels,code,
 05,5853,DjPanel_SlideIn,05:57fd,DjPanel_SlideIn,code,
 05,5871,DjPanel_SlideOut,05:581b,DjPanel_SlideOut,code,
-05,588f,DjPanel_WaitLine,05:5839,DjPanel_WaitLine,code,
+05,588f,DjPanel_HideSpritesUnderWindow,05:5839,DjPanel_HideSpritesUnderWindow,code,
 05,58ac,DjEd_DivMod10,05:5856,DjEd_DivMod10,code,
 05,58b6,DjEd_DrawVolumeDigits,05:5860,DjEd_DrawVolumeDigits,code,
 05,58d0,DjEd_DrawEnvPeriodDigit,05:587a,DjEd_DrawEnvPeriodDigit,code,
@@ -2002,8 +2002,8 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 05,6244,DjEd_LoadPerformerTiles9480,05:61f8,DjEd_LoadPerformerTiles9480,code-differs,routine differs: 1 of 9 JP instructions not paired as same code
 05,625b,DjTitle_PickGraphicsBank,05:620f,DjTitle_PickGraphicsBank,code,
 05,6277,DjTitle_PickGraphicsBank_Tbl6277,05:622b,DjTitle_PickGraphicsBank_Tbl622B,data-differs,content differs: 1 of 3 bytes
-05,627a,DjEd_SetFieldCursor,05:622e,DjEd_SetFieldCursor,code,
-05,62a3,DjEd_SetFieldCursor_Tbl62A3,05:6257,DjEd_SetFieldCursor_Tbl6257,data-differs,content differs: 5 of 15 bytes
+05,627a,Dj_LoadPresetTune,05:622e,Dj_LoadPresetTune,code,
+05,62a3,Dj_PresetTuneTbl,05:6257,Dj_PresetTuneTbl,data-differs,content differs: 5 of 15 bytes
 05,62b2,DjS1_DrawAllValues,05:627d,DjS1_DrawAllValues,code,
 05,62d7,DjS1_DrawModAndLoop,05:62a2,DjS1_DrawModAndLoop,code,
 05,62ea,DjS1_Field00_Duty,05:62b5,DjS1_Field00_Duty,code,
@@ -2057,7 +2057,7 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 05,68d1,DjS1_Field0B_SyncCursor,05:689c,DjS1_Field0B_SyncCursor,code,
 05,68eb,DjS1_Field0B_Edit,05:68b6,DjS1_Field0B_Edit,code,
 05,6906,DjS1_Field0B_DrawCursor,05:68d1,DjS1_Field0B_DrawCursor,code,
-05,693f,DjS2_DrawValueRow,05:690a,DjS2_DrawValueRow,code,
+05,693f,DjS1_DrawCursorAndLoopBar,05:690a,DjS1_DrawCursorAndLoopBar,code,
 05,6955,DjS2_RedrawWaveGraphStep,05:6924,DjS2_RedrawWaveGraphStep,code,
 05,6986,DjS2_DrawAllValues,05:6955,DjS2_DrawAllValues,code,
 05,698d,DjS2_Field00_WavePattern,05:695c,DjS2_Field00_WavePattern,code,
@@ -2576,8 +2576,8 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 07,5503,Mode07_State00_Init,07:54c5,Mode07_State00_Init,code,
 07,5579,Mode07_State01_Start,07:553b,Mode07_State01_Start,code,
 07,55ba,Mode07_State02_Play,07:557c,Mode07_State02_Play,code,
-07,5650,Mode07_State03_TargetMenuA,07:5612,Mode07_State03_TargetMenuA,code,
-07,5689,Mode07_State04_TargetMenuB,07:564b,Mode07_State04_TargetMenuB,code,
+07,5650,Mode07_State03_GameOverMenu,07:5612,Mode07_State03_GameOverMenu,code,
+07,5689,Mode07_State04_PauseMenu,07:564b,Mode07_State04_PauseMenu,code,
 07,56c6,Mode07_State05_GotoDj,07:5688,Mode07_State05_GotoDj,code,
 07,56e4,Mode07_State06_GotoBall,07:56a6,Mode07_State06_GotoBall,code,
 07,5702,Mode07_State07_GotoRun,07:56c4,Mode07_State07_GotoRun,code,
@@ -3142,7 +3142,7 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 09,6147,Mode21_PickCharacterTbl3,,,lost,lands inside an instruction
 09,614a,Mode21_State02_RaceSceneInit,09:61cd,Mode21_State02_RaceSceneInit,code,
 09,61ef,Mode21_State03_RaceSetup,09:6272,Mode21_State03_RaceSetup,code,
-09,6204,Mode21_State04_Countdown,09:6287,Mode21_State04_Countdown,code,
+09,6204,Mode21_State04_LineUp,09:6287,Mode21_State04_LineUp,code,
 09,624d,Run_PlaceRunner0,09:62d0,Run_PlaceRunner0,code,
 09,6270,Run_PlaceRunner1,09:62f3,Run_PlaceRunner1,code,
 09,6293,Run_PlaceRunner2,09:6316,Run_PlaceRunner2,code,
@@ -5117,11 +5117,11 @@ jp_bank,jp_addr,jp_name,new_loc,new_name,fate,why
 28,7000,Gfx_28_7000_CreditsEndingPlate_TilesA,28:7000,Gfx_28_7000_CreditsEndingPlate_TilesA,data-differs,content differs: 362 of 2048 bytes
 28,7800,Gfx_28_7800_CreditsEndingPlate_TilesB,28:7790,Gfx_28_7790_CreditsEndingPlate_TilesB,data-differs,content differs: 72 of 2048 bytes
 29,4000,Credits_ScrollRowTbl,29:5c00,Credits_ScrollRowTbl,data-differs,content differs: 7464 of 8192 bytes
-29,6000,Map_29_6000_Map05_62A3,29:6000,Map_29_6000_Map05_6257,data-differs,content differs: 61 of 89 bytes
-29,6059,Map_29_6059_Map05_62A3,29:6059,Map_29_6059_Map05_6257,data-differs,content differs: 84 of 89 bytes
-29,60b2,Map_29_60B2_Map05_62A3,29:60b2,Map_29_60B2_Map05_6257,data-differs,content differs: 67 of 89 bytes
-29,610b,Map_29_610B_Map05_62A3,29:610b,Map_29_610B_Map05_6257,data-differs,content differs: 85 of 89 bytes
-29,6164,Map_29_6164_Map05_62A3,29:6164,Map_29_6164_Map05_6257,data-differs,content differs: 3544 of 7836 bytes
+29,6000,DjTune_29_6000_Blank,29:6000,Map_29_6000_Map05_6257,data-differs,content differs: 61 of 89 bytes
+29,6059,DjTune_29_6059_Song1,29:6059,Map_29_6059_Map05_6257,data-differs,content differs: 84 of 89 bytes
+29,60b2,DjTune_29_60B2_Song4,29:60b2,Map_29_60B2_Map05_6257,data-differs,content differs: 67 of 89 bytes
+29,610b,DjTune_29_610B_Song3,29:610b,Map_29_610B_Map05_6257,data-differs,content differs: 85 of 89 bytes
+29,6164,DjTune_29_6164_Song2,29:6164,Map_29_6164_Map05_6257,data-differs,content differs: 3544 of 7836 bytes
 2a,4000,Sheet_MiscellaneousStampsJpn_2A_4000,2a:4000,Sheet_MiscellaneousStampsJpn_2A_4000,data,
 2a,44d4,Gfx_2A_44D4_FontSlot26,2a:44d4,Gfx_2A_44D4_FontSlot26,data,
 2a,44f4,Gfx_2A_44F4_FontSlots27to28,2a:44f4,Gfx_2A_44F4_FontSlots27to28,data,

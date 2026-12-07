@@ -3674,7 +3674,7 @@ jr_002_4f5a:
 ; Dj_LoadTune_FromDE_Far
 ; D.J. editor (mode $1F): HL = DE then loads the D.J. tune.
 ; -- cross-references, generated from the code --
-; Called by: DjEd_SetFieldCursor
+; Called by: Dj_LoadPresetTune
 ; ================================================================================================================
 ; C: HL = DE then loads the D.J. tune. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic
 ; runs of the core emulator (coverage/results/merged_state/cov.npz)

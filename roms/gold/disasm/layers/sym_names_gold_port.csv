@@ -1892,7 +1892,7 @@ bank,addr,name,conf,note,source
 05,569e,DjPerf_DrawTempo,C,tempo digits to VRAM,port JP 05:56F4
 05,56f6,DjPerf_ToggleBlink,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 05:574C
 05,5715,DjPerf_ToggleBlink_Tbl5715,C,"auto: 15 bytes, bytes; referenced by DjPerf_ToggleBlink. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)",port JP 05:576B
-05,5724,DjPerf_Write2Tiles,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 05:577A
+05,5724,DjPerf_Write3Bytes,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 05:577A
 05,5735,DjPerf_DrawChannel1State,C,indicator tiles of SOUND I,port JP 05:578B
 05,5761,DjPerf_DrawChannel2State,C,,port JP 05:57B7
 05,578d,DjPerf_DrawChannel3State,C,,port JP 05:57E3
@@ -1901,7 +1901,7 @@ bank,addr,name,conf,note,source
 05,57d8,DjPerf_NR51MaskFromChannels,C,,port JP 05:582E
 05,57fd,DjPanel_SlideIn,C,sound $12 and window slide,port JP 05:5853
 05,581b,DjPanel_SlideOut,C,sound $13 and window slide back,port JP 05:5871
-05,5839,DjPanel_WaitLine,C,waits for LY to pass the window line. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 05:588F
+05,5839,DjPanel_HideSpritesUnderWindow,C,waits for LY to pass the window line. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 05:588F
 05,5856,DjEd_DivMod10,C,C = A / 10; A = A mod 10,port JP 05:58AC
 05,5860,DjEd_DrawVolumeDigits,C,,port JP 05:58B6
 05,587a,DjEd_DrawEnvPeriodDigit,C,,port JP 05:58D0
@@ -1999,8 +1999,8 @@ bank,addr,name,conf,note,source
 05,61f8,DjEd_LoadPerformerTiles9480,I,,port JP 05:6244; routine differs: 1 of 9 JP instructions not paired as same code
 05,620f,DjTitle_PickGraphicsBank,C,bank for the performer set (hidden Game Face set when present),port JP 05:625B
 05,622b,DjTitle_PickGraphicsBank_Tbl622B,I,"auto: 3 bytes, bytes; referenced by DjTitle_PickGraphicsBank. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)",port JP 05:6277; content differs: 1 of 3 bytes
-05,622e,DjEd_SetFieldCursor,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 05:627A
-05,6257,DjEd_SetFieldCursor_Tbl6257,I,"auto: 15 bytes, bytes; referenced by DjEd_SetFieldCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)",port JP 05:62A3; content differs: 5 of 15 bytes
+05,622e,Dj_LoadPresetTune,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 05:627A
+05,6257,Dj_PresetTuneTbl,I,"auto: 15 bytes, bytes; referenced by Dj_LoadPresetTune. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)",port JP 05:62A3; content differs: 5 of 15 bytes
 05,627d,DjS1_DrawAllValues,C,,port JP 05:62B2
 05,62a2,DjS1_DrawModAndLoop,C,,port JP 05:62D7
 05,62b5,DjS1_Field00_Duty,C,handler of the DjS1 field cursor value 0,port JP 05:62EA
@@ -2054,7 +2054,7 @@ bank,addr,name,conf,note,source
 05,689c,DjS1_Field0B_SyncCursor,C,,port JP 05:68D1
 05,68b6,DjS1_Field0B_Edit,C,,port JP 05:68EB
 05,68d1,DjS1_Field0B_DrawCursor,C,,port JP 05:6906
-05,690a,DjS2_DrawValueRow,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 05:693F
+05,690a,DjS1_DrawCursorAndLoopBar,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 05:693F
 05,6924,DjS2_RedrawWaveGraphStep,C,,port JP 05:6955
 05,6955,DjS2_DrawAllValues,C,"L3 pass 2026-10-26: executed in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise 1F:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)",port JP 05:6986
 05,695c,DjS2_Field00_WavePattern,C,handler of the DjS2 field cursor value 0,port JP 05:698D
@@ -2571,8 +2571,8 @@ bank,addr,name,conf,note,source
 07,54c5,Mode07_State00_Init,C,score and wave reset; far call,port JP 07:5503
 07,553b,Mode07_State01_Start,C,music $31; field and sprites reset,port JP 07:5579
 07,557c,Mode07_State02_Play,C,player; shot; wave; stars; hit by enemy -> state 3,port JP 07:55BA
-07,5612,Mode07_State03_TargetMenuA,C,"game over: choice menu (wave still drawn). L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",port JP 07:5650
-07,564b,Mode07_State04_TargetMenuB,C,"choice menu (Up/Down; A = go; B = leave). L3 pass 2026-10-26: executed in BGB in 11 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",port JP 07:5689
+07,5612,Mode07_State03_GameOverMenu,C,"game over: choice menu (wave still drawn). L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",port JP 07:5650
+07,564b,Mode07_State04_PauseMenu,C,"choice menu (Up/Down; A = go; B = leave). L3 pass 2026-10-26: executed in BGB in 11 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",port JP 07:5689
 07,5688,Mode07_State05_GotoDj,C,mode := $1F,port JP 07:56C6
 07,56a6,Mode07_State06_GotoBall,C,mode := $20,port JP 07:56E4
 07,56c4,Mode07_State07_GotoRun,C,mode := $21,port JP 07:5702
@@ -3127,11 +3127,11 @@ bank,addr,name,conf,note,source
 09,6190,Mode21_PickCharacterKeys,I,,port JP 09:60F2; routine differs: 13 of 47 JP instructions not paired as same code
 09,61cd,Mode21_State02_RaceSceneInit,C,,port JP 09:614A
 09,6272,Mode21_State03_RaceSetup,C,clears $D000-$D047,port JP 09:61EF
-09,6287,Mode21_State04_Countdown,C,ends with race counter D04F++,port JP 09:6204
-09,62d0,Run_PlaceRunner0,C,"line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D000/$D001 is not 0; when it is 0 it decrements C and, if the speed $D002 is non-zero, stops the runner (speed := 0, animation counter $D00A and $D00C := 0, pose $D009 := 5, $D00B := $0D), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",port JP 09:624D
-09,62f3,Run_PlaceRunner1,C,"line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D00E/$D00F is not 0; when it is 0 it decrements C and, if the speed $D010 is non-zero, stops the runner (speed := 0, $D015 and $D00C := 0, pose $D014 := 4, $D00B := $0F), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",port JP 09:6270
-09,6316,Run_PlaceRunner2,C,"line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D017/$D018 is not 0; when it is 0 it decrements C and, if the speed $D019 is non-zero, stops the runner (speed := 0, $D01E := 0, pose $D01D := 5), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",port JP 09:6293
-09,6331,Run_PlaceRunner3,C,"line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D024/$D025 is not 0; when it is 0 it decrements C and, if the speed $D026 is non-zero, stops the runner (speed := 0), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C) This is the fourth runner (drawn by Run_DrawRunner3, meta $34), not an unused slot",port JP 09:62AE
+09,6287,Mode21_State04_LineUp,C,ends with race counter D04F++,port JP 09:6204
+09,62d0,Run_PlaceRunner0,C,"line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D000/$D001 is not 0; when it is 0 it decrements C and, if the speed $D002 is non-zero, stops the runner (speed := 0, animation counter $D00A and $D00C := 0, pose $D009 := 5, $D00B := $0D), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",port JP 09:624D
+09,62f3,Run_PlaceRunner1,C,"line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D00E/$D00F is not 0; when it is 0 it decrements C and, if the speed $D010 is non-zero, stops the runner (speed := 0, $D015 and $D00C := 0, pose $D014 := 4, $D00B := $0F), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",port JP 09:6270
+09,6316,Run_PlaceRunner2,C,"line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D017/$D018 is not 0; when it is 0 it decrements C and, if the speed $D019 is non-zero, stops the runner (speed := 0, $D01E := 0, pose $D01D := 5), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",port JP 09:6293
+09,6331,Run_PlaceRunner3,C,"line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D024/$D025 is not 0; when it is 0 it decrements C and, if the speed $D026 is non-zero, stops the runner (speed := 0), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C) This is the fourth runner (drawn by Run_DrawRunner3, meta $34), not an unused slot",port JP 09:62AE
 09,6344,Mode21_State05_ReadySteadyGo,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 09:62C1
 09,63d2,Mode21_State06_RaceLoop,C,Start leaves for state 0E,port JP 09:634F
 09,6426,Mode21_State07_RaceEnd,C,runner without a place gets 3,port JP 09:63A3

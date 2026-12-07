@@ -139,11 +139,11 @@ Gfx_29_7880_StockFace7_Expr3::
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
 ; Shown on: mode $1F state $03
-; Listed in: DjEd_SetFieldCursor_Tbl6257
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
-; C: entry 0 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
-; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
-; ...), here they moved to the end of the bank, after the stock faces
+; C: entry 0 of Dj_PresetTuneTbl (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and played through
+; Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (DjTune_29_6000_Blank ...), here they
+; moved to the end of the bank, after the stock faces
 DjPresetTune0_29_7C00::
     db $09
     db $8f
@@ -241,11 +241,11 @@ DjPresetTune0_29_7C00::
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
 ; Shown on: mode $1F state $03
-; Listed in: DjEd_SetFieldCursor_Tbl6257
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
-; C: entry 1 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
-; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
-; ...), here they moved to the end of the bank, after the stock faces
+; C: entry 1 of Dj_PresetTuneTbl (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and played through
+; Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (DjTune_29_6000_Blank ...), here they
+; moved to the end of the bank, after the stock faces
 DjPresetTune1_29_7C59::
     db $15
     db $8f
@@ -343,11 +343,11 @@ DjPresetTune1_29_7C59::
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
 ; Shown on: mode $1F state $03
-; Listed in: DjEd_SetFieldCursor_Tbl6257
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
-; C: entry 4 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
-; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
-; ...), here they moved to the end of the bank, after the stock faces
+; C: entry 4 of Dj_PresetTuneTbl (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and played through
+; Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (DjTune_29_6000_Blank ...), here they
+; moved to the end of the bank, after the stock faces
 DjPresetTune4_29_7CB2::
     db $20
     db $ef
@@ -445,11 +445,11 @@ DjPresetTune4_29_7CB2::
 ; -- cross-references, generated from the code --
 ; Data: 89 bytes
 ; Shown on: mode $1F state $03
-; Listed in: DjEd_SetFieldCursor_Tbl6257
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
-; C: entry 3 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
-; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
-; ...), here they moved to the end of the bank, after the stock faces
+; C: entry 3 of Dj_PresetTuneTbl (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and played through
+; Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (DjTune_29_6000_Blank ...), here they
+; moved to the end of the bank, after the stock faces
 DjPresetTune3_29_7D0B::
     db $17
     db $8f
@@ -544,16 +544,16 @@ DjPresetTune3_29_7D0B::
 
 ; ================================================================================================================
 ; DjPresetTune2_29_7D64
-; Game Boy Camera Gold, code not carried from the Japanese layer: Entry 2 of DjEd_SetFieldCursor_Tbl6257
-; (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and played through Dj_LoadTune_FromDE_Far; in
-; the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3 ...), here they moved to the end of the
-; bank, after the stock faces.
+; Game Boy Camera Gold, code not carried from the Japanese layer: Entry 2 of Dj_PresetTuneTbl (05:6257): an
+; 89-byte D.J. tune record copied to wSettingsPreset and played through Dj_LoadTune_FromDE_Far; in the Japanese
+; build these records sit at 29:6000 (DjTune_29_6000_Blank ...), here they moved to the end of the bank, after the
+; stock faces.
 ; -- cross-references, generated from the code --
-; Listed in: DjEd_SetFieldCursor_Tbl6257
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
-; C: entry 2 of DjEd_SetFieldCursor_Tbl6257 (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and
-; played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (Map_29_6000_Map05_62A3
-; ...), here they moved to the end of the bank, after the stock faces
+; C: entry 2 of Dj_PresetTuneTbl (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and played through
+; Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (DjTune_29_6000_Blank ...), here they
+; moved to the end of the bank, after the stock faces
 DjPresetTune2_29_7D64::
     db $27
     db $af

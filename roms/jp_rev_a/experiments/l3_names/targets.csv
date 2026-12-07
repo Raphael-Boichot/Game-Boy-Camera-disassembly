@@ -303,8 +303,8 @@ bank,addr,size,kind,name
 05,5651,1,x,DjPerf_ChannelToggleKeys
 05,574C,1,x,DjPerf_ToggleBlink
 05,576B,15,r,DjPerf_ToggleBlink_Tbl576B
-05,577A,1,x,DjPerf_Write2Tiles
-05,588F,1,x,DjPanel_WaitLine
+05,577A,1,x,DjPerf_Write3Bytes
+05,588F,1,x,DjPanel_HideSpritesUnderWindow
 05,5AB5,1,x,DjPrintRow_Text0
 05,5ACF,1,x,DjPrintRow_Text1
 05,5AE9,1,x,DjPrintRow_Text2
@@ -345,12 +345,12 @@ bank,addr,size,kind,name
 05,61A6,32,r,DjPrint_PutTempo_Tbl61A6
 05,622D,1,x,Unused_DjEd_LoadPerformerTiles9100
 05,6277,3,r,DjTitle_PickGraphicsBank_Tbl6277
-05,627A,1,x,DjEd_SetFieldCursor
-05,62A3,15,r,DjEd_SetFieldCursor_Tbl62A3
+05,627A,1,x,Dj_LoadPresetTune
+05,62A3,15,r,Dj_PresetTuneTbl
 05,637B,1,x,DjS1_Field00_DrawMarker
 05,66FA,1,x,DjS1_Field07_DrawMarker
 05,68AC,1,x,DjS1_Field0A_DrawMarker
-05,693F,1,x,DjS2_DrawValueRow
+05,693F,1,x,DjS1_DrawCursorAndLoopBar
 05,6986,1,x,DjS2_DrawAllValues
 05,6B08,1,x,DjS2_Field01_DrawMarker
 05,6D0E,1,x,DjS2_Field05_DrawMarker
@@ -502,8 +502,8 @@ bank,addr,size,kind,name
 07,5348,1,x,ViewMenu_DrawCursorOnce
 07,5365,4,r,ViewMenu_DrawCursorOnce_Tbl5365
 07,53A6,24,r,ViewMenu_AnimateBackground_Map53A6
-07,5650,1,x,Mode07_State03_TargetMenuA
-07,5689,1,x,Mode07_State04_TargetMenuB
+07,5650,1,x,Mode07_State03_GameOverMenu
+07,5689,1,x,Mode07_State04_PauseMenu
 07,5749,12,r,SpaceFever_DrawChoiceCursor_Tbl5749
 07,57CA,26,r,SpaceFever_DrawPlayer_Tbl57CA
 07,5A38,1,r,SpaceFever_Wave0_PathEnd

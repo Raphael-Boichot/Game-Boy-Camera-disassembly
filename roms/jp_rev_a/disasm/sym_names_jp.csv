@@ -1895,7 +1895,7 @@ bank,addr,name,conf,note,source
 05,56F4,DjPerf_DrawTempo,C,tempo digits to VRAM,hand+auto
 05,574C,DjPerf_ToggleBlink,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
 05,576B,DjPerf_ToggleBlink_Tbl576B,C,"auto: 15 bytes, bytes; referenced by DjPerf_ToggleBlink. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)",auto
-05,577A,DjPerf_Write2Tiles,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
+05,577A,DjPerf_Write3Bytes,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
 05,578B,DjPerf_DrawChannel1State,C,indicator tiles of SOUND I,hand+auto
 05,57B7,DjPerf_DrawChannel2State,C,,hand+auto
 05,57E3,DjPerf_DrawChannel3State,C,,hand+auto
@@ -1904,7 +1904,7 @@ bank,addr,name,conf,note,source
 05,582E,DjPerf_NR51MaskFromChannels,C,,hand+auto
 05,5853,DjPanel_SlideIn,C,sound $12 and window slide,hand+auto
 05,5871,DjPanel_SlideOut,C,sound $13 and window slide back,hand+auto
-05,588F,DjPanel_WaitLine,C,waits for LY to pass the window line. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
+05,588F,DjPanel_HideSpritesUnderWindow,C,waits for LY to pass the window line. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
 05,58AC,DjEd_DivMod10,C,C = A / 10; A = A mod 10,hand+auto
 05,58B6,DjEd_DrawVolumeDigits,C,,hand+auto
 05,58D0,DjEd_DrawEnvPeriodDigit,C,,hand+auto
@@ -2002,8 +2002,8 @@ bank,addr,name,conf,note,source
 05,6244,DjEd_LoadPerformerTiles9480,C,,hand+auto
 05,625B,DjTitle_PickGraphicsBank,C,bank for the performer set (hidden Game Face set when present),hand+auto
 05,6277,DjTitle_PickGraphicsBank_Tbl6277,C,"auto: 3 bytes, bytes; referenced by DjTitle_PickGraphicsBank. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)",auto
-05,627A,DjEd_SetFieldCursor,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
-05,62A3,DjEd_SetFieldCursor_Tbl62A3,C,"auto: 15 bytes, bytes; referenced by DjEd_SetFieldCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)",auto
+05,627A,Dj_LoadPresetTune,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
+05,62A3,Dj_PresetTuneTbl,C,"auto: 15 bytes, bytes; referenced by Dj_LoadPresetTune. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)",auto
 05,62B2,DjS1_DrawAllValues,C,,hand+auto
 05,62D7,DjS1_DrawModAndLoop,C,,hand+auto
 05,62EA,DjS1_Field00_Duty,C,handler of the DjS1 field cursor value 0,hand+auto
@@ -2057,7 +2057,7 @@ bank,addr,name,conf,note,source
 05,68D1,DjS1_Field0B_SyncCursor,C,,hand+auto
 05,68EB,DjS1_Field0B_Edit,C,,hand+auto
 05,6906,DjS1_Field0B_DrawCursor,C,,hand+auto
-05,693F,DjS2_DrawValueRow,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
+05,693F,DjS1_DrawCursorAndLoopBar,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
 05,6955,DjS2_RedrawWaveGraphStep,C,,hand+auto
 05,6986,DjS2_DrawAllValues,C,"L3 pass 2026-10-26: executed in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise 1F:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)",hand+auto
 05,698D,DjS2_Field00_WavePattern,C,handler of the DjS2 field cursor value 0,hand+auto
@@ -2576,8 +2576,8 @@ bank,addr,name,conf,note,source
 07,5503,Mode07_State00_Init,C,score and wave reset; far call,hand+auto
 07,5579,Mode07_State01_Start,C,music $31; field and sprites reset,hand+auto
 07,55BA,Mode07_State02_Play,C,player; shot; wave; stars; hit by enemy -> state 3,hand+auto
-07,5650,Mode07_State03_TargetMenuA,C,"game over: choice menu (wave still drawn). L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-07,5689,Mode07_State04_TargetMenuB,C,"choice menu (Up/Down; A = go; B = leave). L3 pass 2026-10-26: executed in BGB in 11 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
+07,5650,Mode07_State03_GameOverMenu,C,"game over: choice menu (wave still drawn). L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
+07,5689,Mode07_State04_PauseMenu,C,"choice menu (Up/Down; A = go; B = leave). L3 pass 2026-10-26: executed in BGB in 11 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 07,56C6,Mode07_State05_GotoDj,C,mode := $1F,hand+auto
 07,56E4,Mode07_State06_GotoBall,C,mode := $20,hand+auto
 07,5702,Mode07_State07_GotoRun,C,mode := $21,hand+auto
@@ -3142,11 +3142,11 @@ bank,addr,name,conf,note,source
 09,6147,Mode21_PickCharacterTbl3,C,,hand+auto
 09,614A,Mode21_State02_RaceSceneInit,C,,hand+auto
 09,61EF,Mode21_State03_RaceSetup,C,clears $D000-$D047,hand+auto
-09,6204,Mode21_State04_Countdown,C,ends with race counter D04F++,hand+auto
-09,624D,Run_PlaceRunner0,C,"line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D000/$D001 is not 0; when it is 0 it decrements C and, if the speed $D002 is non-zero, stops the runner (speed := 0, animation counter $D00A and $D00C := 0, pose $D009 := 5, $D00B := $0D), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",hand+auto
-09,6270,Run_PlaceRunner1,C,"line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D00E/$D00F is not 0; when it is 0 it decrements C and, if the speed $D010 is non-zero, stops the runner (speed := 0, $D015 and $D00C := 0, pose $D014 := 4, $D00B := $0F), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",hand+auto
-09,6293,Run_PlaceRunner2,C,"line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D017/$D018 is not 0; when it is 0 it decrements C and, if the speed $D019 is non-zero, stops the runner (speed := 0, $D01E := 0, pose $D01D := 5), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",hand+auto
-09,62AE,Run_PlaceRunner3,C,"line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D024/$D025 is not 0; when it is 0 it decrements C and, if the speed $D026 is non-zero, stops the runner (speed := 0), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C) This is the fourth runner (drawn by Run_DrawRunner3, meta $34), not an unused slot",hand+auto
+09,6204,Mode21_State04_LineUp,C,ends with race counter D04F++,hand+auto
+09,624D,Run_PlaceRunner0,C,"line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D000/$D001 is not 0; when it is 0 it decrements C and, if the speed $D002 is non-zero, stops the runner (speed := 0, animation counter $D00A and $D00C := 0, pose $D009 := 5, $D00B := $0D), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",hand+auto
+09,6270,Run_PlaceRunner1,C,"line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D00E/$D00F is not 0; when it is 0 it decrements C and, if the speed $D010 is non-zero, stops the runner (speed := 0, $D015 and $D00C := 0, pose $D014 := 4, $D00B := $0F), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",hand+auto
+09,6293,Run_PlaceRunner2,C,"line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D017/$D018 is not 0; when it is 0 it decrements C and, if the speed $D019 is non-zero, stops the runner (speed := 0, $D01E := 0, pose $D01D := 5), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C)",hand+auto
+09,62AE,Run_PlaceRunner3,C,"line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; this routine (called with C = 4) returns while the 16-bit position $D024/$D025 is not 0; when it is 0 it decrements C and, if the speed $D026 is non-zero, stops the runner (speed := 0), so that C = 0 after the four calls means all four stand on the start line; the initial values are the table Run_InitialStateTbl (09:66E1) copied to $D000 (C) This is the fourth runner (drawn by Run_DrawRunner3, meta $34), not an unused slot",hand+auto
 09,62C1,Mode21_State05_ReadySteadyGo,C,L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),hand+auto
 09,634F,Mode21_State06_RaceLoop,C,Start leaves for state 0E,hand+auto
 09,63A3,Mode21_State07_RaceEnd,C,runner without a place gets 3,hand+auto
@@ -5117,11 +5117,11 @@ bank,addr,name,conf,note,source
 28,7000,Gfx_28_7000_CreditsEndingPlate_TilesA,C,ending picture 'Don't butter me up! Be happy!!' (fork and plate on a checkered border): tiles to $9000 by Mode08_State15_CreditsScroll; seen in BGB at 08:16,assets
 28,7800,Gfx_28_7800_CreditsEndingPlate_TilesB,C,"second half of the ending picture, tiles to $8800 (BGB screenshot of 08:16)",assets
 29,4000,Credits_ScrollRowTbl,C,"234 records of 32 bytes (5-byte header + tile numbers, $FF/$FE = blank): ScrollEngine_Sub1_FetchRow loads bank $29 and addresses $4000 + row*32 (ScrollEngine_RowToOffset). L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
-29,6000,Map_29_6000_Map05_62A3,C,"entry 0 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
-29,6059,Map_29_6059_Map05_62A3,C,"entry 1 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
-29,60B2,Map_29_60B2_Map05_62A3,C,"entry 4 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
-29,610B,Map_29_610B_Map05_62A3,C,"entry 3 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
-29,6164,Map_29_6164_Map05_62A3,C,"entry 2 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
+29,6000,DjTune_29_6000_Blank,C,"entry 0 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
+29,6059,DjTune_29_6059_Song1,C,"entry 1 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
+29,60B2,DjTune_29_60B2_Song4,C,"entry 4 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
+29,610B,DjTune_29_610B_Song3,C,"entry 3 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
+29,6164,DjTune_29_6164_Song2,C,"entry 2 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)",assets
 2A,4000,Sheet_MiscellaneousStampsJpn_2A_4000,C,"Spriter's Resource sheet ""Miscellaneous - Stamps (JPN)"", 226 tiles | start of the 256-slot glyph font table: slot k at $4000 + 32 k, read by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5424 / 09:4802); the $6000 table is the small-kana one. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
 2A,44D4,Gfx_2A_44D4_FontSlot26,C,"6 bytes inside slot $26 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by no Kb_LoadGlyphList list (A, B, C) names it: it is read through Glyph_LoadFromCharCode (09:4802, char code = slot + 1); content pixel data (the Spriters sheet match stops short of it)",hand
 2A,44F4,Gfx_2A_44F4_FontSlots27to28,C,"16 bytes inside slots $27-$28 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 / 5417); content pixel data (the Spriters sheet match stops short of it)",hand

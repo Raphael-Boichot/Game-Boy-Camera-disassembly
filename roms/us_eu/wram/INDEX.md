@@ -31,7 +31,7 @@ Access sites: 10,395 of 10,521 (98.8 %) pair through `port/code_map_us.csv` with
 | `Credits_PageB_FadeIn` | 3 |
 | `Mode14_State01_LiveView` | 2 |
 | `DjEd_ApplyStepIncrement` | 2 |
-| `DjS2_DrawValueRow` | 2 |
+| `DjS1_DrawCursorAndLoopBar` | 2 |
 | `DjS2_WaveRedrawTick` | 2 |
 | `DjNs_DrawPlayCursor` | 2 |
 | `Mode1D_State06_LoadWaitScreen` | 2 |

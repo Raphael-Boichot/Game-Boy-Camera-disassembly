@@ -3642,8 +3642,8 @@ Mode07_StateTable::
     dw Mode07_State00_Init
     dw Mode07_State01_Start
     dw Mode07_State02_Play
-    dw Mode07_State03_TargetMenuA
-    dw Mode07_State04_TargetMenuB
+    dw Mode07_State03_GameOverMenu
+    dw Mode07_State04_PauseMenu
     dw Mode07_State05_GotoDj
     dw Mode07_State06_GotoBall
     dw Mode07_State07_GotoRun
@@ -3793,7 +3793,7 @@ jr_007_55a5:
     xor a                                         ; $55C2
     ld [wShootChoice], a                          ; $55C3
     ld [wShootChoiceBob], a                       ; $55C6
-    set_state STATE_07_TARGET_MENU_B              ; $55C9
+    set_state STATE_07_PAUSE_MENU                 ; $55C9
     ret                                           ; $55CE
 
 
@@ -3833,13 +3833,13 @@ jr_007_5602:
     xor a                                         ; $5605
     ld [wShootChoice], a                          ; $5606
     ld [wShootChoiceBob], a                       ; $5609
-    set_state STATE_07_TARGET_MENU_A              ; $560C
+    set_state STATE_07_GAME_OVER_MENU             ; $560C
     ret                                           ; $5611
 
 
 
 ; ================================================================================================================
-; Mode07_State03_TargetMenuA
+; Mode07_State03_GameOverMenu
 ; Space Fever state 3, the game-over menu over the frozen field: Up / Down choose continue (0) or quit (1); A on
 ; continue or Start: a new game (state 1); A on quit or B: leave (state 8).
 ; -- cross-references, generated from the code --
@@ -3850,7 +3850,7 @@ jr_007_5602:
 ; ================================================================================================================
 ; C: game over: choice menu (wave still drawn). L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic
 ; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
-Mode07_State03_TargetMenuA::
+Mode07_State03_GameOverMenu::
     call SpaceFever_DrawShots                     ; $5612
     call SpaceFever_WaveStep                      ; $5615
     call SpaceFever_ReadChoice                    ; $5618
@@ -3886,7 +3886,7 @@ jr_007_5645:
 
 
 ; ================================================================================================================
-; Mode07_State04_TargetMenuB
+; Mode07_State04_PauseMenu
 ; Space Fever state 4, the pause menu: Up / Down choose continue (0) or quit (1); A on continue or Start: back to
 ; the game (state 2); A on quit: leave (state 8).
 ; -- cross-references, generated from the code --
@@ -3897,7 +3897,7 @@ jr_007_5645:
 ; ================================================================================================================
 ; C: choice menu (Up/Down; A = go; B = leave). L3 pass 2026-10-26: executed in BGB in 11 replay(s) of the organic
 ; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
-Mode07_State04_TargetMenuB::
+Mode07_State04_PauseMenu::
     call SpaceFever_ReadChoice                    ; $564B
     call SpaceFever_DrawChoiceCursor              ; $564E
     call SpaceFever_UpdateStars                   ; $5651
@@ -3996,7 +3996,7 @@ Mode07_State07_GotoRun::
 ; SpaceFever_DrawChoiceCursor
 ; Space Fever II (mode $07, the shooting game of PLAY): Sprite $60 with bob (5747/5749).
 ; -- cross-references, generated from the code --
-; Called by: Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB
+; Called by: Mode07_State03_GameOverMenu, Mode07_State04_PauseMenu
 ; Calls: Oam_AddMeta_B01_5D2B
 ; Reads: wShootChoice, wShootChoiceBob
 ; Writes: wShootChoiceBob
@@ -4060,7 +4060,7 @@ SpaceFever_DrawChoiceCursor_Tbl570B::
 ; SpaceFever_ReadChoice
 ; Space Fever II (mode $07, the shooting game of PLAY): Up/Down changes shoot_choice.
 ; -- cross-references, generated from the code --
-; Called by: Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB
+; Called by: Mode07_State03_GameOverMenu, Mode07_State04_PauseMenu
 ; Reads: hKeysNew
 ; Takes the address of: wShootChoice
 ; ================================================================================================================
@@ -4296,7 +4296,7 @@ jr_007_57fc:
 ; SpaceFever_DrawShots
 ; Space Fever II (mode $07, the shooting game of PLAY): Sprite $5D; 4 px up per frame.
 ; -- cross-references, generated from the code --
-; Called by: Mode07_State02_Play, Mode07_State03_TargetMenuA
+; Called by: Mode07_State02_Play, Mode07_State03_GameOverMenu
 ; Calls: Oam_AddMeta_B01_5D2B
 ; Takes the address of: wShootShotX, wShootShotY
 ; ================================================================================================================
@@ -4374,7 +4374,7 @@ jr_007_5865:
 ; SpaceFever_UpdateStars
 ; Space Fever II (mode $07, the shooting game of PLAY): Background stars; sprite $5E + type.
 ; -- cross-references, generated from the code --
-; Called by: Mode07_State01_Start, Mode07_State02_Play, Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB,
+; Called by: Mode07_State01_Start, Mode07_State02_Play, Mode07_State03_GameOverMenu, Mode07_State04_PauseMenu,
 ;     Mode07_State05_GotoDj, Mode07_State06_GotoBall, Mode07_State07_GotoRun
 ; Calls: Oam_AddMeta_B01_5D2B, Rng_Next
 ; Reads: hFrameCounter
@@ -4551,7 +4551,7 @@ jr_007_5941:
 ; SpaceFever_WaveStep
 ; Space Fever II (mode $07, the shooting game of PLAY): Rst18 over shoot_wave_state.
 ; -- cross-references, generated from the code --
-; Called by: Mode07_State02_Play, Mode07_State03_TargetMenuA
+; Called by: Mode07_State02_Play, Mode07_State03_GameOverMenu
 ; Reads: wShootWaveState
 ; ================================================================================================================
 ; C: rst18 over shoot_wave_state
@@ -7369,7 +7369,7 @@ SpaceFever_DigitTileTbl::
 ; SpaceFever_DrawChoiceText
 ; Space Fever II: the text of the choice menu.
 ; -- cross-references, generated from the code --
-; Called by: Mode07_State01_Start, Mode07_State03_TargetMenuA, Mode07_State04_TargetMenuB
+; Called by: Mode07_State01_Start, Mode07_State03_GameOverMenu, Mode07_State04_PauseMenu
 ; Calls: SpaceFever_CopyTextRows
 ; ================================================================================================================
 ; C
@@ -7470,7 +7470,7 @@ SpaceFever_LoadBossTilesB::
 ; SpaceFever_LoadBossTilesC
 ; Space Fever II: the boss tiles to $8C00.
 ; -- cross-references, generated from the code --
-; Called by: Mode07_State04_TargetMenuB, SpaceFever_Boss_Init, SpaceFever_BossHit
+; Called by: Mode07_State04_PauseMenu, SpaceFever_Boss_Init, SpaceFever_BossHit
 ; Calls: SpaceFever_CopyBossTiles, SpaceFever_GetBossGfxBank, StockFace_GetGfxPart_Far
 ; Writes: hFarcallAArg
 ; ================================================================================================================

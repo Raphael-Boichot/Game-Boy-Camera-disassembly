@@ -48,7 +48,7 @@ new_code,05,4a64,4a67,DjEd_StepAndDrawPlayCursor+$0,1 instructions
 new_code,05,596c,596f,DjPrint_Job+$69,1 instructions
 new_code,05,598b,5994,DjPrint_SendInitWait+$C,4 instructions
 new_code,05,6266,627d,DjEd_ApplyStepIncrement+$0,15 instructions
-new_code,05,690d,6911,DjS2_DrawValueRow+$3,2 instructions
+new_code,05,690d,6911,DjS1_DrawCursorAndLoopBar+$3,2 instructions
 new_code,05,6f25,6f29,DjS2_WaveRedrawTick+$3,2 instructions
 new_code,05,7489,748d,DjNs_DrawPlayCursor+$3,2 instructions
 new_code,05,7852,7863,Mode20_State05_PlayDemo+$22,9 instructions
@@ -391,7 +391,7 @@ name_differs,05,61ca,,DjEd_LoadPerformerTiles8D80,routine differs: 1 of 9 JP ins
 name_differs,05,61e1,,Unused_DjEd_LoadPerformerTiles9100,routine differs: 1 of 9 JP instructions not paired as same code
 name_differs,05,61f8,,DjEd_LoadPerformerTiles9480,routine differs: 1 of 9 JP instructions not paired as same code
 name_differs,05,622b,,DjTitle_PickGraphicsBank_Tbl622B,content differs: 1 of 3 bytes
-name_differs,05,6257,,DjEd_SetFieldCursor_Tbl6257,content differs: 5 of 15 bytes
+name_differs,05,6257,,Dj_PresetTuneTbl,content differs: 5 of 15 bytes
 name_differs,05,74a7,,Mode20_StateTable,content differs: 13 of 24 bytes
 name_differs,05,7e9d,,Ball_LoadCharacterGfx,routine differs: 3 of 34 JP instructions not paired as same code
 name_differs,05,7eed,,Ball_LoadGfx8D80,routine differs: 1 of 9 JP instructions not paired as same code

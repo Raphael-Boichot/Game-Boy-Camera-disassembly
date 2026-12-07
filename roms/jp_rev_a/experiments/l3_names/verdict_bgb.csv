@@ -303,8 +303,8 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 05,5651,DjPerf_ChannelToggleKeys,x,never,0,0,,,,
 05,574C,DjPerf_ToggleBlink,x,never,0,0,,,,
 05,576B,DjPerf_ToggleBlink_Tbl576B,r,never,0,0,,,,
-05,577A,DjPerf_Write2Tiles,x,never,0,0,,,,
-05,588F,DjPanel_WaitLine,x,never,0,0,,,,
+05,577A,DjPerf_Write3Bytes,x,never,0,0,,,,
+05,588F,DjPanel_HideSpritesUnderWindow,x,never,0,0,,,,
 05,5AB5,DjPrintRow_Text0,x,never,0,0,,,,
 05,5ACF,DjPrintRow_Text1,x,never,0,0,,,,
 05,5AE9,DjPrintRow_Text2,x,never,0,0,,,,
@@ -345,12 +345,12 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 05,61A6,DjPrint_PutTempo_Tbl61A6,r,never,0,0,,,,
 05,622D,Unused_DjEd_LoadPerformerTiles9100,x,never,0,0,,,,
 05,6277,DjTitle_PickGraphicsBank_Tbl6277,r,never,0,0,,,,
-05,627A,DjEd_SetFieldCursor,x,never,0,0,,,,
-05,62A3,DjEd_SetFieldCursor_Tbl62A3,r,never,0,0,,,,
+05,627A,Dj_LoadPresetTune,x,never,0,0,,,,
+05,62A3,Dj_PresetTuneTbl,r,never,0,0,,,,
 05,637B,DjS1_Field00_DrawMarker,x,never,0,0,,,,
 05,66FA,DjS1_Field07_DrawMarker,x,never,0,0,,,,
 05,68AC,DjS1_Field0A_DrawMarker,x,never,0,0,,,,
-05,693F,DjS2_DrawValueRow,x,never,0,0,,,,
+05,693F,DjS1_DrawCursorAndLoopBar,x,never,0,0,,,,
 05,6986,DjS2_DrawAllValues,x,never,0,0,,,,
 05,6B08,DjS2_Field01_DrawMarker,x,never,0,0,,,,
 05,6D0E,DjS2_Field05_DrawMarker,x,never,0,0,,,,
@@ -502,8 +502,8 @@ bank,addr,name,kind,verdict,replays,hits,modes,states,readers,expected
 07,5348,ViewMenu_DrawCursorOnce,x,seen,33,792,0A,0A:00,,
 07,5365,ViewMenu_DrawCursorOnce_Tbl5365,r,seen,33,1584,0A,0A:00,5354 5356,
 07,53A6,ViewMenu_AnimateBackground_Map53A6,r,seen,35,3222,02,02:01,5395 5397 5399,
-07,5650,Mode07_State03_TargetMenuA,x,seen,8,3772,07,07:03,,07
-07,5689,Mode07_State04_TargetMenuB,x,seen,11,3250,07,07:04,,07
+07,5650,Mode07_State03_GameOverMenu,x,seen,8,3772,07,07:03,,07
+07,5689,Mode07_State04_PauseMenu,x,seen,11,3250,07,07:04,,07
 07,5749,SpaceFever_DrawChoiceCursor_Tbl5749,r,seen,12,3511,07,07:03 07:04,573C,
 07,57CA,SpaceFever_DrawPlayer_Tbl57CA,r,seen,13,25608,07,07:02,57A0 57B4 57B8 57BA,
 07,5A38,SpaceFever_Wave0_PathEnd,r,seen,13,19,07,07:02,59D8,

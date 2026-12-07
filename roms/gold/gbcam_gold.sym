@@ -1904,7 +1904,7 @@
 05:569e DjPerf_DrawTempo
 05:56f6 DjPerf_ToggleBlink
 05:5715 DjPerf_ToggleBlink_Tbl5715
-05:5724 DjPerf_Write2Tiles
+05:5724 DjPerf_Write3Bytes
 05:5735 DjPerf_DrawChannel1State
 05:5761 DjPerf_DrawChannel2State
 05:578d DjPerf_DrawChannel3State
@@ -1913,7 +1913,7 @@
 05:57d8 DjPerf_NR51MaskFromChannels
 05:57fd DjPanel_SlideIn
 05:581b DjPanel_SlideOut
-05:5839 DjPanel_WaitLine
+05:5839 DjPanel_HideSpritesUnderWindow
 05:5856 DjEd_DivMod10
 05:5860 DjEd_DrawVolumeDigits
 05:587a DjEd_DrawEnvPeriodDigit
@@ -2011,8 +2011,8 @@
 05:61f8 DjEd_LoadPerformerTiles9480
 05:620f DjTitle_PickGraphicsBank
 05:622b DjTitle_PickGraphicsBank_Tbl622B
-05:622e DjEd_SetFieldCursor
-05:6257 DjEd_SetFieldCursor_Tbl6257
+05:622e Dj_LoadPresetTune
+05:6257 Dj_PresetTuneTbl
 05:6266 DjEd_ApplyStepIncrement
 05:627d DjS1_DrawAllValues
 05:62a2 DjS1_DrawModAndLoop
@@ -2067,7 +2067,7 @@
 05:689c DjS1_Field0B_SyncCursor
 05:68b6 DjS1_Field0B_Edit
 05:68d1 DjS1_Field0B_DrawCursor
-05:690a DjS2_DrawValueRow
+05:690a DjS1_DrawCursorAndLoopBar
 05:6924 DjS2_RedrawWaveGraphStep
 05:6955 DjS2_DrawAllValues
 05:695c DjS2_Field00_WavePattern
@@ -2585,8 +2585,8 @@
 07:54c5 Mode07_State00_Init
 07:553b Mode07_State01_Start
 07:557c Mode07_State02_Play
-07:5612 Mode07_State03_TargetMenuA
-07:564b Mode07_State04_TargetMenuB
+07:5612 Mode07_State03_GameOverMenu
+07:564b Mode07_State04_PauseMenu
 07:5688 Mode07_State05_GotoDj
 07:56a6 Mode07_State06_GotoBall
 07:56c4 Mode07_State07_GotoRun
@@ -3153,7 +3153,7 @@
 09:6190 Mode21_PickCharacterKeys
 09:61cd Mode21_State02_RaceSceneInit
 09:6272 Mode21_State03_RaceSetup
-09:6287 Mode21_State04_Countdown
+09:6287 Mode21_State04_LineUp
 09:62d0 Run_PlaceRunner0
 09:62f3 Run_PlaceRunner1
 09:6316 Run_PlaceRunner2

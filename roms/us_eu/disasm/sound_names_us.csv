@@ -99,7 +99,7 @@ sfx1,17,SFX1_HOTSPOT_SOUND_04,C,0,only the hot-spot sound list (#4),list:03:7615
 sfx1,18,SFX1_HOTSPOT_SOUND_05,C,0,only the hot-spot sound list (#5),list:03:7615#5
 sfx1,19,SFX1_COMPOSE_LAYOUT_KEY,C,1,COMPOSE layout keys (Compose_ReadLayoutKeys); same data as 3A; hot-spot sound list (#6),06:4E3B list:03:7615#6 same:3A
 sfx1,1A,SFX1_HOTSPOT_SOUND_07,C,0,only the hot-spot sound list (#7),list:03:7615#7
-sfx1,1B,SFX1_SPACE_FEVER_MENU_PICK_GAME,C,1,"Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_TargetMenuB, then state 8)",07:56BC list:03:7615#8
+sfx1,1B,SFX1_SPACE_FEVER_MENU_PICK_GAME,C,1,"Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_PauseMenu, then state 8)",07:56BC list:03:7615#8
 sfx1,1C,SFX1_HOTSPOT_SOUND_09,C,0,only the hot-spot sound list (#9),list:03:7615#9
 sfx1,1D,SFX1_PANEL_OPEN_ALIAS_1D,C,0,same data as 12; only the hot-spot sound list (#10),list:03:7615#10 same:12
 sfx1,1E,SFX1_CHOOSE,C,6,"A in the Special menu, animation range browse, split / fusion confirm, link handshake; same data as 26",03:455F 03:4590 06:5066 06:52C8 07:4193 list:03:7615#11 same:26

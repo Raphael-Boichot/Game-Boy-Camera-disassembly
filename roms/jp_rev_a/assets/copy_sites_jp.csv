@@ -367,7 +367,7 @@ caller_bank,call_addr,caller_label,helper,src_bank,src,dst,length,complete
 05,6229,DjEd_LoadPerformerTiles8D80,Vram_CopyFromBank_4,05,,8D80,0380,0
 05,6240,Unused_DjEd_LoadPerformerTiles9100,Vram_CopyFromBank_4,05,,9100,0380,0
 05,6257,DjEd_LoadPerformerTiles9480,Vram_CopyFromBank_4,05,,9480,0380,0
-05,6292,DjEd_SetFieldCursor,Mem_CopyFromBank,,,C000,0059,0
+05,6292,Dj_LoadPresetTune,Mem_CopyFromBank,,,C000,0059,0
 05,7010,DjS2_WaveGraphToVram,Vram_CopyFromBank,00,C100,9200,0080,1
 05,701E,DjS2_WaveGraphToVram,Vram_CopyFromBank,00,C180,9300,0080,1
 05,7030,jr_005_7022,Vram_CopyFromBank,00,C000,9000,0080,1

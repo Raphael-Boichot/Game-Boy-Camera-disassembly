@@ -148,7 +148,7 @@ DEF SFX1_HOTSPOT_SOUND_04      EQU $17 ; C sfx1: only the hot-spot sound list (#
 DEF SFX1_HOTSPOT_SOUND_05      EQU $18 ; C sfx1: only the hot-spot sound list (#5)
 DEF SFX1_COMPOSE_LAYOUT_KEY    EQU $19 ; C sfx1: COMPOSE layout keys (Compose_ReadLayoutKeys); same data as 3A; hot-spot sound list (#6)
 DEF SFX1_HOTSPOT_SOUND_07      EQU $1a ; C sfx1: only the hot-spot sound list (#7)
-DEF SFX1_SPACE_FEVER_MENU_PICK_GAME EQU $1b ; C sfx1: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_TargetMenuB, then state 
+DEF SFX1_SPACE_FEVER_MENU_PICK_GAME EQU $1b ; C sfx1: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_PauseMenu, then state 8)
 DEF SFX1_HOTSPOT_SOUND_09      EQU $1c ; C sfx1: only the hot-spot sound list (#9)
 DEF SFX1_PANEL_OPEN_ALIAS_1D   EQU $1d ; C sfx1: same data as 12; only the hot-spot sound list (#10)
 DEF SFX1_CHOOSE                EQU $1e ; C sfx1: A in the Special menu, animation range browse, split / fusion confirm, link handshake; sam
@@ -255,8 +255,8 @@ DEF STATE_06_DISPATCH          EQU $02 ; C state_06: Mode06_State02_Dispatch (03
 DEF STATE_07_INIT              EQU $00 ; C state_07: Mode07_State00_Init (07:5503)
 DEF STATE_07_START             EQU $01 ; C state_07: Mode07_State01_Start (07:5579)
 DEF STATE_07_PLAY              EQU $02 ; C state_07: Mode07_State02_Play (07:55BA)
-DEF STATE_07_TARGET_MENU_A     EQU $03 ; C state_07: Mode07_State03_TargetMenuA (07:5650)
-DEF STATE_07_TARGET_MENU_B     EQU $04 ; C state_07: Mode07_State04_TargetMenuB (07:5689)
+DEF STATE_07_GAME_OVER_MENU    EQU $03 ; C state_07: Mode07_State03_GameOverMenu (07:5650)
+DEF STATE_07_PAUSE_MENU        EQU $04 ; C state_07: Mode07_State04_PauseMenu (07:5689)
 DEF STATE_07_GOTO_DJ           EQU $05 ; C state_07: Mode07_State05_GotoDj (07:56C6)
 DEF STATE_07_GOTO_BALL         EQU $06 ; C state_07: Mode07_State06_GotoBall (07:56E4)
 DEF STATE_07_GOTO_RUN          EQU $07 ; C state_07: Mode07_State07_GotoRun (07:5702)
@@ -577,7 +577,7 @@ DEF STATE_21_INIT              EQU $00 ; C state_21: Mode21_State00_Init (09:600
 DEF STATE_21_PICK_CHARACTER    EQU $01 ; C state_21: Mode21_State01_PickCharacter (09:60A8)
 DEF STATE_21_RACE_SCENE_INIT   EQU $02 ; C state_21: Mode21_State02_RaceSceneInit (09:614A)
 DEF STATE_21_RACE_SETUP        EQU $03 ; C state_21: Mode21_State03_RaceSetup (09:61EF)
-DEF STATE_21_COUNTDOWN         EQU $04 ; C state_21: Mode21_State04_Countdown (09:6204)
+DEF STATE_21_LINE_UP           EQU $04 ; C state_21: Mode21_State04_LineUp (09:6204)
 DEF STATE_21_READY_STEADY_GO   EQU $05 ; C state_21: Mode21_State05_ReadySteadyGo (09:62C1)
 DEF STATE_21_RACE_LOOP         EQU $06 ; C state_21: Mode21_State06_RaceLoop (09:634F)
 DEF STATE_21_RACE_END          EQU $07 ; C state_21: Mode21_State07_RaceEnd (09:63A3)

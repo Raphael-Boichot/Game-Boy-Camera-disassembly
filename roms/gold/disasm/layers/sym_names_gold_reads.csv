@@ -35,7 +35,7 @@ bank,addr,name,conf,note,source
 29,6c90,Src_29_6C90_Mode21_State0B,C,read in the coverage run (80 of 80 bytes); call sites Irq_VBlank x80; first-read mode:state 21:0B x80,reads 2026-11-01
 29,6d10,Src_29_6D10_Mode21_State0B,C,read in the coverage run (80 of 80 bytes); call sites Irq_VBlank x80; first-read mode:state 21:0B x80,reads 2026-11-01
 29,6da0,Src_29_6DA0_Mode21_State0B,C,"read in the coverage run (50 of 50 bytes); call sites Irq_VBlank x49, Main_Loop x1; first-read mode:state 21:0B x49, 05:FF x1",reads 2026-11-01
-29,7c52,Src_29_7C52_DjEd_SetFieldCursor,C,"read in the coverage run (363 of 363 bytes); call sites DjEd_SetFieldCursor x89, Run_LoadCharacterGraphicsA x35; first-read mode:state 1F:03 x89, 21:02 x35",reads 2026-11-01
+29,7c52,Src_29_7C52_Dj_LoadPresetTune,C,"read in the coverage run (363 of 363 bytes); call sites Dj_LoadPresetTune x89, Run_LoadCharacterGraphicsA x35; first-read mode:state 1F:03 x89, 21:02 x35",reads 2026-11-01
 2a,587a,Src_2A_587A_Kb_LoadGlyphList,C,read in the coverage run (30 of 30 bytes); call sites Kb_LoadGlyphList x30; first-read mode:state 08:06 x30,reads 2026-11-01
 2a,58c2,Src_2A_58C2_Kb_LoadGlyphList,C,read in the coverage run (6 of 6 bytes); call sites Kb_LoadGlyphList x6; first-read mode:state 08:06 x6,reads 2026-11-01
 2a,58e4,Src_2A_58E4_Kb_LoadGlyphList,C,read in the coverage run (18 of 18 bytes); call sites Kb_LoadGlyphList x18; first-read mode:state 08:06 x18,reads 2026-11-01

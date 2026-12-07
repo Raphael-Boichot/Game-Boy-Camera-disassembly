@@ -1006,17 +1006,17 @@ bank,addr,place,label,tag,text
 04,7CD4,header,Photo_StepWrap,C,"A = value, B = first, C = last: Left - 1, Right + 1 (bits 5 / 4 of [HL]), wrapping, with the key sound."
 04,7CF7,header,Album_DrawSliderNumber,C,"The number of `wCopyPhotoIdxA` + 1 at $8F80: a mark tile for Album B, then two numeral tiles."
 04,7D21,header,Album_LoadNumeralTileB,C,Copies numeral tile A (32 bytes) of `Gfx_26_7E00_Album_LoadNumeralTileB` to DE.
-05,4000,header,Mode1F_DjEditor,C,"Mode $1F, D.J. (TRIPY-H), the music editor: the start menus (source, song, performer), the performance screen, the three edit pages SOUND I, SOUND II and NOISE, the save and quit panels. Dispatches on `wState`."
-05,401E,header,Mode1F_State00_TitleInit,C,"D.J. state 0: the title screen, its music and the defaults."
-05,4092,header,Mode1F_State01_MenuSource,C,"D.J. state 1: start menu 1, the source of the tune (a factory song, blank, the saved tune)."
-05,40E6,header,DjTitle_ReadSourceKeys,C,"D.J. editor (mode $1F), the start menus: Left / Right changes start_menu_1 (0..2; saved only if present)."
+05,4000,header,Mode1F_DjEditor,C,"Mode $1F, D.J. (TRIPY-H), the music editor (PLAY, through Space Fever II's D.J. target): three start menus (source: factory songs, blank or the saved tune; the factory song; the performer, the third the Game Face), the performance screen (live controls of the tune), the three edit pages SOUND I, SOUND II and NOISE (Select cycles them, B goes back to the performance; Start held + A prints the score sheet), and on leaving the save and quit panels. Dispatches on `wState`."
+05,401E,header,Mode1F_State00_TitleInit,C,"D.J. state 0, the title: the Game Face tiles (with a Game Face the performer starts on set 2, the Game Face), the saved tune loaded (with one the source starts on 2, the saved tune), the title music; fade in."
+05,4092,header,Mode1F_State01_MenuSource,C,"D.J. state 1, start menu 1, the source (Left / Right, `DjTitle_ReadSourceKeys`): A on 0 (the factory songs) goes to the song number (state 2); on 1 (blank) or 2 (the saved tune, refused with a beep when none is saved) to the performer (state 3). B: the main menu."
+05,40E6,header,DjTitle_ReadSourceKeys,C,"Left / Right (with repeat) step `wStartTuneSource` 0-2 (factory songs, blank, saved tune), with a sound."
 05,4107,header,DjTitle_DrawMenu1,C,D.J. start menu 1: draws it with its arrows.
 05,4114,header,DjTitle_DrawSourceSprite,C,"D.J. start menu 1: the picture of the tune source at (x $6C, y $30): meta-sprite $58 + 2 x source, its second frame every 4 frames (a two-frame animation)."
 05,412A,header,DjTitle_DrawArrowLeft,C,"D.J. editor (mode $1F), the start menus: Left arrow of the tune-source selector ($D9D5 = 0 factory songs / 1 blank / 2 saved): drawn when $D9D5 >= 1 at x = $13 (value 1) or $2B (value 2), y = $59, meta $60 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,4145,header,DjTitle_DrawArrowRight,C,"D.J. editor (mode $1F), the start menus: Right arrow of the tune-source selector: drawn when $D9D5 < 2 at x = $2D (value 0) or $45 (value 1), y = $59, meta $5E + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,4162,header,DjTitle_DrawPerformer,C,"D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $8E, y $34): meta-sprite $63 + set."
-05,416E,header,Mode1F_State02_MenuSong,C,"D.J. state 2: start menu 2, the factory song (4 songs)."
-05,4195,header,DjTitle_ReadSongKeys,C,D.J. start menu 2: the keys of the factory song number.
+05,416E,header,Mode1F_State02_MenuSong,C,"D.J. state 2, start menu 2, the factory song (Left / Right, 1-4 shown): A: the performer (state 3); B: back to the source (state 1)."
+05,4195,header,DjTitle_ReadSongKeys,C,"Left / Right (with repeat) step `wStartFactorySong` 0-3, with a sound, and redraw the song number (1-4)."
 05,41B9,header,DjTitle_DrawMenu2,C,D.J. start menu 2: draws it.
 05,41C9,header,DjTitle_DrawFrame2,C,"D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6E, $6F at x $58, y $46 / $4E)."
 05,41DA,header,DjTitle_DrawArrowUp2,C,"D.J. editor (mode $1F), the start menus: Up arrow of the factory-song selector ($D9D6 = 0-3): drawn when $D9D6 >= 1 at x = $3E, y = $54, meta $6A + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
@@ -1025,8 +1025,8 @@ bank,addr,place,label,tag,text
 05,4216,header,DjTitle_DrawPerformer2,C,"D.J. start menu 2: the performer of the current set (meta-sprite $63 + set), as on menu 1."
 05,4222,header,DjTitle_DrawSongNumber,C,"D.J. editor (mode $1F), the start menus: Song number as two numeral tiles at $8800."
 05,423A,header,DjTitle_LoadNumeralTile,C,"D.J. editor (mode $1F), the start menus: 32-byte numeral tile from 10:7400."
-05,4250,header,Mode1F_State03_MenuPerformer,C,"D.J. state 3: start menu 3, the performer; A loads the tune and starts."
-05,42CB,header,DjTitle_ReadPerformerKeys,C,D.J. start menu 3: the keys of the performer.
+05,4250,header,Mode1F_State03_MenuPerformer,C,"D.J. state 3, start menu 3, the performer set (Left / Right 0-2, the third the Game Face): A loads the tune (source 0: preset song + 1, source 1: the blank preset 0, both by `Dj_LoadPresetTune`; source 2: the saved tune), clears the changed flag and the cursors, the wave RAM, sound on: the performance (state 4). B: back to the song (state 2) or the source (state 1)."
+05,42CB,header,DjTitle_ReadPerformerKeys,C,"Left / Right (with repeat) step `wStartPerformerSet` 0-2, with a sound."
 05,42EC,header,DjTitle_DrawMenu3,C,D.J. start menu 3: draws it.
 05,42FC,header,DjTitle_DrawSourceSprite3,C,"D.J. start menu 3: the source picture, still (meta-sprite $58 + 2 x source)."
 05,430A,header,DjTitle_DrawPerformerBlink,I,"D.J. start menu 3: the performer being chosen, blinking: meta-sprite $63 + set and $62 (the empty frame) every other 4 frames."
@@ -1034,26 +1034,26 @@ bank,addr,place,label,tag,text
 05,4338,header,DjTitle_DrawArrowRight3,C,"D.J. editor (mode $1F), the start menus: Right arrow of the performer-set selector: drawn when $D9D3 < 2 at x = $42, y = $8D, meta $68 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,434F,header,DjTitle_DrawFrame3,C,"D.J. start menu 3: the song-number frame (meta-sprites $6E, $6F), only when the source is the factory songs (source 0)."
 05,4365,header,Mode1F_State04_PerformanceSetup,C,"D.J. state 4: the performance screen, the three channel indicators, the tempo and level digits."
-05,4419,header,Mode1F_State05_Performance,C,D.J. state 5: plays the tune; Select goes to the edit pages.
-05,44A8,header,Mode1F_State06_SavePanel,C,D.J. state 6: the save panel; A stores the tune in SRAM (far call to bank 2).
-05,44F8,header,Mode1F_State07_QuitPanel,C,"D.J. state 7: the quit panel; A back to the title, B to the performance."
+05,4419,header,Mode1F_State05_Performance,C,"D.J. state 5, the performance: the tune's clock, the controls (`DjPerf_Input`), the performer's animation, the channel fades, the sound; Select: the edit pages (state 8). When the performer's B script has set state 6: an unchanged tune goes straight back to the title (state 0, music off); a changed one brings up the save panel."
+05,44A8,header,Mode1F_State06_SavePanel,C,"D.J. state 6, the save panel: A stores the tune (`Dj_StoreTune_Far`), B does not; either way the panel goes and the quit panel comes (state 7)."
+05,44F8,header,Mode1F_State07_QuitPanel,C,"D.J. state 7, the quit panel: A: back to the title (state 0, music off); B: the panel goes, the performer's tiles and the channel mask come back, the performance again (state 5)."
 05,4551,header,Mode1F_State08_EditPagesSetup,C,"D.J. state 8: builds the edit pages, the wave graph and the cursors."
 05,46AD,header,DjEd_DrawPageTabs,C,D.J. editor (mode $1F): Page tab sprites $A5 / $A7.
-05,46BE,header,Mode1F_State09_PageSound1,C,"D.J. state 9: the SOUND I page: field editor, redraw, page keys."
+05,46BE,header,Mode1F_State09_PageSound1,C,"D.J. state 9, the SOUND I page: the field under the cursor (`DjS1_FieldDispatch`), the tune's clock, the values, the play cursor and loop bar, the sound. Select: the SOUND II page drawn (state $0A); B: back to the performance (state $0C); A with Start held: the score sheet is printed (`DjPrint_Job`)."
 05,475B,header,DjS1_FieldDispatch,C,"D.J. editor (mode $1F), SOUND I page: Rst $18 on the SOUND I field cursor."
-05,4777,header,Mode1F_State0A_PageSound2,C,D.J. state $0A: the SOUND II page.
+05,4777,header,Mode1F_State0A_PageSound2,C,"D.J. state $0A, the SOUND II page, as state 9: Select goes on to NOISE (state $0B), B back to the performance."
 05,4802,header,DjS2_FieldDispatch,C,"D.J. editor (mode $1F), SOUND II page: Rst $18 on the SOUND II field cursor."
-05,481A,header,Mode1F_State0B_PageNoise,C,D.J. state $0B: the NOISE page.
+05,481A,header,Mode1F_State0B_PageNoise,C,"D.J. state $0B, the NOISE page, as state 9: Select goes back to SOUND I (state 9), B back to the performance."
 05,48B7,header,DjEd_DrawPageTabNoise,C,D.J. editor (mode $1F): Tab sprite $A6.
 05,48C0,header,DjNs_FieldDispatch,C,"D.J. editor (mode $1F), NOISE page: Rst $18 on the NOISE field cursor."
-05,48D4,header,Mode1F_State0C_Restart,C,D.J. state $0C: back to the performance (state 4) with a fade.
+05,48D4,header,Mode1F_State0C_Restart,C,"D.J. state $0C: screen off, the performance screen built again (state 4)."
 05,48EA,header,DjEd_StepValue_Right,C,D.J. editor (mode $1F): A held: Left / Right steps A within [B;C] with auto repeat and a blip (variant 1).
 05,4925,header,DjEd_StepValue_Up,C,D.J. editor (mode $1F): Same for Up / Down (bits 6 / 7).
 05,4960,header,DjEd_StepValue_LeftRight,C,D.J. editor (mode $1F): Same for Left / Right (bits 5 / 4).
 05,499B,header,DjEd_StepLeftRight,C,D.J. editor (mode $1F): Left / Right step A between B and C (no A held needed).
 05,49BB,header,DjEd_StepUpDown,C,D.J. editor (mode $1F): Up / Down step A between B and C.
 05,49DB,header,DjEd_StepDownUp,C,D.J. editor (mode $1F): Down / Up step with auto repeat.
-05,49FB,header,DjEd_Tick,C,D.J. editor (mode $1F): Tempo accumulator: +tempo each frame; tick at 900; advances the three playback steps.
+05,49FB,header,DjEd_Tick,C,"The tune's clock (nothing while paused): `wTempo` is added to the 16-bit `wTempoAcc` every frame; each time it reaches 900 ($384, subtracted) the three channels' play steps move by `wPerfStepIncrement` (+1, or -1 backwards) and `wTickFlag` is set; each step wraps within its channel's loop length (both ways)."
 05,4A8E,header,DjEd_ResetCursors,C,D.J. editor (mode $1F): Field cursors to their first fields and steps to 0.
 05,4ABD,header,DjEd_DrawPlayCursor,C,D.J. editor (mode $1F): Playback step cursor sprite.
 05,4AD8,header,DjEd_DrawNoteStepCursor,C,D.J. editor: the cursor on a note step.
@@ -1095,7 +1095,7 @@ bank,addr,place,label,tag,text
 05,52ED,header,DjPerf_DrawLevelSlider,C,D.J. performance screen: the level slider.
 05,52FB,header,DjPerf_Animator,C,"D.J. editor (mode $1F), the performance screen: Animation slot stepper."
 05,532A,header,DjPerf_AnimatorDraw,C,"D.J. editor (mode $1F), the performance screen: Draws one animation slot."
-05,53EF,header,DjPerf_Input,C,"D.J. editor (mode $1F), the performance screen: Performance screen control: tempo / channels / level; Start; A; B; Left / Right pitch."
+05,53EF,header,DjPerf_Input,I,"The performance controls. The control cursor (`wPerfControlCursor` 0-4) moves with Left / Right. With the cursor on 0, Left held plays the tune backwards (step -1). On 4, with Right held, Up / Down shift the pitch (`wPerfPitchShift`, -12 to +12), and a new Right press rewinds the three channels; when Right is let go the shift drifts back to 0 one step a frame. A: a voice from `DjPerf_Input_Tbl554D` [level], the speaking icon and the performer's script 6. Start: pauses (all channels muted); released after a tap (under 30 frames) while playing, it rewinds and stays stopped; after a hold, or when it was already stopped, it plays again. B: the performer's script 8 (it leads to state 6, the leave). Then the keys of the current control (`DjPerf_Input_Channel1Keys`-`3`, `DjPerf_Input_LevelKeys`)."
 05,554D,header,DjPerf_Input_Tbl554D,C,"D.J. editor (mode $1F), the performance screen: Auto: 18 bytes, bytes; referenced by DjPerf_Input."
 05,559E,header,DjPerf_Input_Channel1Keys,C,"D.J. editor (mode $1F), the performance screen: Selector $D8B3 = 1: Up / Down held ($FFA3 and $C0) step channel 1 ($D8B4) and redraw its state; restarts the performer script when idle."
 05,55C6,header,DjPerf_Input_Channel2Keys,C,"D.J. editor (mode $1F), the performance screen: Selector $D8B3 = 2: Up / Down step channel 2 ($D8B5)."
@@ -1106,7 +1106,7 @@ bank,addr,place,label,tag,text
 05,56AE,header,DjPerf_ChannelStep,C,"D.J. editor (mode $1F), the performance screen: One channel state machine (0 off .. 3 fading in)."
 05,56F4,header,DjPerf_DrawTempo,C,"D.J. editor (mode $1F), the performance screen: Tempo digits to VRAM."
 05,574C,header,DjPerf_ToggleBlink,C,"For an indicator value A: 0-1 as they are; 2 and more blink (the flag at HL flipped each call, showing A or 4); DE = `DjPerf_ToggleBlink_Tbl576B` + 3 x the shown value."
-05,577A,header,DjPerf_Write2Tiles,C,"Writes the 3 bytes at DE to VRAM from HL (`Vram_WriteByteSafe`), despite the name."
+05,577A,header,DjPerf_Write3Bytes,C,Writes the 3 bytes at DE to VRAM from HL (`Vram_WriteByteSafe`).
 05,578B,header,DjPerf_DrawChannel1State,C,"D.J. editor (mode $1F), the performance screen: Indicator tiles of SOUND I."
 05,57B7,header,DjPerf_DrawChannel2State,C,D.J. performance screen: the state of channel 2.
 05,57E3,header,DjPerf_DrawChannel3State,C,D.J. performance screen: the state of channel 3.
@@ -1115,7 +1115,7 @@ bank,addr,place,label,tag,text
 05,582E,header,DjPerf_NR51MaskFromChannels,C,D.J. performance screen: the NR51 panning mask from the channels switched on.
 05,5853,header,DjPanel_SlideIn,C,"D.J. editor (mode $1F), the save / quit panels: Sound $12 and window slide."
 05,5871,header,DjPanel_SlideOut,C,"D.J. editor (mode $1F), the save / quit panels: Sound $13 and window slide back."
-05,588F,header,DjPanel_WaitLine,I,"With the window on screen (WY - 1 below $90): waits for that line and its HBlank, then turns the sprites off (LCDC bit 1), so no sprite shows over the panel; the frame's start turns them on again."
+05,588F,header,DjPanel_HideSpritesUnderWindow,I,"With the window on screen (WY - 1 below $90): waits for that line and its HBlank, then turns the sprites off (LCDC bit 1), so no sprite shows over the panel; the frame's start turns them on again."
 05,58AC,header,DjEd_DivMod10,C,D.J. editor (mode $1F): C = A / 10; A = A mod 10.
 05,58B6,header,DjEd_DrawVolumeDigits,C,D.J. editor: the volume digits.
 05,58D0,header,DjEd_DrawEnvPeriodDigit,C,D.J. editor: the envelope period digit.
@@ -1190,7 +1190,7 @@ bank,addr,place,label,tag,text
 05,622D,header,Unused_DjEd_LoadPerformerTiles9100,C,"Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and `DjEd_LoadPerformerTiles9480`."
 05,6244,header,DjEd_LoadPerformerTiles9480,C,D.J. editor: the performer's tiles to $9480.
 05,625B,header,DjTitle_PickGraphicsBank,C,"D.J. editor (mode $1F), the start menus: Bank for the performer set (hidden Game Face set when present)."
-05,627A,header,DjEd_SetFieldCursor,C,"Despite the name, loads a preset tune: entry A of `DjEd_SetFieldCursor_Tbl62A3` (far pointers; 0 the blank tune at 29:6000, 1-4 the four factory songs) copied, $59 bytes, to `wSettingsPreset` and unpacked (`Dj_LoadTune_FromDE_Far`). Called by start menu 3: source 0 with song + 1, source 1 with 0."
+05,627A,header,Dj_LoadPresetTune,C,"Loads a preset tune: entry A of `Dj_PresetTuneTbl` (far pointers; 0 the blank tune at 29:6000, 1-4 the four factory songs) copied, $59 bytes, to `wSettingsPreset` and unpacked (`Dj_LoadTune_FromDE_Far`). Called by start menu 3: source 0 with song + 1, source 1 with 0."
 05,62B2,header,DjS1_DrawAllValues,C,"D.J. editor, SOUND I page: draws every value."
 05,62D7,header,DjS1_DrawModAndLoop,C,"D.J. editor, SOUND I page: the modulation and loop values."
 05,62EA,header,DjS1_Field00_Duty,C,"D.J. editor (mode $1F), SOUND I page: Handler of the DjS1 field cursor value 0."
@@ -1244,7 +1244,7 @@ bank,addr,place,label,tag,text
 05,68D1,header,DjS1_Field0B_SyncCursor,C,"D.J. editor (mode $1F), SOUND I page, field $0B: moves the page cursor onto the field (one of three handlers per field, from the field tables of the page)."
 05,68EB,header,DjS1_Field0B_Edit,C,"D.J. editor (mode $1F), SOUND I page, field $0B: edits the field value with the keys and redraws it (one of three handlers per field, from the field tables of the page)."
 05,6906,header,DjS1_Field0B_DrawCursor,C,"D.J. editor (mode $1F), SOUND I page, field $0B: draws the cursor on the field (one of three handlers per field, from the field tables of the page)."
-05,693F,header,DjS2_DrawValueRow,C,"Called by the SOUND I page (state 9), despite the S2 prefix: the play cursor at `wSound1PlayStep`, and the loop bar unless the SOUND I field cursor is on fields 9-$0B."
+05,693F,header,DjS1_DrawCursorAndLoopBar,C,"Called by the SOUND I page (state 9): the play cursor at `wSound1PlayStep`, and the loop bar unless the SOUND I field cursor is on fields 9-$0B."
 05,6955,header,DjS2_RedrawWaveGraphStep,C,"D.J. editor, SOUND II page: one step of the wave graph redraw."
 05,6986,header,DjS2_DrawAllValues,C,"D.J. editor, SOUND II page: draws every value."
 05,698D,header,DjS2_Field00_WavePattern,C,"D.J. editor (mode $1F), SOUND II page: Handler of the DjS2 field cursor value 0."
@@ -1687,8 +1687,8 @@ bank,addr,place,label,tag,text
 07,5503,header,Mode07_State00_Init,C,"Space Fever state 0: score 0, wave state 0, the counters (best score) loaded, the Game Face tiles, the score drawn; fade in."
 07,5579,header,Mode07_State01_Start,C,"Space Fever state 1, a new game: the start music, the game reset, the HUD; 100 frames of stars (B leaves at once, state 8), then the choice text cleared: state 2."
 07,55BA,header,Mode07_State02_Play,C,"Space Fever state 2, one frame: the ship (Left / Right), its shots, the hit flash, the wave (`SpaceFever_WaveStep`), the collisions (boss or waves) and the stars. Start (not while the boss is dying) opens the pause menu with the best score (state 4); B blows up the ship (the death jingle); when the ship's death animation ends (frame $0B; with the boss, after its own end), the game-over menu (state 3)."
-07,5650,header,Mode07_State03_TargetMenuA,C,"Space Fever state 3, the game-over menu over the frozen field: Up / Down choose continue (0) or quit (1); A on continue or Start: a new game (state 1); A on quit or B: leave (state 8)."
-07,5689,header,Mode07_State04_TargetMenuB,C,"Space Fever state 4, the pause menu: Up / Down choose continue (0) or quit (1); A on continue or Start: back to the game (state 2); A on quit: leave (state 8)."
+07,5650,header,Mode07_State03_GameOverMenu,C,"Space Fever state 3, the game-over menu over the frozen field: Up / Down choose continue (0) or quit (1); A on continue or Start: a new game (state 1); A on quit or B: leave (state 8)."
+07,5689,header,Mode07_State04_PauseMenu,C,"Space Fever state 4, the pause menu: Up / Down choose continue (0) or quit (1); A on continue or Start: back to the game (state 2); A on quit: leave (state 8)."
 07,56C6,header,Mode07_State05_GotoDj,C,"Space Fever state 5, the D.J. target was shot: the counters stored, mode $1F (D.J.)."
 07,56E4,header,Mode07_State06_GotoBall,C,"Space Fever state 6, the BALL target was shot: the counters stored, mode $20."
 07,5702,header,Mode07_State07_GotoRun,C,"Space Fever state 7, the third target was shot: the counters stored, mode $21 (RUN! RUN! RUN!)."
@@ -2134,7 +2134,7 @@ bank,addr,place,label,tag,text
 09,60F2,header,Mode21_PickCharacterKeys,C,The keys of the character pick.
 09,614A,header,Mode21_State02_RaceSceneInit,C,"RUN! state 2: the race screen: three scroll bands (STAT splits at lines 8 and $5B, handler 7), the counters (the record) loaded, the Game Face tiles, the runner's graphics; the race-scene music; fade in."
 09,61EF,header,Mode21_State03_RaceSetup,C,"RUN! state 3: the race state (`wRunState`, 72 bytes) set from `Run_InitialStateTbl`, the runners drawn once."
-09,6204,header,Mode21_State04_Countdown,C,"RUN! state 4, the line-up (not a countdown: that is state 5): the four runners walk in from the left to x 0; each one there stops (`Run_PlaceRunner0`-`3`); when all are placed and the player's runner stands (pose $0D), the countdown music, the start flags cleared, the race counter + 1; state 5."
+09,6204,header,Mode21_State04_LineUp,C,"RUN! state 4, the line-up (the countdown is state 5): the four runners walk in from the left to x 0; each one there stops (`Run_PlaceRunner0`-`3`); when all are placed and the player's runner stands (pose $0D), the countdown music, the start flags cleared, the race counter + 1; state 5."
 09,624D,header,Run_PlaceRunner0,C,"Line-up of the player's runner: at x 0 it counts as placed (C - 1); the first time, it stops (speed 0) and stands (pose 5, state $0D)."
 09,6270,header,Run_PlaceRunner1,C,Line-up of the chick: at x 0 it counts as placed (C - 1); the first time it stops (state 4).
 09,6293,header,Run_PlaceRunner2,C,Line-up of the mole: at x 0 it counts as placed (C - 1); the first time it stops (state 5).
@@ -2595,8 +2595,8 @@ bank,addr,place,label,tag,text
 1F,44D2,header,Sfx1_Step_03_KeyA,C,"Channel-1 sound effect step handler of $03 (the step table at 1F:4276): runs one frame of the effect, until it stops. Id $03: A in Snd_KeyBlips."
 1F,44F3,header,Sfx1_Init_0B_BeepRefused,C,"Channel-1 sound effect init handler of $0B (the init table at 1F:41FA): starts the effect: its registers and counters. Id $0B: refused choice (mode target $FF, photo index past the last photo) and the self-timer beep."
 1F,4501,header,Sfx1_Init_1C,C,Channel-1 sound effect init handler of $1C (the init table at 1F:41FA): starts the effect: its registers and counters. Id $1C: only the hot-spot sound list (#9).
-1F,4511,header,Sfx1_Init_1B_SpaceFeverMenuPickGame,C,"Channel-1 sound effect init handler of $1B (the init table at 1F:41FA): starts the effect: its registers and counters. Id $1B: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_TargetMenuB, then state 8)."
-1F,451E,header,Sfx1_Step_1B_SpaceFeverMenuPickGame,C,"Channel-1 sound effect step handler of $1B (the step table at 1F:4276): runs one frame of the effect, until it stops. Id $1B: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_TargetMenuB, then state 8)."
+1F,4511,header,Sfx1_Init_1B_SpaceFeverMenuPickGame,C,"Channel-1 sound effect init handler of $1B (the init table at 1F:41FA): starts the effect: its registers and counters. Id $1B: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_PauseMenu, then state 8)."
+1F,451E,header,Sfx1_Step_1B_SpaceFeverMenuPickGame,C,"Channel-1 sound effect step handler of $1B (the step table at 1F:4276): runs one frame of the effect, until it stops. Id $1B: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_PauseMenu, then state 8)."
 1F,4530,header,Sfx1_Init_16_OptionChange,C,"Channel-1 sound effect init handler of $16 (the init table at 1F:41FA): starts the effect: its registers and counters. Id $16: A on a slide-show option, a key of the name keyboard or the animation loop count; RUN celebration (Run_Celebration)."
 1F,453D,header,Sfx1_Step_16_OptionChange,C,"Channel-1 sound effect step handler of $16 (the step table at 1F:4276): runs one frame of the effect, until it stops. Id $16: A on a slide-show option, a key of the name keyboard or the animation loop count; RUN celebration (Run_Celebration)."
 1F,4554,header,Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle,C,"Channel-1 sound effect init handler of $3C, $3D, $3E (the init table at 1F:41FA): starts the effect: its registers and counters. Id $3C: Space Fever II: B during play makes the ship explode (07:5623); stops the song and posts sfx4 02; 3D and 3E are the same data, heard by the owner as the player death jingle; id $3D: same data as 3C, requested by nothing; owner by ear (2026-10-18): player death jingle in Space Fever II; id $3E: same data as 3C, requested by nothing; owner by ear (2026-10-18): player death jingle in Space Fever II."
@@ -2808,7 +2808,7 @@ bank,addr,place,label,tag,text
 27,7990,header,Map_27_7990_Mode1F_State08_EditPagesSetup,C,Copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup .
 28,6080,header,Gfx_28_6080_MsgStripB,C,"Entry 14 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch)."
 29,4000,header,Credits_ScrollRowTbl,C,"234 records of 32 bytes (5-byte header + tile numbers, $FF/$FE = blank): ScrollEngine_Sub1_FetchRow loads bank $29 and addresses $4000 + row*32 (ScrollEngine_RowToOffset)."
-29,6164,header,Map_29_6164_Map05_62A3,C,"Entry 2 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)."
+29,6164,header,DjTune_29_6164_Song2,C,"Entry 2 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)."
 2A,4000,header,Sheet_MiscellaneousStampsJpn_2A_4000,C,"Spriter's Resource sheet ""Miscellaneous - Stamps (JPN)"", 226 tiles | start of the 256-slot glyph font table: slot k at $4000 + 32 k, read by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5424 / 09:4802); the $6000 table is the small-kana one."
 2A,44D4,header,Gfx_2A_44D4_FontSlot26,C,"6 bytes inside slot $26 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by no Kb_LoadGlyphList list (A, B, C) names it: it is read through Glyph_LoadFromCharCode (09:4802, char code = slot + 1); content pixel data (the Spriters sheet match stops short of it)."
 2A,4A23,header,Gfx_2A_4A23_FontSlot51,C,"23 bytes inside slot $51 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 / 5417); content pixel data (the Spriters sheet match stops short of it)."

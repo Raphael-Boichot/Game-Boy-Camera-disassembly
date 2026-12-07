@@ -107,7 +107,7 @@ W,wRunMoleAnimCounter,D01E,09,66DB,Run_ClearRaceState,dyn,6,3,21:03,00 20 1C,00
 W,wRunMoleAnimCounter,D01E,09,70DD,Run_DrawMeta,dyn,13186,3,21:06 21:0C 21:04 21:05 21:07 21:03 +1,01 02 03 04 05 06 07 08 09 0A +119,01 02 03 04 05 06 07 08 09 0A +118
 R,wRunRaceExtra,D048,00,17E8,Prn_SendPacketByte,other,6975,6,1D:04,,
 R,wRunRaceExtra,D048,09,60B0,Mode21_State01_PickCharacter,S,2523,3,21:01,,
-R,wRunRaceExtra,D048,09,6241,Mode21_State04_Countdown,S,6,3,21:04,,
+R,wRunRaceExtra,D048,09,6241,Mode21_State04_LineUp,S,6,3,21:04,,
 R,wRunRaceExtra,D048,09,62F4,Mode21_State05_ReadySteadyGo,S,3,1,21:05,,
 R,wRunRaceExtra,D048,09,6303,Mode21_State05_ReadySteadyGo,S,6,3,21:05,,
 R,wRunRaceExtra,D048,09,666E,Mode21_State0C_ResultScreen,S,2447,3,21:0C,,
@@ -157,9 +157,9 @@ W,wRunRaceExtra,D048,09,6113,Mode21_PickCharacterKeys,S,6,3,21:01,,
 W,wRunRaceExtra,D048,09,613F,Mode21_PickCharacterKeys,S,12,3,21:01,,
 W,wRunRaceExtra,D048,09,6143,Mode21_PickCharacterKeys,S,12,3,21:01,,
 W,wRunRaceExtra,D048,09,61FC,Mode21_State03_RaceSetup,S,6,3,21:03,,
-W,wRunRaceExtra,D048,09,623B,Mode21_State04_Countdown,S,6,3,21:04,,
-W,wRunRaceExtra,D048,09,623E,Mode21_State04_Countdown,S,6,3,21:04,,
-W,wRunRaceExtra,D048,09,6245,Mode21_State04_Countdown,S,6,3,21:04,,
+W,wRunRaceExtra,D048,09,623B,Mode21_State04_LineUp,S,6,3,21:04,,
+W,wRunRaceExtra,D048,09,623E,Mode21_State04_LineUp,S,6,3,21:04,,
+W,wRunRaceExtra,D048,09,6245,Mode21_State04_LineUp,S,6,3,21:04,,
 W,wRunRaceExtra,D048,09,62E8,Mode21_State05_ReadySteadyGo,S,63,1,21:05,,
 W,wRunRaceExtra,D048,09,64D7,Mode21_State0B_ResultSetup,S,6,3,21:0B,,
 W,wRunRaceExtra,D048,09,650B,Run_PodiumSetup,S,6,3,21:0B,,
@@ -204,18 +204,18 @@ W,wRunRaceExtra,D048,09,70B9,Run_DrawMeta,dyn,11736,3,21:0C 21:01 21:0B,,
 W,wRunRaceExtra,D048,09,70D8,Run_DrawMeta,dyn,3080,3,21:0C 21:01,,
 W,wRunRaceExtra,D048,09,70DD,Run_DrawMeta,dyn,11736,3,21:0C 21:01 21:0B,,
 R,wRunRaceCounter,D04F,00,17E8,Prn_SendPacketByte,other,93,6,1D:04,FF 80 00 C0 03 E4 F0 F9 FB FC +1,
-R,wRunRaceCounter,D04F,09,6241,Mode21_State04_Countdown,S,6,3,21:04,00 01 02 03,
+R,wRunRaceCounter,D04F,09,6241,Mode21_State04_LineUp,S,6,3,21:04,00 01 02 03,
 R,wRunRaceCounter,D04F,09,6991,Run_UpdateChick,S,7245,3,21:06 21:07,01 04 02 03,
 W,wRunRaceCounter,D04F,00,0440,Mem_Zero,init,228,228,0F:0F,0F,00
 W,wRunRaceCounter,D04F,00,323B,Mode1D_CopyDescriptors,other,91,6,1D:03,FF 00 80 C0 03 E4 F0 F9 FB FC +1,FF 80 00 C0 03 E4 F0 F9 FB FC +1
 W,wRunRaceCounter,D04F,00,32E2,Mode1D_FillBlank,other,2,2,1D:03,FF,00
-W,wRunRaceCounter,D04F,09,6245,Mode21_State04_Countdown,S,6,3,21:04,00 01 02 03,01 02 03 04
+W,wRunRaceCounter,D04F,09,6245,Mode21_State04_LineUp,S,6,3,21:04,00 01 02 03,01 02 03 04
 R,wRunPlayerLeads,D050,00,17E8,Prn_SendPacketByte,other,93,6,1D:04,FF 00 13 93 01 07 17 F9 67 7F +4,
 R,wRunPlayerLeads,D050,09,69C6,Run_UpdateMole,S,7245,3,21:06 21:07,00 01,
 W,wRunPlayerLeads,D050,00,0440,Mem_Zero,init,228,228,0F:0F,F0,00
 W,wRunPlayerLeads,D050,00,3232,Mode1D_CopyDescriptors,other,91,6,1D:03,FF 00 93 01 07 13 17 F9 67 7F +3,FF 13 93 01 07 00 17 F9 67 7F +4
 W,wRunPlayerLeads,D050,00,32DC,Mode1D_FillBlank,other,2,2,1D:03,83 FF,00
-W,wRunPlayerLeads,D050,09,623E,Mode21_State04_Countdown,S,6,3,21:04,00 01,00
+W,wRunPlayerLeads,D050,09,623E,Mode21_State04_LineUp,S,6,3,21:04,00 01,00
 W,wRunPlayerLeads,D050,09,6B4E,Run_MoveMoleX,S,3203,3,21:06 21:07,01 00,01
 W,wUnusedD4A0,D4A0,00,0440,Mem_Zero,init,21888,228,0F:0F,,
 W,wUnusedD4A0,D4A0,00,24D6,Oam_AddMeta_Common,dyn,36,5,1A:04 0E:03,,

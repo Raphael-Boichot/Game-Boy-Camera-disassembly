@@ -6501,7 +6501,7 @@ Mode21_StateTable::
     dw Mode21_State01_PickCharacter
     dw Mode21_State02_RaceSceneInit
     dw Mode21_State03_RaceSetup
-    dw Mode21_State04_Countdown
+    dw Mode21_State04_LineUp
     dw Mode21_State05_ReadySteadyGo
     dw Mode21_State06_RaceLoop
     dw Mode21_State07_RaceEnd
@@ -6807,10 +6807,10 @@ Mode21_State03_RaceSetup::
 
 
 ; ================================================================================================================
-; Mode21_State04_Countdown
-; RUN! state 4, the line-up (not a countdown: that is state 5): the four runners walk in from the left to x 0;
-; each one there stops (`Run_PlaceRunner0`-`3`); when all are placed and the player's runner stands (pose $0D),
-; the countdown music, the start flags cleared, the race counter + 1; state 5.
+; Mode21_State04_LineUp
+; RUN! state 4, the line-up (the countdown is state 5): the four runners walk in from the left to x 0; each one
+; there stops (`Run_PlaceRunner0`-`3`); when all are placed and the player's runner stands (pose $0D), the
+; countdown music, the start flags cleared, the race counter + 1; state 5.
 ; -- cross-references, generated from the code --
 ; Calls: Run_DrawChick, Run_DrawMoleAndScene, Run_DrawPlayer, Run_DrawRunner3, Run_MoveChickX, Run_MoveMoleX,
 ;     Run_MovePlayerX, Run_MoveRunner3X (+ 4 more)
@@ -6819,7 +6819,7 @@ Mode21_State03_RaceSetup::
 ; Listed in: Mode21_StateTable
 ; ================================================================================================================
 ; C: ends with race counter D04F++
-Mode21_State04_Countdown::
+Mode21_State04_LineUp::
     call Run_MovePlayerX                          ; $6204
     call Run_MoveChickX                           ; $6207
     call Run_MoveMoleX                            ; $620A
@@ -6858,13 +6858,13 @@ Mode21_State04_Countdown::
 ; Line-up of the player's runner: at x 0 it counts as placed (C - 1); the first time, it stops (speed 0) and
 ; stands (pose 5, state $0D).
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State04_Countdown
+; Called by: Mode21_State04_LineUp
 ; Reads: wRunPlayerPos, wRunPlayerSpeedLevel
 ; Writes: wRunPlayerAnimCounter, wRunPlayerPose, wRunPlayerSpeedLevel, wRunState
 ; Takes the address of: wRunPlayerPos
 ; ================================================================================================================
-; C: line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at
-; x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
+; C: line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x
+; = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
 Run_PlaceRunner0::
     ld a, [wRunPlayerPos]                         ; $624D
@@ -6893,13 +6893,13 @@ Run_PlaceRunner0::
 ; Run_PlaceRunner1
 ; Line-up of the chick: at x 0 it counts as placed (C - 1); the first time it stops (state 4).
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State04_Countdown
+; Called by: Mode21_State04_LineUp
 ; Reads: wRunChickPos, wRunChickSpeed
 ; Writes: wRunChickAnimCounter, wRunChickSpeed, wRunChickState, wRunState
 ; Takes the address of: wRunChickPos
 ; ================================================================================================================
-; C: line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at
-; x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
+; C: line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x
+; = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
 Run_PlaceRunner1::
     ld a, [wRunChickPos]                          ; $6270
@@ -6928,13 +6928,13 @@ Run_PlaceRunner1::
 ; Run_PlaceRunner2
 ; Line-up of the mole: at x 0 it counts as placed (C - 1); the first time it stops (state 5).
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State04_Countdown
+; Called by: Mode21_State04_LineUp
 ; Reads: wRunMolePos, wRunMoleSpeed
 ; Writes: wRunMoleAnimCounter, wRunMoleSpeed, wRunMoleState
 ; Takes the address of: wRunMolePos
 ; ================================================================================================================
-; C: line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at
-; x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
+; C: line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x
+; = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
 Run_PlaceRunner2::
     ld a, [wRunMolePos]                           ; $6293
@@ -6960,13 +6960,13 @@ Run_PlaceRunner2::
 ; Run_PlaceRunner3
 ; Line-up of the fourth sprite: at x 0 it counts as placed (C - 1) and stops.
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State04_Countdown
+; Called by: Mode21_State04_LineUp
 ; Reads: wRunRunner3Pos, wRunRunner3Speed
 ; Writes: wRunRunner3Speed
 ; Takes the address of: wRunRunner3Pos
 ; ================================================================================================================
-; C: line-up of the four runners during Mode21_State04_Countdown (the countdown before the race): the runners start at
-; x = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
+; C: line-up of the four runners during Mode21_State04_LineUp (the countdown before the race): the runners start at x
+; = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
 Run_PlaceRunner3::
     ld a, [wRunRunner3Pos]                        ; $62AE
@@ -8474,8 +8474,7 @@ Run_FlagHoistKeys_LevelTbl::
 ; Run_MovePlayerX
 ; RUN! RUN! RUN! (mode $21): 16-bit position += speed.
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
-;     Mode21_State07_RaceEnd
+; Called by: Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Run_Add16
 ; Reads: wRunPlayerPos, wRunState
 ; Writes: wRunState
@@ -8516,8 +8515,7 @@ jr_009_6af0:
 ; Run_MoveChickX
 ; RUN!: moves the chick.
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
-;     Mode21_State07_RaceEnd
+; Called by: Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Run_Add16
 ; Reads: wRunChickPos, wRunState
 ; Writes: wRunState
@@ -8558,8 +8556,7 @@ jr_009_6b1a:
 ; Run_MoveMoleX
 ; RUN! RUN! RUN! (mode $21): Sets D050 when the player leads by $A0.
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
-;     Mode21_State07_RaceEnd
+; Called by: Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Run_Add16
 ; Reads: wRunMolePos, wRunState
 ; Writes: wRunPlayerLeads, wRunState
@@ -8625,7 +8622,7 @@ jr_009_6b62:
 ; RUN! RUN! RUN! (mode $21): Adds the signed speed byte $D026 (sign-extended) to the 16-bit position $D024/$D025
 ; of the fourth runner (Run_Add16) (C).
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State04_Countdown
+; Called by: Mode21_State04_LineUp
 ; Calls: Run_Add16
 ; Takes the address of: wRunRunner3Pos, wRunRunner3Speed
 ; ================================================================================================================
@@ -9066,7 +9063,7 @@ jr_009_6d0d:
 ; Run_DrawPlayer
 ; RUN!: draws the player's runner.
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State03_RaceSetup, Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo,
+; Called by: Mode21_State03_RaceSetup, Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo,
 ;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
 ; Calls: Oam_AddMeta_B02_6E4B, Run_DrawMeta, Run_OffscreenTest, Run_SplitScreenLine
 ; Reads: wRunPlayerJumpHeight, wRunPlayerPos, wRunPlayerPose, wRunPlayerSpeedLevel, wRunPlayerTickStep,
@@ -9234,7 +9231,7 @@ Run_DrawPlayer_Tbl6DDC::
 ; Run_DrawChick
 ; RUN!: draws the chick.
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State03_RaceSetup, Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo,
+; Called by: Mode21_State03_RaceSetup, Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo,
 ;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
 ; Calls: Run_DrawMeta, Run_OffscreenTest
 ; Reads: wRunChickAnimStep, wRunChickPos, wRunState
@@ -9297,7 +9294,7 @@ Run_DrawChick_Tbl6E34::
 ; Run_DrawMoleAndScene
 ; RUN!: draws the mole and the scene.
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State03_RaceSetup, Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo,
+; Called by: Mode21_State03_RaceSetup, Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo,
 ;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
 ; Calls: Run_DrawMeta, Run_OffscreenTest
 ; Reads: wRunMoleAnimStep, wRunMolePos, wRunState
@@ -9359,8 +9356,7 @@ Run_DrawMoleAndScene_Tbl6EC4::
 ; RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position
 ; $D024/$D025 is on screen (Run_ScaledPosition returns NC) (C).
 ; -- cross-references, generated from the code --
-; Called by: Mode21_State04_Countdown, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop,
-;     Mode21_State07_RaceEnd
+; Called by: Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Oam_AddMeta_B02_6E4B, Run_OffscreenTest
 ; Reads: wRunRunner3Pos
 ; ================================================================================================================

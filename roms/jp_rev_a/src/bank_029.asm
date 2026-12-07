@@ -490,57 +490,105 @@ Credits_ScrollRowTbl::
 
 
 ; ================================================================================================================
-; Map_29_6000_Map05_62A3
+; DjTune_29_6000_Blank
 ; -- cross-references, generated from the code --
-; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Data: 89 bytes
 ; Shown on: mode $1F state $03 (D.J. - menu performer)
-; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
 ; C: entry 0 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
-Map_29_6000_Map05_62A3::
-    INCBIN "data/bank_29/Map_29_6000_Map05_62A3.tilemap" ; $6000, 89 bytes
+DjTune_29_6000_Blank::
+    db $09, $8f, $00, $00, $00, $00, $00, $00
+    db $00, $00, $00, $00, $00, $00, $00, $00
+    db $00, $00, $00, $00, $55, $55, $55, $55
+    db $00, $00, $00, $00, $ff, $ff, $ff, $ff
+    db $00, $00, $00, $00, $ff, $ff, $ff, $ff
+    db $09, $00, $00, $00, $00, $00, $00, $00
+    db $00, $00, $00, $00, $00, $00, $00, $00
+    db $00, $00, $00, $55, $55, $55, $55, $ff
+    db $8f, $5f, $00, $00, $00, $00, $00, $00
+    db $00, $00, $00, $00, $00, $00, $00, $00
+    db $00, $00, $55, $55, $55, $55, $00, $00
+    db $78
+
 
 ; ================================================================================================================
-; Map_29_6059_Map05_62A3
+; DjTune_29_6059_Song1
 ; -- cross-references, generated from the code --
-; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Data: 89 bytes
 ; Shown on: mode $1F state $03 (D.J. - menu performer)
-; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
 ; C: entry 1 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
-Map_29_6059_Map05_62A3::
-    INCBIN "data/bank_29/Map_29_6059_Map05_62A3.tilemap" ; $6059, 89 bytes
+DjTune_29_6059_Song1::
+    db $15, $8f, $09, $00, $11, $1d, $01, $19
+    db $00, $00, $1b, $00, $00, $06, $0b, $0f
+    db $12, $17, $1b, $1e, $55, $55, $55, $55
+    db $00, $11, $22, $33, $44, $55, $66, $77
+    db $88, $99, $a4, $bb, $cc, $4d, $e4, $ff
+    db $27, $04, $81, $01, $0d, $0b, $14, $01
+    db $14, $16, $0d, $01, $0b, $0d, $08, $01
+    db $12, $17, $1b, $55, $55, $55, $55, $ff
+    db $8f, $4f, $16, $24, $23, $16, $0a, $22
+    db $14, $0a, $24, $23, $16, $00, $0a, $16
+    db $25, $24, $55, $55, $55, $55, $2b, $4b
+    db $78
+
 
 ; ================================================================================================================
-; Map_29_60B2_Map05_62A3
+; DjTune_29_60B2_Song4
 ; -- cross-references, generated from the code --
-; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Data: 89 bytes
 ; Shown on: mode $1F state $03 (D.J. - menu performer)
-; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
 ; C: entry 4 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
-Map_29_60B2_Map05_62A3::
-    INCBIN "data/bank_29/Map_29_60B2_Map05_62A3.tilemap" ; $60B2, 89 bytes
+DjTune_29_60B2_Song4::
+    db $20, $ef, $00, $00, $22, $00, $1b, $00
+    db $1d, $00, $22, $00, $22, $00, $1b, $00
+    db $1d, $00, $20, $00, $55, $55, $55, $55
+    db $00, $00, $ff, $ff, $00, $00, $ff, $ff
+    db $00, $00, $ff, $ff, $00, $00, $ff, $ff
+    db $27, $8f, $00, $20, $1d, $00, $00, $19
+    db $1b, $00, $00, $22, $1d, $00, $00, $19
+    db $1b, $00, $00, $55, $55, $55, $55, $ff
+    db $8f, $5f, $0e, $00, $08, $00, $08, $00
+    db $1f, $00, $1d, $1a, $00, $13, $1e, $1a
+    db $00, $00, $55, $55, $55, $55, $a8, $00
+    db $3c
+
 
 ; ================================================================================================================
-; Map_29_610B_Map05_62A3
+; DjTune_29_610B_Song3
 ; -- cross-references, generated from the code --
-; Data: tile map, 89 bytes (89 bytes, INCBIN)
+; Data: 89 bytes
 ; Shown on: mode $1F state $03 (D.J. - menu performer)
-; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
 ; C: entry 3 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
-Map_29_610B_Map05_62A3::
-    INCBIN "data/bank_29/Map_29_610B_Map05_62A3.tilemap" ; $610B, 89 bytes
+DjTune_29_610B_Song3::
+    db $17, $8f, $a5, $08, $01, $00, $01, $01
+    db $20, $00, $00, $00, $06, $00, $00, $00
+    db $0d, $00, $00, $00, $55, $55, $55, $55
+    db $00, $00, $00, $00, $ff, $ff, $ff, $ff
+    db $00, $00, $00, $00, $ff, $ff, $ff, $ff
+    db $19, $94, $00, $0d, $00, $0d, $0d, $0d
+    db $00, $08, $00, $0b, $00, $0b, $00, $0d
+    db $00, $00, $00, $55, $55, $55, $55, $ff
+    db $8f, $8f, $00, $00, $20, $00, $00, $08
+    db $1d, $00, $00, $00, $05, $00, $03, $00
+    db $00, $00, $55, $55, $55, $55, $04, $28
+    db $3c
+
 
 ; ================================================================================================================
-; Map_29_6164_Map05_62A3
+; DjTune_29_6164_Song2
 ; Entry 2 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch).
 ; -- cross-references, generated from the code --
-; Listed in: DjEd_SetFieldCursor_Tbl62A3
+; Listed in: Dj_PresetTuneTbl
 ; ================================================================================================================
 ; C: entry 2 of the {lo,hi,bank} table 05:62A3, 89 bytes each (constant pitch)
-Map_29_6164_Map05_62A3::
+DjTune_29_6164_Song2::
     db $27, $af, $00, $00, $01, $04, $00, $13
     db $00, $00, $07, $00, $00, $00, $00, $19
     db $00, $21, $00, $00, $55, $55, $55, $55
