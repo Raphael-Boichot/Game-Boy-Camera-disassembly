@@ -951,6 +951,11 @@ bank,addr,place,label,tag,text
 04,4C7C,header,Mode0F_LeaveScreen,C,Screen off and the STAT split off.
 04,4C8D,header,Mode0F_State09_EraseOne,C,"Delete state 9: the photo shatters (`EraseAnim_Run`), is unlinked and erased, the erased count + 1; the page's thumbnails again, the cursor on the next photo (or the new last one), back to the grid (state 2)."
 04,4D1B,header,Mode0F_State0A_EraseAll,C,"Delete state $0A, erase all (Select + Start + Up, docs §16.14): page 1 shown, the prompt's tiles and its shaking sprites (8 x 16 sprites on); B cancels; A shatters the 8 thumbnails of page 1, forgets every animation entry, then erases photo 0 until none is left, counting each. Then the grid again (state 2)."
+04,4D1B,step,Mode0F_State0A_EraseAll,C,"The current page's thumbnails put back, the enlarged thumbnail's tiles ($8700) cleared; page 1 shown with its tabs."
+04,4D3A,step,Mode0F_State0A_EraseAll,C,The prompt's strip and tiles; 8 x 16 sprites on.
+04,4D5C,step,Mode0F_State0A_EraseAll,C,"The shaking prompt, until B (cancel) or A."
+04,4D76,step,Mode0F_State0A_EraseAll,C,"A: the 8 positions of page 1 shatter (variant 1, `wPhotoIndex` is 0), every animation entry forgotten; then photo 0 erased and counted until the album is empty."
+04,4D97,step,Mode0F_State0A_EraseAll,C,"8 x 8 sprites again, the strip and grid tiles back; page 1 with its cursor (the enlarged thumbnail flashed when a photo is there), tabs, strip and icon; the browse state."
 04,4DF9,header,Mode0F_DrawEraseAllJitter,C,"The erase-all prompt's two sprite lists ($B4, $B5 at Y $40, X $30), moved by a random 0-1 pixel every second frame."
 04,4E26,header,Mode0F_ForgetAllAnimations,C,"Erase all: every animation list entry below $80 becomes $FE (blank), then saved."
 04,4E4B,header,Mode0F_State0C_CopyBrowse,C,"Delete state $0C, the grid in COPY: the copied marker; a new photo under the cursor resets the copy count; A on a photo (or an Album B picture): state $0E (album full: the refusal beep and strip $0D); B: state $0E (back to the EDIT menu); Left / Up at the page's edge: the tab (state $0D); else the D-pad."
@@ -961,13 +966,19 @@ bank,addr,place,label,tag,text
 04,5044,header,Mode0F_EraseJingleTiles,C,Plays sound $45 and builds the four quadrant tiles of the erase animation.
 04,50AF,header,Mode0F_CopyPieceToVram,C,Copies one tile piece of the erase animation from a bank to VRAM (A bit 7 picks $9000 or $8800).
 04,50E5,header,Counters_IncErased,C,"The owner statistics: photos erased + 1 (BCD, 2 bytes, saturating), saved."
-04,5104,header,Mode0F_EraseOneAnimated,C,"Erase all: from position `wPhotoIndex` to 7, each photo of page 1 shatters in turn (`EraseAnim_Run`, the second sound)."
-04,5121,header,EraseAnim_Run,C,The erase animation: Photo shatters into 16 sprites that fly out and fall (del_* variables).
-04,51CD,header,EraseAnim_Run_Tbl51CD,C,"The erase animation: Auto: 64 bytes, bytes; referenced by EraseAnim_Run."
-04,522D,header,EraseAnim_Spin,C,The erase animation: Adds 2 to the 16 angles.
+04,5104,header,Mode0F_EraseOneAnimated,C,"Erase all: from position `wPhotoIndex` (0 when called) to 7, each photo of page 1 shatters in turn (positions without a photo skipped) (`EraseAnim_Run` with C = 1: no spiral, straight to the fall; the second sound)."
+04,5121,header,EraseAnim_Run,C,"The erase animation of photo position A (of the 8 on a page), as 16 sprites, tiles $70-$7F (the enlarged thumbnail's tiles at $8700). The centre comes from `EraseAnim_StartAngleTbl` [A AND 7] (y, x), the 16 particles' angles, radii, velocities and accelerations from the 96 bytes of `EraseAnim_Run_Tbl51CD`. Phase 1 (`EraseAnim_Spin`) turns the particles by 2 and pulls each radius in by 1 a frame, until all radii are 0. With C nonzero it stops after one frame: the erase-all (`Mode0F_EraseOneAnimated`, C = 1) skips the spiral, the erase-one (`Mode0F_State09_EraseOne`, C = 0) plays it. Phase 2 (`EraseAnim_Fall`) throws them out and lets them fall until all are off screen. `wDelVariant` picks the sound (0: SFX1, 1: SFX4) and the fall's pace (0: every second frame)."
+04,5121,step,EraseAnim_Run,C,"The centre (y, x) of the position, into the 16 particles' `wDelCy`, `wDelCx`."
+04,5145,step,EraseAnim_Run,C,"Angles, radii, velocities and accelerations: 96 bytes from `EraseAnim_Run_Tbl51CD`."
+04,5153,step,EraseAnim_Run,C,The sound of the variant.
+04,5172,step,EraseAnim_Run,C,"Phase 1: spin in, until the radii are 0 or at once with C nonzero."
+04,5184,step,EraseAnim_Run,C,"Phase 2: the fall, until every particle is off screen."
+04,519D,header,EraseAnim_StartAngleTbl,C,"Not angles: the 16 first bytes are the centres (y, x) of the 8 photo positions of a picker page, the 3 x 3 grid without its top-left cell: y $28, $50, $78; x $30, $58, $80. `EraseAnim_Run` reads only these (index A AND 7). The 32 bytes after them, a 4 x 4 grid of (y, x) offsets 0-$18 in steps of 8, are never read."
+04,51CD,header,EraseAnim_Run_Tbl51CD,C,"The 96 bytes copied to `wDelAngle` on: the 16 particles' start angles, their radii ($08-$11: the 16 tiles of a 4 x 4 square around the centre), x velocities (-4, -2, 2, 4 by column), y velocities (-8, -4, -2, -1 by row), x accelerations (0) and y accelerations (2). The last 32 bytes appear below as the padding and the `db $02` lines."
+04,522D,header,EraseAnim_Spin,C,"Phase 1 of the erase animation: each angle + 2, each radius - 1 while not 0 (`wDelDone` when all are 0); each particle placed at its angle and radius around the centre (`EraseAnim_Particle`)."
 04,525C,header,EraseAnim_Particle,C,The erase animation: X = cx + cos * radius; y = cy + sin * radius.
 04,52A1,header,Math_NegHL,C,HL = -HL.
-04,52AB,header,EraseAnim_Fall,C,The erase animation: Phase 2: gravity on the 16 sprites.
+04,52AB,header,EraseAnim_Fall,C,"Phase 2 of the erase animation (variant 0: every second frame only): the velocities + the accelerations (x and y), then x += x velocity while x is on screen (below $A4 or from $FC), the same for y (below $94). `wDelDone` when no x moved, or when no y moved."
 04,5307,header,EraseAnim_DrawParticles,C,The erase animation: Writes 16 OAM entries from del_x / del_y at $D4xx (04:530A).
 04,531A,header,EraseAnim_DrawOne,C,The erase animation: One OAM entry: y + 8.
 04,562D,header,Stamp_PageTimes2,C,STAMP tool (mode $11): A = stamp_page * 2.
@@ -978,7 +989,12 @@ bank,addr,place,label,tag,text
 04,5728,header,Mode11_State01_PickPhoto,C,STAMP state 1: the photo grid (far call).
 04,5733,header,Mode11_State02_Setup,C,"STAMP state 2: loads the stamp palette screen and its 17 categories (the CoroCoro category only with the flag, docs §16.12) and the photo."
 04,586A,header,Stamp_ReloadTilemapIfDifferent,C,STAMP tool (mode $11): Loads the fallback tilemap (bank 27) when the pointers of two categories differ.
-04,589E,header,Stamp_LoadPageGfx,C,STAMP tool (mode $11): Page graphics of the current category to $8A00 / $8510.
+04,589E,header,Stamp_LoadPageGfx,C,"STAMP tool (mode $11): the page `wStampPage` of the category's sheet into VRAM, from the 6-byte record of `Stamp_PageGfxTbl` (pointer, bank, block size, block count). The source moves on page x the block size; then `count` consecutive blocks go to $8A00. Categories 2 and 3 have code of their own: their block ($320 or $3C0 bytes) is split, $190 + $190 or $360 + $60, the second part to $8510."
+04,589E,step,Stamp_LoadPageGfx,C,"The category's record: source, bank (`hScratchA`), block size (BC), count (`hScratchB`)."
+04,58BE,step,Stamp_LoadPageGfx,C,The source + page x block size.
+04,58C8,step,Stamp_LoadPageGfx,C,Categories other than 2 and 3: `count` blocks to $8A00 on.
+04,58ED,step,Stamp_LoadPageGfx,C,"Category 2: $190 bytes to $8A00, the next $190 to $8510."
+04,5906,step,Stamp_LoadPageGfx,C,"Category 3: $360 bytes to $8A00, the next $60 to $8510."
 04,5922,header,Stamp_LoadCategoryIcons,C,STAMP tool (mode $11): Two 96-byte tile sets ($8F00.
 04,596D,header,Mode11_State03_Palette,C,"STAMP state 3, the palette: the cursor and the keys (`Stamp_PaletteInput`). On the category column, Up / Down step the category 0-16, category 3 (the CoroCoro stamps, docs §16.12) skipped unless `wCoroFlag` is 1; each category keeps its own page and stamp (`wCategoryPosB` / `wCategoryPosA`), and its tiles and icons are reloaded. A on a stamp, or B anywhere, slides the palette away with the current stamp (its buffers prepared, 8 x 16 sprites on): placing (state 4)."
 04,5973,step,Mode11_State03_Palette,C,"On the column: Up / Down change the category, keeping the old one's page and stamp."
@@ -1002,9 +1018,18 @@ bank,addr,place,label,tag,text
 04,5DC8,step,Stamp_MoveCursor,I,"Position (8.8) + or - (speed OR 3), X then Y."
 04,5DF7,step,Stamp_MoveCursor,C,"Clamp to the category's limits, recording the pushed edge."
 04,5E3B,header,Stamp_HoldAMirror,C,"A held: `wStampRotateTimer` counts down (180 frames after a stamp, then 100 between flips); at 0 the stamp is mirrored left-right (its two tile buffers, graphics and mask) and its sprite tiles reloaded."
-04,5E85,header,Stamp_MirrorBuffer,C,STAMP tool (mode $11): Bit-reverses the rows of a 2 bpp buffer.
-04,5EF8,header,Stamp_MirrorGfxBuffer,C,STAMP tool (mode $11): Same for the graphics layer.
-04,5F6B,header,Stamp_MirrorMaskBuffer,C,STAMP tool (mode $11): Same for the mask layer.
+04,5E85,header,Stamp_MirrorBuffer,C,"STAMP tool (mode $11): mirrors a stamp's sprite tiles at HL left-right (`Stamp_HoldAMirror`, for `wIconTiles1` and `wIconTiles2`). The buffer has 3 bands, $A0 bytes apart, each of up to 5 columns of 32 bytes (an 8 x 16 sprite). In each band, the stamp's width w (`Stamp_MirrorBuffer_Gfx568C` [category], 1-5 columns) is mirrored: column i is swapped with column w - 1 - i and every byte is bit-reversed (an odd width's middle column is reversed in place)."
+04,5E85,step,Stamp_MirrorBuffer,C,w from the category; DE = the last column (HL + (w - 1) x 32); (w + 1) / 2 swaps.
+04,5EA7,step,Stamp_MirrorBuffer,C,"Each band: each byte pair swapped with both reversed, bit by bit (`rl [hl]` takes a bit of A and gives one back); DE moves back a column as HL moves on."
+04,5EE1,step,Stamp_MirrorBuffer,C,"The next band, $A0 bytes on."
+04,5EF8,header,Stamp_MirrorGfxBuffer,C,"The same mirror for the stamp's graphics (`wIconSrcGfx`, 2 bpp): 6 tile rows of w tiles of 16 bytes, packed (a row is w x 16 bytes)."
+04,5EF8,step,Stamp_MirrorGfxBuffer,C,w; DE = the row's last tile; the row length w x 16; (w + 1) / 2 swaps.
+04,5F1C,step,Stamp_MirrorGfxBuffer,C,"Each tile row: tile i swapped with tile w - 1 - i, bytes bit-reversed."
+04,5F56,step,Stamp_MirrorGfxBuffer,C,The next tile row.
+04,5F6B,header,Stamp_MirrorMaskBuffer,C,"The same mirror for the stamp's mask (`wIconSrcMask`, 1 bpp): 6 tile rows of w tiles of 8 bytes."
+04,5F6B,step,Stamp_MirrorMaskBuffer,C,w; DE = the row's last tile; the row length w x 8; (w + 1) / 2 swaps.
+04,5F93,step,Stamp_MirrorMaskBuffer,C,"Each tile row: tile i swapped with tile w - 1 - i, bytes bit-reversed."
+04,5FCD,step,Stamp_MirrorMaskBuffer,C,The next tile row.
 04,5FE2,header,Stamp_Commit,C,"A released: the stamp is blitted into the picture at the cursor (+16, +16) with the category's blit routine (`Stamp_Commit_Tbl569D`, `Blit_SpriteToBg`), its sound, `wDirtyFlag` set, and the mirror timer reset to 180 frames."
 04,6015,header,Stamp_PaletteSlideIn,C,STAMP tool (mode $11): Sound $12 and window slide with Slide_WyDeltaTbl.
 04,6030,header,Stamp_PaletteSlideOut,C,STAMP tool (mode $11): Sound $13 and window slide back.

@@ -3631,7 +3631,11 @@ Stamp_MirrorIfFlagged::
 
 ; ================================================================================================================
 ; Stamp_MirrorBuffer
-; STAMP tool (mode $11): Bit-reverses the rows of a 2 bpp buffer.
+; STAMP tool (mode $11): mirrors a stamp's sprite tiles at HL left-right (Stamp_HoldAMirror (Japanese ROM), for
+; wIconTiles1 (Japanese ROM) and wIconTiles2 (Japanese ROM)). The buffer has 3 bands, $A0 bytes apart, each of up
+; to 5 columns of 32 bytes (an 8 x 16 sprite). In each band, the stamp's width w (Stamp_MirrorBuffer_Gfx568C
+; (Japanese ROM) [category], 1-5 columns) is mirrored: column i is swapped with column w - 1 - i and every byte is
+; bit-reversed (an odd width's middle column is reversed in place).
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_MirrorIfFlagged
 ; Reads: hScratchA, wStamp_SelectCategory_D9DA
@@ -3732,7 +3736,8 @@ jr_005_5762:
 
 ; ================================================================================================================
 ; Stamp_MirrorGfxBuffer
-; STAMP tool (mode $11): Same for the graphics layer.
+; The same mirror for the stamp's graphics (wIconSrcGfx (Japanese ROM), 2 bpp): 6 tile rows of w tiles of 16
+; bytes, packed (a row is w x 16 bytes).
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_MirrorIfFlagged
 ; Reads: hScratchA, wStamp_SelectCategory_D9DA
@@ -3836,7 +3841,7 @@ jr_005_57cb:
 
 ; ================================================================================================================
 ; Stamp_MirrorMaskBuffer
-; STAMP tool (mode $11): Same for the mask layer.
+; The same mirror for the stamp's mask (wIconSrcMask (Japanese ROM), 1 bpp): 6 tile rows of w tiles of 8 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_MirrorIfFlagged
 ; Reads: hScratchA, wStamp_SelectCategory_D9DA

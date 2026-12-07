@@ -205,7 +205,7 @@ bank,addr,name,conf,note,source
 00,2836,Img_ReduceQuadrantTo4x4Tiles,C,quadrant -> 4x4 tile grid at $C000-$C0FF,port JP 00:2734
 00,285a,Img_ReduceQuadrantTo4x4Tiles_RowLoop,C,"row-group loop top of the quadrant reducer (B = 2, C = 4 reloaded) (branch target; code read 2026-10-19)",port JP 00:2758
 00,285d,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,"column loop top of the quadrant reducer (C = 4 reloaded, B counts down) (branch target; code read 2026-10-19)",port JP 00:275B
-00,28f6,Img_ReduceHalfTo224Wide,C,"2:1 reduction to $C000-$C1BF (6 callers in bank 06). L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",port JP 00:27F4
+00,28f6,Img_ReduceHalfTo224Wide,C,"every other pair of lines, 2 x 2 blocks: 64 x 28 to $C000-$C1BF (6 callers in bank 06, the FUSION preview). L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",port JP 00:27F4
 00,291a,Img_ReduceHalfTo224Wide_RowLoop,C,"row-group loop top of the half-size reducer (B = 2, C = 8) (branch target; code read 2026-10-19)",port JP 00:2818
 00,299e,Img_CombineNibbleMap,C,maps the nibbles of two bytes through the 16-entry table at 00:36F0 -> $D000 / $D001,port JP 00:289C
 00,29da,Img_QuantizeBlockRound,C,"adds 2 and keeps 2-bit level planes of an 8x2 block. L3 pass 2026-10-26: executed in BGB in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",port JP 00:28D8
@@ -1562,10 +1562,10 @@ bank,addr,name,conf,note,source
 04,50af,Mode0F_CopyPieceToVram,C,copies one tile piece from a bank to VRAM (A bit 7 selects $9000 or $8800); BGB watchpoint pass 2026-10-25: ran only in mode 0F (3806 hits in 9 runs: 0F:07 x3806; roms/jp_rev_a/experiments/mode_state_wp/),port JP 04:50AF
 04,50e5,Counters_IncErased,C,counters block: erased photos + 1 (BCD) and store,port JP 04:50E5
 04,5104,Mode0F_EraseOneAnimated,C,load the big thumbnail then run the erase animation (A = photo),port JP 04:5104
-04,5121,EraseAnim_Run,C,photo shatters into 16 sprites that fly out and fall (del_* variables),port JP 04:5121
-04,519d,EraseAnim_StartAngleTbl,C,"start angles per photo position (8 words). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 01 0F 15)",port JP 04:519D
-04,51cd,EraseAnim_Run_Tbl51CD,C,"auto: 64 bytes, bytes; referenced by EraseAnim_Run. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0F)",port JP 04:51CD
-04,522d,EraseAnim_Spin,C,adds 2 to the 16 angles,port JP 04:522D
+04,5121,EraseAnim_Run,C,"16 shards spiral in to the centre, then burst and fall (del_* variables)",port JP 04:5121
+04,519d,EraseAnim_StartAngleTbl,C,"the centres (y, x) of the 8 photo positions (8 words, then 32 bytes never read). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 01 0F 15)",port JP 04:519D
+04,51cd,EraseAnim_Run_Tbl51CD,C,"96 bytes: angles, radii, velocities and accelerations of the 16 shards; referenced by EraseAnim_Run. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0F)",port JP 04:51CD
+04,522d,EraseAnim_Spin,C,"adds 2 to the 16 angles, 1 off each radius",port JP 04:522D
 04,525c,EraseAnim_Particle,C,x = cx + cos * radius; y = cy + sin * radius,port JP 04:525C
 04,52a1,Math_NegHL,C,HL = -HL,port JP 04:52A1
 04,52ab,EraseAnim_Fall,C,phase 2: gravity on the 16 sprites,port JP 04:52AB
@@ -1614,7 +1614,7 @@ bank,addr,name,conf,note,source
 04,5d28,Stamp_DrawCursor,C,cursor metasprite $41 at (x + 16,port JP 04:5D80
 04,5d3a,Stamp_MoveCursor,I,D-pad movement with edge detection and velocity,port JP 04:5D92; routine differs: 4 of 101 JP instructions not paired as same code
 04,5de5,Stamp_HoldAMirror,C,A held: every 100 frames mirrors the stamp horizontally,port JP 04:5E3B
-04,5e2f,Stamp_MirrorBuffer,C,bit-reverses the rows of a 2 bpp buffer,port JP 04:5E85
+04,5e2f,Stamp_MirrorBuffer,C,mirrors the stamp's sprite tiles left-right,port JP 04:5E85
 04,5ea2,Stamp_MirrorGfxBuffer,C,same for the graphics layer,port JP 04:5EF8
 04,5f15,Stamp_MirrorMaskBuffer,C,same for the mask layer,port JP 04:5F6B
 04,5f8c,Stamp_Commit,C,A released: blits the stamp into the picture and sets dirty_flag,port JP 04:5FE2
@@ -2318,7 +2318,7 @@ bank,addr,name,conf,note,source
 06,5480,Compose_LoadQuad1,C,,port JP 06:5491
 06,5501,Compose_LoadQuad2,C,,port JP 06:5512
 06,5582,Compose_LoadQuad3,C,,port JP 06:5593
-06,5603,Compose_LoadHalf0,C,reduces picture 1 into the left half of the fusion,port JP 06:5614
+06,5603,Compose_LoadHalf0,C,picture 1 on the even lines of the FUSION preview,port JP 06:5614
 06,5637,Compose_WriteTilePair,C,"L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:5648
 06,5646,Compose_LoadHalf1,C,,port JP 06:5657
 06,567e,Compose_WriteTilePairB,C,"L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:568F
@@ -2677,7 +2677,7 @@ bank,addr,name,conf,note,source
 07,6951,SpaceFever_ClearVramBlock,C,"L3 pass 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",port JP 07:698F
 07,695e,SaveDialog_Far,C,save-photo dialog (far call from banks 3/4; 6 substates),port JP 07:699C
 07,6962,SaveDialog_SubstateTbl,I,,port JP 07:69A0; content differs: 6 of 12 bytes
-07,696e,SaveDialog_Substate0_Init,C,a target of $1E or more skips the SAVE window and goes to substate 3, the EXIT window (BGB 2026-12-06),port JP 07:69AC
+07,696e,SaveDialog_Substate0_Init,C,"a target of $1E or more skips the SAVE window and goes to substate 3, the EXIT window (BGB 2026-12-06)",port JP 07:69AC
 07,69aa,SaveDialog_Substate1_WaitKey,C,,port JP 07:69E8
 07,69cd,SaveDialog_Substate2_Answer,C,A saves the photo,port JP 07:69F9
 07,69e6,SaveDialog_StoreEditedPhoto,C,VRAM to $C000 buffer; far calls 02:47C4 / 02:4C37 / 02:488F,port JP 07:6A12

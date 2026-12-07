@@ -7681,7 +7681,7 @@ SaveDialog_SubstateTbl::
 ; Takes the address of: wSubstate
 ; Listed in: SaveDialog_SubstateTbl
 ; ================================================================================================================
-; C: a target of $1E or more skips the SAVE window and goes to substate 3
+; C: a target of $1E or more skips the SAVE window and goes to substate 3, the EXIT window (BGB 2026-12-06)
 SaveDialog_Substate0_Init::
     ld a, [wSaveTargetPhoto]                      ; $69AC
     cp $1e                                        ; $69AF

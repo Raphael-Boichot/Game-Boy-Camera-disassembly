@@ -9635,8 +9635,9 @@ jr_000_27f0:
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
-; C: 2:1 reduction to $C000-$C1BF (6 callers in bank 06). L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the
-; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: every other pair of lines, 2 x 2 blocks: 64 x 28 to $C000-$C1BF (6 callers in bank 06, the FUSION preview). L3
+; pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
+; (roms/jp_rev_a/experiments/l3_names/)
 Img_ReduceHalfTo224Wide::
     push bc                                       ; $27F4
     push de                                       ; $27F5

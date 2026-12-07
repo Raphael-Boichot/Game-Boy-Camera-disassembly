@@ -205,7 +205,7 @@ bank,addr,name,conf,note,source
 00,2734,Img_ReduceQuadrantTo4x4Tiles,C,quadrant -> 4x4 tile grid at $C000-$C0FF,hand+auto
 00,2758,Img_ReduceQuadrantTo4x4Tiles_RowLoop,C,"row-group loop top of the quadrant reducer (B = 2, C = 4 reloaded) (branch target; code read 2026-10-19)",hand
 00,275B,Img_ReduceQuadrantTo4x4Tiles_ColLoop,C,"column loop top of the quadrant reducer (C = 4 reloaded, B counts down) (branch target; code read 2026-10-19)",hand
-00,27F4,Img_ReduceHalfTo224Wide,C,"2:1 reduction to $C000-$C1BF (6 callers in bank 06). L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
+00,27F4,Img_ReduceHalfTo224Wide,C,"every other pair of lines, 2 x 2 blocks: 64 x 28 to $C000-$C1BF (6 callers in bank 06, the FUSION preview). L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 00,2818,Img_ReduceHalfTo224Wide_RowLoop,C,"row-group loop top of the half-size reducer (B = 2, C = 8) (branch target; code read 2026-10-19)",hand
 00,289C,Img_CombineNibbleMap,C,maps the nibbles of two bytes through the 16-entry table at 00:36F0 -> $D000 / $D001,hand+auto
 00,28D8,Img_QuantizeBlockRound,C,"adds 2 and keeps 2-bit level planes of an 8x2 block. L3 pass 2026-10-26: executed in BGB in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
@@ -1565,10 +1565,10 @@ bank,addr,name,conf,note,source
 04,50AF,Mode0F_CopyPieceToVram,C,copies one tile piece from a bank to VRAM (A bit 7 selects $9000 or $8800); BGB watchpoint pass 2026-10-25: ran only in mode 0F (3806 hits in 9 runs: 0F:07 x3806; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 04,50E5,Counters_IncErased,C,counters block: erased photos + 1 (BCD) and store,hand+auto
 04,5104,Mode0F_EraseOneAnimated,C,load the big thumbnail then run the erase animation (A = photo),hand+auto
-04,5121,EraseAnim_Run,C,photo shatters into 16 sprites that fly out and fall (del_* variables),hand+auto
-04,519D,EraseAnim_StartAngleTbl,C,"start angles per photo position (8 words). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 01 0F 15)",hand+auto
-04,51CD,EraseAnim_Run_Tbl51CD,C,"auto: 64 bytes, bytes; referenced by EraseAnim_Run. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0F)",auto
-04,522D,EraseAnim_Spin,C,adds 2 to the 16 angles,hand+auto
+04,5121,EraseAnim_Run,C,"16 shards spiral in to the centre, then burst and fall (del_* variables)",hand+auto
+04,519D,EraseAnim_StartAngleTbl,C,"the centres (y, x) of the 8 photo positions (8 words, then 32 bytes never read). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 01 0F 15)",hand+auto
+04,51CD,EraseAnim_Run_Tbl51CD,C,"96 bytes: angles, radii, velocities and accelerations of the 16 shards; referenced by EraseAnim_Run. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0F)",auto
+04,522D,EraseAnim_Spin,C,"adds 2 to the 16 angles, 1 off each radius",hand+auto
 04,525C,EraseAnim_Particle,C,x = cx + cos * radius; y = cy + sin * radius,hand+auto
 04,52A1,Math_NegHL,C,HL = -HL,hand+auto
 04,52AB,EraseAnim_Fall,C,phase 2: gravity on the 16 sprites,hand+auto
@@ -1591,7 +1591,7 @@ bank,addr,name,conf,note,source
 04,5634,Stamp_PageTimes3,C,A = stamp_page * 3,hand+auto
 04,563D,Stamp_PageTimes5,C,A = stamp_page * 5,hand+auto
 04,5648,Stamp_PaletteCursorTbl,C,"cursor limits of the stamp palette, 4 bytes per category (17 categories, 68 bytes, 04:5648-568B): Stamp_MoveCursor (04:5E01) indexes it with wCategoryIndex x 4 and compares the cursor X then Y with a byte pair per axis ($F0 / $70 / $80 limits). Until 2026-11-02 the bytes from 566A and 567B carried two more labels, Stamp_PageCountTbl ('17 page counts per category') and Stamp_PaletteCursorFnTbl ('17 code pointers to 56BF...'): their bytes are the same limit pairs and no code names them, so they are removed (the international listing showed it first, docs 1.5). 17 {F0. L3 pass 2026-10-26: read in BGB in 33 replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
-04,568C,Stamp_MirrorBuffer_Gfx568C,C,"auto: 17 bytes, tile data; referenced by Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: table read by Stamp_MirrorBuffer / Stamp_MirrorGfxBuffer / Stamp_MirrorMaskBuffer (mirrored stamps)",auto
+04,568C,Stamp_MirrorBuffer_Gfx568C,C,"17 bytes, each category's stamp width in columns (1-5); referenced by Stamp_MirrorBuffer, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: table read by Stamp_MirrorBuffer / Stamp_MirrorGfxBuffer / Stamp_MirrorMaskBuffer (mirrored stamps)",auto
 04,569D,Stamp_Commit_Tbl569D,C,"auto: 92 bytes, bytes; referenced by Stamp_Commit. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)",auto
 04,56F9,Mode11_Stamp,C,mode 11: STAMP tool,hand+auto
 04,56FD,Mode11_StateTable,C,"9 states, rst $18 table of mode $11",hand+auto
@@ -1617,7 +1617,7 @@ bank,addr,name,conf,note,source
 04,5D80,Stamp_DrawCursor,C,cursor metasprite $41 at (x + 16,hand+auto
 04,5D92,Stamp_MoveCursor,C,D-pad movement with edge detection and velocity,hand+auto
 04,5E3B,Stamp_HoldAMirror,C,A held: every 100 frames mirrors the stamp horizontally,hand+auto
-04,5E85,Stamp_MirrorBuffer,C,bit-reverses the rows of a 2 bpp buffer,hand+auto
+04,5E85,Stamp_MirrorBuffer,C,mirrors the stamp's sprite tiles left-right,hand+auto
 04,5EF8,Stamp_MirrorGfxBuffer,C,same for the graphics layer,hand+auto
 04,5F6B,Stamp_MirrorMaskBuffer,C,same for the mask layer,hand+auto
 04,5FE2,Stamp_Commit,C,A released: blits the stamp into the picture and sets dirty_flag,hand+auto
@@ -2323,7 +2323,7 @@ bank,addr,name,conf,note,source
 06,5491,Compose_LoadQuad1,C,,hand+auto
 06,5512,Compose_LoadQuad2,C,,hand+auto
 06,5593,Compose_LoadQuad3,C,,hand+auto
-06,5614,Compose_LoadHalf0,C,reduces picture 1 into the left half of the fusion,hand+auto
+06,5614,Compose_LoadHalf0,C,picture 1 on the even lines of the FUSION preview,hand+auto
 06,5648,Compose_WriteTilePair,C,"L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 06,5657,Compose_LoadHalf1,C,,hand+auto
 06,568F,Compose_WriteTilePairB,C,"L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
@@ -2682,7 +2682,7 @@ bank,addr,name,conf,note,source
 07,698F,SpaceFever_ClearVramBlock,C,"L3 pass 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)",hand+auto
 07,699C,SaveDialog_Far,C,save-photo dialog (far call from banks 3/4; 6 substates),hand+auto
 07,69A0,SaveDialog_SubstateTbl,C,,hand+auto
-07,69AC,SaveDialog_Substate0_Init,C,a target of $1E or more skips the SAVE window and goes to substate 3, the EXIT window (BGB 2026-12-06),hand+auto
+07,69AC,SaveDialog_Substate0_Init,C,"a target of $1E or more skips the SAVE window and goes to substate 3, the EXIT window (BGB 2026-12-06)",hand+auto
 07,69E8,SaveDialog_Substate1_WaitKey,C,,hand+auto
 07,69F9,SaveDialog_Substate2_Answer,C,A saves the photo,hand+auto
 07,6A12,SaveDialog_StoreEditedPhoto,C,VRAM to $C000 buffer; far calls 02:47C4 / 02:4C37 / 02:488F,hand+auto

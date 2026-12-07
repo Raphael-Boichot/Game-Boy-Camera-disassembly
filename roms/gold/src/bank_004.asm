@@ -2120,6 +2120,8 @@ Unused_Mode0F_State09_EraseOne_Tbl4D09::
 ; ================================================================================================================
 ; C: erase-all branch: A erases every photo, B cancels (130 instructions, never played until §16.14)
 Mode0F_State0A_EraseAll::
+    ; The current page's thumbnails put back, the enlarged thumbnail's tiles ($8700) cleared; page 1 shown with its
+    ; tabs.
     call Oam_ClearShadow                          ; $4D1B
     ld a, [wPhotoIndex]                           ; $4D1E
     call PhotoPicker_LoadPageThumbs               ; $4D21
@@ -2132,12 +2134,15 @@ Mode0F_State0A_EraseAll::
     ld [wPhotoIndex], a                           ; $4D31
     call PhotoPicker_LoadPageThumbs               ; $4D34
     call PhotoPicker_LoadPageTabs                 ; $4D37
+
+    ; The prompt's strip and tiles; 8 x 16 sprites on.
     farcopy Vram_CopyFromBank, Gfx_19_7560_Mode0F_State0A_EraseAll, $8800, $0280 ; $4D3A
     farcopy Vram_CopyFromBank, Gfx_19_77E0_Mode0F_State0A_EraseAll, $8080, $0600 ; $4D48
     ld hl, hLcdcShadow                            ; $4D56
     set 2, [hl]                                   ; $4D59
     rst Rst08_WaitVBlank                          ; $4D5B
 
+    ; The shaking prompt, until B (cancel) or A.
 jr_004_4d5c:
     call Mode0F_DrawEraseAllJitter                ; $4D5C
     call Oam_HideUnused                           ; $4D5F
@@ -2153,6 +2158,8 @@ jr_004_4d72:
     bit 0, a                                      ; $4D72
     jr z, jr_004_4d5c                             ; $4D74
 
+    ; A: the 8 positions of page 1 shatter (variant 1, `wPhotoIndex` is 0), every animation entry forgotten; then
+    ; photo 0 erased and counted until the album is empty.
     ld a, $01                                     ; $4D76
     ld [wDelVariant], a                           ; $4D78
     call Mode0F_EraseOneAnimated                  ; $4D7B
@@ -2170,6 +2177,8 @@ jr_004_4d91:
     and a                                         ; $4D94
     jr nz, jr_004_4d83                            ; $4D95
 
+    ; 8 x 8 sprites again, the strip and grid tiles back; page 1 with its cursor (the enlarged thumbnail flashed when
+    ; a photo is there), tabs, strip and icon; the browse state.
 jr_004_4d97:
     call Oam_ClearShadow                          ; $4D97
     rst Rst08_WaitVBlank                          ; $4D9A
@@ -2812,8 +2821,8 @@ Counters_IncErased::
 
 ; ================================================================================================================
 ; Mode0F_EraseOneAnimated
-; Erase all: from position `wPhotoIndex` to 7, each photo of page 1 shatters in turn (`EraseAnim_Run`, the second
-; sound).
+; Erase all: from position `wPhotoIndex` (0 when called) to 7, each photo of page 1 shatters in turn (positions
+; without a photo skipped) (`EraseAnim_Run` with C = 1: no spiral, straight to the fall; the second sound).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State0A_EraseAll
 ; Calls: EraseAnim_Run, PhotoPicker_ClearThumbSlot, PhotoPicker_LoadBigThumb, PhotoPicker_NoPhotoHere
@@ -2844,7 +2853,14 @@ jr_004_5117:
 
 ; ================================================================================================================
 ; EraseAnim_Run
-; The erase animation: Photo shatters into 16 sprites that fly out and fall (del_* variables).
+; The erase animation of photo position A (of the 8 on a page), as 16 sprites, tiles $70-$7F (the enlarged
+; thumbnail's tiles at $8700). The centre comes from `EraseAnim_StartAngleTbl` [A AND 7] (y, x), the 16 particles'
+; angles, radii, velocities and accelerations from the 96 bytes of `EraseAnim_Run_Tbl51CD`. Phase 1
+; (`EraseAnim_Spin`) turns the particles by 2 and pulls each radius in by 1 a frame, until all radii are 0. With C
+; nonzero it stops after one frame: the erase-all (`Mode0F_EraseOneAnimated`, C = 1) skips the spiral, the erase-
+; one (`Mode0F_State09_EraseOne`, C = 0) plays it. Phase 2 (`EraseAnim_Fall`) throws them out and lets them fall
+; until all are off screen. `wDelVariant` picks the sound (0: SFX1, 1: SFX4) and the fall's pace (0: every second
+; frame).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_EraseOneAnimated, Mode0F_State09_EraseOne
 ; Calls: EraseAnim_DrawParticles, EraseAnim_Fall, EraseAnim_Spin, Oam_HideUnused
@@ -2852,8 +2868,9 @@ jr_004_5117:
 ; Writes: hScratchA, wDelDone
 ; Takes the address of: wDelAngle, wDelCx, wDelCy
 ; ================================================================================================================
-; C: photo shatters into 16 sprites that fly out and fall (del_* variables)
+; C: 16 shards spiral in to the centre, then burst and fall (del_* variables)
 EraseAnim_Run::
+    ; The centre (y, x) of the position, into the 16 particles' `wDelCy`, `wDelCx`.
     push bc                                       ; $5121
     and $07                                       ; $5122
     sla a                                         ; $5124
@@ -2880,6 +2897,7 @@ jr_004_5138:
     dec a                                         ; $5142
     jr nz, jr_004_5138                            ; $5143
 
+    ; Angles, radii, velocities and accelerations: 96 bytes from `EraseAnim_Run_Tbl51CD`.
     ld hl, EraseAnim_Run_Tbl51CD                  ; $5145
     ld de, wDelAngle                              ; $5148
     ld b, $60                                     ; $514B
@@ -2891,6 +2909,7 @@ jr_004_514d:
     dec b                                         ; $5150
     jr nz, jr_004_514d                            ; $5151
 
+    ; The sound of the variant.
     ld a, [wDelVariant]                           ; $5153
     and a                                         ; $5156
     jr nz, jr_004_5162                            ; $5157
@@ -2908,6 +2927,7 @@ jr_004_5169:
     rst Rst08_WaitVBlank                          ; $5170
     pop bc                                        ; $5171
 
+    ; Phase 1: spin in, until the radii are 0 or at once with C nonzero.
 jr_004_5172:
     push bc                                       ; $5172
     call EraseAnim_Spin                           ; $5173
@@ -2919,6 +2939,7 @@ jr_004_5172:
     or c                                          ; $5181
     jr z, jr_004_5172                             ; $5182
 
+    ; Phase 2: the fall, until every particle is off screen.
     xor a                                         ; $5184
     ld [wDelDone], a                              ; $5185
     call Oam_HideUnused                           ; $5188
@@ -2944,8 +2965,9 @@ jr_004_518c:
 ; Shown on: mode $0F state $09, mode $0F state $0A
 ; Address taken by: EraseAnim_Run
 ; ================================================================================================================
-; C: start angles per photo position (8 words). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 01 0F 15)
+; C: the centres (y, x) of the 8 photo positions (8 words, then 32 bytes never read). L3 pass 2026-10-26: not reached
+; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 01 0F 15)
 EraseAnim_StartAngleTbl::
     db $28, $58, $28, $80, $50, $30, $50, $58, $50, $80, $78, $30, $78, $58, $78, $80
     db $00, $00, $00, $08, $00, $10, $00, $18, $08, $00, $08, $08, $08, $10, $08, $18
@@ -2959,8 +2981,9 @@ EraseAnim_StartAngleTbl::
 ; Shown on: mode $0F state $09, mode $0F state $0A
 ; Address taken by: EraseAnim_Run
 ; ================================================================================================================
-; C: auto: 64 bytes, bytes; referenced by EraseAnim_Run. L3 pass 2026-10-26: not reached by the 206 BGB replays; read
-; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0F)
+; C: 96 bytes: angles, radii, velocities and accelerations of the 16 shards; referenced by EraseAnim_Run. L3 pass
+; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 0F)
 EraseAnim_Run_Tbl51CD::
     db $a0
     db $b3
@@ -3062,14 +3085,15 @@ EraseAnim_Run_Tbl51CD::
 
 ; ================================================================================================================
 ; EraseAnim_Spin
-; The erase animation: Adds 2 to the 16 angles.
+; Phase 1 of the erase animation: each angle + 2, each radius - 1 while not 0 (`wDelDone` when all are 0); each
+; particle placed at its angle and radius around the centre (`EraseAnim_Particle`).
 ; -- cross-references, generated from the code --
 ; Called by: EraseAnim_Run
 ; Calls: EraseAnim_Particle
 ; Writes: wDelDone
 ; Takes the address of: wDelAngle, wDelRadius
 ; ================================================================================================================
-; C: adds 2 to the 16 angles
+; C: adds 2 to the 16 angles, 1 off each radius
 EraseAnim_Spin::
     ld hl, wDelAngle                              ; $522D
     ld b, $10                                     ; $5230
@@ -3194,7 +3218,9 @@ Math_NegHL::
 
 ; ================================================================================================================
 ; EraseAnim_Fall
-; The erase animation: Phase 2: gravity on the 16 sprites.
+; Phase 2 of the erase animation (variant 0: every second frame only): the velocities + the accelerations (x and
+; y), then x += x velocity while x is on screen (below $A4 or from $FC), the same for y (below $94). `wDelDone`
+; when no x moved, or when no y moved.
 ; -- cross-references, generated from the code --
 ; Called by: EraseAnim_Run
 ; Reads: hFrameCounter, wDelVariant
@@ -4196,7 +4222,10 @@ jr_004_5839:
 
 ; ================================================================================================================
 ; Stamp_LoadPageGfx
-; STAMP tool (mode $11): Page graphics of the current category to $8A00 / $8510.
+; STAMP tool (mode $11): the page `wStampPage` of the category's sheet into VRAM, from the 6-byte record of
+; `Stamp_PageGfxTbl` (pointer, bank, block size, block count). The source moves on page x the block size; then
+; `count` consecutive blocks go to $8A00. Categories 2 and 3 have code of their own: their block ($320 or $3C0
+; bytes) is split, $190 + $190 or $360 + $60, the second part to $8510.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State03_Palette, Mode11_State04_Place, Mode11_State08_SaveResult, Stamp_PaletteInput
 ; Calls: Vram_CopyFromBank
@@ -4205,6 +4234,7 @@ jr_004_5839:
 ; ================================================================================================================
 ; C: page graphics of the current category to $8A00 / $8510
 Stamp_LoadPageGfx::
+    ; The category's record: source, bank (`hScratchA`), block size (BC), count (`hScratchB`).
     ld a, [wCategoryIndex]                        ; $5848
     sla a                                         ; $584B
     ld c, a                                       ; $584D
@@ -4228,6 +4258,8 @@ Stamp_LoadPageGfx::
     ld a, [hl]                                    ; $5864
     ldh [hScratchB], a                            ; $5865
     pop hl                                        ; $5867
+
+    ; The source + page x block size.
     ld a, [wStampPage]                            ; $5868
     and a                                         ; $586B
     jr z, jr_004_5872                             ; $586C
@@ -4237,6 +4269,7 @@ jr_004_586e:
     dec a                                         ; $586F
     jr nz, jr_004_586e                            ; $5870
 
+    ; Categories other than 2 and 3: `count` blocks to $8A00 on.
 jr_004_5872:
     ld a, [wCategoryIndex]                        ; $5872
     cp $02                                        ; $5875
@@ -4269,6 +4302,7 @@ jr_004_5882:
     ret                                           ; $5896
 
 
+    ; Category 2: $190 bytes to $8A00, the next $190 to $8510.
 jr_004_5897:
     ld de, $8a00                                  ; $5897
     ld bc, $0190                                  ; $589A
@@ -4285,6 +4319,7 @@ jr_004_5897:
     ret                                           ; $58AF
 
 
+    ; Category 3: $360 bytes to $8A00, the next $60 to $8510.
 jr_004_58b0:
     ld de, $8a00                                  ; $58B0
     ld bc, $0360                                  ; $58B3
@@ -5446,14 +5481,19 @@ jr_004_5df2:
 
 ; ================================================================================================================
 ; Stamp_MirrorBuffer
-; STAMP tool (mode $11): Bit-reverses the rows of a 2 bpp buffer.
+; STAMP tool (mode $11): mirrors a stamp's sprite tiles at HL left-right (`Stamp_HoldAMirror`, for `wIconTiles1`
+; and `wIconTiles2`). The buffer has 3 bands, $A0 bytes apart, each of up to 5 columns of 32 bytes (an 8 x 16
+; sprite). In each band, the stamp's width w (Stamp_MirrorBuffer_Gfx568C (Japanese ROM) [category], 1-5 columns)
+; is mirrored: column i is swapped with column w - 1 - i and every byte is bit-reversed (an odd width's middle
+; column is reversed in place).
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_HoldAMirror
 ; Reads: hScratchA, wCategoryIndex
 ; Writes: hScratchA
 ; ================================================================================================================
-; C: bit-reverses the rows of a 2 bpp buffer
+; C: mirrors the stamp's sprite tiles left-right
 Stamp_MirrorBuffer::
+    ; w from the category; DE = the last column (HL + (w - 1) x 32); (w + 1) / 2 swaps.
     push hl                                       ; $5E2F
     ld a, [wCategoryIndex]                        ; $5E30
     ld c, a                                       ; $5E33
@@ -5479,6 +5519,8 @@ Stamp_MirrorBuffer::
     pop hl                                        ; $5E4E
     ld a, $03                                     ; $5E4F
 
+    ; Each band: each byte pair swapped with both reversed, bit by bit (`rl [hl]` takes a bit of A and gives one
+    ; back); DE moves back a column as HL moves on.
 jr_004_5e51:
     ldh [hScratchA], a                            ; $5E51
     push bc                                       ; $5E53
@@ -5524,6 +5566,7 @@ jr_004_5e88:
     dec b                                         ; $5E88
     jr nz, jr_004_5e56                            ; $5E89
 
+    ; The next band, $A0 bytes on.
     pop hl                                        ; $5E8B
     pop de                                        ; $5E8C
     pop bc                                        ; $5E8D
@@ -5553,7 +5596,8 @@ jr_004_5e9c:
 
 ; ================================================================================================================
 ; Stamp_MirrorGfxBuffer
-; STAMP tool (mode $11): Same for the graphics layer.
+; The same mirror for the stamp's graphics (`wIconSrcGfx`, 2 bpp): 6 tile rows of w tiles of 16 bytes, packed (a
+; row is w x 16 bytes).
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_HoldAMirror
 ; Reads: hScratchA, wCategoryIndex
@@ -5561,6 +5605,7 @@ jr_004_5e9c:
 ; ================================================================================================================
 ; C: same for the graphics layer
 Stamp_MirrorGfxBuffer::
+    ; w; DE = the row's last tile; the row length w x 16; (w + 1) / 2 swaps.
     push hl                                       ; $5EA2
     ld a, [wCategoryIndex]                        ; $5EA3
     ld c, a                                       ; $5EA6
@@ -5588,6 +5633,7 @@ Stamp_MirrorGfxBuffer::
     pop hl                                        ; $5EC3
     ld a, $06                                     ; $5EC4
 
+    ; Each tile row: tile i swapped with tile w - 1 - i, bytes bit-reversed.
 jr_004_5ec6:
     ldh [hScratchA], a                            ; $5EC6
     push bc                                       ; $5EC8
@@ -5633,6 +5679,7 @@ jr_004_5efd:
     dec b                                         ; $5EFD
     jr nz, jr_004_5ecb                            ; $5EFE
 
+    ; The next tile row.
     pop hl                                        ; $5F00
     pop de                                        ; $5F01
     pop bc                                        ; $5F02
@@ -5662,7 +5709,7 @@ jr_004_5f0f:
 
 ; ================================================================================================================
 ; Stamp_MirrorMaskBuffer
-; STAMP tool (mode $11): Same for the mask layer.
+; The same mirror for the stamp's mask (`wIconSrcMask`, 1 bpp): 6 tile rows of w tiles of 8 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_HoldAMirror
 ; Reads: hScratchA, wCategoryIndex
@@ -5670,6 +5717,7 @@ jr_004_5f0f:
 ; ================================================================================================================
 ; C: same for the mask layer
 Stamp_MirrorMaskBuffer::
+    ; w; DE = the row's last tile; the row length w x 8; (w + 1) / 2 swaps.
     push hl                                       ; $5F15
     ld a, [wCategoryIndex]                        ; $5F16
     ld c, a                                       ; $5F19
@@ -5699,6 +5747,7 @@ Stamp_MirrorMaskBuffer::
     pop hl                                        ; $5F3A
     ld a, $06                                     ; $5F3B
 
+    ; Each tile row: tile i swapped with tile w - 1 - i, bytes bit-reversed.
 jr_004_5f3d:
     ldh [hScratchA], a                            ; $5F3D
     push bc                                       ; $5F3F
@@ -5744,6 +5793,7 @@ jr_004_5f74:
     dec b                                         ; $5F74
     jr nz, jr_004_5f42                            ; $5F75
 
+    ; The next tile row.
     pop hl                                        ; $5F77
     pop de                                        ; $5F78
     pop bc                                        ; $5F79

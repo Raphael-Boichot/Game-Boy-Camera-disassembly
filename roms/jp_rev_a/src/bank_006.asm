@@ -4006,7 +4006,7 @@ Compose_LoadQuad3::
 ; Writes: hFarcallAArg
 ; Takes the address of: wReducedRows
 ; ================================================================================================================
-; C: reduces picture 1 into the left half of the fusion
+; C: picture 1 on the even lines of the FUSION preview
 Compose_LoadHalf0::
     ld a, [wCompose2Photos]                       ; $5614
     ldh [hFarcallAArg], a                         ; $5617
