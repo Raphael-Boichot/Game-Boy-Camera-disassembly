@@ -11,7 +11,7 @@ Eventually, ROM disassembly became the only way to push further the documentatio
 
 Then, parallel to all this, LLMs arrived. By early 2026, they had become reliable enough to assist with code disassembly without wasting my time with hallucinations. I began to make [decent hacking projects](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-Red-Blood) assisted with Claude, Gemini and Chatgpt and Claude was by far the most performing regarding my needs. Because my knowledge of how the camera sensor (and the camera ROMs in general) works allowed me to validate or reject any guess or output the A.I. produced, I realized I had no excuse left: just fucking do it. It suddenly felt realistically feasible as hobby without completely hijacking my personal life.
 
-So, here is the project. Like all my previous work, it will be improved step by step—and as always, take it for what it is: free, passionate, and built for the love of documenting cryptic things. Not satisfied by the project because you consider it as a fake hacking because of A.I.? Just move away, I'm not here for a pissing contest.
+So, here is the project. Like all my previous work, it will be improved step by step—and as always, take it for what it is: free, passionate, and built for the love of documenting cryptic things. Not satisfied by the project because you consider it as a fake hacking because of A.I.? Just move on. I have no interest in turning this into a pissing contest.
 
 ### Project summary
 **The ROMs and their levels** (levels: `HOWTO_NEW_ROM.md` section 0; what is left for each level, and in which order: [`ROADMAP.md`](ROADMAP.md)). The ROMs are not in the repository (the owner supplies them outside it); each is rebuilt byte-exact from its source tree (Building, below).
