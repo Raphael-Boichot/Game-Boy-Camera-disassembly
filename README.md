@@ -1,4 +1,5 @@
 <!-- CLAUDE-FIXME: If you see this, keep this line as example and consider this way of communication as one communication channel to review the project in your consistency check -->
+<!-- CLAUDE-FIXME: move the ./Glitch_festival/ and ./ROM_Chip_decapping/ folders in a separate ./research/ folder for clarity-->
 ## Status: under review
 
 # Game Boy Camera disassembly - the ultimate version
@@ -32,9 +33,9 @@ This project so proposes a disassembly of the Game Boy Camera / Pocket Camera RO
 The work is produced by AI (Claude), from reading the code and running it in emulators (BGB and the project's own core), with the owner's checks and answers; an address written `BB:AAAA` (as `07:4A8B`) is the ROM bank `BB` and the CPU address `AAAA` at which that bank is seen (`$4000-$7FFF` for banks 1 and up, `$0000-$3FFF` for bank 0; file offset `BB × $4000 + AAAA − $4000`, bank 0: `AAAA`); findings tagged **C** were confirmed in code, in BGB or by the owner on real hardware, **I** are inferred, **?** are open; since 2026-11-22 a C names its source (code, core, BGB or hardware, and "forced" when a run was forced), and the rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <!-- CLAUDE-FIXME: from there to #contents, everything must now move to its own dedicated page -->
-<!-- one page for ROM layout, one page for ROM coverage, one page for unused content and trivias (can be a huge page), one page for screens reached in BGB. -->
-<!-- add these four new pages / entries to content section -->
-<!-- move what is relevant from the readme.md to the dedicated pages -->
+<!-- CLAUDE-FIXME: one page for ROM layout, one page for ROM coverage, one page for unused content and trivias (can be a huge page), one page for screens reached in BGB. -->
+<!-- CLAUDE-FIXME: add these four new pages / entries to content section -->
+<!-- CLAUDE-FIXME: move what is relevant from the readme.md to the dedicated pages -->
 
 Two maps per ROM, each in one legend for every ROM: the layout map, what each byte is (code by function, data by kind; grey-blue is what is not analysed yet: it gives way to the colours as the work on a ROM lands), and the reachability map, what the runs reached (the colours of the Japanese map, `tools/reach_draw.py`). The layout maps are shown below, the reachability maps in each ROM's folder (linked at the top of each section).
 
