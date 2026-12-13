@@ -8,7 +8,7 @@ Evidence: C (core). The core draws no screen; the printed page is built from the
 One process per value (the core keeps a static across resets, docs §16.6 row 1).
 """
 import ctypes, json, os, subprocess, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(REPO, 'tools', 'jp')); sys.path.insert(0, os.path.join(REPO, 'tools'))
 os.environ.setdefault('GBCAM_ROM', '/root/work/roms/pocketcamera_jp.gb')
 ALBUM = [('A', 4, 200), ('Left', 4, 60), ('A', 4, 200), ('A', 4, 120), ('A', 4, 120), ('A', 4, 120), ('Up', 4, 60), ('A', 4, 200)]

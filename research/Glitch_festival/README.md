@@ -54,8 +54,8 @@ Wild frames: no SRAM path (C, code; `01_border_number.md`).
 bash tools/setup_env.sh                                    # ROMs from the claude.ai project files (ROM_SRC=...), BGB, Wine
 bash coverage/build.sh                                     # the core
 python3 tools/jp/make_synthetic_unlocked_save.py /root/work/roms/pocketcamera_jp.gb base30_jp.sav
-python3 Glitch_festival/tools/run_border.py base30_jp.sav out_jp --values 0x11,0x12,0x13,0x7C,0x80,0x92,0xFF --screens frame,delete
-python3 Glitch_festival/tools/sheet.py out_jp jp_frame_ sheet.png
-python3 Glitch_festival/tools/print_border_core.py base30_jp.sav out_print 0x00 0x13 0x7C
+python3 research/Glitch_festival/tools/run_border.py base30_jp.sav out_jp --values 0x11,0x12,0x13,0x7C,0x80,0x92,0xFF --screens frame,delete
+python3 research/Glitch_festival/tools/sheet.py out_jp jp_frame_ sheet.png
+python3 research/Glitch_festival/tools/print_border_core.py base30_jp.sav out_print 0x00 0x13 0x7C
 ```
 The same Japanese-built save runs on the international and Gold ROMs (same SRAM layout).

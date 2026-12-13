@@ -10,7 +10,7 @@ ROM's rule, tools/sram_analyze.py ck). Physical slot n (1-30) starts at $2000 + 
 is the vector at $11B2, so patching every slot covers every photo whatever the order.
 """
 import argparse, os, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools'))
 import sram_analyze as S
 
 TAG, ECHO, TAGLEN = 0xF00, 0xF5C, 0x5A

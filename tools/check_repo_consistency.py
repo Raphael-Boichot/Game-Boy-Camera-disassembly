@@ -9,9 +9,9 @@ What it checks (each line of the report is one check)
   names      sym_names_jp.csv: tags C / I / ?, duplicate names, a name that carries another address than its own (only `_Part<addr>` / `_Cont` may),
              a `Map_*` label on a `Gfx` type row (and `Gfx_*` on a `Map` row; the type rows are applied in order, the last row wins, as in sym_build.py)
   maps       the layout maps of the Gold, Hello Kitty and prototype ROMs exist and the README shows them; with --rom-gold / --rom-kitty / --rom-proto they are redrawn and compared
-  romhash    with each --rom*, the ROM's SHA-256 and md5 are those of the ROM table of README.md
+  romhash    with each --rom*, the ROM's SHA-256 and md5 are those of the hash list under the ROM table of README.md
   realcap    the decoded captures of real hardware (link_protocol/real_datalogs/, sensor/real_datalogs_*) come out of the .sal files again
-  trees      the screen trees of the Japanese, international, Hello Kitty and prototype ROMs (tools/make_screen_trees.py) are redrawn and compared, and README.md shows them; the reachability maps are shown in the README of their ROM folder, not in README.md
+  trees      the screen trees of the Japanese, international, Hello Kitty and prototype ROMs (tools/make_screen_trees.py) are redrawn and compared, and docs/screens_bgb.md shows them; the reachability maps are shown in the README of their ROM folder, not in README.md
   proto      roms/prototype_debagame (--rom-proto, the image as dumped): the symbol-table CSV, trace, types, copy sites, byte classes, names and
              pocketcamera_proto.sym equal a fresh run of tools/proto_{symtab,trace,types}.py + sym_build.py, the counts its README quotes match,
              and with --roundtrip the .sym rebuilds md5 19b50a5f... linked without rgbfix; L2: trace/observed_proto.md equals a fresh
@@ -48,7 +48,7 @@ What it checks (each line of the report is one check)
   headsets   (with --rom) why the ball head animation is stored twice: the frames F0-F4 and F5-F9 differ only inside the ids $20-$2F (10 or 11 tiles of 16), set A meets the body strip 16:5580 (seam 47-48) and set B the strip 11:4000 (41-42), each twice worse on the other, F4 and F9 carry the collar tiles of their strip byte for byte; the README paragraph of 16.24 that quotes them
   roundtrip  (--roundtrip) mgbdis + rgbasm rebuild the ROM from the sym byte-exact, plain, after sym_fix.py --tables, and after sym_fix.py --tables --ram (RAM names; the listing keeps only the excluded numbers); the plain listing's own labels are counted (`jr_` / `Jump_` / `Call_`, quoted in the README L5 row)
   kinds      in the three source trees, a block named as tiles (Gfx_ / Sheet_ / Font_) is not copied by `farcopy` to the BG map ($9800-$9FFF), and a block named as a map (Map_ / BgMap_) is not copied below $9800 (the layout maps take the kind from the name: 2026-11-02, bank $20)
-  facts      every figure tagged <!--f:KEY--> in README.md, ROADMAP.md and roms/*/README.md equals what tools/facts.py computes from the files (and the
+  facts      every figure tagged <!--f:KEY--> in README.md, ROADMAP.md, the four ROM pages of docs/ and roms/*/README.md equals what tools/facts.py computes from the files (and the
              current figures of the roadmap's status tables carry a tag); every ROM with never-run code gives each piece a verdict
   source     (--roundtrip) roms/jp_rev_a/src/ is exactly what tools/make_source.py writes, and it builds the ROM byte-exact (PNG -> 2bpp, rgbasm, rgblink, rgbfix); the README sentence that quotes its counts
 
@@ -398,17 +398,21 @@ else: ok('kinds', 'every farcopy of a Gfx_ / Sheet_ / Font_ block goes to tile m
 
 # ------------------------------------------------------------------ the screen trees (tools/make_screen_trees.py), the reachability maps in the ROM folders
 _main = open(os.path.join(ROOT, 'README.md')).read()
+_scr = open(os.path.join(ROOT, 'docs', 'screens_bgb.md')).read()      # the screen trees' page (owner, 2026-12-13: the README's ROM sections moved to four pages of docs/)
+_cov = open(os.path.join(ROOT, 'docs', 'rom_coverage.md')).read()
 for _f in ('jp_rom_reachability_map.png', 'kitty_rom_reachability_map.png'):
-    if _f in _main: bad('maps', 'README.md shows %s: the reachability maps belong to the README of their ROM folder (owner, 2026-11-08)' % _f)
+    if _f in _main: bad('maps', 'README.md shows %s: the reachability maps belong to the README of their ROM folder (owner, 2026-11-08) and to docs/rom_coverage.md' % _f)
 for _d, _f in (('jp_rev_a', 'jp_rom_reachability_map.png'),):
     if '](%s)' % _f not in open(os.path.join(ROOT, 'roms', _d, 'README.md')).read(): bad('maps', 'roms/%s/README.md does not show %s' % (_d, _f))
+for _d, _s in (('jp_rev_a', 'jp'), ('us_eu', 'us'), ('gold', 'gold'), ('hello_kitty', 'kitty'), ('prototype_debagame', 'proto')):
+    if '](../roms/%s/%s_rom_reachability_map.png)' % (_d, _s) not in _cov: bad('maps', 'docs/rom_coverage.md does not show roms/%s/%s_rom_reachability_map.png' % (_d, _s))
 _tt = tempfile.mkdtemp()
 _r = subprocess.run([sys.executable, 'tools/make_screen_trees.py', '--out-dir', _tt], capture_output=True, text=True, cwd=ROOT)
 if _r.returncode: bad('trees', 'tools/make_screen_trees.py failed: %s' % (_r.stderr or _r.stdout)[-300:])
 else:
     for _d, _s in (('jp_rev_a', 'jp'), ('us_eu', 'us'), ('hello_kitty', 'kitty'), ('prototype_debagame', 'proto')):
         _png = 'roms/%s/%s_screen_tree.png' % (_d, _s)
-        if _png not in _main: bad('trees', 'README.md does not show %s' % _png)
+        if '](../%s)' % _png not in _scr: bad('trees', 'docs/screens_bgb.md does not show %s' % _png)
         if not same_png(os.path.join(_tt, '%s_screen_tree.png' % _s), os.path.join(ROOT, _png)): bad('trees', '%s is not what tools/make_screen_trees.py draws today: rerun it' % _png)
         else: ok('trees', '%s fresh' % _png)
 shutil.rmtree(_tt, ignore_errors=True)
@@ -913,7 +917,7 @@ shutil.rmtree(_rc, ignore_errors=True)
 for _opt, _rp in (('--rom', A.rom), ('--rom-us', A.rom_us), ('--rom-gold', A.rom_gold), ('--rom-kitty', A.rom_kitty), ('--rom-proto', A.rom_proto)):
     if not _rp or not os.path.exists(_rp): continue
     _b = open(_rp, 'rb').read(); _h, _m5 = hashlib.sha256(_b).hexdigest(), hashlib.md5(_b).hexdigest()
-    (ok if re.search(r'`%s`<br>md5 `%s`' % (_h, _m5), _RD) else bad)('romhash', '%s: SHA-256 %s... and md5 %s in the ROM table of README.md' % (_opt, _h[:12], _m5))
+    (ok if re.search(r'SHA-256 `%s`, md5 `%s`' % (_h, _m5), _RD) else bad)('romhash', '%s: SHA-256 %s... and md5 %s in the hash list under the ROM table of README.md' % (_opt, _h[:12], _m5))
 # ------------------------------------------------------------------ files and section references
 miss = []
 for _f, _t in RDOCS:                       # a link is relative to the file that holds it
@@ -1453,7 +1457,7 @@ else: ok('tcrf', '%d checklist ids in both files' % len(ids_md))
 _fa = [sys.executable, 'tools/facts.py']
 for _t in ('us', 'gold', 'kitty', 'proto'):
     if getattr(A, 'rom_' + _t, None): _fa += ['--rom-' + _t, getattr(A, 'rom_' + _t)]
-_docs = ['README.md', 'ROADMAP.md'] + sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, 'roms', '*', 'README.md')))
+_docs = ['README.md', 'ROADMAP.md', 'docs/rom_layout.md', 'docs/rom_coverage.md', 'docs/screens_bgb.md', 'docs/unused_and_trivia.md'] + sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, 'roms', '*', 'README.md')))
 if all(getattr(A, 'rom_' + _t, None) for _t in ('us', 'gold', 'kitty', 'proto')):
     _m = subprocess.run(_fa + ['--check'] + _docs, capture_output=True, text=True, cwd=ROOT)
     for _l in _m.stdout.strip().split('\n')[:-1]: bad('facts', _l)

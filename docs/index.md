@@ -6,6 +6,10 @@ The project notes (formerly one README) are split into one file per section; the
 |---|---|---|
 | - | [Current status](00_overview.md) | `00_overview.md` |
 | - | [Appendix: tools](tools_appendix.md) | `tools_appendix.md` |
+| - | [ROM layout](rom_layout.md) | `rom_layout.md` |
+| - | [ROM coverage](rom_coverage.md) | `rom_coverage.md` |
+| - | [Unused content and trivia](unused_and_trivia.md) | `unused_and_trivia.md` |
+| - | [Screens reached in BGB](screens_bgb.md) | `screens_bgb.md` |
 | 1 | [Toolchain, reassembly procedure and disassembly status](01_toolchain_and_status.md#1-toolchain-reassembly-procedure-and-disassembly-status) | `01_toolchain_and_status.md` |
 | 1.1 | &nbsp;&nbsp;[Toolchain and reassembly procedure](01_toolchain_and_status.md#11-toolchain-and-reassembly-procedure) | `01_toolchain_and_status.md` |
 | 1.1.1 | &nbsp;&nbsp;&nbsp;&nbsp;[The complete symbol file (`pocketcamera_jp.sym`, `disasm/sym_*_jp.csv`)](01_toolchain_and_status.md#111-the-complete-symbol-file-pocketcamera_jpsym-disasmsym__jpcsv) | `01_toolchain_and_status.md` |

@@ -5,7 +5,7 @@
 
 IN.sav must hold at least 2 photos (a real save or tools/jp/make_synthetic_unlocked_save.py). Every output passes the ROM's checks:
 the changed bytes are written in both copies of their block and both checksums are recomputed (glitch_save.py). The input is never
-modified. What each file does and the buttons that show it: Glitch_festival/HOW_TO_TRIGGER.md. Files written:
+modified. What each file does and the buttons that show it: research/Glitch_festival/HOW_TO_TRIGGER.md. Files written:
 
   01_border_12_albumB_frame.sav   photo 1 framed with the Album B frame, shown as FRAME No. 19
   01_border_13_frame_no20.sav     photo 1 with garbage frame No. 20 (the picker then walks No. 20 ... 255 with Right)

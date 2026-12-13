@@ -8,7 +8,7 @@ Key path tokens as in run_border.py ('V' = VIEW). One BMP per (case, path): OUTD
 mode:state, PC, the vector and the count and renumbered vector that Photo_RenumberVector (02:4466) makes of it (computed here, C from code).
 """
 import argparse, json, os, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools', 'jp')); sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools', 'jp')); sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'tools'))
 import glitch_save as GS
 from run_border import ROMS, seq_for, _init
 

@@ -12,7 +12,7 @@ Writes OUTDIR/<rom>_<screen>_<value>.bmp and results.json: (mode, state, PC) at 
 """
 import argparse, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
-HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(REPO, 'tools', 'jp'))
 import glitch_save as GS
 

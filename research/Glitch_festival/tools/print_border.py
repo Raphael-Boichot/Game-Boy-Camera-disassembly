@@ -9,7 +9,7 @@ Border_FillPrintSource (08:50F6), which copies the 6-byte entry at Border_SrcTbl
 OUTDIR/<value>/ gets page_NN.png, printer_log.json, run.bmp (the screen at the end) and job.json (end mode:state, PC, page count).
 """
 import argparse, json, os, shutil, subprocess, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(REPO, 'tools', 'jp')); sys.path.insert(0, os.path.join(REPO, 'tools'))
 ALBUM = [('A', 4, 200), ('Left', 4, 60), ('A', 4, 200), ('A', 4, 120), ('A', 4, 120), ('A', 4, 120), ('Up', 4, 60), ('A', 4, 200)]
 PRINT = ALBUM + [('A', 4, 100)]

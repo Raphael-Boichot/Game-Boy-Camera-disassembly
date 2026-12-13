@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Die geometry of the MX23C8004 from the photos in ROM_Chip_decapping/.
+"""Die geometry of the MX23C8004 from the photos in research/ROM_Chip_decapping/.
 
 Scale 1 (whole die): array and spine edges, strip boundaries and their pitch.
 Scale 2 (cell close-up): metal-line pitch, half-pitch hidden line, word lines

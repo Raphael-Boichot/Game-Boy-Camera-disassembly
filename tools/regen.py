@@ -10,7 +10,7 @@ Why: a new run (a coverage file, a BGB hit table, a forced run) changes the trac
 verdicts, the maps, the sheets, the doubts list and the figures the READMEs quote, and each has its own tool. Run by hand, a step
 gets forgotten or runs in the wrong order (the verdict column of trace/red_kitty.csv needs red_classify, the verdicts, then
 red_classify again), and a stale file or figure turns up days later. This tool runs the whole chain, then rewrites every tagged
-figure of README.md, ROADMAP.md and roms/*/README.md (tools/facts.py --fix); tools/check_repo_consistency.py compares everything.
+figure of README.md, ROADMAP.md, the four ROM pages of docs/ and roms/*/README.md (tools/facts.py --fix); tools/check_repo_consistency.py compares everything.
 
 The expensive producers (core corpora, BGB campaigns, tools/kitty_core_paths.py, tools/kitty_puzzle.py --bgb) are not rerun: they
 are the evidence. The deterministic core ones are (kitty_forced_runs.py, kitty_puzzle.py --core), and the checker reruns them too.
@@ -70,7 +70,7 @@ def proto_steps(Q):
         ('printer_lib', lambda: [PY, 'tools/proto_printer_lib.py', Q, J, '--symtab', D + 'leftover_symtab_proto.csv', '--out', D + 'printer_lib_proto.csv']),
         ('oldbuilds', lambda: [PY, 'tools/proto_oldbuilds.py', Q, '--symtab', D + 'leftover_symtab_proto.csv', '--printer-lib', D + 'printer_lib_proto.csv', '--out', D + 'oldbuilds_proto.csv']),
         ('names', lambda: [PY, 'tools/proto_names.py', '--rom', Q]),            # the name layers (the hand layer last) -> names, doubts, leftovers
-        ('pcram_strings', lambda: [PY, 'tools/proto_pcram_strings.py', Q]),   # the ASCII of the PC-memory leftovers -> CSV and the main README
+        ('pcram_strings', lambda: [PY, 'tools/proto_pcram_strings.py', Q]),   # the ASCII of the PC-memory leftovers -> CSV and docs/unused_and_trivia.md
         ('text', lambda: [PY, 'tools/proto_text.py', Q]),                     # L6: the menu font's character set and the screen texts
         ('history', lambda: [PY, 'tools/proto_build_history.py', Q]),         # L6: titles, routine sizes and addresses of the older builds
         ('ram_names', lambda: [PY, 'tools/proto_ram_names.py', Q, '--out', D + 'ram_names_proto.csv']),     # the RAM names (they quote routine names)
@@ -122,7 +122,7 @@ for name, cmd in steps:
     if r.returncode: sys.exit('regen: %s failed:\n%s' % (name, (r.stderr or r.stdout)[-800:]))
     print('        %.0f s  %s' % (time.time() - t, last), flush=True)
 if not a.dry:                                   # the tagged figures of the docs follow the files (tools/facts.py --fix, 2026-11-15)
-    docs = ['README.md', 'ROADMAP.md'] + sorted(os.path.relpath(f, REPO) for f in glob.glob(os.path.join(REPO, 'roms', '*', 'README.md')))
+    docs = ['README.md', 'ROADMAP.md', 'docs/rom_layout.md', 'docs/rom_coverage.md', 'docs/screens_bgb.md', 'docs/unused_and_trivia.md'] + sorted(os.path.relpath(f, REPO) for f in glob.glob(os.path.join(REPO, 'roms', '*', 'README.md')))
     fx = [PY, 'tools/facts.py'] + (['--rom-kitty', a.kitty] if a.kitty else []) + (['--rom-proto', a.proto] if a.proto else []) + ['--fix'] + docs
     r = subprocess.run(fx, cwd=REPO, capture_output=True, text=True)
     for l in r.stdout.strip().split('\n'):

@@ -46,7 +46,7 @@ Runs (SETUP.md, prototype L2; since 2026-11-29 also the one recipe of every ROM 
 
 ![The screens of GAME_SEQ $01-$0D, BGB](proto_game_seq_screens.png)
 
-The screen tree (which keys lead where, B back, the AGING and COM conditions) is in the main README: [`proto_screen_tree.png`](proto_screen_tree.png).
+The screen tree (which keys lead where, B back, the AGING and COM conditions) is on [Screens reached in BGB](../../docs/screens_bgb.md): [`proto_screen_tree.png`](proto_screen_tree.png).
 
 **Classified (2026-11-12, `tools/red_classify.py`).** 220 bytes in 22 pieces, all in bank `$00`, each with its way in, its gate and its verdict in [`trace/red_proto.csv`](trace/red_proto.csv): the 398 never-run bytes of the core runs, less what the tester's BGB runs executed (below).
 

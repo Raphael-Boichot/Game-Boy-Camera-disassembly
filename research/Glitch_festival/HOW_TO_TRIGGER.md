@@ -25,7 +25,7 @@ original file, and a crash on real hardware means turning the Game Boy off.
 ### The easy way: ready-made saves
 
 ```
-python3 Glitch_festival/tools/make_glitch_saves.py MY_CAMERA.sav glitch_saves/
+python3 research/Glitch_festival/tools/make_glitch_saves.py MY_CAMERA.sav glitch_saves/
 ```
 
 This writes 17 files, one per glitch, from your save (it needs at least 2 photos; 13 or more for `03_jump_wram_mode`, and at least one free
@@ -63,9 +63,9 @@ They are stored right after the block. (Same rule as `tools/sram_analyze.py ck` 
 `tools/glitch_save.py` does steps 1 and 2 for you:
 
 ```
-python3 Glitch_festival/tools/glitch_save.py IN.sav OUT.sav border 0x13 --slots 1       # tag byte F54 of slot 1
-python3 Glitch_festival/tools/glitch_save.py IN.sav OUT.sav vector "0001020304...1D"     # the 30 bytes of the photo list
-python3 Glitch_festival/tools/glitch_save.py IN.sav OUT.sav check                        # validity of every block
+python3 research/Glitch_festival/tools/glitch_save.py IN.sav OUT.sav border 0x13 --slots 1       # tag byte F54 of slot 1
+python3 research/Glitch_festival/tools/glitch_save.py IN.sav OUT.sav vector "0001020304...1D"     # the 30 bytes of the photo list
+python3 research/Glitch_festival/tools/glitch_save.py IN.sav OUT.sav check                        # validity of every block
 ```
 
 (`set_hotspot` and `set_settings_byte` are available from Python for glitches 3-5; `make_glitch_saves.py` shows how.)
