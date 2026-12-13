@@ -1,0 +1,27 @@
+rom,test,keys,mode,state,music,variant,burst,setpoint,contrast
+jp,music,(path),13,01,00,00,00,54,08
+jp,music,Up,13,01,00,00,00,54,08
+jp,music,Up Down,13,01,00,00,00,54,08
+jp,music,Up Down Select,13,01,01,00,00,54,08
+jp,panorama,(path),14,01,00,14,00,54,08
+jp,panorama,Up,14,01,00,14,00,48,08
+jp,panorama,Up Left,14,01,00,14,00,48,07
+jp,panorama,Up Left A,14,02,00,14,00,48,07
+jp,panorama,Up Left A A,14,01,00,14,01,48,07
+jp,panorama,Up Left A A Up,14,01,00,14,01,3C,07
+jp,panorama,Up Left A A Up Up,14,01,00,14,01,24,07
+jp,panorama,Up Left A A Up Up Left,14,01,00,14,01,24,06
+jp,panorama,Up Left A A Up Up Left Left,14,01,00,14,01,24,05
+us,music,(path),13,01,00,00,00,54,08
+us,music,Up,13,01,01,00,00,54,08
+us,music,Up Down,13,01,00,00,00,54,08
+us,music,Up Down Select,13,01,00,00,00,54,08
+us,panorama,(path),14,01,00,14,00,54,08
+us,panorama,Up,14,01,00,14,00,48,08
+us,panorama,Up Left,14,01,00,14,00,48,07
+us,panorama,Up Left A,14,02,00,14,00,48,07
+us,panorama,Up Left A A,14,01,00,14,01,48,07
+us,panorama,Up Left A A Up,14,01,00,14,01,48,07
+us,panorama,Up Left A A Up Up,14,01,00,14,01,48,07
+us,panorama,Up Left A A Up Up Left,14,01,00,14,01,48,06
+us,panorama,Up Left A A Up Up Left Left,14,01,00,14,01,48,05

@@ -6049,7 +6049,7 @@ jr_006_5fd7:
 
     ; International build: during a panorama ($13 / $14) once its first shot is taken (`wBurstCount` nonzero), the
     ; BRIGHTNESS keys and mark are skipped; CONTRAST stays adjustable. The Japanese build reads both key pairs and
-    ; draws both marks on every frame.
+    ; draws both marks on every frame. Checked in BGB on both ROMs (docs §16.38).
     ld a, [wShootVariant]                         ; $5FDE
     cp $13                                        ; $5FE1
     jr c, jr_006_5fef                             ; $5FE3

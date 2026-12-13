@@ -6327,10 +6327,10 @@ Mode13_State00_Init::
 ; Game Boy Camera (international ROM), code not carried from the Japanese layer: Animation player state 1 (the
 ; music screen): Up / Down (with repeat) choose the next or the previous music, 0-31 wrapping, shown and played
 ; from `Mode13_State00_Init_Tbl61F0`; a sprite (list $77 of bank 2, X $76, Y $68) is drawn every frame. The
-; Japanese build changes the music with Select, forward only, and draws no sprite. A or B (kept in `wAbResult`,
-; with their sounds) restores the key repeat to 11 / 4 frames: state 2. I: the jofamo article calls the 4th entry,
-; song $13, 'BGM 04'; only the international ROM requests song $13 outside this screen and the hot-spot picker
-; (RUN title, BGB, docs §16.27).
+; Japanese build changes the music with Select, forward only, and draws no sprite (both checked in BGB, docs
+; §16.38). A or B (kept in `wAbResult`, with their sounds) restores the key repeat to 11 / 4 frames: state 2. I:
+; the jofamo article calls the 4th entry, song $13, 'BGM 04'; only the international ROM requests song $13 outside
+; this screen and the hot-spot picker (RUN title, BGB, docs §16.27).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B02_6F16, Player_ShowMusicNumber, Snd_PlayFromList, Snd_Sfx1
 ; Reads: hKeysNew, hKeysNewRepeat, wPlayerMusic
