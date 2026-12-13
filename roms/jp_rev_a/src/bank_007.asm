@@ -8759,6 +8759,8 @@ Mode0D_State04_OptionB::
     call SlideOptB_ReadKeys                       ; $6EFF
     call SlideOptB_DrawArrow                      ; $6F02
     call SlideOptB_DrawValue                      ; $6F05
+
+    ; A, B or Up, each with its sound; any other key: nothing more this frame.
     ldh a, [hKeysNew]                             ; $6F08
     and PADF_A | PADF_B | PADF_UP                 ; $6F0A
     ret z                                         ; $6F0C
@@ -8779,6 +8781,9 @@ Mode0D_State04_OptionB::
     call nz, Snd_Sfx1                             ; $6F24
     pop af                                        ; $6F27
     push af                                       ; $6F28
+
+    ; A: the choice kept in `wPlayOptB`, the arrow pressed until its animation reaches frame 2 (B and Up keep
+    ; nothing).
     bit 0, a                                      ; $6F29
     jr z, jr_007_6f4c                             ; $6F2B
 
@@ -8798,6 +8803,7 @@ jr_007_6f3b:
     cp $02                                        ; $6F48
     jr nz, jr_007_6f3b                            ; $6F4A
 
+    ; The options slide back, 16 frames, the STAT split line following SCY ($63 - SCY).
 jr_007_6f4c:
     call Oam_ClearShadow                          ; $6F4C
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $6F4F
@@ -8819,6 +8825,7 @@ jr_007_6f54:
     dec b                                         ; $6F64
     jr nz, jr_007_6f54                            ; $6F65
 
+    ; B or Up: the options (state 2); A: the hub's two map strips back ($9840, $9A40), the hub (state 1).
     pop af                                        ; $6F67
     bit 0, a                                      ; $6F68
     jr nz, jr_007_6f72                            ; $6F6A

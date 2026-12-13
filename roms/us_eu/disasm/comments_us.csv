@@ -2100,6 +2100,10 @@ bank,addr,place,label,tag,text
 07,6E7F,header,SlideOptA_DrawArrow,C,"Slide-show option A: the arrow, at its position for the value."
 07,6EC6,header,SlideOptA_DrawValue,C,Slide-show option A: the value.
 07,6EE5,header,Mode0D_State04_OptionB,C,"Slide show state 4, option B: Left / Right choose random (0) or in order (1); as state 3, with Up for the way back and `wPlayOptB`; the scroll also moves the STAT split line with SCY."
+07,6EEE,step,Mode0D_State04_OptionB,C,"A, B or Up, each with its sound; any other key: nothing more this frame."
+07,6F0F,step,Mode0D_State04_OptionB,C,"A: the choice kept in `wPlayOptB`, the arrow pressed until its animation reaches frame 2 (B and Up keep nothing)."
+07,6F32,step,Mode0D_State04_OptionB,C,"The options slide back, 16 frames, the STAT split line following SCY ($63 - SCY)."
+07,6F4D,step,Mode0D_State04_OptionB,C,"B or Up: the options (state 2); A: the hub's two map strips back ($9840, $9A40), the hub (state 1)."
 07,6F7A,header,SlideOptB_ReadKeys,C,Slide-show option B: Left / Right toggle it.
 07,6F96,header,SlideOptB_DrawArrow,C,Slide-show option B: the arrow.
 07,6FDD,header,SlideOptB_DrawValue,C,Slide-show option B: the value.
