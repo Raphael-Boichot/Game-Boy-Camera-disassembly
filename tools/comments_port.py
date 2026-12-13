@@ -10,7 +10,7 @@ roms/hello_kitty/disasm/jp_counterparts_kitty.csv (relation same / near: the Kit
 one; `near` rows say so in the text); the step and trailing rows too for a `same` routine whose instructions are the same (basis
 code exact, or code masked without the rows that quote a 4-digit address). A backquoted name the build does not have loses its backquotes and gets "(Japanese ROM)".
 Writes roms/<folder>/disasm/comments_<tag>.csv (generated: edit the Japanese layer, or add rows after the generated ones in
-comments_<tag>_own.csv, which this tool appends unchanged).
+comments_<tag>_own.csv, which this tool appends unchanged; an own row replaces the carried row of the same bank, address and place).
 """
 import csv, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
@@ -68,7 +68,10 @@ else:
             if masked and re.search(r'\$[0-9A-Fa-f]{4}\b', s['text']): continue
             out.append([r['bank'].upper(), '%04X' % (int(s['addr'], 16) + delta), s['place'], r['name'], s['tag'], fix(s['text'])])
 own = os.path.join(D, 'disasm', 'comments_%s_own.csv' % tag)
-if os.path.exists(own): out += [x for x in csv.reader(open(own, encoding='utf-8'))][1:]
+if os.path.exists(own):          # an own row replaces a carried row at the same (bank, address, place): a build's routine that kept the Japanese name but changed (2026-12-13)
+    mine = [x for x in csv.reader(open(own, encoding='utf-8'))][1:]
+    keys = {(x[0].upper(), x[1].upper(), x[2]) for x in mine}
+    out = [x for x in out if (x[0].upper(), x[1].upper(), x[2]) not in keys] + mine
 w = csv.writer(open(OUT or os.path.join(D, 'disasm', 'comments_%s.csv' % tag), 'w', encoding='utf-8', newline=''), lineterminator='\n')
 w.writerow(['bank', 'addr', 'place', 'label', 'tag', 'text']); w.writerows(out)
 print('comments_port %s: %d rows (%d headers), own rows included' % (tag, len(out), sum(x[2] == 'header' for x in out)))

@@ -38,7 +38,7 @@ Access sites: 10,395 of 10,522 (98.8 %) pair through `port/code_map_gold.csv` wi
 | `PickCharacter_BlinkRows` | 2 |
 | `Photo_FindSlot_Far` | 1 |
 | `Shoot_DrawBrightnessMark` | 1 |
-| `Shoot_BrightnessMarkAddr` | 1 |
+| `Shoot_DrawContrastMark` | 1 |
 | `Mode20_State05_PlayDemo` | 1 |
 | `Kb_Page2_PressBirthDate` | 1 |
 | `Bank003_State21` | 1 |

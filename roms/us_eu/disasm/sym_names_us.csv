@@ -2389,7 +2389,7 @@ bank,addr,name,conf,note,source
 06,61da,Shoot_DrawOptionPanel,C,"L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:61D7
 06,6217,Shoot_RestoreViewScreen,C,tilemap 24:7960 back to the BG,port JP 06:6214
 06,6257,Shoot_DrawBrightnessMark,C,L3 same: the readers here (Mode14_State01_LiveView) are the readers of the same name in the Japanese listing,checked: checked4: port JP 06:6254; routine differs: 14 of 33 JP instructions not paired as same code
-06,6275,Shoot_BrightnessMarkAddr,C,from wCamContrastRow: (row - 1) x 200 + 16; called by Mode14_State01_LiveView; 18 of its 19 instructions are the Japanese ones (code_map same / operand),hand 2026-11-01 (L3 code / tables: listing and coverage read)
+06,6275,Shoot_DrawContrastMark,C,"draws the CONTRAST mark at X = ((row - 1) x 200 + 16) / 32 + $25 from wCamContrastRow (renamed from Shoot_BrightnessMarkAddr, owner 2026-12-13); called by Mode14_State01_LiveView; 18 of its 19 instructions are the Japanese ones (code_map same / operand)",hand 2026-11-01 (L3 code / tables: listing and coverage read)
 06,629a,Shoot_DrawVariantIcon,C,icon of the effect for variants >= 11,port JP 06:6296
 06,62c6,Shoot_DrawIconBits,C,"L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:62C2
 06,62d9,Shoot_DrawVariantIcon_Tbl62D9,C,"auto: 66 bytes, bytes; referenced by Shoot_DrawVariantIcon. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:62D5

@@ -37,7 +37,7 @@ Access sites: 10,395 of 10,521 (98.8 %) pair through `port/code_map_us.csv` with
 | `Mode1D_State06_LoadWaitScreen` | 2 |
 | `PickCharacter_BlinkRows` | 2 |
 | `Shoot_DrawBrightnessMark` | 1 |
-| `Shoot_BrightnessMarkAddr` | 1 |
+| `Shoot_DrawContrastMark` | 1 |
 | `Mode20_State05_PlayDemo` | 1 |
 | `Kb_Page2_PressBirthDate` | 1 |
 | `Bank003_State21` | 1 |

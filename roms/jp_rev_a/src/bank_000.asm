@@ -4295,7 +4295,7 @@ Prn_VBlankPoll::
 ; HL = A x L, unsigned 8 x 8 bits, by shift and add (unrolled over the 8 bits of A). Keeps BC.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_DrawTempoNeedle, DjSnd_ModulateSoundI, DjSnd_ModulateSoundII, EraseAnim_Particle,
-;     Mode1C_DrawDensityMarker, ResultScreen_ChoosePicture, Rng_Scaled, Shoot_DrawBrightnessMark
+;     Mode1C_DrawDensityMarker, ResultScreen_ChoosePicture, Rng_Scaled, Shoot_DrawLevelMarks
 ; ================================================================================================================
 ; C: HL = A * L (8x8 shift-add)
 Math_MulAL::

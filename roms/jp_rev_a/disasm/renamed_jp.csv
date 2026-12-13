@@ -2058,3 +2058,4 @@ bank,addr,old_name,new_name,old_conf,new_conf,reason
 06,5648,Compose_WriteTilePair,Compose_WriteLineSkipLine,C,C,"owner 2026-12-07 (commenting pass): writes one two-byte line and skips the next"
 06,5657,Compose_LoadHalf1,Compose_LoadFusionPreview2,C,C,"owner 2026-12-07 (commenting pass): picture 2 on the odd lines of the FUSION preview"
 06,568F,Compose_WriteTilePairB,Compose_WriteLineSkipLineB,C,C,"owner 2026-12-07 (commenting pass): the same code as Compose_WriteLineSkipLine, for picture 2"
+06,6254,Shoot_DrawBrightnessMark,Shoot_DrawLevelMarks,C,C,"owner 2026-12-13 (commenting pass): draws both marks of the live view, CONTRAST then BRIGHTNESS; the international build splits it"

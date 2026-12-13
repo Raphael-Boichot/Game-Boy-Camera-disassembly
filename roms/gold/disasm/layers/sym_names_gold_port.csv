@@ -2374,7 +2374,7 @@ bank,addr,name,conf,note,source
 06,6199,Shoot_DrawShotsLeft,C,photos left as digits,port JP 06:6196
 06,61da,Shoot_DrawOptionPanel,C,"L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:61D7
 06,6217,Shoot_RestoreViewScreen,C,tilemap 24:7960 back to the BG,port JP 06:6214
-06,6257,Shoot_DrawBrightnessMark,I,,port JP 06:6254; routine differs: 14 of 33 JP instructions not paired as same code
+06,6257,Shoot_DrawLevelMarks,I,,port JP 06:6254; routine differs: 14 of 33 JP instructions not paired as same code
 06,629a,Shoot_DrawVariantIcon,C,icon of the effect for variants >= 11,port JP 06:6296
 06,62c6,Shoot_DrawIconBits,C,"L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:62C2
 06,62d9,Shoot_DrawVariantIcon_Tbl62D9,C,"auto: 66 bytes, bytes; referenced by Shoot_DrawVariantIcon. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:62D5

@@ -5996,7 +5996,7 @@ Cam_SetGainContrast::
 ; once and the countdown (state 3). Select: the options page (state 4).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_FarStub_MainDispatch, Img_AndMaskTiles_Bank27, Shoot_BrightnessKeys, Shoot_CallVariantHandler,
-;     Shoot_ContrastKeys, Shoot_DrawBrightnessMark, Shoot_DrawBurstIcon, Shoot_DrawShotsLeft (+ 7 more)
+;     Shoot_ContrastKeys, Shoot_DrawBurstIcon, Shoot_DrawLevelMarks, Shoot_DrawShotsLeft (+ 7 more)
 ; Reads: hKeysNewSticky, hVblankCounter, wBurstCount, wCamA000Shadow, wCamBrightnessSetpoint, wPhotoCount,
 ;     wShootVariant, wShotsLeft (+ 1 more)
 ; Writes: hFarcallAArg, wTimerLastVbl, wTimerRunning
@@ -6040,7 +6040,7 @@ jr_006_5fe8:
 
     call Shoot_BrightnessKeys                     ; $5FEF
     call Shoot_ContrastKeys                       ; $5FF2
-    call Shoot_DrawBrightnessMark                 ; $5FF5
+    call Shoot_DrawLevelMarks                     ; $5FF5
     call Shoot_DrawVariantIcon                    ; $5FF8
     call Shoot_DrawBurstIcon                      ; $5FFB
     ld a, [wShootVariant]                         ; $5FFE
@@ -6387,15 +6387,17 @@ Shoot_RestoreViewScreen::
 
 
 ; ================================================================================================================
-; Shoot_DrawBrightnessMark
-; Live view: the brightness marker sprite, its position from the setpoint.
+; Shoot_DrawLevelMarks
+; Live view: the two marks. The CONTRAST mark, sprite list $35, at X = ((row - 1) x 200 + 16) / 32 + $25, Y $8A
+; (row = `wCamContrastRow`, 1-16); the BRIGHTNESS mark, sprite list $36, at X $92, Y = ((setpoint - 12) x 221 +
+; 256) / 512 + $25 (setpoint = `wCamBrightnessSetpoint`). The international build splits it in two (docs §16.38).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Math_MulAL, Oam_AddMeta_B01_5D47
 ; Reads: wCamBrightnessSetpoint, wCamContrastRow
 ; ================================================================================================================
 ; C
-Shoot_DrawBrightnessMark::
+Shoot_DrawLevelMarks::
     ld a, [wCamContrastRow]                       ; $6254
     dec a                                         ; $6257
     ld l, $c8                                     ; $6258

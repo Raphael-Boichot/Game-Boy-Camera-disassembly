@@ -2378,7 +2378,7 @@
 06:6196 Shoot_DrawShotsLeft
 06:61d7 Shoot_DrawOptionPanel
 06:6214 Shoot_RestoreViewScreen
-06:6254 Shoot_DrawBrightnessMark
+06:6254 Shoot_DrawLevelMarks
 06:6296 Shoot_DrawVariantIcon
 06:62c2 Shoot_DrawIconBits
 06:62d5 Shoot_DrawVariantIcon_Tbl62D5

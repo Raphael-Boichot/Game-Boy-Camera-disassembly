@@ -1079,7 +1079,7 @@ jp_bank,jp_addr,jp_name,jp_tag,bytes,instructions,kitty,hits,kind
 06,6196,Shoot_DrawShotsLeft,C,65,32,,0,
 06,61D7,Shoot_DrawOptionPanel,C,61,23,,0,
 06,6214,Shoot_RestoreViewScreen,C,64,24,,0,
-06,6254,Shoot_DrawBrightnessMark,C,66,33,,0,
+06,6254,Shoot_DrawLevelMarks,C,66,33,,0,
 06,6296,Shoot_DrawVariantIcon,C,44,26,,0,
 06,62C2,Shoot_DrawIconBits,C,19,14,,0,
 06,6317,Shoot_DrawBurstIcon,C,30,14,,0,

@@ -1850,7 +1850,7 @@ bank,addr,place,label,tag,text
 06,6196,header,Shoot_DrawShotsLeft,C,"Live view: the number of photos left, as digit tiles."
 06,61D7,header,Shoot_DrawOptionPanel,C,Live view: draws the option panel.
 06,6214,header,Shoot_RestoreViewScreen,C,Puts the live-view tile map (24:7960) back on the background after the options.
-06,6254,header,Shoot_DrawBrightnessMark,C,"Live view: the brightness marker sprite, its position from the setpoint."
+06,6254,header,Shoot_DrawLevelMarks,C,"Live view: the two marks. The CONTRAST mark, sprite list $35, at X = ((row - 1) x 200 + 16) / 32 + $25, Y $8A (row = `wCamContrastRow`, 1-16); the BRIGHTNESS mark, sprite list $36, at X $92, Y = ((setpoint - 12) x 221 + 256) / 512 + $25 (setpoint = `wCamBrightnessSetpoint`). The international build splits it in two (docs §16.38)."
 06,6296,header,Shoot_DrawVariantIcon,C,"Live view: the icon of the effect, for the variants >= 11."
 06,62C2,header,Shoot_DrawIconBits,C,Draws the icon pieces of the variant.
 06,6317,header,Shoot_DrawBurstIcon,C,Live view: the burst icon.
