@@ -34,6 +34,7 @@ The work is produced by AI (Claude), from reading the code and running it in emu
 <!-- CLAUDE-FIXME: from there to #contents, everything must now move to its own dedicated page -->
 <!-- one page for ROM layout, one page for ROM coverage, one page for unused content and trivias (can be a huge page), one page for screens reached in BGB. -->
 <!-- add these four new pages / entries to content section -->
+<!-- move what is relevant from the readme.md to the dedicated pages -->
 
 Two maps per ROM, each in one legend for every ROM: the layout map, what each byte is (code by function, data by kind; grey-blue is what is not analysed yet: it gives way to the colours as the work on a ROM lands), and the reachability map, what the runs reached (the colours of the Japanese map, `tools/reach_draw.py`). The layout maps are shown below, the reachability maps in each ROM's folder (linked at the top of each section).
 
