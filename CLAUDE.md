@@ -104,4 +104,4 @@ This file holds the rules and the layout. Numbers and findings live in `docs/` (
   (for example `disasm/comments_<rom>.csv`: label or address, place, text, tag) that `tools/make_source.py` merges into the generated source, carried to
   the other builds through the byte map where the bytes are equal (like the names), with checker rules. The `.asm` files stay generated: never comment
   them by hand (a rebuild erases it). The pass also checks the decoded texts and puts the names still tagged `?` or I to the owner.
-* Every open point of the docs was settled or closed by the owner on 2026-11-29; what the ROMs cannot tell is listed at the end of `ROADMAP.md`.
+* Every open point of the docs was settled or closed by the owner from 2026-11-23 to 2026-11-30 (the last verdicts: song `$32`, sfx4 `$05`); what the ROMs cannot tell is listed at the end of `ROADMAP.md`.
