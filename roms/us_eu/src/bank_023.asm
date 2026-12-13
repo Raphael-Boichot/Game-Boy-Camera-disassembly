@@ -116,9 +116,9 @@ Gfx_23_50C0_Mode16_State08_StartShoot::
 
 ; ================================================================================================================
 ; Gfx_23_5350_Mode16_State08_StartShoot
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
-; Mode16_State08_StartShoot .; read in the organic runs of the core emulator ; L3 same: the readers here
-; (Mode16_State08_StartShoot) are the readers of the same name in the Japanese listing.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles for SHUTTERBUG's start of a
+; shot (mode $16 state 8): 320 bytes to $8600 (`Mode16_State08_StartShoot`); the same reader as the Japanese block
+; of this name.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -189,10 +189,9 @@ Map_23_5CC0_Mode0E_ExchangeAlt_Unref::
 
 ; ================================================================================================================
 ; Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
-; Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the
-; nearby ld bc.; L3 same: the readers here (Mode1A_State09_ChangeOrDeleteDialog) are the readers of the same name
-; in the Japanese listing.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the hot-spot editor's
+; change-or-delete dialog (mode $1A state 9): 1,024 bytes to $8B00 (`Mode1A_State09_ChangeOrDeleteDialog`); drawn
+; from the bytes, DELETE, YES and NO among them.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

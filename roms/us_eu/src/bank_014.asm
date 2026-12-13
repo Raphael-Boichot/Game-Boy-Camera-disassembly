@@ -367,8 +367,8 @@ Gfx_14_7E30_Mode10_State02_Setup::
 
 ; ================================================================================================================
 ; Gfx_14_7F00_Mode10_State02_Setup
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
-; Mode10_State02_Setup.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of PAINT (mode $10): 160
+; bytes to $8500 (`Mode10_State02_Setup`); I, read from the tiles: the pen tips and the cursor.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

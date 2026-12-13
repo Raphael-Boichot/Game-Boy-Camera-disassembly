@@ -10586,8 +10586,9 @@ Shoot_PlayShutterSound::
 
 ; ================================================================================================================
 ; Shoot_PlayShutterSound_Tbl7849
-; Game Boy Camera Gold, code not carried from the Japanese layer: Auto: 8 bytes, bytes; referenced by
-; Shoot_PlayShutterSound.; C: the 8 bytes of the Japanese type row are equal here (the change is after the block).
+; Game Boy Camera Gold, code not carried from the Japanese layer: The four shutter sounds of the options
+; (`wShutterSound` 0-3), each a (sound, channel) pair: SFX1 shutter 1, SFX3 shutter 2, SFX3 shutter 3, SFX4
+; shutter 4; read by `Shoot_PlayShutterSound`. The 8 bytes are the Japanese ones (the change is after the block).
 ; -- cross-references, generated from the code --
 ; Address taken by: Shoot_PlayShutterSound
 ; ================================================================================================================

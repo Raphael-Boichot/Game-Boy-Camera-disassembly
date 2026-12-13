@@ -14645,9 +14645,9 @@ jr_005_7f44:
 
 ; ================================================================================================================
 ; Ball_PickGfxBank_Tbl7F4E
-; Game Boy Camera Gold, code not carried from the Japanese layer: Auto: 3 bytes, bytes; referenced by
-; Ball_PickGfxBank.; L3 owner: named after its reader Ball_PickGfxBank, which reads it here; bytes equal to us_eu
-; 05:7F4E.
+; Game Boy Camera Gold, code not carried from the Japanese layer: 3 bytes, $00 $07 $08: the value
+; `Ball_PickGfxBank` returns for index 0, 1 or 2 (the index is `wPickCharacter`, or `wPickGfxToggle` for character
+; 2 when no Game Face is stored).
 ; -- cross-references, generated from the code --
 ; Address taken by: Ball_PickGfxBank
 ; ================================================================================================================

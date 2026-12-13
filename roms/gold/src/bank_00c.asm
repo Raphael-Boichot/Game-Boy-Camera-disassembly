@@ -474,10 +474,9 @@ Gfx_0C_6C30_Mode12_State1D_SortDialogOpen::
 
 ; ================================================================================================================
 ; Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen
-; Game Boy Camera Gold, code not carried from the Japanese layer: Far pointer loaded by
-; Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 656 from the nearby ld
-; bc.; C: the bytes changed but Mode12_State1D_SortDialogOpen reads them in this build (coverage call site or
-; loader layer): the name says who loads the block, which holds.
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of the animation editor's SORT popup (mode
+; $12 state $1D): 656 bytes to $8570 (`Mode12_State1D_SortDialogOpen`); drawn from the bytes, the words CANCEL,
+; Normal and Shuffle. The bytes differ from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

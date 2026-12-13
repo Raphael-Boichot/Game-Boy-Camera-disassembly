@@ -285,10 +285,9 @@ Gfx_17_4B90_Mode0E_State04_PickDone::
 
 ; ================================================================================================================
 ; Gfx_17_4BE0_Shoot_DrawTimerMinutes
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
-; Shoot_DrawTimerMinutes (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 16 from the nearby ld bc.;
-; read in the organic runs of the core emulator ; C: the bytes changed but Shoot_DrawTimerMinutes reads them in
-; this build (coverage call site or loader layer): the name says who loads the block, which holds.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: One tile to $8A90
+; (`Shoot_DrawTimerMinutes`): the unit of the timer's minutes, drawn from the bytes an 'm'. The bytes differ from
+; the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -330,8 +329,9 @@ Gfx_17_5000_Mode14_State04_OptionsPage::
 
 ; ================================================================================================================
 ; Gfx_17_5200_Mode14_State04_OptionsPage
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
-; Mode14_State04_OptionsPage (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the SHOOT option cross
+; (mode $14 state 4: flip / palette / dither / shutter): 512 bytes to $8D00, copied twice by
+; `Mode14_State04_OptionsPage`.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

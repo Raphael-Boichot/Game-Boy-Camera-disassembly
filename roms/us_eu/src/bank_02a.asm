@@ -540,8 +540,9 @@ Font_2A_5898_Glyphs_Colon_Tilde_Quote::
 
 ; ================================================================================================================
 ; Gfx_2A_58C2_Kb_LoadGlyphList
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles: BGB, menu walk node U11
-; (tools/jp/guide_nodes.py, intl ROM): its first 16 bytes are in VRAM tile data; read by Kb_LoadGlyphList.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Part of the glyph font that
+; `Kb_LoadGlyphList` copies: no copy starts here, but its first 16 bytes were seen in VRAM in BGB (menu walk node
+; U11, `tools/jp/guide_nodes.py`).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

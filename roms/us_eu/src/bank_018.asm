@@ -292,10 +292,9 @@ Gfx_18_7E80_Mode0F_State05_ConfirmInit::
 
 ; ================================================================================================================
 ; Gfx_18_7F60_Mode1C_State02_ShowPrintScreen
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
-; Mode1C_State02_ShowPrintScreen, Mode1C_DrawPrintScreen .; C: the bytes changed but
-; Mode1C_State02_ShowPrintScreen reads them in this build (coverage call site or loader layer): the name says who
-; loads the block, which holds.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: 80 bytes (5 tiles) to $8F00 for
+; the print screen of PRINT (mode $1C: `Mode1C_State02_ShowPrintScreen`, again `Mode1C_DrawPrintScreen`). The
+; bytes differ from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

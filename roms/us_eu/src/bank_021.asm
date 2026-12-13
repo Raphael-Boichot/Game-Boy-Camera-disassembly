@@ -179,9 +179,9 @@ Gfx_21_5790_CommentCard_DrawCopyBadge_Far::
 
 ; ================================================================================================================
 ; Gfx_21_5870_CommentCard_DrawCopyBadge_Far
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
-; CommentCard_DrawCopyBadge_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 224 from the nearby ld
-; bc.; C from the code: badge tiles loaded by CommentCard_DrawCopyBadge_Far (09:4755).
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: 224 bytes to $92B0
+; (`CommentCard_DrawCopyBadge_Far`, 09:4755: the copy badge of the comment card); `Parlor_PageTbl` points into it
+; too (+ $190).
 ; -- cross-references, generated from the code --
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
@@ -273,11 +273,10 @@ Gfx_21_6566_Parlor_Page2::
 
 ; ================================================================================================================
 ; Gfx_21_65C0_SaveDialog_Substate0_Init
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Far pointer loaded by
-; SaveDialog_Substate0_Init (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264 from the nearby ld bc
-; | also inside record 2 of page 2 of Parlor_PageTbl (21:6200 +$0800 -> $8800, C).; C: the bytes changed but
-; SaveDialog_Substate0_Init reads them in this build (coverage call site or loader layer): the name says who loads
-; the block, which holds.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the SAVE? dialog: 1,264
+; bytes to $8B00 (`SaveDialog_Substate0_Init`); drawn from the bytes, SAVE? with circled-A YES and circled-B NO.
+; Also inside record 2 of page 2 of `Parlor_PageTbl` (21:6200 + $0800 -> $8800). The bytes differ from the
+; Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -369,10 +368,9 @@ Gfx_21_65C0_SaveDialog_Substate0_Init::
 
 ; ================================================================================================================
 ; Gfx_21_6AC7_Unref
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tile data with no direct pointer
-; in the code (unreferenced); classified from its content - see sym_unconclusive. Owner (review page, 2026-10-13):
-; graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never loaded; that something is never
-; used rests on the absence of evidence (the Japanese convention). (I)
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tile data that no code points to
+; directly. Evidence I (2026-11-02): the name says it is unused / never loaded; that something is never used rests
+; on the absence of evidence (the Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

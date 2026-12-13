@@ -98,7 +98,8 @@ Gfx_1D_4F00_ResultPic3_Equator_Tune2A::
 
 ; ================================================================================================================
 ; Gfx_1D_5D00_Mode20_State02_GameSetup
-; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by Mode20_State02_GameSetup.
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of BALL (mode $20): 3,456 bytes to $8000
+; (`Mode20_State02_GameSetup`); `Parlor_PageTbl` points into it too (+ $E00).
 ; -- cross-references, generated from the code --
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================

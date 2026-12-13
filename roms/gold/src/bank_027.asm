@@ -671,9 +671,9 @@ Map_27_7D84_Mode12_State1A_ClearDialogOpen::
 
 ; ================================================================================================================
 ; Map_27_7DB0_Mode1F_State08_EditPagesSetup
-; Game Boy Camera Gold, code not carried from the Japanese layer: Copied to VRAM/WRAM by
-; Mode1F_State08_EditPagesSetup .; read in the organic runs of the core emulator ; C: the 192 bytes of the
-; Japanese type row are equal here (the change is after the block).
+; Game Boy Camera Gold, code not carried from the Japanese layer: The page tabs of the D.J. edit pages: 192 bytes
+; (6 map rows) to the window map $9C00 (`Mode1F_State08_EditPagesSetup`). The 192 bytes are the Japanese ones (the
+; change is after the block).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

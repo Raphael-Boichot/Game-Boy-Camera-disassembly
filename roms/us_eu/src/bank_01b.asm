@@ -35,8 +35,8 @@ Gfx_1B_4800_Mode1C_State08_PrintJob::
 
 ; ================================================================================================================
 ; Gfx_1B_5000_CommentEditor_Sub0_Init
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
-; CommentEditor_Sub0_Init.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: 48 bytes (3 tiles) to $8000 for
+; the comment editor (`CommentEditor_Sub0_Init`).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -104,10 +104,9 @@ Gfx_1B_6E80_Run_DrawTimerDigitB::
 
 ; ================================================================================================================
 ; Gfx_1B_6FC0_Mode21_State05_ReadySteadyGo
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
-; Mode21_State05_ReadySteadyGo .; read in the organic runs of the core emulator ; C: the bytes changed but
-; Mode21_State05_ReadySteadyGo reads them in this build (coverage call site or loader layer): the name says who
-; loads the block, which holds.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of RUN! RUN! RUN!'s start
+; signal (mode $21 state 5): 160 bytes to $81A0 (`Mode21_State05_ReadySteadyGo`). The bytes differ from the
+; Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -145,9 +144,9 @@ Gfx_1B_7100_Mode1D_State06_LoadWaitScreen::
 
 ; ================================================================================================================
 ; Gfx_1B_7900_Mode1D_State06_LoadWaitScreen
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
-; Mode1D_State06_LoadWaitScreen .; C: the bytes changed but Mode1D_State06_LoadWaitScreen reads them in this build
-; (coverage call site or loader layer): the name says who loads the block, which holds.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the print job's waiting
+; screen (mode $1D state 6, the TV with dancing figures): 1,616 bytes to $8800 (`Mode1D_State06_LoadWaitScreen`);
+; drawn from the bytes, the word 'printing' among them. The bytes differ from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

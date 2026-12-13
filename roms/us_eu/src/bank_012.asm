@@ -215,9 +215,9 @@ Gfx_12_7000_Mode03_State00_Init::
 
 ; ================================================================================================================
 ; Gfx_12_7800_Mode03_State00_Init
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Copied to VRAM/WRAM by
-; Mode03_State00_Init .; C: the bytes changed but Mode03_State00_Init reads them in this build (coverage call site
-; or loader layer): the name says who loads the block, which holds.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the HOT-SPOT / COMPOSE
+; menu (mode $03, Mario in a kart in this build): 1,920 bytes to $8800 (`Mode03_State00_Init`). The bytes differ
+; from the Japanese ones, whose screen has another picture (docs §16.2).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

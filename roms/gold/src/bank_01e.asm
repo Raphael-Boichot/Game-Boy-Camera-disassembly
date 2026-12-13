@@ -223,10 +223,9 @@ Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka::
 
 ; ================================================================================================================
 ; Gfx_1E_7800_SaveDialog_Substate3_ExitInit
-; Game Boy Camera Gold, code not carried from the Japanese layer: Far pointer loaded by
-; SaveDialog_Substate3_ExitInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264 from the nearby ld
-; bc.; C: the bytes changed but SaveDialog_Substate3_ExitInit reads them in this build (coverage call site or
-; loader layer): the name says who loads the block, which holds.
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of the EXIT? dialog: 1,264 bytes to $8B00
+; (`SaveDialog_Substate3_ExitInit`); drawn from the bytes, EXIT? with circled-A YES and circled-B NO. The bytes
+; differ from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -330,10 +329,10 @@ Gfx_1E_7CF0_ResultScreen_Substate0_Init::
 
 ; ================================================================================================================
 ; Gfx_1E_7D00_Unref
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tile data with no direct pointer in the code
-; (unreferenced); classified from its content - see sym_unconclusive. Owner (review page, 2026-10-13): graphic, by
-; eye.; evidence I (2026-11-02): the name says it is unused / never loaded; that something is never used rests on
-; the absence of evidence (the Japanese convention). (I)
+; Game Boy Camera Gold, code not carried from the Japanese layer: Tile data that no code points to directly. Drawn
+; from the bytes: the tops of a circled A and a circled B, and two other round glyphs. Evidence I (2026-11-02):
+; the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the
+; Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
