@@ -6047,6 +6047,9 @@ jr_006_5fd7:
     bit 0, [hl]                                   ; $5FDA
     jr nz, jr_006_5fd7                            ; $5FDC
 
+    ; International build: during a panorama ($13 / $14) once its first shot is taken (`wBurstCount` nonzero), the
+    ; BRIGHTNESS keys and mark are skipped; CONTRAST stays adjustable. The Japanese build reads both key pairs and
+    ; draws both marks on every frame.
     ld a, [wShootVariant]                         ; $5FDE
     cp $13                                        ; $5FE1
     jr c, jr_006_5fef                             ; $5FE3
@@ -6440,9 +6443,11 @@ Shoot_DrawBrightnessMark::
 
 ; ================================================================================================================
 ; Shoot_BrightnessMarkAddr
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: From wCamContrastRow: (row - 1) x
-; 200 + 16; called by Mode14_State01_LiveView; 18 of its 19 instructions are the Japanese ones (code_map same /
-; operand).
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Live view: draws the CONTRAST
+; mark, sprite list $35 at X = ((row - 1) x 200 + 16) / 32 + $25, Y $8A (row = `wCamContrastRow`, 1-16). It is the
+; first half of the Japanese routine that draws both marks; this build split it off so that
+; `Mode14_State01_LiveView` can skip the BRIGHTNESS half (`Shoot_DrawBrightnessMark` here) during a panorama while
+; the CONTRAST mark stays. 18 of its 19 instructions are the Japanese ones (code_map same / operand).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Math_MulAL, Oam_AddMeta_B01_5D2B

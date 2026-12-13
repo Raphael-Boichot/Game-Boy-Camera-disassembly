@@ -1670,7 +1670,8 @@ jr_000_05a4:
 ; Game Boy Camera Gold, code not carried from the Japanese layer: Banked copy to VRAM, 4 bytes per HBlank, BC
 ; bytes: HL < $8000 maps the ROM bank A (restored at the end), HL >= $8000 writes A to the SRAM bank register
 ; $4000; waits with Vram_WaitHBlankInBand and pads every 4-byte burst with NOPs; a 2-byte tail. New in this build
-; (no JP counterpart); called by the animation editor in bank 03 (wPhotoImage, 16 bytes).
+; (no JP counterpart); called by the animation editor in bank 03 (wPhotoImage, 16 bytes). Only a length that is a
+; multiple of 4, or one with a remainder of exactly 2, is copied whole: a remainder of 1 or 3 bytes is left out.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_CopyTile, HotSpot_CopyTileFrom, HotSpot_MoveTileInVram, HotSpotFx_02_FadeThroughBlack,
 ;     HotSpotFx_03_Negative, HotSpotFx_04_WhiteFlash, HotSpotFx_07_Wave, HotSpotFx_08_to_0F_PageFlip (+ 1 more)
@@ -1682,6 +1683,8 @@ jr_000_05a4:
 ; $8000 writes A to the SRAM bank register $4000; waits with Vram_WaitHBlankInBand and pads every 4-byte burst with
 ; NOPs; a 2-byte tail. New in this build (no JP counterpart); called by the ...
 Vram_CopyFromBank4_Padded::
+    ; HL below $8000: the ROM bank A mapped, the old one kept for the end (carry set); from $8000: A to the SRAM bank
+    ; register (carry clear).
     bit 7, h                                      ; $05A9
     jr nz, jr_000_05bc                            ; $05AB
 
@@ -1698,6 +1701,7 @@ jr_000_05bc:
     ld [rRAMB], a                                 ; $05BC
     and a                                         ; $05BF
 
+    ; One HBlank, then each 4-byte burst inside the screen band (`Vram_WaitHBlankInBand`) at mode 0, padded with NOPs.
 jr_000_05c0:
     push af                                       ; $05C0
     call Vram_WaitHBlank                          ; $05C1
@@ -1742,6 +1746,9 @@ jr_000_05c7:
     nop                                           ; $05EA
     nop                                           ; $05EB
     nop                                           ; $05EC
+
+    ; 4 bytes or more left: the next burst. A remainder of 2 goes to the tail; 0, 1 or 3: done, the ROM bank restored
+    ; when one was mapped.
     ld a, b                                       ; $05ED
     and a                                         ; $05EE
     jr nz, jr_000_05c4                            ; $05EF
@@ -1762,6 +1769,7 @@ jr_000_05c7:
     ret                                           ; $0602
 
 
+    ; The tail: two bytes in the next line's HBlank, then the same restore.
 jr_000_0603:
     call Vram_WaitHBlankLine                      ; $0603
 
@@ -4793,6 +4801,7 @@ jr_000_1138:
 ; C: adds wPerfStepIncrement to the play steps of sound 1, sound 2 and noise, wrapping each at its loop length
 ; (wLoopLengths, wNoiseGateLoop); new in this build, called from DjSnd_Tick; code read
 DjSnd_AdvancePlaySteps::
+    ; Each channel's play step + `wPerfStepIncrement` (SOUND I, SOUND II, NOISE).
     ld hl, wPerfStepIncrement                     ; $1144
     ld a, [wSound1PlayStep]                       ; $1147
     add [hl]                                      ; $114A
@@ -4803,6 +4812,8 @@ DjSnd_AdvancePlaySteps::
     ld a, [wNoisePlayStep]                        ; $1155
     add [hl]                                      ; $1158
     ld [wNoisePlayStep], a                        ; $1159
+
+    ; Below 0 (a negative increment): the loop's last step (length - 1).
     ld a, [wSound1PlayStep]                       ; $115C
     bit 7, a                                      ; $115F
     jr z, jr_000_116a                             ; $1161
@@ -4829,6 +4840,7 @@ jr_000_1178:
     dec a                                         ; $1182
     ld [wNoisePlayStep], a                        ; $1183
 
+    ; At or past the loop length: step 0.
 jr_000_1186:
     ld a, [wSound1PlayStep]                       ; $1186
     ld hl, wLoopLengths                           ; $1189

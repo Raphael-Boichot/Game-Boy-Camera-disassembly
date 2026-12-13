@@ -2910,7 +2910,7 @@ Credits_PageA_FadeIn::
 ; Mode08_State14_CreditsSheriffHelp
 ; Game Boy Camera (international ROM), code not carried from the Japanese layer: Credits state $14, new in this
 ; build (the Japanese table has 25 states, this one 26): the first scene of Nintendo's arcade game Sheriff,
-; "HELP!" (the cowboy on his horse, the captive and the bandit), maps 27:5370-5730; BGB 2026-10-31 . TCRF Regional
+; "HELP!" (the cowboy on his horse, the captive and the bandit), maps 27:5370-5730; BGB 2026-10-31. TCRF Regional
 ; Differences: the credits intro was changed to scenes from Sheriff.
 ; -- cross-references, generated from the code --
 ; Calls: Credits_PageB_FadeIn, Credits_PageB_FadeOut, Vram_CopyFromBank
@@ -2923,10 +2923,13 @@ Credits_PageA_FadeIn::
 ; Nintendo's arcade game Sheriff, "HELP!" (the cowboy on his horse, the captive and the bandit), maps 27:5370-5730;
 ; BGB 2026-10-31 (roms/jp_rev_a/experiments/credits_intl/, 540 frames after A on ...
 Mode08_State14_CreditsSheriffHelp::
+    ; B: the credits end.
     ldh a, [hKeysNew]                             ; $4E9F
     bit PADB_B, a                                 ; $4EA1
     jp nz, Mode08_CreditsAbort                    ; $4EA3
 
+    ; The scene's two animations: every 32 frames rows 4-5 ($9880) switch between the strips 27:5370 and 27:5530;
+    ; every 16 frames rows 12-13 ($9980) between 27:5470 and 27:5570.
     ldh a, [hFrameCounter]                        ; $4EA6
     ld b, a                                       ; $4EA8
     and $1f                                       ; $4EA9
@@ -2955,6 +2958,7 @@ jr_009_4ecf:
 jr_009_4ee8:
     farcopy Vram_CopyFromBank, Map_27_5570_Mode08_State14_CreditsSheriffHelp, $9980, $0040 ; $4EE8
 
+    ; A seconds counter (60 frames each); after 4 seconds
 jr_009_4ef6:
     ld hl, wCredFrameTimer                        ; $4EF6
     ld a, [wCredSubDivider]                       ; $4EF9
@@ -2971,6 +2975,8 @@ jr_009_4f03:
     cp $04                                        ; $4F07
     ret c                                         ; $4F09
 
+    ; Fade out, scroll and counters reset, the next scene's map (27:55B0 in six strips, 27:5730 below), fade in, the
+    ; next state.
     call Credits_PageB_FadeOut                    ; $4F0A
     ld a, LCDCF_ON | LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4F0D
     ldh [hLcdcShadow], a                          ; $4F0F
@@ -3165,9 +3171,10 @@ jr_009_5014:
 
 ; ================================================================================================================
 ; Credits_PageB_RowValue
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: From B: (~(B >> 3) + 10) nibble-
-; swapped into a row offset, then copies one 32-byte row of the map 27:55D0 to $9840 + offset; called by
-; Mode08_State15_CreditsSheriffBonus (the Japanese state $14 routine at its new place).
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: Row r = 9 - B / 8 (B from the
+; caller): copies row r + 1 of the map at 27:55D0 (`Map_27_55D0_Credits_PageB_RowValue`) to the screen's row r + 2
+; ($9840 + 32 r), so each 8 more in B draws the row above; called by Mode08_State15_CreditsSheriffBonus (the
+; Japanese state $14 routine at its new place).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State15_CreditsSheriffBonus
 ; Calls: Vram_CopyFromBank
@@ -5865,7 +5872,7 @@ Kb_Page0_Press_GlyphSetB::
 
 ; ================================================================================================================
 ; Kb_Page0_Press_GlyphSetSelect
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: WKbPage = 0 ->
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: `wKbPage` = 0 ->
 ; Kb_Page0_Press_GlyphSetB, else Kb_Page0_Press_GlyphSetA; new in this build.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page0_Press
@@ -6750,7 +6757,7 @@ jr_009_6149:
 ; ================================================================================================================
 ; PickCharacter_BlinkRows
 ; Game Boy Camera (international ROM), code not carried from the Japanese layer: Every 32 frames copies one of two
-; 4-row strips of bank $27 (27:5130 / 27:52B0) to $98C0: the blinking line of the RUN! RUN! RUN! character picker
+; 2-row strips of bank $27 (27:5130 / 27:52B0) to $98C0: the blinking line of the RUN! RUN! RUN! character picker
 ; (mode $21); new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State01_PickCharacter
@@ -9844,9 +9851,9 @@ Run_DrawConfettiSprite_AnimTbl70CC::
 
 ; ================================================================================================================
 ; Run_DrawPickedCharacter
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: WPickCharacter21 x 2 indexes the
-; word table 09:710B (position), then Run_DrawMeta with Run_DrawPickCharacterSprite_Tbl7111 and wRunPickPose; new
-; in this build.
+; Game Boy Camera (international ROM), code not carried from the Japanese layer: `wPickCharacter21` x 2 indexes
+; the word table 09:710B (position), then Run_DrawMeta with `Run_DrawPickedCharacter_Tbl7111` and wRunPickPose;
+; new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State01_PickCharacter
 ; Calls: Run_DrawMeta
