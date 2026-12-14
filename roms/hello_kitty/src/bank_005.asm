@@ -88,7 +88,11 @@ jr_005_4050:
 
 ; ================================================================================================================
 ; Mode00_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $00 (word 0 of Mode00_StateTable).
+; Hello Kitty Pocket Camera: Power-on (mode $00): two far calls, the LCD idle and set up, the music, the Super
+; Game Boy screen unfrozen, two frames; then by the keys held (roms/hello_kitty/README.md, Boot conditions): every
+; key but B, the quick factory check (mode $0D state 0); all eight keys, the factory calibration (mode $0D state
+; 3); SELECT + START with `wBoot_D895` 0, the erase-all question (state 1); otherwise the copyright notice (state
+; 4).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Lcd_Off, Lcd_SetupInline, ModeState_Set, Serial_SetFarCallback, Stat_SetIdle
 ; Reads: wBoot_D895, wKeysHeld
@@ -125,6 +129,8 @@ Mode00_State00::
     rst Rst08_WaitVBlank                          ; $408E
     rst Rst08_WaitVBlank                          ; $408F
     ld a, [wKeysHeld]                             ; $4090
+
+    ; Every key but B: the quick factory check.
     cp PADF_A | PADF_SELECT | PADF_START | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $4093
     jr nz, jr_005_409f                            ; $4095
 
@@ -136,6 +142,8 @@ Mode00_State00::
 
 jr_005_409f:
     ld a, [wKeysHeld]                             ; $409F
+
+    ; All eight keys: the factory calibration.
     cp PADF_A | PADF_B | PADF_SELECT | PADF_START | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $40A2
     jr nz, jr_005_40ae                            ; $40A4
 
@@ -151,6 +159,8 @@ jr_005_40ae:
     jr nz, jr_005_40c3                            ; $40B2
 
     ld a, [wKeysHeld]                             ; $40B4
+
+    ; SELECT + START: the erase-all question.
     cp PADF_SELECT | PADF_START                   ; $40B7
     jr nz, jr_005_40c3                            ; $40B9
 
@@ -170,7 +180,8 @@ jr_005_40c3:
 
 ; ================================================================================================================
 ; Mode00_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $00 (word 1 of Mode00_StateTable).
+; Hello Kitty Pocket Camera: The erase-all question (also after the factory screens): two far copies, the LCD, the
+; music; a fade in to state 2.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Serial_SetFarCallback
 ; Writes: wSndMusicReq
@@ -216,7 +227,8 @@ Mode00_State01::
 
 ; ================================================================================================================
 ; Mode00_State02
-; Hello Kitty Pocket Camera: Handler of state $02 of mode $00 (word 2 of Mode00_StateTable).
+; Hello Kitty Pocket Camera: The erase-all answer: A, a sound and the whole save formatted (`Sram_Format`); B, a
+; sound; both go on to the copyright notice (state 4).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call
 ; Reads: wKeysNew
@@ -264,7 +276,12 @@ jr_005_414b:
 
 ; ================================================================================================================
 ; Mode00_State03
-; Hello Kitty Pocket Camera: Handler of state $03 of mode $00 (word 3 of Mode00_StateTable).
+; Hello Kitty Pocket Camera: The save check (called by state 5): each of the 30 photo records verified and
+; rewritten if bad (`Sram_VerifyPhotoInfo`, `Sram_WritePhotoInfo`), then the album vector, the ID card and the
+; counters' magic, each formatted when bad; the counters loaded; without a name card (`wNameCardMade` 0) the card
+; photos and the ID card cleared; the vector, the photo count and the ID card loaded; a bad calibration
+; (`Cam_Calib_ValidityCheck_Far`) goes to the factory calibration (mode $0D state 3), otherwise the camera is set
+; up (`Cam_LiveInit_Far`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode00_State05
 ; Calls: Fade_GoTo, Far_Call, Far_CallKeepA
@@ -375,7 +392,8 @@ jr_005_41ed:
 
 ; ================================================================================================================
 ; Mode00_State04
-; Hello Kitty Pocket Camera: Handler of state $04 of mode $00 (word 4 of Mode00_StateTable).
+; Hello Kitty Pocket Camera: The copyright notice: two far copies, the LCD, the remembered menu cursors cleared
+; (`wMode01_State02_D8F5` to `wMode0B_State02_D8F9`), the music; a fade in to state 5.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Serial_SetFarCallback
 ; Writes: wMode01_State02_D8F5, wMode01_State05_D8F6, wMode03_State02_D8F7, wMode04_State01_D8F8,
@@ -428,7 +446,9 @@ Mode00_State04::
 
 ; ================================================================================================================
 ; Mode00_State05
-; Hello Kitty Pocket Camera: Handler of state $05 of mode $00 (word 5 of Mode00_StateTable).
+; Hello Kitty Pocket Camera: The copyright notice shown: a random number, the save check (`Mode00_State03`), then
+; a fade to the title (state 6). The test of A / START that follows has no branch: the fade starts whatever the
+; keys.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Mode00_State03, Rng_Next
 ; Reads: wKeysNew
@@ -449,7 +469,7 @@ Mode00_State05::
 
 ; ================================================================================================================
 ; Mode00_State06
-; Hello Kitty Pocket Camera: Handler of state $06 of mode $00 (word 6 of Mode00_StateTable).
+; Hello Kitty Pocket Camera: The title screen: two far copies, the LCD, the title music; a fade in to state 7.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Serial_SetFarCallback
 ; Writes: wSndMusicReq
@@ -499,7 +519,8 @@ Mode00_State06::
 
 ; ================================================================================================================
 ; Mode00_State07
-; Hello Kitty Pocket Camera: Handler of state $07 of mode $00 (word 7 of Mode00_StateTable).
+; Hello Kitty Pocket Camera: After the fade: one of five pictures at random (`Rng_Scaled` of 5: $A0 bytes of
+; 1B:6900 + picture x $100 to $8300), the title map (2E:7C80, $1C0 bytes to $9880), eleven objects; state 8.
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set, Object_CreateWithParam, Rng_Next, Rng_Scaled, Vram_CopyHBlankFar
 ; Reads: wFadeRunning
@@ -581,7 +602,8 @@ Jump_005_4357:
 
 ; ================================================================================================================
 ; Mode00_State08
-; Hello Kitty Pocket Camera: Handler of state $08 of mode $00 (word 8 of Mode00_StateTable).
+; Hello Kitty Pocket Camera: The title: a random number each frame; when the objects set bit 2 of the choice flag
+; (A), the main menu (mode $01 state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Rng_Next
 ; Reads: wMode07_StateTable_D8E0
@@ -643,7 +665,9 @@ Mode00_StateTable::
 
 ; ================================================================================================================
 ; Mode0D_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $0D (word 0 of Mode0D_StateTable).
+; Hello Kitty Pocket Camera: The quick factory check (every key but B at power-on; mode $0D): two far copies; four
+; bytes of SRAM bank 2 ($AFF0, $AFF1, $AFFC, $AFFD) printed in hexadecimal; the LCD, the music; a fade in to state
+; 1 (PLEASE WAIT).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, FactoryCheck_PutHexByte, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline,
 ;     Serial_SetFarCallback
@@ -742,7 +766,9 @@ FactoryCheck_PutHexDigit::
 
 ; ================================================================================================================
 ; Mode0D_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $0D (word 1 of Mode0D_StateTable).
+; Hello Kitty Pocket Camera: Measures the sensor (`Cam_CalibSanityCheck_Measure_Far`) and prints the values in
+; hexadecimal (two bytes of `wCamCalibVector`, then the measures); a pass shows the OK row (31:6C30), a failure
+; the NG row (31:6C50), each with its tune; state 2.
 ; -- cross-references, generated from the code --
 ; Calls: FactoryCheck_PutHexByteVram, FactoryCheck_PutHexDigitVram, Far_Call, Vram_CopyHBlankFar
 ; Reads: hCalibSanityPassFlag, hDiff2, hDiffOrValue, hPrevOrSign, hScratchD, wCamCalibVector
@@ -838,7 +864,7 @@ FactoryCheck_PutHexDigitVram::
 
 ; ================================================================================================================
 ; Mode0D_State02
-; Hello Kitty Pocket Camera: Handler of state $02 of mode $0D (word 2 of Mode0D_StateTable).
+; Hello Kitty Pocket Camera: The check's result: A goes to the erase-all question (mode $00 state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -863,7 +889,8 @@ jr_005_44a1:
 
 ; ================================================================================================================
 ; Mode0D_State03
-; Hello Kitty Pocket Camera: Handler of state $03 of mode $0D (word 3 of Mode0D_StateTable).
+; Hello Kitty Pocket Camera: The factory calibration (all eight keys at power-on, or a bad calibration found by
+; the save check): two far copies, the LCD; a fade in to state 4 (PLEASE WAIT), the music.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Serial_SetFarCallback
 ; Writes: wSndMusicReq
@@ -909,7 +936,8 @@ Mode0D_State03::
 
 ; ================================================================================================================
 ; Mode0D_State04
-; Hello Kitty Pocket Camera: Handler of state $04 of mode $0D (word 4 of Mode0D_StateTable).
+; Hello Kitty Pocket Camera: Runs the full calibration (`Cam_FullCalibration_Far`), then the END row (31:7380 to
+; $9900) and its tune; state 5.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Vram_CopyHBlankFar
 ; Writes: hState, wSndMusicReq
@@ -937,7 +965,7 @@ Mode0D_State04::
 
 ; ================================================================================================================
 ; Mode0D_State05
-; Hello Kitty Pocket Camera: Handler of state $05 of mode $0D (word 5 of Mode0D_StateTable).
+; Hello Kitty Pocket Camera: The calibration done: A goes to the erase-all question (mode $00 state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
