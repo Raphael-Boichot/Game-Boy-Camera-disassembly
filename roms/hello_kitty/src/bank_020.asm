@@ -34,7 +34,7 @@ Map_20_7800_Mode06_Printing_State02::
 ; Map_20_7860_Mode06_Printing_State0F
 ; -- cross-references, generated from the code --
 ; Data: tile map, 16 rows of 32 (512 bytes, INCBIN)
-; Shown on: mode $06 state $0F (Printing: print intensity while START is held (うすい / こい))
+; Shown on: mode $06 state $0F
 ; Address taken by: Mode06_State0F
 ; ================================================================================================================
 ; C: named by the code of Mode06_State0F (01:6F09); read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on
@@ -47,7 +47,7 @@ Map_20_7860_Mode06_Printing_State0F::
 ; Map_20_7A60_Mode06_Printing_State02
 ; -- cross-references, generated from the code --
 ; Data: tile map, 9 rows of 32 (288 bytes, INCBIN)
-; Shown on: mode $06 state $02, mode $06 state $0F (Printing: print intensity while START is held (うすい / こい))
+; Shown on: mode $06 state $02, mode $06 state $0F
 ; Address taken by: Mode06_State02, Mode06_State0F
 ; ================================================================================================================
 ; C: named by the code of Mode06_State02, Mode06_State0F (01:6BA4 01:6F17); read in the runs by Copy_DEtoHL; first
@@ -78,7 +78,7 @@ Leftover_20_7B80::
 ; Map_20_7C00_Mode06_Printing_State07
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
-; Shown on: mode $06 state $0F (Printing: print intensity while START is held (うすい / こい))
+; Shown on: mode $06 state $0F
 ; Address taken by: Mode06_State0F, Printing_ObjPhotoToVram
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07

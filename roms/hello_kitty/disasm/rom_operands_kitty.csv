@@ -338,6 +338,8 @@ bank,site,kind,operand,value,target,expression,evidence,read
 06,06:4F52,?,bc,$0140,,,the walk ends without a use,
 06,06:4F5D,ptr,de,$7FA0,30:7FA0,Gfx_30_7FA0_Mode02_TakePhotos_State08,C: dereferenced at 00:066F (bank 30 mapped); that instruction read the target block in the runs,yes
 06,06:4F6E,ptr,de,$7F40,1D:7F40,Gfx_1D_7F40_Mode0B_NameCardEdit_State0A,C: dereferenced at 00:066F (bank 1D mapped); that instruction read the target block in the runs,yes
+06,06:5124,num,expr,BANK(Mode06_State18),,$01,"C (code read 2026-12-14): Mode0B_State01 writes 1 to wFadeRunning while it redraws the menu (cleared again at its end); the value is not the bank of the menu map that follows (bank $22, 06:5132); the listing had BANK(Mode06_State18)",
+06,06:5129,ptr,expr,Mode06_State18 + $1A,,Map_22_7240_NameCardEdit_RedrawScreen,"C (code read 2026-12-14): Mode0B_State01 copies $160 bytes from bank $22 (ld a, $22 at 06:5132) to $9800 with Vram_CopyHBlankFar, the menu map 22:7240 that NameCardEdit_RedrawScreen also loads; the listing had Mode06_State18 + $1A (bank 01), the wrong bank",
 06,06:512F,?,bc,$0160,,,the walk ends without a use,
 06,06:513D,num,bc,$0230,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 06,06:526A,ptr,de,$7640,22:7640,Map_22_7640_Mode0B_NameCardEdit_State04,C: dereferenced at 00:066F (bank 22 mapped); that instruction read the target block in the runs,yes

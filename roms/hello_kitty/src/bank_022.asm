@@ -81,7 +81,8 @@ Gfx_22_6850_Mode05_StampWindow_State06::
 ; Map_22_7240_NameCardEdit_RedrawScreen
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0B state $01
+; Address taken by: Mode0B_State01
 ; ================================================================================================================
 ; C: named by the code of NameCardEdit_RedrawScreen (06:5098); read in the runs by Copy_DEtoHL; first read on the
 ; screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind MAP from the evidence of

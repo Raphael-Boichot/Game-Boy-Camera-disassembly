@@ -7764,7 +7764,11 @@ Mode0E_StateTable::
 
 ; ================================================================================================================
 ; Mode04_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $04 (word 0 of Mode04_StateTable).
+; Hello Kitty Pocket Camera: PLAY (the あそぶ menu, mode $04), set-up: tiles 16:5800 ($1800 bytes to $8000) and the
+; map 1A:7000 (to $9800); the cursor remembered in `wMode04_State01_D8F8`; the return point (this mode, state 0);
+; the frame callback `Frame_UpdateAll`; the LCD; the objects cleared and two created (the menu's script and its
+; cursor); a fade in to state 1 with the menu's music. BGB screen: four items, the scratch card, the 15 puzzle,
+; the slide show and the Strawberry Channel.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Mode_SaveReturnD8F2, Object_Create,
 ;     Serial_SetFarCallback
@@ -7821,7 +7825,11 @@ Mode04_State00::
 
 ; ================================================================================================================
 ; Mode04_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $04 (word 1 of Mode04_StateTable).
+; Hello Kitty Pocket Camera: PLAY running; the menu's object script moves the cursor
+; (`wMenu07_CursorUpdate_D8F4`). When the choice flag (bit 0 of `wMode07_StateTable_D8E0`) is set: the cursor
+; remembered; the slide show (item 2) with no photo in the album (`wAlbum_SlotOp6D18_D932` 0) shows message 9 and
+; stays; otherwise `wMode0E_State1E_D943` cleared and a fade to the target in `hMenuMode` / `hMenuState`. B: a
+; sound, the cursor remembered, the main menu.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Message_Show
 ; Reads: hMenuMode, hMenuState, wAlbum_SlotOp6D18_D932, wKeysNew, wMenu07_CursorUpdate_D8F4,
@@ -7837,6 +7845,8 @@ Mode04_State01::
 
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $6C82
     ld [wMode04_State01_D8F8], a                  ; $6C85
+
+    ; The slide show needs at least one photo: message 9 otherwise.
     cp $02                                        ; $6C88
     jr nz, jr_007_6c98                            ; $6C8A
 
@@ -7864,6 +7874,8 @@ jr_007_6c98:
 
 jr_007_6caa:
     ld a, [wKeysNew]                              ; $6CAA
+
+    ; B: back to the main menu.
     bit PADB_B, a                                 ; $6CAD
     jr z, jr_007_6cc6                             ; $6CAF
 

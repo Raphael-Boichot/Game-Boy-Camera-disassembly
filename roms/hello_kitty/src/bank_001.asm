@@ -3664,8 +3664,7 @@ PrintFrame_Select::
 ; PrintFrame_Select_Tbl687D
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
-; Shown on: mode $06 state $02, mode $06 state $0F (Printing: print intensity while START is held (うすい / こい)),
-;     mode $06 state $11
+; Shown on: mode $06 state $02, mode $06 state $0F, mode $06 state $11
 ; Address taken by: PrintFrame_LoadPart, PrintFrame_LoadTiles, PrintFrame_Select
 ; ================================================================================================================
 ; C: named by the code of PrintFrame_Select, PrintFrame_LoadTiles, PrintFrame_LoadPart (01:6856 01:6896 01:68D5); read
@@ -4040,7 +4039,12 @@ PrintScript_SameState::
 
 ; ================================================================================================================
 ; Mode06_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $06 (word 0 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: PRINTING (mode $06), from the album's print icon: the objects, scripts and print
+; variables cleared; the return points (this mode, state 0); the key repeat, the tile toggle at line $4F, the
+; frame callback, the LCD and the music; the album page's photo loaded (`Photo_FindSlotA`,
+; `Photo_LoadToBufferAndVram`) in its frame (`wSlotTagBorder` to `wMode06_State00_D931`, `FrameRec_LoadDefault`);
+; 8 x 16 sprites, five objects; a fade in to state 3, the print frame screen (roms/hello_kitty/README.md, Printing
+; from the album).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Keys_SetRepeatInline, Lcd_Off,
 ;     Lcd_SetupInline (+ 7 more)
@@ -4133,7 +4137,9 @@ Mode06_State00::
 
 ; ================================================================================================================
 ; Mode06_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $06 (word 1 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Back to the print frame screen from the wild frames (Left / Right there): the objects
+; cleared, the frame tiles and map reloaded (23:7350, 31:75F0), the photo copied back to VRAM from its buffer
+; ($C000 to $9000, $C800 to $8000), its frame redrawn; a fade in to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, Fade_GoTo, Far_Call, FrameRec_LoadDefault, Lcd_Off, Oam_ClearShadow,
 ;     Stat_SetTileToggleAt4F
@@ -4182,7 +4188,12 @@ Mode06_State01::
 
 ; ================================================================================================================
 ; Mode06_State02
-; Hello Kitty Pocket Camera: Handler of state $02 of mode $06 (word 2 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: To the wild frames (Up / Down on the print frame screen): the objects cleared, the
+; tile toggle at line $27, the two halves of the wild-frame map (20:7800 to $9842, 20:7A60 to $9962), the tiles of
+; the wild frame `wPrintFrame_Next_D935` (`PrintFrame_LoadTiles`) and its slide object; a fade in to state 4.
+; Below it, the shared exits of the frame screens: B stores the photo with its frame and returns to the album
+; (mode $03 state 1); START held shows the print intensity (state $0C, the state to come back to in
+; `hMode06_State03_FF90`); Left / Right or Up / Down fade to state 1 or 2.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, Fade_GoTo, Far_Call, Far_CallKeepA, Lcd_Off, Oam_ClearShadow, Object_Create,
 ;     Stat_SetTileToggleAt27
@@ -4236,6 +4247,8 @@ Mode06_State02::
 ; ================================================================================================================
 Jump_001_6bcc:
     push af                                       ; $6BCC
+
+    ; B: the photo's frame stored, back to the album.
     ld a, SFX3_09                                 ; $6BCD
     ld [wSndSfx3], a                              ; $6BCF
     pop af                                        ; $6BD2
@@ -4253,6 +4266,8 @@ Jump_001_6bcc:
     res 0, [hl]                                   ; $6BEC
     pop hl                                        ; $6BEE
     ld b, MODE_VIEW_ALBUM                         ; $6BEF
+
+    ; Left / Right on a wild frame: back to the print frames (state 1).
     ld c, $01                                     ; $6BF1
     call Fade_GoToB                               ; $6BF3
     ret                                           ; $6BF6
@@ -4269,6 +4284,8 @@ Jump_001_6bcc:
 ; ================================================================================================================
 Jump_001_6bf7:
     push af                                       ; $6BF7
+
+    ; START held: the print intensity (state $0C), coming back to this state.
     ld a, SFX1_0B                                 ; $6BF8
     ld [wSndSfx1], a                              ; $6BFA
     pop af                                        ; $6BFD
@@ -4314,6 +4331,8 @@ Jump_001_6c1b:
     ld [wSndSfx1], a                              ; $6C1E
     pop af                                        ; $6C21
     ld b, MODE_PRINTING                           ; $6C22
+
+    ; Up / Down on a print frame: to the wild frames (state 2).
     ld c, $02                                     ; $6C24
     call Fade_GoToB                               ; $6C26
     ret                                           ; $6C29
@@ -4322,7 +4341,11 @@ Jump_001_6c1b:
 
 ; ================================================================================================================
 ; Mode06_State03
-; Hello Kitty Pocket Camera: Handler of state $03 of mode $06 (word 3 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The print frame screen (the photo in one of the six print frames): B stores the frame
+; and returns to the album; START held, the print intensity; A, a sound and the print question
+; (`KeyPrompt_LoadSounds` 2, state $0A: START the photo and the album page, A the photo, B back); Left / Right
+; (with repeat), the previous or next frame by a slide object, waiting in state $0E; Up / Down, the wild frames
+; (state 2).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA, Object_Create
 ; Reads: hState, wKeysHeld, wKeysNew, wKeysNewRepeat
@@ -4395,7 +4418,8 @@ jr_001_6c83:
 
 ; ================================================================================================================
 ; Mode06_State0E
-; Hello Kitty Pocket Camera: Handler of state $0E of mode $06 (word 14 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Waits for the frame slide (bit 7 of `wMode06_State0E_D8D3`), then back to the state
+; saved in `hMode06_State03_FF90`.
 ; -- cross-references, generated from the code --
 ; Reads: hMode06_State03_FF90
 ; Writes: hState
@@ -4423,7 +4447,10 @@ jr_001_6c98:
 
 ; ================================================================================================================
 ; Mode06_State05
-; Hello Kitty Pocket Camera: Handler of state $05 of mode $06 (word 5 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: A wild frame screen's waiting state, set by a script callback of its objects
+; (`Printing_ObjToState05`; seen in the core runs): once bit 6 of `wMode06_State0E_D8D3` is set, state 6 (the
+; photo in the frame); until then B stores the frame and returns to the album, Left / Right go back to the print
+; frames.
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNew, wKeysNewRepeat
 ; Writes: hState
@@ -4456,7 +4483,10 @@ jr_001_6cb7:
 
 ; ================================================================================================================
 ; Mode06_State04
-; Hello Kitty Pocket Camera: Handler of state $04 of mode $06 (word 4 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The wild frame screen (six taller frames): once the frame has slid in (bit 6 of
+; `wMode06_State0E_D8D3`), state 6 with the photo in it; until then B stores the frame and returns to the album,
+; Up / Down (with repeat) slide the wild frame out (state 7, to the previous or next frame), Left / Right go back
+; to the print frames (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Object_Create
 ; Reads: wKeysNew, wKeysNewRepeat
@@ -4514,7 +4544,9 @@ jr_001_6d00:
 
 ; ================================================================================================================
 ; Mode06_State06
-; Hello Kitty Pocket Camera: Handler of state $06 of mode $06 (word 6 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The photo in the wild frame: B stores the frame and returns to the album; START held,
+; the print intensity; A, once the frame is in place, the print question (`KeyPrompt_LoadSounds` 2, state $0B); Up
+; / Down slide the frame out (states 8 and 9); Left / Right, the print frames (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA, Object_Create
 ; Reads: wKeysHeld, wKeysNew, wKeysNewRepeat
@@ -4588,7 +4620,8 @@ jr_001_6d60:
 
 ; ================================================================================================================
 ; Mode06_State07
-; Hello Kitty Pocket Camera: Handler of state $07 of mode $06 (word 7 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Waits for the wild frame to leave (bit 7 of `wMode06_State0E_D8D3`), then a new slide
+; object and state 4.
 ; -- cross-references, generated from the code --
 ; Calls: Object_Create
 ; Writes: hState
@@ -4615,7 +4648,8 @@ jr_001_6d7b:
 
 ; ================================================================================================================
 ; Mode06_State09
-; Hello Kitty Pocket Camera: Handler of state $09 of mode $06 (word 9 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Down on the photo in the wild frame: when the frame object is done (bit 6 clear), the
+; next frame's slide and state 7.
 ; -- cross-references, generated from the code --
 ; Calls: Object_Create
 ; Writes: hState
@@ -4640,7 +4674,8 @@ jr_001_6d8d:
 
 ; ================================================================================================================
 ; Mode06_State08
-; Hello Kitty Pocket Camera: Handler of state $08 of mode $06 (word 8 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Up on the photo in the wild frame: when the frame object is done (bit 6 clear), the
+; previous frame's slide and state 7.
 ; -- cross-references, generated from the code --
 ; Calls: Object_Create
 ; Writes: hState
@@ -4665,7 +4700,10 @@ jr_001_6d9f:
 
 ; ================================================================================================================
 ; Mode06_State0A
-; Hello Kitty Pocket Camera: Handler of state $0A of mode $06 (word 10 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The answer of the print question on a print frame (`wMode06_State0A_D8DF`): B (bit 1)
+; back to state 3; A (bit 0) stores the photo with its frame (the photo's record stored with its frame
+; `wMode06_State00_D931` as `wSlotTagBorder`, `Photo_StoreCurrent`) and prints the photo (state $10); START (bit
+; 3) the same with bit 0 of `wMode06_State24_D3FC` set, so that the album page is printed after it (state $15).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call
 ; Reads: wMode06_State00_D931, wMode06_State0A_D8DF
@@ -4741,7 +4779,9 @@ jr_001_6e07:
 
 ; ================================================================================================================
 ; Mode06_State0B
-; Hello Kitty Pocket Camera: Handler of state $0B of mode $06 (word 11 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The answer of the print question on a wild frame: B (bit 1) back to state 6; A (bit
+; 0) stores the photo with its frame and prints the photo in the wild frame (state $11); START (bit 3) the same,
+; then the album page.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call
 ; Reads: wMode06_State00_D931, wMode06_State0A_D8DF
@@ -4817,7 +4857,8 @@ jr_001_6e6f:
 
 ; ================================================================================================================
 ; Mode06_State0C
-; Hello Kitty Pocket Camera: Handler of state $0C of mode $06 (word 12 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The print intensity, set up while START is held: frame records $2C and $26
+; (`FrameRec_LoadDefault`), $F0 bytes of tiles (1B:7EF0 to $8EF0) and the squirrel's object; state $0D.
 ; -- cross-references, generated from the code --
 ; Calls: FrameRec_LoadDefault, Object_Create, Vram_CopyHBlankFar
 ; Writes: hState
@@ -4844,7 +4885,10 @@ Mode06_State0C::
 
 ; ================================================================================================================
 ; Mode06_State0D
-; Hello Kitty Pocket Camera: Handler of state $0D of mode $06 (word 13 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The print intensity while START is held: Up / Down (with repeat) move
+; `wPrintIntensity` by 8 between 0 (うすい, light) and $78 (こい, dark), with a sound. START released: a sound, the
+; counters and the intensity stored in the save (`Counters_Store`), state $0F (BGB: the screen holds state $0D
+; while START is held).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Reads: wKeysHeld, wKeysNewRepeat, wPrintIntensity
@@ -4855,6 +4899,8 @@ Mode06_State0C::
 ; C: handler of state $0D of mode $06 (word 13 of Mode06_StateTable)
 Mode06_State0D::
     ld a, [wKeysHeld]                             ; $6E93
+
+    ; START released: store the intensity, redraw the screen (state $0F).
     bit PADB_START, a                             ; $6E96
     jr nz, jr_001_6ebc                            ; $6E98
 
@@ -4880,6 +4926,8 @@ Mode06_State0D::
 
 jr_001_6ebc:
     ld a, [wKeysNewRepeat]                        ; $6EBC
+
+    ; Up: lighter (down to 0).
     bit PADB_UP, a                                ; $6EBF
     jr z, jr_001_6ed7                             ; $6EC1
 
@@ -4900,6 +4948,8 @@ jr_001_6ed6:
 
 jr_001_6ed7:
     ld a, [wKeysNewRepeat]                        ; $6ED7
+
+    ; Down: darker (up to $78).
     bit PADB_DOWN, a                              ; $6EDA
     jr z, jr_001_6ef2                             ; $6EDC
 
@@ -4925,7 +4975,10 @@ jr_001_6ef2:
 
 ; ================================================================================================================
 ; Mode06_State0F
-; Hello Kitty Pocket Camera: Handler of state $0F of mode $06 (word 15 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: After the print intensity: back to the saved state (`hMode06_State03_FF90`) at once,
+; redrawing what the intensity screen covered: on the print frame screen (3) the photo's frame
+; (`FrameRec_LoadDefault`, `FrameRec_LoadTilesAndMap`), on a wild frame its map rows (20:7C00, 20:7860, 20:7A60)
+; and frame part (`PrintFrame_LoadPart`).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA, FrameRec_LoadDefault, FrameRec_LoadTilesAndMap, Vram_CopyHBlankFar
 ; Reads: hMode06_State03_FF90, wMode06_State00_D931, wPrintFrame_Next_D935
@@ -4978,7 +5031,11 @@ jr_001_6f36:
 
 ; ================================================================================================================
 ; Mode06_State10
-; Hello Kitty Pocket Camera: Handler of state $10 of mode $06 (word 16 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Print the photo in its print frame (from state $0A): objects and scripts cleared, the
+; frame callback; the fruit counters cleared (`wMode06_State23_D94F` caught, 9 fruits to fall in
+; `wMode06_State10_D950`); the print stream reset, a margin of 1 before the page (`wMode06_State10_D380` $10,
+; after it 0); the source $C000 (`wPrintSrcTable`). Then the print script at `01:6A0D`
+; (`wPrintScript_NextState_D93B`) and state $18 (the printing screen).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Lcd_Off, Oam_ClearShadow, Serial_SetFarCallback
 ; Reads: wMode06_State24_D3FC
@@ -5044,7 +5101,9 @@ jr_001_6f95:
 
 ; ================================================================================================================
 ; Mode06_State11
-; Hello Kitty Pocket Camera: Handler of state $11 of mode $06 (word 17 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Print the photo in a wild frame (from state $0B), page 1 of 3: as state $10, with the
+; wild-frame flag `wMode06_State00_D3A2` set and the frame chosen (`PrintFrame_Select`); 3 fruits to fall. Then
+; the print script at `01:6A13` (`wPrintScript_NextState_D93B`) and state $18 (the printing screen).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Lcd_Off, Oam_ClearShadow, PrintFrame_Select, Serial_SetFarCallback
 ; Writes: wMode06_State00_D3A2, wMode06_State10_D380, wMode06_State10_D381, wMode06_State10_D950,
@@ -5101,7 +5160,9 @@ Mode06_State11::
 
 ; ================================================================================================================
 ; Mode06_State12
-; Hello Kitty Pocket Camera: Handler of state $12 of mode $06 (word 18 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The wild frame's page 2 (after state $25): the LCD off, objects and scripts cleared;
+; 7 fruits to fall, a margin of 1 before; the print script at `01:6A19`; state $19 (the printing screen with the
+; LCD set up without enabling interrupts).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Oam_ClearShadow
 ; Writes: hState, wMode06_State10_D380, wMode06_State10_D381, wMode06_State10_D950, wMode06_State10_D951,
@@ -5146,7 +5207,8 @@ jr_001_702d:
 
 ; ================================================================================================================
 ; Mode06_State13
-; Hello Kitty Pocket Camera: Handler of state $13 of mode $06 (word 19 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The wild frame's page 3 (after state $26): as state $12, 5 fruits to fall; the print
+; script at `01:6A1F`; state $19.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Oam_ClearShadow
 ; Reads: wMode06_State24_D3FC
@@ -5203,7 +5265,10 @@ jr_001_709e:
 
 ; ================================================================================================================
 ; Mode06_State14
-; Hello Kitty Pocket Camera: Handler of state $14 of mode $06 (word 20 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Print from another screen (the camera's Print, mode $02; the Strawberry Channel, mode
+; $11), with the return point those screens set: as state $10 without an album page (the wild-frame flag and
+; `wMode06_State24_D3FC` cleared). Then the print script at `01:6A0D` (`wPrintScript_NextState_D93B`) and state
+; $18 (the printing screen).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Lcd_Off, Oam_ClearShadow, Serial_SetFarCallback
 ; Writes: wMode06_State00_D3A2, wMode06_State10_D380, wMode06_State10_D381, wMode06_State10_D950,
@@ -5260,7 +5325,10 @@ Mode06_State14::
 
 ; ================================================================================================================
 ; Mode06_State15
-; Hello Kitty Pocket Camera: Handler of state $15 of mode $06 (word 21 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The album page (after the photo, when START was chosen): the LCD off, objects and
+; scripts cleared, 9 fruits, no margin; the stream pointer by the page's side (`Print_SetFrameSide`), the frame
+; tiles (`Print_LoadFrameGfx`), the photo's line of text in big letters (`Text_CopyBigLine`); the print script at
+; `01:6A25`; state $19.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Oam_ClearShadow, Print_LoadFrameGfx, Print_SetFrameSide
 ; Writes: hState, wMode06_State10_D380, wMode06_State10_D381, wMode06_State10_D950, wMode06_State10_D951,
@@ -5310,7 +5378,10 @@ jr_001_7123:
 
 ; ================================================================================================================
 ; Mode06_State16
-; Hello Kitty Pocket Camera: Handler of state $16 of mode $06 (word 22 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Print the name card (from mode $0A): objects and scripts cleared, the frame callback;
+; 7 fruits, a margin of 1 before; the card's picture (`Print_LoadItemPicture`) and its name, birthday, blood type
+; and sex drawn into the print buffer (`IdCard_Draw*ToPrintBuf`). Then the print script at `01:6A2B`
+; (`wPrintScript_NextState_D93B`) and state $18 (the printing screen).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Lcd_Off, Oam_ClearShadow, Print_LoadItemPicture, Serial_SetFarCallback
 ; Writes: wMode06_State10_D380, wMode06_State10_D381, wMode06_State10_D950, wMode06_State10_D951,
@@ -5367,7 +5438,9 @@ Mode06_State16::
 
 ; ================================================================================================================
 ; Mode06_State17
-; Hello Kitty Pocket Camera: Handler of state $17 of mode $06 (word 23 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The last strip of every print: 3 fruits, the fruits caught this time added to the
+; Kitts at the end (`wMode06_State10_D951` 1), a margin of 3 after the page (`wMode06_State10_D381`); one far copy
+; and the stream set to `31:69B0`; the print script at `01:6A31`; state $19.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Far_Call, Oam_ClearShadow
 ; Writes: hState, wMode06_State10_D380, wMode06_State10_D381, wMode06_State10_D950, wMode06_State10_D951,
@@ -5422,13 +5495,14 @@ jr_001_71db:
 
 ; ================================================================================================================
 ; Mode06_State18
-; Hello Kitty Pocket Camera: Handler of state $18 of mode $06 (word 24 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The printing screen, set up with the LCD off: two far copies (tiles and map), then
+; one of two more chosen by the print script's first byte; `wFrame_UpdateAll_DD40` 1, the LCD, the printing music;
+; a fade in to state $1A.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode06_State10, Mode06_State11, Mode06_State14, Mode06_State16
 ; Calls: Copy_FarInline, Fade_GoTo, Lcd_SetupInline
 ; Reads: wPrintScript_NextState_D93B, wPrintScript_NextState_D93C
 ; Writes: wFrame_UpdateAll_D8E5, wFrame_UpdateAll_DD40, wSndMusicReq
-; Address taken by: Mode0B_State01
 ; Listed in: Mode06_StateTable
 ; ================================================================================================================
 ; C: handler of state $18 of mode $06 (word 24 of Mode06_StateTable)
@@ -5483,7 +5557,8 @@ jr_001_725c:
 
 ; ================================================================================================================
 ; Mode06_State19
-; Hello Kitty Pocket Camera: Handler of state $19 of mode $06 (word 25 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: As state $18, for the pages after the first (the LCD set up without enabling
+; interrupts); a fade in to state $1A.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Lcd_SetupInlineNoIE
 ; Reads: wPrintScript_NextState_D93B, wPrintScript_NextState_D93C
@@ -5537,7 +5612,11 @@ jr_001_72b9:
 
 ; ================================================================================================================
 ; Mode06_State1A
-; Hello Kitty Pocket Camera: Handler of state $1A of mode $06 (word 26 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Starts a page: after the fade, the printer's INIT (`Prn_SendInit`: wait while it
+; answers $F0; $FF or a device other than $81 is the error of `01:690C`); the band and page counters cleared; the
+; print script read: its first byte chooses the objects (0: three objects, 1: two), its next two the moving
+; object's speed (`wMode06_State1A_D939` / `wMode06_State1A_D93A`, read by `Printing_ObjSpeedFromD939`); then the
+; script's next state (the band renderer, $1B, $1C, $1D or $1E).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set, Object_Create, PrintScript_NextState, Prn_SendInit
 ; Reads: wFadeRunning, wPrintScript_NextState_D93B, wPrintScript_NextState_D93C, wPrnDevId
@@ -5607,7 +5686,10 @@ jr_001_7335:
 
 ; ================================================================================================================
 ; Mode06_State1B
-; Hello Kitty Pocket Camera: Handler of state $1B of mode $06 (word 27 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Renders a band of the photo page: the stream offset of the frame (the word of
+; `Mode1D_CopyDescriptors_Tbl6050` + $780 for normal or wild frames) plus `wPrint_StreamFromD3F4`; $14 band
+; descriptors copied into `wPrintBandDesc` (`Mode1D_CopyDescriptors`), the stream moved on by $50, the band drawn
+; (`Mode1D_RenderBand`); state $1F (send it).
 ; -- cross-references, generated from the code --
 ; Calls: Mode1D_CopyDescriptors, Mode1D_RenderBand
 ; Reads: wMode06_State00_D3A2, wPrint_StreamFromD3F4, wPrint_StreamFromD3F4_D3F5
@@ -5652,7 +5734,8 @@ Mode06_State1B::
 
 ; ================================================================================================================
 ; Mode06_State1C
-; Hello Kitty Pocket Camera: Handler of state $1C of mode $06 (word 28 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Renders a band of the album page (`Print_StreamFromD3F4`): at band 4 the frame tiles
+; and the digits (`Print_LoadFrameGfx`, `Digits_CopyDA60`); band 9 is the last; state $1F.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Print_LoadFrameGfx, Print_StreamFromD3F4
 ; Reads: wMode06_State1C_D3F7
@@ -5691,7 +5774,8 @@ jr_001_7398:
 
 ; ================================================================================================================
 ; Mode06_State1D
-; Hello Kitty Pocket Camera: Handler of state $1D of mode $06 (word 29 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Renders a band of the name card (`Print_StreamFromD3F4`); band 7 is the last; state
+; $1F.
 ; -- cross-references, generated from the code --
 ; Calls: Print_StreamFromD3F4
 ; Reads: wMode06_State1C_D3F7
@@ -5719,7 +5803,8 @@ jr_001_73b0:
 
 ; ================================================================================================================
 ; Mode06_State1E
-; Hello Kitty Pocket Camera: Handler of state $1E of mode $06 (word 30 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Renders the last strip (`Print_StreamFromD3F4`): one band, the last of the last page;
+; state $1F.
 ; -- cross-references, generated from the code --
 ; Calls: Print_StreamFromD3F4
 ; Reads: wMode06_State1C_D3F7
@@ -5748,7 +5833,11 @@ jr_001_73cb:
 
 ; ================================================================================================================
 ; Mode06_State1F
-; Hello Kitty Pocket Camera: Handler of state $1F of mode $06 (word 31 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Sends the band rendered at $D100 (`Prn_SendData`, with the last-band flag in
+; `wPrn_SendData_Abort_DD3C`). $FF: the print error. Busy ($F0): bit 2 of `wMode07_StateTable_D8E0`, set by the
+; screen's objects (B cancels, roms/hello_kitty/README.md), stops the printer and returns to the return point; bit
+; 1 sends it to state $20. Sent: the last band goes to state $21, otherwise back to the band state
+; (`PrintScript_SameState`).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set, PrintScript_SameState, Prn_SendData
 ; Reads: wFadeRunning, wMode07_StateTable_D8E0, wPrintLastBand
@@ -5807,7 +5896,8 @@ jr_001_740b:
 
 ; ================================================================================================================
 ; Mode06_State20
-; Hello Kitty Pocket Camera: Handler of state $20 of mode $06 (word 32 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: Waits: bit 2 of `wMode07_StateTable_D8E0` (B) stops the printer and returns to the
+; return point.
 ; -- cross-references, generated from the code --
 ; Reads: wMode07_StateTable_D8E0
 ; Listed in: Mode06_StateTable
@@ -5824,7 +5914,9 @@ Mode06_State20::
 
 ; ================================================================================================================
 ; Mode06_State21
-; Hello Kitty Pocket Camera: Handler of state $21 of mode $06 (word 33 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The page sent (the car drives off, README): bit 2 of `wMode07_StateTable_D8E0` stops
+; the printer and returns; bit 3, set by the objects, moves on to the script's next state ($22, the print
+; command).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set, PrintScript_NextState
 ; Reads: wMode07_StateTable_D8E0
@@ -5852,7 +5944,10 @@ jr_001_742f:
 
 ; ================================================================================================================
 ; Mode06_State22
-; Hello Kitty Pocket Camera: Handler of state $22 of mode $06 (word 34 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The PRINT command after the fade: 1 sheet, the margins (the margin before
+; `wMode06_State10_D380` only on the first page of a job, `wMode06_State24_D3F9` set; the margin after
+; `wMode06_State10_D381` only when the script set `wPrintLastPage`), palette $E4 (`Prn_SendPrint`); $FF the print
+; error, $F0 wait; then state $23.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Prn_SendPrint
 ; Reads: wFadeRunning, wMode06_State10_D380, wMode06_State10_D381, wMode06_State24_D3F9, wPrintLastPage
@@ -5905,7 +6000,11 @@ jr_001_7451:
 
 ; ================================================================================================================
 ; Mode06_State23
-; Hello Kitty Pocket Camera: Handler of state $23 of mode $06 (word 35 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: The fruit game while the printer prints: waits until `wPrnPollCnt` is 1 and sets it
+; to 3; objects cleared, the LCD; its tiles (18:5800) and map (32:7800), the apples caught and the record
+; (`wPrintGameRecord`) in two digits, its music. On the last strip (`wMode06_State10_D951` set) the apples caught
+; are added to the Kitts (`Kitts_Add`) and the objects show the result; otherwise Kitty, the fruits and the
+; counters. Then a fade to the script's end state ($24-$2A).
 ; -- cross-references, generated from the code --
 ; Calls: Bin_ToBcd, Fade_GoTo, Far_Call, Far_CallKeepA, Lcd_SetupInlineNoIE, Oam_ClearShadow, Object_Create,
 ;     PrintScript_NextState (+ 1 more)
@@ -6017,7 +6116,9 @@ jr_001_7544:
 
 ; ================================================================================================================
 ; Mode06_State24
-; Hello Kitty Pocket Camera: Handler of state $24 of mode $06 (word 36 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: End of the photo page: waits for the printer (`wPrnStatus`: $FF or an error bit $F0
+; is the print error, bit 1 still printing); the printed counter + 1 (`Counters_AddPrinted`); the album page next
+; (state $15) if START was chosen, otherwise the last strip (state $17).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call
 ; Reads: wMode06_State24_D3FC, wPrnStatus
@@ -6081,7 +6182,8 @@ jr_001_7591:
 
 ; ================================================================================================================
 ; Mode06_State25
-; Hello Kitty Pocket Camera: Handler of state $25 of mode $06 (word 37 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: End of the wild frame's page 1: waits for the printer as state $24, then page 2
+; (state $12).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wPrnStatus
@@ -6115,7 +6217,7 @@ Mode06_State25::
 
 ; ================================================================================================================
 ; Mode06_State26
-; Hello Kitty Pocket Camera: Handler of state $26 of mode $06 (word 38 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: End of the wild frame's page 2: waits for the printer, then page 3 (state $13).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wPrnStatus
@@ -6149,7 +6251,8 @@ Mode06_State26::
 
 ; ================================================================================================================
 ; Mode06_State27
-; Hello Kitty Pocket Camera: Handler of state $27 of mode $06 (word 39 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: End of the wild frame's page 3: as state $24 (the printed counter + 1; the album page
+; or the last strip).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call
 ; Reads: wMode06_State24_D3FC, wPrnStatus
@@ -6213,7 +6316,9 @@ jr_001_763b:
 
 ; ================================================================================================================
 ; Mode06_State28
-; Hello Kitty Pocket Camera: Handler of state $28 of mode $06 (word 40 of Mode06_StateTable).
+; Hello Kitty Pocket Camera: End of a page for states $28, $29 and $2A: waits for the printer as state $24; after
+; the album page ($28) and the name card ($29), the last strip (state $17); after the last strip ($2A), the
+; printer stopped and the return point (`wReturnMode` / `wReturnState`).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Prn_EngineStop
 ; Reads: hState, wPrnStatus, wReturnMode, wReturnState

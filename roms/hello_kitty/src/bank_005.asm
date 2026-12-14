@@ -4752,7 +4752,12 @@ jr_005_5fb6:
 
 ; ================================================================================================================
 ; Mode05_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $05 (word 0 of Mode05_StateTable).
+; Hello Kitty Pocket Camera: The stamp window (mode $05, the album's stamp icon), set-up: the objects and scripts
+; cleared, three far copies (tiles and maps), the tile toggle at line $1F, the flags `wStamp_ObjPlaceOnStart_D993`
+; (bit 1: the stamp list is open, bit 2: a stamp has been put on the photo) set to 2, the frame callback, the LCD,
+; the key repeat ($14 then $02) and the music. The photo of the album page (`wMode03_State02_D933`) is loaded into
+; the buffer and VRAM (`Photo_FindSlotA`, `Photo_LoadToBufferAndVram`), or the empty picture; five objects (the
+; stamp cursor and the window's parts); a fade in to state 6, where the objects do the work.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, Keys_SetRepeatInline, Lcd_Off, Lcd_SetupInline,
 ;     Oam_ClearShadow (+ 5 more)
@@ -4844,7 +4849,8 @@ jr_005_6048:
 
 ; ================================================================================================================
 ; Mode05_State06
-; Hello Kitty Pocket Camera: Handler of state $06 of mode $05 (word 6 of Mode05_StateTable).
+; Hello Kitty Pocket Camera: The stamp window running: an empty state, the objects (the stamp cursor, the stamp
+; list) do the work and set state 1 on B.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode05_StateTable
 ; ================================================================================================================
@@ -4856,7 +4862,10 @@ Mode05_State06::
 
 ; ================================================================================================================
 ; Mode05_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $05 (word 1 of Mode05_StateTable).
+; Hello Kitty Pocket Camera: Set by the stamp cursor's object when B is pressed with no other key held. With the
+; stamp list closed (`wStamp_ObjPlaceOnStart_D993` (bit 1: the stamp list is open, bit 2: a stamp has been put on
+; the photo)): if a stamp was put on the photo, a sound and state 2 (the keep question); otherwise a sound and
+; back to the album (mode $03 state 1). With the list open, or no B: state 6.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew, wStamp_ObjPlaceOnStart_D993
@@ -4906,7 +4915,8 @@ jr_005_60ab:
 
 ; ================================================================================================================
 ; Mode05_State02
-; Hello Kitty Pocket Camera: Handler of state $02 of mode $05 (word 2 of Mode05_StateTable).
+; Hello Kitty Pocket Camera: The keep question: the window layer's sprites turned to 8 x 16 (bit 2 of
+; `wLcdcShadow`) and prompt 3 (`KeyPrompt_LoadSounds`); state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Writes: hState
@@ -4929,7 +4939,10 @@ Mode05_State02::
 
 ; ================================================================================================================
 ; Mode05_State03
-; Hello Kitty Pocket Camera: Handler of state $03 of mode $05 (word 3 of Mode05_StateTable).
+; Hello Kitty Pocket Camera: The answer of the keep question (`wMode06_State0A_D8DF`). Yes (bit 0): bit 2 of the
+; flags cleared; $200 bytes of VRAM $9000 copied to $C000 and $180 bytes of $8000 to $C800 (`Vram_CopyBytesSafe`,
+; with bit 0 of `wMode06_State0A_D896` set during the save); the image checksums, the thumbnail and the photo's
+; record stored (`Photo_StoreCurrent`); state 4. No (bit 1): state 4 too.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Photo_MakeThumbnail, Vram_CopyBytesSafe
 ; Reads: wMode06_State0A_D8DF
@@ -4990,7 +5003,7 @@ jr_005_611a:
 
 ; ================================================================================================================
 ; Mode05_State04
-; Hello Kitty Pocket Camera: Handler of state $04 of mode $05 (word 4 of Mode05_StateTable).
+; Hello Kitty Pocket Camera: The second question: 8 x 16 sprites and prompt 4 (`KeyPrompt_LoadSounds`); state 5.
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Writes: hState
@@ -5013,7 +5026,9 @@ Mode05_State04::
 
 ; ================================================================================================================
 ; Mode05_State05
-; Hello Kitty Pocket Camera: Handler of state $05 of mode $05 (word 5 of Mode05_StateTable).
+; Hello Kitty Pocket Camera: The answer of the second question: yes (bit 0) back to the album (mode $03 state 1);
+; no (bit 1) the stamp tiles ($200 bytes of 25:6800 to $8800) and the selected stamp reloaded
+; (`Stamp_LoadSelected`), back to stamping (state 6).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call, Vram_CopyHBlankFar
 ; Reads: wMode06_State0A_D8DF

@@ -13,7 +13,7 @@ state_06,03,STATE_06_PRINTING_CHOOSE_PRINT_FRAME,C,screen: Printing: choose the 
 state_06,04,STATE_06_PRINTING_CHOOSE_WILD_FRAME,C,screen: Printing: choose a wild frame (six; Up / Down)
 state_06,06,STATE_06_PRINTING_PHOTO_WILD_FRAME,C,screen: Printing: the photo in the wild frame (A prints)
 state_06,0a,STATE_06_PRINTING_START_PHOTO_ALBUM_PAGE,C,screen: Printing: START photo and album page / A photo / B cancel
-state_06,0f,STATE_06_PRINTING_PRINT_INTENSITY_START_HELD,C,screen: Printing: print intensity while START is held (うすい / こい)
+state_06,0d,STATE_06_PRINTING_PRINT_INTENSITY_START_HELD,C,screen: Printing: print intensity while START is held (うすい / こい)
 state_06,1f,STATE_06_PRINTING_PLEASE_WAIT,C,screen: Printing: please wait (A spin / B cancel)
 state_06,21,STATE_06_PRINTING_CAR_DRIVES_OFF,C,screen: Printing: the car drives off
 state_06,24,STATE_06_PRINTING_CATCH_FALLING_FRUITS_EARN,C,screen: Printing: catch the falling fruits to earn Kitts

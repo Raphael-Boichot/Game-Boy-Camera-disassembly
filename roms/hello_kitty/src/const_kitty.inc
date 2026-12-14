@@ -129,7 +129,7 @@ DEF STATE_06_PRINTING_CHOOSE_PRINT_FRAME EQU $03 ; C state_06: screen: Printing:
 DEF STATE_06_PRINTING_CHOOSE_WILD_FRAME EQU $04 ; C state_06: screen: Printing: choose a wild frame (six; Up / Down)
 DEF STATE_06_PRINTING_PHOTO_WILD_FRAME EQU $06 ; C state_06: screen: Printing: the photo in the wild frame (A prints)
 DEF STATE_06_PRINTING_START_PHOTO_ALBUM_PAGE EQU $0a ; C state_06: screen: Printing: START photo and album page / A photo / B cancel
-DEF STATE_06_PRINTING_PRINT_INTENSITY_START_HELD EQU $0f ; C state_06: screen: Printing: print intensity while START is held (うすい / こい)
+DEF STATE_06_PRINTING_PRINT_INTENSITY_START_HELD EQU $0d ; C state_06: screen: Printing: print intensity while START is held (うすい / こい)
 DEF STATE_06_PRINTING_PLEASE_WAIT EQU $1f ; C state_06: screen: Printing: please wait (A spin / B cancel)
 DEF STATE_06_PRINTING_CAR_DRIVES_OFF EQU $21 ; C state_06: screen: Printing: the car drives off
 DEF STATE_06_PRINTING_CATCH_FALLING_FRUITS_EARN EQU $24 ; C state_06: screen: Printing: catch the falling fruits to earn Kitts
