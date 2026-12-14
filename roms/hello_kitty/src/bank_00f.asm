@@ -6008,6 +6008,8 @@ Snd_Trk_UpdateChannel::
     jr z, jr_00f_5691                             ; $5677
 
     ld [wSndTmp], a                               ; $5679
+
+    ; The channel's record at HL + 6.
     ld a, [wSndCurTrack]                          ; $567C
     ld c, $13                                     ; $567F
     cp $01                                        ; $5681
@@ -6052,6 +6054,8 @@ jr_00f_56ab:
 
 jr_00f_56b0:
     ld de, Snd_0F_56D5_Mode00_BootAndTitle_State00; $56B0
+
+    ; The vibrato step applied to the frequency, then the registers.
     call Snd_Vib_Lookup                           ; $56B3
     bit 0, b                                      ; $56B6
     jr nz, jr_00f_56bc                            ; $56B8

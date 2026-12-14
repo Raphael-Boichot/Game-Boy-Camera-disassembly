@@ -232,6 +232,7 @@ jr_001_4767:
 ; moved between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code
 ; compared
 Sram_ComputeImageChecksums::
+    ; The sum, 16 bytes a pass.
     ld hl, wPhotoImage                            ; $4771
     xor a                                         ; $4774
     ld b, $e0                                     ; $4775
@@ -273,6 +274,8 @@ jr_001_4777:
     jr nz, jr_001_4777                            ; $4798
 
     ld [wTagImageCheck], a                        ; $479A
+
+    ; The XOR, the same way.
     ld hl, $c000                                  ; $479D
     xor a                                         ; $47A0
     ld b, $e0                                     ; $47A1
@@ -614,6 +617,8 @@ Sram_Format::
     ldh a, [hSram_Format_FF8C]                    ; $4907
     push af                                       ; $4909
     push af                                       ; $490A
+
+    ; SRAM writes on; bank 0 from $B000 ($A000-$AFFF kept) and all of bank 1 cleared.
     ld a, $0a                                     ; $490B
     ld [rRAMG], a                                 ; $490D
     pop af                                        ; $4910
@@ -631,6 +636,8 @@ Sram_Format::
     ld hl, $a000                                  ; $492E
     ld bc, $2000                                  ; $4931
     call Mem_FillWord                             ; $4934
+
+    ; Bank 2 cleared except $AFF0-$AFFF.
     ld a, $02                                     ; $4937
     ldh [hSram_Format_FF8C], a                    ; $4939
     ld [rRAMB], a                                 ; $493B
@@ -642,6 +649,8 @@ Sram_Format::
     ld hl, $b000                                  ; $494D
     ld bc, $1000                                  ; $4950
     call Mem_FillWord                             ; $4953
+
+    ; Banks 3-7 cleared, bank 8 except $BFF0-$BFFF, banks 9-$0F.
     ld a, $03                                     ; $4956
 
 jr_001_4958:
@@ -682,6 +691,8 @@ jr_001_4985:
     ld a, $02                                     ; $499D
     ldh [hSram_Format_FF8C], a                    ; $499F
     ld [rRAMB], a                                 ; $49A1
+
+    ; $1B and $13 at bank 2 $AFF0 / $AFF1 (the bytes the quick factory check prints); SRAM writes off.
     ld a, $1b                                     ; $49A4
     ld [$aff0], a                                 ; $49A6
     ld a, $13                                     ; $49A9
@@ -3354,6 +3365,7 @@ jr_001_5998:
 ; ================================================================================================================
 ; C: runs one step of each busy slot of $DC67 (far called from banks 0 and 7)
 ScriptSlots_Run::
+    ; For each of the 6 slots in use (20 bytes each): loaded into HRAM, its callback called.
     ld hl, wScriptSlots_Tick_DC67                 ; $59C6
     ld b, $06                                     ; $59C9
 
@@ -3380,6 +3392,9 @@ jr_001_59cb:
     call Call_HL                                  ; $59E7
     ldh a, [hScriptSlots_Run_FFE0]                ; $59EA
     ld c, a                                       ; $59EC
+
+    ; Its wait counted down; at 0 the next commands: a word with bit 7 clear a routine (carry: one more), bit 7 set a
+    ; wait with two bytes kept.
     dec c                                         ; $59ED
     jr nz, jr_001_5a17                            ; $59EE
 
@@ -3421,6 +3436,8 @@ jr_001_5a17:
     ldh [hScriptSlots_Run_FFE0], a                ; $5A18
     pop hl                                        ; $5A1A
     push hl                                       ; $5A1B
+
+    ; The slot saved back.
     call ScriptSlot_SaveFromHram                  ; $5A1C
 
 jr_001_5a1f:
@@ -3738,6 +3755,8 @@ PrintFrame_LoadPart::
     add c                                         ; $68D1
     ld c, a                                       ; $68D2
     ld b, $00                                     ; $68D3
+
+    ; The wild frame's 3-byte far pointer; the part at + $3C0.
     ld hl, PrintFrame_Select_Tbl687D              ; $68D5
     add hl, bc                                    ; $68D8
     ld a, [hl+]                                   ; $68D9
@@ -3750,6 +3769,8 @@ PrintFrame_LoadPart::
     ld e, l                                       ; $68E2
     ld d, h                                       ; $68E3
     push af                                       ; $68E4
+
+    ; $280 bytes to $8A00, the next $280 to $8C80.
     ld hl, $8a00                                  ; $68E5
     ld bc, $0280                                  ; $68E8
     call Vram_CopyHBlankFar                       ; $68EB
@@ -3771,6 +3792,7 @@ PrintFrame_LoadPart::
 ; Reads: wReturnMode, wReturnState
 ; ================================================================================================================
 Jump_001_68fd:
+    ; (Separate entry `01:68FD`: the printer stopped and the return point.)
     call Prn_EngineStop                           ; $68FD
     ld a, [wReturnMode]                           ; $6900
     ld b, a                                       ; $6903
@@ -3790,6 +3812,8 @@ Jump_001_68fd:
 ; Reads: wPrnDevId, wPrnStatus
 ; ================================================================================================================
 Jump_001_690c:
+    ; (The print error at `01:690C`: message 4 for status bit 7, 7 for bit 6, 6 for bit 5, otherwise 5; the printer
+    ; stopped.)
     ld a, [wPrnStatus]                            ; $690C
     cp $ff                                        ; $690F
     jr z, jr_001_692b                             ; $6911
@@ -4065,6 +4089,8 @@ Mode06_State00::
     ld b, BANK(ScriptSlots_Clear)                 ; $6A71
     ld hl, ScriptSlots_Clear                      ; $6A73
     call Far_Call                                 ; $6A76
+
+    ; Objects and scripts cleared, two far copies.
     call Copy_FarInline                           ; $6A79
 
     db $50, $73, $23, $00, $86, $00, $04
@@ -4073,6 +4099,7 @@ Mode06_State00::
 
     db $f0, $75, $31, $00, $98, $00, $04
 
+    ; Both return points here; the key repeat; the print variables cleared.
     ld b, MODE_PRINTING                           ; $6A8D
     ld c, $00                                     ; $6A8F
     call Mode_SaveReturnD8F2                      ; $6A91
@@ -4104,6 +4131,8 @@ Mode06_State00::
     ld [wSndMusicReq], a                          ; $6ACD
     pop af                                        ; $6AD0
     ei                                            ; $6AD1
+
+    ; The album page's photo and its frame.
     ld a, [wMode03_State02_D933]                  ; $6AD2
     ld b, BANK(Photo_FindSlotA)                   ; $6AD5
     ld hl, Photo_FindSlotA                        ; $6AD7
@@ -4117,6 +4146,8 @@ Mode06_State00::
     call FrameRec_LoadDefault                     ; $6AEE
     ld hl, wLcdcShadow                            ; $6AF1
     set 2, [hl]                                   ; $6AF4
+
+    ; 8 x 16 sprites, five objects, a fade in to the print frame screen.
     ld bc, $2020                                  ; $6AF6
     ld de, ObjScript_02_61F2_Mode05_StampWindow_State06 + $6 ; $6AF9
     call Object_CreateWithParam                   ; $6AFC
@@ -4211,6 +4242,8 @@ Mode06_State02::
     ld b, BANK(ScriptSlots_Clear)                 ; $6B8B
     ld hl, ScriptSlots_Clear                      ; $6B8D
     call Far_Call                                 ; $6B90
+
+    ; The wild frames' screen: objects cleared, the split at line $27, the map's two halves.
     call Stat_SetTileToggleAt27                   ; $6B93
     ld de, Map_20_7800_Mode06_Printing_State02    ; $6B96
     ld a, $20                                     ; $6B99
@@ -4223,6 +4256,8 @@ Mode06_State02::
     ld bc, $0120                                  ; $6BAC
     call Copy_FarDEtoHL                           ; $6BAF
     ei                                            ; $6BB2
+
+    ; The wild frame's tiles and its slide object; a fade in to state 4.
     ld a, [wPrintFrame_Next_D935]                 ; $6BB3
     ld b, BANK(PrintFrame_LoadTiles)              ; $6BB6
     ld hl, PrintFrame_LoadTiles                   ; $6BB8
@@ -4266,8 +4301,6 @@ Jump_001_6bcc:
     res 0, [hl]                                   ; $6BEC
     pop hl                                        ; $6BEE
     ld b, MODE_VIEW_ALBUM                         ; $6BEF
-
-    ; Left / Right on a wild frame: back to the print frames (state 1).
     ld c, $01                                     ; $6BF1
     call Fade_GoToB                               ; $6BF3
     ret                                           ; $6BF6
@@ -4312,6 +4345,8 @@ Jump_001_6c0c:
     ld [wSndSfx1], a                              ; $6C0F
     pop af                                        ; $6C12
     ld b, MODE_PRINTING                           ; $6C13
+
+    ; Left / Right on a wild frame: back to the print frames (state 1).
     ld c, $01                                     ; $6C15
     call Fade_GoToB                               ; $6C17
     ret                                           ; $6C1A
@@ -6016,6 +6051,8 @@ jr_001_7451:
 ; C: handler of state $23 of mode $06 (word 35 of Mode06_StateTable)
 Mode06_State23::
     rst Rst08_WaitVBlank                          ; $746E
+
+    ; Waits for the printer engine's poll count 1.
     ld a, [wPrnPollCnt]                           ; $746F
     cp $01                                        ; $7472
     jr nz, Mode06_State23                         ; $7474
@@ -6035,6 +6072,8 @@ jr_001_7486:
     ld b, BANK(ScriptSlots_Clear)                 ; $748D
     ld hl, ScriptSlots_Clear                      ; $748F
     call Far_Call                                 ; $7492
+
+    ; The poll count set to 3; the game's tiles, apple count, map and music.
     ld a, $03                                     ; $7495
     ld [wPrnPollCnt], a                           ; $7497
     call Lcd_SetupInlineNoIE                      ; $749A
@@ -6058,6 +6097,8 @@ jr_001_7486:
     ld a, MUSIC_PRINTING_06_23                    ; $74CC
     ld [wSndMusicReq], a                          ; $74CE
     pop af                                        ; $74D1
+
+    ; The apples caught and the record in two digits.
     ld a, [wMode06_State23_D94F]                  ; $74D2
     ld de, $97a0                                  ; $74D5
     ld b, BANK(Number_DrawTwoDigits)              ; $74D8
@@ -6068,6 +6109,8 @@ jr_001_7486:
     ld b, BANK(Number_DrawTwoDigits)              ; $74E6
     ld hl, Number_DrawTwoDigits                   ; $74E8
     call Far_CallKeepA                            ; $74EB
+
+    ; The last strip: the apples caught added to the Kitts, the result's objects; otherwise the game's objects.
     ld a, [wMode06_State10_D951]                  ; $74EE
     and a                                         ; $74F1
     jr z, jr_001_752c                             ; $74F2
@@ -6107,6 +6150,7 @@ jr_001_752c:
     ld de, ObjScript_02_71F2_Mode06_Printing_State24 ; $753E
     call Object_Create                            ; $7541
 
+    ; A fade to the print script's end state.
 jr_001_7544:
     call PrintScript_NextState                    ; $7544
     call Fade_GoTo                                ; $7547

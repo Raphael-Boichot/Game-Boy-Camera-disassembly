@@ -732,6 +732,7 @@ Sgb_SendPacket::
     ld b, a                                       ; $6AAA
     ld c, $00                                     ; $6AAB
 
+    ; Reset pulse, then 16 bytes of 8 bits.
 jr_008_6aad:
     push bc                                       ; $6AAD
     ld a, $00                                     ; $6AAE
@@ -763,6 +764,7 @@ jr_008_6ac2:
     dec b                                         ; $6ACB
     jr nz, jr_008_6ab6                            ; $6ACC
 
+    ; Stop bit (0).
     ld a, $20                                     ; $6ACE
     ldh [c], a                                    ; $6AD0
     ld a, $30                                     ; $6AD1

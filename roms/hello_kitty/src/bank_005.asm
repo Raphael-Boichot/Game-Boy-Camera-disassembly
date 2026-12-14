@@ -311,6 +311,8 @@ jr_005_414e:
 jr_005_4166:
     inc b                                         ; $4166
     ld a, b                                       ; $4167
+
+    ; The 30 photo records verified, each bad one rewritten.
     cp $1e                                        ; $4168
     jr nz, jr_005_414e                            ; $416A
 
@@ -347,6 +349,8 @@ jr_005_41a2:
     ld b, BANK(Counters_Load)                     ; $41A2
     ld hl, Counters_Load                          ; $41A4
     call Far_Call                                 ; $41A7
+
+    ; The vector, the ID card and the counters checked; without a name card its photos and data cleared.
     ld a, [wNameCardMade]                         ; $41AA
     and a                                         ; $41AD
     jr nz, jr_005_41c0                            ; $41AE
@@ -378,6 +382,8 @@ jr_005_41c0:
 
     ld b, MODE_FACTORY_CHECK                      ; $41E5
     ld c, $03                                     ; $41E7
+
+    ; A bad calibration: the factory calibration; otherwise the camera set up.
     call Fade_GoTo                                ; $41E9
     ret                                           ; $41EC
 
@@ -2491,6 +2497,8 @@ TakePhotos_FrameCallback::
     ld hl, Bank05_FrameUpdate                     ; $4F41
     call Far_Call                                 ; $4F44
     ld a, [wKeysNew]                              ; $4F47
+
+    ; A: the lens kept, the frame drawn, back to the live view's callback.
     bit PADB_A, a                                 ; $4F4A
     jr z, jr_005_4f75                             ; $4F4C
 
@@ -2519,6 +2527,8 @@ jr_005_4f55:
 
 jr_005_4f75:
     ld a, [wKeysNew]                              ; $4F75
+
+    ; B: the normal lens.
     bit PADB_B, a                                 ; $4F78
     jr z, jr_005_4f83                             ; $4F7A
 
@@ -2528,6 +2538,8 @@ jr_005_4f75:
 
 jr_005_4f83:
     ld a, [wKeysNewRepeat]                        ; $4F83
+
+    ; Up: the previous lens (stops at the first), its preview; a random number drawn and dropped.
     bit PADB_UP, a                                ; $4F86
     jr z, jr_005_4fba                             ; $4F88
 
@@ -2561,6 +2573,8 @@ jr_005_4f9e:
 
 jr_005_4fba:
     ld a, [wKeysNewRepeat]                        ; $4FBA
+
+    ; Down: the next lens (up to $13), its preview.
     bit PADB_DOWN, a                              ; $4FBD
     jr z, jr_005_4ff2                             ; $4FBF
 
@@ -2652,6 +2666,8 @@ TakePhotos_FrameCallback2::
     ld hl, Bank05_FrameUpdate                     ; $501A
     call Far_Call                                 ; $501D
     ld a, [wKeysHeld]                             ; $5020
+
+    ; START released: the key repeat and the live view's callback.
     bit PADB_START, a                             ; $5023
     jr nz, jr_005_5040                            ; $5025
 
@@ -2674,6 +2690,8 @@ TakePhotos_FrameCallback2::
 
 jr_005_5040:
     ld a, [wKeysNewRepeat]                        ; $5040
+
+    ; Up / Down: the brightness 1-$10, with a sound.
     bit PADB_UP, a                                ; $5043
     jr z, jr_005_505d                             ; $5045
 
@@ -2714,6 +2732,8 @@ jr_005_5077:
 
 jr_005_507a:
     ld a, [wKeysNewRepeat]                        ; $507A
+
+    ; Left / Right: the contrast 1-$10, with a sound.
     bit PADB_LEFT, a                              ; $507D
     jr z, jr_005_5097                             ; $507F
 
@@ -2788,6 +2808,8 @@ TakePhotos_FrameCallback3::
 
 jr_005_50c8:
     ld a, [wKeysNew]                              ; $50C8
+
+    ; B: the lens one step back, the normal lens, or the main menu.
     bit PADB_B, a                                 ; $50CB
     jr z, jr_005_510d                             ; $50CD
 
@@ -2833,6 +2855,8 @@ jr_005_5101:
 
 jr_005_510d:
     ld a, [wKeysNew]                              ; $510D
+
+    ; A: the lens's next step, or the shutter.
     bit PADB_A, a                                 ; $5110
     jp z, Jump_005_5159                           ; $5112
 
@@ -2889,6 +2913,8 @@ jr_005_5145:
 ; ================================================================================================================
 Jump_005_5159:
     ld a, [wKeysNewRepeat]                        ; $5159
+
+    ; Left / Right: a slide object and state 8.
     bit PADB_LEFT, a                              ; $515C
     jr z, jr_005_5173                             ; $515E
 
@@ -2919,6 +2945,7 @@ jr_005_5173:
     jp Far_Return                                 ; $518A
 
 
+    ; Up / Down: the lens chooser, its music; a random number into `wTakePhotos_FrameCallback_D92F`.
 jr_005_518d:
     ld a, [wKeysNew]                              ; $518D
     and PADF_UP | PADF_DOWN                       ; $5190
@@ -2957,6 +2984,8 @@ jr_005_51bd:
 
 jr_005_51c7:
     ld a, [wKeysHeld]                             ; $51C7
+
+    ; Start held: the exposure overlay.
     bit PADB_START, a                             ; $51CA
     jr z, jr_005_51e2                             ; $51CC
 
@@ -3196,6 +3225,7 @@ Mode02_StateTable::
 ; C: copies the 8-byte record 05:5425 + 8 x [$D996] into $D9C6 and the 16 bytes at [$D9CA] into $D9CE; runs on its
 ; screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read
 Stamp_SelectCategory::
+    ; The category's 8-byte record into $D9C6.
     ld a, [wStamp_CursorUpdate_D996]              ; $5465
     ld c, a                                       ; $5468
     ld b, $00                                     ; $5469
@@ -3220,6 +3250,8 @@ jr_005_5482:
     jr nz, jr_005_5482                            ; $5486
 
     ld c, $10                                     ; $5488
+
+    ; Its 16-byte cursor table into $D9CE.
     ld a, [wStamp_SelectCategory_D9CA]            ; $548A
     ld e, a                                       ; $548D
     ld a, [wStamp_SelectCategory_D9CB]            ; $548E
@@ -3238,6 +3270,8 @@ jr_005_5495:
     ld l, a                                       ; $54A0
     ld a, [wStamp_SelectCategory_D9CD]            ; $54A1
     ld h, a                                       ; $54A4
+
+    ; The variant's graphics and mask pointers.
     ld a, [wStamp_CursorUpdate_D997]              ; $54A5
     sla a                                         ; $54A8
     sla a                                         ; $54AA
@@ -3582,6 +3616,7 @@ jr_005_565f:
     push bc                                       ; $565F
     push de                                       ; $5660
 
+    ; Each tile's 16 bytes copied into the icon tiles; after each row of tiles a gap of 1 tile, then of 9, in turn.
 jr_005_5661:
     ld b, $10                                     ; $5661
 
@@ -3665,6 +3700,7 @@ jr_005_56a6:
     push bc                                       ; $56A6
     push de                                       ; $56A7
 
+    ; Each mask byte inverted into plane 0, plane 1 cleared: 8 rows a tile; the same gaps of 1 and 9 tiles in turn.
 jr_005_56a8:
     ld b, $08                                     ; $56A8
 
@@ -3771,6 +3807,7 @@ Stamp_MirrorIfFlagged::
 ; C: horizontal mirror of a buffer [$D9DA] tiles wide: each byte bit-reversed and swapped with its mirror position;
 ; the Japanese name (04:5E85, the same code), owner 2026-11-23; was Stamp_MirrorGfx
 Stamp_MirrorSpriteTiles::
+    ; w from the category; DE = the last column (HL + (w - 1) x 32); (w + 1) / 2 swaps.
     push hl                                       ; $56FF
     ld a, [wStamp_SelectCategory_D9DA]            ; $5700
     ld b, a                                       ; $5703
@@ -3789,6 +3826,8 @@ Stamp_MirrorSpriteTiles::
     pop hl                                        ; $5714
     ld a, $03                                     ; $5715
 
+    ; Each band: each byte pair swapped with both reversed, bit by bit (`rl [hl]` takes a bit of A and gives one
+    ; back); DE moves back a column as HL moves on.
 jr_005_5717:
     ldh [hScratchA], a                            ; $5717
     push bc                                       ; $5719
@@ -3834,6 +3873,7 @@ jr_005_574e:
     dec b                                         ; $574E
     jr nz, jr_005_571c                            ; $574F
 
+    ; The next band, $A0 bytes on.
     pop hl                                        ; $5751
     pop de                                        ; $5752
     pop bc                                        ; $5753
@@ -3874,6 +3914,7 @@ jr_005_5762:
 ; its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5EF8, the same
 ; code), owner 2026-11-23; was Stamp_MirrorSrcGfx
 Stamp_MirrorGfxBuffer::
+    ; w; DE = the row's last tile; the row length w x 16; (w + 1) / 2 swaps.
     push hl                                       ; $5768
     ld a, [wStamp_SelectCategory_D9DA]            ; $5769
     ld b, a                                       ; $576C
@@ -3894,6 +3935,7 @@ Stamp_MirrorGfxBuffer::
     pop hl                                        ; $577F
     ld a, $06                                     ; $5780
 
+    ; Each tile row: tile i swapped with tile w - 1 - i, bytes bit-reversed.
 jr_005_5782:
     ldh [hScratchA], a                            ; $5782
     push bc                                       ; $5784
@@ -3939,6 +3981,7 @@ jr_005_57b9:
     dec b                                         ; $57B9
     jr nz, jr_005_5787                            ; $57BA
 
+    ; The next tile row.
     pop hl                                        ; $57BC
     pop de                                        ; $57BD
     pop bc                                        ; $57BE
@@ -3978,6 +4021,7 @@ jr_005_57cb:
 ; its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5F6B, the same
 ; code), owner 2026-11-23; was Stamp_MirrorSrcMask
 Stamp_MirrorMaskBuffer::
+    ; w; DE = the row's last tile; the row length w x 8; (w + 1) / 2 swaps.
     push hl                                       ; $57D1
     ld a, [wStamp_SelectCategory_D9DA]            ; $57D2
     ld b, a                                       ; $57D5
@@ -4000,6 +4044,7 @@ Stamp_MirrorMaskBuffer::
     pop hl                                        ; $57EC
     ld a, $06                                     ; $57ED
 
+    ; Each tile row: tile i swapped with tile w - 1 - i, bytes bit-reversed.
 jr_005_57ef:
     ldh [hScratchA], a                            ; $57EF
     push bc                                       ; $57F1
@@ -4045,6 +4090,7 @@ jr_005_5826:
     dec b                                         ; $5826
     jr nz, jr_005_57f4                            ; $5827
 
+    ; The next tile row.
     pop hl                                        ; $5829
     pop de                                        ; $582A
     pop bc                                        ; $582B
@@ -4114,6 +4160,8 @@ Stamp_CursorUpdate::
     ld a, [wStamp_CursorUpdate_D9AA]              ; $5855
     add [hl]                                      ; $5858
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $5859
+
+    ; The cursor shown or moved by the window's step.
     ld a, [wStamp_ObjSlideIn_D994]                ; $585B
     and a                                         ; $585E
     jr z, jr_005_5866                             ; $585F
@@ -4138,6 +4186,8 @@ jr_005_5866:
 
 jr_005_587a:
     ld de, $0002                                  ; $587A
+
+    ; The D-pad through the page's cursor table ($F0 / $F1 the previous or next page, $F8 / $F9 scroll).
     ld a, [wKeysNewRepeat]                        ; $587D
     bit PADB_LEFT, a                              ; $5880
     jr nz, jr_005_58a2                            ; $5882
@@ -4234,6 +4284,7 @@ jr_005_590f:
     ret                                           ; $590F
 
 
+    ; Another page: the category and its graphics, a sound.
 jr_005_5910:
     ld a, [wStamp_CursorUpdate_D996]              ; $5910
     dec a                                         ; $5913
@@ -4363,6 +4414,7 @@ Jump_005_5996:
     cp $02                                        ; $5999
     jr nc, jr_005_59be                            ; $599B
 
+    ; A on the left column: the next variant (0-3).
     ld a, [wStamp_CursorUpdate_D997]              ; $599D
     inc a                                         ; $59A0
     and $03                                       ; $59A1
@@ -4385,6 +4437,8 @@ jr_005_59be:
     ld a, SFX1_19                                 ; $59BF
     ld [wSndSfx1], a                              ; $59C1
     pop af                                        ; $59C4
+
+    ; A on a stamp: selected, its position kept, the window closes.
     ld a, [wStamp_CursorUpdate_D9A9]              ; $59C5
     ld [wStamp_ObjPlaceOnStart_D9C2], a           ; $59C8
     ld a, [wStamp_CursorUpdate_D9AA]              ; $59CB
@@ -5184,6 +5238,8 @@ AlbumText_CursorUpdate::
     ld a, [wAlbumText_CursorUpdate_D991]          ; $620B
     add [hl]                                      ; $620E
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $620F
+
+    ; The cursor shown or moved by the step of `wStamp_ObjSlideIn_D994`.
     ld a, [wStamp_ObjSlideIn_D994]                ; $6211
     and a                                         ; $6214
     jr z, jr_005_621c                             ; $6215
@@ -5205,6 +5261,7 @@ jr_005_621c:
     ret                                           ; $622A
 
 
+    ; The D-pad moves over the keyboard's keys (wrapping by row), with a sound.
 jr_005_622b:
     ld a, [wKeysNewRepeat]                        ; $622B
     ld de, $0002                                  ; $622E
@@ -5402,6 +5459,9 @@ jr_005_6304:
 
 jr_005_630d:
     ld a, [wKeysNew]                              ; $630D
+
+    ; A: the key's character put at the text cursor, which moves right; the special keys (voiced marks, space, delete)
+    ; by their own paths.
     bit PADB_A, a                                 ; $6310
     ret z                                         ; $6312
 
@@ -5967,6 +6027,8 @@ Text_SmallGlyphAddrDA56::
 ; / $C4E0
 Digits_CopyDA60::
     ldh a, [hMode]                                ; $6534
+
+    ; The destination: VRAM $8600, or the print buffer $C600 while printing.
     cp MODE_PRINTING                              ; $6536
     jr nz, jr_005_653f                            ; $6538
 
@@ -5981,6 +6043,8 @@ jr_005_6542:
 
 jr_005_6544:
     push af                                       ; $6544
+
+    ; Each of the 4 bytes as two digit tiles, high nibble then low.
     call Digits_HighNibbleTileAddr                ; $6545
     ld bc, $0010                                  ; $6548
     ld a, $0c                                     ; $654B
@@ -6011,6 +6075,8 @@ jr_005_6571:
 
 jr_005_6573:
     push af                                       ; $6573
+
+    ; Then small glyphs from $DA56.
     call Text_SmallGlyphAddrDA56                  ; $6574
     ld bc, $0020                                  ; $6577
     ld a, $11                                     ; $657A
@@ -6020,6 +6086,7 @@ jr_005_6573:
     cp $09                                        ; $6581
     jr nz, jr_005_6573                            ; $6583
 
+    ; Then the tiles chosen by byte $0D of the photo's owner record (the sex).
     ld a, [wSlotTagOwnerCopy + $d]                ; $6585
     and $03                                       ; $6588
     swap a                                        ; $658A
@@ -7186,6 +7253,7 @@ Photo_DrawNumber::
 
     ld a, $01                                     ; $6E5F
 
+    ; The number as BCD (0 shown as 1).
 jr_005_6e61:
     call Bin_ToBcd                                ; $6E61
     ld a, c                                       ; $6E64
@@ -7207,6 +7275,8 @@ jr_005_6e6b:
     ld a, $0c                                     ; $6E78
     ld hl, $87b0                                  ; $6E7A
     ld bc, $0010                                  ; $6E7D
+
+    ; Its two digit tiles to VRAM.
     call Vram_CopyHBlankFar                       ; $6E80
     pop bc                                        ; $6E83
     ld a, c                                       ; $6E84
@@ -7230,6 +7300,7 @@ jr_005_6e6b:
 
     ld a, $01                                     ; $6EA3
 
+    ; The same into the buffer with plain copies.
 jr_005_6ea5:
     call Bin_ToBcd                                ; $6EA5
     ld a, c                                       ; $6EA8
@@ -7384,6 +7455,8 @@ Mode03_State00::
     ld b, BANK(ScriptSlots_Clear)                 ; $6F89
     ld hl, ScriptSlots_Clear                      ; $6F8B
     call Far_Call                                 ; $6F8E
+
+    ; Objects and scripts cleared; the album's tiles and the icon column's map.
     call Copy_FarInline                           ; $6F91
 
     db $00, $40, $15, $00, $80, $00, $18
@@ -7408,6 +7481,7 @@ jr_005_6fba:
 
     db $40, $5e, $22, $00, $98, $00, $04
 
+    ; The icon cursor, the return point, the stamp window's variables.
 jr_005_6fc4:
     ld a, [wMode03_State02_D8F7]                  ; $6FC4
     ld [wMenu07_CursorUpdate_D8F4], a             ; $6FC7
@@ -7434,6 +7508,8 @@ jr_005_6fc4:
     ld [wStamp_CursorUpdate_D9C4], a              ; $6FFA
     ld a, $45                                     ; $6FFD
     ld [wStamp_CursorUpdate_D9C5], a              ; $6FFF
+
+    ; The split at line $47, the frame callback, the LCD, the key repeat, the music.
     call Stat_SetTileToggleAt47                   ; $7002
     call Serial_SetFarCallback                    ; $7005
 
@@ -7452,6 +7528,8 @@ jr_005_6fc4:
     ld [wSndMusicReq], a                          ; $7021
     pop af                                        ; $7024
     ei                                            ; $7025
+
+    ; The page: the owner's page, or the photo's thumbnail and its line of text (or the empty one).
     ld a, [wMode03_State02_D933]                  ; $7026
     and a                                         ; $7029
     jr nz, jr_005_7044                            ; $702A
@@ -7502,6 +7580,8 @@ jr_005_706d:
     call Far_Call                                 ; $708A
     ld b, MODE_VIEW_ALBUM                         ; $708D
     ld c, STATE_03_VIEW_PHOTOS_ALBUM              ; $708F
+
+    ; The name card's fields; a fade in to state 2 and the objects.
     call Fade_GoTo                                ; $7091
     ld bc, $4438                                  ; $7094
     ld de, ObjScript_02_621E_Album_Arrow61FE + $A ; $7097
@@ -7538,6 +7618,8 @@ Mode03_State01::
     ld b, BANK(ScriptSlots_Clear)                 ; $70BF
     ld hl, ScriptSlots_Clear                      ; $70C1
     call Far_Call                                 ; $70C4
+
+    ; Objects and scripts cleared; the album's tiles and the icon column's map.
     call Copy_FarInline                           ; $70C7
 
     db $00, $40, $15, $00, $80, $00, $18
@@ -7565,12 +7647,15 @@ jr_005_70f7:
 
     db $40, $5e, $22, $00, $98, $00, $04
 
+    ; The icon cursor, the return point, the stamp window's variables.
 jr_005_7101:
     ld a, [wMode03_State02_D8F7]                  ; $7101
     ld [wMenu07_CursorUpdate_D8F4], a             ; $7104
     ld b, MODE_VIEW_ALBUM                         ; $7107
     ld c, $01                                     ; $7109
     call Mode_SaveReturnD8F2                      ; $710B
+
+    ; The split at line $47, the frame callback, the LCD, the key repeat, the music.
     call Stat_SetTileToggleAt47                   ; $710E
     call Serial_SetFarCallback                    ; $7111
 
@@ -7589,6 +7674,8 @@ jr_005_7101:
     ld [wSndMusicReq], a                          ; $712D
     pop af                                        ; $7130
     ei                                            ; $7131
+
+    ; The page: the owner's page, or the photo's thumbnail and its line of text (or the empty one).
     ld a, [wMode03_State02_D933]                  ; $7132
     and a                                         ; $7135
     jr nz, jr_005_7150                            ; $7136
@@ -7639,6 +7726,8 @@ jr_005_7179:
     call Far_Call                                 ; $7196
     ld b, MODE_VIEW_ALBUM                         ; $7199
     ld c, STATE_03_VIEW_PHOTOS_ALBUM              ; $719B
+
+    ; The name card's fields; a fade in to state 2 and the objects.
     call Fade_GoTo                                ; $719D
     ld bc, $4438                                  ; $71A0
     ld de, ObjScript_02_621E_Album_Arrow61FE + $A ; $71A3

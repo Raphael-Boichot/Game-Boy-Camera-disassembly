@@ -1,1 +1,2 @@
 bank,pc,value,reason
+00,255D,ff88,"`ld bc,$ff88` is the offset -$78 added to HL (`add hl,bc`) between two passes of Img_ExpandThumb; not an HRAM address"

@@ -1173,6 +1173,8 @@ PlayMenu_CursorUpdate::
     and a                                         ; $4D00
     jr nz, jr_002_4d24                            ; $4D01
 
+    ; The menu's 8-byte item records: position (2 bytes), the item reached by Left, Right, Up and Down (bytes 2-5, $FF
+    ; none), the target mode and state (bytes 6-7).
     ld a, [wKeysNewRepeat]                        ; $4D03
     ld de, $0002                                  ; $4D06
     bit 5, a                                      ; $4D09
@@ -1195,6 +1197,7 @@ PlayMenu_CursorUpdate::
     bit PADB_A, a                                 ; $4D20
     jr nz, jr_002_4d83                            ; $4D22
 
+    ; No key: the cursor kept at its item's position.
 jr_002_4d24:
     ldh a, [hMode07_StateTable_FFD1]              ; $4D24
     ld c, a                                       ; $4D26
@@ -1234,6 +1237,8 @@ jr_002_4d44:
     add hl, bc                                    ; $4D5C
     add hl, de                                    ; $4D5D
     ld a, [hl]                                    ; $4D5E
+
+    ; A direction: the item it leads to, the cursor moved there with a sound.
     cp $ff                                        ; $4D5F
     jr z, jr_002_4d82                             ; $4D61
 
@@ -1275,6 +1280,8 @@ jr_002_4d83:
     add hl, bc                                    ; $4D9B
     add hl, de                                    ; $4D9C
     ld a, [hl+]                                   ; $4D9D
+
+    ; A: the item's mode and state, the choice flag set, a sound.
     ldh [hMenuMode], a                            ; $4D9E
     ld a, [hl+]                                   ; $4DA0
     ldh [hMenuState], a                           ; $4DA1
@@ -1398,10 +1405,13 @@ Album_CursorUpdate::
     and a                                         ; $4E48
     jr nz, jr_002_4e73                            ; $4E49
 
+    ; Nothing while a fade runs or START is held (START + A is the album's shortcut).
     ld a, [wKeysHeld]                             ; $4E4B
     bit PADB_START, a                             ; $4E4E
     jr nz, jr_002_4e73                            ; $4E50
 
+    ; The menu's 8-byte item records: position (2 bytes), the item reached by Left, Right, Up and Down (bytes 2-5, $FF
+    ; none), the target mode and state (bytes 6-7).
     ld a, [wKeysNewRepeat]                        ; $4E52
     ld de, $0002                                  ; $4E55
     bit 5, a                                      ; $4E58
@@ -1424,6 +1434,7 @@ Album_CursorUpdate::
     bit PADB_A, a                                 ; $4E6F
     jr nz, jr_002_4eda                            ; $4E71
 
+    ; No key: the cursor kept at its item's position.
 jr_002_4e73:
     ldh a, [hMode07_StateTable_FFD1]              ; $4E73
     ld c, a                                       ; $4E75
@@ -1463,6 +1474,8 @@ jr_002_4e93:
     add hl, bc                                    ; $4EAB
     add hl, de                                    ; $4EAC
     ld a, [hl]                                    ; $4EAD
+
+    ; A direction: the item it leads to, the cursor moved there with a sound.
     cp $ff                                        ; $4EAE
     jr z, jr_002_4ed1                             ; $4EB0
 
@@ -1495,6 +1508,7 @@ jr_002_4ed2:
     ret                                           ; $4ED9
 
 
+    ; A on the owner's page (page 0): a refusal sound; otherwise the item's mode and state, a fade object and a sound.
 jr_002_4eda:
     ld a, [wMode03_State02_D933]                  ; $4EDA
     and a                                         ; $4EDD
@@ -1893,6 +1907,7 @@ ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A::
 ; C: ends when $D8E0 bit 2 is set; animates on hFF9D bit 3; runs on its screen (0F:05) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_ObjTick::
+    ; Ends when bit 2 of the choice flag is set; waits during a fade.
     ld a, [wMode07_StateTable_D8E0]               ; $50CE
     bit 2, a                                      ; $50D1
     jp nz, Obj_End                                ; $50D3
@@ -1901,6 +1916,7 @@ Puzzle15_ObjTick::
     and a                                         ; $50D9
     ret nz                                        ; $50DA
 
+    ; The cursor on the empty cell, blinking every 8 frames.
     ldh a, [hFrameCounter]                        ; $50DB
     and $08                                       ; $50DD
     jr nz, jr_002_50eb                            ; $50DF
@@ -1929,6 +1945,7 @@ jr_002_50f0:
     bit PADB_DOWN, a                              ; $5102
     jp nz, Jump_002_517d                          ; $5104
 
+    ; B: bit 1 of the choice flag (the stop question), the object ends.
     bit PADB_B, a                                 ; $5107
     jp nz, Jump_002_510d                          ; $5109
 
@@ -1958,6 +1975,8 @@ Jump_002_510d:
 ; Takes the address of: wPuzzleEmptyX
 ; ================================================================================================================
 Jump_002_5115:
+    ; Left: the piece right of the empty cell slides left (the empty cell moves right, up to column 3), with its slide
+    ; script.
     ld a, [wPuzzleEmptyX]                         ; $5115
     cp $03                                        ; $5118
     ret z                                         ; $511A
@@ -1985,6 +2004,7 @@ Jump_002_5115:
 ; Takes the address of: wPuzzleEmptyX
 ; ================================================================================================================
 Jump_002_5138:
+    ; Right: the piece on the left slides right.
     ld a, [wPuzzleEmptyX]                         ; $5138
     and a                                         ; $513B
     ret z                                         ; $513C
@@ -2012,6 +2032,7 @@ Jump_002_5138:
 ; Takes the address of: wPuzzleEmptyY
 ; ================================================================================================================
 Jump_002_515a:
+    ; Up: the piece below slides up.
     ld a, [wPuzzleEmptyY]                         ; $515A
     cp $03                                        ; $515D
     ret z                                         ; $515F
@@ -2039,6 +2060,7 @@ Jump_002_515a:
 ; Takes the address of: wPuzzleEmptyY
 ; ================================================================================================================
 Jump_002_517d:
+    ; Down: the piece above slides down.
     ld a, [wPuzzleEmptyY]                         ; $517D
     and a                                         ; $5180
     ret z                                         ; $5181
@@ -2691,6 +2713,7 @@ Scratch_CursorUpdate::
     and a                                         ; $53DE
     jr nz, jr_002_5408                            ; $53DF
 
+    ; The D-pad moves the cursor over the card's spots (the menu records).
     ld a, [wKeysNewRepeat]                        ; $53E1
     ld de, $0002                                  ; $53E4
     bit 5, a                                      ; $53E7
@@ -2710,9 +2733,13 @@ Scratch_CursorUpdate::
 
     inc e                                         ; $53FA
     ld a, [wKeysNew]                              ; $53FB
+
+    ; A on a spot: scratched (`wScratch_CursorUpdate_D95F`), its picture drawn; two spots scratched end the card (bit
+    ; 2 of the choice flag).
     bit PADB_A, a                                 ; $53FE
     jp nz, Jump_002_5480                          ; $5400
 
+    ; B: bit 1 of the choice flag (leaving), the object ends.
     bit PADB_B, a                                 ; $5403
     jp nz, Jump_002_54db                          ; $5405
 
@@ -3177,6 +3204,7 @@ KittHost_YesNoCursor::
     and a                                         ; $574C
     jr nz, jr_002_577a                            ; $574D
 
+    ; The D-pad through the item records as the menu cursors; A on yes, or A on no and B, end the choice.
     ld a, [wKeysNewRepeat]                        ; $574F
     ld de, $0002                                  ; $5752
     bit 5, a                                      ; $5755
@@ -3204,6 +3232,7 @@ KittHost_YesNoCursor::
     bit PADB_B, a                                 ; $5775
     jp nz, Jump_002_57f2                          ; $5777
 
+    ; No key: the cursor blinks (hidden 8 frames of 16).
 jr_002_577a:
     ldh a, [hFrameCounter]                        ; $577A
     and $08                                       ; $577C
@@ -3287,6 +3316,7 @@ jr_002_57e3:
 ; Takes the address of: wObjCmd_SetDC63
 ; ================================================================================================================
 Jump_002_57e4:
+    ; A on yes: one sound; A on no, or B: another.
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $57E4
     and a                                         ; $57E7
     jr nz, jr_002_57f2                            ; $57E8
@@ -3310,6 +3340,8 @@ jr_002_57f2:
     ld hl, wObjCmd_SetDC65                        ; $57F2
     call Obj_Sound                                ; $57F5
 
+    ; The item's byte: its low nibble the answer into `hMenuMode`, its high nibble an object script; a 60-frame
+    ; countdown; bit 2 of the choice flag.
 jr_002_57f8:
     call KittHost_ItemRecord                      ; $57F8
     ld a, [hl]                                    ; $57FB
@@ -5557,6 +5589,8 @@ ObjScript_02_6AD4_Mode05_StampWindow_State06::
 ; replays (port/entry_modes_kitty.csv); code read
 Stamp_ObjPlaceOnStart::
     ld a, [wKeysNew]                              ; $6ADA
+
+    ; START: the stamp list opens.
     bit PADB_START, a                             ; $6ADD
     jr z, jr_002_6b20                             ; $6ADF
 
@@ -5599,6 +5633,7 @@ Jump_002_6ae1:
     ret                                           ; $6B1F
 
 
+    ; The D-pad held moves the stamp (with speed), kept on the photo (X below $A0, Y below $90).
 jr_002_6b20:
     ld a, [wKeysHeld]                             ; $6B20
     and PADF_A | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $6B23
@@ -5723,6 +5758,8 @@ jr_002_6b9f:
     jr z, jr_002_6bee                             ; $6BCE
 
     push af                                       ; $6BD0
+
+    ; A: the stamp put on the photo, with its sound; the photo marked changed.
     ld a, SFX4_0B                                 ; $6BD1
     ld [wSndSfx4], a                              ; $6BD3
     pop af                                        ; $6BD6
@@ -7324,6 +7361,7 @@ jr_002_74aa:
 ; 02:7686); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end
 ; with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_ObjKitty::
+    ; Each pose: the speed from the keys, X kept in the field, the position saved for the fruits.
     call Obj_GetSpeed                             ; $74AB
     call PrintGame_SpeedFromKeys                  ; $74AE
     call PrintGame_ClampX                         ; $74B1
@@ -7333,6 +7371,8 @@ PrintGame_ObjKitty::
     jr z, jr_002_74cc                             ; $74BC
 
     push af                                       ; $74BE
+
+    ; A: a jump, with its sound and script.
     ld a, SFX1_3A                                 ; $74BF
     ld [wSndSfx1], a                              ; $74C1
     pop af                                        ; $74C4

@@ -1633,6 +1633,7 @@ Menu07_CursorUpdate::
     and a                                         ; $4728
     jr nz, jr_007_4751                            ; $4729
 
+    ; The D-pad through the 8-byte item records, with a sound.
     ld a, [wKeysNewRepeat]                        ; $472B
     ld de, $0002                                  ; $472E
     bit 5, a                                      ; $4731
@@ -1652,6 +1653,8 @@ Menu07_CursorUpdate::
 
     inc e                                         ; $4748
     ld a, [wKeysNew]                              ; $4749
+
+    ; A: the item's mode and state, the choice flag, a sound.
     bit PADB_A, a                                 ; $474C
     jp nz, Jump_007_47fe                          ; $474E
 
@@ -2617,6 +2620,8 @@ Mode11_State00::
     call Far_Call                                 ; $4F8E
     ld b, MODE_STRAWBERRY_CHANNEL                 ; $4F91
     ld c, $0b                                     ; $4F93
+
+    ; The return point for printing; the background filled; the music stopped.
     call Mode_SaveReturnD8F2                      ; $4F95
     call Stat_SetTileToggleAt4F                   ; $4F98
     call Copy_FarInline                           ; $4F9B
@@ -2636,6 +2641,8 @@ Mode11_State00::
     db $83, $e4, $d0, $e4, $10, $10, $00, $00, $ff, $40, $03
 
     ld a, $29                                     ; $4FC6
+
+    ; The TV frame, its tiles, the Kitts, two objects.
     call FrameRec_LoadDefault                     ; $4FC8
     ld de, Gfx_25_63F0_Mode11_StrawberryChannel_State00 ; $4FCB
     ld hl, $8df0                                  ; $4FCE
@@ -2654,6 +2661,8 @@ Mode11_State00::
     ld a, $01                                     ; $4FF2
     ld [wFrameAnim_StepA_D903], a                 ; $4FF4
     ld b, BANK(StrawberryCh_PickRandomPage)       ; $4FF7
+
+    ; A random channel page, the corner table, the page loaded; a fade in.
     ld hl, StrawberryCh_PickRandomPage            ; $4FF9
     call Far_Call                                 ; $4FFC
     ld b, BANK(StrawberryCh_SetCornerTable)       ; $4FFF
@@ -3149,6 +3158,8 @@ jr_007_51e5:
     ld de, $c000                                  ; $5215
     ld hl, $9000                                  ; $5218
     ld bc, $0800                                  ; $521B
+
+    ; The paused picture redrawn ($C000 to $9000, $C800 to $8000).
     call Vram_CopyHBlank                          ; $521E
     ld de, $c800                                  ; $5221
     ld hl, $8000                                  ; $5224
@@ -3156,6 +3167,8 @@ jr_007_51e5:
     call Vram_CopyHBlank                          ; $522A
     ld a, $00                                     ; $522D
     ld b, BANK(KeyPrompt_LoadSounds)              ; $522F
+
+    ; Question 0, the TV frame, two objects.
     ld hl, KeyPrompt_LoadSounds                   ; $5231
     call Far_CallKeepA                            ; $5234
     ld a, $29                                     ; $5237
@@ -3180,6 +3193,8 @@ jr_007_51e5:
     call Far_Call                                 ; $526B
     ei                                            ; $526E
     ld b, BANK(StrawberryCh_CheckAfford)          ; $526F
+
+    ; The channel's music, or the locked one; a fade in to state $0C.
     ld hl, StrawberryCh_CheckAfford               ; $5271
     call Far_Call                                 ; $5274
     jr c, jr_007_5283                             ; $5277
@@ -3657,6 +3672,7 @@ StrawberryCh_LockedNoticeCallback::
     and a                                         ; $54CA
     jp nz, Jump_007_5566                          ; $54CB
 
+    ; B: the notice closes (a script), the locked channel's callback again.
     ld a, [wKeysNew]                              ; $54CE
     bit PADB_B, a                                 ; $54D1
     jp z, Jump_007_54f6                           ; $54D3
@@ -3718,6 +3734,8 @@ Jump_007_54f9:
 
 jr_007_5517:
     ld a, [wKeysNew]                              ; $5517
+
+    ; Left / Right: another channel (state 4), the notice's counter stepped.
     bit PADB_LEFT, a                              ; $551A
     jr z, jr_007_553f                             ; $551C
 
@@ -6341,6 +6359,7 @@ KittHost_TextStep::
     and $01                                       ; $657D
     ret nz                                        ; $657F
 
+    ; The line's text from the host's pointer table.
 jr_007_6580:
     ld a, [wKittHost_TextStep_D946]               ; $6580
     sla a                                         ; $6583
@@ -6440,6 +6459,7 @@ Jump_007_65ec:
 ; Reads: wMode10_State03_D940
 ; ================================================================================================================
 Jump_007_65ee:
+    ; Control codes insert the prize's digits.
     ld a, [wMode10_State03_D940]                  ; $65EE
     swap a                                        ; $65F1
     jr jr_007_660a                                ; $65F3
@@ -6509,6 +6529,8 @@ jr_007_660e:
     rl b                                          ; $661F
     sla c                                         ; $6621
     rl b                                          ; $6623
+
+    ; A character: its glyph copied to the next tile of the text area.
     ld a, [wMode14_State01_D8EF]                  ; $6625
     ld l, a                                       ; $6628
     ld a, [wMode14_State01_D8F0]                  ; $6629

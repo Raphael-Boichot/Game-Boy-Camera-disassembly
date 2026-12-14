@@ -544,7 +544,11 @@ Mode14_State00::
     ld de, $ffff                                  ; $448F
     ld hl, $8000                                  ; $4492
     ld bc, $1800                                  ; $4495
+
+    ; Objects and scripts cleared; the tiles filled with $FF.
     call Mem_FillWord                             ; $4498
+
+    ; One of four pictures at random.
     call Rng_Next                                 ; $449B
     and $03                                       ; $449E
     ld c, a                                       ; $44A0
@@ -567,6 +571,8 @@ Mode14_State00::
     ld hl, $8000                                  ; $44BB
     ld bc, $0600                                  ; $44BE
     call Copy_FarDEtoHL                           ; $44C1
+
+    ; The message's picture.
     ld a, [wMessage_Show_D8EC]                    ; $44C4
     sla a                                         ; $44C7
     ld c, a                                       ; $44C9
@@ -602,11 +608,14 @@ Mode14_State00::
     ld [wMode14_State01_D8F0], a                  ; $4507
     ld a, $11                                     ; $450A
     ld [wMode14_State01_D8F1], a                  ; $450C
+
+    ; The text's variables, the split, the frame callback.
     call Stat_SetTileToggleBAt4F                  ; $450F
     call Serial_SetFarCallback                    ; $4512
 
     dwb Frame_UpdateAll
 
+    ; One of four tunes at random, the LCD, a fade in.
     call Rng_Next                                 ; $4518
     and $06                                       ; $451B
     ld c, a                                       ; $451D
@@ -931,6 +940,7 @@ Menu06_CursorUpdate::
     and a                                         ; $46A6
     jr nz, jr_006_46cb                            ; $46A7
 
+    ; The D-pad through the 8-byte item records, with a sound.
     ld a, [wKeysNewRepeat]                        ; $46A9
     ld de, $0002                                  ; $46AC
     bit 5, a                                      ; $46AF
@@ -950,6 +960,8 @@ Menu06_CursorUpdate::
 
     inc e                                         ; $46C2
     ld a, [wKeysNew]                              ; $46C3
+
+    ; A: the item's mode and state, the choice flag, a sound.
     bit PADB_A, a                                 ; $46C6
     jp nz, Jump_006_4754                          ; $46C8
 
@@ -1136,6 +1148,8 @@ NameCardEdit_PhotoCursorUpdate::
     ld a, [wNameCardEdit_PhotoCursorUpdate_D984]  ; $47D7
     add [hl]                                      ; $47DA
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $47DB
+
+    ; The cursor shown or moved by the field's step.
     ld a, [wStamp_ObjSlideIn_D994]                ; $47DD
     and a                                         ; $47E0
     jr z, jr_006_47ea                             ; $47E1
@@ -1158,6 +1172,8 @@ jr_006_47ea:
     set 0, [hl]                                   ; $47FA
     pop hl                                        ; $47FC
     ld b, BANK(Sram_StoreIdCard)                  ; $47FD
+
+    ; Leaving the field: the ID card stored.
     ld hl, Sram_StoreIdCard                       ; $47FF
     call Far_Call                                 ; $4802
     push hl                                       ; $4805
@@ -1169,6 +1185,8 @@ jr_006_47ea:
 
 jr_006_480f:
     ld de, $0002                                  ; $480F
+
+    ; The D-pad through the field's keys (by the field's table), with a sound.
     ld a, [wKeysNewRepeat]                        ; $4812
     bit PADB_LEFT, a                              ; $4815
     jr nz, jr_006_487e                            ; $4817
@@ -1187,6 +1205,8 @@ jr_006_480f:
 
     inc e                                         ; $4828
     ld a, [wKeysNew]                              ; $4829
+
+    ; A: the key's action (`NameCardEdit_FieldAction`): a character, a digit, a choice or a control key.
     bit PADB_A, a                                 ; $482C
     jp nz, Jump_006_491d                          ; $482E
 
@@ -2180,6 +2200,8 @@ jr_006_4e04:
 ; (0B:05) in the core replays (port/entry_modes_kitty.csv); code read
 NameCardEdit_FieldAction::
     push af                                       ; $4E1D
+
+    ; By the field (0-4): the photos, the name, the sex, the birthday, the blood type.
     ld a, [wNameCardEdit_PhotoCursorUpdate_D97E]  ; $4E1E
     cp $00                                        ; $4E21
     jp z, Jump_006_4e3d                           ; $4E23
@@ -2253,6 +2275,8 @@ Jump_006_4e63:
     pop af                                        ; $4E6D
     ld [hl], a                                    ; $4E6E
     ld b, BANK(IdCard_DrawNameChar)               ; $4E6F
+
+    ; The name: the character at the position drawn.
     ld hl, IdCard_DrawNameChar                    ; $4E71
     call Far_Call                                 ; $4E74
     jp Far_Return                                 ; $4E77
@@ -2286,6 +2310,8 @@ jr_006_4e80:
     or [hl]                                       ; $4E8F
     ld [hl], a                                    ; $4E90
     ld b, BANK(IdCard_DrawSex)                    ; $4E91
+
+    ; The sex drawn.
     ld hl, IdCard_DrawSex                         ; $4E93
     call Far_Call                                 ; $4E96
     jp Far_Return                                 ; $4E99
@@ -2339,6 +2365,8 @@ jr_006_4ebf:
 
 jr_006_4eca:
     ld b, BANK(IdCard_DrawBirthdayDigit)          ; $4ECA
+
+    ; The birthday: the digit drawn, leading zeros blanked.
     ld hl, IdCard_DrawBirthdayDigit               ; $4ECC
     call Far_Call                                 ; $4ECF
     ld b, BANK(IdCard_ZeroDigitsToBlank)          ; $4ED2
@@ -2373,6 +2401,8 @@ jr_006_4ee3:
     or [hl]                                       ; $4EEE
     ld [hl], a                                    ; $4EEF
     ld b, BANK(IdCard_DrawBloodType)              ; $4EF0
+
+    ; The blood type drawn.
     ld hl, IdCard_DrawBloodType                   ; $4EF2
     call Far_Call                                 ; $4EF5
     jp Far_Return                                 ; $4EF8
@@ -3795,6 +3825,8 @@ Mode0A_State00::
     ld b, BANK(ScriptSlots_Clear)                 ; $561E
     ld hl, ScriptSlots_Clear                      ; $5620
     call Far_Call                                 ; $5623
+
+    ; Objects and scripts cleared, three far copies.
     call Copy_FarInline                           ; $5626
 
     db $00, $7f, $0b, $00, $8a, $00, $01
@@ -3807,6 +3839,7 @@ Mode0A_State00::
 
     db $40, $7a, $32, $00, $98, $40, $02
 
+    ; The background chosen, the split, the frame callback, the LCD.
     ld a, [wCardBackground]                       ; $5644
     ld [wCardBackgroundSel], a                    ; $5647
     call Stat_SetTileToggleDAt07                  ; $564A
@@ -3821,6 +3854,8 @@ Mode0A_State00::
     db $e7, $e4, $d0, $e4, $00, $00, $00, $90, $ff, $40, $03
 
     ld b, BANK(Sram_LoadCardPhotos)               ; $5665
+
+    ; The card's three photos, the key repeat.
     ld hl, Sram_LoadCardPhotos                    ; $5667
     call Far_Call                                 ; $566A
     call Keys_SetRepeatInline                     ; $566D
@@ -3833,6 +3868,8 @@ Mode0A_State00::
     pop af                                        ; $5678
     ei                                            ; $5679
     ld b, BANK(IdCard_DrawIdNumber)               ; $567A
+
+    ; The ID number, name, birthday, blood type and sex.
     ld hl, IdCard_DrawIdNumber                    ; $567C
     call Far_Call                                 ; $567F
     ld b, BANK(IdCard_DrawName)                   ; $5682
@@ -3847,6 +3884,8 @@ Mode0A_State00::
     ld b, BANK(IdCard_DrawSex)                    ; $569A
     ld hl, IdCard_DrawSex                         ; $569C
     call Far_Call                                 ; $569F
+
+    ; The background's tiles and map, three objects, a fade in.
     ld a, [wCardBackgroundSel]                    ; $56A2
     ld b, BANK(NameCard_LoadBackgroundTiles)      ; $56A5
     ld hl, NameCard_LoadBackgroundTiles           ; $56A7
@@ -4910,6 +4949,8 @@ KeyPrompt_LoadSounds::
     sla a                                         ; $5F95
     ld c, a                                       ; $5F97
     ld b, $00                                     ; $5F98
+
+    ; Record A of the question table: its three sound pairs into $D8E6-$D8EB.
     ld hl, KeyPrompt_LoadSounds_Tbl5DFA + $185    ; $5F9A
     add hl, bc                                    ; $5F9D
     ld a, [hl+]                                   ; $5F9E
@@ -4963,6 +5004,8 @@ jr_006_5fc0:
     pop hl                                        ; $5FD5
     pop af                                        ; $5FD6
     pop de                                        ; $5FD7
+
+    ; The question's picture to VRAM.
     call Vram_CopyHBlankFar                       ; $5FD8
     pop hl                                        ; $5FDB
     ld bc, $0007                                  ; $5FDC
@@ -4976,6 +5019,8 @@ jr_006_5fc0:
     ld a, [hl+]                                   ; $5FE6
     ld d, a                                       ; $5FE7
     push hl                                       ; $5FE8
+
+    ; The question's object (it sets the answer bits).
     call Object_CreateWithParam                   ; $5FE9
     pop hl                                        ; $5FEC
     jr jr_006_5fc0                                ; $5FED
@@ -5008,6 +5053,8 @@ KeyPrompt_LoadSoundsB::
     sla a                                         ; $5FF8
     ld c, a                                       ; $5FFA
     ld b, $00                                     ; $5FFB
+
+    ; Record A of the question table: its sound pairs.
     ld hl, KeyPrompt_LoadSounds_Tbl5DFA + $185    ; $5FFD
     add hl, bc                                    ; $6000
     ld a, [hl+]                                   ; $6001
@@ -5061,6 +5108,8 @@ jr_006_6023:
     pop hl                                        ; $6038
     pop af                                        ; $6039
     pop de                                        ; $603A
+
+    ; The question's picture with plain copies (the screen is off).
     call Copy_FarDEtoHL                           ; $603B
     pop hl                                        ; $603E
     ld bc, $0007                                  ; $603F
@@ -5074,6 +5123,8 @@ jr_006_6023:
     ld a, [hl+]                                   ; $6049
     ld d, a                                       ; $604A
     push hl                                       ; $604B
+
+    ; The question's object.
     call Object_CreateWithParam                   ; $604C
     pop hl                                        ; $604F
     jr jr_006_6023                                ; $6050
@@ -5766,6 +5817,8 @@ Call_006_6443:
     jr nz, jr_006_646a                            ; $6447
 
     ld de, $0002                                  ; $6449
+
+    ; (`06:6443`, the exchange screen's cursor object) Left / Right choose give or receive.
     ld a, [wKeysNewRepeat]                        ; $644C
     bit PADB_LEFT, a                              ; $644F
     jr nz, jr_006_648a                            ; $6451
@@ -5784,6 +5837,8 @@ Call_006_6443:
 
     inc e                                         ; $6462
     ld a, [wKeysNew]                              ; $6463
+
+    ; A: the choice confirmed, with its sound and objects.
     bit PADB_A, a                                 ; $6466
     jr nz, jr_006_64e0                            ; $6468
 
@@ -5953,6 +6008,8 @@ Jump_006_6554:
     ld a, SFX3_MODE07_EXCHANGE_01                 ; $655F
     ld [wSndSfx3], a                              ; $6561
     pop af                                        ; $6564
+
+    ; (`06:6554`) The photo train's page: the next or previous page requested.
     ld a, [wMode07_StateTable_D9FC]               ; $6565
     dec a                                         ; $6568
     ld [wMode07_StateTable_D9FC], a               ; $6569
@@ -6414,6 +6471,8 @@ jr_006_6760:
     ld b, BANK(ScriptSlots_Clear)                 ; $676F
     ld hl, ScriptSlots_Clear                      ; $6771
     call Far_Call                                 ; $6774
+
+    ; LCD off, objects, scripts and memory cleared, the screen's tiles.
     call Mem_ZeroInline                           ; $6777
 
     db $00, $c0, $00, $10
@@ -6435,6 +6494,7 @@ jr_006_6760:
 
     db $87, $e4, $d0, $e4, $10, $10, $00, $00, $ff, $40
 
+    ; The photo to give in frame $28, or the no-photo picture.
     ld a, [wMode07_StateTable_D9FB]               ; $67A8
     ld b, BANK(Photo_FindSlotA)                   ; $67AB
     ld hl, Photo_FindSlotA                        ; $67AD
@@ -6456,6 +6516,7 @@ jr_006_67c8:
     ld a, $00                                     ; $67CD
     call FrameRec_LoadDefault                     ; $67CF
 
+    ; Its record to $CF00, the sender's sex, the slot checksum; question 5.
 jr_006_67d2:
     ld de, wSlotTagOwnerCopy                      ; $67D2
     ld hl, $cf00                                  ; $67D5
@@ -7059,6 +7120,7 @@ jr_006_6aeb:
 
     dwb Frame_UpdateAll
 
+    ; The photo the receiver chose, in frame $28.
     ld a, [wMode07_StateTable_D9FB]               ; $6B2F
     ld b, BANK(Photo_FindSlotA)                   ; $6B32
     ld hl, Photo_FindSlotA                        ; $6B34
@@ -7078,6 +7140,7 @@ jr_006_6b4f:
     ld a, $01                                     ; $6B4F
     ld a, $00                                     ; $6B51
 
+    ; Its record to $CF00, the sender's sex, $100 bytes of $C800 to $8E00, question $0A.
 jr_006_6b53:
     ld de, wSlotTagOwnerCopy                      ; $6B53
     ld hl, $cf00                                  ; $6B56
@@ -7223,6 +7286,7 @@ jr_006_6be2:
 ; ================================================================================================================
 ; C: handler of state $0F of mode $09 (word 15 of Mode09_StateTable)
 Mode09_State0F::
+    ; The giver: the photo removed from its album, 10 Kitts.
     ld a, [wMode07_State02_D9FD]                  ; $6BF8
     and a                                         ; $6BFB
     jr nz, jr_006_6c48                            ; $6BFC
@@ -7271,6 +7335,8 @@ jr_006_6c48:
     ld b, BANK(Counters_AddExchanged)             ; $6C4F
     ld hl, Counters_AddExchanged                  ; $6C51
     call Far_Call                                 ; $6C54
+
+    ; The receiver: the counters, the sender's record, a free slot, the photo stored, 10 Kitts.
     call Counters_AddReceived                     ; $6C57
     ld de, $cf00                                  ; $6C5A
     ld hl, wSlotTagOwnerCopy                      ; $6C5D

@@ -430,6 +430,9 @@ Cam_LiveInit_Far::
 ; name (0A:4000, the same code), owner 2026-11-23; was Cam_PopcountLevel
 Cam_MainDispatch::
     push af                                       ; $4A3E
+
+    ; Meter the last frame: SRAM bank 0 holds the 128x128 frame buffer. Cam_PopcountSampleLoop returns BC = 2 x S1 +
+    ; S2, a centre-weighted sum of 168 sparse tile-row reads (the larger, the darker the picture; docs §10 B).
     ld a, $00                                     ; $4A3F
     ldh [hSram_Format_FF8C], a                    ; $4A41
     ld [rRAMB], a                                 ; $4A43
@@ -449,15 +452,15 @@ jr_004_4a54:
 
     dec b                                         ; $4A59
     ld a, b                                       ; $4A5A
-    cp $ff                                        ; $4A5B
+    cp $ff                                        ; $4A5B  B wrapped below 0: the sum is used up
     jr z, jr_004_4a69                             ; $4A5D
 
 jr_004_4a5f:
-    ld a, c                                       ; $4A5F
+    ld a, c                                       ; $4A5F  dead load: A is reloaded at once
     ldh a, [hScratchA]                            ; $4A60
     inc a                                         ; $4A62
     ldh [hScratchA], a                            ; $4A63
-    cp $9f                                        ; $4A65
+    cp $9f                                        ; $4A65  cap: 159 levels (the shift table has 160 entries)
     jr nz, jr_004_4a54                            ; $4A67
 
 jr_004_4a69:
@@ -472,6 +475,8 @@ jr_004_4a69:
 jr_004_4a73:
     ld a, [bc]                                    ; $4A73
     ldh [hScratchB], a                            ; $4A74
+
+    ; HL = DE = the current exposure e (C1:C0).
     ld a, [wCamExposureShadow]                    ; $4A76
     ld h, a                                       ; $4A79
     ld d, a                                       ; $4A7A
@@ -479,7 +484,7 @@ jr_004_4a73:
     ld l, a                                       ; $4A7E
     ld e, a                                       ; $4A7F
     ldh a, [hScratchA]                            ; $4A80
-    sub $24                                       ; $4A82
+    sub $24                                       ; $4A82  L < 36: the picture is too bright, shorten the exposure
     jr c, jr_004_4a9d                             ; $4A84
 
     ldh a, [hScratchB]                            ; $4A86
@@ -503,6 +508,7 @@ jr_004_4a98:
     ld hl, $ffff                                  ; $4A98
     jr jr_004_4ab2                                ; $4A9B
 
+    ; L < 36 (too bright): e = e - (e >> s).
 jr_004_4a9d:
     ldh a, [hScratchB]                            ; $4A9D
 
@@ -516,7 +522,7 @@ jr_004_4a9f:
     jr jr_004_4a9f                                ; $4AA8
 
 jr_004_4aaa:
-    ld a, d                                       ; $4AAA
+    ld a, d                                       ; $4AAA  DE = -(e >> s), two's complement
     cpl                                           ; $4AAB
     ld d, a                                       ; $4AAC
     ld a, e                                       ; $4AAD
@@ -525,6 +531,7 @@ jr_004_4aaa:
     inc de                                        ; $4AB0
     add hl, de                                    ; $4AB1
 
+    ; Select RAM bank $10 (the MAC-GBD registers) and keep the new exposure in its shadow.
 jr_004_4ab2:
     ld a, $10                                     ; $4AB2
     ldh [hSram_Format_FF8C], a                    ; $4AB4
@@ -533,6 +540,9 @@ jr_004_4ab2:
     ld [wCamExposureShadow], a                    ; $4ABA
     ld a, l                                       ; $4ABD
     ld [wCamExposureShadow + $1], a               ; $4ABE
+
+    ; Band dispatch on the band id `wCamGainSel` (reg 1's gain field): `wCamGainAlt` = band 2, 8 = band 3, $0A = band
+    ; 4; otherwise band 0 or 1, told apart by N (bit 7) of the reg 1 shadow.
     ld a, [wCamGainAlt]                           ; $4AC1
     ld b, a                                       ; $4AC4
     ld a, [wCamGainSel]                           ; $4AC5
@@ -948,16 +958,18 @@ jr_004_4d15:
 jr_004_4d1f:
     ld hl, Cam_DitherRamp_ParamsA                 ; $4D1F
 
+    ; Row C-1 of the table: 4 bytes per row.
 jr_004_4d22:
     ld de, $0004                                  ; $4D22
 
 jr_004_4d25:
-    dec c                                         ; $4D25
+    dec c                                         ; $4D25  C = 1..16; C = 0 would wrap to 255 rows (not used by the callers)
     jr z, jr_004_4d2b                             ; $4D26
 
     add hl, de                                    ; $4D28
     jr jr_004_4d25                                ; $4D29
 
+    ; Copy the row's four anchors a, b, c, d to `wDitherParams`.
 jr_004_4d2b:
     ld de, wDitherParams                          ; $4D2B
     ld a, [hl+]                                   ; $4D2E
@@ -971,6 +983,8 @@ jr_004_4d2b:
     inc de                                        ; $4D36
     ld a, [hl+]                                   ; $4D37
     ld [de], a                                    ; $4D38
+
+    ; Dispatch on the dither variant; 2 falls through into Cam_Dither_RampB.
     ld a, [wCamDitherMode]                        ; $4D39
     cp $00                                        ; $4D3C
     jp z, Cam_Dither_Flat                         ; $4D3E
@@ -1394,7 +1408,7 @@ Cam_Dither_RampA::
 ; compared
 Cam_CalibSanityCheck_Measure::
     ld a, $a0                                     ; $4F9A
-    ldh [hScratchC], a                            ; $4F9C
+    ldh [hScratchC], a                            ; $4F9C  hScratchC:hScratchD = the address of the 12 test pixels
     ld a, $82                                     ; $4F9E
     ldh [hScratchD], a                            ; $4FA0
     call Cam_FactoryMeasure1                      ; $4FA2
@@ -1843,12 +1857,18 @@ jr_004_5194:
     ld [$a004], a                                 ; $51BC
     ld [wCamA004Shadow], a                        ; $51BF
     call Cam_ORegister_SAR_Search                 ; $51C2
+
+    ; Keep V (reg 7 bits 2-0) and O (reg 0 without its Z bit) for band 0.
     ld a, [wCamA004Shadow]                        ; $51C5
     and $07                                       ; $51C8
     ld [wCamBootV], a                             ; $51CA
     ld a, [wCamA005Shadow]                        ; $51CD
     res 7, a                                      ; $51D0
     ld [wCamBootO], a                             ; $51D2
+
+    ; Search 2 (band 1): matrix = `wCamBootMatrixRef` + 1, H-edge mode at the boot gain with E = 2 (reg 7 = $23).
+    ; Bands 1-3 run in 2-D edge mode, but the search exposure is below the datasheet's minimum for it (0.768 ms), so
+    ; the nearest allowed mode stands in. (I)
     ld a, [wCamBootMatrixRef + $1]                ; $51D5
     ld b, a                                       ; $51D8
     ld hl, $a006                                  ; $51D9
@@ -1876,6 +1896,8 @@ jr_004_51df:
     ld a, [wCamA005Shadow]                        ; $5204
     res 7, a                                      ; $5207
     ld [wCamBootO + $1], a                        ; $5209
+
+    ; Search 3 (band 2): matrix = `wCamBootMatrixRef` + 2, H-edge mode at band 2's gain `wCamGainAlt` (4 or 5), E = 2.
     ld a, [wCamBootMatrixRef + $2]                ; $520C
     ld b, a                                       ; $520F
     ld hl, $a006                                  ; $5210
@@ -1903,6 +1925,8 @@ jr_004_5216:
     ld a, [wCamA005Shadow]                        ; $523B
     res 7, a                                      ; $523E
     ld [wCamBootO + $2], a                        ; $5240
+
+    ; Search 4 (band 3): matrix = vector slot 10, H-edge mode at gain 8 (26 dB, reg 1 = $28), E = 2.
     ld a, [wCamCalibVector + $a]                  ; $5243
     ld b, a                                       ; $5246
     ld hl, $a006                                  ; $5247
@@ -1930,6 +1954,8 @@ jr_004_524d:
     ld a, [wCamA005Shadow]                        ; $5271
     res 7, a                                      ; $5274
     ld [wCamBootO + $3], a                        ; $5276
+
+    ; Search 5 (band 4): matrix = vector slot 11, positive mode at gain $0A (32 dB, reg 1 = $0A), reg 7 = $03.
     ld a, [wCamCalibVector + $b]                  ; $5279
     ld b, a                                       ; $527C
     ld hl, $a006                                  ; $527D
@@ -1997,7 +2023,7 @@ jr_004_52ba:
     ld a, $10                                     ; $52C9
     ld [$a003], a                                 ; $52CB
     ld a, $05                                     ; $52CE
-    ld [$a004], a                                 ; $52D0
+    ld [$a004], a                                 ; $52D0  only the register: the shadow `wCamA004Shadow` keeps its old value (a quirk: the search's V steps start from the stale shadow, docs §18.4)
     ld a, $80                                     ; $52D3
     ld [$a005], a                                 ; $52D5
     ld [wCamA005Shadow], a                        ; $52D8
@@ -2014,6 +2040,9 @@ jr_004_52e3:
     jr nz, jr_004_52e3                            ; $52E8
 
     call Cam_ORegister_SAR_Search                 ; $52EA
+
+    ; Capture again with the found offset O but Z = 00 (bit 7 cleared) and the matrix at $80 (1.5 V); the pixel test
+    ; with H = 9 decides.
     ld a, [wCamA005Shadow]                        ; $52ED
     res 7, a                                      ; $52F0
     ld [$a005], a                                 ; $52F2
@@ -2045,20 +2074,22 @@ jr_004_5316:
     ld a, $09                                     ; $531D
     call Cam_CountBrightSamples                   ; $531F
     or a                                          ; $5322
-    jr nz, jr_004_5330                            ; $5323
+    jr nz, jr_004_5330                            ; $5323  passed: keep this gain
 
     ld a, [wCamGainSel]                           ; $5325
     inc a                                         ; $5328
     ld [wCamGainSel], a                           ; $5329
-    cp $03                                        ; $532C
+    cp $03                                        ; $532C  after G = 2 fails, G = 3 is kept untested
     jr nz, jr_004_52ba                            ; $532E
 
+    ; Commit G, then band 2's gain and the three reference bytes, by G.
 jr_004_5330:
     ld a, [wCamGainSel]                           ; $5330
     ld [wCamGainCommitted], a                     ; $5333
     or a                                          ; $5336
     jr nz, jr_004_5351                            ; $5337
 
+    ; G = 0: band 2's gain 4, slots 0, 4, 8.
     ld a, $04                                     ; $5339
     ld [wCamGainAlt], a                           ; $533B
     ld a, [wCamCalibVector]                       ; $533E
@@ -2070,6 +2101,7 @@ jr_004_5330:
     ret                                           ; $5350
 
 
+    ; G = 1: slots 1, 5, 8.
 jr_004_5351:
     cp $01                                        ; $5351
     jr nz, jr_004_536d                            ; $5353
@@ -2085,6 +2117,7 @@ jr_004_5351:
     ret                                           ; $536C
 
 
+    ; G = 2: band 2's gain 5, slots 2, 6, 9.
 jr_004_536d:
     cp $02                                        ; $536D
     jr nz, jr_004_5389                            ; $536F
@@ -2100,6 +2133,7 @@ jr_004_536d:
     ret                                           ; $5388
 
 
+    ; G = 3: band 2's gain 5, slots 3, 7, 9.
 jr_004_5389:
     ld a, $05                                     ; $5389
     ld [wCamGainAlt], a                           ; $538B
@@ -2160,6 +2194,7 @@ Cam_FullCalibration::
 ; C: the Japanese Cam_FactoryMeasure1 (0A:4961), 201 instructions against 200, with 1 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Cam_FactoryMeasure1::
+    ; Matrix flat at $80 for all 12 searches.
     ld a, $10                                     ; $53BB
     ldh [hSram_Format_FF8C], a                    ; $53BD
     ld [rRAMB], a                                 ; $53BF
@@ -2192,10 +2227,12 @@ jr_004_53ca:
     call Cam_ORegister_SAR_Search                 ; $53F5
     ld a, [wCamA004Shadow]                        ; $53F8
     and $07                                       ; $53FB
-    ld [wCamFactoryVo], a                         ; $53FD
+    ld [wCamFactoryVo], a                         ; $53FD  V of point 1
     ld a, [wCamA005Shadow]                        ; $5400
     res 7, a                                      ; $5403
-    ld [wCamFactoryVo + $c], a                    ; $5405
+    ld [wCamFactoryVo + $c], a                    ; $5405  O of point 1 (without Z)
+
+    ; Points 2-4: gains 1-3, same exposure.
     ld a, $21                                     ; $5408
     ld [$a001], a                                 ; $540A
     ld [wCamA001Shadow], a                        ; $540D
@@ -2391,6 +2428,8 @@ Cam_ORegister_SAR_Search::
     ld [rRAMB], a                                 ; $55CA
     xor a                                         ; $55CD
     ldh [hCam_ORegister_SAR_Search_FFBB], a       ; $55CE
+
+    ; Step 1: O = +1 V ($BF = Z 10, O $3F).
     ld a, $bf                                     ; $55D0
     ld [wCamA005Shadow], a                        ; $55D2
     ld [$a005], a                                 ; $55D5
@@ -2408,8 +2447,10 @@ jr_004_55e0:
     ld a, $09                                     ; $55E7
     call Cam_CountBrightSamples                   ; $55E9
     or a                                          ; $55EC
-    jr z, jr_004_560d                             ; $55ED
+    jr z, jr_004_560d                             ; $55ED  fails: no V step needed upwards
 
+    ; Passes (at least 9 of the 12 pixels still below the threshold even with the maximum lift): V + 1 (reg 7 bits
+    ; 2-0), capture again; at V = 7 go to the binary search.
     ld a, $ff                                     ; $55EF
     ldh [hCam_ORegister_SAR_Search_FFBB], a       ; $55F1
     ld a, [wCamA004Shadow]                        ; $55F3
@@ -2428,11 +2469,13 @@ jr_004_55e0:
 
     jr jr_004_55d8                                ; $560B
 
+    ; Failed after V had been raised: the binary search. Failed at once: step 2.
 jr_004_560d:
     ldh a, [hCam_ORegister_SAR_Search_FFBB]       ; $560D
     cp $ff                                        ; $560F
     jr z, Cam_ORegister_SAR_Tail                  ; $5611
 
+    ; Step 2: O = -1 V ($9F = Z 10, O $1F).
     ld a, $9f                                     ; $5613
     ld [wCamA005Shadow], a                        ; $5615
     ld [$a005], a                                 ; $5618
@@ -2450,8 +2493,9 @@ jr_004_5623:
     ld a, $09                                     ; $562A
     call Cam_CountBrightSamples                   ; $562C
     or a                                          ; $562F
-    jr nz, Cam_ORegister_SAR_Tail                 ; $5630
+    jr nz, Cam_ORegister_SAR_Tail                 ; $5630  passes: go to the binary search
 
+    ; Fails even at -1 V: V - 1, capture again, down to V = 1.
     ld a, [wCamA004Shadow]                        ; $5632
     ld b, a                                       ; $5635
     and $07                                       ; $5636
@@ -2649,7 +2693,9 @@ Cam_FactoryMeasure2::
     ld [wCamA005Shadow], a                        ; $5705
     call Cam_ThresholdConverge                    ; $5708
     ldh a, [hDiffOrValue]                         ; $570B
-    ld [wCamCalibVector], a                       ; $570D
+    ld [wCamCalibVector], a                       ; $570D  vector slot 0
+
+    ; Scans 2-4: gains 1-3, E = 0.
     ld a, $21                                     ; $5710
     ld [$a001], a                                 ; $5712
     ld [wCamA001Shadow], a                        ; $5715
@@ -2689,6 +2735,8 @@ Cam_FactoryMeasure2::
     call Cam_ThresholdConverge                    ; $5774
     ldh a, [hDiffOrValue]                         ; $5777
     ld [wCamCalibVector + $3], a                  ; $5779
+
+    ; Scans 5-11: H-edge mode with E = 2 (reg 7 = V | $20), gains 0, 1, 2, 3, 4, 5, 8; V and O of points 5-11.
     ld a, $20                                     ; $577C
     ld [$a001], a                                 ; $577E
     ld [wCamA001Shadow], a                        ; $5781
@@ -2787,6 +2835,8 @@ Cam_FactoryMeasure2::
     call Cam_ThresholdConverge                    ; $587E
     ldh a, [hDiffOrValue]                         ; $5881
     ld [wCamCalibVector + $a], a                  ; $5883
+
+    ; Scan 12: positive mode at gain $0A, V and O of point 12; vector slot 11.
     ld a, $0a                                     ; $5886
     ld [$a001], a                                 ; $5888
     ld [wCamA001Shadow], a                        ; $588B
@@ -3057,6 +3107,8 @@ jr_004_59ac:
 Cam_CommitVectorToSRAM::
     ld a, $0a                                     ; $59BF
     ld [rRAMG], a                                 ; $59C1
+
+    ; The primary copy, bank 2: the bytes and their running sum (B) and xor (C).
     ld a, $02                                     ; $59C4
     ldh [hSram_Format_FF8C], a                    ; $59C6
     ld [rRAMB], a                                 ; $59C8
@@ -3082,12 +3134,15 @@ jr_004_59d9:
     ldh [hScratchA], a                            ; $59E7
     jr nz, jr_004_59d9                            ; $59E9
 
+    ; Its checksum bytes.
     ld a, b                                       ; $59EB
     add $0d                                       ; $59EC
     ld [hl+], a                                   ; $59EE
     ld a, c                                       ; $59EF
     add $23                                       ; $59F0
     ld [hl], a                                    ; $59F2
+
+    ; The echo, bank 8, the same way.
     ld a, $08                                     ; $59F3
     ldh [hSram_Format_FF8C], a                    ; $59F5
     ld [rRAMB], a                                 ; $59F7
@@ -3300,7 +3355,7 @@ Cam_PopcountSampleLoop_inner::
     inc de                                        ; $5B0A
     ld l, a                                       ; $5B0B
     ld l, [hl]                                    ; $5B0C
-    sla l                                         ; $5B0D
+    sla l                                         ; $5B0D  plane 1 counts double
     ld h, $00                                     ; $5B0F
     add hl, bc                                    ; $5B11
     ld b, h                                       ; $5B12
@@ -3326,6 +3381,8 @@ Cam_PopcountSampleLoop_inner::
 ; and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Cam_LiveInit::
     call Cam_ExposureBandSelect                   ; $5B15
+
+    ; Band 2 registers.
     ld a, $10                                     ; $5B18
     ldh [hSram_Format_FF8C], a                    ; $5B1A
     ld [rRAMB], a                                 ; $5B1C
