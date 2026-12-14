@@ -112,6 +112,7 @@ Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international a
 | Print intensity | album print, on the print frame: hold START, then Up / Down move the squirrel between うすい (light) and こい (dark) | owner; BGB, C |
 | The ? lens slide show | camera live view, Down, Down (おもしろレンズ Ⓐ), A on the "?" lens, then wait: Hello Kitty pictures one after another in the camera frame | owner; BGB, C |
 | Four print error pictures | print with no printer connected: error #02 with one of four pictures drawn at random (`Rng_Next & 3`, table `06:4464`), the message sliding under it | owner; BGB (12 runs), C |
+| Erase or copy a photo with no question | album, on a photo page: hold START and press A with the hand on the trash can (the fifth icon) to throw the photo away at once, or on the two Kittys (the sixth icon) to copy it at once; A alone asks first (これをポイッしますか？, then an animation) | `Mode03_State02` (`05:71DC`-`7262`); BGB, two photos kept then Start + A: 2 photos -> 1 (trash can), 2 -> 3 (Kittys), C |
 
 ### Pocket Camera Prototype (Japan) ("DEBAGAME")
 

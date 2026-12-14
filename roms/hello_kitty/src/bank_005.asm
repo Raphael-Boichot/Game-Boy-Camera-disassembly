@@ -1549,7 +1549,7 @@ Unused_TakePhotos_SetPlaneMasks::
 ; Mode02_State00
 ; Hello Kitty Pocket Camera: TAKE PHOTOS (mode $02), full set-up from the main menu. Tiles cleared, the frame's
 ; tiles (23:7350, $400 bytes to $8600) and map (31:75F0 to $9800); brightness 7, contrast 8, dither mode 1, the
-; lens 8 (none) at step 0, the default frame; the return point (this mode, state 5); the key repeat, the dither
+; normal lens (8) at step 0, the default frame; the return point (this mode, state 5); the key repeat, the dither
 ; matrix, the LCD with the tile toggle at line $4F. Two captures (`Mode02_State01`) fill the picture before the
 ; fade, then four frame objects, a fade in to state 1 (the live view) with its callback
 ; (`TakePhotos_FrameCallback3`) and the music. BGB screen: roms/hello_kitty/screens/screen_02_01.png.
@@ -1588,7 +1588,7 @@ Mode02_State00::
 
     db $f0, $75, $31, $00, $98, $00, $04
 
-    ; Brightness 7, contrast 8, dither mode 1, lens 8 (none), step 0.
+    ; Brightness 7, contrast 8, dither mode 1, the normal lens (8), step 0.
     ld a, $07                                     ; $49C5
     ld [wTakePhotos_FrameCallback2_DA1E], a       ; $49C7
     ld a, $08                                     ; $49CA
@@ -1693,10 +1693,11 @@ Bank05_FrameUpdate::
 ; Mode02_State01
 ; Hello Kitty Pocket Camera: The live view, one capture a frame. The brightness, contrast and dither mode of the
 ; overlay (`wTakePhotos_FrameCallback2_DA1E`, `wTakePhotos_FrameCallback2_DA1F`, `wMode02_State00_DA20`) go to the
-; camera; the effect of the lens at its step (`wTakePhotos_FrameCallback_D8FD` (the lens, 0-$13; 8 = none) x 4 +
-; `wTakePhotos_FrameCallback3_D8FE` (the lens's step, 0-3)) comes from `Mode02_State01_Tbl4C5F` ($FF: none) and is
-; applied (`Cam_ApplyEffectOrFrame`). The capture starts (SRAM bank $10, A000 bit 0), the last picture is copied
-; to VRAM ($C000 to $9000, $C800 to $8000) in HBlanks, the capture is awaited, then the exposure
+; camera; the effect of the lens at its step (`wTakePhotos_FrameCallback_D8FD` (the lens, 0-$13: 8 the normal lens
+; ふつうのレンズ, 7 down to 0 the ghost lenses おばけレンズ ①-⑧, 9-$13 the fun lenses おもしろレンズ Ⓐ-Ⓚ; roms/hello_kitty/README.md,
+; Lenses) x 4 + `wTakePhotos_FrameCallback3_D8FE` (the lens's step, 0-3)) comes from `Mode02_State01_Tbl4C5F`
+; ($FF: none) and is applied (`Cam_ApplyEffectOrFrame`). The capture starts (SRAM bank $10, A000 bit 0), the last
+; picture is copied to VRAM ($C000 to $9000, $C800 to $8000) in HBlanks, the capture is awaited, then the exposure
 ; (`Cam_PopcountLevelByIndex`) and the dither matrix are recomputed. The keys are read by the frame callback
 ; (`TakePhotos_FrameCallback3`).
 ; -- cross-references, generated from the code --
@@ -2442,11 +2443,13 @@ TakePhotos_SetFrameCallback::
 ; ================================================================================================================
 ; TakePhotos_FrameCallback
 ; Hello Kitty Pocket Camera: The lens chooser's frame callback (おもしろレンズ: Up / Down in the live view): the objects,
-; then Up / Down (with repeat) step `wTakePhotos_FrameCallback_D8FD` (the lens, 0-$13; 8 = none) with a sound and
-; load its preview (`FrameRec_LoadTilesAndMap` $30 + lens, `TakePhotos_LoadFrameTiles`). At lens 0 Up and at lens
-; $13 Down only reload the lens: the wrap code after them ($FF to $13, $14 to 0) is never reached. A random number
-; is drawn and then thrown away (`and $07`, `xor a`). A keeps the lens, B sets lens 8 (none); both return to the
-; live view (state 1) with the frame objects. BGB screen: roms/hello_kitty/screens/extra_02_01_lens.png.
+; then Up / Down (with repeat) step `wTakePhotos_FrameCallback_D8FD` (the lens, 0-$13: 8 the normal lens ふつうのレンズ,
+; 7 down to 0 the ghost lenses おばけレンズ ①-⑧, 9-$13 the fun lenses おもしろレンズ Ⓐ-Ⓚ; roms/hello_kitty/README.md, Lenses)
+; with a sound and load its preview (`FrameRec_LoadTilesAndMap` $30 + lens, `TakePhotos_LoadFrameTiles`). At lens
+; 0 Up and at lens $13 Down only reload the lens: the wrap code after them ($FF to $13, $14 to 0) is never
+; reached. A random number is drawn and then thrown away (`and $07`, `xor a`). A keeps the lens, B sets the normal
+; lens (8); both return to the live view (state 1) with the frame objects. BGB screen:
+; roms/hello_kitty/screens/extra_02_01_lens.png.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, FrameRec_LoadDefault, FrameRec_LoadTilesAndMap, Rng_Next, Serial_SetFarCallback,
 ;     TakePhotos_LoadFrameTiles, TakePhotos_PlaceFrameObjects, TakePhotos_ResetFrameState
@@ -2730,11 +2733,11 @@ jr_005_50b4:
 ; ================================================================================================================
 ; TakePhotos_FrameCallback3
 ; Hello Kitty Pocket Camera: The live view's frame callback: the objects, then the keys (none while a fade runs).
-; B: the lens one step back, or the lens back to none (8), or with neither the main menu. A: the lens's next step;
-; the shutter (state 3) once the table of `Mode02_State01_Tbl4C5F` has no further step ($FF) or after the fourth,
-; so most lenses shoot at once and some take up to four presses. Left / Right: a slide (an object script) and
-; state 8. Up / Down: the lens chooser (`TakePhotos_FrameCallback`, its music). Select: nothing. Start held: the
-; exposure overlay (state 9).
+; B: the lens one step back, or back to the normal lens (8), or, on the normal lens at step 0, the main menu. A:
+; the lens's next step; the shutter (state 3) once the table of `Mode02_State01_Tbl4C5F` has no further step ($FF)
+; or after the fourth, so most lenses shoot at once and some take up to four presses. Left / Right: a slide (an
+; object script) and state 8. Up / Down: the lens chooser (`TakePhotos_FrameCallback`, its music). Select:
+; nothing. Start held: the exposure overlay (state 9).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call, Serial_SetFarCallback
 ; Reads: wFadeRunning, wKeysNew, wTakePhotos_FrameCallback3_D8FE, wTakePhotos_FrameCallback_D8FD
@@ -6058,7 +6061,10 @@ Text_LoadBigGlyphPage::
 
 ; ================================================================================================================
 ; Mode03_State0A
-; Hello Kitty Pocket Camera: Handler of state $0A of mode $03 (word 10 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The text editor of the photo, set up: the keyboard's tiles and maps (26:5C00,
+; 0D:6000, 0D:6400, 23:5B50, 23:5F50, the window map 23:6350), the digits and the photo's line of text, the
+; editor's cursor variables, the LCD, the key repeat and its music, three objects (the keyboard scripts, one
+; shared with the name card); a fade in to state $0B.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Keys_SetRepeatInline, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow,
 ;     Object_Create (+ 3 more)
@@ -6158,7 +6164,9 @@ jr_005_6659:
 
 ; ================================================================================================================
 ; Mode03_State0B
-; Hello Kitty Pocket Camera: Handler of state $0B of mode $03 (word 11 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The text editor running (its object scripts handle the keys); B, when no slide is
+; running (`wStamp_ObjSlideIn_D994` 0): a sound, the photo's record stored with its frame (`Photo_StoreCurrent`),
+; back to the frame screen (state 6).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call
 ; Reads: wKeysNew, wMode06_State00_D931, wStamp_ObjSlideIn_D994
@@ -6517,7 +6525,9 @@ FrameRec_LoadMap_Tbl6AC5::
 
 ; ================================================================================================================
 ; Mode03_State06
-; Hello Kitty Pocket Camera: Handler of state $06 of mode $03 (word 6 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The frame of a photo (the speech-bubble icon): the photo shown in its frame
+; (`wSlotTagBorder` to `wMode06_State00_D931`), or the no-photo picture, with its own music and three objects; a
+; fade in to state 7.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Keys_SetRepeatInline, Lcd_Off,
 ;     Lcd_SetupInline (+ 6 more)
@@ -6601,7 +6611,9 @@ jr_005_6c14:
 
 ; ================================================================================================================
 ; Mode03_State07
-; Hello Kitty Pocket Camera: Handler of state $07 of mode $03 (word 7 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: Choosing the photo's frame: Left / Right slide to the previous or next frame (state
+; 8); A asks a question (`KeyPrompt_LoadSounds` 8, state 9); B keeps the frame in the photo's record
+; (`Photo_StoreCurrent`) and returns to the album (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call, Far_CallKeepA, Object_Create
 ; Reads: wKeysNew, wKeysNewRepeat, wMode06_State00_D931
@@ -6687,7 +6699,7 @@ jr_005_6ca4:
 
 ; ================================================================================================================
 ; Mode03_State08
-; Hello Kitty Pocket Camera: Handler of state $08 of mode $03 (word 8 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: Waits for the frame slide to end (bit 7 of `wMode06_State0E_D8D3`), then state 7.
 ; -- cross-references, generated from the code --
 ; Writes: hState
 ; Takes the address of: wMode06_State0E_D8D3
@@ -6709,7 +6721,8 @@ jr_005_6cb0:
 
 ; ================================================================================================================
 ; Mode03_State09
-; Hello Kitty Pocket Camera: Handler of state $09 of mode $03 (word 9 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The answer of state 7's question (`wMode06_State0A_D8DF`): no (bit 1) back to state
+; 7; yes (bit 0) the text editor (state $0A).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMode06_State0A_D8DF
@@ -7299,7 +7312,15 @@ Album_LoadTilesBank15::
 
 ; ================================================================================================================
 ; Mode03_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $03 (word 0 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: VIEW (the album binder, mode $03), full set-up from the main menu: it opens on the
+; last photo (`wMode03_State02_D933` (the page: 0 the owner's page, 1 to the photo count `wAlbum_SlotOp6D18_D932`
+; a photo each) = the photo count). Tiles (15:4000, $1800 bytes to $8000), the icon column's map (22:6240 to
+; $9C00) and the page's map (22:5A40 for the owner's page, 22:5E40 for a photo page); the icon cursor remembered
+; in `wMode03_State02_D8F7`; the return point (this mode, state 1); the stamp window's variables reset; the LCD
+; with the tile toggle at line $47, the key repeat, the music. The page: the owner's page tiles
+; (`Album_LoadTilesBank0D`, 15:5000) or the photo's thumbnail and its line of text (an empty one if the slot is
+; free); the name, birthday, blood type and sex of the name card; a fade in to state 2 and the objects (the
+; arrows, the icon cursor). BGB screen: roms/hello_kitty/screens/screen_03_02.png.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_01fe, Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, Keys_SetRepeatInline, Lcd_Off,
 ;     Lcd_SetupInline (+ 8 more)
@@ -7455,7 +7476,8 @@ jr_005_706d:
 
 ; ================================================================================================================
 ; Mode03_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $03 (word 1 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The album again (the return point of its sub-screens): as state 0 but on the page
+; already open.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, Keys_SetRepeatInline, Lcd_Off, Lcd_SetupInline,
 ;     Mode_SaveReturnD8F2 (+ 7 more)
@@ -7591,7 +7613,15 @@ jr_005_7179:
 
 ; ================================================================================================================
 ; Mode03_State02
-; Hello Kitty Pocket Camera: Handler of state $02 of mode $03 (word 2 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The album running; the icon column's object script moves the cursor over the icon
+; column (a magnifier, a stamp, the Game Boy and printer, a speech-bubble frame, the trash can, two Kittys; cursor
+; `wMenu07_CursorUpdate_D8F4` 0-5). When the choice flag (bit 0 of `wMode07_StateTable_D8E0`, set by the icon
+; column's object script with the target in `hMenuMode` / `hMenuState`) is set: the cursor remembered and a fade
+; to the chosen screen. Otherwise, while no fade runs: with START held on a photo page, A on the trash can (icon
+; 4) erases the photo at once (`Album_SlotOp6D18`) and A on the two Kittys (icon 5) copies it at once
+; (`Album_StorePhoto6D60`; with 30 photos, message 0), both with no question and no animation, then state 1 (BGB,
+; docs/unused_and_trivia.md). B: the main menu. Left / Right (with repeat): the previous or next page, with a
+; sound and a page-turn script (state 3); a page past either end gives the refusal sound.
 ; -- cross-references, generated from the code --
 ; Calls: Album_SlotOp6D18, Album_StorePhoto6D60, Fade_GoToB, Far_CallKeepA
 ; Reads: hMenuMode, hMenuState, wAlbum_SlotOp6D18_D932, wFadeRunning, wKeysHeld, wKeysNew,
@@ -7602,6 +7632,7 @@ jr_005_7179:
 ; ================================================================================================================
 ; C: handler of state $02 of mode $03 (word 2 of Mode03_StateTable)
 Mode03_State02::
+    ; An icon chosen: remember the cursor, fade to its screen.
     ld a, [wMode07_StateTable_D8E0]               ; $71BC
     bit 0, a                                      ; $71BF
     jr z, jr_005_71d7                             ; $71C1
@@ -7623,6 +7654,7 @@ jr_005_71d7:
     and a                                         ; $71DA
     ret nz                                        ; $71DB
 
+    ; START held on a photo page, A: the trash can or the two Kittys act at once.
     ld a, [wKeysHeld]                             ; $71DC
     bit PADB_START, a                             ; $71DF
     jp z, Jump_005_7269                           ; $71E1
@@ -7636,6 +7668,8 @@ jr_005_71d7:
     jr z, jr_005_7269                             ; $71F0
 
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $71F2
+
+    ; The trash can: the photo erased, no question.
     cp $04                                        ; $71F5
     jr nz, jr_005_721c                            ; $71F7
 
@@ -7659,6 +7693,7 @@ jr_005_71d7:
     ret                                           ; $721B
 
 
+    ; The two Kittys: the photo copied, no question (album full: message 0).
 jr_005_721c:
     cp $05                                        ; $721C
     jr nz, jr_005_7269                            ; $721E
@@ -7722,6 +7757,8 @@ Jump_005_7263:
 Jump_005_7269:
 jr_005_7269:
     ld a, [wKeysNew]                              ; $7269
+
+    ; B: the main menu.
     bit PADB_B, a                                 ; $726C
     jr z, jr_005_7285                             ; $726E
 
@@ -7739,6 +7776,8 @@ jr_005_7269:
 
 jr_005_7285:
     ld a, [wKeysNewRepeat]                        ; $7285
+
+    ; Left: the previous page (0 is the owner's page).
     bit PADB_LEFT, a                              ; $7288
     jr z, jr_005_72c3                             ; $728A
 
@@ -7776,6 +7815,8 @@ jr_005_72bc:
 
 jr_005_72c3:
     ld a, [wKeysNewRepeat]                        ; $72C3
+
+    ; Right: the next page, up to the last photo.
     bit PADB_RIGHT, a                             ; $72C6
     jr z, jr_005_7308                             ; $72C8
 
@@ -7830,7 +7871,8 @@ jr_005_7309:
 
 ; ================================================================================================================
 ; Mode03_State03
-; Hello Kitty Pocket Camera: Handler of state $03 of mode $03 (word 3 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: Waits for the page-turn script to end (bit 7 of `wMode06_State0E_D8D3`), then state
+; 2.
 ; -- cross-references, generated from the code --
 ; Writes: hState
 ; Takes the address of: wMode06_State0E_D8D3
@@ -7852,7 +7894,8 @@ jr_005_731c:
 
 ; ================================================================================================================
 ; Mode03_State04
-; Hello Kitty Pocket Camera: Handler of state $04 of mode $03 (word 4 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The magnifier: the photo of the page enlarged in its frame (or the no-photo picture),
+; with its own music, three objects; a fade in to state 5.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Keys_SetRepeatInline, Lcd_Off,
 ;     Lcd_SetupInline (+ 5 more)
@@ -7933,7 +7976,8 @@ jr_005_7396:
 
 ; ================================================================================================================
 ; Mode03_State05
-; Hello Kitty Pocket Camera: Handler of state $05 of mode $03 (word 5 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The enlarged photo: Left / Right (with repeat) browse the photos, wrapping at both
+; ends, with a sound and a slide; B: back to the album (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_CallKeepA, FrameRec_LoadDefault, Object_Create, Photo_LoadEmptyPicture
 ; Reads: wAlbum_SlotOp6D18_D932, wKeysNew, wKeysNewRepeat, wMode03_State02_D933
@@ -8025,7 +8069,8 @@ jr_005_741f:
 
 ; ================================================================================================================
 ; Mode03_State0C
-; Hello Kitty Pocket Camera: Handler of state $0C of mode $03 (word 12 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The trash can: the photo in frame $25 with 8 x 16 sprites, its own music and the
+; question これをポイッしますか？ (throw this away?, `KeyPrompt_LoadSounds` 6); a fade in to state $0D.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
 ;     Oam_ClearShadow (+ 2 more)
@@ -8091,7 +8136,8 @@ Mode03_State0C::
 
 ; ================================================================================================================
 ; Mode03_State0D
-; Hello Kitty Pocket Camera: Handler of state $0D of mode $03 (word 13 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The erase answer (`wMode06_State0A_D8DF`): yes (bit 0) erases the photo
+; (`Album_SlotOp6D18`) and plays an animation (state $0E); no (bit 1) back to the album (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Album_SlotOp6D18, Fade_GoToB
 ; Reads: wMode06_State0A_D8DF
@@ -8137,7 +8183,8 @@ jr_005_74cd:
 
 ; ================================================================================================================
 ; Mode03_State0E
-; Hello Kitty Pocket Camera: Handler of state $0E of mode $03 (word 14 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The erase animation: one of four scripts at random (`Rng_Next` AND 6 into
+; `Mode03_State0E_Tbl74EE`), started with `ScriptSlots_Add`; state $0F.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Rng_Next
 ; Writes: hState, wMode07_StateTable_D8E0
@@ -8180,7 +8227,7 @@ Mode03_State0E_Tbl74EE::
 
 ; ================================================================================================================
 ; Mode03_State0F
-; Hello Kitty Pocket Camera: Handler of state $0F of mode $03 (word 15 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: Waits for the erase animation (the choice flag), then the album (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMode07_StateTable_D8E0
@@ -8201,7 +8248,8 @@ Mode03_State0F::
 
 ; ================================================================================================================
 ; Mode03_State10
-; Hello Kitty Pocket Camera: Handler of state $10 of mode $03 (word 16 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The two Kittys (copy): the photo in frame $27 with its window map, 8 x 16 sprites,
+; its own music and the question (`KeyPrompt_LoadSounds` 9); a fade in to state $11.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, FrameRec_LoadMapWin, Lcd_Off,
 ;     Lcd_SetupInline (+ 3 more)
@@ -8269,7 +8317,9 @@ Mode03_State10::
 
 ; ================================================================================================================
 ; Mode03_State11
-; Hello Kitty Pocket Camera: Handler of state $11 of mode $03 (word 17 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The copy answer: yes (bit 0) copies the photo (`Album_StorePhoto6D60` with
+; `wSlotTagCopyFlag` 1) and plays an animation (state $12), or with 30 photos shows message 0; no (bit 1) back to
+; the album.
 ; -- cross-references, generated from the code --
 ; Calls: Album_StorePhoto6D60
 ; Reads: wAlbum_SlotOp6D18_D932, wMode06_State0A_D8DF
@@ -8335,7 +8385,7 @@ jr_005_75c0:
 
 ; ================================================================================================================
 ; Mode03_State12
-; Hello Kitty Pocket Camera: Handler of state $12 of mode $03 (word 18 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: The copy animation: two object scripts; state $13.
 ; -- cross-references, generated from the code --
 ; Calls: Object_Create
 ; Writes: hState, wMode07_StateTable_D8E0
@@ -8357,7 +8407,7 @@ Mode03_State12::
 
 ; ================================================================================================================
 ; Mode03_State13
-; Hello Kitty Pocket Camera: Handler of state $13 of mode $03 (word 19 of Mode03_StateTable).
+; Hello Kitty Pocket Camera: Waits for the copy animation (the choice flag), then the album (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMode07_StateTable_D8E0
