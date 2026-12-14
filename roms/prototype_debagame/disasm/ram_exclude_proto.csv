@@ -1,1 +1,4 @@
 bank,pc,value,reason
+00,0DF1,ff80,"`ld bc,$ff80` is the offset -$80 added to HL (`add hl,bc`): DUMP one page of 128 bytes back; not the address of hCNT1"
+00,349A,fff0,"`ld bc,$fff0` is the offset -$10 added to HL (`add hl,bc`): SET_DITH_MATRIX reads the same 16-byte order pattern again for the next threshold level; not an HRAM address"
+00,34C0,fff0,"`ld bc,$fff0` is the offset -$10 added to HL (`add hl,bc`), as at 00:349A; not an HRAM address"
