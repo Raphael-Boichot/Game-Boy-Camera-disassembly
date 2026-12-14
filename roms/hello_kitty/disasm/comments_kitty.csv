@@ -12,6 +12,7 @@ bank,addr,place,label,tag,text
 00,049E,step,Rng_Refill,C,"Run 1: a[0] -= a[31], 24 times (BC and HL are never incremented)."
 00,04B3,step,Rng_Refill,C,"Run 2: a[$18] -= a[0], 31 times."
 00,04C5,header,Math_MulAL,C,"HL = A x L, unsigned 8 x 8 bits, by shift and add (unrolled over the 8 bits of A). Keeps BC."
+00,04CC,step,Math_MulAL,C,For each bit of A from bit 0: add the shifted L to HL.
 00,0512,header,Rng_Scaled,C,A = n (0-31): returns a random value 0 to n - 1 (floor of `Rng_Next` x n / 256).
 00,0517,trailing,Rng_Scaled,C,L = 8 n from the table
 00,0522,trailing,Rng_Scaled,C,H / 8: (random x 8 n / 256) / 8 = random x n / 256
@@ -69,6 +70,9 @@ bank,addr,place,label,tag,text
 00,1515,header,Link_Irq_StartTimer,C,"After each byte: ready on the external clock (SC = $80), then pass the turn; on our turn the timer runs (TAC = $06, 65,536 Hz, from TIMA = $EE: 18 ticks, about 0.27 ms) and `Link_TimerIrq` starts the next byte on our clock. The peer's turn: wait for its clock."
 00,1530,header,Link_TimerIrq,C,"The link's timer interrupt: timer stopped (TAC = $02), TIMA back to $EE, the next byte started with the internal clock (SC = $81)."
 00,153F,header,Link_Init,C,"Starts the link screen's listening: SB = $12 on the external clock (the idle responder), every link variable 0, receive buffer $C000, send buffer `wLinkBuffer`, timer reload $EE stopped, serial and timer interrupts on."
+00,1544,step,Link_Init,C,$12 waiting in SB on the external clock: the idle answer.
+00,154C,step,Link_Init,C,Every link variable cleared.
+00,15A7,step,Link_Init,C,"The timer: reload $EE, stopped (TAC 2); serial and timer interrupts on."
 00,15B8,header,Link_Stop,C,"Leaving the link screen: SB = 0; if no exchange is under way (stage 0), SC = 0 and the serial and timer interrupts off, A = 0; else returns with A = the stage."
 00,15CD,header,Link_SendHello29,C,"A pressed on the link screen (stage 0 only): the info byte = own photo count, + $40 if the album is full; then HELLO $29 on the internal clock, as the initiator."
 00,15EE,header,Link_QueueCommand,C,"Initiator, connected, on its turn, no command pending: starts a request for photo `wLnkSlot` (command $40 + slot; a $EF already in `wLnkCmdTx`, the cancel, is kept): the PRELUDE byte goes out at once on the internal clock."
@@ -292,6 +296,10 @@ bank,addr,place,label,tag,text
 0F,536F,header,Snd_Trk_LoadFirstPattern,C,DE = [[HL]] .. [[HL]+1]: copies the 2-byte pattern pointer found at the list cursor.
 0F,537A,header,Snd_Copy2,C,Copies two bytes [HL+] -> [DE]; [DE+1].
 0F,5380,header,Snd_SongInit,C,Copies the 11-byte song header: transposition; duration-table pointer; four track list pointers; first pattern pointers; counters = 1.
+0F,5380,step,Snd_SongInit,C,Channels silenced; the transposition and the duration table's pointer.
+0F,538E,step,Snd_SongInit,C,The four tracks' list pointers.
+0F,53A6,step,Snd_SongInit,C,Each track's first pattern.
+0F,53CA,step,Snd_SongInit,C,Each track's counter at 1 (16 bytes a track); three flags cleared.
 0F,53E3,header,Snd_Op9D_LoadWaveTrk3,C,Track 3: DAC off and wave RAM reload from the instrument table.
 0F,53EF,header,Snd_Op9D_SetInstrument,C,$9D e d c: three operands stored in the track block (duty/envelope/wave); wave RAM reload on track 3.
 0F,5425,header,Snd_Trk_PtrInc,C,Pattern cursor (HL) += 1.
@@ -307,6 +315,10 @@ bank,addr,place,label,tag,text
 0F,5512,header,Snd_MusicTick,C,Per-frame music tick: for track 1..4 count down the note; fetch ops until a note.
 0F,552C,header,Snd_Trk_FetchOp,C,"Reads the track's next byte: $00 end of pattern (`Snd_Op00_EndPattern`), $9B / $9C repeat, $9D instrument, $9E duration table, $9F transposition; $A0-$AF sets the note length from the duration table [low nibble] and reads the note that follows; any other byte is a note (`Snd_Trk_NoteOn`)."
 0F,556D,header,Snd_Trk_NoteOn,C,Note byte in B: frequency lookup (table `Snd_FreqTbl`; transposed); track 4 uses the noise instrument table.
+0F,5573,step,Snd_Trk_NoteOn,C,Track 4: the noise instrument instead.
+0F,5585,step,Snd_Trk_NoteOn,C,"Note 1 is a rest: flagged, the registers written."
+0F,558B,step,Snd_Trk_NoteOn,C,The note plus the signed transposition.
+0F,559D,step,Snd_Trk_NoteOn,C,"Its 2-byte frequency from the table into the track, then the registers written."
 0F,5641,header,Snd_Trk_Next,I,"The next track (`wSndCurTrack` + 1, track block + $10) and back to Snd_Trk_Loop (Japanese ROM); after track 4, the frame counters of tracks 1-3 (byte $0E) are incremented (they pace the vibrato)."
 0F,5666,header,Snd_Vib_Lookup,C,E = nibble table byte at DE + (B >> 1).
 00,0008,header,Rst08_WaitVBlank,C,"Hello Kitty Pocket Camera: Rst $08: with the screen on, halts until the VBlank flag hFF9C is set (same code as the Japanese Rst08_WaitVBlank)."

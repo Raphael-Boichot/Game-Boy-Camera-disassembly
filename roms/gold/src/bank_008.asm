@@ -342,6 +342,7 @@ Mode1C_State01_PickPhoto::
 ; ================================================================================================================
 ; C: loads photo; border and layout; also re-entered from states 0B / 0E
 Mode1C_State02_ShowPrintScreen::
+    ; B in the picker: back to the PRINT menu.
     ld a, [wAbResult]                             ; $4149
     bit 0, a                                      ; $414C
     jr nz, jr_008_415b                            ; $414E
@@ -352,6 +353,7 @@ Mode1C_State02_ShowPrintScreen::
     ret                                           ; $415A
 
 
+    ; The screen's registers, the counters (for the density), the tiles of the screen and dialog, the map.
 jr_008_415b:
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $415B
     ldh [hLcdcShadow], a                          ; $415D
@@ -385,6 +387,8 @@ jr_008_415b:
     call Mem_FillBc1                              ; $420F
     ld a, [wPhotoIndex]                           ; $4212
     ld [wCopyPhotoIdxB], a                        ; $4215
+
+    ; The frame: the photo's stored border (border $12 shown as 0), or the chosen wild frame.
     ld a, [wPrintLayoutFlag]                      ; $4218
     and a                                         ; $421B
     jr nz, jr_008_424d                            ; $421C
@@ -417,6 +421,8 @@ jr_008_424d:
 jr_008_4257:
     ld a, [wCopyPhotoIdxB]                        ; $4257
     ldh [hFarcallAArg], a                         ; $425A
+
+    ; The photo, the split at line $54, screen on, the music, fade in.
     farcall Photo_LoadToVram_Far                  ; $425C
     ld a, $54                                     ; $4264
     ldh [hLycShadowSplit1], a                     ; $4266
@@ -675,9 +681,12 @@ jr_008_43c8:
 ; ================================================================================================================
 ; C: Left/Right = print_intensity
 Mode1C_State05_OptionDensity::
+    ; Left / Right held move the density; its marker.
     call Mode1C_ReadDensityKeys                   ; $43E1
     call Mode1C_DrawDensityMarker                 ; $43E4
     ldh a, [hKeysNew]                             ; $43E7
+
+    ; A, B or Down: a sound, the panel slides away over 16 frames.
     and PADF_A | PADF_B | PADF_DOWN               ; $43E9
     ret z                                         ; $43EB
 
@@ -718,6 +727,8 @@ jr_008_4410:
     jr nz, jr_008_4410                            ; $4421
 
     ldh [hFarcallAArg], a                         ; $4423
+
+    ; The density saved; A: the print screen; B or Down: the options.
     farcall Counters_Store_Far                    ; $4425
     pop af                                        ; $442D
     bit 0, a                                      ; $442E
@@ -1250,12 +1261,15 @@ jr_008_4698:
 ; C: branch taken when $D806 bit 0 is set: the comment-card print job (08:46A3-4777; card layout routines in bank 9)
 ; (branch target; code read 2026-10-19)
 Mode1C_State08_PrintJob_CommentCard::
+    ; The photo's tag fields.
     ld hl, wPrintJobIndex                         ; $46A3
     inc [hl]                                      ; $46A6
     ld a, [wCopyPhotoIdxB]                        ; $46A7
     ld [wCmtPhotoIndex], a                        ; $46AA
     ldh [hFarcallAArg], a                         ; $46AD
     farcall Photo_LoadTagFields_Far               ; $46AF
+
+    ; The card's tiles, then the thumbnail and the nine fields drawn into them.
     farcopy Mem_CopyFromBank, Gfx_1B_4000_Mode1C_State08_PrintJob, $9000, $0800 ; $46B7
     farcopy Mem_CopyFromBank, Gfx_1B_4800_Mode1C_State08_PrintJob, $8800, $0800 ; $46C5
     ldh [hFarcallAArg], a                         ; $46D3
@@ -1278,6 +1292,8 @@ Mode1C_State08_PrintJob_CommentCard::
     farcall CommentCard_DrawCopyBadge_Far         ; $4725
     ldh [hFarcallAArg], a                         ; $472D
     farcall CommentCard_DrawPhotoNumber_Far       ; $472F
+
+    ; The tiles copied from VRAM to $C000, the print source.
     ld hl, $9000                                  ; $4737
     ld de, wPrintReadback                         ; $473A
     ld bc, $0800                                  ; $473D
@@ -1292,6 +1308,8 @@ Mode1C_State08_PrintJob_CommentCard::
     ld [wPrintSrcTable + $1], a                   ; $4755
     ld a, $00                                     ; $4758
     ld [wPrintSrcTable], a                        ; $475A
+
+    ; Layout 4, margins $13; the print job (mode $1D).
     ld a, $04                                     ; $475D
     ld [wPrintLayoutType], a                      ; $475F
     xor a                                         ; $4762
@@ -2319,6 +2337,8 @@ jr_008_4c51:
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawSelectionMarks::
     ldh [hScratchA], a                            ; $4C5C
+
+    ; The pair's cell at $9943 + index / 2 (Album B from 0 again).
     cp $1e                                        ; $4C5E
     jr c, jr_008_4c64                             ; $4C60
 
@@ -2337,6 +2357,8 @@ jr_008_4c64:
     srl a                                         ; $4C74
     ld c, a                                       ; $4C76
     ld b, $00                                     ; $4C77
+
+    ; The selection byte of the photo and the mask of its pair.
     ld hl, wPrintSelectBitmap                     ; $4C79
     add hl, bc                                    ; $4C7C
     push hl                                       ; $4C7D
@@ -2351,6 +2373,8 @@ jr_008_4c64:
     and [hl]                                      ; $4C8B
     ld c, $00                                     ; $4C8C
     ldh [hScratchA], a                            ; $4C8E
+
+    ; C: + 1 for one photo of the pair, + 2 for the other; the cell's two tiles by C.
     and $aa                                       ; $4C90
     jr z, jr_008_4c95                             ; $4C92
 
@@ -2821,6 +2845,7 @@ BorderPicker_SubstateTbl::
 ; ================================================================================================================
 ; C
 BorderPicker_Substate0_Init::
+    ; The screen's registers; the icon's animation reset.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4E46
     ldh [hLcdcShadow], a                          ; $4E48
     ld a, DMGPAL_0123_NORMAL                      ; $4E4A
@@ -2835,6 +2860,8 @@ BorderPicker_Substate0_Init::
     ld [wSpriteAnimTick], a                       ; $4E5F
     ld [wSpriteAnimFrame], a                      ; $4E62
     farcopy Mem_CopyFromBank, Gfx_21_77C0_BorderPicker_Substate0_Init, $8400, $0400 ; $4E65
+
+    ; Both maps: 18 rows of the 32-byte fill pattern, then $FF to the end.
     ld bc, $9800                                  ; $4E73
     ld de, $9c00                                  ; $4E76
     ld a, $12                                     ; $4E79
@@ -2874,6 +2901,8 @@ jr_008_4e94:
     jr nz, jr_008_4e94                            ; $4E9C
 
     ldh [hFarcallAArg], a                         ; $4E9E
+
+    ; The current border drawn, screen on, the icon, fade in.
     farcall Border_LoadMap_LcdOff                 ; $4EA0
     screen_on                                     ; $4EA8
     call BorderPicker_AnimateIcon                 ; $4EB1
@@ -3257,6 +3286,8 @@ Border_LoadMap_LcdOff::
     add c                                         ; $5089
     ld c, a                                       ; $508A
     ld b, $00                                     ; $508B
+
+    ; The border's 6-byte record: tiles (bank, address), then its frame map.
     ld hl, Border_SrcTbl                          ; $508D
     add hl, bc                                    ; $5090
     ld c, [hl]                                    ; $5091
@@ -3267,6 +3298,8 @@ Border_LoadMap_LcdOff::
     push hl                                       ; $5096
     ld l, c                                       ; $5097
     ld h, b                                       ; $5098
+
+    ; $600 bytes of tiles to $8900 (screen off).
     ld de, $8900                                  ; $5099
     ld bc, $0600                                  ; $509C
     call Mem_CopyFromBank                         ; $509F
@@ -3279,6 +3312,8 @@ Border_LoadMap_LcdOff::
     ld l, c                                       ; $50A8
     ld h, b                                       ; $50A9
     push af                                       ; $50AA
+
+    ; The map cell under the scroll position; the frame map written with tile numbers + $90.
     ldh a, [hScyShadow]                           ; $50AB
     and $f8                                       ; $50AD
     sla a                                         ; $50AF
@@ -3316,6 +3351,8 @@ Border_LoadMap_Safe::
     add c                                         ; $50D1
     ld c, a                                       ; $50D2
     ld b, $00                                     ; $50D3
+
+    ; The border's 6-byte record: tiles (bank, address), then its frame map.
     ld hl, Border_SrcTbl                          ; $50D5
     add hl, bc                                    ; $50D8
     ld c, [hl]                                    ; $50D9
@@ -3326,6 +3363,8 @@ Border_LoadMap_Safe::
     push hl                                       ; $50DE
     ld l, c                                       ; $50DF
     ld h, b                                       ; $50E0
+
+    ; $600 bytes of tiles to $8900 (in HBlank).
     ld de, $8900                                  ; $50E1
     ld bc, $0600                                  ; $50E4
     call Vram_CopyFromBank                        ; $50E7
@@ -3338,6 +3377,8 @@ Border_LoadMap_Safe::
     ld l, c                                       ; $50F0
     ld h, b                                       ; $50F1
     push af                                       ; $50F2
+
+    ; The map cell under the scroll position; the frame map written with tile numbers + $90.
     ldh a, [hScyShadow]                           ; $50F3
     and $f8                                       ; $50F5
     sla a                                         ; $50F7

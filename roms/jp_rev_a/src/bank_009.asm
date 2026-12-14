@@ -410,6 +410,7 @@ jr_009_416f:
 ; ================================================================================================================
 ; C
 ScrollEngine_SubA_ScanRowTypes::
+    ; Each row of the buffer (32 bytes): a non-zero first byte opens or closes a record pair; its type scanned.
     ld hl, wScrollRowBuf                          ; $4179
     ld d, $00                                     ; $417C
     ld bc, $0000                                  ; $417E
@@ -454,9 +455,12 @@ jr_009_419c:
 
 jr_009_41a6:
     ld a, b                                       ; $41A6
+
+    ; Until 18 rows or a pair closes.
     cp $12                                        ; $41A7
     jr nz, jr_009_4181                            ; $41A9
 
+    ; The display row + 1; at 16 the write row set and substate 1.
 jr_009_41ab:
     ld a, [wScrollDispRow]                        ; $41AB
     inc a                                         ; $41AE
@@ -483,6 +487,8 @@ jr_009_41ab:
 ; C
 ScrollEngine_ScanRowType::
     ld a, [hl+]                                   ; $41BF
+
+    ; Type 1 and 2 rows mark their place on screen with tile $FF; other rows count in D.
     cp $01                                        ; $41C0
     jr z, jr_009_41e3                             ; $41C2
 
@@ -519,6 +525,8 @@ jr_009_41e3:
     ld a, [hl+]                                   ; $41E6
     call ScrollEngine_RowToOffset                 ; $41E7
     ld a, [wScrollDispRow]                        ; $41EA
+
+    ; Type 1: counted from the bottom ($10 - the display row).
     cpl                                           ; $41ED
     add $10                                       ; $41EE
     add c                                         ; $41F0
@@ -2797,9 +2805,12 @@ Mode08_CreditsReal::
 ; C: CLIP THIS. page
 Mode08_State13_CreditsPageA::
     ldh a, [hKeysNew]                             ; $4DE2
+
+    ; B: the credits end.
     bit PADB_B, a                                 ; $4DE4
     jp nz, Mode08_CreditsAbort                    ; $4DE6
 
+    ; Every 8 frames the page's two maps take turns at $98A0.
     ld a, [wCredFrameTimer]                       ; $4DE9
     inc a                                         ; $4DEC
     cp $08                                        ; $4DED
@@ -2827,6 +2838,8 @@ jr_009_4e1f:
     ld a, [wCredStepCounter]                      ; $4E1F
     inc a                                         ; $4E22
     ld [wCredStepCounter], a                      ; $4E23
+
+    ; After 52 turns: the next page's screen (tiles, map), the variables cleared, fade in.
     cp $34                                        ; $4E26
     ret c                                         ; $4E28
 
@@ -3273,6 +3286,8 @@ Mode08_State17_CreditsDancingMan::
     sla a                                         ; $50E5
     ld c, a                                       ; $50E7
     ld b, $00                                     ; $50E8
+
+    ; Each of the 4 frames lasts its own count of frames (byte 3 of its record).
     ld hl, Credits_NishimuraDanceFrameTbl + $3    ; $50EA
     add hl, bc                                    ; $50ED
     ld a, [wCredFrameTimer]                       ; $50EE
@@ -3299,6 +3314,8 @@ jr_009_50f6:
 
 jr_009_510c:
     ld [wCredAnimPhase], a                        ; $510C
+
+    ; A new frame: its $470 bytes of tiles to $9000; each full cycle counted.
     ld de, $9000                                  ; $510F
     ld a, [wCredAnimPhase]                        ; $5112
     sla a                                         ; $5115
@@ -3319,6 +3336,8 @@ jr_009_510c:
 
 jr_009_512d:
     ld a, [wCredSubDivider]                       ; $512D
+
+    ; After 10 cycles the next dance.
     cp $0a                                        ; $5130
     jr c, jr_009_5138                             ; $5132
 
@@ -3328,6 +3347,8 @@ jr_009_512d:
 jr_009_5138:
     ld [wCredSubDivider], a                       ; $5138
     ldh a, [hKeysNew]                             ; $513B
+
+    ; A or B: the next page.
     and PADF_A | PADF_B                           ; $513D
     ret z                                         ; $513F
 
@@ -5568,6 +5589,7 @@ Kb_Page0_Press::
     bit PADB_A, a                                 ; $5B9F
     ret z                                         ; $5BA1
 
+    ; A on the control keys: next page, the three glyph sets, cursor left and right.
     ld a, [wKbKey]                                ; $5BA2
     cp $4d                                        ; $5BA5
     jp nc, Kb_Page0_Press_ToPage1                 ; $5BA7
@@ -5587,6 +5609,7 @@ Kb_Page0_Press::
     cp $3e                                        ; $5BBE
     jp nc, Kb_Page0_Press_CursorRight             ; $5BC0
 
+    ; Pages 0-1: the voiced and semi-voiced marks.
     ld a, [wKbPage]                               ; $5BC3
     cp $02                                        ; $5BC6
     jr nc, jr_009_5bd7                            ; $5BC8
@@ -5603,6 +5626,8 @@ jr_009_5bd7:
     sla a                                         ; $5BDA
     ld c, a                                       ; $5BDC
     ld b, $00                                     ; $5BDD
+
+    ; Otherwise the key's character from the page's list, written at the cursor, which moves on (up to place 8).
     ld hl, Kb_Page0_Press_PtrTbl5C0E              ; $5BDF
     add hl, bc                                    ; $5BE2
     ld a, [hl+]                                   ; $5BE3
@@ -5836,6 +5861,8 @@ Kb_HandakutenMapTbl::
 ; ranges, replaces it, writes it with Kb_WriteNameChar and advances the cursor (branch target; code read 2026-10-19)
 Kb_ApplyMarkTable::
     push hl                                       ; $5C9A
+
+    ; The character at the cursor, or the one before it when this place is empty.
     ld a, [wKbCursor]                             ; $5C9B
     ld c, a                                       ; $5C9E
     ld b, $00                                     ; $5C9F
@@ -5862,6 +5889,8 @@ jr_009_5cb1:
 
 jr_009_5cb5:
     ld a, b                                       ; $5CB5
+
+    ; The map's ranges {first, count, replacement}: a character inside one becomes its marked form.
     sub [hl]                                      ; $5CB6
     ret c                                         ; $5CB7
 
@@ -5874,6 +5903,8 @@ jr_009_5cb5:
     ld [de], a                                    ; $5CBE
     ld a, c                                       ; $5CBF
     ld [wKbCursor], a                             ; $5CC0
+
+    ; Written, a sound, the cursor moved on (up to place 8).
     call Kb_WriteNameChar                         ; $5CC3
     play_sfx1 SFX1_KEY_A                          ; $5CC6
     ld a, [wKbCursor]                             ; $5CCD
@@ -5889,6 +5920,8 @@ jr_009_5cd8:
     inc hl                                        ; $5CD8
     inc hl                                        ; $5CD9
     ld a, [hl]                                    ; $5CDA
+
+    ; $FF ends the map: nothing changes.
     cp $ff                                        ; $5CDB
     jr nz, jr_009_5cb5                            ; $5CDD
 
@@ -6052,6 +6085,7 @@ Kb_Page2_PressBirthDate::
     bit PADB_A, a                                 ; $5DAF
     ret z                                         ; $5DB1
 
+    ; A on the control keys: next page, cursor left and right.
     ld a, [wKbKey]                                ; $5DB2
     cp $10                                        ; $5DB5
     jp nc, Kb_Page2_PressBirthDate_ToPage3        ; $5DB7
@@ -6062,6 +6096,7 @@ Kb_Page2_PressBirthDate::
     cp $0c                                        ; $5DBF
     jp nc, Kb_Page2_PressBirthDate_CursorRight    ; $5DC1
 
+    ; A digit key: digit + 1 into the low nibble (odd place) or the high nibble (even place) of the birth date's byte.
     ld a, [wKbCursor]                             ; $5DC4
     srl a                                         ; $5DC7
     jr nc, jr_009_5de4                            ; $5DC9
@@ -6105,6 +6140,7 @@ jr_009_5df8:
     or c                                          ; $5DFB
     ld [hl], a                                    ; $5DFC
 
+    ; The date redrawn, a sound, the cursor moved on (up to place 7).
 jr_009_5dfd:
     call OwnerCard_LoadBirthTiles                 ; $5DFD
     play_sfx1 SFX1_KEY_A                          ; $5E00
@@ -6674,6 +6710,8 @@ jr_009_60d4:
 ; C
 Mode21_PickCharacterKeys::
     ldh a, [hKeysNew]                             ; $60F2
+
+    ; A or B: kept, a sound, pose $15.
     and PADF_A | PADF_B                           ; $60F4
     jr z, jr_009_6117                             ; $60F6
 
@@ -6695,6 +6733,7 @@ Mode21_PickCharacterKeys::
     ret                                           ; $6116
 
 
+    ; Left / Right (with repeat): the character 0-2, a sound, its pose.
 jr_009_6117:
     ldh a, [hKeysNewRepeat]                       ; $6117
     ld b, a                                       ; $6119
@@ -7019,6 +7058,7 @@ Run_PlaceRunner3::
 ; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Mode21_State05_ReadySteadyGo::
+    ; The runners and the banner, every frame.
     call Run_MovePlayerX                          ; $62C1
     call Run_MoveChickX                           ; $62C4
     call Run_MoveMoleX                            ; $62C7
@@ -7029,6 +7069,8 @@ Mode21_State05_ReadySteadyGo::
     call Run_DrawPodiumBanner                     ; $62D6
     ld a, [wRunBannerState]                       ; $62D9
     res 7, a                                      ; $62DC
+
+    ; Before step 7: any key is a false start (no dash).
     cp $07                                        ; $62DE
     jr nc, jr_009_62ec                            ; $62E0
 
@@ -7041,6 +7083,7 @@ Mode21_State05_ReadySteadyGo::
     ret                                           ; $62EB
 
 
+    ; Steps 7-8: the first key earns the dash.
 jr_009_62ec:
     cp $09                                        ; $62EC
     jr nc, jr_009_6300                            ; $62EE
@@ -7058,6 +7101,7 @@ jr_009_62ec:
     ret                                           ; $62FF
 
 
+    ; Step $0C: the start.
 jr_009_6300:
     cp $0c                                        ; $6300
     ret nz                                        ; $6302
@@ -7157,6 +7201,7 @@ jr_009_638f:
 ; ================================================================================================================
 ; C: runner without a place gets 3
 Mode21_State07_RaceEnd::
+    ; The player's A, B and Up replaced: A every 16 frames, so the runner jogs on.
     ld hl, hKeysNew                               ; $63A3
     res 0, [hl]                                   ; $63A6
     res 1, [hl]                                   ; $63A8
@@ -7167,6 +7212,7 @@ Mode21_State07_RaceEnd::
 
     set 0, [hl]                                   ; $63B2
 
+    ; The race goes on: runners, hurdles, camera and drawing.
 jr_009_63b4:
     call Run_UpdatePlayer                         ; $63B4
     call Run_UpdateChick                          ; $63B7
@@ -7183,6 +7229,8 @@ jr_009_63b4:
     call Run_DrawBackgroundScroll                 ; $63D8
     call Run_DrawHurdles                          ; $63DB
     call Run_DrawFinishLine                       ; $63DE
+
+    ; Past x $1580 and once two runners are placed...
     ld a, [wRunPlayerPos + $1]                    ; $63E1
     bit 7, a                                      ; $63E4
     ret nz                                        ; $63E6
@@ -7201,6 +7249,7 @@ jr_009_63f2:
     cp $02                                        ; $63F5
     ret c                                         ; $63F7
 
+    ; ...each runner without a place gets third; screen off, the result.
     ld a, [wRunState + $d]                        ; $63F8
     and a                                         ; $63FB
     jr nz, jr_009_6403                            ; $63FC
@@ -7285,6 +7334,7 @@ Mode21_State0A_Unused::
 ; ================================================================================================================
 ; C
 Mode21_State0B_ResultSetup::
+    ; The screen's registers and scroll bands.
     ld a, LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON  ; $6441
     ldh [hLcdcShadow], a                          ; $6443
     ld a, DMGPAL_0123_NORMAL                      ; $6445
@@ -7301,12 +7351,16 @@ Mode21_State0B_ResultSetup::
     ldh [hScyShadow], a                           ; $645D
     ldh [hScyBand2], a                            ; $645F
     ldh [hWyShadow], a                            ; $6461
+
+    ; The result's tiles and the two maps; the podium.
     farcopy Mem_CopyFromBank, Gfx_19_6460_Mode21_State0B_ResultSetup, $9700, $0100 ; $6463
     farcopy Mem_CopyFromBank, Gfx_19_6560_Mode21_State0B_ResultSetup, $8800, $0800 ; $6471
     farcopy Mem_CopyFromBank, Gfx_19_6D60_Mode21_State0B_ResultSetup, $8000, $0400 ; $647F
     farcopy Mem_CopyFromBank, Map_26_6C00_Mode21_State0B_ResultSetup, $9800, $0240 ; $648D
     farcopy Mem_CopyFromBank, Map_22_7340_Mode21_State02_RaceSceneInit, $9c00, $0400 ; $649B
     call Run_PodiumSetup                          ; $64A9
+
+    ; Splits at lines 7 and $5A (STAT handler 3), screen on, the music.
     ld a, $07                                     ; $64AC
     ldh [hLycShadowSplit1], a                     ; $64AE
     ldh [hSplit1Latch], a                         ; $64B0
@@ -7327,6 +7381,8 @@ Mode21_State0B_ResultSetup::
     call Run_DrawChick                            ; $64DD
     call Run_DrawMoleAndScene                     ; $64E0
     call Run_DrawFlag                             ; $64E3
+
+    ; The player first: confetti; otherwise the other two runners' graphics.
     ld a, [wRunState + $d]                        ; $64E6
     cp $01                                        ; $64E9
     jr nz, jr_009_64f2                            ; $64EB
@@ -8153,6 +8209,7 @@ jr_009_690d:
 ; state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl696E[$D007] from the height $D005 (floor 0) and when
 ; the height is below $10 clears $D00A and sets the state $10; in state $12 it ...
 Run_PlayerLanding::
+    ; Only from pose $0C on; the tick step 1.
     ld a, [wRunPlayerPose]                        ; $6916
     res 7, a                                      ; $6919
     cp $0c                                        ; $691B
@@ -8168,6 +8225,7 @@ Run_PlayerLanding::
     cp $01                                        ; $692D
     ret nz                                        ; $692F
 
+    ; Pose $0C: the height falls by the table's step; below $10 the landing pose $10.
     ld a, [wRunPlayerAirIndex]                    ; $6930
     ld c, a                                       ; $6933
     ld b, $00                                     ; $6934
@@ -8194,6 +8252,8 @@ jr_009_6941:
 jr_009_6951:
     ld a, [wRunPlayerPose]                        ; $6951
     res 7, a                                      ; $6954
+
+    ; Pose $12: on the ground, the run counter minus $20.
     cp $12                                        ; $6956
     ret nz                                        ; $6958
 
@@ -8346,12 +8406,15 @@ Run_MolePathTblFast::
 ; ================================================================================================================
 ; C: 0 < x - hurdle <= 24: stumble; sound $04
 Run_HurdleCollision::
+    ; Only on the ground.
     ld a, [wRunPlayerJumpHeight]                  ; $69EF
     cp $01                                        ; $69F2
     ret nc                                        ; $69F4
 
     ld hl, wRunState + $2c                        ; $69F5
     ld de, Run_HurdleXTbl                         ; $69F8
+
+    ; For the 12 hurdles: hurdle x - player x + 24 between 0 and 23?
     ld b, $0c                                     ; $69FB
 
 jr_009_69fd:
@@ -8390,6 +8453,7 @@ jr_009_6a12:
     cp $02                                        ; $6A20
     jr nc, jr_009_6a35                            ; $6A22
 
+    ; A standing hurdle (state below 2): knocked over, the sound, the player stumbles for 5.
     play_sfx4 SFX4_RUN_HURDLE_HIT                 ; $6A24
     ld a, $02                                     ; $6A2B
     ld [hl+], a                                   ; $6A2D
@@ -9854,10 +9918,14 @@ jr_009_70db:
 ; of the band) := list value + C with the animation state in DE (same ...
 Run_SplitScreenLine::
     push af                                       ; $70E1
+
+    ; The second split at $5A - C.
     ld a, $5a                                     ; $70E2
     sub c                                         ; $70E4
     ldh [hSplit2Line], a                          ; $70E5
     ld a, c                                       ; $70E7
+
+    ; The first split by C: 8, $1F - C, 3 or 8.
     cp $17                                        ; $70E8
     jr nc, jr_009_70f0                            ; $70EA
 
@@ -9885,6 +9953,8 @@ jr_009_7101:
 jr_009_7103:
     ldh [hLycShadowSplit1], a                     ; $7103
     push bc                                       ; $7105
+
+    ; The band's SCY from the list's value + C; the list's frame advanced by its duration.
     ld a, [de]                                    ; $7106
     sla a                                         ; $7107
     ld c, a                                       ; $7109
@@ -10319,6 +10389,8 @@ ResultScreen_Substate0_Init::
     xor a                                         ; $72AB
     ldh [hScxShadow], a                           ; $72AC
     ldh [hScyShadow], a                           ; $72AE
+
+    ; The picture k and its 3-byte record.
     call ResultScreen_ChoosePicture               ; $72B0
     push af                                       ; $72B3
     ld c, a                                       ; $72B4
@@ -10335,6 +10407,8 @@ ResultScreen_Substate0_Init::
     ld a, [hl]                                    ; $72C3
     ld h, b                                       ; $72C4
     ld l, c                                       ; $72C5
+
+    ; Its tiles: $800 to $9000, $100 to $8800, $500 to $8000.
     ld de, $9000                                  ; $72C6
     ld bc, $0800                                  ; $72C9
     push af                                       ; $72CC
@@ -10350,7 +10424,11 @@ ResultScreen_Substate0_Init::
     call Mem_CopyFromBank                         ; $72E2
     farcopy Mem_CopyFromBank, Gfx_0D_5D00_MsgStrip, $8ff0, $0010 ; $72E5
     farcopy Mem_CopyFromBank, Map_26_4EC0_ResultScreen_Substate0_Init, $9800, $0240 ; $72F3
+
+    ; The message strip and map, the message.
     call ResultScreen_LoadMessage                 ; $7301
+
+    ; The split at line $54, screen on, its music, fade in.
     ld a, $54                                     ; $7304
     ldh [hLycShadowSplit1], a                     ; $7306
     ldh [hSplit1Latch], a                         ; $7308

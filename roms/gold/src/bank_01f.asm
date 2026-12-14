@@ -6184,6 +6184,7 @@ Snd_Copy2::
 ; C: copies the 11-byte song header: transposition; duration-table pointer; four track list pointers; first pattern
 ; pointers; counters = 1
 Snd_SongInit::
+    ; Channels silenced; the transposition and the duration table's pointer.
     call Snd_SilenceChannels                      ; $542B
     ld de, wSndTranspose                          ; $542E
     ld b, $00                                     ; $5431
@@ -6191,6 +6192,8 @@ Snd_SongInit::
     ld [de], a                                    ; $5434
     inc e                                         ; $5435
     call Snd_Copy2                                ; $5436
+
+    ; The four tracks' list pointers.
     ld de, wSndTrack1                             ; $5439
     call Snd_Copy2                                ; $543C
     ld de, wSndTrack2                             ; $543F
@@ -6199,6 +6202,8 @@ Snd_SongInit::
     call Snd_Copy2                                ; $5448
     ld de, wSndTrack4                             ; $544B
     call Snd_Copy2                                ; $544E
+
+    ; Each track's first pattern.
     ld hl, wSndTrack1                             ; $5451
     ld de, wSndTrack1 + $4                        ; $5454
     call Snd_Trk_LoadFirstPattern                 ; $5457
@@ -6211,6 +6216,8 @@ Snd_SongInit::
     ld hl, wSndTrack4                             ; $546C
     ld de, wSndTrack4 + $4                        ; $546F
     call Snd_Trk_LoadFirstPattern                 ; $5472
+
+    ; Each track's counter at 1 (16 bytes a track); three flags cleared.
     ld bc, $0410                                  ; $5475
     ld hl, wSndTrack1 + $2                        ; $5478
 
@@ -6731,6 +6738,8 @@ Snd_Trk_NoteOn::
     ld c, b                                       ; $5618
     ld b, $00                                     ; $5619
     call Snd_Trk_PtrInc                           ; $561B
+
+    ; Track 4: the noise instrument instead.
     ld a, [wSndCurTrack]                          ; $561E
     cp $04                                        ; $5621
     jp z, Snd_Trk4_NoteOn                         ; $5623
@@ -6744,10 +6753,14 @@ Snd_Trk_NoteOn::
     inc l                                         ; $562D
     inc l                                         ; $562E
     ld a, c                                       ; $562F
+
+    ; Note 1 is a rest: flagged, the registers written.
     cp $01                                        ; $5630
     jr z, jr_01f_5655                             ; $5632
 
     ld [hl], $00                                  ; $5634
+
+    ; The note plus the signed transposition.
     ld a, [wSndTranspose]                         ; $5636
     and a                                         ; $5639
     jr z, jr_01f_5648                             ; $563A
@@ -6764,6 +6777,7 @@ jr_01f_5645:
     ld b, h                                       ; $5646
     ld c, l                                       ; $5647
 
+    ; Its 2-byte frequency from the table into the track, then the registers written.
 jr_01f_5648:
     ld hl, Snd_LengthTbl + $12                    ; $5648
     add hl, bc                                    ; $564B

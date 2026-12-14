@@ -4494,6 +4494,8 @@ Math_MulAL::
     ld c, l                                       ; $0FE5
     ld b, $00                                     ; $0FE6
     ld hl, $0000                                  ; $0FE8
+
+    ; For each bit of A from bit 0: add the shifted L to HL.
     bit 0, a                                      ; $0FEB
     jr z, jr_000_0ff0                             ; $0FED
 
@@ -6306,6 +6308,8 @@ ScrollEngine_CopyRowRecords::
     ldh a, [hBankTmp]                             ; $1827
     ldh [hRomBankShadow], a                       ; $1829
     ld [rROMB0], a                                ; $182B
+
+    ; B counts the rows, C the open record pairs.
     ld bc, $0000                                  ; $182E
 
 jr_000_1831:
@@ -6316,6 +6320,8 @@ jr_000_1831:
     jr z, jr_000_183b                             ; $1835
 
     ld a, c                                       ; $1837
+
+    ; A non-zero first byte opens or closes a pair (bit 7 of C).
     xor $80                                       ; $1838
     ld c, a                                       ; $183A
 
@@ -6336,6 +6342,8 @@ jr_000_183b:
 
 jr_000_1848:
     push bc                                       ; $1848
+
+    ; The 28 text bytes of the row.
     ld b, $07                                     ; $1849
 
 jr_000_184b:
@@ -6365,6 +6373,8 @@ jr_000_184b:
 
 jr_000_1865:
     ld a, b                                       ; $1865
+
+    ; Stop at 18 rows, or when a pair has closed.
     cp $12                                        ; $1866
     jr nz, jr_000_1831                            ; $1868
 
@@ -7190,10 +7200,14 @@ jr_000_1b53:
 ; target; code read 2026-10-19)
 Prn_SendData_NextChunk::
     ld a, [hl]                                    ; $1B78
+
+    ; Counter at 1: the empty DATA packet.
     cp $01                                        ; $1B79
     jr z, jr_000_1bde                             ; $1B7B
 
     ld bc, $0280                                  ; $1B7D
+
+    ; Compressed: this band's flag and length from the two tables.
     ld a, [wPrnCompEnable]                        ; $1B80
     ld [wPrnBandCompFlag], a                      ; $1B83
     and a                                         ; $1B86
@@ -7223,6 +7237,7 @@ Prn_SendData_NextChunk::
     pop hl                                        ; $1BA8
     ld c, a                                       ; $1BA9
 
+    ; Printer busy: resend from the same pointer; otherwise the pointer + $280.
 jr_000_1baa:
     ld a, [wPrnStatus]                            ; $1BAA
     bit 1, a                                      ; $1BAD
@@ -7965,11 +7980,15 @@ Sgb_SendVramTransfer::
     push hl                                       ; $1E54
     ld a, DMGPAL_0123_NORMAL                      ; $1E55
     ldh [rBGP], a                                 ; $1E57
+
+    ; The $1000 bytes after the packet to $8800.
     ld bc, $0010                                  ; $1E59
     add hl, bc                                    ; $1E5C
     ld de, $8800                                  ; $1E5D
     ld bc, $1000                                  ; $1E60
     call Mem_Copy                                 ; $1E63
+
+    ; The map: 13 rows of 20 tiles numbered on from $80.
     ld hl, $9800                                  ; $1E66
     ld de, $000c                                  ; $1E69
     ld a, $80                                     ; $1E6C
@@ -7994,9 +8013,13 @@ jr_000_1e72:
     call Delay_Frames_Busy                        ; $1E82
     pop hl                                        ; $1E85
     pop af                                        ; $1E86
+
+    ; Screen on for 5 frames, then the packet: the SGB reads the screen.
     call Sgb_SendPacket                           ; $1E87
     ld bc, $0006                                  ; $1E8A
     call Delay_Frames_Busy                        ; $1E8D
+
+    ; 6 frames later, the palette and LCDC back.
     ldh a, [hBgpShadow]                           ; $1E90
     ldh [rBGP], a                                 ; $1E92
     ldh a, [hLcdcShadow]                          ; $1E94
@@ -8371,12 +8394,16 @@ jr_000_203b:
 Blit_PrepareMasks::
     ld a, b                                       ; $2053
     and $07                                       ; $2054
+
+    ; The rotation page from x mod 8.
     add HIGH(Blit_ShiftTbl)                       ; $2056
     ldh [hBlitShiftPage], a                       ; $2058
     ld a, b                                       ; $205A
     and $07                                       ; $205B
     ld e, a                                       ; $205D
     ld d, $00                                     ; $205E
+
+    ; The left edge's mask and its complement.
     ld hl, Blit_LeftMaskTbl                       ; $2060
     add hl, de                                    ; $2063
     ld a, [hl]                                    ; $2064
@@ -8389,12 +8416,16 @@ Blit_PrepareMasks::
     and $07                                       ; $206F
     ld e, a                                       ; $2071
     ld d, $00                                     ; $2072
+
+    ; The right edge's mask, from (x + width) mod 8.
     ld hl, Blit_RightMaskTbl                      ; $2074
     add hl, de                                    ; $2077
     ld a, [hl]                                    ; $2078
     ldh [hBlitRightMask], a                       ; $2079
     cpl                                           ; $207B
     ldh [hBlitRightMask + $1], a                  ; $207C
+
+    ; Source tiles per row: (width - 1) / 8 + 1.
     ldh a, [hBlitWidth]                           ; $207E
     dec a                                         ; $2080
     srl a                                         ; $2081
@@ -8402,6 +8433,8 @@ Blit_PrepareMasks::
     srl a                                         ; $2085
     inc a                                         ; $2087
     ldh [hBlitSrcTiles], a                        ; $2088
+
+    ; The stride: (width / 8 - 1) tiles, or $F0 for a sheet 16 tiles wide.
     ldh a, [hBlitFlagStride]                      ; $208A
     and a                                         ; $208C
     jr nz, jr_000_209f                            ; $208D
@@ -9233,6 +9266,8 @@ Oam_AddMetaTile_B01_4000_Dead::
     ld a, $01                                     ; $264B
     ldh [hRomBankShadow], a                       ; $264D
     ld [rROMB0], a                                ; $264F
+
+    ; The meta-sprite's pointer in bank 1.
     ld hl, OamPtrTbl_B01_4000                     ; $2652
 
 jr_000_2655:
@@ -9247,6 +9282,8 @@ jr_000_2655:
 
 jr_000_265f:
     ld a, [de]                                    ; $265F
+
+    ; Each 4-byte entry until $80: Y + C, X + B, tile + the caller's D, attributes.
     cp $80                                        ; $2660
     jr z, jr_000_2678                             ; $2662
 
@@ -10097,6 +10134,8 @@ jr_000_299a:
 Img_CombineNibbleMap::
     push bc                                       ; $299E
     push hl                                       ; $299F
+
+    ; Plane 0: the counts of its two nibbles.
     ld a, [de]                                    ; $29A0
     and $0f                                       ; $29A1
     add $f0                                       ; $29A3
@@ -10118,6 +10157,8 @@ Img_CombineNibbleMap::
     ld l, a                                       ; $29BB
     ld h, $36                                     ; $29BC
     ld a, [hl]                                    ; $29BE
+
+    ; Plane 1 counts twice: pairs 1-2.
     sla a                                         ; $29BF
     add c                                         ; $29C1
     ld [wReducerResult], a                        ; $29C2
@@ -10128,6 +10169,8 @@ Img_CombineNibbleMap::
     ld l, a                                       ; $29CC
     ld h, $36                                     ; $29CD
     ld a, [hl]                                    ; $29CF
+
+    ; Pairs 3-4.
     sla a                                         ; $29D0
     add b                                         ; $29D2
     ld [wReducerResult + $1], a                   ; $29D3
@@ -10156,6 +10199,8 @@ Img_QuantizeBlockRound::
 jr_000_29e3:
     push af                                       ; $29E3
     ld a, [hl+]                                   ; $29E4
+
+    ; (sum + 2) / 4: bit 0 into plane C, bit 1 into plane B; four sums a row.
     add $02                                       ; $29E5
     srl a                                         ; $29E7
     srl a                                         ; $29E9
@@ -10187,6 +10232,8 @@ jr_000_29e3:
     rl c                                          ; $2A1A
     srl a                                         ; $2A1C
     rl b                                          ; $2A1E
+
+    ; Second row of sums, 16 bytes on.
     add hl, de                                    ; $2A20
     pop af                                        ; $2A21
     dec a                                         ; $2A22
@@ -10213,6 +10260,8 @@ Img_QuantizeBlockDither::
 jr_000_2a2c:
     push af                                       ; $2A2C
     ld a, [hl+]                                   ; $2A2D
+
+    ; Each block sum + D or + E in turn, / 4; bit 0 into plane C, bit 1 into plane B.
     add d                                         ; $2A2E
     srl a                                         ; $2A2F
     srl a                                         ; $2A31
@@ -10245,6 +10294,8 @@ jr_000_2a2c:
     srl a                                         ; $2A61
     rl b                                          ; $2A63
     ld a, l                                       ; $2A65
+
+    ; Second row of sums, 16 bytes on.
     add $0c                                       ; $2A66
     ld l, a                                       ; $2A68
     jr nc, jr_000_2a6c                            ; $2A69
@@ -11220,10 +11271,14 @@ Link_TimerIrq::
 Link_Init::
     ld a, $10                                     ; $2E61
     ld [wLnkPages], a                             ; $2E63
+
+    ; $12 waiting in SB on the external clock: the idle answer.
     ld a, $12                                     ; $2E66
     ldh [rSB], a                                  ; $2E68
     ld a, SCF_START                               ; $2E6A
     ldh [rSC], a                                  ; $2E6C
+
+    ; Every link variable cleared.
     xor a                                         ; $2E6E
     ld [wLnkTurn], a                              ; $2E6F
     ld [wLnkConnected], a                         ; $2E72
@@ -11248,6 +11303,8 @@ Link_Init::
     ld [wLnkReadySent], a                         ; $2EAB
     ld [wLnkFlag55], a                            ; $2EAE
     ld [wLnkCancelSent], a                        ; $2EB1
+
+    ; Receive at $C000, send from wLinkBuffer.
     ld a, $c0                                     ; $2EB4
     ld [wLnkRxBase], a                            ; $2EB6
     ld a, $00                                     ; $2EB9
@@ -11257,6 +11314,8 @@ Link_Init::
     ld [wLnkTxBase], a                            ; $2EC2
     ld a, l                                       ; $2EC5
     ld [wLnkTxBase + $1], a                       ; $2EC6
+
+    ; The timer: reload $EE, stopped (TAC 2); serial and timer interrupts on.
     ld a, $ee                                     ; $2EC9
     ldh [rTMA], a                                 ; $2ECB
     ldh [rTIMA], a                                ; $2ECD

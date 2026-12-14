@@ -604,6 +604,7 @@ DjTitle_LoadNumeralTile::
 ; ================================================================================================================
 ; C: start menu 3: performer character; A loads the tune and starts the editor
 Mode1F_State03_MenuPerformer::
+    ; Left / Right choose the performer; the menu drawn.
     call DjTitle_ReadPerformerKeys                ; $4250
     call DjTitle_DrawMenu3                        ; $4253
     ldh a, [hKeysNew]                             ; $4256
@@ -612,6 +613,8 @@ Mode1F_State03_MenuPerformer::
 
     play_sfx1 SFX1_CURSOR_MOVE                    ; $425C
     screen_off                                    ; $4263
+
+    ; A: the tune by its source: a preset song (+ 1), the blank preset 0, or the saved tune.
     ld a, [wStartTuneSource]                      ; $4269
     and a                                         ; $426C
     jr nz, jr_005_4278                            ; $426D
@@ -635,6 +638,8 @@ jr_005_4282:
 
 jr_005_428c:
     xor a                                         ; $428C
+
+    ; Unchanged, the cursors reset; sound off while the wave RAM is loaded, then on; the performance.
     ld [wDirtyFlag], a                            ; $428D
     call DjEd_ResetCursors                        ; $4290
     xor a                                         ; $4293
@@ -651,6 +656,7 @@ jr_005_428c:
     ret                                           ; $42AC
 
 
+    ; B: back to the song number, or to the source menu.
 jr_005_42ad:
     bit 1, a                                      ; $42AD
     ret z                                         ; $42AF
@@ -874,6 +880,7 @@ DjTitle_DrawFrame3::
 ; ================================================================================================================
 ; C: performance screen: graphics; three channel indicators; tempo and level digits
 Mode1F_State04_PerformanceSetup::
+    ; The screen: palettes, the scroll bands, the window at (7, $9C).
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $4365
     ldh [hLcdcShadow], a                          ; $4367
     ld a, DMGPAL_0123_NORMAL                      ; $4369
@@ -893,6 +900,8 @@ Mode1F_State04_PerformanceSetup::
     ldh [hWxShadow], a                            ; $4387
     ld a, $9c                                     ; $4389
     ldh [hWyShadow], a                            ; $438B
+
+    ; Tiles, the window map, the main map, the Game Face, the performer, the performance's variables.
     farcopy Mem_CopyFromBank, Gfx_1A_4000_Mode1F_State04_PerformanceSetup, $8000, $0d80 ; $438D
     farcopy Mem_CopyFromBank, Map_27_59F0_Mode1F_State04_PerformanceSetup, $9e00, $01c0 ; $439B
     farcopy Mem_CopyFromBank, Map_22_7B40_Mode1F_State04_PerformanceSetup, $9800, $0400 ; $43A9
@@ -900,6 +909,8 @@ Mode1F_State04_PerformanceSetup::
     farcall GameFace_LoadTiles_Far                ; $43B9
     call DjTitle_LoadPerformerGfx                 ; $43C1
     call DjPerf_Init                              ; $43C4
+
+    ; The split at line $0F (STAT handler 6), screen on, the music stopped and held.
     ld a, $0f                                     ; $43C7
     ldh [hLycShadowSplit1], a                     ; $43C9
     ldh [hSplit1Latch], a                         ; $43CB
@@ -913,6 +924,8 @@ Mode1F_State04_PerformanceSetup::
     play_music MUSIC_STOP                         ; $43E4
     rst Rst08_WaitVBlank                          ; $43EB
     play_music MUSIC_HOLD                         ; $43EC
+
+    ; The tempo, the three channels' states, the level; sound off during the fade, then on.
     call DjPerf_DrawTempo                         ; $43F3
     call DjPerf_DrawChannel1State                 ; $43F6
     call DjPerf_DrawChannel2State                 ; $43F9
@@ -1247,6 +1260,7 @@ DjEd_DrawPageTabs::
 ; ================================================================================================================
 ; C: SOUND I page: field editor; redraw; page keys
 Mode1F_State09_PageSound1::
+    ; Each frame: the tabs, the field under the cursor, the tune's clock, the values, the cursors, the sound.
     call DjEd_DrawPageTabs                        ; $46BE
     call DjS1_FieldDispatch                       ; $46C1
     call DjEd_Tick                                ; $46C4
@@ -1254,6 +1268,8 @@ Mode1F_State09_PageSound1::
     call DjS1_DrawCursorAndLoopBar                ; $46CA
     call DjSnd_Tick                               ; $46CD
     ldh a, [hKeysNew]                             ; $46D0
+
+    ; Select: the SOUND II page drawn (its tiles, map, the value marks, the note row).
     bit PADB_SELECT, a                            ; $46D2
     jr z, jr_005_4744                             ; $46D4
 
@@ -1291,6 +1307,7 @@ Mode1F_State09_PageSound1::
     ret                                           ; $4743
 
 
+    ; B: back to the performance.
 jr_005_4744:
     bit 1, a                                      ; $4744
     jr z, jr_005_474e                             ; $4746
@@ -1299,6 +1316,7 @@ jr_005_4744:
     ret                                           ; $474D
 
 
+    ; A with Start held: the score sheet printed.
 jr_005_474e:
     ldh a, [hKeysHeld]                            ; $474E
     bit PADB_START, a                             ; $4750
@@ -1449,6 +1467,7 @@ DjS2_FieldTbl::
 ; ================================================================================================================
 ; C: NOISE page
 Mode1F_State0B_PageNoise::
+    ; Each frame: the tabs, the field under the cursor, the tune's clock, the values, the cursors, the sound.
     call DjEd_DrawPageTabs                        ; $481A
     call DjEd_DrawPageTabNoise                    ; $481D
     call DjNs_FieldDispatch                       ; $4820
@@ -1457,6 +1476,8 @@ Mode1F_State0B_PageNoise::
     call DjNs_DrawPlayCursor                      ; $4829
     call DjSnd_Tick                               ; $482C
     ldh a, [hKeysNew]                             ; $482F
+
+    ; Select: the SOUND I page drawn (its tiles, map, the value marks, the note row).
     bit PADB_SELECT, a                            ; $4831
     jr z, jr_005_48ae                             ; $4833
 
@@ -1498,6 +1519,7 @@ Mode1F_State0B_PageNoise::
     ret                                           ; $48AD
 
 
+    ; B: back to the performance.
 jr_005_48ae:
     bit 1, a                                      ; $48AE
     ret z                                         ; $48B0
@@ -2826,11 +2848,15 @@ DjPerf_StepBeatPhase::
     ld a, [wPerformerPose]                        ; $4E9D
     ld c, a                                       ; $4EA0
     ld b, $00                                     ; $4EA1
+
+    ; The bounce counter from the pose.
     ld hl, DjPerf_StepBeatPhase_Tbl4EF5           ; $4EA3
     add hl, bc                                    ; $4EA6
     ld a, [hl]                                    ; $4EA7
     ld [wPerformerBounceCounter], a               ; $4EA8
     ld a, [wPerformerScriptId]                    ; $4EAB
+
+    ; Script 8: frame group 2.
     cp $08                                        ; $4EAE
     jr nz, jr_005_4eb8                            ; $4EB0
 
@@ -2844,6 +2870,7 @@ jr_005_4eb8:
     and a                                         ; $4EBB
     ret z                                         ; $4EBC
 
+    ; NOISE playing: its note at this step, modulo 6, sets the beat phase (0 keeps the last).
     ld a, [wNoisePlayStep]                        ; $4EBD
     ld c, a                                       ; $4EC0
     ld b, $00                                     ; $4EC1
@@ -2863,6 +2890,7 @@ jr_005_4ecb:
 jr_005_4ed3:
     ld [wPerformerBeatPhase], a                   ; $4ED3
 
+    ; The frame group from the phase and the pose's parity.
 jr_005_4ed6:
     ld a, [wPerformerBeatPhase]                   ; $4ED6
     sla a                                         ; $4ED9
@@ -4040,6 +4068,8 @@ DjPerf_AnimatorDraw::
     ld hl, wAnimSlotDone                          ; $532C
     add hl, de                                    ; $532F
     ld [hl], $00                                  ; $5330
+
+    ; The slot's frame in its animation table (2 bytes: picture, ticks).
     ld hl, wAnimSlotFrame                         ; $5332
     add hl, de                                    ; $5335
     ld a, [hl]                                    ; $5336
@@ -4056,6 +4086,8 @@ DjPerf_AnimatorDraw::
     ld hl, wAnimSlotY                             ; $5347
     add hl, de                                    ; $534A
     ld c, [hl]                                    ; $534B
+
+    ; A picture below $DD is a meta-sprite at the slot's position; $DD and above asks for performer tiles.
     cp $dd                                        ; $534C
     jr nc, jr_005_5355                            ; $534E
 
@@ -4065,6 +4097,7 @@ DjPerf_AnimatorDraw::
 jr_005_5355:
     ld [wPerformerTilesTarget], a                 ; $5355
 
+    ; Ticks run out: the next frame; at $FF, the loop target and the slot marked done.
 jr_005_5358:
     ld hl, wAnimSlotTimer                         ; $5358
     add hl, de                                    ; $535B
@@ -4726,6 +4759,7 @@ DjPerf_ChannelFade::
 ; ================================================================================================================
 ; C: one channel state machine (0 off .. 3 fading in)
 DjPerf_ChannelStep::
+    ; State 0: the channel's NR51 bits cleared, the counter at 15.
     ld a, [de]                                    ; $56AE
     and a                                         ; $56AF
     jr nz, jr_005_56c0                            ; $56B0
@@ -4747,6 +4781,8 @@ jr_005_56c0:
     or c                                          ; $56C4
     ld [wPerfNr51Mask], a                         ; $56C5
     pop af                                        ; $56C8
+
+    ; State 1: on, counter 0.
     cp $01                                        ; $56C9
     jr nz, jr_005_56d0                            ; $56CB
 
@@ -4755,6 +4791,7 @@ jr_005_56c0:
     ret                                           ; $56CF
 
 
+    ; State 2: fading out; at 15 the channel off.
 jr_005_56d0:
     cp $02                                        ; $56D0
     jr nz, jr_005_56e9                            ; $56D2
@@ -4780,6 +4817,7 @@ jr_005_56dc:
     ret                                           ; $56E8
 
 
+    ; State 3: fading in; at 0 the state becomes 1.
 jr_005_56e9:
     ld a, [hl]                                    ; $56E9
     and a                                         ; $56EA
@@ -4810,6 +4848,7 @@ DjPerf_DrawTempo::
     ld a, [wTempo]                                ; $56F4
     ld bc, $0000                                  ; $56F7
 
+    ; Hundreds in B, tens in C, units in A.
 jr_005_56fa:
     cp $64                                        ; $56FA
     jr c, jr_005_5703                             ; $56FC
@@ -4834,6 +4873,8 @@ jr_005_570c:
     ld hl, Gfx_1A_4D60_DjPerf_DrawTempo           ; $5712
     add hl, bc                                    ; $5715
     ld a, BANK(Gfx_1A_4D60_DjPerf_DrawTempo)      ; $5716
+
+    ; The three digit tiles: units at $8720, tens at $8710, hundreds at $8700.
     ld de, $8720                                  ; $5718
     ld bc, $0010                                  ; $571B
     call Vram_CopyFromBank                        ; $571E
@@ -5464,12 +5505,15 @@ jr_005_593e:
 DjPrint_Job::
     xor a                                         ; $5959
     ldh [rNR51], a                                ; $595A
+
+    ; Sound off (NR51 0), the printer's serial handler; from row 0.
     call DjPrint_BeginSerial                      ; $595C
     xor a                                         ; $595F
     ld [wPerfPrintRow], a                         ; $5960
     ld hl, wPerfPrintBandFlags                    ; $5963
     set 0, [hl]                                   ; $5966
 
+    ; Each page: INITIALIZE, then 9 bands (fewer at the end of the 39 rows), each built and sent.
 jr_005_5968:
     call DjPrint_SendInitWait                     ; $5968
     jr c, jr_005_59bf                             ; $596B
@@ -5513,6 +5557,7 @@ jr_005_598a:
     ld hl, wPerfPrintBandFlags                    ; $599A
     set 1, [hl]                                   ; $599D
 
+    ; PRINT (the last page with the end flag), wait until printed, the engine stopped.
 jr_005_599f:
     call DjPrint_SendPrint                        ; $599F
     jr c, jr_005_59bf                             ; $59A2
@@ -5527,6 +5572,7 @@ jr_005_599f:
     cp $27                                        ; $59B1
     jr z, jr_005_59bf                             ; $59B3
 
+    ; Another page unless all 39 rows are done or B was pressed; any failure ends the job.
     ldh a, [hKeysNewSticky]                       ; $59B5
     ld b, a                                       ; $59B7
     xor a                                         ; $59B8
@@ -11118,6 +11164,9 @@ DjS2_WaveGraphColumn::
 ; target; code read 2026-10-19)
 DjS2_WaveGraphColumn_RowLoop::
     push af                                       ; $6FA7
+
+    ; Rows from the top: in the upper half (bit 3 of B) a row lights while the sample is at or above it, in the lower
+    ; half while it is at or below it.
     bit 3, b                                      ; $6FA8
     jr z, jr_005_6fb1                             ; $6FAA
 
@@ -11138,6 +11187,8 @@ jr_005_6fb6:
     and $03                                       ; $6FB8
     ld e, a                                       ; $6FBA
     ld d, $00                                     ; $6FBB
+
+    ; Lit: the column's bit (by C AND 3) set in both planes.
     ld hl, DjS2_WaveGraphColumn_Tbl6FF2           ; $6FBD
     add hl, de                                    ; $6FC0
     ld a, [hl]                                    ; $6FC1
@@ -11158,6 +11209,8 @@ jr_005_6fcd:
     and $03                                       ; $6FCF
     ld e, a                                       ; $6FD1
     ld d, $00                                     ; $6FD2
+
+    ; Unlit: the bit cleared in both planes.
     ld hl, DjS2_WaveGraphColumn_Tbl6FF6           ; $6FD4
     add hl, de                                    ; $6FD7
     ld a, [hl]                                    ; $6FD8
@@ -11180,6 +11233,8 @@ jr_005_6fe2:
     jp z, DjS2_WaveGraphColumn_RowLoop            ; $6FE8
 
     pop hl                                        ; $6FEB
+
+    ; Last row: a redraw countdown of 3.
     ld a, $03                                     ; $6FEC
     ld [wWaveRedrawCountdown], a                  ; $6FEE
     ret                                           ; $6FF1
@@ -14127,6 +14182,7 @@ Ball_AddPoint::
 ; ================================================================================================================
 ; C
 Ball_DrawScore::
+    ; Two BCD bytes, high first, as four 8 x 16 digits at $9830 (tiles $80 + digit above, $90 + digit below).
     ld de, wBallScoreBcd + $1                     ; $7D5E
     ld hl, $9830                                  ; $7D61
     ld bc, $020a                                  ; $7D64
@@ -14134,6 +14190,8 @@ Ball_DrawScore::
 
 jr_005_7d69:
     ld a, [de]                                    ; $7D69
+
+    ; Leading zeros drawn as blank (C = $0A) until the first non-zero digit; the last digit always shows.
     swap a                                        ; $7D6A
     and $0f                                       ; $7D6C
     jr nz, jr_005_7d73                            ; $7D6E

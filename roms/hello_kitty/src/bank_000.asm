@@ -1387,6 +1387,8 @@ Math_MulAL::
     ld c, l                                       ; $04C6
     ld b, $00                                     ; $04C7
     ld hl, $0000                                  ; $04C9
+
+    ; For each bit of A from bit 0: add the shifted L to HL.
     bit 0, a                                      ; $04CC
     jr z, jr_000_04d1                             ; $04CE
 
@@ -5057,10 +5059,14 @@ Link_TimerIrq::
 Link_Init::
     ld a, $10                                     ; $153F
     ld [wLnkPages], a                             ; $1541
+
+    ; $12 waiting in SB on the external clock: the idle answer.
     ld a, $12                                     ; $1544
     ldh [rSB], a                                  ; $1546
     ld a, SCF_START                               ; $1548
     ldh [rSC], a                                  ; $154A
+
+    ; Every link variable cleared.
     xor a                                         ; $154C
     ld [wLnkTurn], a                              ; $154D
     ld [wLnkConnected], a                         ; $1550
@@ -5094,6 +5100,8 @@ Link_Init::
     ld [wLnkTxBase], a                            ; $15A0
     ld a, l                                       ; $15A3
     ld [wLnkTxBase + $1], a                       ; $15A4
+
+    ; The timer: reload $EE, stopped (TAC 2); serial and timer interrupts on.
     ld a, $ee                                     ; $15A7
     ldh [rTMA], a                                 ; $15A9
     ldh [rTIMA], a                                ; $15AB

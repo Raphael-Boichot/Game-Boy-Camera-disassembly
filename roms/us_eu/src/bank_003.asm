@@ -231,6 +231,7 @@ jr_003_4150:
 ; ================================================================================================================
 ; C: A released: commits the entry value to the grid
 Mode12_State02_EditEntry::
+    ; While A is held: the preview, Left / Right / Up / Down on the value, the cursors.
     call AnimEd_PreviewTick                       ; $415C
     call AnimEd_ChangeEntryValue                  ; $415F
     call AnimEd_DrawEntryCursor                   ; $4162
@@ -240,6 +241,7 @@ Mode12_State02_EditEntry::
     bit PADB_A, a                                 ; $416D
     ret nz                                        ; $416F
 
+    ; A released: the grid cell gets the photo mark $85 or the blank mark $7E.
     ld hl, wCurEntryIndex                         ; $4170
     res 7, [hl]                                   ; $4173
     ld a, [hl]                                    ; $4175
@@ -270,10 +272,14 @@ jr_003_4188:
     add e                                         ; $4195
     ld e, a                                       ; $4196
     ld d, $00                                     ; $4197
+
+    ; The cell at $99C2 + 64 x row + column of entry index + 1.
     ld hl, $99c2                                  ; $4199
     add hl, de                                    ; $419C
     pop af                                        ; $419D
     call Vram_WriteByteSafe                       ; $419E
+
+    ; A spark, the value and index shown, back to browsing; the settings marked changed.
     call AnimEd_SpawnSpark                        ; $41A1
     call AnimEd_ShowEntryValue                    ; $41A4
     call AnimEd_ShowEntryIndex                    ; $41A7
@@ -1485,6 +1491,8 @@ AnimEd_DrawRangeArrow_Tbl4797::
 ; C: Left / Right extends the range
 Mode12_State0B_RangeSelect::
     call AnimEd_PreviewTick                       ; $483B
+
+    ; Left / Right move the end; the arrow's shape by the direction.
     call AnimEd_MoveRangeEnd                      ; $483E
     ld a, [wRangeDirection]                       ; $4841
     and a                                         ; $4844
@@ -1515,6 +1523,8 @@ jr_003_4858:
 
 jr_003_486a:
     call AnimEd_DrawEntryCursor                   ; $486A
+
+    ; A: on the anchor ($FF) the loop is removed.
     ldh a, [hKeysNew]                             ; $486D
     bit PADB_A, a                                 ; $486F
     jr z, jr_003_48bc                             ; $4871
@@ -1527,6 +1537,7 @@ jr_003_486a:
     ret                                           ; $487F
 
 
+    ; Otherwise the confirm animation and the range marked: $A4, $A5 inside, $A6 last; on to the count.
 jr_003_4880:
     call AnimEd_RangeConfirmAnim                  ; $4880
     ld a, [wRangeDirection]                       ; $4883
@@ -1568,6 +1579,7 @@ jr_003_48ac:
     ret                                           ; $48BB
 
 
+    ; B: the markers redrawn, back to browsing the range.
 jr_003_48bc:
     bit 1, a                                      ; $48BC
     ret z                                         ; $48BE
@@ -1823,6 +1835,8 @@ AnimEd_RangeConfirmAnim::
     xor a                                         ; $49D9
     ld [wSpriteAnimFrame + $8], a                 ; $49DA
     ld [wSpriteAnimTick + $8], a                  ; $49DD
+
+    ; The arrows' X from the range's moving end.
     ld a, [wRangeMovingEnd]                       ; $49E0
     inc a                                         ; $49E3
     push af                                       ; $49E4
@@ -1837,6 +1851,7 @@ AnimEd_RangeConfirmAnim::
     add $5a                                       ; $49F5
     ld [wRangeCursorXy + $3], a                   ; $49F7
 
+    ; Each frame: both arrows (their shapes by the direction), stepped, the entry cursor; until the animation is done.
 jr_003_49fa:
     ld a, [wRangeDirection]                       ; $49FA
     and a                                         ; $49FD
@@ -2015,12 +2030,15 @@ jr_003_4ab5:
 AnimEd_DrawLoopCountSprite::
     ld hl, wBlinkCounter                          ; $4AE8
     inc [hl]                                      ; $4AEB
+
+    ; Shown 8 frames of 16.
     bit 3, [hl]                                   ; $4AEC
     ret nz                                        ; $4AEE
 
     ld a, [wSpriteAnimTick + $9]                  ; $4AEF
     ld b, $00                                     ; $4AF2
 
+    ; Tens and units of the loop count.
 jr_003_4af4:
     cp $0a                                        ; $4AF4
     jr c, jr_003_4afd                             ; $4AF6
@@ -2039,6 +2057,7 @@ jr_003_4afd:
 
     ld bc, $0c80                                  ; $4B06
 
+    ; X from the range's end, kept between $10 and the right limit.
 jr_003_4b09:
     ld a, [wRangeAnchor]                          ; $4B09
     ld hl, wRangeMovingEnd                        ; $4B0C
@@ -3206,9 +3225,13 @@ AnimEd_SortChoiceCursor_Tbl5134::
 ; C: A: fills the list with 0
 Mode12_State1F_SortDialogClose::
     ld de, AnimEd_SortChoiceCursor                ; $5137
+
+    ; The window slides away; the editor's tiles back.
     call AnimEd_WindowSlideIn                     ; $513A
     farcopy Vram_CopyFromBank, Gfx_0C_4C60_Mode12_State16_SaveDialogClose, $8c60, $0370 ; $513D
     farcopy Vram_CopyFromBank, Gfx_0C_4500_Mode12_State1F_SortDialogClose, $8500, $0300 ; $514B
+
+    ; A with an order chosen and photos in the album: fill the list from the current entry.
     ld a, [wAbResult]                             ; $5159
     bit 0, a                                      ; $515C
     jr z, jr_003_51cb                             ; $515E
@@ -3228,6 +3251,8 @@ Mode12_State1F_SortDialogClose::
 
     ld b, a                                       ; $5176
     add c                                         ; $5177
+
+    ; The number of entries left to the end of the 47.
     cp $30                                        ; $5178
     jr c, jr_003_5182                             ; $517A
 
@@ -3570,6 +3595,8 @@ jr_003_535c:
 ; C: draws the timing / loop markers of the 47 entries on the grid
 AnimEd_DrawTimingMarkers::
     ld hl, wAnimTiming                            ; $5367
+
+    ; For the 47 entries: tile $5C for a plain entry.
     ld bc, $002f                                  ; $536A
 
 jr_003_536d:
@@ -3591,6 +3618,8 @@ jr_003_536d:
 
 jr_003_537f:
     ld a, b                                       ; $537F
+
+    ; Bit 7 opens a loop (tile $A4); the entries inside get $A5 until the one with bit 6, which closes it ($A6).
     ld e, $a4                                     ; $5380
     push hl                                       ; $5382
     call AnimEd_PutGridTile                       ; $5383
@@ -3674,6 +3703,8 @@ AnimEd_PutGridTile::
 AnimEd_DrawEntryCursor::
     ld bc, $9404                                  ; $53C4
     ld e, $00                                     ; $53C7
+
+    ; The position from the entry's value (4 pixels a step), the row by bit 7.
     ld a, [wCurEntryValue]                        ; $53C9
     bit 7, a                                      ; $53CC
     jr nz, jr_003_53d4                            ; $53CE
@@ -3698,6 +3729,7 @@ jr_003_53e1:
 
     ld e, $0c                                     ; $53E8
 
+    ; Frame 0-2 of the animation table (2 bytes: meta-sprite, ticks); the next frame when the ticks run out.
 jr_003_53ea:
     ld a, [wSpriteAnimFrame + $2]                 ; $53EA
     sla a                                         ; $53ED
@@ -3768,6 +3800,8 @@ AnimEd_DrawHandSprite::
     sla a                                         ; $5432
     ld c, a                                       ; $5434
     ld b, $00                                     ; $5435
+
+    ; The position of entry `wCurEntryIndex` from the table.
     ld hl, AnimEd_DrawHandSprite_Tbl5496          ; $5437
     add hl, bc                                    ; $543A
     ld c, [hl]                                    ; $543B
@@ -3775,6 +3809,8 @@ AnimEd_DrawHandSprite::
     ld b, [hl]                                    ; $543D
     inc hl                                        ; $543E
     ld a, [wCurEntryIndex]                        ; $543F
+
+    ; The pose by the entry's row (0-$0E, $0F-$1E, then by bit 7).
     cp $0f                                        ; $5442
     jr nc, jr_003_544a                            ; $5444
 
@@ -3804,6 +3840,8 @@ jr_003_545c:
     add e                                         ; $5461
     ld e, a                                       ; $5462
     ld d, $00                                     ; $5463
+
+    ; The animation table, another one in range mode; frame 0-2 by its ticks.
     ld hl, AnimEd_DrawHandSprite_Tbl54F4          ; $5465
     ld a, [wEditorRangeMode]                      ; $5468
     and a                                         ; $546B
@@ -4240,6 +4278,8 @@ AnimEd_CoroYield::
     push bc                                       ; $567A
     push de                                       ; $567B
     push hl                                       ; $567C
+
+    ; Save this context's registers (16 bytes a context).
     ld a, [wCoroIndex]                            ; $567D
     swap a                                        ; $5680
     ld c, a                                       ; $5682
@@ -4259,6 +4299,8 @@ jr_003_568b:
 
     ld a, [wCoroIndex]                            ; $5693
     inc a                                         ; $5696
+
+    ; Next context; after the third, sprites hidden and a frame waited.
     cp $03                                        ; $5697
     jr nz, jr_003_56a0                            ; $5699
 
@@ -4266,6 +4308,7 @@ jr_003_568b:
     rst Rst08_WaitVBlank                          ; $569E
     xor a                                         ; $569F
 
+    ; Restore the next context's registers and return into it.
 jr_003_56a0:
     ld [wCoroIndex], a                            ; $56A0
     swap a                                        ; $56A3
@@ -4516,6 +4559,7 @@ AnimEd_Ctx0_Decor_Map57D6::
 ; C: context 1: border animation (sprites and tiles). L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the
 ; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx1_Decor::
+    ; 10 frames of the border sprite alone.
     ld bc, $1e0a                                  ; $57EE
 
 jr_003_57f1:
@@ -4524,6 +4568,8 @@ jr_003_57f1:
     dec c                                         ; $57F7
     jr nz, jr_003_57f1                            ; $57F8
 
+    ; Then 30 steps right to left along the map row at $9842: a 2 x 2 block of tiles $A0-$A3, then $4A-$4D behind it,
+    ; the sprite moving with it.
     ld hl, $9842                                  ; $57FA
     ld b, $1e                                     ; $57FD
 
@@ -4563,6 +4609,7 @@ jr_003_57ff:
     dec b                                         ; $5847
     jr nz, jr_003_57ff                            ; $5848
 
+    ; Done: meta-sprite $42 every frame from then on.
 jr_003_584a:
     ld a, $42                                     ; $584A
     ld bc, $0200                                  ; $584C
@@ -4629,6 +4676,7 @@ AnimEd_Ctx1_BorderSprite_PtrTbl586F::
 ; C: context 2: second border animation. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus,
 ; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx2_Decor::
+    ; 10 frames of the border sprite alone.
     ld bc, $1e0a                                  ; $5877
 
 jr_003_587a:
@@ -4637,6 +4685,8 @@ jr_003_587a:
     dec c                                         ; $5880
     jr nz, jr_003_587a                            ; $5881
 
+    ; Then 30 steps along the row at $9882, the lower tiles chosen by `AnimEd_Ctx2_InRange` ($4E / $9F inside the
+    ; range).
     ld hl, $9882                                  ; $5883
     ld b, $1e                                     ; $5886
 
@@ -4704,6 +4754,8 @@ jr_003_58e3:
 
 jr_003_58f1:
     ld a, $49                                     ; $58F1
+
+    ; Done: meta-sprite $49 every frame.
     ld bc, $020d                                  ; $58F3
     call Oam_AddMeta_B01_4000                     ; $58F6
     call AnimEd_CoroYield                         ; $58F9
@@ -4891,6 +4943,8 @@ AnimEd_CoroYield_B::
     push bc                                       ; $59E0
     push de                                       ; $59E1
     push hl                                       ; $59E2
+
+    ; Save this context's registers (16 bytes a context).
     ld a, [wCoroIndex]                            ; $59E3
     swap a                                        ; $59E6
     ld c, a                                       ; $59E8
@@ -4910,6 +4964,8 @@ jr_003_59f1:
 
     ld a, [wCoroIndex]                            ; $59F9
     inc a                                         ; $59FC
+
+    ; Next context; after the third, sprites hidden and a frame waited.
     cp $03                                        ; $59FD
     jr nz, jr_003_5a06                            ; $59FF
 
@@ -4917,6 +4973,7 @@ jr_003_59f1:
     rst Rst08_WaitVBlank                          ; $5A04
     xor a                                         ; $5A05
 
+    ; Restore the next context's registers and return into it.
 jr_003_5a06:
     ld [wCoroIndex], a                            ; $5A06
     swap a                                        ; $5A09
@@ -5402,18 +5459,23 @@ AnimEd_LoadEntryThumb::
     xor a                                         ; $5BF9
     ld [wPreviewWait], a                          ; $5BFA
     ld a, [wCurEntryValue]                        ; $5BFD
+
+    ; An empty entry ($FE / $FF): the blank picture tiles.
     cp $fe                                        ; $5C00
     jr nc, jr_003_5c4e                            ; $5C02
 
     bit 7, a                                      ; $5C04
     jr z, jr_003_5c0c                             ; $5C06
 
+    ; Bit 7: an Album B picture (30 + n).
     res 7, a                                      ; $5C08
     add $1e                                       ; $5C0A
 
 jr_003_5c0c:
     ldh [hFarcallAArg], a                         ; $5C0C
     farcall Photo_GetSramAddress_Far              ; $5C0E
+
+    ; The thumbnail after the image: three rows of $40 bytes to $91A0, then four 8-byte pieces.
     ld hl, $0e00                                  ; $5C16
     add hl, bc                                    ; $5C19
     ld de, $91a0                                  ; $5C1A
@@ -5482,6 +5544,8 @@ jr_003_5c4e:
 ; C: after 5 frames reduces the entry's photo to 64x56 and copies it to VRAM $9100
 AnimEd_PreviewTick::
     ld a, [wPreviewWait]                          ; $5C5D
+
+    ; Count 5 frames after a change ($FF: done).
     cp $05                                        ; $5C60
     jr z, jr_003_5c6c                             ; $5C62
 
@@ -5514,6 +5578,8 @@ jr_003_5c7e:
     push bc                                       ; $5C8A
     ld hl, sp+$00                                 ; $5C8B
     ld bc, wPreviewImage                          ; $5C8D
+
+    ; The photo reduced to 64 x 56; carry: the reduction was cut short by a key, which is put back for the editor.
     call Img_ReduceTo64x56                        ; $5C90
     pop bc                                        ; $5C93
     pop hl                                        ; $5C94
@@ -5532,6 +5598,8 @@ jr_003_5c7e:
 
 jr_003_5ca8:
     ld a, $00                                     ; $5CA8
+
+    ; Done: $380 bytes to $9100.
     ld hl, wPreviewImage                          ; $5CAA
     ld de, $9100                                  ; $5CAD
     ld bc, $0380                                  ; $5CB0
@@ -7624,6 +7692,8 @@ HotSpotFx_FF_PlainSwap::
 ; C: dissolve through a checkerboard of tiles
 HotSpotFx_00_Checkerboard::
     ld de, $c0c0                                  ; $6637: $11 $c0 $c0 (a number, not a RAM address: ram_exclude)
+
+    ; Frames 1-2: the 16 cells at E.
     ld b, $02                                     ; $663A
 
 jr_003_663c:
@@ -7644,6 +7714,7 @@ jr_003_6641:
     dec b                                         ; $6650
     jr nz, jr_003_663c                            ; $6651
 
+    ; Frames 3-7: the cells at E and their neighbours at D.
     ld b, $05                                     ; $6653
 
 jr_003_6655:
@@ -7672,6 +7743,7 @@ jr_003_665a:
     dec b                                         ; $6675
     jr nz, jr_003_6655                            ; $6676
 
+    ; Frames 8-9: the neighbours at D only.
     ld b, $02                                     ; $6678
 
 jr_003_667a:
@@ -8296,6 +8368,7 @@ jr_003_68f1:
 ; ================================================================================================================
 ; C: sinusoidal row displacement (S shape icon)
 HotSpotFx_07_Wave::
+    ; Both bands start at line $48; each frame waits for line 0.
     ld bc, $4848                                  ; $68F6
 
 jr_003_68f9:
@@ -8306,6 +8379,7 @@ jr_003_68f9:
 jr_003_68fe:
     ld hl, HotSpotFx_WaveTbl                      ; $68FE
 
+    ; Inside a band (16 lines from B or from C) the next wave value, elsewhere 0.
 jr_003_6901:
     ldh a, [rLY]                                  ; $6901
     cp b                                          ; $6903
@@ -8342,12 +8416,15 @@ jr_003_691d:
     jr nz, jr_003_691d                            ; $6921
 
     ld a, d                                       ; $6923
+
+    ; Written to SCY in this line's HBlank.
     ldh [rSCY], a                                 ; $6924
     call HotSpotFx_Delay2                         ; $6926
     ldh a, [rLY]                                  ; $6929
     cp $8f                                        ; $692B
     jr c, jr_003_6901                             ; $692D
 
+    ; After the frame the bands move apart by 2 lines; 36 frames.
     inc c                                         ; $692F
     inc c                                         ; $6930
     dec b                                         ; $6931
@@ -8355,6 +8432,8 @@ jr_003_691d:
     jr nz, jr_003_68fe                            ; $6933
 
     ld a, $00                                     ; $6935
+
+    ; Then the new photo to VRAM.
     ld hl, wPhotoImage                            ; $6937
     ld de, $9000                                  ; $693A
     ld bc, $0800                                  ; $693D
@@ -8438,12 +8517,15 @@ HotSpotFx_08_to_0F_PageFlip::
 ; C: raster effect of HotSpotFx_08_to_0F_PageFlip: for c = 1..7, on every scanline LY from $0F to $7E, SCY = b - LY
 ; with b += 1 every c scanlines, SCY back to 0 afterwards. Code read 2026-10-18
 HotSpotFx_PageFlipRamp::
+    ; Seven passes, c = 1 to 7.
     ld c, $01                                     ; $6998
     ld b, $00                                     ; $699A
     ld hl, Unused_HotSpotFx_PageFlipTbl           ; $699C
 
 jr_003_699f:
     ldh a, [rLY]                                  ; $699F
+
+    ; Wait for a line between $0F and $7E.
     cp $0f                                        ; $69A1
     jr c, jr_003_699f                             ; $69A3
 
@@ -8453,6 +8535,7 @@ jr_003_699f:
     ld e, c                                       ; $69A9
     push bc                                       ; $69AA
 
+    ; B goes up by 1 every c lines; SCY = B - LY in each HBlank.
 jr_003_69ab:
     dec e                                         ; $69AB
     jr nz, jr_003_69b0                            ; $69AC
@@ -8486,6 +8569,7 @@ jr_003_69cb:
     and $03                                       ; $69CD
     jr nz, jr_003_69cb                            ; $69CF
 
+    ; At line $7F SCY back to 0; the next c.
     xor a                                         ; $69D1
     ldh [rSCY], a                                 ; $69D2
     pop bc                                        ; $69D4
@@ -8627,6 +8711,7 @@ Mode1A_State01_FarPhotoPicker::
 ; C: B returns to the special menu (mode 03); A builds the editor screen (cursor; C: the routine is executed in this
 ; build's coverage run and at most a quarter of its Japanese instructions are unpaired
 Mode1A_State02_Setup::
+    ; B in the grid: back to the SPECIAL menu.
     ld a, [wAbResult]                             ; $6A2F
     bit 0, a                                      ; $6A32
     jr nz, jr_003_6a41                            ; $6A34
@@ -8637,6 +8722,7 @@ Mode1A_State02_Setup::
     ret                                           ; $6A40
 
 
+    ; The screen: palettes, scroll, the window at (7, $94); the pointer on slot 0, no hot spot selected.
 jr_003_6a41:
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $6A41
     ldh [hLcdcShadow], a                          ; $6A43
@@ -8661,12 +8747,16 @@ jr_003_6a41:
     call HotSpotEd_ClearAnim                      ; $6A6F
     ld a, $02                                     ; $6A72
     ld [wHsSelected], a                           ; $6A74
+
+    ; The editor's tiles and map.
     farcopy Mem_CopyFromBank, Gfx_1C_4F60_Mode1A_State02_Setup, $8900, $01c0 ; $6A77
     farcopy Mem_CopyFromBank, Gfx_1C_53A0_Mode1A_State02_Setup, $8580, $0280 ; $6A85
     farcopy Mem_CopyFromBank, Gfx_1C_5B80_Mode09_State02_PhotoArrows, $8680, $0040 ; $6A93
     farcopy Mem_CopyFromBank, Gfx_1C_5C80_Mode09_State02_PhotoArrows, $8780, $0040 ; $6AA1
     farcopy Mem_CopyFromBank, Gfx_22_6AA0_Mode1A_State02_Setup, $8ff0, $0010 ; $6AAF
     farcopy Mem_CopyFromBank, Map_24_6620_Mode1A_State02_Setup, $9800, $02c0 ; $6ABD
+
+    ; The photo in VRAM, the changes cleared, its hot spots read.
     ld a, [wPhotoIndex]                           ; $6ACB
     ld [wCopyPhotoIdxE], a                        ; $6ACE
     ldh [hFarcallAArg], a                         ; $6AD1
@@ -8676,6 +8766,8 @@ jr_003_6a41:
     ld a, [wCopyPhotoIdxE]                        ; $6ADF
     ldh [hFarcallAArg], a                         ; $6AE2
     farcall Photo_LoadHotspotsTranslated_Far      ; $6AE4
+
+    ; The split at line $54, screen on, music off, fade in.
     ld a, $54                                     ; $6AEC
     ldh [hLycShadowSplit1], a                     ; $6AEE
     ldh [hSplit1Latch], a                         ; $6AF0
@@ -10840,6 +10932,8 @@ HotSpotEd_ShowJumpThumb::
     ld a, [wHsSelected]                           ; $7533
     ld c, a                                       ; $7536
     ld b, $00                                     ; $7537
+
+    ; The selected hot spot's jump target; $FF: none.
     ld hl, wHotspotBlock + $19                    ; $7539
     add hl, bc                                    ; $753C
     ld a, [hl]                                    ; $753D
@@ -10855,6 +10949,8 @@ HotSpotEd_ShowJumpThumb::
 jr_003_754a:
     ldh [hFarcallAArg], a                         ; $754A
     farcall Photo_GetSramAddress_Far              ; $754C
+
+    ; The target's thumbnail: $C0 bytes to $8C30, then four 8-byte pieces to $8DA0.
     ld hl, $0e00                                  ; $7554
     add hl, bc                                    ; $7557
     ld de, $8c30                                  ; $7558
@@ -10888,6 +10984,7 @@ jr_003_7568:
     ret                                           ; $7583
 
 
+    ; No target: the place-or-delete tiles instead.
 jr_003_7584:
     farcopy Vram_CopyFromBank, Gfx_1C_5D60_Mode1A_State04_PlaceOrDelete, $8c30, $00c0 ; $7584
     farcopy Vram_CopyFromBank, Gfx_1C_5E20_Mode1A_State04_PlaceOrDelete, $8da0, $0040 ; $7592
@@ -12385,6 +12482,7 @@ Mode05_State01_Choose::
 ; ================================================================================================================
 ; C: B returns to the main menu; A plays the exit animation and goes to the mode of the item (table 7D17)
 Mode05_State02_Dispatch::
+    ; B: the main menu.
     ld a, [wAbResult]                             ; $7CE0
     bit 0, a                                      ; $7CE3
     jr nz, jr_003_7cf8                            ; $7CE5
@@ -12400,6 +12498,8 @@ jr_003_7cf8:
     ld a, [wEditMenuCursor]                       ; $7CF8
     ld e, a                                       ; $7CFB
     ld d, $00                                     ; $7CFC
+
+    ; The item's mode; an item with no mode refuses (a beep, back to the menu state).
     ld hl, EditMenu_TargetModeTbl                 ; $7CFE
     add hl, de                                    ; $7D01
     ld a, [hl]                                    ; $7D02
@@ -12416,6 +12516,8 @@ jr_003_7d13:
     ld [wMode], a                                 ; $7D13
     xor a                                         ; $7D16
     ld [wState], a                                ; $7D17
+
+    ; The chosen icon's exit frames.
     ld a, [wEditMenuCursor]                       ; $7D1A
     and a                                         ; $7D1D
     jr nz, jr_003_7d27                            ; $7D1E
@@ -12435,6 +12537,8 @@ jr_003_7d2c:
     ld [wSpriteAnimTick], a                       ; $7D32
     ld [wSpriteAnimTick + $1], a                  ; $7D35
     ld [wSpriteAnimTick + $2], a                  ; $7D38
+
+    ; 40 frames of the icons' animation, then the screen off.
     ld b, $28                                     ; $7D3B
 
 jr_003_7d3d:
@@ -12475,6 +12579,7 @@ EditMenu_TargetModeTbl::
 ; C: L3 pass 2026-10-26: executed in BGB in 30 replay(s) of the organic corpus, modes 05 0F 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_AnimateIcons::
+    ; For each of the three icons: its frame and tick.
     ld bc, $0300                                  ; $7D55
 
 jr_003_7d58:
@@ -12486,6 +12591,8 @@ jr_003_7d58:
     ld hl, wSpriteAnimTick                        ; $7D60
     add hl, bc                                    ; $7D63
     ld d, [hl]                                    ; $7D64
+
+    ; The icon's frame list (meta-sprite, ticks) and its position.
     ld hl, EditMenu_AnimateIcons_Tbl7DB0          ; $7D65
     add hl, bc                                    ; $7D68
     ld c, [hl]                                    ; $7D69
@@ -12515,6 +12622,8 @@ jr_003_7d58:
 
     inc hl                                        ; $7D89
     ld a, [hl+]                                   ; $7D8A
+
+    ; Ticks run out: the next frame, or the loop target after $FF.
     cp $ff                                        ; $7D8B
     jr z, jr_003_7d92                             ; $7D8D
 

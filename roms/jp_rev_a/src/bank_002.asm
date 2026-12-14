@@ -2037,6 +2037,8 @@ Photo_StoreImage_Far::
     ld [rRAMG], a                                 ; $47D9
     pop af                                        ; $47DC
     push af                                       ; $47DD
+
+    ; A new thumbnail from the image, its frame, and the copy badge for a copy.
     ld hl, wThumbnail                             ; $47DE
     ld bc, $0100                                  ; $47E1
     call Mem_Zero                                 ; $47E4
@@ -2055,6 +2057,8 @@ Photo_StoreImage_Far::
 
 jr_002_4803:
     pop af                                        ; $4803
+
+    ; The photo's bank and half; $F00 bytes (image and thumbnail) written; the tag is left.
     srl a                                         ; $4804
     inc a                                         ; $4806
     ld [rRAMB], a                                 ; $4807
@@ -2075,6 +2079,7 @@ jr_002_481b:
     or c                                          ; $4820
     jr nz, jr_002_481b                            ; $4821
 
+    ; The photo vector stored, SRAM off.
     call Sram_StorePhotoVector                    ; $4823
     push af                                       ; $4826
     xor a                                         ; $4827
@@ -2125,6 +2130,8 @@ Photo_StoreHotspots_Far::
     ld de, $0000                                  ; $4851
     rl d                                          ; $4854
     swap d                                        ; $4856
+
+    ; Both tag copies: 30 bytes, then the checksum.
     ld b, $02                                     ; $4858
 
 jr_002_485a:
@@ -2199,6 +2206,8 @@ Photo_StoreHotspotsTranslated_Far::
     ld de, $0000                                  ; $48AE
     rl d                                          ; $48B1
     swap d                                        ; $48B3
+
+    ; Both tag copies: 25 bytes as they are, the five targets translated, the checksum.
     ld b, $02                                     ; $48B5
 
 jr_002_48b7:
@@ -2245,6 +2254,7 @@ jr_002_48e8:
     dec b                                         ; $48E8
     jr nz, jr_002_48b7                            ; $48E9
 
+    ; The photo vector stored, SRAM off.
     call Sram_StorePhotoVector                    ; $48EB
     push af                                       ; $48EE
     xor a                                         ; $48EF
@@ -2276,12 +2286,16 @@ Photo_StoreBorder_Far::
     ld a, $0a                                     ; $490A
     ld [rRAMG], a                                 ; $490C
     pop af                                        ; $490F
+
+    ; SRAM on, the photo's bank and half.
     srl a                                         ; $4910
     inc a                                         ; $4912
     ld [rRAMB], a                                 ; $4913
     ld de, $0000                                  ; $4916
     rl d                                          ; $4919
     swap d                                        ; $491B
+
+    ; Both tag copies ($5C bytes apart): the frame byte and the checksum.
     ld b, $02                                     ; $491D
 
 jr_002_491f:
@@ -2308,6 +2322,7 @@ jr_002_493c:
     dec b                                         ; $493C
     jr nz, jr_002_491f                            ; $493D
 
+    ; The photo vector stored, SRAM off.
     call Sram_StorePhotoVector                    ; $493F
     push af                                       ; $4942
     xor a                                         ; $4943
@@ -2345,6 +2360,8 @@ Photo_StoreTagFields_Far::
     ld de, $0000                                  ; $496A
     rl d                                          ; $496D
     swap d                                        ; $496F
+
+    ; Both tag copies ($5C bytes apart): $36 bytes from wTagOwnerId, then the checksum.
     ld b, $02                                     ; $4971
 
 jr_002_4973:
@@ -2381,6 +2398,7 @@ jr_002_4999:
     dec b                                         ; $4999
     jr nz, jr_002_4973                            ; $499A
 
+    ; The photo vector stored, SRAM off.
     call Sram_StorePhotoVector                    ; $499C
     push af                                       ; $499F
     xor a                                         ; $49A0
@@ -2409,6 +2427,8 @@ Settings_Store_Far::
     xor a                                         ; $49AF
     ld [rRAMB], a                                 ; $49B0
     ld de, $0000                                  ; $49B3
+
+    ; Both settings copies in SRAM bank 0 ($B000 and $B0D9).
     ld b, $02                                     ; $49B6
 
 jr_002_49b8:
@@ -2417,6 +2437,8 @@ jr_002_49b8:
     ld hl, $b000                                  ; $49BA
     add hl, de                                    ; $49BD
     ld de, wAnimList                              ; $49BE
+
+    ; The animation list, 48 bytes.
     ld c, $30                                     ; $49C1
 
 jr_002_49c3:
@@ -2430,6 +2452,8 @@ jr_002_49c3:
     push de                                       ; $49CA
     ld hl, $b030                                  ; $49CB
     add hl, de                                    ; $49CE
+
+    ; The 47 timings at $B030.
     ld de, wAnimTiming                            ; $49CF
     ld c, $2f                                     ; $49D2
 
@@ -2443,6 +2467,8 @@ jr_002_49d4:
     pop de                                        ; $49DA
     ld hl, $b05f                                  ; $49DB
     add hl, de                                    ; $49DE
+
+    ; The speed and the border at $B05F.
     ld a, [wAnimSpeed]                            ; $49DF
     ld [hl+], a                                   ; $49E2
     ld a, [wAnimBorder]                           ; $49E3
@@ -2451,6 +2477,8 @@ jr_002_49d4:
     ld hl, $b000                                  ; $49E8
     add hl, de                                    ; $49EB
     ld bc, $00d7                                  ; $49EC
+
+    ; The checksum over $D7 bytes.
     call Sram_WriteChecksum                       ; $49EF
     pop de                                        ; $49F2
     pop bc                                        ; $49F3
@@ -2492,6 +2520,8 @@ Settings_StoreAnimTranslated_Far::
     xor a                                         ; $4A0E
     ld [rRAMB], a                                 ; $4A0F
     ld de, $0000                                  ; $4A12
+
+    ; Both settings copies in SRAM bank 0 ($B000 and $B0D9).
     ld b, $02                                     ; $4A15
 
 jr_002_4a17:
@@ -2504,6 +2534,8 @@ jr_002_4a17:
 
 jr_002_4a22:
     ld a, [de]                                    ; $4A22
+
+    ; The animation list (47 entries translated to the stored form, the 48th as it is).
     call Vec_GetPhotoVectorByteFar                ; $4A23
     ld [hl+], a                                   ; $4A26
     inc de                                        ; $4A27
@@ -2516,6 +2548,8 @@ jr_002_4a22:
     push de                                       ; $4A2E
     ld hl, $b030                                  ; $4A2F
     add hl, de                                    ; $4A32
+
+    ; The 47 timings at $B030.
     ld de, wAnimTiming                            ; $4A33
     ld c, $2f                                     ; $4A36
 
@@ -2529,6 +2563,8 @@ jr_002_4a38:
     pop de                                        ; $4A3E
     ld hl, $b05f                                  ; $4A3F
     add hl, de                                    ; $4A42
+
+    ; The speed and the border at $B05F.
     ld a, [wAnimSpeed]                            ; $4A43
     ld [hl+], a                                   ; $4A46
     ld a, [wAnimBorder]                           ; $4A47
@@ -2537,6 +2573,8 @@ jr_002_4a38:
     ld hl, $b000                                  ; $4A4C
     add hl, de                                    ; $4A4F
     ld bc, $00d7                                  ; $4A50
+
+    ; The checksum over $D7 bytes.
     call Sram_WriteChecksum                       ; $4A53
     pop de                                        ; $4A56
     pop bc                                        ; $4A57
@@ -3042,6 +3080,8 @@ GameFace_Store_Far::
     pop af                                        ; $4C3D
     xor a                                         ; $4C3E
     ld [rRAMB], a                                 ; $4C3F
+
+    ; $E00 bytes of the picture to SRAM bank 0 $B1FC.
     ld hl, $b1fc                                  ; $4C42
     ld de, wPhotoImage                            ; $4C45
     ld bc, $0e00                                  ; $4C48
@@ -3060,6 +3100,8 @@ jr_002_4c4b:
 
 jr_002_4c58:
     push bc                                       ; $4C58
+
+    ; The flag in both copies of the settings block ($D9 bytes apart), each with its checksum.
     ld hl, $b0d1                                  ; $4C59
     add hl, de                                    ; $4C5C
     ld a, $01                                     ; $4C5D
@@ -3198,8 +3240,12 @@ AlbumB_CheckGate::
     push de                                       ; $4D05
     push af                                       ; $4D06
     ldh [hFarcallAArg], a                         ; $4D07
+
+    ; The counters and best scores from the save; D collects the gates.
     farcall Counters_Load_Far                     ; $4D09
     ld d, $00                                     ; $4D11
+
+    ; Bit 0: 60 photos taken.
     ld a, [wCntTaken + $1]                        ; $4D13
     and a                                         ; $4D16
     jr nz, jr_002_4d20                            ; $4D17
@@ -3211,6 +3257,7 @@ AlbumB_CheckGate::
 jr_002_4d20:
     set 0, d                                      ; $4D20
 
+    ; Bit 1: 30 printed.
 jr_002_4d22:
     ld a, [wCntPrinted + $1]                      ; $4D22
     and a                                         ; $4D25
@@ -3223,6 +3270,7 @@ jr_002_4d22:
 jr_002_4d2f:
     set 1, d                                      ; $4D2F
 
+    ; Bit 2: 15 transferred.
 jr_002_4d31:
     ld a, [wCntSent + $1]                         ; $4D31
     and a                                         ; $4D34
@@ -3235,6 +3283,7 @@ jr_002_4d31:
 jr_002_4d3e:
     set 2, d                                      ; $4D3E
 
+    ; Bits 5 and 6: Space Fever II 3,000 and 5,000.
 jr_002_4d40:
     ld a, [wBestShooter + $3]                     ; $4D40
     ld hl, wBestShooter + $2                      ; $4D43
@@ -3254,6 +3303,7 @@ jr_002_4d54:
 jr_002_4d56:
     set 5, d                                      ; $4D56
 
+    ; Bits 3 and 4: BALL.
 jr_002_4d58:
     ld a, [wBestBall + $1]                        ; $4D58
     cp $07                                        ; $4D5B
@@ -3267,6 +3317,7 @@ jr_002_4d58:
 jr_002_4d65:
     set 3, d                                      ; $4D65
 
+    ; Bit 7: RUN! RUN! RUN!.
 jr_002_4d67:
     ld a, [wBestRun + $1]                         ; $4D67
     cp $82                                        ; $4D6A
@@ -3280,6 +3331,8 @@ jr_002_4d70:
     sub $10                                       ; $4D72
     ld c, a                                       ; $4D74
     ld b, $00                                     ; $4D75
+
+    ; The bit of picture A - 16 tested against D.
     ld hl, AlbumB_CheckGate_Tbl4D80               ; $4D77
     add hl, bc                                    ; $4D7A
     ld a, [hl]                                    ; $4D7B
@@ -3385,6 +3438,8 @@ Photo_LoadHotspotsTranslated_Far::
 
     ldh [hFarcallAArg], a                         ; $4DDB
     farcall Photo_FindSlot_Far                    ; $4DDD
+
+    ; The photo's RAM bank and half.
     srl a                                         ; $4DE5
     inc a                                         ; $4DE7
     ld [rRAMB], a                                 ; $4DE8
@@ -3394,6 +3449,8 @@ Photo_LoadHotspotsTranslated_Far::
     ld hl, $af36                                  ; $4DF2
     add hl, de                                    ; $4DF5
     ld de, wHotspotBlock                          ; $4DF6
+
+    ; 25 bytes as they are.
     ld b, $19                                     ; $4DF9
 
 jr_002_4dfb:
@@ -3403,6 +3460,7 @@ jr_002_4dfb:
     dec b                                         ; $4DFE
     jr nz, jr_002_4dfb                            ; $4DFF
 
+    ; The five jump targets back to photo numbers.
     ld b, $05                                     ; $4E01
 
 jr_002_4e03:
@@ -3416,6 +3474,7 @@ jr_002_4e03:
     jp Far_Call_Return                            ; $4E0C
 
 
+    ; Album B: the 30 bytes at $0F36 in the picture's ROM block, unchanged.
 jr_002_4e0f:
     sub $1e                                       ; $4E0F
     ld c, a                                       ; $4E11
@@ -3674,8 +3733,11 @@ Dj_LoadTune_FromDE_Far::
 Dj_LoadTune_Far::
     xor a                                         ; $4F2B
     ld [rRAMB], a                                 ; $4F2C
+
+    ; The saved tune at SRAM bank 0 $B061.
     ld hl, $b061                                  ; $4F2F
 
+    ; SOUND I: duty and length, envelope, modulation, notes, stereo.
 jr_002_4f32:
     ld de, wSound1DutyLen                         ; $4F32
     call Dj_UnpackDutyLength                      ; $4F35
@@ -3687,6 +3749,8 @@ jr_002_4f32:
     call Dj_CopyNotesOut                          ; $4F47
     ld de, wSound1Stereo                          ; $4F4A
     call Dj_UnpackStereoCodes                     ; $4F4D
+
+    ; SOUND II: wave, length, modulation, notes, stereo.
     ld de, wSound2UserWave                        ; $4F50
     call Dj_UnpackWave                            ; $4F53
     ld de, wSound2WaveLen                         ; $4F56
@@ -3697,6 +3761,8 @@ jr_002_4f32:
     call Dj_CopyNotesOut                          ; $4F65
     ld de, wSound2Stereo                          ; $4F68
     call Dj_UnpackStereoCodes                     ; $4F6B
+
+    ; The two loop lengths, one nibble each, + 1.
     ld de, wLoopLengths                           ; $4F6E
     ld a, [hl]                                    ; $4F71
     and $f0                                       ; $4F72
@@ -3708,6 +3774,8 @@ jr_002_4f32:
     and $0f                                       ; $4F7A
     inc a                                         ; $4F7C
     ld [de], a                                    ; $4F7D
+
+    ; NOISE: envelope, gate and loop, notes, stereo and its bits.
     ld de, wNoiseEnvelope                         ; $4F7E
     call Dj_UnpackEnvelope                        ; $4F81
     ld de, wNoiseGateLoop                         ; $4F84
@@ -3727,6 +3795,8 @@ jr_002_4f32:
     ld de, wNoiseStereoWidth                      ; $4F9F
     call Dj_UnpackNoiseBits                       ; $4FA2
     ld a, [hl+]                                   ; $4FA5
+
+    ; The tempo, then the saved-tune flag.
     ld [wTempo], a                                ; $4FA6
     ld a, [hl]                                    ; $4FA9
     ld [wSavedTunePresent], a                     ; $4FAA
@@ -4236,6 +4306,7 @@ jr_002_514e:
 ; ================================================================================================================
 ; C: A = photo number; returns the SRAM bank / address of its image (bank $36 for built-in images)
 Photo_GetSramAddress_Far::
+    ; A photo slot (0-29).
     cp $1e                                        ; $517B
     jr nc, jr_002_51a5                            ; $517D
 
@@ -4245,6 +4316,8 @@ Photo_GetSramAddress_Far::
 
     ldh [hFarcallAArg], a                         ; $5185
     farcall Photo_FindSlot_Far                    ; $5187
+
+    ; Bank = slot / 2 + 1; the odd slot at $B000 (B = $50 shifted into $A0 / $B0).
     srl a                                         ; $518F
     inc a                                         ; $5191
     ld bc, $0500                                  ; $5192
@@ -4254,12 +4327,15 @@ Photo_GetSramAddress_Far::
     jp Far_Call_Return                            ; $519A
 
 
+    ; A slot past the count: the empty placeholder.
 jr_002_519d:
     ld bc, AlbumB_UnusedSlotB_Tiles               ; $519D
     ld a, BANK(AlbumB_UnusedSlotB_Tiles)          ; $51A0
     jp Far_Call_Return                            ; $51A2
 
 
+    ; Album B: a locked picture 16-23 gets the locked placeholder, the others their entry of AlbumB_SlotTbl (3 bytes:
+    ; address, bank).
 jr_002_51a5:
     sub $1e                                       ; $51A5
     cp $10                                        ; $51A7

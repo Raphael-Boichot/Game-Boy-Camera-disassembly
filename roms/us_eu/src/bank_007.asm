@@ -67,6 +67,7 @@ Mode0E_StateTable::
 ; ================================================================================================================
 ; C
 Mode0E_State00_Init::
+    ; The screen's registers and the four animators' first frames.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $402E
     ldh [hLcdcShadow], a                          ; $4030
     ld a, DMGPAL_0123_NORMAL                      ; $4032
@@ -88,17 +89,23 @@ Mode0E_State00_Init::
     ld [wLinkAnim2Frame], a                       ; $405A
     ld a, $0c                                     ; $405D
     ld [wLinkAnim3Frame], a                       ; $405F
+
+    ; The tiles of bank $19 and the map.
     farcopy Mem_CopyFromBank, Gfx_19_4000_Mode0E_State00_Init, $9000, $0800 ; $4062
     farcopy Mem_CopyFromBank, Gfx_19_4800_Mode0E_State00_Init, $8800, $0800 ; $4070
     farcopy Mem_CopyFromBank, Gfx_19_5000_Mode0E_State00_Init, $8000, $0800 ; $407E
     farcopy Mem_CopyFromBank, Map_23_7780_Mode0E_State00_Init, $9800, $0240 ; $408C
     call Oam_ClearShadow                          ; $409A
     call Pal_AllWhite                             ; $409D
+
+    ; The link's serial handler, the link set-up still to do, LCD on.
     ld a, $01                                     ; $40A0
     ldh [hSerialHandlerIndex], a                  ; $40A2
     xor a                                         ; $40A4
     ld [wLinkSetupDone], a                        ; $40A5
     call Lcd_On                                   ; $40A8
+
+    ; The side chosen last time: SEND or RECEIVE, its animators and map rows.
     ld a, [wSavedDc52]                            ; $40AB
     and a                                         ; $40AE
     jr nz, jr_007_40cb                            ; $40AF
@@ -506,6 +513,8 @@ Link_DrawAnimators::
     ld e, a                                       ; $42D3
     ld a, [wLinkAnimTickA]                        ; $42D4
     ld d, a                                       ; $42D7
+
+    ; Animator 1 at (X $33, Y $53), its frame and tick kept.
     ld bc, $3353                                  ; $42D8
     call Link_DrawAnimatorSlot                    ; $42DB
     ld a, e                                       ; $42DE
@@ -516,12 +525,16 @@ Link_DrawAnimators::
     ld e, a                                       ; $42E9
     ld a, [wLinkAnimTickA + $1]                   ; $42EA
     ld d, a                                       ; $42ED
+
+    ; Animator 2 at ($6D, $52).
     ld bc, $6d52                                  ; $42EE
     call Link_DrawAnimatorSlot                    ; $42F1
     ld a, e                                       ; $42F4
     ld [wLinkAnimIdxA + $1], a                    ; $42F5
     ld a, d                                       ; $42F8
     ld [wLinkAnimTickA + $1], a                   ; $42F9
+
+    ; Animators 3 and 4 at the same two places.
     ld a, [wLinkAnim2Frame]                       ; $42FC
     ld e, a                                       ; $42FF
     ld a, [wLinkAnimTickB]                        ; $4300
@@ -684,6 +697,7 @@ Mode0E_State03_PickPhoto::
 ; 0E and state 04 (2 hits in 2 runs: 0E:04 x2; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed
 ; in this build's coverage run and at most a quarter of its Japanese ...
 Mode0E_State04_PickDone::
+    ; B: leave; a receiver: straight to the exchange.
     ld a, [wAbResult]                             ; $43D6
     cp $02                                        ; $43D9
     jp z, Mode0E_LeaveToLinkMenu                  ; $43DB
@@ -694,6 +708,8 @@ Mode0E_State04_PickDone::
 
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $43E5
     ldh [hLcdcShadow], a                          ; $43E7
+
+    ; A sender: the link buffer cleared, the photo and the owner's sex and blood type loaded.
     ld hl, wLinkBuffer                            ; $43E9
     ld bc, $1000                                  ; $43EC
     call Mem_Zero                                 ; $43EF
@@ -705,6 +721,8 @@ Mode0E_State04_PickDone::
     ld a, [wOwnerGenderBlood]                     ; $4409
     ld [wLinkPeerGenderBlood], a                  ; $440C
     ld a, $00                                     ; $440F
+
+    ; The photo to VRAM, the dialog's map and tiles.
     ld hl, wPhotoImage                            ; $4411
     ld de, $9000                                  ; $4414
     ld bc, $0800                                  ; $4417
@@ -726,6 +744,8 @@ Mode0E_State04_PickDone::
     farcopy Mem_CopyFromBank, Gfx_17_4A60_Mode0E_State04_PickDone, $8620, $0020 ; $4471
     farcopy Mem_CopyFromBank, Gfx_17_4B60_Mode0E_State04_PickDone, $8640, $0030 ; $447F
     farcopy Mem_CopyFromBank, Gfx_17_4B90_Mode0E_State04_PickDone, $8720, $0050 ; $448D
+
+    ; The split at line $54, LCD on, fade in.
     ld a, $54                                     ; $449B
     ldh [hLycShadowSplit1], a                     ; $449D
     ldh [hSplit1Latch], a                         ; $449F
@@ -1423,6 +1443,8 @@ Unused_Link_FlickerLamp3::
     push af                                       ; $490D
     push bc                                       ; $490E
     push hl                                       ; $490F
+
+    ; Flag off: the level cleared, the threshold recovers.
     bit 0, e                                      ; $4910
     jr nz, jr_007_491a                            ; $4912
 
@@ -1432,6 +1454,8 @@ Unused_Link_FlickerLamp3::
 
 jr_007_491a:
     ld a, [wLinkFlicker + $1]                     ; $491A
+
+    ; The level rises by 9 (capped at $FF).
     add $09                                       ; $491D
     jr nc, jr_007_4923                            ; $491F
 
@@ -1445,6 +1469,8 @@ jr_007_4923:
     jr c, jr_007_4953                             ; $492D
 
     ld a, [wLinkFlicker + $1]                     ; $492F
+
+    ; Past the threshold: the level drops by $23, the threshold by 10-13 at random, and the lamp is drawn.
     sub $23                                       ; $4932
     jr nc, jr_007_4937                            ; $4934
 
@@ -1473,6 +1499,8 @@ jr_007_4949:
 
 jr_007_4953:
     ld a, [wLinkFlicker]                          ; $4953
+
+    ; Not drawn: the threshold rises by 8 (capped at $80).
     add $08                                       ; $4956
     jr nc, jr_007_495c                            ; $4958
 
@@ -1516,6 +1544,7 @@ Link_LampScriptTbl::
 ; C: the two bars that cross the screen (X in D A02); C: the routine is executed in this build's coverage run and at
 ; most a quarter of its Japanese instructions are unpaired
 Link_DrawProgressBars::
+    ; X one pixel a frame, right or back by the direction.
     ld hl, wLinkBarX                              ; $4988
     ld a, [wLinkBarDir]                           ; $498B
     and a                                         ; $498E
@@ -1527,6 +1556,7 @@ Link_DrawProgressBars::
 jr_007_4994:
     dec [hl]                                      ; $4994
 
+    ; A 56-frame cycle; its first 8 frames in direction 0: normal palette, window hidden, no bars.
 jr_007_4995:
     ld a, [wLinkBarPhase]                         ; $4995
     inc a                                         ; $4998
@@ -3081,6 +3111,7 @@ Mode02_State01_Choose::
 ; ================================================================================================================
 ; C: mode := table 07:52E5 [choice]
 Mode02_State02_Leave::
+    ; B: the main menu.
     ld a, [wAbResult]                             ; $5222
     bit 0, a                                      ; $5225
     jr nz, jr_007_5244                            ; $5227
@@ -3097,6 +3128,8 @@ jr_007_5244:
     ld a, [wYesnoH]                               ; $5244
     ld e, a                                       ; $5247
     ld d, $00                                     ; $5248
+
+    ; A: the side's mode ($FF: back to the menu state).
     ld hl, ViewMenu_TargetModeTbl                 ; $524A
     add hl, de                                    ; $524D
     ld a, [hl]                                    ; $524E
@@ -3111,6 +3144,8 @@ jr_007_5244:
 jr_007_5258:
     ld [wMode], a                                 ; $5258
     set_state STATE_02_INIT                       ; $525B
+
+    ; 24 frames with the chosen side's marker tiles ($FC / $FD) and cursor, then the screen off.
     ld b, $18                                     ; $5260
 
 jr_007_5262:
@@ -4412,6 +4447,7 @@ jr_007_5865:
 ; ================================================================================================================
 ; C: background stars; sprite $5E + type
 SpaceFever_UpdateStars::
+    ; For each of the 10 stars.
     ld de, $0009                                  ; $5875
 
 jr_007_5878:
@@ -4422,6 +4458,8 @@ jr_007_5878:
     jr nc, jr_007_58a6                            ; $587F
 
     push af                                       ; $5881
+
+    ; On screen (Y below $D0): down one pixel on alternate frames (by star), drawn as sprite $5E + type.
     ldh a, [hFrameCounter]                        ; $5882
     or e                                          ; $5884
     ld c, a                                       ; $5885
@@ -4449,6 +4487,7 @@ jr_007_588d:
     pop de                                        ; $58A3
     jr jr_007_58cc                                ; $58A4
 
+    ; Off the bottom: a new random X, a Y near the top and a type 0-1.
 jr_007_58a6:
     call Rng_Next                                 ; $58A6
     and $0f                                       ; $58A9
@@ -4511,6 +4550,7 @@ Mode07_State08_Leave::
 ; ================================================================================================================
 ; C: shots; enemies; score; best score copy
 SpaceFever_ResetGame::
+    ; The player at X $28; shots and the flash off screen.
     ld a, $28                                     ; $58ED
     ld [wShootPlayerX], a                         ; $58EF
     ld a, $fc                                     ; $58F2
@@ -4518,6 +4558,8 @@ SpaceFever_ResetGame::
     ld [wShootShotY + $1], a                      ; $58F7
     ld [wShootShotY + $2], a                      ; $58FA
     ld [wShootFlashXy + $1], a                    ; $58FD
+
+    ; Enemies and the 8 bullets at Y $A0.
     ld a, $a0                                     ; $5900
     ld hl, wShootEnemyY                           ; $5902
     ld b, $03                                     ; $5905
@@ -4535,6 +4577,7 @@ jr_007_5910:
     dec b                                         ; $5911
     jr nz, jr_007_5910                            ; $5912
 
+    ; One shot at a time; the shots' X, the score and the flags cleared.
     ld a, $01                                     ; $5914
     ld [wShootFireCount], a                       ; $5916
     xor a                                         ; $5919
@@ -4550,6 +4593,8 @@ jr_007_5910:
     ld [wShootRound], a                           ; $5935
     ld [wShootBossVariant], a                     ; $5938
     ld [wShootRapidFlag], a                       ; $593B
+
+    ; Ten stars at random places; their type is random AND 0, always 0.
     ld de, $0009                                  ; $593E
 
 jr_007_5941:
@@ -4627,6 +4672,7 @@ SpaceFever_WaveJumpTbl::
 ; ================================================================================================================
 ; C: opening wave: the three game targets
 SpaceFever_Wave0_Init::
+    ; Three targets: base X $EC, $14 and 0, Y 0; one path, speed $80, not mirrored.
     ld a, $ec                                     ; $5983
     ld [wShootEnemyBaseX], a                      ; $5985
     ld a, $14                                     ; $5988
@@ -4648,6 +4694,8 @@ SpaceFever_Wave0_Init::
     ld [wShootPathMirror], a                      ; $59B2
     ld [wShootPathMirror + $1], a                 ; $59B5
     ld [wShootPathMirror + $2], a                 ; $59B8
+
+    ; A best score below 2,000: the third target at X $40.
     ld a, [wBestShooter + $3]                     ; $59BB
     and a                                         ; $59BE
     jr nz, jr_007_59d3                            ; $59BF
@@ -4663,6 +4711,7 @@ SpaceFever_Wave0_Init::
     ld a, $40                                     ; $59CE
     ld [wShootEnemyBaseX + $2], a                 ; $59D0
 
+    ; Enemies reset, the path decoded, no bullet; 3 enemies, the start sound, the next wave state.
 jr_007_59d3:
     call SpaceFever_ResetEnemies                  ; $59D3
     ld hl, SpaceFever_Wave0_Init_Tbl59FB          ; $59D6
@@ -4717,6 +4766,7 @@ SpaceFever_Wave0_Init_Tbl59FB::
 ; ================================================================================================================
 ; C: enemies off screen; path pos 0
 SpaceFever_ResetEnemies::
+    ; The three enemies at X $60, Y $E0 (off screen).
     ld hl, wShootEnemyX                           ; $5A0D
     ld a, $60                                     ; $5A10
     ld [hl+], a                                   ; $5A12
@@ -4727,6 +4777,8 @@ SpaceFever_ResetEnemies::
     ld [hl+], a                                   ; $5A1A
     ld [hl+], a                                   ; $5A1B
     ld [hl], a                                    ; $5A1C
+
+    ; Path positions, states and ticks cleared.
     ld hl, wShootPathPos                          ; $5A1D
     xor a                                         ; $5A20
     ld b, $06                                     ; $5A21
@@ -4745,6 +4797,8 @@ jr_007_5a23:
     ld [hl+], a                                   ; $5A31
     ld [hl], a                                    ; $5A32
     ld [wShootFinishedMask], a                    ; $5A33
+
+    ; A start delay of 10; the enemies' frames 0, 2 and 4.
     ld a, $0a                                     ; $5A36
     ld [wShootStartDelay], a                      ; $5A38
     ld a, $00                                     ; $5A3B
@@ -4753,6 +4807,8 @@ jr_007_5a23:
     ld [wSpriteAnimFrame + $3], a                 ; $5A42
     ld a, $04                                     ; $5A45
     ld [wSpriteAnimFrame + $4], a                 ; $5A47
+
+    ; The pass counted; the first pass also counts the wave.
     ld hl, wShootWavePass                         ; $5A4A
     ld a, [hl]                                    ; $5A4D
     inc [hl]                                      ; $5A4E
@@ -4985,7 +5041,8 @@ SpaceFever_Wave1_Init_Tbl5B4D::
 
 ; ================================================================================================================
 ; SpaceFever_Wave1_RandomBase
-; Space Fever II (mode $07, the shooting game of PLAY): Random base offsets and enemy reset.
+; Space Fever II, wave 1: each pass of the two enemies starts from a random base X offset (-16 to +15 each), the
+; enemies off screen and their paths reset, a start delay of 10; the wave counts as done after the second pass.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave1_Init, SpaceFever_Wave1_Play
 ; Calls: Rng_Next
@@ -4995,6 +5052,7 @@ SpaceFever_Wave1_Init_Tbl5B4D::
 ; ================================================================================================================
 ; C: random base offsets and enemy reset
 SpaceFever_Wave1_RandomBase::
+    ; Two random base X offsets, -16 to +15.
     ld hl, wShootEnemyBaseX                       ; $5C2A
     call Rng_Next                                 ; $5C2D
     and $1f                                       ; $5C30
@@ -5004,6 +5062,8 @@ SpaceFever_Wave1_RandomBase::
     and $1f                                       ; $5C38
     sub $10                                       ; $5C3A
     ld [hl], a                                    ; $5C3C
+
+    ; Both enemies off screen, paths, states and ticks cleared, start delay 10.
     ld hl, wShootEnemyX                           ; $5C3D
     ld a, $60                                     ; $5C40
     ld [hl+], a                                   ; $5C42
@@ -5034,6 +5094,8 @@ jr_007_5c51:
     ld a, $00                                     ; $5C6A
     ld [hl+], a                                   ; $5C6C
     ld [hl], a                                    ; $5C6D
+
+    ; The pass counted; the third pass counts the wave.
     ld hl, wShootWavePass                         ; $5C6E
     ld a, [hl]                                    ; $5C71
     inc [hl]                                      ; $5C72
@@ -5220,7 +5282,8 @@ SpaceFever_Wave2_Init_Tbl5D36::
 
 ; ================================================================================================================
 ; SpaceFever_Wave2_RandomBase
-; Space Fever II, wave 2: random start delays.
+; Space Fever II, wave 2: each pass of the two enemies starts from a random base X offset (-16 to +15 each), the
+; enemies off screen and their paths reset, a start delay of 10; the wave counts as done after the second pass.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave2_Init, SpaceFever_Wave2_Play
 ; Calls: Rng_Next
@@ -5230,6 +5293,7 @@ SpaceFever_Wave2_Init_Tbl5D36::
 ; ================================================================================================================
 ; C
 SpaceFever_Wave2_RandomBase::
+    ; Two random base X offsets, -16 to +15.
     ld hl, wShootEnemyBaseX                       ; $5DCE
     call Rng_Next                                 ; $5DD1
     and $1f                                       ; $5DD4
@@ -5239,6 +5303,8 @@ SpaceFever_Wave2_RandomBase::
     and $1f                                       ; $5DDC
     sub $10                                       ; $5DDE
     ld [hl], a                                    ; $5DE0
+
+    ; Both enemies off screen, paths, states and ticks cleared, start delay 10.
     ld hl, wShootEnemyX                           ; $5DE1
     ld a, $60                                     ; $5DE4
     ld [hl+], a                                   ; $5DE6
@@ -5269,6 +5335,8 @@ jr_007_5df5:
     ld a, $00                                     ; $5E0E
     ld [hl+], a                                   ; $5E10
     ld [hl], a                                    ; $5E11
+
+    ; The pass counted; the third pass counts the wave.
     ld hl, wShootWavePass                         ; $5E12
     ld a, [hl]                                    ; $5E15
     inc [hl]                                      ; $5E16
@@ -5517,7 +5585,9 @@ SpaceFever_Wave3_Init_Tbl5F20::
 
 ; ================================================================================================================
 ; SpaceFever_Wave3_RandomBase
-; Space Fever II, wave 3: random start delays.
+; Space Fever II, wave 3: each pass of the three enemies starts from a random base X offset (-16 to +15; the
+; second enemy 5 less, the third 5 more), the enemies off screen and their paths reset, a start delay of 10; the
+; wave counts as done after the second pass.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_Wave3_Init, SpaceFever_Wave3_Play
 ; Calls: Rng_Next
@@ -5527,6 +5597,7 @@ SpaceFever_Wave3_Init_Tbl5F20::
 ; ================================================================================================================
 ; C
 SpaceFever_Wave3_RandomBase::
+    ; A random base X offset (-16 to +15), the second enemy 5 to the left, the third 5 to the right.
     ld hl, wShootEnemyBaseX                       ; $5FB7
     call Rng_Next                                 ; $5FBA
     and $1f                                       ; $5FBD
@@ -5536,6 +5607,8 @@ SpaceFever_Wave3_RandomBase::
     ld [hl+], a                                   ; $5FC4
     add $0a                                       ; $5FC5
     ld [hl], a                                    ; $5FC7
+
+    ; The three off screen, paths, states and ticks cleared, start delay 10.
     ld hl, wShootEnemyX                           ; $5FC8
     ld a, $60                                     ; $5FCB
     ld [hl+], a                                   ; $5FCD
@@ -5572,6 +5645,8 @@ jr_007_5fde:
     ld a, $02                                     ; $5FFC
     ld [hl+], a                                   ; $5FFE
     ld [hl], a                                    ; $5FFF
+
+    ; The pass counted; the third pass counts the wave.
     ld hl, wShootWavePass                         ; $6000
     ld a, [hl]                                    ; $6003
     inc [hl]                                      ; $6004
@@ -5847,6 +5922,7 @@ SpaceFever_Boss_ResetPass::
 ; ================================================================================================================
 ; C
 SpaceFever_Boss_Play::
+    ; Alive (frame below 5): it fires and moves along its path.
     ld a, [wSpriteAnimFrame + $2]                 ; $61D1
     cp $05                                        ; $61D4
     jr nc, jr_007_61e4                            ; $61D6
@@ -5856,6 +5932,7 @@ SpaceFever_Boss_Play::
     ld de, $0000                                  ; $61DE
     call SpaceFever_MoveEnemies                   ; $61E1
 
+    ; Drawn.
 jr_007_61e4:
     ld bc, SpaceFever_Boss_Play_Tbl626B           ; $61E4
     ld de, $0000                                  ; $61E7
@@ -5864,6 +5941,7 @@ jr_007_61e4:
     cp $05                                        ; $61F0
     jr nz, jr_007_620d                            ; $61F2
 
+    ; Hit (frame 5): after 50 frames the explosion (frame $0C).
     ld a, [wShootBossTimer]                       ; $61F4
     inc a                                         ; $61F7
     cp $32                                        ; $61F8
@@ -5879,11 +5957,15 @@ jr_007_620a:
 
 jr_007_620d:
     call SpaceFever_DrawBullets                   ; $620D
+
+    ; The bullets; the final pass when flagged.
     ld a, [wShootFinishedMask]                    ; $6210
     and $01                                       ; $6213
     cp $01                                        ; $6215
     call z, SpaceFever_Boss_StartFinalPass        ; $6217
     ld a, [wSpriteAnimFrame + $2]                 ; $621A
+
+    ; Explosion over (frame $14): the next wave, the round + 1 (up to 7), the next boss variant (0-2).
     cp $14                                        ; $621D
     ret c                                         ; $621F
 
@@ -6271,6 +6353,8 @@ SpaceFever_MoveEnemy_Tbl63DE::
 ; C: sprite x = value + $48
 SpaceFever_DrawEnemies::
     push bc                                       ; $63E6
+
+    ; For each enemy: its frame's meta-sprite.
     ld hl, wSpriteAnimFrame + $2                  ; $63E7
     add hl, de                                    ; $63EA
     ld l, [hl]                                    ; $63EB
@@ -6283,6 +6367,8 @@ SpaceFever_DrawEnemies::
     ld hl, wShootEnemyX                           ; $63F4
     add hl, de                                    ; $63F7
     ld a, [hl]                                    ; $63F8
+
+    ; X $B0 and above shows as $60; then + $48.
     cp $b0                                        ; $63F9
     jr c, jr_007_63ff                             ; $63FB
 
@@ -7013,9 +7099,12 @@ SpaceFever_ShotCancelsBullet::
 ; C: only in wave state 9
 SpaceFever_ShotVsBoss::
     ld a, [wSpriteAnimFrame + $2]                 ; $66AB
+
+    ; Only while the boss is alive.
     cp $05                                        ; $66AE
     ret nc                                        ; $66B0
 
+    ; For each of the 8 shots on screen: inside the boss's 56 x 64 box?
     ld bc, $0007                                  ; $66B1
 
 jr_007_66b4:
@@ -7031,6 +7120,7 @@ jr_007_66b4:
     cp $38                                        ; $66C3
     jr nc, jr_007_66f7                            ; $66C5
 
+    ; The cell in the box (8 x 8 pixels) and the boss variant's mask: a set byte is a hit.
     and $f8                                       ; $66C7
     ld e, a                                       ; $66C9
     ld hl, wShootShotX                            ; $66CA
@@ -8210,6 +8300,9 @@ SlideHub_ActorDurations::
     inc e                                         ; $6C26
     inc hl                                        ; $6C27
     ld a, [hl+]                                   ; $6C28
+
+    ; Ticks run out: the next frame; at the end of the list ($FF) the loop target, the cycle counted, and 50 times in
+    ; 256 (Rng below $32) the loop target kept, otherwise frame 0.
     cp $ff                                        ; $6C29
     jr nz, jr_007_6c3e                            ; $6C2B
 
@@ -8231,6 +8324,8 @@ jr_007_6c3e:
 jr_007_6c40:
     pop bc                                        ; $6C40
     push bc                                       ; $6C41
+
+    ; The figure's speed added to its phase; a carry is one tick.
     ld hl, wActorSpeed                            ; $6C42
     add hl, bc                                    ; $6C45
     ld a, [hl]                                    ; $6C46
@@ -9497,6 +9592,8 @@ Mode00_State00_Init_Tbl7270::
 Mode00_State01_Item0_Shoot::
     call MainMenu_DrawUpperItem0                  ; $7277
     ldh a, [hKeysNew]                             ; $727A
+
+    ; A, B or Start: the keys kept, a sound, launch (state 8).
     and PADF_A | PADF_B | PADF_START              ; $727C
     jr z, jr_007_72a1                             ; $727E
 
@@ -9519,6 +9616,8 @@ Mode00_State01_Item0_Shoot::
 
 jr_007_72a1:
     ldh a, [hKeysNew]                             ; $72A1
+
+    ; Left: VIEW, with a slide.
     bit PADB_RIGHT, a                             ; $72A3
     jr z, jr_007_72c2                             ; $72A5
 
@@ -9532,6 +9631,7 @@ jr_007_72a1:
     ret                                           ; $72C1
 
 
+    ; Down: PLAY (left column).
 jr_007_72c2:
     bit 7, a                                      ; $72C2
     jr z, jr_007_72e5                             ; $72C4
@@ -9548,6 +9648,7 @@ jr_007_72c2:
     ret                                           ; $72E4
 
 
+    ; Select: the lower page.
 jr_007_72e5:
     bit 2, a                                      ; $72E5
     ret z                                         ; $72E7
@@ -9578,6 +9679,8 @@ jr_007_72e5:
 Mode00_State02_Item1_View::
     call MainMenu_DrawUpperItem1                  ; $7301
     ldh a, [hKeysNew]                             ; $7304
+
+    ; A, B or Start: the keys kept, a sound, launch (state 8).
     and PADF_A | PADF_B | PADF_START              ; $7306
     jr z, jr_007_732b                             ; $7308
 
@@ -9600,6 +9703,8 @@ Mode00_State02_Item1_View::
 
 jr_007_732b:
     ldh a, [hKeysNew]                             ; $732B
+
+    ; Right: SHOOT.
     bit PADB_LEFT, a                              ; $732D
     jr z, jr_007_734b                             ; $732F
 
@@ -9613,6 +9718,7 @@ jr_007_732b:
     ret                                           ; $734A
 
 
+    ; Down: PLAY (right column).
 jr_007_734b:
     bit 7, a                                      ; $734B
     jr z, jr_007_7366                             ; $734D
@@ -9626,6 +9732,7 @@ jr_007_734b:
     ret                                           ; $7365
 
 
+    ; Select: the lower page.
 jr_007_7366:
     bit 2, a                                      ; $7366
     ret z                                         ; $7368
@@ -9653,6 +9760,8 @@ jr_007_7366:
 Mode00_State03_Item2_Arcade::
     call MainMenu_DrawUpperItem2                  ; $7372
     ldh a, [hKeysNew]                             ; $7375
+
+    ; A, B or Start: the keys kept, a sound, launch (state 8).
     and PADF_A | PADF_B | PADF_START              ; $7377
     jr z, jr_007_739c                             ; $7379
 
@@ -9675,6 +9784,8 @@ Mode00_State03_Item2_Arcade::
 
 jr_007_739c:
     ldh a, [hKeysNew]                             ; $739C
+
+    ; Select: the lower page.
     bit PADB_SELECT, a                            ; $739E
     jr z, jr_007_73ab                             ; $73A0
 
@@ -9684,6 +9795,7 @@ jr_007_739c:
     ret                                           ; $73AA
 
 
+    ; Right: SHOOT, with a slide.
 jr_007_73ab:
     bit 5, a                                      ; $73AB
     jr z, jr_007_73d7                             ; $73AD
@@ -9700,6 +9812,7 @@ jr_007_73af:
     ret                                           ; $73D6
 
 
+    ; Left: VIEW.
 jr_007_73d7:
     bit 4, a                                      ; $73D7
     jr z, jr_007_73fb                             ; $73D9
@@ -9713,6 +9826,7 @@ jr_007_73db:
     ret                                           ; $73FA
 
 
+    ; Up: back to the item above it came from (SHOOT or VIEW).
 jr_007_73fb:
     bit 6, a                                      ; $73FB
     ret z                                         ; $73FD
@@ -9737,6 +9851,8 @@ jr_007_73fb:
 ; C: screen shake and page slide
 MainMenu_TransitionToLowerPage::
     play_sfx1 SFX1_MAIN_MENU_PAGE_TURN            ; $7406
+
+    ; The icon slides out.
     ld de, MainMenu_SlideB_Tbl0                   ; $740D
     ld hl, MainMenu_TransitionToLowerPage_74BF    ; $7410
     call MainMenu_SlideB_Begin                    ; $7413
@@ -9744,6 +9860,8 @@ MainMenu_TransitionToLowerPage::
 
 jr_007_7418:
     push af                                       ; $7418
+
+    ; 3 frames of shake: SCX and SCY at random -1 to +2.
     call Rng_Next                                 ; $7419
     and $03                                       ; $741C
     sub $01                                       ; $741E
@@ -9761,12 +9879,16 @@ jr_007_7418:
     ldh [hScxShadow], a                           ; $7431
     ldh [hScyShadow], a                           ; $7433
     play_sfx1 SFX1_MAIN_MENU_PAGE_DOWN            ; $7435
+
+    ; The lower page slides in.
     ld de, MainMenu_SlideB_Tbl2                   ; $743C
     ld hl, MainMenu_TransitionToLowerPage_74BF    ; $743F
     call MainMenu_SlideB_Begin                    ; $7442
     ld de, MainMenu_SlideC_Tbl0                   ; $7445
     ld hl, MainMenu_TransitionToLowerPage_74BF    ; $7448
     call MainMenu_SlideC_Begin                    ; $744B
+
+    ; The lower item chosen last (DOODLE, LINK, SPECIAL or EDIT): its background tiles, item and state.
     ld a, [wMenuSelLower]                         ; $744E
     and a                                         ; $7451
     jr nz, jr_007_746d                            ; $7452
@@ -10919,6 +11041,8 @@ jr_007_7acb:
     sla a                                         ; $7AD0
     ld c, a                                       ; $7AD2
     ld b, $00                                     ; $7AD3
+
+    ; The slot's frame (2 bytes: meta-sprite, ticks) drawn at its position.
     ld hl, MainMenu_IconFrameTbl                  ; $7AD5
     add hl, bc                                    ; $7AD8
     ld a, [hl+]                                   ; $7AD9
@@ -10930,6 +11054,8 @@ jr_007_7acb:
     add hl, de                                    ; $7AE3
     ld c, [hl]                                    ; $7AE4
     call Oam_AddMeta_B02_52BD                     ; $7AE5
+
+    ; Ticks run out: the next frame, or the loop target after $FF.
     ld hl, wMenuAnimTick                          ; $7AE8
     add hl, de                                    ; $7AEB
     ld a, [hl]                                    ; $7AEC
