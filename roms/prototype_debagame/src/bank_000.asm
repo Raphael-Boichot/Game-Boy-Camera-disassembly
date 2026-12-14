@@ -547,6 +547,8 @@ HeaderGlobalChecksum::
 ; $0150 in both old symbol tables (the Japanese ROM calls its own Boot_ColdStart)
 RESET::
     di                                            ; $0150
+
+    ; Interrupts off; scroll, STAT, serial, window and timer registers cleared.
     xor a                                         ; $0151
     ldh [rSCY], a                                 ; $0152
     ldh [rSCX], a                                 ; $0154
@@ -559,6 +561,8 @@ RESET::
     ldh [rTMA], a                                 ; $0162
     ld sp, wRESET_DFFF                            ; $0164
     xor a                                         ; $0167
+
+    ; VRAM, the OAM buffer, the picture buffer, OAM and HRAM cleared.
     ld hl, $8000                                  ; $0168
     ld bc, $2000                                  ; $016B
 
@@ -610,6 +614,8 @@ jr_000_019d:
 
     ld c, $b6                                     ; $01A1
     ld b, $0a                                     ; $01A3
+
+    ; The OAM DMA routine copied to HRAM $FFB6.
     ld hl, DMADATA                                ; $01A5
 
 jr_000_01a8:
@@ -619,6 +625,7 @@ jr_000_01a8:
     dec b                                         ; $01AB
     jr nz, jr_000_01a8                            ; $01AC
 
+    ; ROM bank 1, the maps cleared, LCD on; VBlank and serial interrupts.
     ld a, $01                                     ; $01AE
     ld [$2100], a                                 ; $01B0
     ldh [hBANK_BUF], a                            ; $01B3
@@ -631,6 +638,7 @@ jr_000_01a8:
     ldh [rIE], a                                  ; $01C1
     ei                                            ; $01C3
 
+    ; The main loop: keys; A + B + Select + Start restarts; the screen's routine; wait for the VBlank.
 jr_000_01c4:
     call INKEY                                    ; $01C4
     ldh a, [hCNT1]                                ; $01C7
@@ -666,6 +674,8 @@ Jump_000_01e3:
     push bc                                       ; $01E4
     push de                                       ; $01E5
     push hl                                       ; $01E6
+
+    ; (The VBlank handler at `00:01E3`: the screen's VBlank part when the main loop waits.)
     ld a, [wRESET_C008]                           ; $01E7
     ldh a, [hMAIN_AFURE]                          ; $01EA
     and a                                         ; $01EC
@@ -703,6 +713,8 @@ jr_000_01f6:
 MAIN_SUB::
     ld hl, hFLMCNT                                ; $01FE
     inc [hl]                                      ; $0201
+
+    ; The frame counted; the routine of the current screen.
     ld a, [wGAME_SEQ]                             ; $0202
     or a                                          ; $0205
     jr nz, jr_000_020c                            ; $0206
@@ -1737,6 +1749,7 @@ MKMENU_END::
 ; C: developers' name: same code as MAIN_MENU in the old build of table 2A at old 05BB and 35 at old 08B5 (166 bytes,
 ; masked match)
 MAIN_MENU::
+    ; Down / Up move the dog over the six rows, wrapping; A opens the row.
     ldh a, [hTRG1]                                ; $05B5
     sla a                                         ; $05B7
     jp c, Jump_000_062a                           ; $05B9
@@ -1756,6 +1769,7 @@ MAIN_MENU::
     jp Jump_000_065a                              ; $05D2
 
 
+    ; A: the dog's animation for 32 frames, waiting frame by frame.
 jr_000_05d5:
     ld a, $08                                     ; $05D5
     ld [wDOG_ANIME_C002], a                       ; $05D7
@@ -1790,6 +1804,7 @@ jr_000_05fa:
     ldh [hMAIN_AFURE], a                          ; $0603
     jr jr_000_05eb                                ; $0605
 
+    ; The row by the dog's Y: its screen.
 jr_000_0607:
     ld a, [wOBJRAM]                               ; $0607
     cp $34                                        ; $060A
@@ -2691,6 +2706,8 @@ jr_000_09e4:
 KAO_ANIME::
     ldh a, [hOBJ_CT2]                             ; $09E5
     inc a                                         ; $09E7
+
+    ; A 64-frame loop.
     cp $40                                        ; $09E8
     jr nz, jr_000_09ed                            ; $09EA
 
@@ -2698,6 +2715,8 @@ KAO_ANIME::
 
 jr_000_09ed:
     ldh [hOBJ_CT2], a                             ; $09ED
+
+    ; Frames 0-$14: the two sprites' tiles step forward every 4 frames.
     cp $00                                        ; $09EF
     jr nz, jr_000_0a00                            ; $09F1
 
@@ -2748,6 +2767,7 @@ jr_000_0a28:
     ld d, $16                                     ; $0A2E
     jr jr_000_0a60                                ; $0A30
 
+    ; From frame $30: back, the sprites flipped.
 jr_000_0a32:
     cp $30                                        ; $0A32
     jr nz, jr_000_0a44                            ; $0A34
@@ -3018,6 +3038,7 @@ PAT_FF::
 ; C: developers' name: same code as SRAM_AGING in the old build of table 2A at old 0B47 and 35 at old 0E41 (148 bytes,
 ; masked match)
 SRAM_AGING::
+    ; B: back to DATA SELECT.
     ldh a, [hTRG1]                                ; $0B41
     srl a                                         ; $0B43
     srl a                                         ; $0B45
@@ -3030,6 +3051,7 @@ jr_000_0b4b:
     ret                                           ; $0B4E
 
 
+    ; After an error nothing more; otherwise one cycle of the pattern of `hR0`.
 jr_000_0b4f:
     ld a, [wAGE_ERROR]                            ; $0B4F
     or a                                          ; $0B52
@@ -3083,6 +3105,7 @@ jr_000_0b93:
     or a                                          ; $0B96
     jr nz, jr_000_0bd4                            ; $0B97
 
+    ; No error: COUNT + 1, then the whole SRAM filled with $5A.
     ld a, [wAGE_CNT_H]                            ; $0B99
     ld h, a                                       ; $0B9C
     ld a, [wAGE_CNT_L]                            ; $0B9D
@@ -3146,6 +3169,9 @@ jr_000_0bd4:
 ; masked match)
 AGE_DEC::
     ld d, $00                                     ; $0BD5
+
+    ; The camera register $6000 = 1; the 16-bit counter from $55AA down, high byte first, written through the 16
+    ; banks.
     ld bc, $55aa                                  ; $0BD7
     ld a, $01                                     ; $0BDA
     ld [$6000], a                                 ; $0BDC
@@ -3185,6 +3211,8 @@ jr_000_0bf1:
 
 jr_000_0c02:
     ld d, $00                                     ; $0C02
+
+    ; Read back the same way.
     ld bc, $55aa                                  ; $0C04
 
 jr_000_0c07:
@@ -3229,6 +3257,7 @@ jr_000_0c2e:
     ret                                           ; $0C2F
 
 
+    ; A wrong byte: the value read, the expected one, its bank and address; the error shown (`AGING_ERROR`).
 jr_000_0c30:
     ld [wE_DATA], a                               ; $0C30
     ld a, b                                       ; $0C33
@@ -3264,6 +3293,8 @@ jr_000_0c40:
 ; four times
 Aging_FillSram::
     ld d, $00                                     ; $0C50
+
+    ; The camera register $6000 = 1; B, B, C, C repeated through the 16 banks.
     ld a, $01                                     ; $0C52
     ld [$6000], a                                 ; $0C54
 
@@ -3294,6 +3325,7 @@ jr_000_0c5e:
     inc d                                         ; $0C72
     jr jr_000_0c57                                ; $0C73
 
+    ; Read back the same way.
 jr_000_0c75:
     ld d, $00                                     ; $0C75
 
@@ -3338,6 +3370,7 @@ jr_000_0c9f:
     ret                                           ; $0C9F
 
 
+    ; A wrong byte: the value read, the expected one, its bank and address; the error shown.
 jr_000_0ca0:
     ld [wE_DATA], a                               ; $0CA0
     ld a, b                                       ; $0CA3
@@ -3539,6 +3572,7 @@ MK_SRAM_DUMP::
 ; C: developers' name: same code as SRAM_DUMP in the old build of table 2A at old 0D88 and 35 at old 1082 (167 bytes,
 ; masked match)
 SRAM_DUMP::
+    ; Down: the next 128 bytes; Up: the previous; Left / Right: the bank; B: the SRAM menu.
     ldh a, [hTRG1]                                ; $0D82
     sla a                                         ; $0D84
     jr c, jr_000_0dac                             ; $0D86
@@ -3629,6 +3663,7 @@ jr_000_0df5:
     call DUMP_1MEN                                ; $0DFD
     jr jr_000_0e28                                ; $0E00
 
+    ; The bank, wrapping 0-$0F.
 jr_000_0e02:
     ld a, [wDUMP_BANK]                            ; $0E02
     or a                                          ; $0E05
@@ -4244,18 +4279,23 @@ CHANGE_PALETTE::
     cp $00                                        ; $10C8
     ret z                                         ; $10CA
 
+    ; 1: every byte of the $E00 inverted.
     cp $01                                        ; $10CB
     jr z, jr_000_10e0                             ; $10CD
 
+    ; 2: the first byte of each pair = NOT (first XOR second).
     cp $02                                        ; $10CF
     jr z, jr_000_10ec                             ; $10D1
 
+    ; 3: the two bytes of each pair swapped.
     cp $03                                        ; $10D3
     jr z, jr_000_10fa                             ; $10D5
 
+    ; 4: first = NOT first, second = second XOR the old first.
     cp $04                                        ; $10D7
     jr z, jr_000_1109                             ; $10D9
 
+    ; 5: first = first XOR second.
     cp $05                                        ; $10DB
     jr z, jr_000_1119                             ; $10DD
 
@@ -4487,6 +4527,8 @@ BUNKATU_HYOUJI::
 ; TEST)
 Obj_PutHexDigits::
     ld b, a                                       ; $11AC
+
+    ; A as two hexadecimal sprites at (Y $10, X $30 / $38).
     ld hl, wObj_PutHexDigits_C02C                 ; $11AD
     ld a, $10                                     ; $11B0
     ld [hl+], a                                   ; $11B2
@@ -4507,6 +4549,8 @@ Obj_PutHexDigits::
     ld [hl+], a                                   ; $11C7
     xor a                                         ; $11C8
     ld [hl+], a                                   ; $11C9
+
+    ; `wTEST1` and `wTEST2` (the exposure before the last step) as four more at Y $95, X $20-$38.
     ld a, [wTEST1]                                ; $11CA
     ld b, a                                       ; $11CD
     ld a, $95                                     ; $11CE
@@ -4819,6 +4863,7 @@ MAKE_CONFIG::
 ; C: GAME_SEQ $09 handler of MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST -> GAME_SEQ $09,
 ; port/menu_paths_proto.csv)
 Seq09_ConfigMain::
+    ; The rows $65, $75 and $85 repeat Left / Right while held.
     ld a, [wOBJRAM]                               ; $12FC
     cp $85                                        ; $12FF
     jr z, jr_000_130b                             ; $1301
@@ -4894,6 +4939,7 @@ jr_000_135b:
     ret                                           ; $1364
 
 
+    ; Up / Down held: the cursor, with a repeat.
 jr_000_1365:
     ldh a, [hCNT1]                                ; $1365
     bit 7, a                                      ; $1367
@@ -4942,6 +4988,7 @@ jr_000_1399:
     ret                                           ; $13A2
 
 
+    ; New keys: B or Start back to MOVIE TEST; Right / Left / Up / Down; released keys clear the repeats.
 jr_000_13a3:
     ldh a, [hTRG1]                                ; $13A3
     sra a                                         ; $13A5
@@ -4993,6 +5040,8 @@ jr_000_13cf:
 Jump_000_13d3:
 jr_000_13d3:
     ld a, [wOBJRAM]                               ; $13D3
+
+    ; Right on the dither row: the next pattern (0-11).
     cp $15                                        ; $13D6
     jr nz, jr_000_13f0                            ; $13D8
 
@@ -5010,6 +5059,7 @@ jr_000_13e3:
     ldh [hR0], a                                  ; $13EC
     jr jr_000_145d                                ; $13EE
 
+    ; On the mode row: the next mode (0-6) and its register set.
 jr_000_13f0:
     cp $25                                        ; $13F0
     jr nz, jr_000_1424                            ; $13F2
@@ -5392,11 +5442,16 @@ CONF_SET_OBJ::
     ld a, $10                                     ; $1591
     ld [wRAM_BANK_BUF], a                         ; $1593
     ld [rRAMB], a                                 ; $1596
+
+    ; The register set of the mode loaded (SRAM bank $10).
     ld a, [wB_MODE]                               ; $1599
     call ParaSet_ByMode                           ; $159C
     pop af                                        ; $159F
     ld [wRAM_BANK_BUF], a                         ; $15A0
     ld [rRAMB], a                                 ; $15A3
+
+    ; The six sensor bytes `wB_CNTR0`-`wB_CNTR5` as twelve hexadecimal sprites (tiles $E0 + digit, one every 4 OAM
+    ; bytes).
     ld hl, wDOG_ANIME_C006                        ; $15A6
     ld a, [wB_CNTR0]                              ; $15A9
     swap a                                        ; $15AC
@@ -6422,6 +6477,7 @@ MK_PIC_SAVE::
 ; C: developers' name: same code as PIC_SAVE in the old build of table 2A at old 1B9C and 35 at old 2798 (220 bytes,
 ; masked match)
 PIC_SAVE::
+    ; By the save's state: 0 the question, 1 the slot, 2 the confirmation's wait.
     ld a, [wSAVE_FLAG]                            ; $1BCA
     or a                                          ; $1BCD
     jr z, jr_000_1bda                             ; $1BCE
@@ -6435,6 +6491,7 @@ PIC_SAVE::
     ret                                           ; $1BD9
 
 
+    ; State 0: A on YES asks for the slot; B or A on NO, MOVIE TEST; Left / Right YES or NO.
 jr_000_1bda:
     ldh a, [hTRG1]                                ; $1BDA
     srl a                                         ; $1BDC
@@ -6492,6 +6549,7 @@ jr_000_1c24:
     ret                                           ; $1C30
 
 
+    ; State 1: A saves; B, MOVIE TEST; Up / Down the slot 00-29.
 jr_000_1c31:
     ldh a, [hTRG1]                                ; $1C31
     srl a                                         ; $1C33
@@ -6579,6 +6637,7 @@ jr_000_1c93:
 ; Writes: hR0
 ; ================================================================================================================
 Jump_000_1c9b:
+    ; State 2: 48 frames, then MOVIE TEST.
     ldh a, [hR0]                                  ; $1C9B
     dec a                                         ; $1C9D
     ldh [hR0], a                                  ; $1C9E
@@ -6841,6 +6900,7 @@ jr_000_1da2:
 ; ================================================================================================================
 ; C: GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, port/menu_paths_proto.csv)
 Seq0D_GalleryMain::
+    ; A picture being sent: its next part.
     ld a, [wPP_FLAG]                              ; $1DDD
     or a                                          ; $1DE0
     jr nz, PUT_PICTURE                            ; $1DE1
@@ -6849,6 +6909,7 @@ Seq0D_GalleryMain::
     sra a                                         ; $1DE5
     jr c, jr_000_1e02                             ; $1DE7
 
+    ; B held: the menu; Up / Down held: the next or previous slot.
     ldh a, [hCNT1]                                ; $1DE9
     sra a                                         ; $1DEB
     sra a                                         ; $1DED
@@ -6911,6 +6972,7 @@ jr_000_1e30:
     ld [wPICT_NUM], a                             ; $1E30
     jr jr_000_1e35                                ; $1E33
 
+    ; The slot's number, and its picture from SRAM bank slot / 2 + 1 sent over the next frames.
 jr_000_1e35:
     call GALLERY_OBJ_SET                          ; $1E35
     ld hl, wVRAM_ADD_L                            ; $1E38
@@ -7157,8 +7219,8 @@ Leftover_00_1EFA_VB_GALLERY_Part4996::
 
 ; ================================================================================================================
 ; ImageCopy_Mode00
-; DEBAGAME prototype: Entry 0 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 0 of MOVIE TEST (`wBUNKATU_MODE`): the picture copied as it is ($E00 bytes of SRAM
+; $A100 to `wB_ADR`), as the retail effect slot 0 (Fx00_Copy in the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_Pages
 ; Takes the address of: wB_ADR
@@ -7176,8 +7238,9 @@ ImageCopy_Mode00::
 
 ; ================================================================================================================
 ; ImageCopy_Mode01
-; DEBAGAME prototype: Entry 1 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 1 of MOVIE TEST (`wBUNKATU_MODE`): the left half = the right half mirrored; the
+; same source, destination and tables as the retail effect slot 1 (Fx01_MirrorRtoL in the Japanese ROM), here
+; unrolled: the prototype's form of that effect.
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wImageCopy_Mode01_D080
@@ -7187,6 +7250,8 @@ ImageCopy_Mode00::
 ImageCopy_Mode01::
     ld hl, $a180                                  ; $1FFE
     ld de, wImageCopy_Mode01_D080                 ; $2001
+
+    ; B: the bit-reverse table's page; 14 tile rows, 8 tiles each.
     ld b, $42                                     ; $2004
     ld a, $0e                                     ; $2006
     ldh [hR0], a                                  ; $2008
@@ -7217,6 +7282,8 @@ Jump_000_200e:
     ld a, [bc]                                    ; $2011
     ld c, a                                       ; $2012
     ld a, e                                       ; $2013
+
+    ; Each byte kept, and its bit-reversed copy written to the mirrored tile of the row (E XOR $F0).
     xor $f0                                       ; $2014
     ld e, a                                       ; $2016
     ld a, c                                       ; $2017
@@ -7402,8 +7469,9 @@ jr_000_20d0:
 
 ; ================================================================================================================
 ; ImageCopy_Mode02
-; DEBAGAME prototype: Entry 2 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 2 of MOVIE TEST (`wBUNKATU_MODE`): the right half = the left half mirrored; the
+; same source, destination and tables as the retail effect slot 2 (Fx02_MirrorLtoR in the Japanese ROM), here
+; unrolled: the prototype's form of that effect.
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -7641,8 +7709,9 @@ Unreached_00_21BF::
 
 ; ================================================================================================================
 ; ImageCopy_Mode03
-; DEBAGAME prototype: Entry 3 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 3 of MOVIE TEST (`wBUNKATU_MODE`): the top half = the bottom half upside down; the
+; same source, destination and tables as the retail effect slot 3 (Fx03_MirrorBtoT in the Japanese ROM), here
+; unrolled: the prototype's form of that effect.
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wImageCopy_Mode03_D60E, wImageCopy_Mode03_D700
@@ -7796,8 +7865,9 @@ jr_000_223c:
 
 ; ================================================================================================================
 ; ImageCopy_Mode04
-; DEBAGAME prototype: Entry 4 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 4 of MOVIE TEST (`wBUNKATU_MODE`): the bottom half = the top half upside down; the
+; same source, destination and tables as the retail effect slot 4 (Fx04_MirrorTtoB in the Japanese ROM), here
+; unrolled: the prototype's form of that effect.
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR, wImageCopy_Mode04_DD0E
@@ -7951,8 +8021,9 @@ jr_000_22c7:
 
 ; ================================================================================================================
 ; ImageCopy_Mode05
-; DEBAGAME prototype: Entry 5 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 5 of MOVIE TEST (`wBUNKATU_MODE`): a band stretched to double height (from $A300;
+; the retail slot starts at $A400); the same source, destination and tables as the retail effect slot 5
+; (Fx05_StretchV2x in the Japanese ROM), here unrolled: the prototype's form of that effect.
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -8107,8 +8178,9 @@ jr_000_2353:
 
 ; ================================================================================================================
 ; ImageCopy_Mode06
-; DEBAGAME prototype: Entry 6 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 6 of MOVIE TEST (`wBUNKATU_MODE`): a band of columns stretched to double width
+; (from $A040; the retail slot starts at $A140); the same source, destination and tables as the retail effect slot
+; 6 (Fx06_StretchH2x in the Japanese ROM), here unrolled: the prototype's form of that effect.
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -8386,8 +8458,9 @@ jr_000_2493:
 
 ; ================================================================================================================
 ; ImageCopy_Mode07
-; DEBAGAME prototype: Entry 7 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 7 of MOVIE TEST (`wBUNKATU_MODE`): the centre magnified x2; the same source,
+; destination and tables as the retail effect slot 7 (Fx07_Zoom2x in the Japanese ROM), here unrolled: the
+; prototype's form of that effect.
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -8764,8 +8837,9 @@ jr_000_2637:
 
 ; ================================================================================================================
 ; ImageCopy_Mode08
-; DEBAGAME prototype: Entry 8 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 8 of MOVIE TEST (`wBUNKATU_MODE`): the picture reduced to half size, repeated 2 x
+; 2; the same source, destination and tables as the retail effect slot 8 (Fx08_Reduce2xTile2x2 in the Japanese
+; ROM), here unrolled: the prototype's form of that effect.
 ; -- cross-references, generated from the code --
 ; Writes: hR0
 ; Takes the address of: wB_ADR
@@ -9403,8 +9477,9 @@ jr_000_2931:
 
 ; ================================================================================================================
 ; ImageCopy_Mode09
-; DEBAGAME prototype: Entry 9 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 9 of MOVIE TEST: the picture reduced to half size (`ImageCopy_Common2AC0`) into
+; the top-left quarter of `wB_ADR`, as the retail slots $09-$0C (Fx09_Reduce2xQuadTL to Fx0C_Reduce2xQuadBR in the
+; Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wB_ADR
 ; Listed in: ImageCopy_ModeTable
@@ -9418,8 +9493,9 @@ ImageCopy_Mode09::
 
 ; ================================================================================================================
 ; ImageCopy_Mode10
-; DEBAGAME prototype: Entry 10 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 10 of MOVIE TEST: the picture reduced to half size (`ImageCopy_Common2AC0`) into
+; the top-right quarter of `wB_ADR`, as the retail slots $09-$0C (Fx09_Reduce2xQuadTL to Fx0C_Reduce2xQuadBR in
+; the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wImageCopy_Mode01_D080
 ; Listed in: ImageCopy_ModeTable
@@ -9433,8 +9509,9 @@ ImageCopy_Mode10::
 
 ; ================================================================================================================
 ; ImageCopy_Mode11
-; DEBAGAME prototype: Entry 11 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 11 of MOVIE TEST: the picture reduced to half size (`ImageCopy_Common2AC0`) into
+; the bottom-left quarter of `wB_ADR`, as the retail slots $09-$0C (Fx09_Reduce2xQuadTL to Fx0C_Reduce2xQuadBR in
+; the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wImageCopy_Mode03_D700
 ; Listed in: ImageCopy_ModeTable
@@ -9448,8 +9525,9 @@ ImageCopy_Mode11::
 
 ; ================================================================================================================
 ; ImageCopy_Mode12
-; DEBAGAME prototype: Entry 12 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to
-; WRAM ($D000-$DFFF).
+; DEBAGAME prototype: Copy mode 12 of MOVIE TEST: the picture reduced to half size (`ImageCopy_Common2AC0`) into
+; the bottom-right quarter of `wB_ADR`, as the retail slots $09-$0C (Fx09_Reduce2xQuadTL to Fx0C_Reduce2xQuadBR in
+; the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wImageCopy_Mode12_D780
 ; Listed in: ImageCopy_ModeTable
@@ -11046,13 +11124,14 @@ N_OBJ_HYOUJI2::
 ; Calls: SCREEN_CHECK
 ; Reads: wAKARUSA, wB_CNTR2, wB_CNTR3, wB_MODE
 ; Writes: wAKARUSA, wB_CNTR2, wB_CNTR3, wTEST, wTEST1, wTEST2
-; Takes the address of: hAkarusa_Apply_FFDF
 ; ================================================================================================================
 ; C: code read (roadmap step 12, 2026-11-15): stores A in wAKARUSA ($C164, AKARUSA in table $2A: brightness), returns
 ; in mode 6, else selects SRAM bank 0 and ROM bank 4, runs SCREEN_CHECK on the picture at $A000 and compares the dark-
 ; pixel count with wAKARUSA, with the exposure wB_CNTR2 / wB_CNTR3 at ...
 Akarusa_Apply::
     ld [wAKARUSA], a                              ; $32E3
+
+    ; Mode 6: no automatic exposure.
     ld a, [wB_MODE]                               ; $32E6
     and $0f                                       ; $32E9
     cp $06                                        ; $32EB
@@ -11068,6 +11147,8 @@ Akarusa_Apply::
     ld [wTEST2], a                                ; $3301
     ld bc, $0000                                  ; $3304
     ld de, $a000                                  ; $3307
+
+    ; The picture's count (SRAM bank 0, `SCREEN_CHECK`) x 8, minus the target `wAKARUSA`.
     call SCREEN_CHECK                             ; $330A
     ld a, [wAKARUSA]                              ; $330D
     ld d, a                                       ; $3310
@@ -11092,6 +11173,8 @@ Akarusa_Apply::
     ld l, a                                       ; $332F
     ld e, a                                       ; $3330
     ld a, b                                       ; $3331
+
+    ; Below the target: exposure - (exposure >> n), n from `CHG_TIME_TBL_D` by the difference.
     ld bc, CHG_TIME_TBL_D                         ; $3332
     add c                                         ; $3335
     ld c, a                                       ; $3336
@@ -11135,6 +11218,7 @@ jr_000_3350:
     cp $00                                        ; $335F
     ret z                                         ; $3361
 
+    ; Above it: exposure + (exposure >> n), n from `CHG_TIME_TBL_U`, capped at $FFFF; equal: unchanged.
     ld bc, CHG_TIME_TBL_U                         ; $3362
     add c                                         ; $3365
     ld c, a                                       ; $3366
@@ -11165,7 +11249,9 @@ jr_000_337c:
     ld [wB_CNTR2], a                              ; $337D
     ld a, l                                       ; $3380
     ld [wB_CNTR3], a                              ; $3381
-    ld de, hAkarusa_Apply_FFDF                    ; $3384
+
+    ; At least $0021; written to the sensor ($A002 / $A003).
+    ld de, $ffdf                                  ; $3384: $11 $df $ff (a number, not a RAM address: ram_exclude)
     add hl, de                                    ; $3387
     jr c, jr_000_3394                             ; $3388
 
@@ -11319,6 +11405,7 @@ BIT_COUNT::
 ; ================================================================================================================
 ; C: developers' name: same code as SET_DITH_MATRIX in the old build of table 2A at old 31B8 (374 bytes, masked match)
 SET_DITH_MATRIX::
+    ; The contrast row C (1-131): three bases and three widths into `wS0`-`wW2`.
     ld hl, CONTRAST_ROWS                          ; $3447
     ld de, $0006                                  ; $344A
 
@@ -11348,6 +11435,8 @@ jr_000_3453:
     inc de                                        ; $3464
     ld a, [hl+]                                   ; $3465
     ld [de], a                                    ; $3466
+
+    ; The order pattern B (16 bytes).
     ld hl, NO_DITHER_PAT                          ; $3467
     ld de, $0010                                  ; $346A
     ld a, b                                       ; $346D
@@ -11359,6 +11448,7 @@ jr_000_3471:
     dec b                                         ; $3472
     jr nz, jr_000_3471                            ; $3473
 
+    ; Level 0: base + width x pattern, 16 values.
 jr_000_3475:
     ld de, wB_TH000                               ; $3475
     ld a, $10                                     ; $3478
@@ -11394,6 +11484,7 @@ jr_000_348a:
     ld a, $10                                     ; $349E
     ld [wLOOP_COUNT], a                           ; $34A0
 
+    ; Level 1, the same pattern again.
 jr_000_34a3:
     ld a, [wW1]                                   ; $34A3
     ld c, a                                       ; $34A6
@@ -11424,6 +11515,7 @@ jr_000_34b0:
     ld a, $10                                     ; $34C4
     ld [wLOOP_COUNT], a                           ; $34C6
 
+    ; Level 2.
 jr_000_34c9:
     ld a, [wW2]                                   ; $34C9
     ld c, a                                       ; $34CC
@@ -11454,6 +11546,8 @@ jr_000_34d6:
     ld a, $10                                     ; $34EA
     ld [wRAM_BANK_BUF], a                         ; $34EC
     ld [rRAMB], a                                 ; $34EF
+
+    ; The 48 thresholds to the sensor's registers $A006-$A035, in the sensor's order.
     ld hl, $a006                                  ; $34F2
     ld a, [wB_TH000]                              ; $34F5
     ld [hl+], a                                   ; $34F8
@@ -11614,6 +11708,7 @@ Unreached_00_35DE::
 ; ================================================================================================================
 ; C: continuation of ParaSet_ByMode after a data label or a never-traced byte
 ParaSet_ByMode_Part35DF::
+    ; The register values of this mode: each written to the sensor ($A001-$A005) and kept in `wB_CNTR0`-`wB_CNTR5`.
     ld a, $02                                     ; $35DF
     ld [wB_CNTR0], a                              ; $35E1
     ld a, $04                                     ; $35E4
@@ -12212,10 +12307,10 @@ CONCENT_PAT::
 
 ; ================================================================================================================
 ; CHG_TIME_TBL_U
-; DEBAGAME prototype: Data: 104 bytes stepping down from $10, 7, 6 ... to a run of 1, then $41 bytes of padding;
-; no code here reads it (its name, from the old builds, suggests an exposure-time step table, I). Developers'
-; name: the same bytes as the data label CHG_TIME_TBL_U in the old build of table 2A at old 38B6 (169 bytes, data
-; match). (I)
+; DEBAGAME prototype: Data: 104 bytes stepping down from $10, 7, 6 ... to a run of 1, then $41 bytes of padding:
+; the shift table of `Akarusa_Apply` when the picture's count is above the brightness target (exposure + exposure
+; >> n, n from the difference), the counterpart of `CHG_TIME_TBL_D`. Developers' name: the same bytes as the data
+; label CHG_TIME_TBL_U in the old build of table 2A at old 38B6 (169 bytes, data match).
 ; -- cross-references, generated from the code --
 ; Address taken by: Akarusa_Apply
 ; ================================================================================================================
