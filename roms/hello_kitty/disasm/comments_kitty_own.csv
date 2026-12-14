@@ -869,37 +869,42 @@ bank,addr,place,label,tag,text
 06,60B8,header,Exchange_RequestPage,C,"Hello Kitty Pocket Camera: Runs in mode $08 state $01 in the linked exchange (BGB 2026-11-08, two units)."
 06,6134,header,PhotoTrain_LoadPageMap,C,"Hello Kitty Pocket Camera: The map of page A (pointer table 06:6129, bank $16) into HL ($9800 in mode $08 state $00); runs in the linked exchange (BGB 2026-11-08)."
 06,6168,header,PhotoTrain_FillEmptyTiles,C,"Hello Kitty Pocket Camera: 8 x the same 256 bytes of 17:7800 (the empty-slot picture) into $9000-$97FF; mode $08 state $00, runs in the linked exchange (BGB 2026-11-08)."
-06,6198,header,Mode07_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $07 (word 0 of Mode07_StateTable).
-06,6235,header,Mode07_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $07 (word 1 of Mode07_StateTable).
-06,6256,header,Mode07_State02,C,Hello Kitty Pocket Camera: Handler of state $02 of mode $07 (word 2 of Mode07_StateTable).
-06,62ED,header,Mode07_State03,C,Hello Kitty Pocket Camera: Handler of state $03 of mode $07 (word 3 of Mode07_StateTable).
-06,62F9,header,Mode07_State04,C,Hello Kitty Pocket Camera: Handler of state $04 of mode $07 (word 4 of Mode07_StateTable).
+06,6198,header,Mode07_State00,C,"Hello Kitty Pocket Camera: EXCHANGE (こうかん, mode $07, the option window): objects and scripts cleared, three far copies; the photo train's cursor and page cleared, photo 1 (`wMode07_StateTable_D9FB`); the return point mode $09 state 0 (the link stopped, back to the menu); the frame callback, the LCD; the serial registers and the link's page count and connected flag cleared; the music, four objects; a fade in to state 1."
+06,6235,header,Mode07_State01,C,"Hello Kitty Pocket Camera: Starts the link (`Link_Init`): the album-full flag (`wLnkAlbumFull`, 30 photos) and the photo count (`wLnkOwnCount`) for the partner, a short delay; state 2 (it runs on into `Mode07_State02` the same frame)."
+06,6256,header,Mode07_State02,C,"Hello Kitty Pocket Camera: Give or receive, after the fade: when the partner's choice arrives (`Link_UpdateInfoByte`), its role (`wLnkRoleRx`) into `wMode07_State02_D9FD` (0 give, あげる; 1 receive, もらう), a sound and state 4. Left chooses give and Right receive; A sends the choice (bit 7 of `wLnkOwnCount`, `Link_SendHello29`); B stops the link (`Link_Stop`) and, once stopped, returns to the option window (mode $01 state 3). A link error (`wLnkAbortReason`) shows the message of its byte after this routine's `ret` (`Mode07_State02_62E8` + reason)."
+06,625B,step,Mode07_State02,C,The partner chose first: take its role and go on.
+06,62A1,step,Mode07_State02,C,A: send this unit's choice (bit 7 of the photo count: receive).
+06,62BB,step,Mode07_State02,C,"B: stop the link, back to the option window."
+06,62D7,step,Mode07_State02,C,A link error: its message.
+06,62ED,header,Mode07_State03,C,Hello Kitty Pocket Camera: Clears the choice flag (`wMode07_StateTable_D8E0`) and goes to state 4.
+06,62F9,header,Mode07_State04,C,"Hello Kitty Pocket Camera: When the objects end the screen (bit 2 of `wMode07_StateTable_D8E0`): the unit that leads (`wLnkInitiator` 1) opens the photo train (mode $08 state 0), the other waits for its commands (mode $09 state 8)."
 06,6318,header,Mode07_Exchange,C,Hello Kitty Pocket Camera: ModeTable entry $07: BGB screen 07:02 (give / receive).
 06,6323,header,Mode07_StateTable,C,"Hello Kitty Pocket Camera: State table of mode $07, read by $0189 with hFF8E."
-06,65B6,header,Mode08_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $08 (word 0 of Mode08_StateTable).
-06,6644,header,Mode08_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $08 (word 1 of Mode08_StateTable).
-06,667A,header,Mode08_State02,C,Hello Kitty Pocket Camera: Handler of state $02 of mode $08 (word 2 of Mode08_StateTable).
-06,66C3,header,Mode08_State04,C,Hello Kitty Pocket Camera: Handler of state $04 of mode $08 (word 4 of Mode08_StateTable).
-06,66CF,header,Mode08_State05,C,Hello Kitty Pocket Camera: Handler of state $05 of mode $08 (word 5 of Mode08_StateTable).
-06,66F4,header,Mode08_State03,C,Hello Kitty Pocket Camera: Handler of state $03 of mode $08 (word 3 of Mode08_StateTable).
+06,65B6,header,Mode08_State00,C,"Hello Kitty Pocket Camera: The photo train (mode $08, the leader picks a photo; roms/hello_kitty/README.md, Photo exchange and Two linked units in the core): the LCD off with the LCD STAT interrupt off, objects and scripts cleared, one far copy, the train's cursor restored; the number of photos to browse into `wExchange_RequestPage_D9FF` (the giver's own count, or the partner's when this unit receives); the empty tiles and the map of page `wMode07_StateTable_D9FC` (`PhotoTrain_FillEmptyTiles`, `PhotoTrain_LoadPageMap`); a fade in to state 1, the LCD and the music."
+06,6644,header,Mode08_State01,C,"Hello Kitty Pocket Camera: Fetches the page's thumbnails (`Exchange_RequestPage`: on the receiving side, from the partner over the link); a link failure (carry) shows message 3 (the communication error); $800 bytes of $C000 to $9000, the train's cursor object; state 2."
+06,667A,header,Mode08_State02,C,"Hello Kitty Pocket Camera: The photo train: bit 2 of `wMode07_StateTable_D8E0` (another page) goes to state 3; a photo chosen (bit 0) remembers the cursor and goes to state 4; B, a sound, the cursor remembered, the leave command $EF sent to the partner (`Link_QueueCommand`) and the option window (mode $01 state 3)."
+06,66C3,header,Mode08_State04,C,Hello Kitty Pocket Camera: Clears the choice flag; state 5.
+06,66CF,header,Mode08_State05,C,"Hello Kitty Pocket Camera: When the objects confirm the photo (bit 0 of the choice flag): the cursor remembered; the giver confirms it (mode $09 state 1), the receiver starts the transfer (mode $09 state 3)."
+06,66F4,header,Mode08_State03,C,"Hello Kitty Pocket Camera: Another page: the choice flag cleared, the page fetched (`Exchange_RequestPage`; a failure shows message 3); state 2."
 06,671C,header,Mode08_ExchangePhotoTrain,C,Hello Kitty Pocket Camera: ModeTable entry $08: BGB linked exchange (two units): the giving unit chooses its photo on the photo train (states $00-$05).
-06,6733,header,Mode09_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $09 (word 0 of Mode09_StateTable).
-06,6749,header,Mode09_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $09 (word 1 of Mode09_StateTable).
-06,6808,header,Mode09_State02,C,Hello Kitty Pocket Camera: Handler of state $02 of mode $09 (word 2 of Mode09_StateTable).
-06,6827,header,Mode09_State03,C,Hello Kitty Pocket Camera: Handler of state $03 of mode $09 (word 3 of Mode09_StateTable).
-06,68D2,header,Mode09_State04,C,Hello Kitty Pocket Camera: Handler of state $04 of mode $09 (word 4 of Mode09_StateTable).
-06,68FA,header,Mode09_State05,C,Hello Kitty Pocket Camera: Handler of state $05 of mode $09 (word 5 of Mode09_StateTable).
-06,691F,header,Mode09_State06,C,Hello Kitty Pocket Camera: Handler of state $06 of mode $09 (word 6 of Mode09_StateTable).
+06,6733,header,Mode09_State00,C,"Hello Kitty Pocket Camera: Stops the link (`Link_Stop`, with a delay, until it stops), clears `wLnkConnected` and goes to the option window (mode $01 state 3); the return point of the exchange screens."
+06,6749,header,Mode09_State01,C,"Hello Kitty Pocket Camera: The giver confirms the photo (it leads): LCD off, objects, scripts and memory cleared, two far copies; photo `wMode07_StateTable_D9FB` in frame $28 (or the no-photo picture); its record ($55 bytes of `wSlotTagOwnerCopy`) to $CF00 for the link, the sender's sex (`wIdCard` + $0D) to `wLinkSenderGender`, the slot's checksum (`Link_SumSlotBuffer`); question 5 (`KeyPrompt_LoadSounds`); a fade in to state 2, the LCD STAT interrupt on."
+06,6808,header,Mode09_State02,C,Hello Kitty Pocket Camera: The answer: yes (bit 0 of `wMode06_State0A_D8DF`) starts the transfer (state 3); no (bit 1) back to the photo train.
+06,6827,header,Mode09_State03,C,"Hello Kitty Pocket Camera: The communicating screen: LCD off, objects cleared, two far copies, the countdown `wMode09_State0A_DA00` / `wMode09_State0A_DA01` at $200 frames, the music, three objects (scripts 00:1EB4, 00:1E1B, 00:1E44). The giver queues the page as its slot (`wLnkSlot`, ready) and waits for the end (state 5); the receiver asks for photo `wMode07_StateTable_D9FB` - 1 and follows the transfer (state 4)."
+06,68D2,header,Mode09_State04,C,"Hello Kitty Pocket Camera: The receiver during the transfer: `wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE` 1 (the animation runs); a refusal (`wLnkHalfDone` 1) waits 20 frames and returns to the photo train; once the transfer index (`wLnkIndex`) reaches $400, state 5."
+06,68FA,header,Mode09_State05,C,"Hello Kitty Pocket Camera: Waits for the transfer's end: the animation stopped (D9FE 0), the countdown (`Link_CountdownDA00`) at 0 shows message 3; `wLnkEnded` set: D9FE $FF, a sound and state 6."
+06,691F,header,Mode09_State06,C,"Hello Kitty Pocket Camera: The exchange done (the leader's path): the giver counts the exchange (`Counters_AddExchanged`), removes the photo from its album (`Photo_RemoveFromVector`, `Sram_StoreVector`, `Sram_WritePhotoInfo`: the photo leaves the giver, README) and gets 10 Kitts (`Kitts_Add` $0010, BCD); the receiver counts the exchange and the reception (`Counters_AddReceived`, `CardStats_IncDA64`, the sender's record back from $CF00), stores the photo in a free slot with no frame (`Photo_FindSlotA` $FF, `Photo_AddToVector`, `Photo_Store`) and gets 10 Kitts; state 7."
+06,691F,step,Mode09_State06,C,"The giver loses the photo, the receiver stores it; both get 10 Kitts."
 06,69D5,header,Exchange_InitScreen,C,Hello Kitty Pocket Camera: Runs in mode $09 state $08 on the receiving unit of the linked exchange (BGB 2026-11-08).
-06,6A4E,header,Mode09_State08,C,Hello Kitty Pocket Camera: Handler of state $08 of mode $09 (word 8 of Mode09_StateTable).
-06,6A59,header,Mode09_State0A,C,Hello Kitty Pocket Camera: Handler of state $0A of mode $09 (word 10 of Mode09_StateTable).
-06,6ABB,header,Mode09_State0B,C,Hello Kitty Pocket Camera: Handler of state $0B of mode $09 (word 11 of Mode09_StateTable).
-06,6AD4,header,Mode09_State0C,C,Hello Kitty Pocket Camera: Handler of state $0C of mode $09 (word 12 of Mode09_StateTable).
-06,6B9F,header,Mode09_State0D,C,Hello Kitty Pocket Camera: Handler of state $0D of mode $09 (word 13 of Mode09_StateTable).
-06,6BC3,header,Mode09_State09,C,Hello Kitty Pocket Camera: Handler of state $09 of mode $09 (word 9 of Mode09_StateTable).
-06,6BD3,header,Mode09_State0E,C,Hello Kitty Pocket Camera: Handler of state $0E of mode $09 (word 14 of Mode09_StateTable).
-06,6BF8,header,Mode09_State0F,C,Hello Kitty Pocket Camera: Handler of state $0F of mode $09 (word 15 of Mode09_StateTable).
-06,6CAB,header,Mode09_State07,C,Hello Kitty Pocket Camera: Handler of state $07 of mode $09 (word 7 of Mode09_StateTable).
+06,6A4E,header,Mode09_State08,C,"Hello Kitty Pocket Camera: The unit that waits (the other leads): the waiting screen (`Exchange_InitScreen`), a fade in to state $0A."
+06,6A59,header,Mode09_State0A,C,"Hello Kitty Pocket Camera: The waiting unit reads the partner's commands (`wLnkCmdRx`): $EF (the partner left) goes to state 0; bit 7, a page request: the 8 thumbnails of page (command AND 3) loaded (`Photos_LoadPage8`) and sent, a countdown of $B4 frames, state $0B; bit 6, a photo chosen: its number ((command AND $1F) + 1) into `wMode07_StateTable_D9FB`, a countdown of $200 frames; the giver confirms it (state $0C), the receiver waits for it (state $0E)."
+06,6ABB,header,Mode09_State0B,C,"Hello Kitty Pocket Camera: Sends the requested page: the countdown at 0 shows message 3; once sent (`wLnkHalfDone`), back to state $0A."
+06,6AD4,header,Mode09_State0C,C,"Hello Kitty Pocket Camera: The giver confirms the photo the receiver chose: as state 1 (photo `wMode07_StateTable_D9FB` in frame $28, its record to $CF00, the sender's sex), $100 bytes of $C800 to $8E00, question $0A (`KeyPrompt_LoadSoundsB`); a fade in to state $0D."
+06,6B9F,header,Mode09_State0D,C,Hello Kitty Pocket Camera: The giver's answer: yes (bit 0) sends the photo (state 9); no (bit 1) refuses (`wLnkReadyTx` $EF) and waits again (state 8).
+06,6BC3,header,Mode09_State09,C,"Hello Kitty Pocket Camera: The giver's yes when the receiver leads: the communicating screen (`Exchange_InitScreen`), ready (`wLnkReadyTx` 1); a fade in to state $0E."
+06,6BD3,header,Mode09_State0E,C,"Hello Kitty Pocket Camera: As state 5 for the path the receiver leads: waits for `wLnkEnded` (the countdown at 0 shows message 3), then state $0F."
+06,6BF8,header,Mode09_State0F,C,Hello Kitty Pocket Camera: As state 6 for the path the receiver leads (the receiver without the slot checksum); state $10.
+06,6CAB,header,Mode09_State07,C,"Hello Kitty Pocket Camera: The end of both paths (states 7 and $10): when the objects set D9FE to $F0 (the end of the animation), back to the exchange screen (mode $07 state 0)."
 06,6CBB,header,CardStats_IncDA64,C,"Hello Kitty Pocket Camera: $DA64 / $DA65 + 1 (at most 99) by the bits 0 / 1 of $DAE8, then $DA66 + 1; called by the receiving branch of mode $09 states $06 / $0F; the receiving unit of the linked BGB exchange (2026-11-08) ran state $0F and got the photo."
 06,6CEC,header,Mode09_ExchangeCommunicating,C,Hello Kitty Pocket Camera: ModeTable entry $09: BGB linked exchange (two units): giving states $01-$05.
 06,6D19,header,Mode1D_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $1D (word 0 of Mode1D_StateTable).
@@ -966,12 +971,13 @@ bank,addr,place,label,tag,text
 07,471F,header,Menu07_CursorCallback,C,Hello Kitty Pocket Camera: 07:4725 then Far_Return.
 07,4725,header,Menu07_CursorUpdate,C,"Hello Kitty Pocket Camera: Menu cursor object: the D-pad picks the next item from the 8-byte item records, A selects (as 02:4CFD)."
 07,4894,header,SlideShow_SetInterval,C,Hello Kitty Pocket Camera: $D927 = byte [$D907] of 07:48A5; slide show settings (mode $12 state $02).
-07,48AA,header,Mode12_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $12 (word 0 of Mode12_StateTable).
-07,4923,header,Mode12_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $12 (word 1 of Mode12_StateTable).
-07,4955,header,Mode12_State02,C,Hello Kitty Pocket Camera: Handler of state $02 of mode $12 (word 2 of Mode12_StateTable).
+07,48AA,header,Mode12_State00,C,"Hello Kitty Pocket Camera: The slide show (mode $12, from the play menu), its settings: objects and scripts cleared, the frame callback, the tile toggle; the choice flag cleared and the cursor restored (`wMode12_State01_D8FB`); two far copies, the music, the LCD; three objects and one far call; a fade in to state 1."
+07,4923,header,Mode12_State01,C,"Hello Kitty Pocket Camera: The settings menu (its objects move the cursor and set the order and speed): a choice (bit 0 of the choice flag) remembers the cursor and starts the show (state 2); B, a sound, the cursor remembered, the play menu (mode $04 state 0)."
+07,4955,header,Mode12_State02,C,"Hello Kitty Pocket Camera: The show starts: objects and scripts cleared, the frame callback, the tile toggle; the photo index at the last photo (`wMode12_State03_D928` = count - 1) so that the first step shows photo 1; one far copy, the show's music, the LCD; photo 1's frame (`FrameRec_LoadDefault`) or the empty frame; the first photo (`Mode12_State03`); a fade in to state 4."
 07,49D1,header,SlideShow_FrameCallback,C,Hello Kitty Pocket Camera: 00:1AC5 then B (sound $1A) leaves; frame callback set during the fade into the slide show.
-07,49FE,header,Mode12_State03,C,Hello Kitty Pocket Camera: Handler of state $03 of mode $12 (word 3 of Mode12_StateTable).
-07,4A60,header,Mode12_State04,C,Hello Kitty Pocket Camera: Handler of state $04 of mode $12 (word 4 of Mode12_StateTable).
+07,49FE,header,Mode12_State03,C,"Hello Kitty Pocket Camera: The next photo: the interval reloaded (`SlideShow_SetInterval`); in order (`wMenu07_CursorUpdate_D908` 0) the next index, wrapping at the photo count; at random a new index (`Rng_Scaled`) different from the last one (`wMode12_State03_D929`; with one photo, photo 1); the photo loaded (`Photo_LoadToBufferAndVram`) or the no-photo picture. Bit 1 of the choice flag (B) ends the show (state 0); otherwise state 4."
+07,4A23,step,Mode12_State03,C,At random: never the same photo twice in a row.
+07,4A60,header,Mode12_State04,C,"Hello Kitty Pocket Camera: Showing a photo: bit 1 of the choice flag ends the show (state 0, the settings); when the interval `wSlideShow_SetInterval_D927` runs out, the next photo (`Mode12_State03`)."
 07,4A7E,header,Mode12_SlideShow,C,Hello Kitty Pocket Camera: ModeTable entry $12: BGB screens 12:01 (settings) and 12:04 (playing).
 07,4A93,header,Mode13_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $13 (word 0 of Mode13_StateTable).
 07,4A94,header,Mode13_BackToMainMenu13,I,Hello Kitty Pocket Camera: ModeTable entry $13: forced: returns to mode 01 at once (no screen of its own).
@@ -1061,15 +1067,16 @@ bank,addr,place,label,tag,text
 07,5FC7,header,Scratch_ReloadCardArt,C,Hello Kitty Pocket Camera: The card picture $D95B again into $8F40.
 07,6012,header,Scratch_FirstMarkedSpot,C,Hello Kitty Pocket Camera: The first spot with bit 7 set into $D8F4.
 07,6034,header,Scratch_DrawSpots,C,Hello Kitty Pocket Camera: For spot 5 down to 0: the prize (low nibble) into $D95F and its drawing.
-07,605C,header,Mode10_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $10 (word 0 of Mode10_StateTable).
-07,60FF,header,Mode10_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $10 (word 1 of Mode10_StateTable).
-07,618C,header,Mode10_State02,C,Hello Kitty Pocket Camera: Handler of state $02 of mode $10 (word 2 of Mode10_StateTable).
-07,61B3,header,Mode10_State03,C,Hello Kitty Pocket Camera: Handler of state $03 of mode $10 (word 3 of Mode10_StateTable).
+07,605C,header,Mode10_State00,C,"Hello Kitty Pocket Camera: The scratch card (mode $10, bought from the Kitt host), a new card: objects and scripts cleared, the frame callback; the choice flag, the cursor variables and the prize (`wMode0F_State0F_D93F`, `wMode10_State03_D940`) cleared, the cursor on 1; the card photos loaded (`Sram_LoadCardPhotos`), the spots cleared and dealt (`Scratch_ClearSpots`, `Scratch_DealSpots`) and the card's picture chosen (`Scratch_PickCardArt`); two far copies, the music, the LCD; the objects (one more when `Scratch_HasPrize3` finds that symbol on the card), the cursor and the spots; a fade in to state 2."
+07,60FF,header,Mode10_State01,C,"Hello Kitty Pocket Camera: The same card again (after the host's second chance): as state 0 without dealing, the card's picture reloaded (`Scratch_ReloadCardArt`) and the cursor on the first spot already scratched (`Scratch_FirstMarkedSpot`); a fade in to state 2."
+07,618C,header,Mode10_State02,C,Hello Kitty Pocket Camera: Scratching (the cursor's object script): bit 1 of the choice flag (leaving) plays a sound and returns to the Kitt host (mode $0E state 1) with its next line in `wMode0E_State1E_D943` = $1C; bit 2 (two spots scratched) goes to state 3.
+07,61B3,header,Mode10_State03,C,"Hello Kitty Pocket Camera: The two spots scratched (found from both ends, `Scratch_FindMarkedFwd` / `Scratch_FindMarkedBack`): the same symbol wins, its prize from `Mode10_State03_Tbl623A` (2 bytes a symbol) into `wMode0F_State0F_D93F` / `wMode10_State03_D940`, both symbols shown by two objects (`Scratch_PrizeWord`), the spots redrawn, a sound, state 4; different symbols lose (prize cleared, the other two objects, another sound), state 5."
+07,61CB,step,Mode10_State03,C,The same symbol on both spots: a prize.
 07,6242,header,Scratch_FindMarkedFwd,C,"Hello Kitty Pocket Camera: B = index of the first spot of $D952 with bit 7 set (NZ), searching up."
 07,6251,header,Scratch_FindMarkedBack,C,Hello Kitty Pocket Camera: The same searching down from $D957.
 07,6260,header,Scratch_PrizeWord,C,Hello Kitty Pocket Camera: BC = word (A & $F) of 07:626F.
-07,627B,header,Mode10_State04,C,Hello Kitty Pocket Camera: Handler of state $04 of mode $10 (word 4 of Mode10_StateTable).
-07,62A6,header,Mode10_State05,C,Hello Kitty Pocket Camera: Handler of state $05 of mode $10 (word 5 of Mode10_StateTable).
+07,627B,header,Mode10_State04,C,"Hello Kitty Pocket Camera: A win: when the objects are done (bit 3 of the choice flag), the Kitt host (mode $0E state 1) with its next line in `wMode0E_State1E_D943`: $2C when the second prize byte is 1, $30 when the first is $60, otherwise $14."
+07,62A6,header,Mode10_State05,C,"Hello Kitty Pocket Camera: A loss: when the objects are done (bit 3), the Kitt host (mode $0E state 1) with its next line in `wMode0E_State1E_D943` = $20 (the host may offer a second chance, roms/hello_kitty/README.md, The scratch card's three rare texts)."
 07,62BB,header,Mode10_ScratchCard,C,Hello Kitty Pocket Camera: ModeTable entry $10: BGB screen 10:02 (scratch card board).
 07,657B,header,KittHost_TextStep,C,Hello Kitty Pocket Camera: When hFF9D bit 0 is clear: the text of entry [$D946] of the pointer table [$D944].
 07,6668,header,KittHost_SetTextPtr,C,Hello Kitty Pocket Camera: $D941-$D942 = DE.

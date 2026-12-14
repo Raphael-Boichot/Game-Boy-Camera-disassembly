@@ -1886,7 +1886,10 @@ SlideShow_SetInterval_Tbl48A5::
 
 ; ================================================================================================================
 ; Mode12_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $12 (word 0 of Mode12_StateTable).
+; Hello Kitty Pocket Camera: The slide show (mode $12, from the play menu), its settings: objects and scripts
+; cleared, the frame callback, the tile toggle; the choice flag cleared and the cursor restored
+; (`wMode12_State01_D8FB`); two far copies, the music, the LCD; three objects and one far call; a fade in to state
+; 1.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_Create,
 ;     Serial_SetFarCallback (+ 1 more)
@@ -1950,7 +1953,9 @@ Mode12_State00::
 
 ; ================================================================================================================
 ; Mode12_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $12 (word 1 of Mode12_StateTable).
+; Hello Kitty Pocket Camera: The settings menu (its objects move the cursor and set the order and speed): a choice
+; (bit 0 of the choice flag) remembers the cursor and starts the show (state 2); B, a sound, the cursor
+; remembered, the play menu (mode $04 state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew, wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0
@@ -1995,7 +2000,10 @@ jr_007_4954:
 
 ; ================================================================================================================
 ; Mode12_State02
-; Hello Kitty Pocket Camera: Handler of state $02 of mode $12 (word 2 of Mode12_StateTable).
+; Hello Kitty Pocket Camera: The show starts: objects and scripts cleared, the frame callback, the tile toggle;
+; the photo index at the last photo (`wMode12_State03_D928` = count - 1) so that the first step shows photo 1; one
+; far copy, the show's music, the LCD; photo 1's frame (`FrameRec_LoadDefault`) or the empty frame; the first
+; photo (`Mode12_State03`); a fade in to state 4.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
 ;     Mode12_State03 (+ 3 more)
@@ -2111,7 +2119,11 @@ jr_007_49fb:
 
 ; ================================================================================================================
 ; Mode12_State03
-; Hello Kitty Pocket Camera: Handler of state $03 of mode $12 (word 3 of Mode12_StateTable).
+; Hello Kitty Pocket Camera: The next photo: the interval reloaded (`SlideShow_SetInterval`); in order
+; (`wMenu07_CursorUpdate_D908` 0) the next index, wrapping at the photo count; at random a new index
+; (`Rng_Scaled`) different from the last one (`wMode12_State03_D929`; with one photo, photo 1); the photo loaded
+; (`Photo_LoadToBufferAndVram`) or the no-photo picture. Bit 1 of the choice flag (B) ends the show (state 0);
+; otherwise state 4.
 ; -- cross-references, generated from the code --
 ; Called by: Mode12_State02
 ; Jumped to from: Mode12_State04
@@ -2147,6 +2159,7 @@ jr_007_4a1c:
     cp $01                                        ; $4A1F
     jr z, jr_007_4a2e                             ; $4A21
 
+    ; At random: never the same photo twice in a row.
     call Rng_Scaled                               ; $4A23
     ld hl, wMode12_State03_D929                   ; $4A26
     cp [hl]                                       ; $4A29
@@ -2194,7 +2207,8 @@ jr_007_4a5b:
 
 ; ================================================================================================================
 ; Mode12_State04
-; Hello Kitty Pocket Camera: Handler of state $04 of mode $12 (word 4 of Mode12_StateTable).
+; Hello Kitty Pocket Camera: Showing a photo: bit 1 of the choice flag ends the show (state 0, the settings); when
+; the interval `wSlideShow_SetInterval_D927` runs out, the next photo (`Mode12_State03`).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMode07_StateTable_D8E0
@@ -5668,7 +5682,12 @@ jr_007_6036:
 
 ; ================================================================================================================
 ; Mode10_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $10 (word 0 of Mode10_StateTable).
+; Hello Kitty Pocket Camera: The scratch card (mode $10, bought from the Kitt host), a new card: objects and
+; scripts cleared, the frame callback; the choice flag, the cursor variables and the prize
+; (`wMode0F_State0F_D93F`, `wMode10_State03_D940`) cleared, the cursor on 1; the card photos loaded
+; (`Sram_LoadCardPhotos`), the spots cleared and dealt (`Scratch_ClearSpots`, `Scratch_DealSpots`) and the card's
+; picture chosen (`Scratch_PickCardArt`); two far copies, the music, the LCD; the objects (one more when
+; `Scratch_HasPrize3` finds that symbol on the card), the cursor and the spots; a fade in to state 2.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_Create,
 ;     Serial_SetFarCallback
@@ -5751,7 +5770,9 @@ jr_007_60eb:
 
 ; ================================================================================================================
 ; Mode10_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $10 (word 1 of Mode10_StateTable).
+; Hello Kitty Pocket Camera: The same card again (after the host's second chance): as state 0 without dealing, the
+; card's picture reloaded (`Scratch_ReloadCardArt`) and the cursor on the first spot already scratched
+; (`Scratch_FirstMarkedSpot`); a fade in to state 2.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_Create,
 ;     Serial_SetFarCallback
@@ -5825,7 +5846,9 @@ jr_007_6178:
 
 ; ================================================================================================================
 ; Mode10_State02
-; Hello Kitty Pocket Camera: Handler of state $02 of mode $10 (word 2 of Mode10_StateTable).
+; Hello Kitty Pocket Camera: Scratching (the cursor's object script): bit 1 of the choice flag (leaving) plays a
+; sound and returns to the Kitt host (mode $0E state 1) with its next line in `wMode0E_State1E_D943` = $1C; bit 2
+; (two spots scratched) goes to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMode07_StateTable_D8E0
@@ -5865,7 +5888,11 @@ jr_007_61b2:
 
 ; ================================================================================================================
 ; Mode10_State03
-; Hello Kitty Pocket Camera: Handler of state $03 of mode $10 (word 3 of Mode10_StateTable).
+; Hello Kitty Pocket Camera: The two spots scratched (found from both ends, `Scratch_FindMarkedFwd` /
+; `Scratch_FindMarkedBack`): the same symbol wins, its prize from `Mode10_State03_Tbl623A` (2 bytes a symbol) into
+; `wMode0F_State0F_D93F` / `wMode10_State03_D940`, both symbols shown by two objects (`Scratch_PrizeWord`), the
+; spots redrawn, a sound, state 4; different symbols lose (prize cleared, the other two objects, another sound),
+; state 5.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Object_CreateWithParam, Scratch_FindMarkedBack, Scratch_FindMarkedFwd, Scratch_PrizeWord
 ; Writes: hState, wMode0F_State0F_D93F, wMode10_State03_D940, wSndSfx1
@@ -5887,6 +5914,8 @@ Mode10_State03::
     ld a, e                                       ; $61C6
     swap a                                        ; $61C7
     and $0f                                       ; $61C9
+
+    ; The same symbol on both spots: a prize.
     cp c                                          ; $61CB
     jr nz, jr_007_6209                            ; $61CC
 
@@ -6043,7 +6072,9 @@ Scratch_PrizeWord_Tbl626F::
 
 ; ================================================================================================================
 ; Mode10_State04
-; Hello Kitty Pocket Camera: Handler of state $04 of mode $10 (word 4 of Mode10_StateTable).
+; Hello Kitty Pocket Camera: A win: when the objects are done (bit 3 of the choice flag), the Kitt host (mode $0E
+; state 1) with its next line in `wMode0E_State1E_D943`: $2C when the second prize byte is 1, $30 when the first
+; is $60, otherwise $14.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMode07_StateTable_D8E0, wMode0F_State0F_D93F, wMode10_State03_D940
@@ -6089,7 +6120,9 @@ jr_007_62a5:
 
 ; ================================================================================================================
 ; Mode10_State05
-; Hello Kitty Pocket Camera: Handler of state $05 of mode $10 (word 5 of Mode10_StateTable).
+; Hello Kitty Pocket Camera: A loss: when the objects are done (bit 3), the Kitt host (mode $0E state 1) with its
+; next line in `wMode0E_State1E_D943` = $20 (the host may offer a second chance, roms/hello_kitty/README.md, The
+; scratch card's three rare texts).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wMode07_StateTable_D8E0
