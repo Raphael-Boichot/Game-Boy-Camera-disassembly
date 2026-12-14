@@ -412,6 +412,7 @@ bank,addr,place,label,tag,text
 00,1AA1,header,Stat_SetTileToggleAt57,C,"Hello Kitty Pocket Camera: Line $57, callback Stat_TileToggle."
 00,1AAC,header,Stat_SetTileToggleAt67,C,"Hello Kitty Pocket Camera: Line $67, callback Stat_TileToggle."
 00,1AB7,header,Serial_SetFarCallback,C,Hello Kitty Pocket Camera: 3 inline bytes: a far callback {lo; hi; bank} stored in hFF97-99.
+00,1AC2,header,Far_ReturnJump,C,Hello Kitty Pocket Camera: Returns from a far call: restores the caller bank and jumps back.
 00,1AC5,header,Frame_UpdateAll,C,"Hello Kitty Pocket Camera: Object_RunAll, ScriptSlots_Run, Objects_DrawAll, Oam_HideUnused."
 00,1C8C,header,Script_SetD8E0FF,C,Hello Kitty Pocket Camera: $D8E0 = $FF (script callback).
 00,1C93,header,Script_ClearD882Bit3Wait,C,"Hello Kitty Pocket Camera: $D882 bit 3 cleared, waits 1 frame."
@@ -456,6 +457,7 @@ bank,addr,place,label,tag,text
 00,205A,header,Object_Create,C,Hello Kitty Pocket Camera: Object creation with BC = 0; falls into Object_CreateWithParam.
 00,205D,header,Object_CreateWithParam,C,Hello Kitty Pocket Camera: DE = descriptor in bank 2; BC = parameter; fills a 23-byte slot at $DAEE.
 00,20D4,header,Objects_Freeze,C,Hello Kitty Pocket Camera: $DC60 = $FF (Object_RunAll does nothing).
+00,20DA,header,Objects_Unfreeze,C,Hello Kitty Pocket Camera: Lets the objects run again after a freeze.
 00,20DF,header,Object_RunAll,C,Hello Kitty Pocket Camera: The per-frame pass over the object slots (far-called from 00:1ACA; runs the slot routines at 00:2113 and 00:212F).
 00,2165,header,Obj_LoadSlotToHram,C,Hello Kitty Pocket Camera: The 23 bytes of the slot at HL into hFFC3-hFFD9.
 00,2170,header,Obj_SaveSlotFromHram,C,Hello Kitty Pocket Camera: HFFC3-hFFD9 into the 23 bytes at HL.
@@ -474,6 +476,7 @@ bank,addr,place,label,tag,text
 00,2263,header,ScriptSlot_StartScript,C,"Hello Kitty Pocket Camera: The slot script hFFDC-hFFDD = DE, hFFE1 = 0, hFFE0 = 1."
 00,2270,header,ScriptSlots_Tick,C,Hello Kitty Pocket Camera: Goes over the 6 script slots of $DC67.
 00,22A6,header,Map_CopyRect,C,Hello Kitty Pocket Camera: Bank A: C rows of B bytes from DE into the map at HL (the rest of each 32-byte row skipped).
+00,2342,header,Obj_AToDE,C,Hello Kitty Pocket Camera: Object helper: A to DE.
 00,244E,header,Print_StreamFromD3F4,C,Hello Kitty Pocket Camera: 2 rows of 20 bytes of the stream [$D3F4] (bank [$D3F6]): each byte picks 16 bytes of $C000 for Mode1D_CopyDescriptors into $D100; the pointer advanced; runs while printing (mode $06).
 00,24A6,header,Photo_LoadEmptyPicture,C,Hello Kitty Pocket Camera: Record A of 00:249D (A = 1 at every call: 11:7000) loaded as $800 bytes of tiles at $9000 and $600 at $8000: the picture shown for a slot without a photo (called when Photo_FindSlotA returns carry).
 00,24E0,header,Img_ExpandThumb,C,Hello Kitty Pocket Camera: Expands a stored picture into the buffer at HL ($C000) (7 x 2 x 8 loops).
@@ -523,6 +526,7 @@ bank,addr,place,label,tag,text
 01,522A,header,Script_LoadCounterD97B,C,Hello Kitty Pocket Camera: Script callback: hFFE9 = $D97B.
 01,5231,header,Script_SaveCounterD97B,C,Hello Kitty Pocket Camera: Script callback: $D97B = hFFE9.
 01,5238,header,Script_SetD97C,C,"Hello Kitty Pocket Camera: Script callback: $D97C = next byte, skip one."
+01,523F,header,Script_Nop523F,C,Hello Kitty Pocket Camera: A script command that does nothing.
 01,5244,header,Script_ClearD8E0,C,Hello Kitty Pocket Camera: Script callback: $D8E0 = 0.
 01,5434,header,Menu_ScriptOnItemChange,C,Hello Kitty Pocket Camera: When $D8F4 differs from hFFEA: hFFEA = $D8F4 and the script 01:5443 is started (00:2263); runs on its screen in the core replays.
 01,54A3,header,NameCard_ScriptFillD810,C,Hello Kitty Pocket Camera: Script callback: $34 bytes of $A8 at $D810.
@@ -548,6 +552,7 @@ bank,addr,place,label,tag,text
 01,5750,header,RecordBook_GetExchangedX11,C,"Hello Kitty Pocket Camera: HFFEA-EB += 11 x photos exchanged ($DACD-DACE, BCD adds through $0CB4); BGB: 1 exchange shows 2 flowers (1 ten, 1 unit)."
 01,577D,header,RecordBook_GetReceivedX11,C,Hello Kitty Pocket Camera: HFFEA-EB = 11 x (boys $DAD1 + girls $DAD2 received); BGB: 1 received shows 2 flowers.
 01,57C5,header,RecordBook_GetPrintedX6,C,Hello Kitty Pocket Camera: HFFEA-EB += 6 x photos printed ($DACF-DAD0); BGB: 1 print shows 6 flowers.
+01,5802,header,ScriptCmd_SetD8E0FF,C,Hello Kitty Pocket Camera: Script command: sets $D8E0 to $FF.
 01,5809,header,ScriptCmd_AddE3,C,Hello Kitty Pocket Camera: HFFE3-hFFE4 + the next word.
 01,58B2,header,ScriptCmd_Sound,C,"Hello Kitty Pocket Camera: {id, channel 0-3}: the sound id into $D060 / $D068 / $D070 / $D078."
 01,58C1,header,ScriptCmd_SoundCh0,C,Hello Kitty Pocket Camera: Channel 0 of ScriptCmd_Sound: $D060.
@@ -566,6 +571,7 @@ bank,addr,place,label,tag,text
 01,593A,header,ScriptCmd_AddEC,C,Hello Kitty Pocket Camera: HFFEC + the next byte.
 01,5942,header,ScriptCmd_AddE3_B,C,Hello Kitty Pocket Camera: HFFE3-hFFE4 + the next word (as 01:5809).
 01,5957,header,ScriptCmd_JumpByByte,C,Hello Kitty Pocket Camera: Reads the byte at the address of the next word and jumps through the word table that follows.
+01,5969,header,ScriptCmd_Ret5969,C,Hello Kitty Pocket Camera: Script command: a lone return.
 01,596C,header,ScriptSlots_Clear,C,Hello Kitty Pocket Camera: Empties the 6 script slots of 20 bytes at $DC67 (the record book calls it on entry: BGB writes 01:5975/5976 at every visit).
 01,597E,header,ScriptSlots_Add,C,"Hello Kitty Pocket Camera: DE = {script; per-frame routine}: fills the first free slot of $DC67, script pointer at offsets 2-3."
 01,59C6,header,ScriptSlots_Run,C,Hello Kitty Pocket Camera: Runs one step of each busy slot of $DC67 (far called from banks 0 and 7).
@@ -659,6 +665,7 @@ bank,addr,place,label,tag,text
 02,4C05,header,Obj_DrawPhotoCount,C,Hello Kitty Pocket Camera: Photo_DrawNumber with [$D932] (script callback).
 02,4C14,header,Obj_DrawPhotoIndex,C,Hello Kitty Pocket Camera: Photo_DrawNumber with [$D933] (script callback).
 02,4CFD,header,PlayMenu_CursorUpdate,C,"Hello Kitty Pocket Camera: Menu cursor object of the Play menu: D-pad through the 8-byte item records (table 02:5AB7), A copies the target mode and state into hFF95-hFF96 and sets $D8E0 = 1."
+02,4DB2,header,Obj_ClearD8E0,C,Hello Kitty Pocket Camera: Object helper: clears $D8E0.
 02,4DEB,header,MainMenu_CursorTick,C,Hello Kitty Pocket Camera: 02:5BED then PlayMenu_CursorUpdate (a menu cursor that Start ends).
 02,4E32,header,MainMenu_CursorTickB,C,Hello Kitty Pocket Camera: 02:5BFE then PlayMenu_CursorUpdate (a menu cursor that B ends).
 02,4E45,header,Album_CursorUpdate,C,"Hello Kitty Pocket Camera: Menu cursor like PlayMenu_CursorUpdate, ignored while Start is held; runs in the album (mode $03 state $02)."
@@ -679,6 +686,7 @@ bank,addr,place,label,tag,text
 02,524D,header,Puzzle15_ObjSetCC_D977,C,Hello Kitty Pocket Camera: HFFCC = $D977 (script callback).
 02,5268,header,Puzzle15_ObjSetCE_D978,C,Hello Kitty Pocket Camera: HFFCE = $D978 (script callback).
 02,5283,header,Puzzle15_ObjSetCE_D977,C,Hello Kitty Pocket Camera: HFFCE = $D977 (script callback).
+02,528A,header,Puzzle15_ObjRet528A,C,Hello Kitty Pocket Camera: Puzzle 15: an object callback that only returns.
 02,5291,header,Puzzle15_ShuffleTick,C,Hello Kitty Pocket Camera: Every 8 frames sound $02 on channel 0 and the next shuffle move.
 02,52E7,header,Puzzle15_ShuffleStartScript,C,Hello Kitty Pocket Camera: ScriptSlots_Add with the script 02:5074 (script callback).
 02,52F6,header,Puzzle15_ShuffleScriptedKey,C,Hello Kitty Pocket Camera: Puzzle15_ScriptedKey with hFFD8 (script callback).
@@ -710,6 +718,7 @@ bank,addr,place,label,tag,text
 02,5B0D,header,PlayMenu_ObjItemRecord,C,"Hello Kitty Pocket Camera: HFFD8 = $D8F4, the position from the 4-byte record of that item (02:5B35) and its $240-byte BG map from bank $1A into $9800 (the Play menu picture of the item); runs in the Play menu (mode $04)."
 02,5B51,header,Title_ObjKeys,C,Hello Kitty Pocket Camera: A or Start ($D8D9 & 9): sound $03 and the next step of the title.
 02,5B77,header,Obj_SetD8E0Four_C,C,Hello Kitty Pocket Camera: $D8E0 = 4 (script callback).
+02,5B7E,header,Obj_ClearD8E0_B,C,Hello Kitty Pocket Camera: Object helper: clears $D8E0 (a second copy).
 02,5BD9,header,Menu_ObjSkipIfSameItem,C,Hello Kitty Pocket Camera: Skips two script bytes when $D8F4 equals hFFD8; runs on the title and the main menu.
 02,5BED,header,Menu_EndOnStart,C,Hello Kitty Pocket Camera: Ends the object on Start ($D8D9 bit 3) unless $D8D4 is set.
 02,5BFE,header,Menu_EndOnB,C,Hello Kitty Pocket Camera: Ends the object on B ($D8D9 bit 1) unless $D8D4 is set.
@@ -756,6 +765,7 @@ bank,addr,place,label,tag,text
 02,64DE,header,Printing_ObjCall1918,C,Hello Kitty Pocket Camera: 00:1918 (script callback).
 02,64E5,header,Printing_ObjPhotoToVram,C,Hello Kitty Pocket Camera: $C000 into tiles $9000 ($800) and $C800 into $8000 (script callback).
 02,650F,header,Obj_SetD8D3Bit6,C,Hello Kitty Pocket Camera: $D8D3 bit 6 set (script callback).
+02,657A,header,Obj_Ret657A,C,Hello Kitty Pocket Camera: An object callback that only returns.
 02,657B,header,Printing_ObjCall1A80,C,Hello Kitty Pocket Camera: 00:1A80 (script callback).
 02,6582,header,Printing_ObjFrameTiles,C,Hello Kitty Pocket Camera: PrintFrame_LoadTiles with [$D935] (script callback).
 02,6591,header,Obj_ClearD8D3Bit6,C,Hello Kitty Pocket Camera: $D8D3 bit 6 cleared (script callback).
@@ -782,11 +792,13 @@ bank,addr,place,label,tag,text
 02,6E47,header,Printing_ObjMoveA,C,Hello Kitty Pocket Camera: Moves while the distance is not 0 (script 02:6E7F).
 02,6E55,header,Printing_ObjMoveB,C,Hello Kitty Pocket Camera: Moves once the distance is 0 (script 02:6E87).
 02,6E63,header,Printing_ObjPosFromDAD6,C,Hello Kitty Pocket Camera: Y = [$DAD6] x $CC + $18.
+02,6F19,header,Obj_Ret6F19,C,Hello Kitty Pocket Camera: An object callback that only returns.
 02,6F20,header,Printing_ObjSpeedFromD939,C,Hello Kitty Pocket Camera: HFFCB-hFFCC = $D939-$D93A (script callback).
 02,6F38,header,AppleGame_ObjKeys,C,"Hello Kitty Pocket Camera: B ($D8D9 bit 1) stops the object (speed 0), ... (the falling-fruit game while printing)."
 02,6F9E,header,AppleGame_ObjSetD886,C,Hello Kitty Pocket Camera: $D886 = $49 - hFFD2.
 02,6FA8,header,AppleGame_ObjFruitKind,C,"Hello Kitty Pocket Camera: By the frame hFFD2 ($C0, $C1, $C2 ...)."
 02,6FC8,header,AppleGame_ObjCatch,C,Hello Kitty Pocket Camera: A ($D8D9 bit 0): sound $03 on channel 2.
+02,701E,header,Obj_ClearD8E0_C,C,Hello Kitty Pocket Camera: Object helper: clears $D8E0 (a third copy).
 02,7029,header,PrintGame_ObjCheckLanded,C,"Hello Kitty Pocket Camera: The falling fruit at the bottom (hFFD2 = $D0 / $D1): $D8E0 = 8, speed 0, callback cleared; first run in the core replays of tools/kitty_core_paths.py."
 02,70DE,header,PrintGame_ObjCheckCatch,C,Hello Kitty Pocket Camera: Is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays of tools/kitty_core_paths.py.
 02,7104,header,PrintGame_AddGravity,C,Hello Kitty Pocket Camera: BC + $20 (the fall speed grows); first run in the core replays of tools/kitty_core_paths.py.
@@ -807,6 +819,7 @@ bank,addr,place,label,tag,text
 02,75E5,header,Obj_SetD94D,C,"Hello Kitty Pocket Camera: $D94D = $80, $D94E = $78 (not run in the core)."
 02,7793,header,PrintGame_ShowResult,C,"Hello Kitty Pocket Camera: The apples caught [$D94F] against the record [$DAD8] (Counters_Load first): a new record, 50 or more, 30 or more, or less pick the message (02:7777 ...); first run in the core replays of tools/kitty_core_paths.py."
 02,77EE,header,AlbumText_ObjCursor,C,"Hello Kitty Pocket Camera: In step 2 ($D994) follows the text cursor $D98C, else hidden at y $A0; runs in the album text window (mode $03 state $0B)."
+02,7853,header,Obj_Ret7853,C,Hello Kitty Pocket Camera: An object callback that only returns.
 02,785A,header,AlbumText_ObjSlideIn,C,"Hello Kitty Pocket Camera: $D994 = 1, slides in until y $F0."
 02,78AD,header,AlbumText_ObjSlideOut,C,"Hello Kitty Pocket Camera: $D994 = 3, slides until y $38."
 02,793B,header,AlbumText_ObjCursorCallback,C,Hello Kitty Pocket Camera: Cursor_Callback61FF.
@@ -814,6 +827,7 @@ bank,addr,place,label,tag,text
 02,7959,header,AlbumText_ObjLoadGlyphPage,C,Hello Kitty Pocket Camera: Text_LoadBigGlyphPage.
 02,7999,header,Obj_SetD98B,C,"Hello Kitty Pocket Camera: $D98B = the next byte, skip one (script callback)."
 02,79A4,header,Obj_EndOnA,C,Hello Kitty Pocket Camera: Ends on A ($D8D9 bit 0).
+02,79AF,header,Obj_ClearD98B,C,Hello Kitty Pocket Camera: Object helper: clears $D98B.
 02,79BA,header,NameCard_ObjCursorCallback,C,Hello Kitty Pocket Camera: Menu06_CursorCallback.
 02,79C3,header,NameCard_ObjCursorPlace,C,Hello Kitty Pocket Camera: NameCardEdit_CursorPlace (script callback).
 02,79DD,header,NameCardEdit_ObjFieldPos,C,Hello Kitty Pocket Camera: The position of field [$D97E] from 02:7A6B.
@@ -824,6 +838,7 @@ bank,addr,place,label,tag,text
 02,7B6E,header,NameCardEdit_ObjLoadField,C,"Hello Kitty Pocket Camera: $D8E0 = 0, NameCardEdit_LoadFieldGlyphs."
 02,7BB1,header,Obj_EndOnD8E0Bit0,C,Hello Kitty Pocket Camera: When $D8E0 bit 0 is set: hidden and the script 02:7FC0.
 02,7BC8,header,Obj_KeyMaskStepCallback,C,Hello Kitty Pocket Camera: Obj_KeyMaskStep.
+02,7BD3,header,Obj_Ret7BD3,C,Hello Kitty Pocket Camera: An object callback that only returns.
 02,7BDA,header,Exchange_ObjFollowD9FD,C,Hello Kitty Pocket Camera: Next frame; follows $D9FD (the exchange direction).
 02,7C36,header,Obj_ClearD882Bit3,C,Hello Kitty Pocket Camera: $D882 bit 3 cleared (script callback).
 02,7C5F,header,Obj_SetD882Bit3,C,Hello Kitty Pocket Camera: $D882 bit 3 set (script callback).
@@ -909,38 +924,62 @@ bank,addr,place,label,tag,text
 05,44EE,header,Mode0D_State04,C,Hello Kitty Pocket Camera: Handler of state $04 of mode $0D (word 4 of Mode0D_StateTable).
 05,4510,header,Mode0D_State05,C,Hello Kitty Pocket Camera: Handler of state $05 of mode $0D (word 5 of Mode0D_StateTable).
 05,4520,header,Mode0D_FactoryCheck,C,Hello Kitty Pocket Camera: ModeTable entry $0D: BGB screens 0D:01-02 (quick factory check) and 0D:04-05 (factory calibration); boot conditions.
-05,4537,header,Mode01_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $01 (word 0 of Mode01_StateTable).
-05,45E3,header,Mode01_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $01 (word 1 of Mode01_StateTable).
-05,4657,header,Mode01_State02,C,Hello Kitty Pocket Camera: Handler of state $02 of mode $01 (word 2 of Mode01_StateTable).
-05,46AE,header,Mode01_State03,C,Hello Kitty Pocket Camera: Handler of state $03 of mode $01 (word 3 of Mode01_StateTable).
-05,472C,header,Mode01_State04,C,Hello Kitty Pocket Camera: Handler of state $04 of mode $01 (word 4 of Mode01_StateTable).
-05,475E,header,Mode01_State05,C,Hello Kitty Pocket Camera: Handler of state $05 of mode $01 (word 5 of Mode01_StateTable).
-05,47B1,header,Mode01_State06,C,Hello Kitty Pocket Camera: Handler of state $06 of mode $01 (word 6 of Mode01_StateTable).
+05,4537,header,Mode01_State00,C,"Hello Kitty Pocket Camera: Main menu (TAKE / VIEW / PLAY: とる / みる / あそぶ), full set-up. Screen off, objects and script slots cleared; the tiles (17:5800, $1800 bytes to $8000) and the map (31:7A70 to $9800); the cursor at the item remembered in `wMode01_State02_D8F5`; the frame callback, the LCD and palettes, the key repeat. The menu's objects: the cursor script and six decorations, a pair beside each button; then a fade in to state 2 and the main menu music. BGB screen: roms/hello_kitty/screens/screen_01_02.png."
+05,454E,step,Mode01_State00,C,The menu's tiles and map.
+05,4562,step,Mode01_State00,C,"The cursor at the remembered item; the frame callback, LCD, palettes and key repeat."
+05,4591,step,Mode01_State00,C,"The cursor script, then the six decorations (three pairs)."
+05,45D3,step,Mode01_State00,C,Fade in to state 2; the main menu music.
+05,45E3,header,Mode01_State01,C,"Hello Kitty Pocket Camera: Main menu again without reloading the screen (back from the option window): the same objects, the cursor at the remembered item, then state 2 at once (`wFadeRunning` set while they are built)."
+05,4657,header,Mode01_State02,C,"Hello Kitty Pocket Camera: The main menu running; its object script moves the cursor. When the choice flag (bit 0 of `wMode07_StateTable_D8E0`, set by the menu's object script with the target in `hMenuMode` / `hMenuState`) is set: the cursor is remembered and the game fades to the chosen mode and state. Otherwise, while no fade runs: Start, a sound and the option window (state 4); B, a sound and back to the title (mode $00 state 6)."
+05,4657,step,Mode01_State02,C,"A choice made: remember the cursor, fade to the target."
+05,466E,step,Mode01_State02,C,No key while a fade runs.
+05,4678,step,Mode01_State02,C,Start: the option window (state 4).
+05,4694,step,Mode01_State02,C,B: back to the title (mode $00 state 6).
+05,46AE,header,Mode01_State03,C,"Hello Kitty Pocket Camera: The option window (NAME / RECORD BOOK / EXCHANGE: なまえ / きろくちょう / こうかん), full set-up: as state 0, with the window's map (26:6A00, $180 bytes to $9860) over the menu, its cursor (`wMode01_State05_D8F6`) and its object script; a fade in to state 5 and the main menu music. BGB screen: roms/hello_kitty/screens/screen_01_05.png."
+05,472C,header,Mode01_State04,C,"Hello Kitty Pocket Camera: The option window opened from the main menu (Start), without a reload: two object scripts of the window, the cursor at the remembered item; state 5."
+05,475E,header,Mode01_State05,C,"Hello Kitty Pocket Camera: The option window running. When the choice flag (bit 0 of `wMode07_StateTable_D8E0`, set by the menu's object script with the target in `hMenuMode` / `hMenuState`) is set: the cursor is remembered and the game fades to the target, except NAME with no name card made yet (`wNameCardMade` 0), which goes to the card editor (mode $0B state $0F). B (no fade running): a sound, the window's closing script, state 6."
+05,475E,step,Mode01_State05,C,A choice made: remember the cursor.
+05,476E,step,Mode01_State05,C,NAME without a card made: the card editor instead.
+05,4788,step,Mode01_State05,C,B: close the window (state 6).
+05,47B1,header,Mode01_State06,C,"Hello Kitty Pocket Camera: The option window closing: when its script sets the choice flag, the flag is cleared and the mode and state are set directly to `hMenuMode` / `hMenuState`, with no fade (I: the closing script sets the main menu, state 1)."
 05,47CC,header,Mode01_MainMenu,C,Hello Kitty Pocket Camera: ModeTable entry $01: BGB screens 01:02 (Take / View / Play) and 01:05 (option menu).
 05,47E5,header,Unused_TakePhotos_SetPlaneMasks,I,"Hello Kitty Pocket Camera: A x 5: five bytes of the $00 / $FF table 05:4802 into hFFAE-hFFB2, the masks of the plane-mapping loop that follows; called only by Mode02_State0C, a state nothing enters (no store of state $0C for mode $02, no ModeState_Set / inline / saved return with (2, $0C): byte search of the ROM)."
-05,498E,header,Mode02_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $02 (word 0 of Mode02_StateTable).
-05,4A4F,header,Mode02_State02,C,Hello Kitty Pocket Camera: Handler of state $02 of mode $02 (word 2 of Mode02_StateTable).
+05,498E,header,Mode02_State00,C,"Hello Kitty Pocket Camera: TAKE PHOTOS (mode $02), full set-up from the main menu. Tiles cleared, the frame's tiles (23:7350, $400 bytes to $8600) and map (31:75F0 to $9800); brightness 7, contrast 8, dither mode 1, the lens 8 (none) at step 0, the default frame; the return point (this mode, state 5); the key repeat, the dither matrix, the LCD with the tile toggle at line $4F. Two captures (`Mode02_State01`) fill the picture before the fade, then four frame objects, a fade in to state 1 (the live view) with its callback (`TakePhotos_FrameCallback3`) and the music. BGB screen: roms/hello_kitty/screens/screen_02_01.png."
+05,49AE,step,Mode02_State00,C,Tiles cleared; the frame's tiles and map.
+05,49C5,step,Mode02_State00,C,"Brightness 7, contrast 8, dither mode 1, lens 8 (none), step 0."
+05,49E3,step,Mode02_State00,C,"The return point after a print: this mode, state 5."
+05,4A16,step,Mode02_State00,C,"Two captures before the fade, so that the first picture is there."
+05,4A3A,step,Mode02_State00,C,Fade in; the music; the live view's callback.
+05,4A4F,header,Mode02_State02,C,Hello Kitty Pocket Camera: Empty (a plain `ret`).
 05,4A50,header,Bank05_FrameUpdate,C,"Hello Kitty Pocket Camera: Far-called at the start of bank-5 state handlers: Object_RunAll, then 00:21BE and 00:03D5."
-05,4A61,header,Mode02_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $02 (word 1 of Mode02_StateTable).
-05,4AEA,header,Mode02_State05,C,Hello Kitty Pocket Camera: Handler of state $05 of mode $02 (word 5 of Mode02_StateTable).
-05,4B1B,header,Mode02_State04,C,Hello Kitty Pocket Camera: Handler of state $04 of mode $02 (word 4 of Mode02_StateTable).
-05,4B89,header,Mode02_State03,C,Hello Kitty Pocket Camera: Handler of state $03 of mode $02 (word 3 of Mode02_StateTable).
-05,4BA1,header,Mode02_State06,C,Hello Kitty Pocket Camera: Handler of state $06 of mode $02 (word 6 of Mode02_StateTable).
-05,4C52,header,Mode02_State07,C,Hello Kitty Pocket Camera: Handler of state $07 of mode $02 (word 7 of Mode02_StateTable).
-05,4CAF,header,Mode02_State08,C,Hello Kitty Pocket Camera: Handler of state $08 of mode $02 (word 8 of Mode02_StateTable).
-05,4CC3,header,Mode02_State09,C,Hello Kitty Pocket Camera: Handler of state $09 of mode $02 (word 9 of Mode02_StateTable).
-05,4CF4,header,Mode02_State0A,C,Hello Kitty Pocket Camera: Handler of state $0A of mode $02 (word 10 of Mode02_StateTable).
+05,4A61,header,Mode02_State01,C,"Hello Kitty Pocket Camera: The live view, one capture a frame. The brightness, contrast and dither mode of the overlay (`wTakePhotos_FrameCallback2_DA1E`, `wTakePhotos_FrameCallback2_DA1F`, `wMode02_State00_DA20`) go to the camera; the effect of the lens at its step (`wTakePhotos_FrameCallback_D8FD` (the lens, 0-$13; 8 = none) x 4 + `wTakePhotos_FrameCallback3_D8FE` (the lens's step, 0-3)) comes from `Mode02_State01_Tbl4C5F` ($FF: none) and is applied (`Cam_ApplyEffectOrFrame`). The capture starts (SRAM bank $10, A000 bit 0), the last picture is copied to VRAM ($C000 to $9000, $C800 to $8000) in HBlanks, the capture is awaited, then the exposure (`Cam_PopcountLevelByIndex`) and the dither matrix are recomputed. The keys are read by the frame callback (`TakePhotos_FrameCallback3`)."
+05,4A61,step,Mode02_State01,C,The overlay's settings to the camera.
+05,4A82,step,Mode02_State01,C,"The lens's effect at its step, applied unless $FF."
+05,4A99,step,Mode02_State01,C,The capture started; the last picture to VRAM meanwhile.
+05,4ACA,step,Mode02_State01,C,Until the capture ends; then the exposure and the dither matrix.
+05,4AEA,header,Mode02_State05,C,"Hello Kitty Pocket Camera: The same after a print (the return point set in state 0): the picture saved before printing ($D400 and $CE00) back to $C000 and $C200 first, then as state 4."
+05,4B1B,header,Mode02_State04,C,"Hello Kitty Pocket Camera: The live view rebuilt around the picture already taken (after the album-full question): tiles and map of the frame, the picture ($C000 to $9000, $C800 to $8000), the music, the LCD, the frame objects, the default frame; a fade in to state 3, which asks Print / Keep / Cancel again."
+05,4B89,header,Mode02_State03,C,"Hello Kitty Pocket Camera: The shutter: 8 x 16 sprites, no key left over, the Print / Keep / Cancel prompt with its sounds (`KeyPrompt_LoadSounds` 0); state 6."
+05,4BA1,header,Mode02_State06,C,"Hello Kitty Pocket Camera: The answer of the Print / Keep / Cancel prompt (`wMode06_State0A_D8DF`, set by its script). Keep (bit 0): with 30 photos the album is full (state $0D); otherwise the ID card, the photo stored (`TakePhotos_StorePhoto`) with the frame tag, one more photo taken and one more Kitt (`Kitts_Add` 1); then the live view (state 7). Cancel (bit 1): the lens one step back, the live view. Print (bit 3): the picture saved to $D400 / $CE00, the return point (this mode, state 5), the print screen (mode $06 state $14). BGB screen: roms/hello_kitty/screens/screen_02_06.png."
+05,4BAC,step,Mode02_State06,C,"Keep: 30 photos, the album is full."
+05,4BCB,step,Mode02_State06,C,"Store the photo, count it, and one Kitt."
+05,4C08,step,Jump_005_4c05,C,Cancel: the lens one step back.
+05,4C26,step,Jump_005_4c05,C,"Print: save the picture, set the return point, print."
+05,4C52,header,Mode02_State07,C,"Hello Kitty Pocket Camera: Back to the live view: its callback (`TakePhotos_FrameCallback3`), state 1."
+05,4CAF,header,Mode02_State08,C,"Hello Kitty Pocket Camera: Waits until the slide started by Left / Right ends (bit 7 of `wMode06_State0E_D8D3`), then back to the live view (state 1)."
+05,4CC3,header,Mode02_State09,C,"Hello Kitty Pocket Camera: Opens the exposure overlay (Start held in the live view): frame record $21, its tiles (23:7950, $300 bytes to $8C00), the key repeat, two objects, the overlay's callback (`TakePhotos_FrameCallback2`); state 1."
+05,4CF4,header,Mode02_State0A,C,Hello Kitty Pocket Camera: One exposure step with no capture: the exposure from the brightness (`Cam_PopcountLevelByIndex`) and the dither matrix from the contrast.
 05,4D10,header,Unused_Mode02_State0C,I,"Hello Kitty Pocket Camera: Handler of state $0C of mode $02 (word 12 of Mode02_StateTable): nothing enters it (no store of state $0C for mode $02, no ModeState_Set / inline / saved return with (2, $0C): byte search of the ROM)."
 05,4DC1,header,TakePhotos_LoadFrameTiles,C,"Hello Kitty Pocket Camera: The tiles of frame [$D8FD] (record 05:4D21 + 8 x index: source, bank, length) into $8800, then a cursor object by A; first run in mode $02 state $01 (camera view)."
 05,4EB0,header,TakePhotos_PlaceFrameObjects,C,"Hello Kitty Pocket Camera: Up to four objects (05:5F6B, 5F72, 5F79) at the positions of record 05:4E10 + 8 x [$D8FD] ($FF = none): the decorations of the frame."
 05,4F07,header,TakePhotos_ResetFrameState,C,"Hello Kitty Pocket Camera: $D8FF-$D902 = $FF, $D903-$D906 = 1, $D92D-$D92E = $41CE (a pointer)."
 05,4F2E,header,TakePhotos_SetFrameCallback,C,Hello Kitty Pocket Camera: Serial_SetFarCallback with 05:4F3F (inline argument).
-05,4F3F,header,TakePhotos_FrameCallback,C,"Hello Kitty Pocket Camera: The callback set by 05:4F2E: Bank05_FrameUpdate, the sound requests of the keys ($D8D9), ...; mode $02 state $01."
-05,5004,header,Mode02_State0B,C,Hello Kitty Pocket Camera: Handler of state $0B of mode $02 (word 11 of Mode02_StateTable).
-05,5018,header,TakePhotos_FrameCallback2,C,"Hello Kitty Pocket Camera: Another frame callback of the camera view: Bank05_FrameUpdate, then the keys ($D8D8 bit 3) and 00:1680."
-05,50B7,header,TakePhotos_FrameCallback3,C,"Hello Kitty Pocket Camera: A frame callback that stops while $D8D4 is set, then the keys and the frame index $D8FD ($08 = last)."
-05,51E5,header,Mode02_State0D,C,Hello Kitty Pocket Camera: Handler of state $0D of mode $02 (word 13 of Mode02_StateTable).
-05,5244,header,Mode02_State0E,C,Hello Kitty Pocket Camera: Handler of state $0E of mode $02 (word 14 of Mode02_StateTable).
+05,4F3F,header,TakePhotos_FrameCallback,C,"Hello Kitty Pocket Camera: The lens chooser's frame callback (おもしろレンズ: Up / Down in the live view): the objects, then Up / Down (with repeat) step `wTakePhotos_FrameCallback_D8FD` (the lens, 0-$13; 8 = none) with a sound and load its preview (`FrameRec_LoadTilesAndMap` $30 + lens, `TakePhotos_LoadFrameTiles`). At lens 0 Up and at lens $13 Down only reload the lens: the wrap code after them ($FF to $13, $14 to 0) is never reached. A random number is drawn and then thrown away (`and $07`, `xor a`). A keeps the lens, B sets lens 8 (none); both return to the live view (state 1) with the frame objects. BGB screen: roms/hello_kitty/screens/extra_02_01_lens.png."
+05,5004,header,Mode02_State0B,C,"Hello Kitty Pocket Camera: Closes the exposure overlay: the default frame back, the live view's callback, state 1."
+05,5018,header,TakePhotos_FrameCallback2,C,"Hello Kitty Pocket Camera: The exposure overlay's frame callback (Start held in the live view): the objects; while Start is held, Up / Down (with repeat) set the brightness `wTakePhotos_FrameCallback2_DA1E` (1-$10) and Left / Right the contrast `wTakePhotos_FrameCallback2_DA1F` (1-$10), each with a sound; Start released: a sound, the key repeat, state $0B."
+05,50B7,header,TakePhotos_FrameCallback3,C,"Hello Kitty Pocket Camera: The live view's frame callback: the objects, then the keys (none while a fade runs). B: the lens one step back, or the lens back to none (8), or with neither the main menu. A: the lens's next step; the shutter (state 3) once the table of `Mode02_State01_Tbl4C5F` has no further step ($FF) or after the fourth, so most lenses shoot at once and some take up to four presses. Left / Right: a slide (an object script) and state 8. Up / Down: the lens chooser (`TakePhotos_FrameCallback`, its music). Select: nothing. Start held: the exposure overlay (state 9)."
+05,51E5,header,Mode02_State0D,C,"Hello Kitty Pocket Camera: The album is full (30 photos) when Keep is chosen: photo 1 of the album shown (`Photo_FindSlotA` 1, `Photo_LoadToVram`) in frame $24 with its own music and a yes / no prompt (`KeyPrompt_LoadSounds` 1); a fade in to state $0E."
+05,5244,header,Mode02_State0E,C,"Hello Kitty Pocket Camera: The album-full answer: yes (bit 0) erases that photo (vector, photo info, one more erased); yes or no (bit 1), the live view is rebuilt around the picture just taken (state 4), which asks Print / Keep / Cancel again."
 05,52AB,header,Mode02_TakePhotos,C,Hello Kitty Pocket Camera: ModeTable entry $02: BGB screens 02:01 (camera view) and 02:06 (photo taken).
 05,5465,header,Stamp_SelectCategory,C,Hello Kitty Pocket Camera: Copies the 8-byte record 05:5425 + 8 x [$D996] into $D9C6 and the 16 bytes at [$D9CA] into $D9CE.
 05,54D4,header,Stamp_LoadWindowMap,C,Hello Kitty Pocket Camera: $100 bytes of map from [$D9D0] (bank $23) into the window map $9C00 (Vram_CopyHBlankFar); mode $05.
@@ -1591,18 +1630,3 @@ bank,addr,place,label,tag,text
 3D,4000,header,Gfx_3D_4000_Mode11_StrawberryChannel_State07,C,"Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State07 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py."
 3E,4000,header,Gfx_3E_4000_Mode11_StrawberryChannel_State07,C,"Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State07 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py."
 3F,4000,header,Gfx_3F_4000_Mode11_StrawberryChannel_State07,C,"Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State07 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py."
-00,1AC2,header,Far_ReturnJump,C,Hello Kitty Pocket Camera: Returns from a far call: restores the caller bank and jumps back.
-00,20DA,header,Objects_Unfreeze,C,Hello Kitty Pocket Camera: Lets the objects run again after a freeze.
-00,2342,header,Obj_AToDE,C,Hello Kitty Pocket Camera: Object helper: A to DE.
-01,523F,header,Script_Nop523F,C,Hello Kitty Pocket Camera: A script command that does nothing.
-01,5802,header,ScriptCmd_SetD8E0FF,C,Hello Kitty Pocket Camera: Script command: sets $D8E0 to $FF.
-01,5969,header,ScriptCmd_Ret5969,C,Hello Kitty Pocket Camera: Script command: a lone return.
-02,4DB2,header,Obj_ClearD8E0,C,Hello Kitty Pocket Camera: Object helper: clears $D8E0.
-02,528A,header,Puzzle15_ObjRet528A,C,Hello Kitty Pocket Camera: Puzzle 15: an object callback that only returns.
-02,5B7E,header,Obj_ClearD8E0_B,C,Hello Kitty Pocket Camera: Object helper: clears $D8E0 (a second copy).
-02,657A,header,Obj_Ret657A,C,Hello Kitty Pocket Camera: An object callback that only returns.
-02,6F19,header,Obj_Ret6F19,C,Hello Kitty Pocket Camera: An object callback that only returns.
-02,701E,header,Obj_ClearD8E0_C,C,Hello Kitty Pocket Camera: Object helper: clears $D8E0 (a third copy).
-02,7853,header,Obj_Ret7853,C,Hello Kitty Pocket Camera: An object callback that only returns.
-02,79AF,header,Obj_ClearD98B,C,Hello Kitty Pocket Camera: Object helper: clears $D98B.
-02,7BD3,header,Obj_Ret7BD3,C,Hello Kitty Pocket Camera: An object callback that only returns.
